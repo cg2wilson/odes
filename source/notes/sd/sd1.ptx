@@ -44,6 +44,24 @@
                 </p>
             </statement>
         </example>
+
+        <example>
+            <statement>
+                <p>
+                    A special, particularly useful <m>n\times n</m> matrix is called the <term>identity matrix</term>. The identity matrix, denoted <m>I_n</m>, is the matrix with 1s along the diagonal and 0s everywhere else:
+                    <md>
+                        I_n = \begin{pmatrix} 1 \amp 0 \amp \cdots \amp 0 \\ 0 \amp 1 \amp \cdots \amp 0 \\ \vdots \amp \cdots \amp \ddots \amp \vdots \\ 0 \amp 0 \amp \cdots \amp 1
+                    </md>
+                </p>
+                <p>
+                    We will most frequently use <m>I_2</m>, the <m>2\times 2</m> identity matrix; we will drop the subscript when referring to <m>I_2</m> and simply refer to it as <m>I</m>:
+                    <md>
+                        I_2 = I = \begin{pmatrix} 1 \amp 0 \\ 0 \amp 1 \end{pmatrix}
+                    </md>
+                    
+                </p>
+            </statement>
+        </example>
     </subsection>
 
     <subsection xml:id="sec-matrix-algebra">
@@ -142,7 +160,42 @@
         </example>
 
         <assemblage>
-            <title>Matrix Multiplication</title>
+            <title>Scalar Multiplication of Matrices</title>
+            <p>
+                Any <m>m\times n</m> matrix <m>A</m> can be multiplied by a scalar value <m>\lambda</m> by multiplying each entry by the scalar:
+                <md>
+                    \lambda\cdot
+                    \begin{pmatrix}
+                        a_{11} \amp a_{12} \amp \cdots \amp a_{1n} \\
+                        a_{21} \amp a_{22} \amp \cdots \amp a_{2n} \\
+                        \vdots \amp \cdots \amp \ddots \amp \vdots \\
+                        a_{m1} \amp a_{m2} \amp \cdots \amp a_{mn} \\ 
+                    \end{pmatrix}
+                    = 
+                    \begin{pmatrix}
+                        \lambda a_{11} \amp \lambda a_{12} \amp \cdots \amp \lambda a_{1n} \\
+                        \lambda a_{21}  \amp \lambda a_{22} \amp \cdots  \amp \lambda a_{2n} \\
+                        \vdots \amp \cdots \amp \ddots \amp \vdots \\
+                        \lambda a_{m1} \amp \lambda a_{m2} \amp \cdots  \amp \lambda a_{mn} \\ 
+                    \end{pmatrix}
+                </md>
+            </p>
+        </assemblage>
+
+        <example>
+            <statement>
+                <p>
+                    For matrix <m>A = \begin{pmatrix} 2 \amp -1 \\ 1 \amp 3\end{pmatrix}</m> and scalar <m>\lambda = -5</m>, we have
+                    <md>
+                        -5A = -5\cdot \begin{pmatrix} 2 \amp -1 \\ 1 \amp 3\end{pmatrix} = \begin{pmatrix} 10 \amp -5 \\ 5 \amp 15\end{pmatrix}
+                    </md>
+                    
+                </p>
+            </statement>
+        </example>
+
+        <assemblage>
+            <title>Multiplication of Two Matrices</title>
             <p>
                 Let
                 <md>

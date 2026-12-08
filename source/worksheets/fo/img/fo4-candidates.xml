@@ -1,0 +1,93 @@
+<prefigure xmlns="https://prefigure.org" label="fo4-wksht-candidates">
+    <diagram dimensions="(350,350)" margins="10">
+
+      <definition>f(x,y)=x</definition>
+
+      <definition>g1(x)=x^2/2-2</definition>
+      <definition>g2(x)=-x^2/2+2</definition>
+      <definition>g3(x)=x^2/2-1/2</definition>
+      <definition>g4(x)=x/2+1</definition>
+
+      <coordinates bbox="(-3,-3,3,3)">
+
+        <grid at="grid"/>
+        <axes at="axes" xlabel="x" ylabel="y"/>
+
+        <slope-field at="field"
+                     function="f"
+                     stroke="gray"
+                     thickness="1"/>
+
+        <graph at="curve-a"
+               function="g1"
+               domain="(-3,3)"
+               stroke="blue"
+               thickness="2.5"/>
+
+        <graph at="curve-b"
+               function="g2"
+               domain="(-3,3)"
+               stroke="red"
+               thickness="2.5"/>
+
+        <graph at="curve-c"
+               function="g3"
+               domain="(-3,3)"
+               stroke="green"
+               thickness="2.5"/>
+
+        <graph at="curve-d"
+               function="g4"
+               domain="(-3,3)"
+               stroke="purple"
+               thickness="2.5"/>
+
+        <label anchor="(0,-2)" alignment="s">
+          <m>A</m>
+        </label>
+
+        <label anchor="(0,2)" alignment="n">
+          <m>B</m>
+        </label>
+
+        <label anchor="(0,-0.5)" alignment="s">
+          <m>C</m>
+        </label>
+
+        <label anchor="(2.5,2.25)" alignment="n">
+          <m>D</m>
+        </label>
+
+      </coordinates>
+
+      <annotations text="Slope field with four proposed solution curves">
+
+        <annotation ref="grid"
+                    text="Coordinate grid"/>
+
+        <annotation ref="axes"
+                    text="Coordinate axes"/>
+
+        <annotation ref="field"
+                    text="Slope segments are constant along vertical lines, negative to the left of the vertical axis, and positive to its right."/>
+
+        <annotation ref="curve-a"
+                    text="Curve A, an upward-opening parabola with vertex at zero comma negative two."
+                    sonify="yes"/>
+
+        <annotation ref="curve-b"
+                    text="Curve B, a downward-opening parabola with vertex at zero comma two."
+                    sonify="yes"/>
+
+        <annotation ref="curve-c"
+                    text="Curve C, an upward-opening parabola with vertex at zero comma negative one-half."
+                    sonify="yes"/>
+
+        <annotation ref="curve-d"
+                    text="Curve D, a straight line with slope one-half and vertical intercept one."
+                    sonify="yes"/>
+
+      </annotations>
+
+    </diagram>
+</prefigure>

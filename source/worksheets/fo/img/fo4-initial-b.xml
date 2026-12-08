@@ -1,0 +1,40 @@
+<prefigure xmlns="https://prefigure.org" label="fo4-wksht-initial-b">
+    <diagram dimensions="(250,300)" margins="10">
+
+      <definition>f(x,y)=y</definition>
+
+      <coordinates bbox="(-1,-1,4,5)">
+
+        <grid at="grid"/>
+        <axes at="axes" xlabel="x" ylabel="y"/>
+
+        <slope-field at="field"
+                     function="f"
+                     stroke="red"
+                     thickness="2"/>
+
+        <point at="initial"
+               p="(0,1)"
+               size="4"
+               fill="black"
+               alignment="ne">
+          <m>(0,1)</m>
+        </point>
+
+      </coordinates>
+
+      <annotations text="Slope Field B with an initial point">
+
+        <annotation ref="grid" text="Coordinate grid"/>
+        <annotation ref="axes" text="Coordinate axes"/>
+
+        <annotation ref="field"
+                    text="Segments have identical slopes along horizontal lines. Slopes increase as the vertical coordinate increases. Segments are horizontal along the horizontal axis."/>
+
+        <annotation ref="initial"
+                    text="Initial point at zero comma one"/>
+
+      </annotations>
+
+    </diagram>
+</prefigure>

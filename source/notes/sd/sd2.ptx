@@ -11,25 +11,143 @@
             </li>
         </ul>
     </objectives>
-    <subsection xml:id="sec-systems-eigenvalues">
-        <title>Eigenvalues of a Matrix</title>
+    <subsection xml:id="sec-systems-eigenvalues-eigenvectors">
+        <title>Eigenvalues &amp; Eigenvectors</title>
         
         <definition xml:id="def-eigenvalue">
-            <title>Eigenvalue of a Matrix</title>
+            <title>Eigenvalues &amp; Eigenvectors</title>
             <idx><h>eigenvalue</h></idx>
+            <idx><h>eigenvector</h></idx>
             <statement>
                 <p>
-                    Let <m>A</m> be a square matrix. An <term>eigenvalue</term> of <m>A</m>
+                    Let <m>A</m> be a square matrix. A nonzero vector <m>\vec{v}\in \R^n</m> is called an <term>eigenvector</term> of <m>A</m> if there is some scalar value <m>\lambda</m> such that
+                    <md>
+                        A\vec{v} = \lambda\vec{v}
+                    </md>
+                    the scalar value <m>\lambda</m> is called an <term>eigenvalue</term> of <m>A</m>. 
                 </p>
             </statement>
         </definition>
 
+        <example>
+            <statement>
+                <p>
+                    The matrix <m>A = \begin{pmatrix} 1 \amp 0 \\ 1\amp 2\end{pmatrix}</m> has two eigenvalues: <m>\lambda_1 = 1</m> and <m>\lambda_2 = 2</m>. The corresponding eigenvectors are <m>\vec{v}_1 = \begin{pmatrix}1 \\ -1\end{pmatrix}</m> and <m>\vec{v}_2 = \begin{pmatrix} 0 \\ 1\end{pmatrix}</m>.
+                </p>
+                <p>
+                    We can check this by doing the multiplication:
+                    <md>
+                        \begin{pmatrix}
+                            1 \amp 0 \\ 1 \amp 2
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            0 \\ 1 
+                        \end{pmatrix} 
+                        = 
+                        \begin{pmatrix}
+                            0 \\ 1 
+                        \end{pmatrix} 
+                    </md>
+                    which is precisely the same as
+                    <md>
+                        2\cdot
+                        \begin{pmatrix}
+                            0 \\ 1
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            0 \\ 2 
+                        \end{pmatrix} 
+                    </md>
+                </p>
+                <p>
+                    For the second eigenpair, we have
+                    <md>
+                        \begin{pmatrix}
+                            1 \amp 0 \\ 1 \amp 2
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            1 \\ -1 
+                        \end{pmatrix} 
+                        = 
+                        \begin{pmatrix}
+                            1 \\ -1 
+                        \end{pmatrix} 
+                    </md>
+                    which is precisely the same as
+                    <md>
+                        1\cdot
+                        \begin{pmatrix}
+                            1 \\ -1
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            1 \\ -1 
+                        \end{pmatrix} 
+                    </md>
+                    
+                </p>
+            </statement>
+        </example>
         
     </subsection>
-    <subsection xml:id="sec-systems-eigenvectors">
-        <title>Eigenvectors of a Matrix</title>
-        <p>
-            
-        </p>
+    <subsection xml:id="sec-systems-finding-eigenvalues">
+        <title>Finding Eigenvalues</title>
+        
+        <assemblage>
+            <title>Finding Eigenvalues</title>
+            <p>
+                The eigenvalues of matrix <m>A</m> are the solutions the equation <m>\det (A - \lambda I)=0</m>. 
+            </p>
+        </assemblage>
+
+        <example>
+            <statement>
+                <p>
+                    Consider the matrix <m>A = \begin{pmatrix} 7 \amp 1 \\ -1 \amp 2\end{pmatrix}</m>. To find the eigenvalues, we first compute
+                    <md>
+                        <mrow> A - \lambda I \amp =  \begin{pmatrix} 7 \amp 1 \\ -1 \amp 2\end{pmatrix} - \lambda \begin{pmatrix} 1 \amp 0 \\ 0 \amp 1\end{pmatrix}</mrow>
+                        <mrow> \amp = \begin{pmatrix} 7 \amp 1 \\ -1 \amp 2\end{pmatrix} - \begin{pmatrix} \lambda \amp 0 \\ 0 \amp \lambda\end{pmatrix} </mrow>
+                        <mrow> \amp =  \begin{pmatrix} 7 - \lambda \amp 1 \\ -1 \amp 2  - \lambda\end{pmatrix}</mrow>
+                    </md>
+                </p>
+                <p>
+                    Next, we find the determinant of the resulting matrix:
+                    <md>
+                        <mrow>\det (A - \lambda I) \amp = \det \begin{pmatrix} 7 - \lambda \amp 1 \\ -1 \amp 2  - \lambda\end{pmatrix} </mrow>
+                        <mrow> \amp = (7-\lambda)(2-\lambda) - (-1) </mrow>
+                        <mrow> \amp = 15 - 9\lambda + \lambda^2</mrow>
+                    </md>
+                </p>
+                <p>
+                    Finally, solve the resulting equation:
+                    <md>
+                        <mrow>\lambda^2 - 9\lambda + 15 = 0 \amp \iff \lambda = \dfrac{9 \pm \sqrt{81 - 4(1)(15)}}{2}</mrow>
+                        <mrow> \amp \iff \lambda = \dfrac{9 \pm \sqrt{21}}{2} </mrow>
+                    </md>
+                    So the matrix has two eigenvalues, <m>\dfrac{9 + \sqrt{21}}{2}</m> and <m>\dfrac{9-\sqrt{21}}{2}</m>
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    
+                </p>
+            </statement>
+        </example>
     </subsection>
-    </section>
+
+    <subsection xml:id="sec-systems-finding-eigenvectors">
+        <title>Finding Eigenvectors</title>
+
+        <assemblage>
+            <title>Finding Eigenvectors</title>
+            <p>
+                
+            </p>
+        </assemblage>
+        
+    </subsection>
+</section>

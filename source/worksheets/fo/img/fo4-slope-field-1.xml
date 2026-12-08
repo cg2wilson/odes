@@ -1,0 +1,17 @@
+<prefigure xmlns="https://prefigure.org" label="fo4-wksht-slope-field-1">
+    <diagram dimensions="(350,350)" margins="10">
+        <definition>
+            f(x,y)=x-y
+        </definition>
+        <coordinates bbox="(-3,-3,3,3)">
+            <grid at="grid"/>
+            <axes at="axes" xlabel="x" ylabel="y"/>
+            <slope-field at="field" function="f" stroke="red" thickness="2"/>
+        </coordinates>
+        <annotations text="Slope field of an unknown differential equation">
+            <annotation ref="grid" text="Coordinate grid from negative three to three along both axes"/>
+            <annotation ref="axes" text="Horizontal x-axis and vertical y-axis"/>
+            <annotation ref="field" text="Segments are horizontal along the diagonal y equals x. Below this diagonal, segments rise from left to right. Above it, segments fall from left to right. Segments become steeper farther from the diagonal."/>
+        </annotations>
+    </diagram>
+</prefigure>
