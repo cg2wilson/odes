@@ -1,0 +1,64 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so5-pulse-functions">
+
+  <diagram dimensions="(600,200)" margins="10">
+
+    <coordinates bbox="(-1.5,-0.4,5,1.5)"
+                 destination="(10,10,280,180)">
+
+      <grid/>
+      <axes xlabel="t" ylabel="f(t)"/>
+
+      <line p1="(-1,0)" p2="(0,0)"
+            stroke="black" thickness="2"/>
+
+      <line at="f-pulse"
+            p1="(0,1)" p2="(2,1)"
+            stroke="black" thickness="3"/>
+
+      <line p1="(2,0)" p2="(5,0)"
+            stroke="black" thickness="2"/>
+
+      <point p="(0,0)" fill="white" stroke="black"/>
+      <point p="(0,1)" fill="black"/>
+      <point p="(2,1)" fill="white" stroke="black"/>
+      <point p="(2,0)" fill="black"/>
+
+    </coordinates>
+
+    <coordinates bbox="(-1.5,-0.4,5,1.5)"
+                 destination="(320,10,590,180)">
+
+      <grid/>
+      <axes xlabel="t" ylabel="g(t)"/>
+
+      <line p1="(-1,0)" p2="(0,0)"
+            stroke="black" thickness="2"/>
+
+      <line at="g-pulse"
+            p1="(0,1)" p2="(3,1)"
+            stroke="black" thickness="3"/>
+
+      <line p1="(3,0)" p2="(5,0)"
+            stroke="black" thickness="2"/>
+
+      <point p="(0,0)" fill="white" stroke="black"/>
+      <point p="(0,1)" fill="black"/>
+      <point p="(3,1)" fill="white" stroke="black"/>
+      <point p="(3,0)" fill="black"/>
+
+    </coordinates>
+
+    <annotations text="Two rectangular pulse functions">
+
+      <annotation ref="f-pulse"
+                  text="The function f equals one from zero to two and is zero elsewhere."/>
+
+      <annotation ref="g-pulse"
+                  text="The function g equals one from zero to three and is zero elsewhere."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

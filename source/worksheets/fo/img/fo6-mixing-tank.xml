@@ -1,0 +1,126 @@
+
+<prefigure xmlns="https://prefigure.org"
+           label="FO6-mixing-tank">
+
+  <diagram dimensions="(500,330)" margins="10">
+
+    <coordinates bbox="(0,0,10,7)">
+
+      <!-- Solution inside the tank -->
+
+      <polygon at="solution"
+               points="[(2.8,1.1),(7.2,1.1),(7.2,4.2),(2.8,4.2)]"
+               fill="lightgray"
+               stroke="none"/>
+
+      <!-- Tank walls -->
+
+      <group at="tank">
+
+        <line p1="(2.8,5.2)"
+              p2="(2.8,1.1)"
+              thickness="2"/>
+
+        <line p1="(2.8,1.1)"
+              p2="(7.2,1.1)"
+              thickness="2"/>
+
+        <line p1="(7.2,1.1)"
+              p2="(7.2,5.2)"
+              thickness="2"/>
+
+      </group>
+
+      <!-- Inflow -->
+
+      <group at="inflow">
+
+        <line p1="(0.7,5.9)"
+              p2="(3.8,5.9)"
+              thickness="2"/>
+
+        <line p1="(3.8,5.9)"
+              p2="(3.8,4.5)"
+              arrows="1"
+              thickness="2"/>
+
+        <label anchor="(0.7,6.5)"
+               alignment="east">
+          Inflow: <m>4</m> L/min
+        </label>
+
+        <label anchor="(0.7,6.15)"
+               alignment="east">
+          <m>0.2</m> kg/L
+        </label>
+
+      </group>
+
+      <!-- Outflow -->
+
+      <group at="outflow">
+
+        <line p1="(7.2,2)"
+              p2="(9.2,2)"
+              thickness="2"/>
+
+        <line p1="(9.2,2)"
+              p2="(9.2,0.8)"
+              arrows="1"
+              thickness="2"/>
+
+        <label anchor="(8.2,2.8)"
+               alignment="center">
+          Outflow
+        </label>
+
+        <label anchor="(8.2,2.4)"
+               alignment="center">
+          <m>4</m> L/min
+        </label>
+
+      </group>
+
+      <!-- Tank labels -->
+
+      <label anchor="(5,3.6)"
+             alignment="center">
+        <m>100</m> L
+      </label>
+
+      <label anchor="(5,3)"
+             alignment="center">
+        <m>S(t)</m> kg of salt
+      </label>
+
+      <label anchor="(5,2.3)"
+             alignment="center">
+        Uniformly mixed
+      </label>
+
+      <label anchor="(5,0.5)"
+             alignment="center">
+        Initially: <m>5</m> kg of salt
+      </label>
+
+    </coordinates>
+
+    <annotations text="Schematic diagram of a constant-volume mixing tank">
+
+      <annotation ref="tank"
+                  text="Tank containing one hundred liters of solution."/>
+
+      <annotation ref="solution"
+                  text="Uniformly mixed solution containing S of t kilograms of salt, initially five kilograms."/>
+
+      <annotation ref="inflow"
+                  text="Solution enters at four liters per minute with a salt concentration of zero point two kilograms per liter."/>
+
+      <annotation ref="outflow"
+                  text="Uniformly mixed solution leaves at four liters per minute."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

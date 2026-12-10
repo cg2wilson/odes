@@ -1,0 +1,105 @@
+
+<prefigure xmlns="https://prefigure.org"
+           label="SO1-complex-roots">
+
+  <diagram dimensions="(600,230)" margins="10">
+
+    <definition>f(t)=cos(2*t)</definition>
+    <definition>g(t)=exp(-t)*cos(2*t)</definition>
+    <definition>h(t)=exp(t)*cos(2*t)</definition>
+
+
+    <!-- Graph 1 -->
+
+    <coordinates bbox="(-0.2,-1.5,3.2,1.5)"
+                 destination="(10,10,180,190)">
+
+      <grid at="grid1"/>
+
+      <axes at="axes1"
+            xlabel="t"
+            ylabel="y"/>
+
+      <graph at="curve1"
+             function="f"
+             domain="(0,3)"
+             stroke="black"
+             thickness="2"/>
+
+    </coordinates>
+
+    <label anchor="(95,210)"
+           alignment="center">
+      Graph 1
+    </label>
+
+
+    <!-- Graph 2 -->
+
+    <coordinates bbox="(-0.2,-1.5,3.2,1.5)"
+                 destination="(210,10,380,190)">
+
+      <grid at="grid2"/>
+
+      <axes at="axes2"
+            xlabel="t"
+            ylabel="y"/>
+
+      <graph at="curve2"
+             function="g"
+             domain="(0,3)"
+             stroke="black"
+             thickness="2"/>
+
+    </coordinates>
+
+    <label anchor="(295,210)"
+           alignment="center">
+      Graph 2
+    </label>
+
+
+    <!-- Graph 3 -->
+
+    <coordinates bbox="(-0.2,-22,3.2,22)"
+                 destination="(410,10,580,190)">
+
+      <grid at="grid3"/>
+
+      <axes at="axes3"
+            xlabel="t"
+            ylabel="y"/>
+
+      <graph at="curve3"
+             function="h"
+             domain="(0,3)"
+             stroke="black"
+             thickness="2"/>
+
+    </coordinates>
+
+    <label anchor="(495,210)"
+           alignment="center">
+      Graph 3
+    </label>
+
+
+    <annotations text="Three graphs of oscillating functions">
+
+      <annotation ref="curve1"
+                  text="Graph 1. An oscillating function whose maximum and minimum values remain constant."
+                  sonify="yes"/>
+
+      <annotation ref="curve2"
+                  text="Graph 2. An oscillating function whose amplitude decreases as time increases."
+                  sonify="yes"/>
+
+      <annotation ref="curve3"
+                  text="Graph 3. An oscillating function whose amplitude increases as time increases. The vertical scale differs from the first two graphs."
+                  sonify="yes"/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

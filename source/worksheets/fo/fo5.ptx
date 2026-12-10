@@ -1,38 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 
-<worksheet xml:id="worksheet-FO5">
+<worksheet xml:id="worksheet-FO5"
+           xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title>FO3: The Laplace Transform (First-Order Equations)</title>
+  <title>FO5: Equilibrium Points &amp; Autonomous Equations</title>
 
   <introduction>
+
     <objectives>
-      <ul>
-        <li>
-          <p>
-            I can determine the equilibrium solutions of autonomous differential equations and use a phase line (and associated terminology) to describe their behavior.
-          </p>
-        </li>
-      </ul>
-    </objectives>
+          <ul>
+            <li>
+              <p>
+                I can determine the equilibrium solutions
+      of autonomous differential equations and
+      use a phase line (and associated terminology)
+      to describe their behavior.
+              </p>
+            </li>
+          </ul>
+      </objectives>
 
     <p>
-      In our previous investigations, we developed
-      a technique for solving differential equations
-      by exploiting relationships between the
-      independent and dependent variables.
-      We now investigate a technique that changes
-      the representation of the problem itself.
+      In our previous investigations, we used
+      slope fields to reason about the behavior
+      of solutions to differential equations
+      without determining explicit formulas
+      for those solutions.
     </p>
 
     <p>
-      Throughout these investigations, your group
-      will examine relationships between functions
-      and their Laplace transforms, compare
-      mathematical arguments, and develop a
-      strategy for solving differential equations
-      using the Laplace transform.
+      Throughout these investigations, your
+      group will examine a particular class
+      of differential equations for which
+      qualitative information can be represented
+      in a substantially simpler way.
     </p>
+
+    <p>
+      Your group should develop shared graphical
+      representations, mathematical conjectures,
+      and arguments supporting those conjectures.
+      Everyone should be prepared to explain
+      the reasoning behind the group's conclusions.
+    </p>
+
   </introduction>
 
 
@@ -40,197 +52,226 @@
 
   <page>
 
-    <exercise xml:id="FO3-investigation-1">
+    <exercise xml:id="FO5-investigation-1">
 
-      <title>Changing Mathematical Representations</title>
+      <title>Recognizing Autonomous Differential Equations</title>
 
       <introduction>
-        <p>
-          Recall that the Laplace transform of
-          a function <m>f</m> is defined by
-          <md>
-            <mrow>
-              \mathcal{L}\{f(t)\}
-              =\int_0^\infty e^{-st}f(t)\,dt,
-            </mrow>
-          </md>
-          whenever the integral converges.
-        </p>
 
         <p>
-          Consider the following functions.
+          Consider the following six differential
+          equations.
         </p>
 
-        <sbsgroup widths="30% 30% 30%"
-                  margins="0%">
+        <sbsgroup widths="30% 30% 30%" margins="0%">
 
           <sidebyside>
-            <stack>
-              <p><em>Function A</em></p>
-              <p><m>f(t)=1</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function B</em></p>
-              <p><m>f(t)=t</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function C</em></p>
-              <p><m>f(t)=e^{-2t}</m></p>
-            </stack>
+            <p><em>A:</em> <m>y'=y-2</m></p>
+            <p><em>B:</em> <m>y'=t-2</m></p>
+            <p><em>C:</em> <m>y'=y^2-4</m></p>
           </sidebyside>
 
           <sidebyside>
-            <stack>
-              <p><em>Function D</em></p>
-              <p><m>f(t)=\cos(2t)</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function E</em></p>
-              <p><m>f(t)=\sin(2t)</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function F</em></p>
-              <p><m>f(t)=3+2e^{-2t}</m></p>
-            </stack>
+            <p><em>D:</em> <m>y'=t+y</m></p>
+            <p><em>E:</em> <m>y'=3</m></p>
+            <p><em>F:</em> <m>y'=ty</m></p>
           </sidebyside>
 
         </sbsgroup>
+
       </introduction>
 
-      <task workspace="0.5in">
-        <title>Predict</title>
+      <task workspace="0.75in">
+
+        <title>Classify</title>
 
         <statement>
+
           <p>
-            Examine the functions before computing
-            their Laplace transforms.
-            What similarities or differences do
-            you expect to observe among their
-            transforms?
+            Organize the differential equations
+            into groups according to their
+            mathematical structure.
           </p>
+
+          <p>
+            Compare the classification systems
+            proposed by members of your group.
+            Develop a shared classification
+            system and explain the criteria
+            used to distinguish among your
+            categories.
+          </p>
+
         </statement>
+
       </task>
 
       <task workspace="1in">
-        <title>Investigate</title>
+
+        <title>Predict</title>
 
         <statement>
+
           <p>
-            Distribute the functions among your
-            group members. Using the definition,
-            known transform pairs, or properties
-            of the Laplace transform, determine
-            the transform of each function.
+            Suppose that <m>g</m> and <m>h</m>
+            are solutions to the same
+            differential equation and satisfy
+            <md>
+              <mrow>g(1)=h(3)=2.</mrow>
+            </md>
           </p>
 
           <p>
-            Share your results and explain the
-            mathematical reasoning used to
-            obtain them.
+            For each differential equation,
+            determine whether
+            <m>g'(1)=h'(3)</m>.
           </p>
 
-          <tabular>
-            <row header="yes" bottom="minor">
-              <cell>Function</cell>
-              <cell>Laplace transform</cell>
-              <cell>Method used</cell>
-            </row>
-            <row>
-              <cell>A</cell>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>B</cell>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>C</cell>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>D</cell>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>E</cell>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>F</cell>
-              <cell/>
-              <cell/>
-            </row>
-          </tabular>
+          <p>
+            For which equations is knowing
+            the value of a solution sufficient
+            to determine its derivative,
+            regardless of the value of the
+            independent variable?
+          </p>
+
         </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Conjecture</title>
+
+        <statement>
+
+          <p>
+            Predict how the slope fields
+            associated with these differential
+            equations might reflect the
+            algebraic characteristics identified
+            by your group.
+          </p>
+
+          <p>
+            What graphical characteristics
+            would allow you to distinguish
+            equations for which the derivative
+            depends only on the dependent
+            variable?
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <page>
+
+    <exercise xml:id="FO5-investigation-1-continued">
+
+      <title>Recognizing Autonomous Differential Equations (Continued)</title>
+
+      <introduction>
+
+        <p>
+          The following six slope fields
+          correspond to the differential
+          equations from the preceding page.
+        </p>
+
+        <figure>
+
+          <image width="95%">
+            <xi:include href="img/fo5-autonomous-fields.xml"/>
+          </image>
+
+        </figure>
+
+      </introduction>
+
+      <task workspace="0.75in">
+
+        <title>Match</title>
+
+        <statement>
+
+          <p>
+            Match each differential equation
+            with its corresponding slope field.
+          </p>
+
+          <p>
+            Justify each match using the
+            algebraic structure of the
+            differential equation and the
+            graphical characteristics of
+            the slope field.
+          </p>
+
+        </statement>
+
       </task>
 
       <task workspace="0.75in">
-        <title>Compare</title>
+
+        <title>Formalize</title>
 
         <statement>
+
           <p>
-            Examine the relationships between
-            Functions A, C, and F and their
-            corresponding Laplace transforms.
+            A first-order differential equation
+            is called an
+            <term>autonomous differential equation</term>
+            if it can be expressed in the form
+            <md>
+              <mrow>\frac{dy}{dt}=f(y).</mrow>
+            </md>
           </p>
 
           <p>
-            How does the linearity of the Laplace
-            transform allow us to determine the
-            transform of Function F without
-            evaluating an additional improper
-            integral?
+            Identify the autonomous differential
+            equations from the preceding
+            investigation.
           </p>
+
+          <p>
+            Explain how this definition relates
+            to your group's original
+            classification system.
+          </p>
+
         </statement>
+
       </task>
 
       <task workspace="0.75in">
-        <title>Evaluate</title>
 
-        <statement>
-          <p>
-            A student observes that all six
-            Laplace transforms are rational
-            functions of <m>s</m> and concludes
-            that the Laplace transform of every
-            function must be a rational function.
-          </p>
-
-          <p>
-            Does the evidence collected by your
-            group justify this conclusion?
-            Explain.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
         <title>Generalize</title>
 
         <statement>
+
           <p>
-            Several of the original functions
-            involve exponential or trigonometric
-            expressions, whereas their transforms
-            involve algebraic expressions.
+            Explain why examining the slope
+            segments along a single vertical
+            line is sufficient to recover
+            the displayed slope information
+            in an autonomous slope field.
           </p>
 
           <p>
-            Discuss why changing the representation
-            of a function in this way might be
-            useful when solving differential
-            equations.
+            What makes this possible for
+            autonomous differential equations
+            but not generally possible for
+            nonautonomous differential equations?
           </p>
+
         </statement>
+
       </task>
 
     </exercise>
@@ -242,170 +283,224 @@
 
   <page>
 
-    <exercise xml:id="FO3-investigation-2">
+    <exercise xml:id="FO5-investigation-2">
 
-      <title>Where Does the Initial Condition Go?</title>
+      <title>From Slope Fields to Phase Lines</title>
 
       <introduction>
+
         <p>
-          Suppose that <m>y</m> is a sufficiently
-          well-behaved differentiable function
-          and that
+          Consider the autonomous differential
+          equation
           <md>
-            <mrow>Y(s)=\mathcal{L}\{y(t)\}.</mrow>
+            <mrow>y'=y(4-y).</mrow>
           </md>
-          Three students propose expressions
-          for the Laplace transform of
-          <m>y'(t)</m>.
         </p>
 
-        <sidebyside widths="30% 30% 30%"
-                    margins="0%"
-                    valign="top">
+        <figure>
 
-          <stack>
-            <p><em>Student A</em></p>
-            <p>
-              <m>\mathcal{L}\{y'\}=Y'(s)</m>
-            </p>
-          </stack>
+          <image width="65%">
+            <xi:include href="img/fo5-logistic-field.xml"/>
+          </image>
 
-          <stack>
-            <p><em>Student B</em></p>
-            <p>
-              <m>\mathcal{L}\{y'\}=sY(s)</m>
-            </p>
-          </stack>
+        </figure>
 
-          <stack>
-            <p><em>Student C</em></p>
-            <p>
-              <m>\mathcal{L}\{y'\}=sY(s)-y(0)</m>
-            </p>
-          </stack>
-
-        </sidebyside>
       </introduction>
 
-      <task workspace="0.5in">
-        <title>Discuss</title>
+      <task workspace="0.75in">
+
+        <title>Observe</title>
 
         <statement>
+
           <p>
-            Which expressions initially appear
-            mathematically reasonable?
-            Discuss the reasoning that might
-            lead someone to propose each
-            expression.
+            Identify any horizontal lines
+            that could represent solutions
+            to the differential equation.
           </p>
+
+          <p>
+            Explain how the slope field
+            supports your conclusions.
+            Verify your proposed solutions
+            algebraically.
+          </p>
+
         </statement>
+
+      </task>
+
+      <task>
+
+        <title>Predict</title>
+
+        <statement>
+
+          <p>
+            Distribute the following initial
+            conditions among your group members.
+          </p>
+
+          <md>
+            <mrow>
+              y(0)=-1,\qquad y(0)=1,
+            </mrow>
+            <mrow>
+              y(0)=3,\qquad y(0)=5.
+            </mrow>
+          </md>
+
+          <p>
+            Sketch the corresponding solution
+            curves directly on the slope field.
+          </p>
+
+          <p>
+            Compare the increasing and
+            decreasing behavior of the
+            four solutions.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Formalize</title>
+
+        <statement>
+
+          <p>
+            An <term>equilibrium solution</term>
+            of an autonomous differential
+            equation is a constant solution
+            <m>y(t)=c</m>.
+          </p>
+
+          <p>
+            Explain why finding the zeros
+            of <m>f(y)</m> determines all
+            equilibrium solutions of
+            <m>y'=f(y)</m>.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <page>
+
+    <exercise xml:id="FO5-investigation-2-continued">
+
+      <title>From Slope Fields to Phase Lines (Continued)</title>
+
+      <task>
+
+        <title>Represent</title>
+
+        <statement>
+
+          <p>
+            Recall the differential equation
+            <md>
+              <mrow>y'=y(4-y).</mrow>
+            </md>
+          </p>
+
+          <p>
+            On the vertical number line
+            provided below, identify the
+            equilibrium values.
+          </p>
+
+          <p>
+            Use upward-pointing arrows to
+            represent intervals on which
+            solutions increase and
+            downward-pointing arrows to
+            represent intervals on which
+            solutions decrease.
+          </p>
+
+          <figure>
+
+            <sidebyside widths="65% 25%" margins="0%">
+
+              <image>
+                <xi:include href="img/fo5-logistic-field-1.xml"/>
+              </image>
+
+              <image>
+                <xi:include href="img/fo5-logistic-phase-blank.xml"/>
+              </image>
+
+            </sidebyside>
+
+          </figure>
+
+          <p>
+            This graphical representation
+            of an autonomous differential
+            equation is called a
+            <term>phase line</term>.
+          </p>
+
+        </statement>
+
       </task>
 
       <task workspace="1in">
-        <title>Test</title>
+
+        <title>Connect</title>
 
         <statement>
-          <p>
-            Use the following functions to
-            investigate the three proposed
-            expressions.
-          </p>
-
-          <sidebyside widths="48% 48%"
-                      margins="0%">
-
-            <p><m>y(t)=t</m></p>
-
-            <p><m>y(t)=e^{-2t}</m></p>
-
-          </sidebyside>
 
           <p>
-            For each function, compute
-            <m>\mathcal{L}\{y'\}</m> directly
-            and compare the result with the
-            three proposed expressions.
+            Explain the relationship between
+            the signs of <m>f(y)</m>, the
+            orientations of the slope segments,
+            and the directions of the arrows
+            on the phase line.
           </p>
 
-          <p>
-            Why is it useful to investigate
-            both functions rather than only
-            the first?
-          </p>
         </statement>
+
       </task>
 
-      <task workspace="1.5in">
-        <title>Justify</title>
+      <task workspace="1.25in">
+
+        <title>Evaluate</title>
 
         <statement>
-          <p>
-            Begin with the definition
-            <md>
-              <mrow>
-                \mathcal{L}\{y'(t)\}
-                =\int_0^\infty e^{-st}y'(t)\,dt.
-              </mrow>
-            </md>
-            Apply integration by parts using
-            <md>
-              <mrow>u=e^{-st}</mrow>
-              <mrow>dv=y'(t)\,dt.</mrow>
-            </md>
-          </p>
 
           <p>
-            Assume that
-            <md>
-              <mrow>
-                \lim_{t\to\infty}e^{-st}y(t)=0.
-              </mrow>
-            </md>
-            Develop a mathematical argument
-            establishing which student's
-            expression is correct.
+            A student makes the following claim.
           </p>
+
+          <blockquote>
+            <p>
+              A phase line contains all of
+              the information contained in
+              a slope field for an autonomous
+              differential equation.
+            </p>
+          </blockquote>
+
+          <p>
+            Develop a response to this claim.
+            Identify information retained
+            by the phase line and information
+            that is no longer represented.
+          </p>
+
         </statement>
-      </task>
 
-      <task workspace="0.75in">
-        <title>Interpret</title>
-
-        <statement>
-          <p>
-            Identify precisely where the
-            expression <m>y(0)</m> enters
-            your mathematical argument.
-          </p>
-
-          <p>
-            Why does transforming a derivative
-            require information about the
-            original function at <m>t=0</m>?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Generalize</title>
-
-        <statement>
-          <p>
-            Explain why the relationship
-            <md>
-              <mrow>
-                \mathcal{L}\{y'\}=sY(s)-y(0)
-              </mrow>
-            </md>
-            might be particularly useful when
-            solving initial value problems.
-          </p>
-
-          <p>
-            What has happened to the derivative
-            appearing in the original problem?
-          </p>
-        </statement>
       </task>
 
     </exercise>
@@ -417,180 +512,282 @@
 
   <page>
 
-    <exercise xml:id="FO3-investigation-3">
+    <exercise xml:id="FO5-investigation-3">
 
-      <title>Two Approaches, One Solution</title>
+      <title>Classifying Equilibrium Solutions</title>
 
       <introduction>
+
         <p>
-          Consider the initial value problem
-          <md>
-            <mrow>y'+3y=0,\qquad y(0)=4.</mrow>
-          </md>
-          Your group will investigate two
-          approaches to determining its
-          solution.
+          Each of the following phase lines
+          represents an autonomous differential
+          equation having exactly one
+          equilibrium solution,
+          <m>y(t)=c</m>.
         </p>
 
-        <sidebyside widths="48% 48%"
-                    margins="0%"
-                    valign="top">
+        <figure>
 
-          <stack>
-            <p><em>Approach A</em></p>
-            <p>Separation of variables</p>
-          </stack>
+          <image width="85%">
+            <xi:include href="img/fo5-stability-types.xml"/>
+          </image>
 
-          <stack>
-            <p><em>Approach B</em></p>
-            <p>The Laplace transform</p>
-          </stack>
+        </figure>
 
-        </sidebyside>
       </introduction>
 
-      <task workspace="1.5in">
+      <task workspace="1in">
+
         <title>Investigate</title>
 
         <statement>
+
           <p>
-            Divide your group into two smaller
-            groups, with each investigating one
-            of the proposed approaches.
+            Assign each phase line to a
+            member of your group.
           </p>
 
           <p>
-            For Approach A, apply separation
-            of variables and use the initial
-            condition to determine a particular
-            solution.
+            Describe the forward behavior
+            of solutions whose initial
+            values are slightly above or
+            slightly below the equilibrium
+            value.
           </p>
 
           <p>
-            For Approach B, let
-            <m>Y(s)=\mathcal{L}\{y(t)\}</m>
-            and apply the Laplace transform
-            to both sides of the differential
-            equation.
+            Sketch representative solution
+            curves for your assigned phase
+            line on a separate coordinate
+            plane.
           </p>
 
-          <p>
-            Solve the resulting equation for
-            <m>Y(s)</m> and determine the
-            corresponding function <m>y(t)</m>.
-          </p>
         </statement>
+
       </task>
 
       <task workspace="1in">
+
         <title>Compare</title>
 
         <statement>
+
           <p>
-            Explain your solution processes
-            to one another.
-            Compare the mathematical operations
-            performed in the two approaches.
+            Organize your group's observations
+            in the following table.
           </p>
 
           <tabular>
+
             <row header="yes" bottom="minor">
-              <cell>Consideration</cell>
-              <cell>Approach A</cell>
-              <cell>Approach B</cell>
+              <cell>Phase line</cell>
+              <cell>Behavior from below</cell>
+              <cell>Behavior from above</cell>
             </row>
+
             <row>
-              <cell>Initial operation</cell>
+              <cell>A</cell>
               <cell/>
               <cell/>
             </row>
+
             <row>
-              <cell>Role of integration</cell>
+              <cell>B</cell>
               <cell/>
               <cell/>
             </row>
+
             <row>
-              <cell>Use of initial condition</cell>
+              <cell>C</cell>
               <cell/>
               <cell/>
             </row>
+
             <row>
-              <cell>Intermediate equation</cell>
+              <cell>D</cell>
               <cell/>
               <cell/>
             </row>
-            <row>
-              <cell>Resulting solution</cell>
-              <cell/>
-              <cell/>
-            </row>
+
           </tabular>
+
         </statement>
-      </task>
 
-      <task workspace="0.75in">
-        <title>Interpret</title>
-
-        <statement>
-          <p>
-            In Approach A, the initial condition
-            is used after determining a family
-            of solutions.
-          </p>
-
-          <p>
-            At what point is the initial condition
-            incorporated into Approach B?
-            How does this affect the nature of
-            the solution process?
-          </p>
-        </statement>
       </task>
 
       <task workspace="1in">
-        <title>Extend</title>
+
+        <title>Classify</title>
 
         <statement>
+
           <p>
-            Now consider the more general
-            initial value problem
-            <md>
-              <mrow>
-                y'+ay=0,\qquad y(0)=b,
-              </mrow>
-            </md>
-            where <m>a</m> and <m>b</m> are
-            real constants.
+            Develop a classification system
+            for the equilibrium solutions
+            based on the behavior of nearby
+            solutions.
           </p>
 
           <p>
-            Use the Laplace transform to
-            determine its solution.
-            Explain the roles of <m>a</m>
-            and <m>b</m> in the transformed
-            equation and in the resulting
-            solution.
+            Which equilibrium solutions
+            should belong to the same
+            classification?
+            Justify your reasoning.
           </p>
+
         </statement>
+
       </task>
 
+    </exercise>
+
+  </page>
+
+
+  <page>
+
+    <exercise xml:id="FO5-investigation-3-continued">
+
+      <title>Classifying Equilibrium Solutions (Continued)</title>
+
+      <introduction>
+
+        <p>
+          For isolated equilibrium solutions
+          of autonomous differential equations
+          satisfying the usual existence and
+          uniqueness conditions, we use the
+          following terminology.
+        </p>
+
+        <p><ul>
+          <li>
+            <p>
+              An equilibrium solution is
+              called <term>stable</term> or a <term>sink</term> 
+              if sufficiently nearby solutions
+              remain nearby and approach the
+              equilibrium as time increases.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              An equilibrium solution is said to be
+              <term>unstable</term> or a <term>source</term> 
+              if solutions starting arbitrarily
+              close to the equilibrium can
+              eventually leave a fixed
+              neighborhood of it.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              An isolated equilibrium solution is
+              <term>semistable</term> or a <term>node</term>
+              if nearby solutions approach
+              the equilibrium from one side
+              and move away from it on
+              the other side.
+            </p>
+          </li>
+
+        </ul></p>
+
+        <p>
+          In our phase-line classifications,
+          we distinguish semistable equilibria
+          from equilibria that repel solutions
+          on both sides, although semistable
+          equilibria are unstable in the
+          formal two-sided sense.
+        </p>
+
+      </introduction>
+
       <task workspace="0.75in">
-        <title>Evaluate</title>
+
+        <title>Formalize</title>
 
         <statement>
+
           <p>
-            Which approach would your group
-            choose for this particular initial
-            value problem? Explain.
+            Classify each equilibrium from
+            the preceding investigation
+            using the terminology introduced
+            above.
           </p>
 
           <p>
-            Does the existence of a shorter
-            solution technique make the other
-            technique mathematically less
-            valuable?
+            Explain how these classifications
+            relate to the classification
+            system developed by your group.
           </p>
+
         </statement>
+
+      </task>
+
+      <task workspace="1.25in">
+
+        <title>Match</title>
+
+        <statement>
+
+          <p>
+            The four phase lines correspond
+            to the following differential
+            equations, with <m>c=2</m>.
+          </p>
+
+          <sbsgroup widths="45% 45%" margins="0%">
+
+            <sidebyside>
+              <p><m>y'=(y-2)^2</m></p>
+              <p><m>y'=2-y</m></p>
+            </sidebyside>
+
+            <sidebyside>
+              <p><m>y'=-(y-2)^2</m></p>
+              <p><m>y'=y-2</m></p>
+            </sidebyside>
+
+          </sbsgroup>
+
+          <p>
+            Match each differential equation
+            with its corresponding phase line.
+            Support each match with an
+            algebraic argument.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Generalize</title>
+
+        <statement>
+
+          <p>
+            A student claims that the stability
+            of an equilibrium solution can
+            be determined simply by finding
+            the zeros of <m>f(y)</m>.
+          </p>
+
+          <p>
+            Use the preceding differential
+            equations to evaluate this claim.
+            What additional mathematical
+            information is necessary?
+          </p>
+
+        </statement>
+
       </task>
 
     </exercise>
@@ -602,213 +799,378 @@
 
   <page>
 
-    <exercise xml:id="FO3-investigation-4">
+    <exercise xml:id="FO5-investigation-4">
 
-      <title>What Does the Forcing Term Change?</title>
+      <title>Predicting the Behavior of Solutions</title>
 
       <introduction>
+
         <p>
-          Consider the following four initial
-          value problems. Each has the same
-          initial condition and the same
-          expression on the left-hand side
-          of the differential equation.
+          Consider the autonomous differential
+          equation
+          <md>
+            <mrow>y'=(y+2)(y-1)(y-3).</mrow>
+          </md>
         </p>
 
-        <sbsgroup widths="48% 48%"
-                  margins="0%"
-                  valign="top">
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Investigation A</em></p>
-              <p>
-                <md>
-                  <mrow>y'+2y=6</mrow>
-                  <mrow>y(0)=4</mrow>
-                </md>
-              </p>
-            </stack>
-
-            <stack>
-              <p><em>Investigation B</em></p>
-              <p>
-                <md>
-                  <mrow>y'+2y=6e^t</mrow>
-                  <mrow>y(0)=4</mrow>
-                </md>
-              </p>
-            </stack>
-
-          </sidebyside>
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Investigation C</em></p>
-              <p>
-                <md>
-                  <mrow>y'+2y=5\cos(t)</mrow>
-                  <mrow>y(0)=4</mrow>
-                </md>
-              </p>
-            </stack>
-
-            <stack>
-              <p><em>Investigation D</em></p>
-              <p>
-                <md>
-                  <mrow>y'+2y=4t</mrow>
-                  <mrow>y(0)=4</mrow>
-                </md>
-              </p>
-            </stack>
-
-          </sidebyside>
-
-        </sbsgroup>
       </introduction>
 
-      <task workspace="0.5in">
+      <task workspace="0.75in">
+
         <title>Predict</title>
 
         <statement>
+
           <p>
-            Without solving the initial value
-            problems, discuss which portions
-            of their transformed equations
-            you expect to be identical and
-            which portions you expect to differ.
+            Determine all equilibrium solutions.
           </p>
+
+          <p>
+            Is knowing the locations of the
+            equilibrium values sufficient
+            to predict the behavior of
+            nearby solutions?
+          </p>
+
         </statement>
-      </task>
 
-      <task workspace="1.5in">
-        <title>Investigate</title>
-
-        <statement>
-          <p>
-            Distribute the initial value problems
-            among your group members.
-          </p>
-
-          <p>
-            Apply the Laplace transform to
-            determine the solution to your
-            assigned initial value problem.
-            Record the transformed equation,
-            the expression for <m>Y(s)</m>,
-            any necessary partial fraction
-            decomposition, and the resulting
-            function <m>y(t)</m>.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Compare</title>
-
-        <statement>
-          <p>
-            Share your solution processes and
-            organize your collective results
-            in the following table.
-          </p>
-
-          <tabular>
-            <row header="yes" bottom="minor">
-              <cell>IVP</cell>
-              <cell>Transformed forcing</cell>
-              <cell><m>Y(s)</m></cell>
-              <cell><m>y(t)</m></cell>
-            </row>
-            <row>
-              <cell>A</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>B</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>C</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>D</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-          </tabular>
-
-          <p>
-            Which mathematical operations
-            were common to all four solution
-            processes? Which depended on
-            the forcing term?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Generalize</title>
-
-        <statement>
-          <p>
-            Suppose that
-            <md>
-              <mrow>
-                y'+ay=f(t),\qquad y(0)=b,
-              </mrow>
-            </md>
-            where <m>a</m> and <m>b</m> are
-            real constants and
-            <m>F(s)=\mathcal{L}\{f(t)\}</m>.
-          </p>
-
-          <p>
-            Determine an expression for
-            <m>Y(s)</m> in terms of
-            <m>a</m>, <m>b</m>, and <m>F(s)</m>.
-          </p>
-
-          <p>
-            Explain how this expression
-            accounts for the similarities
-            and differences observed in
-            the preceding investigations.
-          </p>
-        </statement>
       </task>
 
       <task workspace="0.75in">
-        <title>Interpret</title>
+
+        <title>Investigate</title>
 
         <statement>
+
           <p>
-            Rewrite your general expression
-            for <m>Y(s)</m> as the sum of
-            two terms: one involving the
-            initial condition and one
-            involving the forcing term.
+            Distribute the intervals determined
+            by the equilibrium values among
+            your group members.
           </p>
 
           <p>
-            What does this representation
-            suggest about the respective
-            contributions of the initial
-            condition and the forcing term
-            to the solution?
+            Determine the sign of <m>y'</m>
+            on each interval. Combine your
+            results to complete the phase
+            line below.
           </p>
+
+          <figure>
+
+            <image width="25%">
+              <xi:include href="img/fo5-cubic-phase-blank.xml"/>
+            </image>
+
+          </figure>
+
+          <p>
+            Classify each equilibrium solution
+            and justify your classifications.
+          </p>
+
         </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Conjecture</title>
+
+        <statement>
+
+          <p>
+            Suppose that the initial value
+            of a solution lies between two
+            consecutive equilibrium values.
+          </p>
+
+          <p>
+            What restrictions do you expect
+            this to impose on the subsequent
+            behavior of the solution?
+          </p>
+
+          <p>
+            Can the solution cross either
+            equilibrium solution?
+            Explain your reasoning.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <page>
+
+    <exercise xml:id="FO5-investigation-4-continued">
+
+      <title>Predicting the Behavior of Solutions (Continued)</title>
+
+      <task workspace="0.75in">
+
+        <title>Analyze</title>
+
+        <statement>
+
+          <p>
+            Distribute the initial conditions
+            in the following table among
+            your group members.
+          </p>
+
+          <p>
+            Describe the qualitative behavior
+            of each solution on its maximal
+            forward interval of existence.
+          </p>
+
+          <tabular>
+
+            <row header="yes" bottom="minor">
+              <cell><m>y(0)</m></cell>
+              <cell>Monotonicity</cell>
+              <cell>Bounded above?</cell>
+              <cell>Bounded below?</cell>
+              <cell>Forward behavior</cell>
+            </row>
+
+            <row>
+              <cell><m>-3</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>-2</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>0</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>1</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>2</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>3</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>4</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+          </tabular>
+
+        </statement>
+
+      </task>
+
+      <task>
+
+        <title>Represent</title>
+
+        <statement>
+
+          <p>
+            Sketch all seven solution curves
+            on the shared coordinate plane
+            below without explicitly solving
+            the differential equation.
+          </p>
+
+          <figure>
+
+            <image width="80%">
+              <xi:include href="img/fo5-cubic-solution-grid.xml"/>
+            </image>
+
+          </figure>
+
+          <p>
+            Your sketches should communicate
+            the locations of equilibrium
+            solutions, increasing and decreasing
+            behavior, and the relationships
+            among neighboring solutions.
+          </p>
+
+          <p>
+            Do not assume that every solution
+            exists for all future time.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <page>
+
+    <exercise xml:id="FO5-investigation-4-claims">
+
+      <title>Evaluating Claims About Autonomous Equations</title>
+
+      <introduction>
+
+        <p>
+          Assume throughout this investigation
+          that <m>f</m> is continuously
+          differentiable and that
+          <m>y'=f(y)</m> is defined for
+          all real values of <m>y</m>.
+        </p>
+
+      </introduction>
+
+      <task workspace="1in">
+
+        <title>Evaluate Claim A</title>
+
+        <statement>
+
+          <blockquote>
+            <p>
+              Every solution to an autonomous
+              differential equation must
+              approach an equilibrium solution.
+            </p>
+          </blockquote>
+
+          <p>
+            Determine whether this claim
+            is mathematically valid.
+            Provide a justification or
+            counterexample.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1.25in">
+
+        <title>Evaluate Claim B</title>
+
+        <statement>
+
+          <blockquote>
+            <p>
+              A solution whose initial value
+              lies strictly between two
+              consecutive equilibrium values
+              must remain strictly between
+              those values throughout its
+              interval of existence.
+            </p>
+          </blockquote>
+
+          <p>
+            Explain how the uniqueness of
+            solutions relates to this claim.
+          </p>
+
+          <p>
+            What would happen if a nonconstant
+            solution intersected an equilibrium
+            solution?
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1.25in">
+
+        <title>Evaluate Claim C</title>
+
+        <statement>
+
+          <blockquote>
+            <p>
+              If a solution exists for all
+              future time, is increasing,
+              and is bounded above, then
+              it must approach an equilibrium
+              value.
+            </p>
+          </blockquote>
+
+          <p>
+            Suppose that the solution
+            approaches a finite value
+            <m>L</m>.
+          </p>
+
+          <p>
+            What would happen to the
+            solution if <m>f(L)&gt;0</m>?
+            What if <m>f(L)&lt;0</m>?
+          </p>
+
+          <p>
+            Use your reasoning to determine
+            what must be true about
+            <m>f(L)</m>.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Generalize</title>
+
+        <statement>
+
+          <p>
+            Develop a corresponding statement
+            for decreasing solutions that
+            are bounded below.
+          </p>
+
+        </statement>
+
       </task>
 
     </exercise>
@@ -820,207 +1182,247 @@
 
   <page>
 
-    <exercise xml:id="FO3-investigation-5">
+    <exercise xml:id="FO5-investigation-5">
 
-      <title>From Algebra Back to Functions</title>
+      <title>Changing the Differential Equation</title>
 
       <introduction>
+
         <p>
-          Consider the initial value problem
+          Consider the family of autonomous
+          differential equations
           <md>
-            <mrow>
-              y'+2y=3e^{-2t},\qquad y(0)=4.
-            </mrow>
+            <mrow>y'=y^3-\mu y,</mrow>
           </md>
-          After applying the Laplace transform
-          and solving for <m>Y(s)</m>, a group
-          obtains
-          <md>
-            <mrow>
-              Y(s)=\frac{4s+11}{(s+2)^2}.
-            </mrow>
-          </md>
-          Three students propose different
-          ways to recover the solution
-          <m>y(t)</m>.
+          where <m>\mu</m> is a real-valued
+          parameter.
         </p>
 
-        <sidebyside widths="30% 30% 30%"
-                    margins="0%"
-                    valign="top">
-
-          <stack>
-            <p><em>Student A</em></p>
-
-            <p>
-              Rewrite the expression as
-              <md>
-                <mrow>
-                  Y(s)=\frac{A}{s+2}
-                </mrow>
-                <mrow>
-                  +\frac{B}{(s+2)^2}.
-                </mrow>
-              </md>
-            </p>
-          </stack>
-
-          <stack>
-            <p><em>Student B</em></p>
-
-            <p>
-              Rewrite the expression as
-              <md>
-                <mrow>
-                  Y(s)=\frac{A}{s+2}
-                </mrow>
-                <mrow>
-                  +\frac{B}{s+2}.
-                </mrow>
-              </md>
-            </p>
-          </stack>
-
-          <stack>
-            <p><em>Student C</em></p>
-
-            <p>
-              Rewrite the expression as
-              <md>
-                <mrow>
-                  Y(s)=\frac{4}{s+2}
-                </mrow>
-                <mrow>
-                  +\frac{3}{(s+2)^2}.
-                </mrow>
-              </md>
-            </p>
-          </stack>
-
-        </sidebyside>
       </introduction>
 
-      <task workspace="0.5in">
-        <title>Discuss</title>
+      <task workspace="0.75in">
+
+        <title>Predict</title>
 
         <statement>
+
           <p>
-            Which proposed approaches appear
-            mathematically reasonable?
-            Identify similarities and differences
-            among the three representations.
+            Discuss how changing the value
+            of <m>\mu</m> might affect the
+            number, locations, and classifications
+            of equilibrium solutions.
           </p>
+
         </statement>
+
       </task>
 
-      <task workspace="1in">
+      <task>
+
         <title>Investigate</title>
 
         <statement>
-          <p>
-            Determine whether real values of
-            <m>A</m> and <m>B</m> exist that
-            make each of the first two
-            representations equivalent to
-            the original expression.
-          </p>
 
           <p>
-            Determine whether Student C's
-            proposed representation is correct.
-            Justify your conclusions algebraically.
+            Distribute the following parameter
+            values among your group members.
+          
+
+          <md>
+            <mrow>
+              \mu=-2,\quad -1,\quad 0,\quad 1,\quad 2.
+            </mrow>
+          </md>
+</p>
+          <p>
+            For each parameter value, determine
+            the equilibrium solutions and
+            complete the corresponding
+            phase line.
           </p>
+
+          <figure>
+
+            <image width="95%">
+              <xi:include href="img/fo5-parameter-phase-blank.xml"/>
+            </image>
+
+          </figure>
+
         </statement>
+
       </task>
 
-      <task workspace="1in">
-        <title>Recover</title>
+      <task workspace="0.75in">
 
-        <statement>
-          <p>
-            Use a correct representation of
-            <m>Y(s)</m> to determine
-            <m>y(t)</m>.
-          </p>
-
-          <p>
-            Verify that your result satisfies
-            both the original differential
-            equation and its initial condition.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
         <title>Compare</title>
 
         <statement>
-          <p>
-            Reconsider Investigation B from
-            the preceding exercise, in which
-            the forcing term was <m>6e^t</m>.
-          </p>
 
           <p>
-            Compare the denominators appearing
-            in the two expressions for
-            <m>Y(s)</m>.
-            Why does one involve distinct
-            linear factors while the other
-            involves a repeated linear factor?
+            Combine your group's results
+            in the following table.
           </p>
 
-          <p>
-            How does this difference affect
-            the resulting partial fraction
-            decompositions and solutions?
-          </p>
+          <tabular>
+
+            <row header="yes" bottom="minor">
+              <cell><m>\mu</m></cell>
+              <cell>Number of equilibria</cell>
+              <cell>Equilibrium values</cell>
+              <cell>Classifications</cell>
+            </row>
+
+            <row>
+              <cell><m>-2</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>-1</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>0</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>1</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>2</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+          </tabular>
+
         </statement>
+
       </task>
 
-      <task workspace="0.75in">
-        <title>Evaluate</title>
+    </exercise>
 
-        <statement>
-          <p>
-            A student proposes the general rule
-            <md>
-              <mrow>
-                \mathcal{L}^{-1}\{F(s)G(s)\}
-              </mrow>
-              <mrow>
-                =\mathcal{L}^{-1}\{F(s)\}
-                \mathcal{L}^{-1}\{G(s)\}.
-              </mrow>
-            </md>
-          </p>
+  </page>
 
-          <p>
-            Use the transform pair involving
-            <m>e^{-2t}</m> and the transform
-            pair involving <m>te^{-2t}</m>
-            to investigate this claim.
-          </p>
-        </statement>
-      </task>
 
-      <task workspace="0.75in">
+  <page>
+
+    <exercise xml:id="FO5-investigation-5-continued">
+
+      <title>Changing the Differential Equation (Continued)</title>
+
+      <task workspace="1.25in">
+
         <title>Generalize</title>
 
         <statement>
+
           <p>
-            Explain the mathematical purpose
-            of partial fraction decomposition
-            when solving differential equations
-            using the Laplace transform.
+            Rather than investigating additional
+            individual values of <m>\mu</m>,
+            determine the equilibrium solutions
+            and their classifications for
+            each of the following cases.
+          
+
+          <md>
+            <mrow>
+              \mu&lt;0,\qquad \mu=0,\qquad \mu&gt;0.
+            </mrow>
+          </md>
+</p>
+          <p>
+            Justify why these three cases
+            are sufficient to describe
+            the equilibrium behavior of
+            the entire family of differential
+            equations.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task>
+
+        <title>Represent</title>
+
+        <statement>
+
+          <p>
+            The following coordinate plane
+            represents the parameter
+            <m>\mu</m> on the horizontal
+            axis and equilibrium values
+            on the vertical axis.
+          </p>
+
+          <figure>
+
+            <image width="80%">
+              <xi:include href="img/fo5-bifurcation-blank.xml"/>
+            </image>
+
+          </figure>
+
+          <p>
+            Represent the locations of all
+            equilibrium solutions as functions
+            of <m>\mu</m>.
           </p>
 
           <p>
-            Why is it not sufficient simply
-            to determine an algebraically
-            correct expression for <m>Y(s)</m>?
+            Use solid curves to represent
+            asymptotically stable equilibria
+            and dashed curves to represent
+            unstable equilibria.
           </p>
+
         </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Reflect</title>
+
+        <statement>
+
+          <p>
+            Explain what happens to the
+            equilibrium solutions as
+            <m>\mu</m> passes through zero.
+          </p>
+
+          <p>
+            A qualitative change in the
+            behavior of a differential
+            equation resulting from a
+            change in a parameter is
+            called a <term>bifurcation</term>.
+          </p>
+
+          <p>
+            Explain how this terminology
+            relates to your investigation.
+          </p>
+
+        </statement>
+
       </task>
 
     </exercise>
@@ -1032,189 +1434,222 @@
 
   <page>
 
-    <exercise xml:id="FO3-investigation-6">
+    <exercise xml:id="FO5-investigation-6">
 
-      <title>Reverse-Engineering an Initial Value Problem</title>
+      <title>Reverse-Engineering Phase Lines</title>
 
       <introduction>
+
         <p>
           In the preceding investigations,
-          you were given initial value problems
-          and asked to determine their solutions.
-          We now reverse this process.
+          you constructed phase lines
+          associated with autonomous
+          differential equations.
         </p>
 
         <p>
+          We now reverse this process.
           Your instructor will assign your
-          group one of the following functions.
+          group one of the following
+          phase lines.
         </p>
 
-        <sbsgroup widths="48% 48%"
-                  margins="0%"
-                  valign="top">
+        <figure>
 
-          <sidebyside>
+          <image width="95%">
+            <xi:include href="img/fo5-phase-challenges.xml"/>
+          </image>
 
-            <stack>
-              <p><em>Function A</em></p>
-              <p><m>y(t)=3e^{-2t}</m></p>
-            </stack>
+        </figure>
 
-            <stack>
-              <p><em>Function B</em></p>
-              <p><m>y(t)=2+3e^{-2t}</m></p>
-            </stack>
-
-          </sidebyside>
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Function C</em></p>
-              <p><m>y(t)=2e^t+3e^{-2t}</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function D</em></p>
-              <p><m>y(t)=3e^{-2t}+2te^{-2t}</m></p>
-            </stack>
-
-          </sidebyside>
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Function E</em></p>
-              <p>
-                <m>y(t)=2\cos(t)+\sin(t)+e^{-2t}</m>
-              </p>
-            </stack>
-
-            <stack>
-              <p><em>Function F</em></p>
-              <p><m>y(t)=2t-1+4e^{-2t}</m></p>
-            </stack>
-
-          </sidebyside>
-
-        </sbsgroup>
       </introduction>
 
-      <task workspace="1in">
+      <task workspace="1.25in">
+
         <title>Construct</title>
 
         <statement>
+
           <p>
-            Construct an initial value problem
-            of the form
-            <md>
-              <mrow>
-                y'+2y=f(t),\qquad y(0)=b,
-              </mrow>
-            </md>
-            for which your assigned function
-            is a solution.
+            Construct a polynomial autonomous
+            differential equation whose
+            phase line agrees with your
+            assigned phase line.
           </p>
 
           <p>
-            Determine appropriate expressions
-            for <m>f(t)</m> and <m>b</m>.
-            Justify your construction.
+            Provide a mathematical argument
+            establishing that your differential
+            equation satisfies all of the
+            specified graphical characteristics.
           </p>
+
         </statement>
+
       </task>
 
       <task workspace="1in">
-        <title>Transform</title>
 
-        <statement>
-          <p>
-            Determine the Laplace transform
-            of your assigned function directly.
-          </p>
-
-          <p>
-            Independently, apply the Laplace
-            transform to your constructed
-            initial value problem and solve
-            for <m>Y(s)</m>.
-          </p>
-
-          <p>
-            Explain why these two approaches
-            must produce equivalent expressions.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.25in">
         <title>Exchange and Review</title>
 
         <statement>
+
           <p>
-            Exchange your constructed initial
-            value problem with another group.
-            Do not provide the function from
-            which your problem was constructed.
+            Exchange your differential
+            equation with another group
+            without providing your assigned
+            phase line.
           </p>
 
           <p>
-            Apply the Laplace transform to
-            solve the other group's initial
-            value problem.
+            Construct the phase line associated
+            with the other group's differential
+            equation.
           </p>
 
           <p>
-            Compare your solution with the
-            function originally assigned to
-            that group. Investigate and resolve
+            Compare your result with their
+            original phase line and resolve
             any discrepancies.
           </p>
+
         </statement>
+
       </task>
 
-      <task workspace="0.75in">
+    </exercise>
+
+  </page>
+
+
+  <page>
+
+    <exercise xml:id="FO5-investigation-6-continued">
+
+      <title>Reverse-Engineering Phase Lines (Continued)</title>
+
+      <task workspace="1in">
+
         <title>Extend</title>
 
         <statement>
+
           <p>
-            Suppose that your constructed
-            differential equation remains
-            unchanged, but its initial
-            condition is replaced by
+            Construct a second polynomial
+            differential equation having
+            exactly the same phase line
+            as your first differential
+            equation.
+          </p>
+
+          <p>
+            Justify why the two phase lines
+            are identical.
+          </p>
+
+          <p>
+            Must the two differential
+            equations have the same
+            solution curves?
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1.25in">
+
+        <title>Investigate</title>
+
+        <statement>
+
+          <p>
+            Consider the following family
+            of differential equations,
+            where <m>n</m> is a positive
+            integer.
+          
+
+          <md>
+            <mrow>y'=(y-1)^n.</mrow>
+          </md>
+</p>
+          <p>
+            Distribute several different
+            values of <m>n</m> among
+            your group members.
+          </p>
+
+          <p>
+            Construct the corresponding
+            phase lines and compare the
+            classifications of the equilibrium
+            solution.
+          </p>
+
+          <p>
+            Repeat the investigation for
             <md>
-              <mrow>y(0)=b+1.</mrow>
+              <mrow>y'=-(y-1)^n.</mrow>
             </md>
           </p>
 
-          <p>
-            Without repeating the entire
-            solution process, determine how
-            this change affects <m>Y(s)</m>
-            and <m>y(t)</m>.
-          </p>
         </statement>
+
       </task>
 
-      <task workspace="0.75in">
-        <title>Reflect</title>
+      <task workspace="1.25in">
+
+        <title>Generalize</title>
 
         <statement>
+
           <p>
-            What relationships did your group
-            uncover among the forcing term,
-            the initial condition, the
-            transformed equation, and the
-            resulting solution?
+            Develop a conjecture concerning
+            the relationship between the
+            multiplicity of a root of a
+            polynomial <m>f(y)</m> and the
+            classification of the corresponding
+            equilibrium solution of
+            <m>y'=f(y)</m>.
           </p>
 
           <p>
-            How did constructing an initial
-            value problem require different
-            mathematical reasoning from
-            solving one?
-          </p>
+            Address the following questions
+            in your conjecture.
+          
+
+          <ul>
+
+            <li>
+              <p>
+                What happens to the sign
+                of <m>f(y)</m> at a root
+                of even multiplicity?
+              </p>
+            </li>
+
+            <li>
+              <p>
+                What happens to the sign
+                of <m>f(y)</m> at a root
+                of odd multiplicity?
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Is multiplicity alone sufficient
+                to distinguish an asymptotically
+                stable equilibrium from an
+                unstable equilibrium?
+              </p>
+            </li>
+
+          </ul>
+</p>
         </statement>
+
       </task>
 
     </exercise>
@@ -1226,11 +1661,12 @@
 
   <page>
 
-    <exercise xml:id="FO3-synthesis">
+    <exercise xml:id="FO5-synthesis">
 
       <title>Developing a Collective Understanding</title>
 
       <introduction>
+
         <p>
           Draw upon your group's work throughout
           the preceding investigations to
@@ -1244,99 +1680,115 @@
           simply describe computational
           procedures.
         </p>
+
       </introduction>
 
-      <task workspace="1in">
+      <task workspace="0.75in">
+
         <statement>
+
           <p>
-            What happens to a differential
-            equation when the Laplace transform
-            is applied to it?
+            Explain why autonomous differential
+            equations can be represented using
+            phase lines.
           </p>
 
           <p>
-            Explain why the resulting equation
-            may be easier to solve than the
-            original differential equation.
+            What properties of autonomous
+            differential equations make this
+            representation possible?
           </p>
+
         </statement>
+
       </task>
 
       <task workspace="0.75in">
+
         <statement>
-          <p>
-            What role does the initial condition
-            play when solving a differential
-            equation using the Laplace transform?
-          </p>
 
           <p>
-            How does this differ from its role
-            when using separation of variables?
+            Explain the relationship among
+            a zero of <m>f(y)</m>, an equilibrium
+            solution of <m>y'=f(y)</m>, and
+            a horizontal solution curve
+            in the corresponding slope field.
           </p>
+
         </statement>
+
       </task>
 
       <task workspace="1in">
+
         <statement>
+
           <p>
-            Consider a first-order, linear
-            differential equation with constant
-            coefficients.
+            Explain how the behavior of
+            <m>f(y)</m> near an equilibrium
+            value determines the classification
+            of the equilibrium solution.
           </p>
 
           <p>
-            Which portions of the Laplace
-            transform solution process depend
-            on the forcing term, and which
-            portions remain unchanged when
-            the forcing term changes?
+            Include the meanings of
+            asymptotically stable, unstable,
+            and semistable equilibria in
+            your explanation.
           </p>
+
         </statement>
+
       </task>
 
-      <task workspace="0.75in">
+      <task workspace="1in">
+
         <statement>
+
           <p>
-            Why does solving for <m>Y(s)</m>
-            not complete the solution of the
-            original initial value problem?
+            Develop a strategy for predicting
+            the qualitative behavior of
+            a solution to an autonomous
+            differential equation when
+            an initial condition is provided.
           </p>
 
           <p>
-            What mathematical considerations
-            are involved in recovering
-            <m>y(t)</m> from <m>Y(s)</m>?
+            Explain the role of equilibrium
+            solutions, signs of derivatives,
+            and uniqueness of solutions
+            in your strategy.
           </p>
+
         </statement>
+
       </task>
 
-      <task workspace="1.75in">
+      <task workspace="1.25in">
+
         <statement>
+
           <p>
-            Develop a mathematical representation
-            of the entire process of solving
-            an initial value problem using
-            the Laplace transform.
+            A student claims that two autonomous
+            differential equations having
+            identical phase lines must have
+            identical solutions.
           </p>
 
           <p>
-            Your representation should identify
-            the different mathematical objects
-            encountered during the process,
-            the operations connecting them,
-            and the roles of the initial
-            condition and forcing term.
+            Evaluate this claim and explain
+            what mathematical information
+            a phase line retains and what
+            information it omits.
           </p>
 
           <p>
-            Organize your representation as
-            a flowchart, diagram, or mathematical
-            explanation that could help another
-            student understand why the
-            technique works.
+            Support your response with an
+            example or counterexample.
           </p>
+
         </statement>
+
       </task>
 
     </exercise>
@@ -1344,3 +1796,4 @@
   </page>
 
 </worksheet>
+

@@ -1,0 +1,1583 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<worksheet xml:id="worksheet-SO4"
+           xmlns:xi="http://www.w3.org/2001/XInclude">
+
+  <title>SO4: Unit Step and Impulse Functions</title>
+
+  <objectives>
+    <ul>
+      <li>
+        <p>
+          I can use the Laplace transform to solve
+          differential equations involving unit
+          step or impulse functions.
+        </p>
+      </li>
+    </ul>
+  </objectives>
+
+  <introduction>
+
+    <p>
+      In SO2 and SO3, we developed techniques for
+      solving linear nonhomogeneous differential
+      equations.
+    </p>
+
+    <p>
+      However, the quantities influencing a system
+      do not necessarily behave in the same way
+      throughout time. A force may be applied
+      after a period of inactivity, removed after
+      a specified amount of time, or applied over
+      an extremely short interval of time.
+    </p>
+
+    <p>
+      How can we represent these changes
+      mathematically, and how can we determine
+      their effects on the solutions to
+      differential equations?
+    </p>
+
+    <p>
+      Throughout this worksheet, we will use
+      the notation
+      <md>
+        <mrow>Y(s)=\mathcal{L}\{y(t)\},</mrow>
+        <mrow>F(s)=\mathcal{L}\{f(t)\}.</mrow>
+      </md>
+    </p>
+
+  </introduction>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 1: MOTIVATION                    -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO4-investigation-1">
+
+      <title>When the Forcing Term Changes</title>
+
+      <introduction>
+
+        <p>
+          Consider the initial value problem
+          <md>
+            <mrow>y''+4y=f(t),</mrow>
+            <mrow>y(0)=0,\qquad y'(0)=0,</mrow>
+          </md>
+          where
+          <md>
+            <mrow>
+              f(t)=
+              \begin{cases}
+                0, &amp; 0\leq t\lt 2,\\
+                8, &amp; t\geq 2.
+              \end{cases}
+            </mrow>
+          </md>
+        </p>
+
+        <figure>
+          <image width="75%">
+            <xi:include href="img/so4-delayed-forcing.xml"/>
+          </image>
+        </figure>
+
+      </introduction>
+
+      <task workspace="0.75in">
+
+        <title>Interpret</title>
+
+        <statement>
+
+          <p>
+            Describe the behavior of the forcing
+            term before and after <m>t=2</m>.
+          </p>
+
+          <p>
+            Without solving the differential
+            equation, predict the behavior
+            of its solution on the interval
+            <m>0\leq t\lt 2</m>.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Investigate</title>
+
+        <statement>
+
+          <p>
+            Determine the solution to the
+            initial value problem on the
+            interval <m>0\leq t\lt 2</m>
+            using a previously developed
+            solution technique.
+          </p>
+
+          <p>
+            Determine the values that
+            <m>y(2)</m> and <m>y'(2)</m>
+            should have if both quantities
+            remain continuous.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Discuss</title>
+
+        <statement>
+
+          <p>
+            Explain how you could use the method
+            of undetermined coefficients to
+            determine the solution for
+            <m>t\geq 2</m>.
+          </p>
+
+          <p>
+            Why would this approach become
+            increasingly cumbersome if the
+            forcing term changed several
+            times?
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.5in">
+
+        <title>Motivate</title>
+
+        <statement>
+
+          <p>
+            What advantages might there be to
+            representing the entire forcing
+            term with a single mathematical
+            expression rather than treating
+            each interval separately?
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 2: UNIT STEP FUNCTIONS           -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO4-investigation-2">
+
+      <title>Representing Changes Using Unit Step Functions</title>
+
+      <introduction>
+
+        <p>
+          The unit step function, also called
+          the Heaviside function, is defined by
+          <md>
+            <mrow>
+              u(t-a)=
+              \begin{cases}
+                0, &amp; t\lt a,\\
+                1, &amp; t\geq a.
+              \end{cases}
+            </mrow>
+          </md>
+        </p>
+
+        <p>
+          The parameter <m>a</m> determines
+          when the function changes from
+          zero to one.
+        </p>
+
+        <figure>
+          <image width="75%">
+            <xi:include href="img/so4-unit-step.xml"/>
+          </image>
+        </figure>
+
+      </introduction>
+
+      <task workspace="0.75in">
+
+        <title>Investigate</title>
+
+        <statement>
+
+          <p>
+            Distribute the following functions
+            among your group members.
+            <md>
+              <mrow>
+                \text{A:}\qquad f(t)=3u(t-2),
+              </mrow>
+              <mrow>
+                \text{B:}\qquad f(t)=3-3u(t-2),
+              </mrow>
+              <mrow>
+                \text{C:}\qquad
+                f(t)=3u(t-2)-3u(t-5),
+              </mrow>
+              <mrow>
+                \text{D:}\qquad
+                f(t)=2+3u(t-2)-4u(t-5).
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Express your assigned function
+            as a piecewise-defined function
+            and describe its behavior to
+            your group members.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Connect</title>
+
+        <statement>
+
+          <p>
+            Match each function above to
+            its corresponding graph.
+          </p>
+
+          <figure>
+            <image width="95%">
+              <xi:include href="img/so4-step-comparison.xml"/>
+            </image>
+          </figure>
+
+          <p>
+            Explain how the coefficients of
+            the unit step functions determine
+            the changes in the values of
+            the functions.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Construct</title>
+
+        <statement>
+
+          <p>
+            Use unit step functions to
+            represent the function
+            <md>
+              <mrow>
+                f(t)=
+                \begin{cases}
+                  2, &amp; 0\leq t\lt 1,\\
+                  6, &amp; 1\leq t\lt 4,\\
+                  3, &amp; 4\leq t\lt 6,\\
+                  0, &amp; t\geq 6.
+                \end{cases}
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.5in">
+
+        <title>Generalize</title>
+
+        <statement>
+
+          <p>
+            Describe a general strategy for
+            representing a piecewise-constant
+            function using unit step functions.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 3: SHIFTING                     -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO4-investigation-3">
+
+      <title>Transforming Delayed Functions</title>
+
+      <task workspace="1in">
+
+        <title>Develop</title>
+
+        <statement>
+
+          <p>
+            Use the definition of the Laplace
+            transform to determine
+            <md>
+              <mrow>
+                \mathcal{L}\{u(t-a)\},
+              </mrow>
+            </md>
+            where <m>a\geq 0</m>.
+          </p>
+
+          <p>
+            Explain how the unit step function
+            affects the interval over which
+            the integral must be evaluated.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Compare</title>
+
+        <statement>
+
+          <p>
+            Consider the following functions.
+            <md>
+              <mrow>f(t)=t,</mrow>
+              <mrow>g(t)=u(t-2)(t-2),</mrow>
+              <mrow>h(t)=u(t-2)t.</mrow>
+            </md>
+          </p>
+
+          <figure>
+            <image width="95%">
+              <xi:include href="img/so4-delayed-functions.xml"/>
+            </image>
+          </figure>
+
+          <p>
+            Determine which graph corresponds
+            to each function.
+          </p>
+
+          <p>
+            Which function represents a
+            horizontal translation of
+            <m>f(t)</m> with zero values
+            before <m>t=2</m>?
+          </p>
+
+          <p>
+            Explain why multiplying a function
+            by <m>u(t-a)</m> is not necessarily
+            equivalent to delaying the function.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1.25in">
+
+        <title>Develop</title>
+
+        <statement>
+
+          <p>
+            Suppose that
+            <m>F(s)=\mathcal{L}\{f(t)\}</m>
+            and <m>a\geq 0</m>.
+          </p>
+
+          <p>
+            Begin with the integral
+            <md>
+              <mrow>
+                \mathcal{L}\{u(t-a)f(t-a)\}
+                =\int_a^\infty
+                e^{-st}f(t-a)\,dt.
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Use the substitution
+            <m>\tau=t-a</m> to establish
+            the second shifting theorem:
+            <md>
+              <mrow>
+                \mathcal{L}\{u(t-a)f(t-a)\}
+                =e^{-as}F(s).
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Apply</title>
+
+        <statement>
+
+          <p>
+            Distribute the following functions
+            among your group members and
+            determine their Laplace transforms.
+            <md>
+              <mrow>
+                \text{A:}\qquad
+                u(t-3)(t-3),
+              </mrow>
+              <mrow>
+                \text{B:}\qquad
+                u(t-3)t,
+              </mrow>
+              <mrow>
+                \text{C:}\qquad
+                u(t-3)e^{-2(t-3)},
+              </mrow>
+              <mrow>
+                \text{D:}\qquad
+                u(t-3)\sin(2(t-3)).
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Explain any additional algebraic
+            work required before applying
+            the second shifting theorem.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 4: DIFFERENTIAL EQUATIONS        -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO4-investigation-4">
+
+      <title>Solving Differential Equations with Step Forcing</title>
+
+      <introduction>
+
+        <p>
+          Recall the initial value problem
+          from Investigation 1.
+          <md>
+            <mrow>y''+4y=f(t),</mrow>
+            <mrow>y(0)=0,\qquad y'(0)=0,</mrow>
+          </md>
+          where
+          <md>
+            <mrow>
+              f(t)=
+              \begin{cases}
+                0, &amp; 0\leq t\lt 2,\\
+                8, &amp; t\geq 2.
+              \end{cases}
+            </mrow>
+          </md>
+        </p>
+
+      </introduction>
+
+      <task workspace="0.75in">
+
+        <title>Represent</title>
+
+        <statement>
+
+          <p>
+            Express the forcing term using
+            a unit step function and
+            determine its Laplace transform.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Transform</title>
+
+        <statement>
+
+          <p>
+            Apply the Laplace transform to
+            the differential equation and
+            solve the resulting algebraic
+            equation for <m>Y(s)</m>.
+          </p>
+
+          <p>
+            Express your result in the form
+            <md>
+              <mrow>Y(s)=e^{-2s}G(s).</mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1.25in">
+
+        <title>Invert</title>
+
+        <statement>
+
+          <p>
+            Use partial fraction decomposition
+            to determine
+            <md>
+              <mrow>
+                g(t)=\mathcal{L}^{-1}\{G(s)\}.
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Apply the second shifting theorem
+            to determine the solution
+            <m>y(t)</m>.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Interpret</title>
+
+        <statement>
+
+          <p>
+            Express your solution as a
+            piecewise-defined function.
+          </p>
+
+          <p>
+            Compare the behavior of
+            <m>y(t)</m> before and after
+            <m>t=2</m>.
+          </p>
+
+          <p>
+            Determine whether <m>y(t)</m>
+            and <m>y'(t)</m> are continuous
+            at <m>t=2</m>.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Extend</title>
+
+        <statement>
+
+          <p>
+            Suppose that the forcing term
+            is removed at <m>t=4</m>,
+            so that
+            <md>
+              <mrow>
+                f(t)=8u(t-2)-8u(t-4).
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Use your previous computations
+            to determine the solution to
+            this modified initial value
+            problem.
+          </p>
+
+          <p>
+            Explain why it is unnecessary
+            to repeat the entire solution
+            process.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 5: FROM PULSES TO IMPULSES       -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO4-investigation-5">
+
+      <title>From Sustained Forcing to Instantaneous Forcing</title>
+
+      <introduction>
+
+        <p>
+          Suppose that a forcing term acts
+          over a short interval of time.
+        </p>
+
+        <p>
+          Consider the family of functions
+          <md>
+            <mrow>
+              p_h(t)=
+              \frac{1}{h}
+              \left[u(t-2)-u(t-2-h)\right],
+            </mrow>
+          </md>
+          where <m>h\gt 0</m>.
+        </p>
+
+        <figure>
+          <image width="95%">
+            <xi:include href="img/so4-pulse-family.xml"/>
+          </image>
+        </figure>
+
+      </introduction>
+
+      <task workspace="0.75in">
+
+        <title>Investigate</title>
+
+        <statement>
+
+          <p>
+            Complete the following table
+            describing the behavior of
+            <m>p_h(t)</m>.
+          </p>
+
+          <tabular>
+
+            <row header="yes" bottom="minor">
+              <cell><m>h</m></cell>
+              <cell>Pulse height</cell>
+              <cell>Pulse width</cell>
+              <cell>Area</cell>
+            </row>
+
+            <row>
+              <cell><m>1</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>0.5</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>0.25</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>0.1</m></cell>
+              <cell/>
+              <cell/>
+              <cell/>
+            </row>
+
+          </tabular>
+
+          <p>
+            Describe what changes and what
+            remains unchanged as <m>h</m>
+            approaches zero.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Transform</title>
+
+        <statement>
+
+          <p>
+            Use your knowledge of unit step
+            functions to establish that
+            <md>
+              <mrow>
+                \mathcal{L}\{p_h(t)\}
+                =e^{-2s}
+                \frac{1-e^{-hs}}{hs}.
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Evaluate
+            <md>
+              <mrow>
+                \lim_{h\to 0^+}
+                \mathcal{L}\{p_h(t)\}.
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.5in">
+
+        <title>Formalize</title>
+
+        <statement>
+
+          <p>
+            The limiting behavior of these
+            pulses is modeled using the
+            Dirac delta, denoted by
+            <m>\delta(t-2)</m>.
+          </p>
+
+          <p>
+            The Dirac delta is not an ordinary
+            function. It is a generalized
+            function that represents an
+            instantaneous unit impulse.
+          </p>
+
+          <p>
+            More generally, for <m>a\gt 0</m>,
+            <md>
+              <mrow>
+                \mathcal{L}\{\delta(t-a)\}
+                =e^{-as}.
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Explain how this transform
+            relationship is motivated
+            by the preceding investigation.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.5in">
+
+        <title>Interpret</title>
+
+        <statement>
+
+          <p>
+            Explain the distinction between
+            the forcing terms
+            <md>
+              <mrow>5u(t-2)</mrow>
+              <mrow>\text{and}</mrow>
+              <mrow>5\delta(t-2).</mrow>
+            </md>
+          </p>
+
+          <p>
+            What does the coefficient
+            <m>5</m> represent in each case?
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 6: IMPULSE FORCING               -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO4-investigation-6">
+
+      <title>Solving Differential Equations with Impulse Forcing</title>
+
+      <introduction>
+
+        <p>
+          Consider the initial value problem
+          <md>
+            <mrow>y''+4y=8\delta(t-2),</mrow>
+            <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
+          </md>
+        </p>
+
+      </introduction>
+
+      <task workspace="0.75in">
+
+        <title>Predict</title>
+
+        <statement>
+
+          <p>
+            Describe when the forcing term
+            acts on the system.
+          </p>
+
+          <p>
+            Predict whether the solution
+            must return to zero immediately
+            after the impulse has acted.
+            Explain your reasoning.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Transform</title>
+
+        <statement>
+
+          <p>
+            Apply the Laplace transform to
+            the differential equation and
+            solve for <m>Y(s)</m>.
+          </p>
+
+          <p>
+            Identify the factor associated
+            with the timing of the impulse.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Invert</title>
+
+        <statement>
+
+          <p>
+            Use the second shifting theorem
+            to determine <m>y(t)</m>.
+          </p>
+
+          <p>
+            Express the solution as a
+            piecewise-defined function.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Investigate</title>
+
+        <statement>
+
+          <p>
+            Determine the one-sided limits
+            <md>
+              <mrow>
+                \lim_{t\to 2^-}y(t),
+                \qquad
+                \lim_{t\to 2^+}y(t),
+              </mrow>
+              <mrow>
+                \lim_{t\to 2^-}y'(t),
+                \qquad
+                \lim_{t\to 2^+}y'(t).
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Which quantity remains continuous
+            at <m>t=2</m>?
+          </p>
+
+          <p>
+            Which quantity experiences an
+            instantaneous change?
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Compare</title>
+
+        <statement>
+
+          <p>
+            Compare your solution with the
+            solution obtained in Investigation 4
+            for the forcing term <m>8u(t-2)</m>.
+          </p>
+
+          <figure>
+            <image width="95%">
+              <xi:include href="img/so4-response-comparison.xml"/>
+            </image>
+          </figure>
+
+          <p>
+            Match each graph to its
+            corresponding initial value problem.
+          </p>
+
+          <p>
+            Explain how the graphical
+            representations reflect the
+            different types of forcing.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 7: SYNTHESIS                    -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO4-synthesis">
+
+      <title>Connecting Forcing Terms and Their Effects</title>
+
+      <task workspace="0.75in">
+
+        <title>Synthesize</title>
+
+        <statement>
+
+          <p>
+            Complete the following table.
+          </p>
+
+          <tabular>
+
+            <row header="yes" bottom="minor">
+              <cell>Forcing term</cell>
+              <cell>Description</cell>
+              <cell>Laplace transform</cell>
+            </row>
+
+            <row>
+              <cell><m>Ku(t-a)</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>
+                <m>K[u(t-a)-u(t-b)]</m>
+              </cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>K\delta(t-a)</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>u(t-a)f(t-a)</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+          </tabular>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Evaluate</title>
+
+        <statement>
+
+          <p>
+            A student claims that whenever
+            a forcing term changes
+            discontinuously, the solution
+            to the differential equation
+            must also change discontinuously.
+          </p>
+
+          <p>
+            Evaluate this claim using
+            evidence from Investigations 4
+            and 6.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Connect</title>
+
+        <statement>
+
+          <p>
+            Explain the role of the factor
+            <m>e^{-as}</m> in the Laplace
+            transforms of both delayed
+            functions and impulse functions.
+          </p>
+
+          <p>
+            Why does the presence of this
+            factor not necessarily indicate
+            that the original expression
+            represents an impulse?
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Reflect</title>
+
+        <statement>
+
+          <p>
+            Return to the motivating question
+            from SO3 concerning the value
+            of developing another solution
+            technique.
+          </p>
+
+          <p>
+            Explain why the Laplace transform
+            is particularly useful when
+            solving differential equations
+            whose forcing terms change
+            abruptly or act instantaneously.
+          </p>
+
+          <p>
+            Support your explanation with
+            mathematical evidence from
+            this worksheet.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- ADDITIONAL PRACTICE: REPRESENTATION            -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO4-practice-representation">
+
+      <title>Additional Practice: Representing Forcing Terms</title>
+
+      <task workspace="1in">
+
+        <statement>
+
+          <p>
+            Express the following function
+            using unit step functions.
+            <md>
+              <mrow>
+                f(t)=
+                \begin{cases}
+                  0, &amp; 0\leq t\lt 2,\\
+                  5, &amp; 2\leq t\lt 4,\\
+                  -2, &amp; 4\leq t\lt 6,\\
+                  0, &amp; t\geq 6.
+                \end{cases}
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <statement>
+
+          <p>
+            Express the following function
+            using unit step functions.
+            <md>
+              <mrow>
+                f(t)=
+                \begin{cases}
+                  t, &amp; 0\leq t\lt 3,\\
+                  3, &amp; t\geq 3.
+                \end{cases}
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Determine its Laplace transform.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <statement>
+
+          <p>
+            Express the following function
+            as a piecewise-defined function.
+            <md>
+              <mrow>
+                f(t)=2+4u(t-1)-3u(t-4).
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Determine its Laplace transform.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <statement>
+
+          <p>
+            A forcing term initially has
+            magnitude zero. At <m>t=2</m>,
+            it increases to magnitude
+            four. At <m>t=5</m>, it begins
+            decreasing at a constant rate
+            of one unit per unit of time.
+            At <m>t=9</m>, it reaches zero
+            and remains there.
+          </p>
+
+          <p>
+            Construct an expression for
+            this forcing term using unit
+            step functions.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- ADDITIONAL PRACTICE: TRANSFORMS                -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO4-practice-transforms">
+
+      <title>Additional Practice: Laplace and Inverse Laplace Transforms</title>
+
+      <task workspace="0.75in">
+
+        <statement>
+
+          <p>
+            Determine
+            <md>
+              <mrow>
+                \mathcal{L}\{u(t-2)t^2\}.
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <statement>
+
+          <p>
+            Determine
+            <md>
+              <mrow>
+                \mathcal{L}
+                \{u(t-3)e^{-2(t-3)}\}.
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <statement>
+
+          <p>
+            Determine
+            <md>
+              <mrow>
+                \mathcal{L}
+                \{4\delta(t-1)-2\delta(t-4)\}.
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <statement>
+
+          <p>
+            Determine
+            <md>
+              <mrow>
+                \mathcal{L}^{-1}
+                \left\{\frac{e^{-3s}}{s^2+4}\right\}.
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <statement>
+
+          <p>
+            Determine
+            <md>
+              <mrow>
+                \mathcal{L}^{-1}
+                \left\{
+                  \frac{e^{-2s}}{(s+1)(s+2)}
+                \right\}.
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- ADDITIONAL PRACTICE: STEP FORCING              -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO4-practice-step">
+
+      <title>Additional Practice: Differential Equations with Step Forcing</title>
+
+      <introduction>
+
+        <p>
+          Solve each initial value problem
+          using the Laplace transform.
+        </p>
+
+      </introduction>
+
+      <task workspace="1.25in">
+
+        <statement>
+
+          <p>
+            <md>
+              <mrow>y'+2y=6u(t-3),</mrow>
+              <mrow>y(0)=0.</mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1.25in">
+
+        <statement>
+
+          <p>
+            <md>
+              <mrow>y''+9y=18u(t-1),</mrow>
+              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1.5in">
+
+        <statement>
+
+          <p>
+            <md>
+              <mrow>
+                y''+3y'+2y=6u(t-2),
+              </mrow>
+              <mrow>y(0)=1,\qquad y'(0)=0.</mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1.5in">
+
+        <statement>
+
+          <p>
+            <md>
+              <mrow>
+                y''+4y=8[u(t-1)-u(t-3)],
+              </mrow>
+              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- ADDITIONAL PRACTICE: IMPULSE FORCING           -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO4-practice-impulse">
+
+      <title>Additional Practice: Differential Equations with Impulse Forcing</title>
+
+      <introduction>
+
+        <p>
+          Solve each initial value problem
+          using the Laplace transform.
+        </p>
+
+      </introduction>
+
+      <task workspace="1.25in">
+
+        <statement>
+
+          <p>
+            <md>
+              <mrow>y'+3y=6\delta(t-2),</mrow>
+              <mrow>y(0)=0.</mrow>
+            </md>
+          </p>
+
+          <p>
+            Determine the change in
+            <m>y(t)</m> at <m>t=2</m>.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1.25in">
+
+        <statement>
+
+          <p>
+            <md>
+              <mrow>y''+9y=6\delta(t-1),</mrow>
+              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
+            </md>
+          </p>
+
+          <p>
+            Determine the change in
+            <m>y'(t)</m> at <m>t=1</m>.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1.5in">
+
+        <statement>
+
+          <p>
+            <md>
+              <mrow>
+                y''+3y'+2y=4\delta(t-2),
+              </mrow>
+              <mrow>y(0)=1,\qquad y'(0)=0.</mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1.5in">
+
+        <statement>
+
+          <p>
+            <md>
+              <mrow>
+                y''+4y=
+                8\delta(t-1)-8\delta(t-3),
+              </mrow>
+              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
+            </md>
+          </p>
+
+          <p>
+            Describe the effects of the two
+            impulses on the behavior of
+            the solution.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+</worksheet>

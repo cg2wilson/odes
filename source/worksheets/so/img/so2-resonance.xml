@@ -1,0 +1,75 @@
+
+<prefigure xmlns="https://prefigure.org"
+           label="so2-resonance">
+
+  <diagram dimensions="(500,420)" margins="10">
+
+    <definition>f(t)=8*cos(2*t)</definition>
+    <definition>g(t)=2*t*sin(2*t)</definition>
+
+
+    <!-- Forcing function -->
+
+    <coordinates bbox="(-0.5,-10,12.5,10)"
+                 destination="(30,235,470,390)">
+
+      <grid at="forcing-grid"/>
+
+      <axes at="forcing-axes"
+            xlabel="t"
+            ylabel="f"/>
+
+      <graph at="forcing-function"
+             function="f"
+             domain="(0,12)"
+             stroke="black"
+             thickness="2"/>
+
+    </coordinates>
+
+    <label anchor="(250,405)"
+           alignment="center">
+      Forcing function
+    </label>
+
+
+    <!-- Particular solution -->
+
+    <coordinates bbox="(-0.5,-26,12.5,26)"
+                 destination="(30,25,470,180)">
+
+      <grid at="solution-grid"/>
+
+      <axes at="solution-axes"
+            xlabel="t"
+            ylabel="y"/>
+
+      <graph at="particular-solution"
+             function="g"
+             domain="(0,12)"
+             stroke="black"
+             thickness="2"/>
+
+    </coordinates>
+
+    <label anchor="(250,195)"
+           alignment="center">
+      Particular solution
+    </label>
+
+
+    <annotations text="Comparison of a forcing function and a particular solution">
+
+      <annotation ref="forcing-function"
+                  text="An oscillating forcing function with constant amplitude and values between negative eight and positive eight."
+                  sonify="yes"/>
+
+      <annotation ref="particular-solution"
+                  text="An oscillating particular solution whose amplitude increases as time increases. Its oscillations have the same period as the forcing function."
+                  sonify="yes"/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

@@ -1,0 +1,68 @@
+
+<prefigure xmlns="https://prefigure.org"
+           label="so3-response-decomposition">
+
+  <diagram dimensions="(500,320)" margins="10">
+
+    <definition>f(t)=2*exp(-t)-exp(-2*t)</definition>
+
+    <definition>g(t)=3-6*exp(-t)+3*exp(-2*t)</definition>
+
+    <definition>h(t)=3-4*exp(-t)+2*exp(-2*t)</definition>
+
+    <coordinates bbox="(-0.5,-0.4,6.5,3.5)">
+
+      <grid at="grid"/>
+
+      <axes at="axes"
+            xlabel="t"
+            ylabel="y"/>
+
+      <graph at="graph1"
+             function="f"
+             domain="(0,6)"
+             stroke="blue"
+             thickness="2"/>
+
+      <graph at="graph2"
+             function="g"
+             domain="(0,6)"
+             stroke="orange"
+             thickness="2"/>
+
+      <graph at="graph3"
+             function="h"
+             domain="(0,6)"
+             stroke="green"
+             thickness="2"/>
+
+      <label anchor="(1.7,0.65)">
+        Graph 1
+      </label>
+
+      <label anchor="(1.7,1.55)">
+        Graph 2
+      </label>
+
+      <label anchor="(1.4,2.55)">
+        Graph 3
+      </label>
+
+    </coordinates>
+
+    <annotations text="Three solutions to second-order initial value problems">
+
+      <annotation ref="graph1"
+                  text="Graph 1 begins at one with a horizontal tangent and decreases toward zero."/>
+
+      <annotation ref="graph2"
+                  text="Graph 2 begins at zero with a horizontal tangent and increases toward three."/>
+
+      <annotation ref="graph3"
+                  text="Graph 3 begins at one with a horizontal tangent and increases toward three."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

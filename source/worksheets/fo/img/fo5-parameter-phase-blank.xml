@@ -1,0 +1,50 @@
+
+<prefigure xmlns="https://prefigure.org"
+           label="FO5-parameter-phase-blank">
+
+  <diagram dimensions="(500,300)" margins="10">
+
+    <coordinates bbox="(-3,-2.5,3,2.8)">
+
+      <group at="phase-lines">
+
+        <repeat parameter="j=-2..2">
+
+          <line p1="(j,-2.2)"
+                p2="(j,2.2)"
+                thickness="1"/>
+
+          <label anchor="(j,2.55)"
+                 alignment="center">
+            <m>\mu=${j}</m>
+          </label>
+
+          <repeat parameter="k=-2..2">
+
+            <line p1="(j-0.04,k)"
+                  p2="(j+0.04,k)"
+                  thickness="1"/>
+
+            <label anchor="(j-0.08,k)"
+                   alignment="west">
+              <m>${k}</m>
+            </label>
+
+          </repeat>
+
+        </repeat>
+
+      </group>
+
+    </coordinates>
+
+    <annotations text="Five blank phase lines for different parameter values">
+
+      <annotation ref="phase-lines"
+                  text="Five parallel vertical number lines corresponding, from left to right, to mu equals negative two, negative one, zero, one, and two. Each number line has integer tick marks from negative two to two. No equilibrium points or directional arrows are marked."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

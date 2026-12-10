@@ -1,0 +1,87 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so6-damping">
+
+  <diagram dimensions="(600,210)" margins="10">
+
+    <definition>
+      f(t)=(4*exp(-t)-exp(-4*t))/3
+    </definition>
+
+    <definition>
+      g(t)=exp(-t)*(cos(sqrt(3)*t)+sin(sqrt(3)*t)/sqrt(3))
+    </definition>
+
+    <definition>
+      h(t)=(1+2*t)*exp(-2*t)
+    </definition>
+
+    <coordinates bbox="(-0.5,-0.4,6.5,1.3)"
+                 destination="(10,10,185,175)">
+
+      <grid/>
+      <axes xlabel="t" ylabel="x"/>
+
+      <graph at="graph1"
+             function="f"
+             domain="(0,6)"
+             stroke="black"
+             thickness="2"/>
+
+    </coordinates>
+
+    <label anchor="(97,195)">
+      Graph 1
+    </label>
+
+    <coordinates bbox="(-0.5,-0.4,6.5,1.3)"
+                 destination="(210,10,385,175)">
+
+      <grid/>
+      <axes xlabel="t" ylabel="x"/>
+
+      <graph at="graph2"
+             function="g"
+             domain="(0,6)"
+             stroke="black"
+             thickness="2"/>
+
+    </coordinates>
+
+    <label anchor="(297,195)">
+      Graph 2
+    </label>
+
+    <coordinates bbox="(-0.5,-0.4,6.5,1.3)"
+                 destination="(410,10,585,175)">
+
+      <grid/>
+      <axes xlabel="t" ylabel="x"/>
+
+      <graph at="graph3"
+             function="h"
+             domain="(0,6)"
+             stroke="black"
+             thickness="2"/>
+
+    </coordinates>
+
+    <label anchor="(497,195)">
+      Graph 3
+    </label>
+
+    <annotations text="Three displacement functions with different damping coefficients">
+
+      <annotation ref="graph1"
+                  text="Graph one begins at displacement one with zero initial velocity and gradually decreases toward zero without crossing the horizontal axis."/>
+
+      <annotation ref="graph2"
+                  text="Graph two begins at displacement one with zero initial velocity and oscillates about zero with decreasing amplitude."/>
+
+      <annotation ref="graph3"
+                  text="Graph three begins at displacement one with zero initial velocity and approaches zero more rapidly than graph one, without crossing the horizontal axis."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

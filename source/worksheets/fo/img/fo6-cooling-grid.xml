@@ -1,0 +1,49 @@
+
+<prefigure xmlns="https://prefigure.org"
+           label="FO6-cooling-grid">
+
+  <diagram dimensions="(450,300)" margins="10">
+
+    <coordinates bbox="(-5,-10,65,105)">
+
+      <grid at="grid"
+            spacings="(10,10)"/>
+
+      <axes at="axes"
+            xlabel="t"
+            ylabel="T"/>
+
+      <point at="initial-temperature"
+             p="(0,90)"
+             size="4"
+             fill="black"
+             alignment="east">
+        <m>(0,90)</m>
+      </point>
+
+      <point at="measured-temperature"
+             p="(10,55)"
+             size="4"
+             fill="black"
+             alignment="ne">
+        <m>(10,55)</m>
+      </point>
+
+    </coordinates>
+
+    <annotations text="Coordinate plane for the temperature model">
+
+      <annotation ref="axes"
+                  text="The horizontal axis represents time in minutes. The vertical axis represents temperature in degrees Celsius."/>
+
+      <annotation ref="initial-temperature"
+                  text="Initial temperature of ninety degrees Celsius."/>
+
+      <annotation ref="measured-temperature"
+                  text="Temperature of fifty-five degrees Celsius after ten minutes."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

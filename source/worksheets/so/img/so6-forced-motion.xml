@@ -1,0 +1,72 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so6-forced-motion">
+
+  <diagram dimensions="(500,280)" margins="10">
+
+    <definition>
+      f(t)=-5*exp(-t)+4*exp(-2*t)
+    </definition>
+
+    <definition>
+      g(t)=cos(t)+3*sin(t)
+    </definition>
+
+    <definition>
+      h(t)=f(t)+g(t)
+    </definition>
+
+    <coordinates bbox="(-0.5,-4,12.5,4)">
+
+      <grid/>
+      <axes xlabel="t" ylabel="x"/>
+
+      <graph at="transient"
+             function="f"
+             domain="(0,12)"
+             stroke="orange"
+             thickness="2"
+             dash="3 4"/>
+
+      <graph at="steady-state"
+             function="g"
+             domain="(0,12)"
+             stroke="green"
+             thickness="2"
+             dash="7 4"/>
+
+      <graph at="total-response"
+             function="h"
+             domain="(0,12)"
+             stroke="blue"
+             thickness="2"/>
+
+      <label anchor="(2.2,3.6)">
+        Total response
+      </label>
+
+      <label anchor="(9.2,3.6)">
+        Steady-state response
+      </label>
+
+      <label anchor="(4.5,-0.8)">
+        Transient response
+      </label>
+
+    </coordinates>
+
+    <annotations text="Decomposition of a forced mass-spring response">
+
+      <annotation ref="transient"
+                  text="The transient response approaches zero as time increases."/>
+
+      <annotation ref="steady-state"
+                  text="The steady-state response oscillates with constant amplitude and period."/>
+
+      <annotation ref="total-response"
+                  text="The total response begins at zero and approaches the steady-state response as the transient response decays."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

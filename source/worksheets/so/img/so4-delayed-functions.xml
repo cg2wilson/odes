@@ -1,0 +1,73 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so4-delayed-functions">
+
+  <diagram dimensions="(600,230)" margins="10">
+
+    <definition>f(t)=t</definition>
+    <definition>g(t)=t-2</definition>
+
+    <coordinates bbox="(-0.5,-0.5,6.5,6.5)"
+                 destination="(10,10,180,190)">
+
+      <grid/>
+      <axes xlabel="t" ylabel="y"/>
+
+      <line p1="(0,0)" p2="(2,0)"
+            stroke="black" thickness="3"/>
+
+      <graph function="f"
+             domain="(2,6)"
+             stroke="black"
+             thickness="3"/>
+
+      <point p="(2,0)" fill="white" stroke="black"/>
+      <point p="(2,2)" fill="black"/>
+
+    </coordinates>
+
+    <label anchor="(95,210)">
+      Graph 1
+    </label>
+
+
+    <coordinates bbox="(-0.5,-0.5,6.5,6.5)"
+                 destination="(210,10,380,190)">
+
+      <grid/>
+      <axes xlabel="t" ylabel="y"/>
+
+      <graph function="f"
+             domain="(0,6)"
+             stroke="black"
+             thickness="3"/>
+
+    </coordinates>
+
+    <label anchor="(295,210)">
+      Graph 2
+    </label>
+
+
+    <coordinates bbox="(-0.5,-0.5,6.5,6.5)"
+                 destination="(410,10,580,190)">
+
+      <grid/>
+      <axes xlabel="t" ylabel="y"/>
+
+      <line p1="(0,0)" p2="(2,0)"
+            stroke="black" thickness="3"/>
+
+      <graph function="g"
+             domain="(2,6)"
+             stroke="black"
+             thickness="3"/>
+
+    </coordinates>
+
+    <label anchor="(495,210)">
+      Graph 3
+    </label>
+
+  </diagram>
+
+</prefigure>

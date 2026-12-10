@@ -1,0 +1,44 @@
+
+<prefigure xmlns="https://prefigure.org"
+           label="FO5-logistic-phase-blank">
+
+  <diagram dimensions="(100,400)" margins="10">
+
+    <coordinates bbox="(-1,-2,1,6)">
+
+      <line at="phase-line"
+            p1="(0,-2)"
+            p2="(0,6)"
+            stroke="black"
+            thickness="1"/>
+
+      <repeat parameter="k=-1..5">
+
+        <line p1="(-0.08,k)"
+              p2="(0.08,k)"
+              stroke="black"
+              thickness="1"/>
+
+        <label anchor="(-0.15,k)"
+               alignment="west">
+          <m>${k}</m>
+        </label>
+
+      </repeat>
+
+      <label anchor="(0,5.8)" alignment="east">
+        <m>y</m>
+      </label>
+
+    </coordinates>
+
+    <annotations text="Blank vertical phase line">
+
+      <annotation ref="phase-line"
+                  text="Vertical number line extending from negative two to six, with integer tick marks. No equilibrium points or directional arrows are marked."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

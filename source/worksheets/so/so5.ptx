@@ -1,0 +1,1599 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<worksheet xml:id="worksheet-SO5"
+           xmlns:xi="http://www.w3.org/2001/XInclude">
+
+  <title>SO5: Convolution</title>
+
+  <objectives>
+    <ul>
+      <li>
+        <p>
+          I can use the Laplace transform to compute
+          the convolution of two functions.
+        </p>
+      </li>
+    </ul>
+  </objectives>
+
+  <introduction>
+
+    <p>
+      Throughout mathematics, we have encountered
+      several operations that allow us to combine
+      two functions to produce a new function.
+      These operations include addition,
+      multiplication, and composition.
+    </p>
+
+    <p>
+      In this worksheet, we will investigate
+      another operation, called convolution.
+      Unlike ordinary multiplication, convolution
+      incorporates information about the values
+      of functions over an interval.
+    </p>
+
+    <p>
+      Our goal is to understand how convolution
+      combines functions, what properties this
+      operation possesses, and how the Laplace
+      transform allows us to compute convolutions.
+    </p>
+
+    <p>
+      Throughout this worksheet, assume that
+      the functions under consideration are
+      zero for negative values of their inputs.
+    </p>
+
+  </introduction>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 1: MOTIVATION                    -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO5-investigation-1">
+
+      <title>Combining Functions</title>
+
+      <introduction>
+
+        <p>
+          Suppose that two functions are given by
+          <md>
+            <mrow>f(t)=t,\qquad g(t)=2t.</mrow>
+          </md>
+        </p>
+
+      </introduction>
+
+      <task workspace="0.75in">
+
+        <title>Recall</title>
+
+        <statement>
+
+          <p>
+            Determine expressions for each of
+            the following combinations of
+            the functions.
+            <md>
+              <mrow>(f+g)(t),</mrow>
+              <mrow>(fg)(t),</mrow>
+              <mrow>(f\circ g)(t).</mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Investigate</title>
+
+        <statement>
+
+          <p>
+            Suppose that you want to determine
+            the value of each of these new
+            functions at <m>t=3</m>.
+          </p>
+
+          <p>
+            What information about the original
+            functions do you need in each case?
+          </p>
+
+          <p>
+            Do any of these operations require
+            knowledge of the values of either
+            function throughout an entire interval?
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Consider</title>
+
+        <statement>
+
+          <p>
+            Suppose that a quantity is being
+            introduced into a system over time.
+            The rate at which the quantity is
+            introduced is described by
+            <m>f(t)</m>.
+          </p>
+
+          <p>
+            The contribution of each unit of
+            that quantity changes according
+            to how much time has passed since
+            it was introduced. This behavior
+            is described by <m>g(t)</m>.
+          </p>
+
+          <p>
+            At a particular time, would it be
+            sufficient to know only the current
+            values of <m>f</m> and <m>g</m>
+            to determine the total contribution?
+            Explain your reasoning.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Motivate</title>
+
+        <statement>
+
+          <p>
+            Describe how an operation involving
+            both multiplication and integration
+            might allow us to combine information
+            from the two functions throughout
+            an interval of time.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 2: DEVELOPING CONVOLUTION        -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO5-investigation-2">
+
+      <title>Understanding the Convolution Integral</title>
+
+      <introduction>
+
+        <p>
+          Suppose that a quantity is introduced
+          into a system at a rate described
+          by <m>f</m>.
+        </p>
+
+        <p>
+          Suppose also that the contribution
+          of each unit of this quantity is
+          described by <m>g</m>, where the
+          input of <m>g</m> represents the
+          amount of time that has elapsed
+          since the quantity was introduced.
+        </p>
+
+        <p>
+          We want to determine the total
+          contribution at time <m>t</m>.
+          Let <m>\tau</m> represent a time
+          at which some of the quantity
+          was introduced.
+        </p>
+
+        <figure>
+          <image width="85%">
+            <xi:include href="img/so5-elapsed-time.xml"/>
+          </image>
+        </figure>
+
+      </introduction>
+
+      <task workspace="0.75in">
+
+        <title>Interpret</title>
+
+        <statement>
+
+          <p>
+            Suppose that <m>t=5</m>.
+            Complete the following table.
+          </p>
+
+          <tabular>
+
+            <row header="yes" bottom="minor">
+              <cell>Time introduced</cell>
+              <cell>Elapsed time</cell>
+              <cell>Contribution per unit</cell>
+            </row>
+
+            <row>
+              <cell><m>\tau=0</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>\tau=1</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>\tau=3</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>\tau=5</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+          </tabular>
+
+          <p>
+            Explain why the contribution per
+            unit of quantity introduced at
+            time <m>\tau</m> is given by
+            <m>g(t-\tau)</m> rather than
+            <m>g(\tau)</m>.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Develop</title>
+
+        <statement>
+
+          <p>
+            Over a sufficiently short interval
+            of length <m>\Delta\tau</m>
+            beginning at time <m>\tau</m>,
+            the amount of quantity introduced
+            is approximately
+            <m>f(\tau)\Delta\tau</m>.
+          </p>
+
+          <p>
+            Explain why the contribution
+            at time <m>t</m> from this
+            quantity is approximately
+            <md>
+              <mrow>
+                f(\tau)g(t-\tau)\Delta\tau.
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Describe how we could accumulate
+            these contributions over all
+            introduction times between
+            zero and <m>t</m>.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Formalize</title>
+
+        <statement>
+
+          <p>
+            The convolution of two functions
+            <m>f</m> and <m>g</m> is defined by
+            <md>
+              <mrow>
+                (f*g)(t)=
+                \int_0^t f(\tau)g(t-\tau)\,d\tau.
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Explain the role of each of
+            the following components of
+            the convolution integral.
+          </p>
+
+          <p>
+            <ul>
+              <li>
+                <p>
+                  The variable <m>t</m>.
+                </p>
+              </li>
+              <li>
+                <p>
+                  The variable <m>\tau</m>.
+                </p>
+              </li>
+              <li>
+                <p>
+                  The expression <m>t-\tau</m>.
+                </p>
+              </li>
+              <li>
+                <p>
+                  The bounds of integration.
+                </p>
+              </li>
+            </ul>
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 3: GRAPHICAL CONVOLUTION         -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO5-investigation-3">
+
+      <title>Convolution as an Area of Overlap</title>
+
+      <introduction>
+
+        <p>
+          Consider the functions
+          <md>
+            <mrow>
+              f(t)=
+              \begin{cases}
+                1, &amp; 0\leq t\lt 2,\\
+                0, &amp; \text{otherwise},
+              \end{cases}
+            </mrow>
+            <mrow>
+              g(t)=
+              \begin{cases}
+                1, &amp; 0\leq t\lt 3,\\
+                0, &amp; \text{otherwise}.
+              \end{cases}
+            </mrow>
+          </md>
+        </p>
+
+        <figure>
+          <image width="90%">
+            <xi:include href="img/so5-pulse-functions.xml"/>
+          </image>
+        </figure>
+
+        <p>
+          We will investigate the convolution
+          of these functions without directly
+          evaluating an integral.
+        </p>
+
+      </introduction>
+
+      <task workspace="0.5in">
+
+        <title>Analyze</title>
+
+        <statement>
+
+          <p>
+            For a fixed value of <m>t</m>,
+            determine the interval of
+            <m>\tau</m>-values for which
+            <m>g(t-\tau)=1</m>.
+          </p>
+
+          <p>
+            Explain why the interval
+            depends on <m>t</m>.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.5in">
+
+        <title>Interpret</title>
+
+        <statement>
+
+          <p>
+            The following diagrams illustrate
+            the functions <m>f(\tau)</m> and
+            <m>g(t-\tau)</m> for several
+            fixed values of <m>t</m>.
+          </p>
+
+          <figure>
+            <image width="95%">
+              <xi:include href="img/so5-pulse-overlap.xml"/>
+            </image>
+          </figure>
+
+          <p>
+            Explain why the product
+            <m>f(\tau)g(t-\tau)</m> is
+            nonzero only where the two
+            rectangular pulses overlap.
+          </p>
+
+          <p>
+            Explain why the convolution
+            can be interpreted as the
+            length of the overlapping
+            interval in this example.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.5in">
+
+        <title>Investigate</title>
+
+        <statement>
+
+          <p>
+            Distribute the values of <m>t</m>
+            in the following table among
+            your group members.
+          </p>
+
+          <p>
+            Determine the interval of overlap
+            and the corresponding value of
+            the convolution. Use your results
+            to complete a shared table.
+          </p>
+
+          <tabular>
+
+            <row header="yes" bottom="minor">
+              <cell><m>t</m></cell>
+              <cell>Interval of overlap</cell>
+              <cell><m>(f*g)(t)</m></cell>
+            </row>
+
+            <row>
+              <cell><m>0</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>1</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>2</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>2.5</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>3</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>4</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>5</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>6</m></cell>
+              <cell/>
+              <cell/>
+            </row>
+
+          </tabular>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 3: CONTINUED                     -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO5-investigation-3-continued">
+
+      <title>Constructing a New Function</title>
+
+      <task>
+
+        <title>Represent</title>
+
+        <statement>
+
+          <p>
+            Use the results from the previous
+            investigation to construct a
+            graph of <m>(f*g)(t)</m>.
+          </p>
+
+          <figure>
+            <image width="85%">
+              <xi:include href="img/so5-convolution-grid.xml"/>
+            </image>
+          </figure>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Explain</title>
+
+        <statement>
+
+          <p>
+            Identify the intervals on which
+            the convolution is increasing,
+            constant, decreasing, and zero.
+          </p>
+
+          <p>
+            Explain each of these behaviors
+            in terms of the changing overlap
+            between the original functions.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Generalize</title>
+
+        <statement>
+
+          <p>
+            Use your graphical representation
+            and your understanding of the
+            overlapping intervals to express
+            <m>(f*g)(t)</m> as a
+            piecewise-defined function.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Predict</title>
+
+        <statement>
+
+          <p>
+            Without performing any additional
+            integrations, predict how the
+            convolution would change if
+            each of the following modifications
+            were made independently.
+          </p>
+
+          <p>
+            <ul>
+              <li>
+                <p>
+                  The height of the pulse
+                  represented by <m>f</m>
+                  is doubled.
+                </p>
+              </li>
+              <li>
+                <p>
+                  The width of the pulse
+                  represented by <m>f</m>
+                  is increased from two to three.
+                </p>
+              </li>
+              <li>
+                <p>
+                  The width of the pulse
+                  represented by <m>g</m>
+                  is decreased from three to one.
+                </p>
+              </li>
+            </ul>
+          </p>
+
+          <p>
+            Justify your predictions using
+            the interpretation of convolution
+            as an area of overlap.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 4: PROPERTIES                    -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO5-investigation-4">
+
+      <title>Properties of Convolution</title>
+
+      <task workspace="1in">
+
+        <title>Investigate Commutativity</title>
+
+        <statement>
+
+          <p>
+            Consider the two expressions
+            <md>
+              <mrow>
+                (f*g)(t)=
+                \int_0^t f(\tau)g(t-\tau)\,d\tau,
+              </mrow>
+              <mrow>
+                (g*f)(t)=
+                \int_0^t g(\tau)f(t-\tau)\,d\tau.
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Predict whether these expressions
+            must produce the same function.
+          </p>
+
+          <p>
+            Use the substitution
+            <m>v=t-\tau</m> in the first
+            integral to justify your prediction.
+          </p>
+
+          <p>
+            What does your result tell you
+            about the importance of the order
+            of the functions in a convolution?
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Investigate Linearity</title>
+
+        <statement>
+
+          <p>
+            Let <m>f</m>, <m>g</m>, and
+            <m>h</m> be functions, and let
+            <m>c</m> be a constant.
+          </p>
+
+          <p>
+            Use the definition of convolution
+            and properties of integration
+            to justify the relationships
+            <md>
+              <mrow>
+                f*(g+h)=f*g+f*h,
+              </mrow>
+              <mrow>
+                f*(cg)=c(f*g).
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Explain how the second relationship
+            supports one of your predictions
+            from the previous investigation.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Investigate an Identity</title>
+
+        <statement>
+
+          <p>
+            For ordinary multiplication,
+            multiplying a function by the
+            constant function <m>1</m>
+            leaves the original function
+            unchanged.
+          </p>
+
+          <p>
+            Determine an expression for
+            <md>
+              <mrow>(f*1)(t).</mrow>
+            </md>
+          </p>
+
+          <p>
+            Is the constant function
+            <m>1</m> an identity for
+            convolution?
+          </p>
+
+          <p>
+            Describe the operation performed
+            on <m>f</m> when it is convolved
+            with the constant function
+            <m>1</m>.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 5: CONVOLUTION THEOREM           -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO5-investigation-5">
+
+      <title>Connecting Convolution and the Laplace Transform</title>
+
+      <introduction>
+
+        <p>
+          Recall that the Laplace transform
+          converts certain operations on
+          functions into different operations
+          on their transforms.
+        </p>
+
+        <p>
+          For example, differentiation in
+          the time domain is closely related
+          to multiplication by <m>s</m>
+          in the transform domain.
+        </p>
+
+        <p>
+          We will investigate how the
+          Laplace transform behaves when
+          applied to a convolution.
+        </p>
+
+      </introduction>
+
+      <task workspace="1in">
+
+        <title>Investigate</title>
+
+        <statement>
+
+          <p>
+            Distribute the following pairs
+            of functions among your group
+            members.
+          </p>
+
+          <tabular>
+
+            <row header="yes" bottom="minor">
+              <cell>Case</cell>
+              <cell><m>f(t)</m></cell>
+              <cell><m>g(t)</m></cell>
+            </row>
+
+            <row>
+              <cell>A</cell>
+              <cell><m>1</m></cell>
+              <cell><m>1</m></cell>
+            </row>
+
+            <row>
+              <cell>B</cell>
+              <cell><m>1</m></cell>
+              <cell><m>t</m></cell>
+            </row>
+
+            <row>
+              <cell>C</cell>
+              <cell><m>t</m></cell>
+              <cell><m>t</m></cell>
+            </row>
+
+            <row>
+              <cell>D</cell>
+              <cell><m>e^{-t}</m></cell>
+              <cell><m>e^{-t}</m></cell>
+            </row>
+
+          </tabular>
+
+          <p>
+            For your assigned pair of
+            functions, determine
+            <md>
+              <mrow>
+                F(s)=\mathcal{L}\{f(t)\},
+              </mrow>
+              <mrow>
+                G(s)=\mathcal{L}\{g(t)\},
+              </mrow>
+              <mrow>
+                (f*g)(t),
+              </mrow>
+              <mrow>
+                \mathcal{L}\{(f*g)(t)\}.
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.5in">
+
+        <title>Compare</title>
+
+        <statement>
+
+          <p>
+            Share your results with your
+            group members and complete
+            the following table.
+          </p>
+
+          <tabular>
+
+            <row header="yes" bottom="minor">
+              <cell>Case</cell>
+              <cell><m>F(s)G(s)</m></cell>
+              <cell>
+                <m>\mathcal{L}\{(f*g)(t)\}</m>
+              </cell>
+            </row>
+
+            <row>
+              <cell>A</cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>B</cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>C</cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>D</cell>
+              <cell/>
+              <cell/>
+            </row>
+
+          </tabular>
+
+          <p>
+            What relationship do you observe?
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Formalize</title>
+
+        <statement>
+
+          <p>
+            The relationship you have
+            investigated is known as the
+            convolution theorem.
+          </p>
+
+          <p>
+            If <m>f</m> and <m>g</m> are
+            piecewise continuous and of
+            exponential order, then
+            <md>
+              <mrow>
+                \mathcal{L}\{(f*g)(t)\}
+                =F(s)G(s)
+              </mrow>
+            </md>
+            for sufficiently large <m>s</m>.
+          </p>
+
+          <p>
+            Explain the significance of
+            this theorem in terms of
+            the operations performed in
+            the time and transform domains.
+          </p>
+
+          <p>
+            Explain how this relationship
+            might allow us to compute a
+            convolution without directly
+            evaluating its defining integral.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 6: COMPUTATION                   -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO5-investigation-6">
+
+      <title>Using the Convolution Theorem</title>
+
+      <introduction>
+
+        <p>
+          An equivalent formulation of
+          the convolution theorem is
+          <md>
+            <mrow>
+              (f*g)(t)=
+              \mathcal{L}^{-1}\{F(s)G(s)\}.
+            </mrow>
+          </md>
+        </p>
+
+        <p>
+          We will compare this approach
+          to computing a convolution
+          directly from its definition.
+        </p>
+
+      </introduction>
+
+      <task workspace="1in">
+
+        <title>Compare Solution Techniques</title>
+
+        <statement>
+
+          <p>
+            Consider the functions
+            <md>
+              <mrow>
+                f(t)=1,\qquad g(t)=e^{-2t}.
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Determine their convolution
+            directly from the definition.
+          </p>
+
+          <p>
+            Independently, use the
+            convolution theorem to determine
+            the same convolution.
+          </p>
+
+          <p>
+            Compare the mathematical work
+            required by the two approaches.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Apply</title>
+
+        <statement>
+
+          <p>
+            Use the convolution theorem
+            to determine the convolution
+            of the functions
+            <md>
+              <mrow>
+                f(t)=e^{-2t},\qquad
+                g(t)=e^{-2t}.
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Explain why the resulting
+            function is not simply
+            <m>e^{-4t}</m>.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Reverse the Process</title>
+
+        <statement>
+
+          <p>
+            Consider the expression
+            <md>
+              <mrow>
+                H(s)=\frac{1}{s(s^2+4)}.
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Express <m>H(s)</m> as the
+            product of two expressions
+            whose inverse Laplace transforms
+            are familiar functions.
+          </p>
+
+          <p>
+            Use the convolution theorem
+            to express
+            <m>\mathcal{L}^{-1}\{H(s)\}</m>
+            as an integral.
+          </p>
+
+          <p>
+            Evaluate the resulting integral.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 7: SYNTHESIS                     -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO5-synthesis">
+
+      <title>Making Sense of Convolution</title>
+
+      <task workspace="0.75in">
+
+        <title>Compare Operations</title>
+
+        <statement>
+
+          <p>
+            Complete the following table
+            comparing multiplication and
+            convolution.
+          </p>
+
+          <tabular>
+
+            <row header="yes" bottom="minor">
+              <cell>Property</cell>
+              <cell>Multiplication</cell>
+              <cell>Convolution</cell>
+            </row>
+
+            <row>
+              <cell>Definition</cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>Commutative?</cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>Distributes over addition?</cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>
+                Result of combining
+                <m>f</m> with <m>1</m>
+              </cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>
+                Information needed to
+                determine the result at
+                time <m>t</m>
+              </cell>
+              <cell/>
+              <cell/>
+            </row>
+
+          </tabular>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Evaluate</title>
+
+        <statement>
+
+          <p>
+            A student claims that
+            <md>
+              <mrow>
+                \mathcal{L}\{f(t)g(t)\}
+                =F(s)G(s).
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Use a simple example to
+            demonstrate why this claim
+            is not generally true.
+          </p>
+
+          <p>
+            State a corrected version
+            of the relationship.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Interpret</title>
+
+        <statement>
+
+          <p>
+            Recall the rectangular pulses
+            investigated earlier in
+            this worksheet.
+          </p>
+
+          <p>
+            Both original functions
+            are zero at <m>t=4</m>.
+            However, their convolution
+            is nonzero at <m>t=4</m>.
+          </p>
+
+          <p>
+            Explain how this is possible
+            and why this behavior could
+            not occur with ordinary
+            multiplication.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Synthesize</title>
+
+        <statement>
+
+          <p>
+            Explain what convolution does
+            without simply restating its
+            defining integral.
+          </p>
+
+          <p>
+            Your explanation should connect
+            the following ideas.
+          </p>
+
+          <p>
+            <ul>
+              <li>
+                <p>
+                  Translation and reflection.
+                </p>
+              </li>
+              <li>
+                <p>
+                  Multiplication.
+                </p>
+              </li>
+              <li>
+                <p>
+                  Accumulation.
+                </p>
+              </li>
+              <li>
+                <p>
+                  The Laplace transform.
+                </p>
+              </li>
+            </ul>
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- ADDITIONAL PRACTICE: CONCEPTUAL REASONING      -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO5-practice-conceptual">
+
+      <title>Additional Practice: Reasoning About Convolution</title>
+
+      <task workspace="0.75in">
+
+        <statement>
+
+          <p>
+            Suppose that <m>f(t)\geq 0</m>
+            and <m>g(t)\geq 0</m> for
+            all <m>t\geq 0</m>.
+          </p>
+
+          <p>
+            Is it possible for
+            <m>(f*g)(t)</m> to be negative?
+            Justify your answer.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <statement>
+
+          <p>
+            Suppose that <m>f</m> is zero
+            outside the interval
+            <m>[0,2]</m> and that <m>g</m>
+            is zero outside the interval
+            <m>[0,4]</m>.
+          </p>
+
+          <p>
+            Explain why their convolution
+            must be zero for <m>t\gt 6</m>.
+          </p>
+
+          <p>
+            Must the convolution be nonzero
+            for every <m>t</m> between
+            zero and six? Explain.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <statement>
+
+          <p>
+            Suppose that
+            <md>
+              <mrow>
+                f(t)=g(t)=
+                \begin{cases}
+                  1, &amp; 0\leq t\lt 2,\\
+                  0, &amp; \text{otherwise}.
+                \end{cases}
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Use graphical reasoning to
+            determine and sketch
+            <m>(f*g)(t)</m>.
+          </p>
+
+          <p>
+            Explain why the resulting
+            graph does not contain a
+            horizontal segment at its
+            maximum value.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <statement>
+
+          <p>
+            A student claims that convolution
+            must always produce a function
+            that is larger than either of
+            the original functions.
+          </p>
+
+          <p>
+            Construct a counterexample
+            and explain why the claim
+            is not generally true.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================== -->
+  <!-- ADDITIONAL PRACTICE: COMPUTATION               -->
+  <!-- ============================================== -->
+
+  <page>
+
+    <exercise xml:id="SO5-practice-computation">
+
+      <title>Additional Practice: Computing Convolutions</title>
+
+      <introduction>
+
+        <p>
+          Use the convolution theorem
+          to determine each convolution.
+        </p>
+
+        <p>
+          Where appropriate, use the
+          defining integral to verify
+          your results.
+        </p>
+
+      </introduction>
+
+      <task workspace="0.75in">
+
+        <statement>
+
+          <p>
+            <md>
+              <mrow>
+                f(t)=1,\qquad g(t)=t^2.
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <statement>
+
+          <p>
+            <md>
+              <mrow>
+                f(t)=e^{3t},\qquad g(t)=e^{3t}.
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <statement>
+
+          <p>
+            <md>
+              <mrow>
+                f(t)=1,\qquad g(t)=e^{-t}.
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <statement>
+
+          <p>
+            <md>
+              <mrow>
+                f(t)=1,\qquad g(t)=\cos t.
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <statement>
+
+          <p>
+            <md>
+              <mrow>
+                f(t)=t,\qquad g(t)=t^2.
+              </mrow>
+            </md>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Reflect</title>
+
+        <statement>
+
+          <p>
+            For which of the preceding
+            examples did the convolution
+            theorem provide a particularly
+            efficient method of computation?
+          </p>
+
+          <p>
+            Explain why the convolution
+            theorem does not necessarily
+            simplify every convolution
+            computation.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+</worksheet>

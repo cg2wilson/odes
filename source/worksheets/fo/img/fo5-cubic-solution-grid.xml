@@ -1,0 +1,37 @@
+
+<prefigure xmlns="https://prefigure.org"
+           label="FO5-cubic-solution-grid">
+
+  <diagram dimensions="(450,350)" margins="10">
+
+    <coordinates bbox="(-1,-4,8,5)">
+
+      <grid at="grid"/>
+
+      <axes at="axes"
+            xlabel="t"
+            ylabel="y"/>
+
+      <group at="initial-values">
+
+        <repeat parameter="k in (-3,-2,0,1,2,3,4)">
+  <point p="(0,k)" size="4" fill="black"/>
+</repeat>
+
+      </group>
+
+    </coordinates>
+
+    <annotations text="Coordinate plane for sketching solution curves">
+
+      <annotation ref="grid"
+                  text="Coordinate grid with time on the horizontal axis and y on the vertical axis"/>
+
+      <annotation ref="initial-values"
+                  text="Marked initial values along the vertical axis at integer heights from negative three through four"/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

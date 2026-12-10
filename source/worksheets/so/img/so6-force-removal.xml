@@ -1,0 +1,97 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so6-force-removal">
+
+  <diagram dimensions="(500,330)" margins="10">
+
+    <definition>
+      f(t)=2-2*cos(t)
+    </definition>
+
+    <definition>
+      g(t)=-4*cos(t)
+    </definition>
+
+    <coordinates bbox="(-0.5,-0.5,13,3)"
+                 destination="(20,200,480,300)">
+
+      <grid/>
+      <axes xlabel="t" ylabel="F"/>
+
+      <line at="force-on"
+            p1="(0,2)" p2="(pi,2)"
+            stroke="black"
+            thickness="2"/>
+
+      <line at="force-off"
+            p1="(pi,0)" p2="(4*pi,0)"
+            stroke="black"
+            thickness="2"/>
+
+      <point p="(pi,2)"
+             fill="white"
+             stroke="black"/>
+
+      <point p="(pi,0)"
+             fill="black"/>
+
+      <label anchor="(pi,2.6)">
+        <m>t=\pi</m>
+      </label>
+
+    </coordinates>
+
+    <label anchor="(250,315)">
+      External force
+    </label>
+
+    <coordinates bbox="(-0.5,-5,13,5)"
+                 destination="(20,15,480,150)">
+
+      <grid/>
+      <axes xlabel="t" ylabel="x"/>
+
+      <graph at="forced-response"
+             function="f"
+             domain="(0,pi)"
+             stroke="black"
+             thickness="2"/>
+
+      <graph at="free-response"
+             function="g"
+             domain="(pi,4*pi)"
+             stroke="black"
+             thickness="2"/>
+
+      <line p1="(pi,-5)" p2="(pi,5)"
+            stroke="gray"
+            dash="4 4"/>
+
+      <point at="transition"
+             p="(pi,4)"
+             fill="black"/>
+
+    </coordinates>
+
+    <label anchor="(250,170)">
+      Displacement
+    </label>
+
+    <annotations text="The response of a mass-spring system when an external force is removed">
+
+      <annotation ref="force-on"
+                  text="The external force is two newtons from time zero until time pi."/>
+
+      <annotation ref="force-off"
+                  text="The external force is zero after time pi."/>
+
+      <annotation ref="transition"
+                  text="At time pi, the displacement is four meters and the velocity is zero."/>
+
+      <annotation ref="free-response"
+                  text="After the force is removed, the object oscillates about equilibrium with amplitude four."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

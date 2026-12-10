@@ -1,0 +1,76 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so5-elapsed-time">
+
+  <diagram dimensions="(500,150)" margins="10">
+
+    <line at="timeline"
+          p1="(20,65)"
+          p2="(480,65)"
+          arrows="1"
+          stroke="black"
+          thickness="2"/>
+
+    <line p1="(40,58)" p2="(40,72)"
+          stroke="black"/>
+
+    <line p1="(190,58)" p2="(190,72)"
+          stroke="black"/>
+
+    <line p1="(420,58)" p2="(420,72)"
+          stroke="black"/>
+
+    <point at="introduction-time"
+           p="(190,65)"
+           fill="black"/>
+
+    <point at="observation-time"
+           p="(420,65)"
+           fill="black"/>
+
+    <line at="elapsed-time"
+          p1="(190,100)"
+          p2="(420,100)"
+          arrows="2"
+          stroke="black"
+          thickness="2"/>
+
+    <label anchor="(305,120)">
+      <m>t-\tau</m>
+    </label>
+
+    <label anchor="(40,45)">
+      <m>0</m>
+    </label>
+
+    <label anchor="(190,45)">
+      <m>\tau</m>
+    </label>
+
+    <label anchor="(420,45)">
+      <m>t</m>
+    </label>
+
+    <label anchor="(190,15)">
+      Quantity introduced
+    </label>
+
+    <label anchor="(420,15)">
+      Time observed
+    </label>
+
+    <annotations text="A timeline illustrating elapsed time">
+
+      <annotation ref="introduction-time"
+                  text="The quantity is introduced at time tau."/>
+
+      <annotation ref="observation-time"
+                  text="The contribution is observed at time t."/>
+
+      <annotation ref="elapsed-time"
+                  text="The elapsed time between these events is t minus tau."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

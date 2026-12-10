@@ -1,0 +1,1142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<worksheet xml:id="worksheet-SO6" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>SO6: Applications of Second-Order Differential Equations</title>
+
+  <objectives>
+    <ul>
+      <li>
+        <p>
+          I can solve applied problems resulting from second-order differential
+          equations.
+        </p>
+      </li>
+    </ul>
+  </objectives>
+
+  <introduction>
+    <p>
+      Throughout this module, we have developed several techniques for solving
+      second-order linear differential equations.
+      We will now investigate how these equations can be used to model physical
+      phenomena.
+    </p>
+
+    <p>
+      Our primary focus will be on mechanical systems whose behavior depends on
+      both position and velocity.
+      As we investigate these systems, we will connect the physical
+      characteristics of a system to the mathematical characteristics of its
+      differential equation and solutions.
+    </p>
+  </introduction>
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 1: CONSTRUCTING THE MODEL        -->
+  <!-- ============================================== -->
+  <page>
+    <exercise xml:id="SO6-investigation-1">
+      <title>Modeling a Mass-Spring System</title>
+
+      <introduction>
+        <p>
+          Consider an object of mass <m>m</m> attached to a spring on a
+          horizontal surface.
+          The object is also attached to a damper, which resists its motion.
+        </p>
+
+        <p>
+          Let <m>x(t)</m> denote the displacement of the object from its
+          equilibrium position at time <m>t</m>, with positive displacement
+          measured to the right.
+        </p>
+
+        <figure>
+          <image width="85%"><xi:include href="img/so6-mass-spring.xml"/></image>
+        </figure>
+
+        <p>
+          According to Hooke's law, the force exerted by the spring is
+          proportional to the displacement from equilibrium.
+          Assume that the damping force is proportional to the velocity of the
+          object.
+        </p>
+      </introduction>
+
+      <task workspace="0.75in">
+        <title>Analyze the Forces</title>
+
+        <statement>
+          <p>
+            Let <m>k\gt 0</m> denote the spring constant and let <m>c\geq 0</m>
+            denote the damping coefficient.
+          </p>
+
+          <p>
+            Complete the following table.
+            Pay particular attention to the direction of each force.
+          </p>
+
+          <tabular>
+            <row header="yes" bottom="minor">
+              <cell>Force</cell>
+              <cell>Expression</cell>
+              <cell>Direction</cell>
+            </row>
+
+            <row>
+              <cell>Spring force</cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>Damping force</cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>External force</cell>
+              <cell><m>F(t)</m></cell>
+              <cell/>
+            </row>
+          </tabular>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Construct</title>
+
+        <statement>
+          <p>
+            Recall Newton's second law:
+            <md>
+              <mrow>
+                F_{\text{net}}=ma.
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Use your expressions for the individual forces to construct a
+            differential equation describing the motion of the object.
+          </p>
+
+          <p>
+            Rearrange your equation so that the external force appears alone on
+            the right-hand side.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Interpret</title>
+
+        <statement>
+          <p>
+            Describe the physical meaning of each of the following conditions.
+          </p>
+
+          <p>
+            <ul>
+              <li>
+                <p>
+                  <m>c=0</m>.
+                </p>
+              </li>
+
+              <li>
+                <p>
+                  <m>F(t)=0</m>.
+                </p>
+              </li>
+
+              <li>
+                <p>
+                  <m>x(0)=0</m>.
+                </p>
+              </li>
+
+              <li>
+                <p>
+                  <m>x'(0)=0</m>.
+                </p>
+              </li>
+            </ul>
+          </p>
+
+          <p>
+            Explain why knowing the initial position alone is insufficient to
+            determine the subsequent motion of the object.
+          </p>
+        </statement>
+      </task>
+    </exercise>
+  </page>
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 2: UNDAMPED MOTION               -->
+  <!-- ============================================== -->
+  <page>
+    <exercise xml:id="SO6-investigation-2">
+      <title>Free, Undamped Motion</title>
+
+      <introduction>
+        <p>
+          Consider a one-kilogram object attached to a spring with spring
+          constant <m>k=4</m> newtons per meter.
+          Assume that there is no damping and no external forcing.
+        </p>
+      </introduction>
+
+      <task workspace="0.5in">
+        <title>Model</title>
+
+        <statement>
+          <p>
+            Construct the differential equation describing the motion of the
+            object.
+            Determine its general solution.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="1in">
+        <title>Investigate</title>
+
+        <statement>
+          <p>
+            Distribute the following initial conditions among your group
+            members.
+            Determine the particular solution corresponding to your assigned
+            initial conditions.
+          </p>
+
+          <tabular>
+            <row header="yes" bottom="minor">
+              <cell>Case</cell>
+              <cell><m>x(0)</m></cell>
+              <cell><m>x'(0)</m></cell>
+            </row>
+
+            <row>
+              <cell>A</cell>
+              <cell><m>1</m></cell>
+              <cell><m>0</m></cell>
+            </row>
+
+            <row>
+              <cell>B</cell>
+              <cell><m>0</m></cell>
+              <cell><m>2</m></cell>
+            </row>
+
+            <row>
+              <cell>C</cell>
+              <cell><m>2</m></cell>
+              <cell><m>0</m></cell>
+            </row>
+
+            <row>
+              <cell>D</cell>
+              <cell><m>1</m></cell>
+              <cell><m>2</m></cell>
+            </row>
+          </tabular>
+
+          <p>
+            Share your solutions with your group members.
+            Identify similarities and differences among the four solutions.
+          </p>
+        </statement>
+      </task>
+
+      <task>
+        <title>Represent</title>
+
+        <statement>
+          <p>
+            Sketch the solutions corresponding to Cases A, B, and C on the
+            following coordinate grid.
+          </p>
+
+          <figure>
+            <image width="85%"><xi:include href="img/so6-undamped-grid.xml"/></image>
+          </figure>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Generalize</title>
+
+        <statement>
+          <p>
+            For a free, undamped mass-spring system, determine the
+            characteristic roots in terms of <m>m</m> and <m>k</m>.
+          </p>
+
+          <p>
+            Use your results to determine expressions for the natural angular
+            frequency <m>\omega_0</m> and the period <m>T</m> of the motion.
+          </p>
+
+          <p>
+            Which characteristics of the motion depend on the initial
+            conditions?
+            Which depend only on the physical characteristics of the system?
+          </p>
+        </statement>
+      </task>
+    </exercise>
+  </page>
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 3: DAMPED MOTION                 -->
+  <!-- ============================================== -->
+  <page>
+    <exercise xml:id="SO6-investigation-3">
+      <title>The Effect of Damping</title>
+
+      <introduction>
+        <p>
+          Consider three mass-spring systems.
+          Each system has mass <m>m=1</m> and spring constant <m>k=4</m>, but
+          the damping coefficients differ.
+          There is no external forcing.
+        </p>
+
+        <p>
+          In each system, the object is initially displaced one meter from
+          equilibrium and released from rest.
+        </p>
+      </introduction>
+
+      <task workspace="0.75in">
+        <title>Predict</title>
+
+        <statement>
+          <p>
+            How do you expect the motion of the object to change as the damping
+            coefficient increases?
+          </p>
+
+          <p>
+            Must a damped system oscillate?
+            Must an object pass through its equilibrium position before
+            eventually returning to rest?
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="1in">
+        <title>Investigate</title>
+
+        <statement>
+          <p>
+            Distribute the following systems among your group members.
+            For your assigned system, determine the differential equation, its
+            characteristic roots, and the solution satisfying the initial
+            conditions.
+          </p>
+
+          <tabular>
+            <row header="yes" bottom="minor">
+              <cell>System</cell>
+              <cell>Damping coefficient</cell>
+            </row>
+
+            <row>
+              <cell>A</cell>
+              <cell><m>c=2</m></cell>
+            </row>
+
+            <row>
+              <cell>B</cell>
+              <cell><m>c=4</m></cell>
+            </row>
+
+            <row>
+              <cell>C</cell>
+              <cell><m>c=5</m></cell>
+            </row>
+          </tabular>
+        </statement>
+      </task>
+
+      <task workspace="0.5in">
+        <title>Compare</title>
+
+        <statement>
+          <p>
+            Match each system to its corresponding graph.
+            Justify your choices using the mathematical forms of the solutions.
+          </p>
+
+          <figure>
+            <image width="95%"><xi:include href="img/so6-damping.xml"/></image>
+          </figure>
+
+          <p>
+            Which systems exhibit oscillatory behavior?
+            Which approach equilibrium without oscillating?
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Classify</title>
+
+        <statement>
+          <p>
+            A free, damped mass-spring system is classified as underdamped,
+            critically damped, or overdamped according to the nature of its
+            characteristic roots.
+          </p>
+
+          <p>
+            Complete the following table.
+          </p>
+
+          <tabular>
+            <row header="yes" bottom="minor">
+              <cell>Classification</cell>
+              <cell>Characteristic roots</cell>
+              <cell>Condition on <m>c^2-4mk</m></cell>
+            </row>
+
+            <row>
+              <cell>Underdamped</cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>Critically damped</cell>
+              <cell/>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>Overdamped</cell>
+              <cell/>
+              <cell/>
+            </row>
+          </tabular>
+
+          <p>
+            Determine the damping coefficient that produces critical damping in
+            terms of <m>m</m> and <m>k</m>.
+          </p>
+        </statement>
+      </task>
+    </exercise>
+  </page>
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 4: FORCED MOTION                 -->
+  <!-- ============================================== -->
+  <page>
+    <exercise xml:id="SO6-investigation-4">
+      <title>Forced Motion</title>
+
+      <introduction>
+        <p>
+          Consider a mass-spring system with <m>m=1</m>, <m>c=3</m>, and
+          <m>k=2</m>.
+          The object is initially at rest at its equilibrium position.
+        </p>
+
+        <p>
+          An external force described by
+          <md>
+            <mrow>F(t)=10\cos t</mrow>
+          </md>
+          is applied to the object.
+        </p>
+      </introduction>
+
+      <task workspace="0.5in">
+        <title>Model and Predict</title>
+
+        <statement>
+          <p>
+            Construct an initial value problem describing the motion of the
+            object.
+          </p>
+
+          <p>
+            Do you expect the object to eventually remain at equilibrium?
+            Explain how the external force influences your prediction.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="1.5in">
+        <title>Solve</title>
+
+        <statement>
+          <p>
+            Use the method of undetermined coefficients to determine the
+            solution to the initial value problem.
+          </p>
+
+          <p>
+            Express your solution as the sum of a complementary solution and a
+            particular solution.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Interpret</title>
+
+        <statement>
+          <p>
+            Determine the long-term behavior of each component of your solution.
+          </p>
+
+          <p>
+            The component that approaches zero as time increases is called the
+            transient response.
+            The persistent periodic component is called the steady-state
+            response.
+          </p>
+
+          <p>
+            Identify these components in your solution.
+          </p>
+
+          <figure>
+            <image width="90%"><xi:include href="img/so6-forced-motion.xml"/></image>
+          </figure>
+
+          <p>
+            Explain why the total response eventually becomes nearly
+            indistinguishable from the steady-state response.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Generalize</title>
+
+        <statement>
+          <p>
+            Suppose that the initial position and velocity of the object are
+            changed, but the mass, spring, damping coefficient, and external
+            force remain unchanged.
+          </p>
+
+          <p>
+            Which component of the solution would change?
+            Would the long-term motion of the object change?
+            Justify your reasoning.
+          </p>
+        </statement>
+      </task>
+    </exercise>
+  </page>
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 5: RESONANCE                     -->
+  <!-- ============================================== -->
+  <page>
+    <exercise xml:id="SO6-investigation-5">
+      <title>Resonance</title>
+
+      <introduction>
+        <p>
+          Consider an undamped mass-spring system with <m>m=1</m> and
+          <m>k=4</m>.
+          The object is initially at rest at its equilibrium position.
+        </p>
+
+        <p>
+          Two different external forces are applied to the system in separate
+          experiments.
+        </p>
+
+        <tabular>
+          <row header="yes" bottom="minor">
+            <cell>Experiment</cell>
+            <cell>External force</cell>
+          </row>
+
+          <row>
+            <cell>A</cell>
+            <cell><m>F(t)=6\cos t</m></cell>
+          </row>
+
+          <row>
+            <cell>B</cell>
+            <cell><m>F(t)=8\cos(2t)</m></cell>
+          </row>
+        </tabular>
+      </introduction>
+
+      <task workspace="0.5in">
+        <title>Predict</title>
+
+        <statement>
+          <p>
+            Determine the natural angular frequency of the system.
+            Compare it to the angular frequency of each external force.
+          </p>
+
+          <p>
+            Based on your previous investigations of nonhomogeneous differential
+            equations, predict how the solutions might differ.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="1in">
+        <title>Investigate</title>
+
+        <statement>
+          <p>
+            Divide your group into two teams.
+            Each team should construct and solve the initial value problem
+            corresponding to one of the experiments.
+          </p>
+
+          <p>
+            Share your solutions and explain why the two solution processes
+            differ.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Interpret</title>
+
+        <statement>
+          <figure>
+            <image width="95%"><xi:include href="img/so6-resonance.xml"/></image>
+          </figure>
+
+          <p>
+            Match each graph to its corresponding experiment.
+          </p>
+
+          <p>
+            Describe how the magnitude of the oscillations changes over time in
+            each experiment.
+          </p>
+
+          <p>
+            Identify the component of the resonant solution that accounts for
+            its increasing oscillation envelope.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Connect</title>
+
+        <statement>
+          <p>
+            Explain how the mathematical phenomenon of a forcing term
+            duplicating a complementary solution relates to the physical
+            phenomenon of resonance.
+          </p>
+
+          <p>
+            Why might an engineer want to avoid applying a periodic force near a
+            system's natural frequency?
+          </p>
+
+          <p>
+            Predict how introducing damping would affect the motion observed in
+            Experiment B.
+          </p>
+        </statement>
+      </task>
+    </exercise>
+  </page>
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 6: DISCONTINUOUS FORCING          -->
+  <!-- ============================================== -->
+  <page>
+    <exercise xml:id="SO6-investigation-6">
+      <title>A Force That Is Removed</title>
+
+      <introduction>
+        <p>
+          Consider an undamped mass-spring system with <m>m=1</m> and
+          <m>k=1</m>.
+          The object is initially at rest at its equilibrium position.
+        </p>
+
+        <p>
+          A constant external force of two newtons is applied at time zero.
+          The force is removed at time <m>t=\pi</m>.
+        </p>
+      </introduction>
+
+      <task workspace="0.5in">
+        <title>Model</title>
+
+        <statement>
+          <p>
+            Express the external force <m>F(t)</m> as a piecewise-defined
+            function and then as an expression involving the unit step function.
+          </p>
+
+          <p>
+            Construct an initial value problem describing the motion of the
+            object.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Transform</title>
+
+        <statement>
+          <p>
+            Apply the Laplace transform to your initial value problem and
+            isolate <m>X(s)</m>.
+          </p>
+
+          <p>
+            Explain why the Laplace transform is particularly useful for this
+            model.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Determine the Response</title>
+
+        <statement>
+          <p>
+            Use the following inverse Laplace transform to determine the motion
+            of the object.
+            <md>
+              <mrow>
+                \mathcal{L}^{-1}
+                \left\{
+                  \frac{1}{s(s^2+1)}
+                \right\}
+                =1-\cos t.
+              </mrow>
+            </md>
+          </p>
+
+          <p>
+            Express your solution both in terms of the unit step function and as
+            a piecewise-defined function.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.5in">
+        <title>Interpret</title>
+
+        <statement>
+          <figure>
+            <image width="90%"><xi:include href="img/so6-force-removal.xml"/></image>
+          </figure>
+
+          <p>
+            Determine the position and velocity of the object at the moment the
+            external force is removed.
+          </p>
+
+          <p>
+            Does removing the force cause the object to stop moving?
+            Explain your reasoning.
+          </p>
+
+          <p>
+            Describe the subsequent motion of the object.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Compare Solution Techniques</title>
+
+        <statement>
+          <p>
+            Describe how you could solve this problem without using the Laplace
+            transform.
+          </p>
+
+          <p>
+            What information from the solution before <m>t=\pi</m> would be
+            needed to construct an initial value problem describing the motion
+            after <m>t=\pi</m>?
+          </p>
+        </statement>
+      </task>
+    </exercise>
+  </page>
+  <!-- ============================================== -->
+  <!-- INVESTIGATION 7: SYNTHESIS                     -->
+  <!-- ============================================== -->
+  <page>
+    <exercise xml:id="SO6-synthesis">
+      <title>Connecting Mathematics and Physical Behavior</title>
+
+      <task workspace="0.75in">
+        <title>Connect</title>
+
+        <statement>
+          <p>
+            Complete the following table by describing the mathematical or
+            physical significance of each quantity or condition.
+          </p>
+
+          <tabular>
+            <row header="yes" bottom="minor">
+              <cell>Quantity or condition</cell>
+              <cell>Significance</cell>
+            </row>
+
+            <row>
+              <cell><m>x(0)</m></cell>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>x'(0)</m></cell>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>c=0</m></cell>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>F(t)=0</m></cell>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>Complex characteristic roots</cell>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>Repeated characteristic roots</cell>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>Transient response</cell>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>Steady-state response</cell>
+              <cell/>
+            </row>
+
+            <row>
+              <cell>Resonance</cell>
+              <cell/>
+            </row>
+          </tabular>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Select a Technique</title>
+
+        <statement>
+          <p>
+            For each of the following models, identify a solution technique that
+            you would consider using.
+            Justify your choices without solving the equations.
+          </p>
+
+          <p>
+            <md>
+              <mrow>x''+3x'+2x=0,</mrow>
+              <mrow>x''+3x'+2x=6\cos t,</mrow>
+              <mrow>x''+4x=8\cos(2t),</mrow>
+              <mrow>x''+x=2-2u(t-\pi).</mrow>
+            </md>
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Reflect on the Model</title>
+
+        <statement>
+          <p>
+            Identify at least two assumptions that we made when constructing our
+            mass-spring model.
+          </p>
+
+          <p>
+            Describe a physical situation in which one of these assumptions
+            might no longer be reasonable.
+          </p>
+
+          <p>
+            How might violating that assumption change the differential equation
+            or the behavior of its solutions?
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Synthesize</title>
+
+        <statement>
+          <p>
+            Explain how the coefficients, initial conditions, and forcing term
+            of a second-order linear differential equation contribute to the
+            behavior of the system that it models.
+          </p>
+        </statement>
+      </task>
+    </exercise>
+  </page>
+  <!-- ============================================== -->
+  <!-- ADDITIONAL PRACTICE: MECHANICAL SYSTEMS         -->
+  <!-- ============================================== -->
+  <page>
+    <exercise xml:id="SO6-practice-mechanical">
+      <title>Additional Practice: Mechanical Systems</title>
+
+      <task workspace="1.25in">
+        <title>Free Motion</title>
+
+        <statement>
+          <p>
+            A two-kilogram object is attached to a spring with spring constant
+            eight newtons per meter.
+            The object is displaced three meters in the positive direction and
+            released from rest.
+            Assume that there is no damping.
+          </p>
+
+          <p>
+            Construct and solve an initial value problem describing its motion.
+            Determine the amplitude, period, and maximum speed of the object.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="1.25in">
+        <title>Damped Motion</title>
+
+        <statement>
+          <p>
+            A one-kilogram object is attached to a spring with spring constant
+            nine newtons per meter.
+            The damping coefficient is six newton-seconds per meter.
+          </p>
+
+          <p>
+            The object is displaced two meters in the positive direction and
+            released from rest.
+          </p>
+
+          <p>
+            Construct and solve an initial value problem describing its motion.
+            Classify the damping and describe the long-term behavior of the
+            object.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="1.25in">
+        <title>Constant Forcing</title>
+
+        <statement>
+          <p>
+            A one-kilogram object is attached to a spring with spring constant
+            two newtons per meter.
+            The damping coefficient is three newton-seconds per meter.
+          </p>
+
+          <p>
+            The object is initially at rest at its equilibrium position when a
+            constant external force of six newtons is applied.
+          </p>
+
+          <p>
+            Construct and solve an initial value problem describing its motion.
+            Determine the limiting displacement of the object and explain its
+            physical significance.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Design a System</title>
+
+        <statement>
+          <p>
+            An engineer wants a two-kilogram mass attached to a spring with
+            spring constant eighteen newtons per meter to exhibit critical
+            damping.
+          </p>
+
+          <p>
+            Determine the required damping coefficient.
+            Explain how your answer follows from the characteristic equation.
+          </p>
+        </statement>
+      </task>
+    </exercise>
+  </page>
+  <!-- ============================================== -->
+  <!-- ADDITIONAL PRACTICE: ELECTRICAL SYSTEMS         -->
+  <!-- ============================================== -->
+  <page>
+    <exercise xml:id="SO6-practice-electrical">
+      <title>Additional Practice: Electrical Systems</title>
+
+      <introduction>
+        <p>
+          Second-order differential equations also arise in the study of
+          electrical circuits.
+        </p>
+
+        <p>
+          Consider a series circuit containing an inductor, a resistor, a
+          capacitor, and a voltage source.
+          Let <m>q(t)</m> denote the charge on the capacitor at time <m>t</m>.
+        </p>
+
+        <p>
+          The current in the circuit is given by <m>I(t)=q'(t)</m>.
+        </p>
+
+        <p>
+          The voltage drops across the inductor, resistor, and capacitor are
+          given by the following expressions.
+          <md>
+            <mrow>V_L=Lq''(t),</mrow>
+            <mrow>V_R=Rq'(t),</mrow>
+            <mrow>V_C=\frac{1}{C}q(t).</mrow>
+          </md>
+        </p>
+
+        <p>
+          Here, <m>L</m> denotes inductance, <m>R</m> denotes resistance, and
+          <m>C</m> denotes capacitance.
+          Let <m>E(t)</m> denote the voltage supplied by the source.
+        </p>
+      </introduction>
+
+      <task workspace="0.75in">
+        <title>Construct</title>
+
+        <statement>
+          <p>
+            According to Kirchhoff's voltage law, the sum of the voltage drops
+            around the circuit equals the voltage supplied by the source.
+          </p>
+
+          <p>
+            Construct a differential equation describing the charge on the
+            capacitor.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.5in">
+        <title>Compare Models</title>
+
+        <statement>
+          <p>
+            Compare your differential equation to the mass-spring equation.
+            Identify the electrical quantities corresponding to the following
+            mechanical quantities.
+          </p>
+
+          <tabular>
+            <row header="yes" bottom="minor">
+              <cell>Mechanical quantity</cell>
+              <cell>Electrical quantity</cell>
+            </row>
+
+            <row>
+              <cell><m>m</m></cell>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>c</m></cell>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>k</m></cell>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>x(t)</m></cell>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>x'(t)</m></cell>
+              <cell/>
+            </row>
+
+            <row>
+              <cell><m>F(t)</m></cell>
+              <cell/>
+            </row>
+          </tabular>
+        </statement>
+      </task>
+
+      <task workspace="1.25in">
+        <title>Solve</title>
+
+        <statement>
+          <p>
+            Suppose that
+            <md>
+              <mrow>
+                L=1,\qquad R=3,\qquad C=\frac12,
+              </mrow>
+            </md>
+            and that the voltage source supplies a constant voltage of six
+            volts.
+            Initially, the capacitor is uncharged and there is no current in the
+            circuit.
+          </p>
+
+          <p>
+            Construct and solve an initial value problem describing the charge
+            on the capacitor.
+          </p>
+
+          <p>
+            Determine an expression for the current in the circuit.
+          </p>
+        </statement>
+      </task>
+
+      <task workspace="0.75in">
+        <title>Interpret</title>
+
+        <statement>
+          <p>
+            Determine the limiting charge on the capacitor and the limiting
+            current in the circuit.
+          </p>
+
+          <p>
+            Compare your results to those obtained for the mechanical system
+            subjected to constant forcing.
+          </p>
+
+          <p>
+            Explain how two physically different systems can exhibit
+            mathematically equivalent behavior.
+          </p>
+        </statement>
+      </task>
+    </exercise>
+  </page>
+</worksheet>

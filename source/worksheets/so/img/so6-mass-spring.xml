@@ -1,0 +1,144 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so6-mass-spring">
+
+  <diagram dimensions="(500,260)" margins="10">
+
+    <line at="wall"
+          p1="(40,60)" p2="(40,220)"
+          stroke="black" thickness="3"/>
+
+    <line at="surface"
+          p1="(40,60)" p2="(460,60)"
+          stroke="black" thickness="3"/>
+
+    <repeat parameter="j=0..7">
+      <line p1="(25,70+20*j)"
+            p2="(40,85+20*j)"
+            stroke="gray"/>
+    </repeat>
+
+    <repeat parameter="j=0..19">
+      <line p1="(45+20*j,45)"
+            p2="(60+20*j,60)"
+            stroke="gray"/>
+    </repeat>
+
+    <rectangle at="mass"
+               lower-left="(290,60)"
+               dimensions="(100,130)"
+               fill="lightgray"
+               stroke="black"
+               thickness="2"/>
+
+    <label anchor="(340,125)">
+      <m>m</m>
+    </label>
+
+   <group at="spring">
+
+  <line p1="(40,165)"
+        p2="(70,165)"
+        stroke="black" thickness="2"/>
+
+  <line p1="(70,165)"
+        p2="(80,180)"
+        stroke="black" thickness="2"/>
+
+  <repeat parameter="j=0..4">
+
+    <line p1="(80+30*j,180)"
+          p2="(95+30*j,150)"
+          stroke="black" thickness="2"/>
+
+    <line p1="(95+30*j,150)"
+          p2="(110+30*j,180)"
+          stroke="black" thickness="2"/>
+
+  </repeat>
+
+  <line p1="(230,180)"
+        p2="(245,165)"
+        stroke="black" thickness="2"/>
+
+  <line p1="(245,165)"
+        p2="(290,165)"
+        stroke="black" thickness="2"/>
+
+</group>
+
+    <label anchor="(165,205)">
+      Spring, <m>k</m>
+    </label>
+
+    <line p1="(40,100)" p2="(110,100)"
+          stroke="black" thickness="2"/>
+
+    <rectangle at="damper"
+               lower-left="(110,80)"
+               dimensions="(100,40)"
+               stroke="black"
+               fill="none"
+               thickness="2"/>
+
+    <line p1="(160,83)" p2="(160,117)"
+          stroke="black" thickness="2"/>
+
+    <line p1="(160,100)" p2="(290,100)"
+          stroke="black" thickness="2"/>
+
+    <label anchor="(160,65)">
+      Damper, <m>c</m>
+    </label>
+
+    <line at="external-force"
+          p1="(390,125)" p2="(470,125)"
+          arrows="1"
+          stroke="black"
+          thickness="2"/>
+
+    <label anchor="(430,145)">
+      <m>F(t)</m>
+    </label>
+
+    <line at="equilibrium"
+          p1="(260,15)" p2="(260,60)"
+          stroke="gray"/>
+
+    <line p1="(340,15)" p2="(340,60)"
+          stroke="gray"/>
+
+    <line at="displacement"
+          p1="(260,30)" p2="(340,30)"
+          arrows="2"
+          stroke="black"/>
+
+    <label anchor="(300,43)">
+      <m>x(t)</m>
+    </label>
+
+    <label anchor="(260,5)">
+      Equilibrium
+    </label>
+
+    <annotations text="A horizontal mass-spring-damper system">
+
+      <annotation ref="mass"
+                  text="An object of mass m rests on a horizontal surface."/>
+
+      <annotation ref="spring"
+                  text="A spring connects the mass to a fixed wall."/>
+
+      <annotation ref="damper"
+                  text="A damper resists the motion of the mass."/>
+
+      <annotation ref="external-force"
+                  text="An external force acts on the mass."/>
+
+      <annotation ref="displacement"
+                  text="Displacement is measured relative to equilibrium, with rightward displacement positive."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

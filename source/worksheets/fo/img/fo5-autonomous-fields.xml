@@ -1,0 +1,152 @@
+
+<prefigure xmlns="https://prefigure.org"
+           label="FO5-autonomous-fields">
+
+  <diagram dimensions="(600,430)" margins="5">
+
+    <definition>f1(t,y)=t+y</definition>
+    <definition>f2(t,y)=y^2-4</definition>
+    <definition>f3(t,y)=3</definition>
+    <definition>f4(t,y)=t*y</definition>
+    <definition>f5(t,y)=y-2</definition>
+    <definition>f6(t,y)=t-2</definition>
+
+    <!-- Field 1 -->
+
+    <coordinates bbox="(-3,-3,3,3)"
+                 destination="(10,235,180,405)">
+
+      <grid-axes xlabel="t" ylabel="y"/>
+
+      <slope-field at="field1"
+                   function="f1"
+                   stroke="gray"
+                   thickness="1"/>
+
+    </coordinates>
+
+    <label anchor="(95,420)" alignment="center">
+      Field 1
+    </label>
+
+
+    <!-- Field 2 -->
+
+    <coordinates bbox="(-3,-3,3,3)"
+                 destination="(210,235,380,405)">
+
+      <grid-axes xlabel="t" ylabel="y"/>
+
+      <slope-field at="field2"
+                   function="f2"
+                   stroke="gray"
+                   thickness="1"/>
+
+    </coordinates>
+
+    <label anchor="(295,420)" alignment="center">
+      Field 2
+    </label>
+
+
+    <!-- Field 3 -->
+
+    <coordinates bbox="(-3,-3,3,3)"
+                 destination="(410,235,580,405)">
+
+      <grid-axes xlabel="t" ylabel="y"/>
+
+      <slope-field at="field3"
+                   function="f3"
+                   stroke="gray"
+                   thickness="1"/>
+
+    </coordinates>
+
+    <label anchor="(495,420)" alignment="center">
+      Field 3
+    </label>
+
+
+    <!-- Field 4 -->
+
+    <coordinates bbox="(-3,-3,3,3)"
+                 destination="(10,20,180,190)">
+
+      <grid-axes xlabel="t" ylabel="y"/>
+
+      <slope-field at="field4"
+                   function="f4"
+                   stroke="gray"
+                   thickness="1"/>
+
+    </coordinates>
+
+    <label anchor="(95,205)" alignment="center">
+      Field 4
+    </label>
+
+
+    <!-- Field 5 -->
+
+    <coordinates bbox="(-3,-3,3,3)"
+                 destination="(210,20,380,190)">
+
+      <grid-axes xlabel="t" ylabel="y"/>
+
+      <slope-field at="field5"
+                   function="f5"
+                   stroke="gray"
+                   thickness="1"/>
+
+    </coordinates>
+
+    <label anchor="(295,205)" alignment="center">
+      Field 5
+    </label>
+
+
+    <!-- Field 6 -->
+
+    <coordinates bbox="(-3,-3,3,3)"
+                 destination="(410,20,580,190)">
+
+      <grid-axes xlabel="t" ylabel="y"/>
+
+      <slope-field at="field6"
+                   function="f6"
+                   stroke="gray"
+                   thickness="1"/>
+
+    </coordinates>
+
+    <label anchor="(495,205)" alignment="center">
+      Field 6
+    </label>
+
+
+    <annotations text="Six slope fields">
+
+      <annotation ref="field1"
+                  text="Field 1. Segments are horizontal along the diagonal y equals negative t. Slopes are positive above this diagonal and negative below it."/>
+
+      <annotation ref="field2"
+                  text="Field 2. Segments have equal slopes along horizontal lines. Segments are horizontal at heights negative two and two. Slopes are negative between these heights and positive outside them."/>
+
+      <annotation ref="field3"
+                  text="Field 3. All segments have the same positive slope."/>
+
+      <annotation ref="field4"
+                  text="Field 4. Segments are horizontal along both coordinate axes. Slopes are positive in the first and third quadrants and negative in the second and fourth quadrants."/>
+
+      <annotation ref="field5"
+                  text="Field 5. Segments have equal slopes along horizontal lines. Slopes are negative below height two, zero at height two, and positive above it."/>
+
+      <annotation ref="field6"
+                  text="Field 6. Segments have equal slopes along vertical lines. Slopes are negative to the left of t equals two, zero along that line, and positive to its right."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

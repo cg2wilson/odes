@@ -1,0 +1,48 @@
+
+<prefigure xmlns="https://prefigure.org"
+           label="FO5-logistic-field">
+
+  <diagram dimensions="(300,400)" margins="10">
+
+    <definition>f(t,y)=y*(4-y)</definition>
+
+    <coordinates bbox="(-2,-2,4,6)">
+
+      <grid at="grid"/>
+
+      <axes at="axes"
+            xlabel="t"
+            ylabel="y"/>
+
+      <slope-field at="field"
+                   function="f"
+                   stroke="gray"
+                   thickness="2"/>
+
+      <group at="initial-values">
+
+        <point p="(0,-1)" size="4" fill="black"/>
+        <point p="(0,1)" size="4" fill="black"/>
+        <point p="(0,3)" size="4" fill="black"/>
+        <point p="(0,5)" size="4" fill="black"/>
+
+      </group>
+
+    </coordinates>
+
+    <annotations text="Slope field with four initial values">
+
+      <annotation ref="grid"
+                  text="Coordinate plane with time on the horizontal axis and y on the vertical axis"/>
+
+      <annotation ref="field"
+                  text="Slopes are identical along horizontal lines. Segments are horizontal at heights zero and four. Segments rise between these heights and fall outside them."/>
+
+      <annotation ref="initial-values"
+                  text="Four marked points on the vertical axis at heights negative one, one, three, and five"/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

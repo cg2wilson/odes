@@ -1,0 +1,49 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so4-unit-step">
+
+  <diagram dimensions="(450,180)" margins="10">
+
+    <coordinates bbox="(-1,-0.4,5,1.5)">
+
+      <axes at="axes"
+            xlabel="t"
+            ylabel="u(t-a)"/>
+
+      <line at="before"
+            p1="(-1,0)"
+            p2="(2,0)"
+            stroke="black"
+            thickness="3"/>
+
+      <line at="after"
+            p1="(2,1)"
+            p2="(5,1)"
+            stroke="black"
+            thickness="3"/>
+
+      <point p="(2,0)"
+             fill="white"
+             stroke="black"/>
+
+      <point p="(2,1)"
+             fill="black"/>
+
+      <label anchor="(2,-0.25)">
+        <m>a</m>
+      </label>
+
+    </coordinates>
+
+    <annotations text="The unit step function">
+
+      <annotation ref="before"
+                  text="The function is zero before time a."/>
+
+      <annotation ref="after"
+                  text="The function is one beginning at time a."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

@@ -1,0 +1,62 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so6-resonance">
+
+  <diagram dimensions="(500,360)" margins="10">
+
+    <definition>
+      f(t)=2*cos(t)-2*cos(2*t)
+    </definition>
+
+    <definition>
+      g(t)=2*t*sin(2*t)
+    </definition>
+
+    <coordinates bbox="(-0.5,-5,12.5,5)"
+                 destination="(20,195,480,330)">
+
+      <grid/>
+      <axes xlabel="t" ylabel="x"/>
+
+      <graph at="graph1"
+             function="f"
+             domain="(0,12)"
+             stroke="black"
+             thickness="2"/>
+
+    </coordinates>
+
+    <label anchor="(250,345)">
+      Graph 1
+    </label>
+
+    <coordinates bbox="(-0.5,-26,12.5,26)"
+                 destination="(20,15,480,150)">
+
+      <grid/>
+      <axes xlabel="t" ylabel="x"/>
+
+      <graph at="graph2"
+             function="g"
+             domain="(0,12)"
+             stroke="black"
+             thickness="2"/>
+
+    </coordinates>
+
+    <label anchor="(250,165)">
+      Graph 2
+    </label>
+
+    <annotations text="Two undamped systems subjected to periodic forcing">
+
+      <annotation ref="graph1"
+                  text="The displacement oscillates and remains bounded between negative four and four."/>
+
+      <annotation ref="graph2"
+                  text="The displacement oscillates with an envelope whose magnitude increases linearly with time."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

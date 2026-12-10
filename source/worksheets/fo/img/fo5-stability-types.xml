@@ -1,0 +1,128 @@
+
+<prefigure xmlns="https://prefigure.org"
+           label="FO5-stability-types">
+
+  <diagram dimensions="(400,240)" margins="10">
+
+    <coordinates bbox="(0,-2.5,8,2.5)">
+
+      <!-- Phase Line A -->
+
+      <group at="phase-a">
+
+        <line p1="(1,-2)" p2="(1,2)"
+              thickness="1"/>
+
+        <point p="(1,0)" size="5" fill="black"
+               alignment="east">
+          <m>c</m>
+        </point>
+
+        <line p1="(1,-1.6)" p2="(1,-0.6)"
+              arrows="1" thickness="3"/>
+
+        <line p1="(1,1.6)" p2="(1,0.6)"
+              arrows="1" thickness="3"/>
+
+        <label anchor="(1,2.3)" alignment="center">
+          A
+        </label>
+
+      </group>
+
+
+      <!-- Phase Line B -->
+
+      <group at="phase-b">
+
+        <line p1="(3,-2)" p2="(3,2)"
+              thickness="1"/>
+
+        <point p="(3,0)" size="5" fill="black"
+               alignment="east">
+          <m>c</m>
+        </point>
+
+        <line p1="(3,-0.6)" p2="(3,-1.6)"
+              arrows="1" thickness="3"/>
+
+        <line p1="(3,0.6)" p2="(3,1.6)"
+              arrows="1" thickness="3"/>
+
+        <label anchor="(3,2.3)" alignment="center">
+          B
+        </label>
+
+      </group>
+
+
+      <!-- Phase Line C -->
+
+      <group at="phase-c">
+
+        <line p1="(5,-2)" p2="(5,2)"
+              thickness="1"/>
+
+        <point p="(5,0)" size="5" fill="black"
+               alignment="east">
+          <m>c</m>
+        </point>
+
+        <line p1="(5,-1.6)" p2="(5,-0.6)"
+              arrows="1" thickness="3"/>
+
+        <line p1="(5,0.6)" p2="(5,1.6)"
+              arrows="1" thickness="3"/>
+
+        <label anchor="(5,2.3)" alignment="center">
+          C
+        </label>
+
+      </group>
+
+
+      <!-- Phase Line D -->
+
+      <group at="phase-d">
+
+        <line p1="(7,-2)" p2="(7,2)"
+              thickness="1"/>
+
+        <point p="(7,0)" size="5" fill="black"
+               alignment="east">
+          <m>c</m>
+        </point>
+
+        <line p1="(7,-0.6)" p2="(7,-1.6)"
+              arrows="1" thickness="3"/>
+
+        <line p1="(7,1.6)" p2="(7,0.6)"
+              arrows="1" thickness="3"/>
+
+        <label anchor="(7,2.3)" alignment="center">
+          D
+        </label>
+
+      </group>
+
+    </coordinates>
+
+    <annotations text="Four phase lines, each with one equilibrium">
+
+      <annotation ref="phase-a"
+                  text="Phase Line A. An upward arrow below c and a downward arrow above c."/>
+
+      <annotation ref="phase-b"
+                  text="Phase Line B. A downward arrow below c and an upward arrow above c."/>
+
+      <annotation ref="phase-c"
+                  text="Phase Line C. Upward arrows both below and above c."/>
+
+      <annotation ref="phase-d"
+                  text="Phase Line D. Downward arrows both below and above c."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>

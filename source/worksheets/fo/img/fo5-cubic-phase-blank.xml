@@ -1,0 +1,42 @@
+
+<prefigure xmlns="https://prefigure.org"
+           label="FO5-cubic-phase-blank">
+
+  <diagram dimensions="(100,280)" margins="10">
+
+    <coordinates bbox="(-1,-4,1,5)">
+
+      <line at="phase-line"
+            p1="(0,-3.8)"
+            p2="(0,4.8)"
+            thickness="1"/>
+
+      <repeat parameter="k=-3..4">
+
+        <line p1="(-0.08,k)"
+              p2="(0.08,k)"
+              thickness="1"/>
+
+        <label anchor="(-0.15,k)"
+               alignment="west">
+          <m>${k}</m>
+        </label>
+
+      </repeat>
+
+      <label anchor="(0,4.6)" alignment="east">
+        <m>y</m>
+      </label>
+
+    </coordinates>
+
+    <annotations text="Blank phase line">
+
+      <annotation ref="phase-line"
+                  text="Vertical number line with integer tick marks from negative three to four. No equilibrium points or directional arrows are marked."/>
+
+    </annotations>
+
+  </diagram>
+
+</prefigure>
