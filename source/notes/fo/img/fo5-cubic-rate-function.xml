@@ -1,0 +1,53 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo5-cubic-rate-function">
+
+    <diagram dimensions="(400,300)" margins="15">
+
+        <definition>f(y)=(y+2)*(y-1)*(y-3)</definition>
+
+        <coordinates bbox="(-3.5,-26,4.5,26)">
+
+            <grid/>
+
+            <axes xlabel="y" ylabel="f(y)"/>
+
+            <graph at="rate-function"
+                   function="f"
+                   domain="(-3,4)"
+                   stroke="darkblue"
+                   thickness="3"/>
+
+            <group at="zeros">
+
+                <point p="(-2,0)" size="5"
+                       fill="darkred" alignment="north">
+                    <m>-2</m>
+                </point>
+
+                <point p="(1,0)" size="5"
+                       fill="darkred" alignment="north">
+                    <m>1</m>
+                </point>
+
+                <point p="(3,0)" size="5"
+                       fill="darkred" alignment="north">
+                    <m>3</m>
+                </point>
+
+            </group>
+
+        </coordinates>
+
+        <annotations text="Graph of the cubic rate function">
+
+            <annotation ref="rate-function"
+                        text="The function is negative below negative two, positive between negative two and one, negative between one and three, and positive above three."/>
+
+            <annotation ref="zeros"
+                        text="The three zeros occur at negative two, one, and three."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

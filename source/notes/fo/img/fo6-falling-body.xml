@@ -1,0 +1,78 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo6-falling-body">
+
+    <diagram dimensions="(420,350)" margins="10">
+
+        <circle at="body"
+                center="(190,180)"
+                radius="35"
+                fill="white"
+                stroke="black"
+                thickness="3"/>
+
+        <label anchor="(190,180)" color="black">
+            <m>m</m>
+        </label>
+
+        <line at="gravity"
+              p1="(190,140)" p2="(190,35)"
+              arrows="1"
+              stroke="black"
+              thickness="3"/>
+
+        <label anchor="(250,60)" color="black">
+            <m>mg</m>
+        </label>
+
+        <line at="resistance"
+              p1="(190,220)" p2="(190,300)"
+              arrows="1"
+              stroke="black"
+              thickness="3"/>
+
+        <label anchor="(250,280)" color="black">
+            <m>\gamma v</m>
+        </label>
+
+        <line at="velocity"
+              p1="(285,220)" p2="(285,135)"
+              arrows="1"
+              stroke="darkblue"
+              thickness="3"/>
+
+        <label anchor="(325,175)" color="black">
+            <m>v</m>
+        </label>
+
+        <line at="coordinate-direction"
+              p1="(45,285)" p2="(45,55)"
+              arrows="1"
+              stroke="black"
+              thickness="1"/>
+
+        <label anchor="(45,30)" color="black">
+            <m>+y</m>
+        </label>
+
+        <annotations text="Forces acting on a falling object">
+
+            <annotation ref="body"
+                        text="An object of mass m moves downward through a resistive medium."/>
+
+            <annotation ref="gravity"
+                        text="Gravity acts downward with magnitude m g."/>
+
+            <annotation ref="resistance"
+                        text="For downward motion, the resistive force acts upward with magnitude gamma times v."/>
+
+            <annotation ref="velocity"
+                        text="The velocity of the object is directed downward."/>
+
+            <annotation ref="coordinate-direction"
+                        text="The positive coordinate direction is downward."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

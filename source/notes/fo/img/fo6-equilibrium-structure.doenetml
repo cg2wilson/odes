@@ -1,0 +1,78 @@
+<p>
+    Consider the family of differential
+    equations
+    <m>Q'=k(Q_*-Q)</m>,
+    where <m>k\gt 0</m>.
+</p>
+
+<slider name="qstar"
+        from="0"
+        to="10"
+        step="0.5"
+        initialValue="5"
+        showValue="true">
+    <label>Equilibrium value</label>
+</slider>
+
+<slider name="q0"
+        from="0"
+        to="10"
+        step="0.5"
+        initialValue="1"
+        showValue="true">
+    <label>Initial value</label>
+</slider>
+
+<slider name="k"
+        from="0.1"
+        to="1.5"
+        step="0.1"
+        initialValue="0.5"
+        showValue="true">
+    <label>Rate constant k</label>
+</slider>
+
+<graph xmin="0"
+       xmax="10"
+       ymin="-1"
+       ymax="11">
+
+    <xLabel>t</xLabel>
+    <yLabel>Q</yLabel>
+
+    <function styleNumber="2">
+        $qstar
+    </function>
+
+    <function styleNumber="1">
+        $qstar+($q0-$qstar)*exp(-$k*x)
+    </function>
+
+    <point fixed="true">
+        (0,$q0)
+    </point>
+
+</graph>
+
+<p>
+    Initial difference from equilibrium:
+    <math simplify="full">$q0-$qstar</math>.
+</p>
+
+<p>
+    Initial rate of change:
+    <math simplify="full">$k*($qstar-$q0)</math>.
+</p>
+
+<p>
+    Investigate how changing the equilibrium
+    value, initial value, and rate constant
+    influences the solution.
+</p>
+
+<p>
+    Interpret each of these quantities in
+    the context of Newton's Law of Cooling,
+    constant-volume mixing, and the linear
+    resistance model.
+</p>

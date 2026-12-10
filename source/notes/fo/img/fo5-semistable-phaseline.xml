@@ -1,0 +1,48 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo5-semistable-phaseline">
+
+    <diagram dimensions="(140,320)" margins="10">
+
+        <coordinates bbox="(-1.5,-3.5,2,3.5)">
+
+            <line p1="(0,-3)" p2="(0,3)"
+                  thickness="1"/>
+
+            <label anchor="(0,3.3)" alignment="center">
+                <m>y</m>
+            </label>
+
+            <point at="equilibrium"
+                   p="(0,0)" size="5"
+                   fill="darkred" alignment="east">
+                <m>0</m>
+            </point>
+
+            <line at="below"
+                  p1="(0,-2.5)" p2="(0,-0.6)"
+                  arrows="1" thickness="3"
+                  stroke="darkblue"/>
+
+            <line at="above"
+                  p1="(0,0.6)" p2="(0,2.5)"
+                  arrows="1" thickness="3"
+                  stroke="darkblue"/>
+
+        </coordinates>
+
+        <annotations text="Phase line for y prime equals y squared">
+
+            <annotation ref="equilibrium"
+                        text="The only equilibrium point is zero."/>
+
+            <annotation ref="below"
+                        text="Below zero, the arrow points upward toward the equilibrium."/>
+
+            <annotation ref="above"
+                        text="Above zero, the arrow points upward away from the equilibrium."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

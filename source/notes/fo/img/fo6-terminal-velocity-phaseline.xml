@@ -1,0 +1,63 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo6-terminal-velocity-phaseline">
+
+    <diagram dimensions="(300,300)" margins="10">
+
+        <coordinates bbox="(-2,-3.5,4,3.5)">
+
+            <line p1="(0,-3)" p2="(0,3)"
+                  stroke="black" thickness="1"/>
+
+            <label anchor="(0,3.3)" color="black">
+                <m>v</m>
+            </label>
+
+            <point at="terminal-velocity"
+                   p="(0,0)" size="5"
+                   fill="darkred"
+                   alignment="east">
+                <m>v_T</m>
+            </point>
+
+            <line at="above"
+                  p1="(0,2.5)" p2="(0,0.5)"
+                  arrows="1"
+                  stroke="darkblue"
+                  thickness="3"/>
+
+            <line at="below"
+                  p1="(0,-2.5)" p2="(0,-0.5)"
+                  arrows="1"
+                  stroke="darkblue"
+                  thickness="3"/>
+
+            <label anchor="(2,1.5)" color="black">
+                Velocity decreases
+            </label>
+
+            <label anchor="(2,-1.5)" color="black">
+                Velocity increases
+            </label>
+
+            <label anchor="(-1,0)" color="black">
+                Sink
+            </label>
+
+        </coordinates>
+
+        <annotations text="Phase line for the linear resistance model">
+
+            <annotation ref="terminal-velocity"
+                        text="The terminal velocity is an equilibrium at m g divided by gamma."/>
+
+            <annotation ref="above"
+                        text="Velocities greater than the terminal velocity decrease toward it."/>
+
+            <annotation ref="below"
+                        text="Velocities less than the terminal velocity increase toward it."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

@@ -1,0 +1,112 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo5-equilibrium-types">
+
+    <diagram dimensions="(500,250)" margins="10">
+
+        <coordinates bbox="(0,-3,8,3)">
+
+            <group at="source">
+
+                <line p1="(1,-2)" p2="(1,2)"/>
+
+                <point p="(1,0)" size="5"
+                       fill="darkred" alignment="east">
+                    <m>c</m>
+                </point>
+
+                <line p1="(1,-0.5)" p2="(1,-1.7)"
+                      arrows="1" thickness="3"/>
+
+                <line p1="(1,0.5)" p2="(1,1.7)"
+                      arrows="1" thickness="3"/>
+
+                <label anchor="(1,-2.5)" alignment="center">
+                    Source
+                </label>
+
+            </group>
+
+            <group at="sink">
+
+                <line p1="(3,-2)" p2="(3,2)"/>
+
+                <point p="(3,0)" size="5"
+                       fill="darkred" alignment="east">
+                    <m>c</m>
+                </point>
+
+                <line p1="(3,-1.7)" p2="(3,-0.5)"
+                      arrows="1" thickness="3"/>
+
+                <line p1="(3,1.7)" p2="(3,0.5)"
+                      arrows="1" thickness="3"/>
+
+                <label anchor="(3,-2.5)" alignment="center">
+                    Sink
+                </label>
+
+            </group>
+
+            <group at="node-up">
+
+                <line p1="(5,-2)" p2="(5,2)"/>
+
+                <point p="(5,0)" size="5"
+                       fill="darkred" alignment="east">
+                    <m>c</m>
+                </point>
+
+                <line p1="(5,-1.7)" p2="(5,-0.5)"
+                      arrows="1" thickness="3"/>
+
+                <line p1="(5,0.5)" p2="(5,1.7)"
+                      arrows="1" thickness="3"/>
+
+                <label anchor="(5,-2.5)" alignment="center">
+                    Node
+                </label>
+
+            </group>
+
+            <group at="node-down">
+
+                <line p1="(7,-2)" p2="(7,2)"/>
+
+                <point p="(7,0)" size="5"
+                       fill="darkred" alignment="east">
+                    <m>c</m>
+                </point>
+
+                <line p1="(7,-0.5)" p2="(7,-1.7)"
+                      arrows="1" thickness="3"/>
+
+                <line p1="(7,1.7)" p2="(7,0.5)"
+                      arrows="1" thickness="3"/>
+
+                <label anchor="(7,-2.5)" alignment="center">
+                    Node
+                </label>
+
+            </group>
+
+        </coordinates>
+
+        <annotations text="Four local phase-line configurations">
+
+            <annotation ref="source"
+                        text="Source. Both arrows point away from the equilibrium."/>
+
+            <annotation ref="sink"
+                        text="Sink. Both arrows point toward the equilibrium."/>
+
+            <annotation ref="node-up"
+                        text="Semistable equilibrium. Both arrows point upward. Solutions approach from below and move away from above."/>
+
+            <annotation ref="node-down"
+                        text="Semistable equilibrium. Both arrows point downward. Solutions approach from above and move away from below."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

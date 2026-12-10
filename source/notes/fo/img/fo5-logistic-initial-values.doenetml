@@ -1,0 +1,54 @@
+<p>
+    Consider the logistic differential equation
+    <m>y'=0.1y(5-y)</m>.
+</p>
+
+<p>
+    Change the initial value to investigate the
+    behavior of the corresponding solution.
+</p>
+
+<slider name="b"
+        from="0"
+        to="8"
+        step="0.1"
+        initialValue="2"
+        showValue="true">
+    <label>Initial value y(0)</label>
+</slider>
+
+<graph xmin="0"
+       xmax="12"
+       ymin="-1"
+       ymax="9">
+
+    <xLabel>x</xLabel>
+    <yLabel>y</yLabel>
+
+    <function styleNumber="2">
+        0
+    </function>
+
+    <function styleNumber="2">
+        5
+    </function>
+
+    <function styleNumber="1">
+        5*$b/($b+(5-$b)*exp(-0.5*x))
+    </function>
+
+    <point fixed="true">
+        (0,$b)
+    </point>
+
+</graph>
+
+<p>
+    The horizontal lines represent the equilibrium
+    solutions <m>y=0</m> and <m>y=5</m>.
+</p>
+
+<p>
+    Compare solutions beginning below, above,
+    and exactly at each equilibrium value.
+</p>

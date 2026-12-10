@@ -1,0 +1,92 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo5-cubic-solutions">
+
+    <diagram dimensions="(500,350)" margins="15">
+
+        <definition>f(x,y)=(y+2)*(y-1)*(y-3)</definition>
+
+        <coordinates bbox="(0,-3,3,4)">
+
+            <grid/>
+
+            <axes xlabel="x" ylabel="y"/>
+
+            <slope-field at="field"
+                         function="f"
+                         stroke="black"
+                         thickness="1"/>
+
+            <group at="solution-curves">
+
+                <de-solution function="f"
+                             initial-condition="(0,-1.8)"
+                             domain="(0,3)"
+                             stroke="darkblue"
+                             thickness="3"/>
+
+                <de-solution function="f"
+                             initial-condition="(0,-1)"
+                             domain="(0,3)"
+                             stroke="darkblue"
+                             thickness="3"/>
+
+                <de-solution function="f"
+                             initial-condition="(0,0)"
+                             domain="(0,3)"
+                             stroke="darkblue"
+                             thickness="3"/>
+
+                <de-solution function="f"
+                             initial-condition="(0,2)"
+                             domain="(0,3)"
+                             stroke="darkblue"
+                             thickness="3"/>
+
+                <de-solution function="f"
+                             initial-condition="(0,2.8)"
+                             domain="(0,3)"
+                             stroke="darkblue"
+                             thickness="3"/>
+
+            </group>
+
+            <group at="sources">
+
+                <line p1="(0,-2)" p2="(3,-2)"
+                      stroke="darkred"
+                      thickness="2"
+                      dash="6 4"/>
+
+                <line p1="(0,3)" p2="(3,3)"
+                      stroke="darkred"
+                      thickness="2"
+                      dash="6 4"/>
+
+            </group>
+
+            <line at="sink"
+                  p1="(0,1)" p2="(3,1)"
+                  stroke="darkred"
+                  thickness="3"/>
+
+        </coordinates>
+
+        <annotations text="Solutions to the cubic autonomous differential equation">
+
+            <annotation ref="field"
+                        text="The slope field has horizontal segments at negative two, one, and three."/>
+
+            <annotation ref="solution-curves"
+                        text="Solutions beginning between negative two and one increase toward one. Solutions beginning between one and three decrease toward one."/>
+
+            <annotation ref="sources"
+                        text="Dashed horizontal equilibrium solutions at negative two and three represent sources."/>
+
+            <annotation ref="sink"
+                        text="The solid horizontal equilibrium solution at one represents a sink."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

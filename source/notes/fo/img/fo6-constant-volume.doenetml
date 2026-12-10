@@ -1,0 +1,62 @@
+<p>
+    Consider a constant-volume mixing tank
+    described by
+    <m>x'=0.8-0.04x</m>.
+</p>
+
+<slider name="x0"
+        from="0"
+        to="40"
+        step="1"
+        initialValue="5"
+        showValue="true">
+    <label>Initial amount of salt (kg)</label>
+</slider>
+
+<graph xmin="0"
+       xmax="100"
+       ymin="-2"
+       ymax="42">
+
+    <xLabel>Time (min)</xLabel>
+    <yLabel>Salt (kg)</yLabel>
+
+    <function styleNumber="2">
+        20
+    </function>
+
+    <function styleNumber="1">
+        20+($x0-20)*exp(-0.04*x)
+    </function>
+
+    <point fixed="true">
+        (0,$x0)
+    </point>
+
+</graph>
+
+<p>
+    Initial amount of salt:
+    <math simplify="full">$x0</math> kg.
+</p>
+
+<p>
+    Initial rate of change:
+    <math simplify="full">0.8-0.04*$x0</math>
+    kg/min.
+</p>
+
+<p>
+    The horizontal reference line represents
+    the equilibrium amount of 20 kilograms.
+</p>
+
+<p>
+    How does changing the initial amount
+    influence the behavior of the solution?
+</p>
+
+<p>
+    Does changing the initial amount change
+    the limiting concentration?
+</p>

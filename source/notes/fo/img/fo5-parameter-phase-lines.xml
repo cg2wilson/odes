@@ -1,0 +1,180 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo5-parameter-phase-lines">
+
+    <diagram dimensions="(600,330)" margins="10">
+
+        <definition>a=sqrt(2)</definition>
+
+        <coordinates bbox="(-3,-2.6,3,2.9)">
+
+            <!-- mu = -2 -->
+
+            <group at="mu-negative-two">
+
+                <label anchor="(-2,2.6)" alignment="center">
+                    <m>\mu=-2</m>
+                </label>
+
+                <line p1="(-2,-2.3)" p2="(-2,2.3)"/>
+
+                <point p="(-2,0)" size="5"
+                       fill="darkred" alignment="east">
+                    <m>0</m>
+                </point>
+
+                <line p1="(-2,-0.5)" p2="(-2,-1.9)"
+                      arrows="1" thickness="3"/>
+
+                <line p1="(-2,0.5)" p2="(-2,1.9)"
+                      arrows="1" thickness="3"/>
+
+            </group>
+
+            <!-- mu = -1 -->
+
+            <group at="mu-negative-one">
+
+                <label anchor="(-1,2.6)" alignment="center">
+                    <m>\mu=-1</m>
+                </label>
+
+                <line p1="(-1,-2.3)" p2="(-1,2.3)"/>
+
+                <point p="(-1,0)" size="5"
+                       fill="darkred" alignment="east">
+                    <m>0</m>
+                </point>
+
+                <line p1="(-1,-0.5)" p2="(-1,-1.9)"
+                      arrows="1" thickness="3"/>
+
+                <line p1="(-1,0.5)" p2="(-1,1.9)"
+                      arrows="1" thickness="3"/>
+
+            </group>
+
+            <!-- mu = 0 -->
+
+            <group at="mu-zero">
+
+                <label anchor="(0,2.6)" alignment="center">
+                    <m>\mu=0</m>
+                </label>
+
+                <line p1="(0,-2.3)" p2="(0,2.3)"/>
+
+                <point p="(0,0)" size="5"
+                       fill="darkred" alignment="east">
+                    <m>0</m>
+                </point>
+
+                <line p1="(0,-0.5)" p2="(0,-1.9)"
+                      arrows="1" thickness="3"/>
+
+                <line p1="(0,0.5)" p2="(0,1.9)"
+                      arrows="1" thickness="3"/>
+
+            </group>
+
+            <!-- mu = 1 -->
+
+            <group at="mu-one">
+
+                <label anchor="(1,2.6)" alignment="center">
+                    <m>\mu=1</m>
+                </label>
+
+                <line p1="(1,-2.3)" p2="(1,2.3)"/>
+
+                <point p="(1,-1)" size="5"
+                       fill="darkred" alignment="east">
+                    <m>-1</m>
+                </point>
+
+                <point p="(1,0)" size="5"
+                       fill="darkred" alignment="east">
+                    <m>0</m>
+                </point>
+
+                <point p="(1,1)" size="5"
+                       fill="darkred" alignment="east">
+                    <m>1</m>
+                </point>
+
+                <line p1="(1,-1.3)" p2="(1,-2.1)"
+                      arrows="1" thickness="3"/>
+
+                <line p1="(1,-0.8)" p2="(1,-0.2)"
+                      arrows="1" thickness="3"/>
+
+                <line p1="(1,0.8)" p2="(1,0.2)"
+                      arrows="1" thickness="3"/>
+
+                <line p1="(1,1.3)" p2="(1,2.1)"
+                      arrows="1" thickness="3"/>
+
+            </group>
+
+            <!-- mu = 2 -->
+
+            <group at="mu-two">
+
+                <label anchor="(2,2.6)" alignment="center">
+                    <m>\mu=2</m>
+                </label>
+
+                <line p1="(2,-2.3)" p2="(2,2.3)"/>
+
+                <point p="(2,-a)" size="5"
+                       fill="darkred" alignment="east">
+                    <m>-\sqrt{2}</m>
+                </point>
+
+                <point p="(2,0)" size="5"
+                       fill="darkred" alignment="east">
+                    <m>0</m>
+                </point>
+
+                <point p="(2,a)" size="5"
+                       fill="darkred" alignment="east">
+                    <m>\sqrt{2}</m>
+                </point>
+
+                <line p1="(2,-a-0.2)" p2="(2,-2.1)"
+                      arrows="1" thickness="3"/>
+
+                <line p1="(2,-a+0.2)" p2="(2,-0.3)"
+                      arrows="1" thickness="3"/>
+
+                <line p1="(2,a-0.2)" p2="(2,0.3)"
+                      arrows="1" thickness="3"/>
+
+                <line p1="(2,a+0.2)" p2="(2,2.1)"
+                      arrows="1" thickness="3"/>
+
+            </group>
+
+        </coordinates>
+
+        <annotations text="Five phase lines for the parameter-dependent differential equation y prime equals y cubed minus mu times y">
+
+            <annotation ref="mu-negative-two"
+                        text="For mu equals negative two, zero is the only equilibrium and is a source."/>
+
+            <annotation ref="mu-negative-one"
+                        text="For mu equals negative one, zero is the only equilibrium and is a source."/>
+
+            <annotation ref="mu-zero"
+                        text="For mu equals zero, zero is the only equilibrium and remains a source despite the vanishing derivative of the rate function."/>
+
+            <annotation ref="mu-one"
+                        text="For mu equals one, negative one and one are sources, while zero is a sink."/>
+
+            <annotation ref="mu-two"
+                        text="For mu equals two, negative square root of two and positive square root of two are sources, while zero is a sink."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

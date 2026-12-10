@@ -1,0 +1,103 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo5-inconclusive-test">
+
+    <diagram dimensions="(600,240)" margins="10">
+
+        <definition>f(y)=y^3</definition>
+        <definition>g(y)=-y^3</definition>
+        <definition>h(y)=y^2</definition>
+
+        <!-- Source -->
+
+        <coordinates bbox="(-2,-4,2,4)"
+                     destination="(5,35,175,195)">
+
+            <axes xlabel="y" ylabel="f(y)"/>
+
+            <graph at="source"
+                   function="f"
+                   domain="(-1.55,1.55)"
+                   stroke="darkblue"
+                   thickness="3"/>
+
+            <point p="(0,0)"
+                   size="5" fill="darkred"/>
+
+        </coordinates>
+
+        <label anchor="(90,215)" alignment="center">
+            <m>f(y)=y^3</m>
+        </label>
+
+        <label anchor="(90,15)" alignment="center">
+            Source
+        </label>
+
+        <!-- Sink -->
+
+        <coordinates bbox="(-2,-4,2,4)"
+                     destination="(205,35,375,195)">
+
+            <axes xlabel="y" ylabel="f(y)"/>
+
+            <graph at="sink"
+                   function="g"
+                   domain="(-1.55,1.55)"
+                   stroke="darkblue"
+                   thickness="3"/>
+
+            <point p="(0,0)"
+                   size="5" fill="darkred"/>
+
+        </coordinates>
+
+        <label anchor="(290,215)" alignment="center">
+            <m>f(y)=-y^3</m>
+        </label>
+
+        <label anchor="(290,15)" alignment="center">
+            Sink
+        </label>
+
+        <!-- Semistable equilibrium -->
+
+        <coordinates bbox="(-2,-4,2,4)"
+                     destination="(405,35,575,195)">
+
+            <axes xlabel="y" ylabel="f(y)"/>
+
+            <graph at="node"
+                   function="h"
+                   domain="(-1.9,1.9)"
+                   stroke="darkblue"
+                   thickness="3"/>
+
+            <point p="(0,0)"
+                   size="5" fill="darkred"/>
+
+        </coordinates>
+
+        <label anchor="(490,215)" alignment="center">
+            <m>f(y)=y^2</m>
+        </label>
+
+        <label anchor="(490,15)" alignment="center">
+            Semistable
+        </label>
+
+        <annotations text="Three rate functions with zero derivative at their equilibrium point">
+
+            <annotation ref="source"
+                        text="The cubic function y cubed has a horizontal tangent at zero. It changes sign from negative to positive, producing a source."/>
+
+            <annotation ref="sink"
+                        text="The negative cubic function has a horizontal tangent at zero. It changes sign from positive to negative, producing a sink."/>
+
+            <annotation ref="node"
+                        text="The quadratic function y squared has a horizontal tangent at zero. It is positive on both sides, producing a semistable equilibrium."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

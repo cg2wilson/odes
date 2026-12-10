@@ -1,0 +1,85 @@
+<p>
+    Consider the linear resistance model
+    <m>mv'=mg-\gamma v</m>,
+    where <m>g=9.8</m>.
+</p>
+
+<slider name="mass"
+        from="1"
+        to="5"
+        step="0.5"
+        initialValue="2"
+        showValue="true">
+    <label>Mass (kg)</label>
+</slider>
+
+<slider name="gamma"
+        from="0.5"
+        to="3"
+        step="0.5"
+        initialValue="1"
+        showValue="true">
+    <label>Resistance coefficient (kg/s)</label>
+</slider>
+
+<slider name="v0"
+        from="0"
+        to="40"
+        step="1"
+        initialValue="0"
+        showValue="true">
+    <label>Initial velocity (m/s)</label>
+</slider>
+
+<graph xmin="0"
+       xmax="20"
+       ymin="-5"
+       ymax="105">
+
+    <xLabel>Time (s)</xLabel>
+    <yLabel>Velocity (m/s)</yLabel>
+
+    <function styleNumber="2">
+        9.8*$mass/$gamma
+    </function>
+
+    <function styleNumber="1">
+        9.8*$mass/$gamma
+        +($v0-9.8*$mass/$gamma)
+        *exp(-$gamma*x/$mass)
+    </function>
+
+    <point fixed="true">
+        (0,$v0)
+    </point>
+
+</graph>
+
+<p>
+    Terminal velocity:
+    <math simplify="full">9.8*$mass/$gamma</math>
+    meters per second.
+</p>
+
+<p>
+    Initial acceleration:
+    <math simplify="full">9.8-$gamma*$v0/$mass</math>
+    meters per second squared.
+</p>
+
+<p>
+    Investigate the effects of changing the
+    mass, resistance coefficient, and initial
+    velocity independently.
+</p>
+
+<p>
+    Which quantities influence the terminal
+    velocity?
+</p>
+
+<p>
+    Which quantities influence the particular
+    solution without changing the terminal
+    velocity?
+</p>

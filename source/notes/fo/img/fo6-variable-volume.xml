@@ -1,0 +1,100 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo6-variable-volume">
+
+    <diagram dimensions="(750,300)" margins="10">
+
+        <definition>V(t)=60+2*t</definition>
+
+        <definition>
+            S(t)=(60+2*t)/10+240*sqrt(60)/(60+2*t)^(3/2)
+        </definition>
+
+        <definition>
+            C(t)=0.1+240*sqrt(60)/(60+2*t)^(5/2)
+        </definition>
+
+        <coordinates bbox="(0,50,20,110)"
+                     destination="(40,45,220,240)">
+
+            <grid/>
+
+            <axes xlabel="t" ylabel="V"/>
+
+            <graph at="volume"
+                   function="V"
+                   domain="(0,20)"
+                   stroke="darkblue"
+                   thickness="3"/>
+
+            <point p="(0,60)" size="4" fill="black"/>
+
+            <point p="(20,100)" size="4" fill="black"/>
+
+        </coordinates>
+
+        <label anchor="(130,270)" color="black">
+            Volume (L)
+        </label>
+
+        <coordinates bbox="(0,9,20,13)"
+                     destination="(290,45,470,240)">
+
+            <grid/>
+
+            <axes xlabel="t" ylabel="x"/>
+
+            <graph at="amount"
+                   function="S"
+                   domain="(0,20)"
+                   stroke="darkblue"
+                   thickness="3"/>
+
+            <point p="(0,10)" size="4" fill="black"/>
+
+            <point p="(20,S(20))" size="4" fill="black"/>
+
+        </coordinates>
+
+        <label anchor="(380,270)" color="black">
+            Salt (kg)
+        </label>
+
+        <coordinates bbox="(0,0.10,20,0.18)"
+                     destination="(540,45,720,240)">
+
+            <grid/>
+
+            <axes xlabel="t" ylabel="C"/>
+
+            <graph at="concentration"
+                   function="C"
+                   domain="(0,20)"
+                   stroke="darkblue"
+                   thickness="3"/>
+
+            <point p="(0,C(0))" size="4" fill="black"/>
+
+            <point p="(20,C(20))" size="4" fill="black"/>
+
+        </coordinates>
+
+        <label anchor="(630,270)" color="black">
+            Concentration (kg/L)
+        </label>
+
+        <annotations text="Three quantities in the variable-volume mixing model">
+
+            <annotation ref="volume"
+                        text="The volume increases linearly from 60 liters to 100 liters over 20 minutes."/>
+
+            <annotation ref="amount"
+                        text="The amount of salt increases from 10 kilograms to approximately 11.86 kilograms."/>
+
+            <annotation ref="concentration"
+                        text="The concentration decreases from approximately 0.167 kilograms per liter to 0.119 kilograms per liter."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

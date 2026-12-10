@@ -1,0 +1,110 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo6-mixing-tank">
+
+    <diagram dimensions="(500,330)" margins="10">
+
+        <polygon at="solution"
+                 points="((140,50),(360,50),(360,190),(140,190))"
+                 closed="yes"
+                 fill="lightblue"
+                 stroke="none"/>
+
+        <group at="tank">
+
+            <line p1="(140,50)" p2="(140,250)"
+                  stroke="black" thickness="3"/>
+
+            <line p1="(140,50)" p2="(360,50)"
+                  stroke="black" thickness="3"/>
+
+            <line p1="(360,50)" p2="(360,250)"
+                  stroke="black" thickness="3"/>
+
+        </group>
+
+        <line p1="(140,190)" p2="(360,190)"
+              stroke="darkblue" thickness="2"/>
+
+        <group at="inflow">
+
+            <line p1="(25,280)" p2="(190,280)"
+                  stroke="darkblue" thickness="3"/>
+
+            <line p1="(190,280)" p2="(190,200)"
+                  stroke="darkblue" thickness="3"
+                  arrows="1"/>
+
+            <label anchor="(85,305)" color="black">
+                Inflow
+            </label>
+
+            <label anchor="(85,260)" color="black">
+                <m>r_{in},C_{in}</m>
+            </label>
+
+        </group>
+
+        <group at="outflow">
+
+            <line p1="(360,85)" p2="(475,85)"
+                  stroke="darkblue" thickness="3"
+                  arrows="1"/>
+
+            <label anchor="(415,110)" color="black">
+                Outflow
+            </label>
+
+            <label anchor="(415,60)" color="black">
+                <m>r_{out}</m>
+            </label>
+
+        </group>
+
+        <group at="stirrer">
+
+            <line p1="(280,270)" p2="(280,90)"
+                  stroke="black" thickness="3"/>
+
+            <line p1="(255,90)" p2="(305,90)"
+                  stroke="black" thickness="3"/>
+
+            <polygon points="((260,270),(300,270),(300,290),(260,290))"
+                     closed="yes" fill="white"
+                     stroke="black" thickness="2"/>
+
+        </group>
+
+        <label anchor="(210,165)" color="black">
+            <m>V(t)</m>
+        </label>
+
+        <label anchor="(210,130)" color="black">
+            <m>x(t)</m>
+        </label>
+
+        <label anchor="(250,20)" color="black">
+            <m>C_{out}=\frac{x(t)}{V(t)}</m>
+        </label>
+
+        <annotations text="A well-stirred mixing tank">
+
+            <annotation ref="tank"
+                        text="An open tank contains a variable volume of solution."/>
+
+            <annotation ref="solution"
+                        text="The solution contains an amount x of dissolved substance in a volume V of liquid."/>
+
+            <annotation ref="inflow"
+                        text="Solution enters at volumetric rate r in and concentration C in."/>
+
+            <annotation ref="outflow"
+                        text="Solution leaves at volumetric rate r out. Its concentration equals x divided by V."/>
+
+            <annotation ref="stirrer"
+                        text="A mechanical stirrer represents the assumption that concentration is uniform throughout the tank."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

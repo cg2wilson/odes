@@ -1,198 +1,2777 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <section xml:id="fo5" xmlns:xi="http://www.w3.org/2001/XInclude">
-    <title>FO5: Equilibrium Points &amp; Autonomous Equations</title>
+    <title>FO5: Equilibrium Solutions &amp; Autonomous Equations</title>
+
     <objectives>
         <ul>
             <li>
                 <p>
-                    I can determine the equilibrium solutions of autonomous differential equations and use a phase line (and associated terminology) to describe their behavior.
+                    I can determine the equilibrium solutions of
+                    autonomous differential equations and use a
+                    phase line (and associated terminology) to
+                    describe their behavior.
                 </p>
             </li>
         </ul>
     </objectives>
+
+    <introduction>
+        <p>
+            In FO4, we investigated how a slope field can
+            provide information about the behavior of solutions
+            to a differential equation without requiring us to
+            determine expressions for those solutions.
+        </p>
+        <p>
+            In particular, we observed that the differential
+            equation
+            <md>
+                y'=f(x,y)
+            </md>
+            prescribes a slope at each point in its domain.
+            The slope field provides a graphical representation
+            of this assignment of slopes.
+        </p>
+        <p>
+            However, suppose that the rate of change of a
+            quantity depends only on the current value of
+            that quantity.
+        </p>
+        <p>
+            For example, consider a population whose rate
+            of growth depends only on the current size of
+            the population. Two populations of the same size
+            would experience the same rate of growth,
+            regardless of when they attain that size.
+        </p>
+        <p>
+            A differential equation describing such a
+            relationship might take the form
+            <md>
+                P'=f(P).
+            </md>
+            Notice that the independent variable does not
+            appear explicitly on the right-hand side of
+            the differential equation.
+        </p>
+        <p>
+            In this section, we will investigate how this
+            additional structure allows us to simplify
+            the graphical representation of a differential
+            equation and develop a more systematic approach
+            to analyzing the behavior of its solutions.
+        </p>
+    </introduction>
+
     <subsection xml:id="sec-autonomous-equations">
         <title>Autonomous Equations</title>
+
         <definition xml:id="def-autonomous-equation">
             <title>Autonomous Equation</title>
+
             <idx><h>autonomous equation</h></idx>
+
             <statement>
                 <p>
-                    A differential equation is said to be <term>autonomous</term> if it can be written in the form 
+                    A first-order differential equation is
+                    said to be <term>autonomous</term> if
+                    it can be written in the form
                     <md>
-                        y' = f(y)
+                        y'=f(y).
                     </md>
-                    That is, the differential equation does not depend on the independent variable.
+                    That is, the rate of change of the
+                    dependent variable depends only on
+                    the value of the dependent variable
+                    and not explicitly on the independent
+                    variable.
                 </p>
             </statement>
         </definition>
 
+        <example>
+            <title>Identifying Autonomous Differential Equations</title>
+
+            <statement>
+                <p>
+                    Consider the differential equations
+                    <md>
+                        <mrow>
+                            y' \amp =3y-2,
+                        </mrow>
+                        <mrow>
+                            y' \amp =y(5-y),
+                        </mrow>
+                        <mrow>
+                            y' \amp =\sin(y).
+                        </mrow>
+                    </md>
+                    Each of these differential equations
+                    is autonomous because the expression
+                    on the right-hand side depends only
+                    on the dependent variable.
+                </p>
+                <p>
+                    On the other hand, the differential
+                    equations
+                    <md>
+                        <mrow>
+                            y' \amp =x-y,
+                        </mrow>
+                        <mrow>
+                            y' \amp =x^2,
+                        </mrow>
+                        <mrow>
+                            y' \amp =y\cos(x)
+                        </mrow>
+                    </md>
+                    are not autonomous because the
+                    expressions on the right-hand sides
+                    depend explicitly on the independent
+                    variable.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                The classification of a differential equation
+                as autonomous is distinct from its
+                classification as linear or nonlinear.
+            </p>
+            <p>
+                For example, the differential equation
+                <md>
+                    y'=3y-2
+                </md>
+                is both linear and autonomous, whereas
+                the differential equation
+                <md>
+                    y'=y(5-y)
+                </md>
+                is nonlinear and autonomous.
+            </p>
+            <p>
+                Consequently, determining whether a
+                differential equation is autonomous
+                provides information about its structure
+                that is not captured by determining
+                whether it is linear or nonlinear.
+            </p>
+        </remark>
+
+        <p>
+            To understand why autonomous differential
+            equations are particularly useful when
+            investigating qualitative behavior, recall
+            how we construct a slope field.
+        </p>
+        <p>
+            For a differential equation of the form
+            <md>
+                y'=f(x,y),
+            </md>
+            the slope associated with the point
+            <m>(a,b)</m> is given by <m>f(a,b)</m>.
+        </p>
+        <p>
+            However, if the differential equation is
+            autonomous, then the slope associated with
+            the point <m>(a,b)</m> is simply
+            <md>
+                m=f(b).
+            </md>
+            Consequently, every point having the same
+            vertical coordinate is assigned the same
+            slope.
+        </p>
+
+        <figure xml:id="fig-fo5-autonomous-comparison">
+            <caption>
+                Comparing the slope fields of the
+                nonautonomous equation <m>y'=x-y</m>
+                and the autonomous equation <m>y'=2-y</m>.
+            </caption>
+            <sidebyside widths="48% 48%">
+                <image>
+                    <xi:include href="img/fo5-nonautonomous-field.xml"/>
+                </image>
+                <image>
+                    <xi:include href="img/fo5-autonomous-field.xml"/>
+                </image>
+            </sidebyside>
+        </figure>
+
+        <p>
+            In <xref ref="fig-fo5-autonomous-comparison"/>,
+            notice that the slope field of the autonomous
+            differential equation exhibits a pattern
+            of identical slopes along horizontal lines.
+        </p>
+        <p>
+            Consequently, if we know the slopes along
+            one vertical line in the slope field,
+            then we know the slopes along every other
+            vertical line.
+        </p>
+        <p>
+            Much of the information contained in the
+            slope field is therefore repeated.
+            We will use this observation to develop
+            a simpler graphical representation of
+            an autonomous differential equation.
+        </p>
+
         <assemblage>
             <title>Solving Autonomous Equations</title>
+
             <p>
-                All autonomous equations are separable, and so can be solved using that technique; not all will result in closed-form solutions.
+                Every first-order autonomous differential
+                equation of the form
+                <md>
+                    y'=f(y)
+                </md>
+                is separable.
+            </p>
+            <p>
+                On intervals where <m>f(y)\neq 0</m>,
+                separating variables gives
+                <md>
+                    \dfrac{dy}{f(y)}=dx.
+                </md>
+                Integrating both sides gives
+                <md>
+                    \int \dfrac{1}{f(y)}\,dy=x+C.
+                </md>
+            </p>
+            <p>
+                However, it may not be possible to
+                evaluate the integral using elementary
+                functions or to solve the resulting
+                equation explicitly for <m>y</m>.
+            </p>
+            <p>
+                Further, dividing by <m>f(y)</m> may
+                exclude constant solutions for which
+                <m>f(y)=0</m>.
+            </p>
+            <p>
+                Consequently, qualitative analysis
+                remains useful even though autonomous
+                differential equations are separable.
             </p>
         </assemblage>
 
         <example xml:id="ex-autonomous-logistic">
+            <title>Logistic Growth as an Autonomous Equation</title>
+
             <statement>
                 <p>
-                    Autonomous equations have particularly nice slope fields. 
+                    Consider the differential equation
+                    <md>
+                        y'=0.1y(5-y).
+                    </md>
+                    This differential equation is of
+                    the form associated with logistic
+                    growth.
                 </p>
                 <p>
-                    Consider the differential equation 
-                    <md>
-                        \dfrac{dy}{dx} = 0.1x(2-x)
-                    </md>
-                    This is of the form given by <xref ref="logistic-growth"/>, so we should expect solutions to look like logistic functions. Indeed, solving results in 
-                    <md>
-                        y(x) = \dfrac{5}{1+Ce^{0.5x}}
-                    </md>
-                    for some constant <m>C</m>. The resulting slope field takes the form below.
+                    Since the differential equation
+                    is autonomous, the rate of change
+                    of <m>y</m> depends only on the
+                    current value of <m>y</m>.
                 </p>
+                <p>
+                    Before determining an expression
+                    for a solution, let us investigate
+                    the rates of change prescribed
+                    by the differential equation.
+                </p>
+
+                <table>
+                    <title>
+                        Selected Rates of Change for
+                        <m>y'=0.1y(5-y)</m>
+                    </title>
+                    <tabular halign="center" top="medium">
+                        <row header="yes" bottom="medium">
+                            <cell><m>y</m></cell>
+                            <cell><m>0.1y(5-y)</m></cell>
+                            <cell>Behavior</cell>
+                        </row>
+                        <row>
+                            <cell><m>-1</m></cell>
+                            <cell><m>-0.6</m></cell>
+                            <cell>Decreasing</cell>
+                        </row>
+                        <row>
+                            <cell><m>0</m></cell>
+                            <cell><m>0</m></cell>
+                            <cell>Zero rate of change</cell>
+                        </row>
+                        <row>
+                            <cell><m>1</m></cell>
+                            <cell><m>0.4</m></cell>
+                            <cell>Increasing</cell>
+                        </row>
+                        <row>
+                            <cell><m>3</m></cell>
+                            <cell><m>0.6</m></cell>
+                            <cell>Increasing</cell>
+                        </row>
+                        <row>
+                            <cell><m>5</m></cell>
+                            <cell><m>0</m></cell>
+                            <cell>Zero rate of change</cell>
+                        </row>
+                        <row bottom="medium">
+                            <cell><m>6</m></cell>
+                            <cell><m>-0.6</m></cell>
+                            <cell>Decreasing</cell>
+                        </row>
+                    </tabular>
+                </table>
+
+                <p>
+                    Notice that the sign of the rate
+                    of change depends on the position
+                    of <m>y</m> relative to zero and
+                    five.
+                </p>
+                <p>
+                    Using separation of variables,
+                    we can determine the nonconstant
+                    solutions
+                    <md>
+                        y(x)=\dfrac{5}{1+Ce^{-0.5x}},
+                    </md>
+                    where <m>C</m> is a nonzero
+                    constant and the solution is
+                    defined on an interval on which
+                    the denominator is nonzero.
+                </p>
+                <p>
+                    The differential equation also
+                    admits the constant solutions
+                    <md>
+                        y(x)=0
+                        \qquad\text{and}\qquad
+                        y(x)=5.
+                    </md>
+                </p>
+
                 <figure xml:id="autonomous-logistic-slopefield-1">
-                    <image width="60%">
-                        <xi:include href="img/autonomous-logistic-slopefield-1.xml"/>
+                    <caption>
+                        The slope field of
+                        <m>y'=0.1y(5-y)</m> together
+                        with several solution curves.
+                    </caption>
+                    <image width="85%">
+                        <xi:include href="img/fo5-logistic-slopefield.xml"/>
                     </image>
-                    <caption>The slope field for the equation <m>y' = 0.1y(2-y)</m>.</caption>
                 </figure>
+
                 <p>
-                    The blue solution curves correspond to initial values for which the solution is bounded below by 0 and grows to the carrying capacity of the system; the red solution curves show initial values below zero, and the green solution curves show initial values above <m>y(x) = 5</m>.
+                    Notice in
+                    <xref ref="autonomous-logistic-slopefield-1"/>
+                    that the constant solution curves
+                    separate the plane into three
+                    regions.
                 </p>
                 <p>
-                    Note the horizontal lines which create asymptotes for the solution curves. We call these output values <em>equilibrium solutions</em>
+                    Solutions beginning between zero
+                    and five increase toward five,
+                    whereas solutions beginning above
+                    five decrease toward five.
+                </p>
+                <p>
+                    Solutions beginning below zero
+                    decrease away from zero.
+                </p>
+                <p>
+                    If the differential equation
+                    describes the growth of a
+                    population, then the value
+                    <m>y=5</m> represents the
+                    carrying capacity of the system.
+                    Negative values of <m>y</m>,
+                    although mathematically meaningful,
+                    would not be meaningful in that
+                    population context.
                 </p>
             </statement>
         </example>
+
+        <remark>
+            <p>
+                Although the explicit solution allows
+                us to verify the behavior observed
+                in the slope field, much of this
+                behavior can be determined directly
+                from the differential equation.
+            </p>
+            <p>
+                In particular, the sign of
+                <m>0.1y(5-y)</m> tells us whether
+                solutions increase or decrease.
+            </p>
+            <p>
+                Further, the values at which
+                <m>0.1y(5-y)=0</m> identify
+                constant solutions that organize
+                the behavior of the nonconstant
+                solutions.
+            </p>
+        </remark>
+
     </subsection>
 
     <subsection xml:id="sec-equilibrium-solutions-autonomous">
         <title>Equilibrium Solutions &amp; Phase Lines</title>
-        
-        
-        <definition xml:id="def-equilibrium-solution">
-            <title>Equilibrium Solution</title>
-            <idx><h>equilibrium solution (autonomous equation)</h></idx>
-            <statement>
+
+        <subsubsection xml:id="sec-fo5-equilibrium-solutions">
+            <title>Equilibrium Solutions</title>
+
+            <p>
+                In the preceding example, we observed
+                that certain values of the dependent
+                variable result in a rate of change
+                equal to zero.
+            </p>
+            <p>
+                Since the differential equation is
+                autonomous, the rate of change remains
+                zero whenever the dependent variable
+                remains at one of those values.
+            </p>
+            <p>
+                Consequently, these values give rise
+                to constant solutions.
+            </p>
+
+            <definition xml:id="def-equilibrium-solution">
+                <title>Equilibrium Solution</title>
+
+                <idx><h>equilibrium solution</h></idx>
+                <idx><h>equilibrium point</h></idx>
+
+                <statement>
+                    <p>
+                        Consider an autonomous differential
+                        equation of the form
+                        <md>
+                            y'=f(y).
+                        </md>
+                        If a constant <m>c</m> satisfies
+                        <md>
+                            f(c)=0,
+                        </md>
+                        then the constant function
+                        <md>
+                            y(x)=c
+                        </md>
+                        is called an
+                        <term>equilibrium solution</term>
+                        to the differential equation.
+                    </p>
+                    <p>
+                        The corresponding value <m>c</m>
+                        is called an
+                        <term>equilibrium point</term>
+                        or an <term>equilibrium value</term>.
+                    </p>
+                </statement>
+            </definition>
+
+            <p>
+                To understand why the condition
+                <m>f(c)=0</m> produces an equilibrium
+                solution, suppose that
+                <md>
+                    y(x)=c.
+                </md>
+                Since <m>y</m> is constant,
+                <md>
+                    y'(x)=0.
+                </md>
+                Substituting the constant function into
+                the differential equation gives
+                <md>
+                    0=f(c).
+                </md>
+                Thus, the constant function satisfies
+                the differential equation precisely
+                when <m>f(c)=0</m>.
+            </p>
+
+            <remark>
                 <p>
-                    An <term>equilibrium solution</term> for an autonomous ODE <m>y' = f(y)</m> occurs when
+                    We should distinguish between an
+                    equilibrium point and an equilibrium
+                    solution.
+                </p>
+                <p>
+                    An equilibrium point is a value of
+                    the dependent variable, whereas an
+                    equilibrium solution is a constant
+                    function taking that value.
+                </p>
+                <p>
+                    For example, for the differential
+                    equation
                     <md>
-                        f(y) = 0
+                        y'=0.1y(5-y),
+                    </md>
+                    the number five is an equilibrium
+                    point, while the constant function
+                    <m>y(x)=5</m> is an equilibrium
+                    solution.
+                </p>
+            </remark>
+
+            <example>
+                <title>Determining Equilibrium Solutions</title>
+
+                <statement>
+                    <p>
+                        Consider the differential equation
+                        <md>
+                            y'=(y+2)(y-1)(y-3).
+                        </md>
+                        To determine its equilibrium
+                        solutions, we solve
+                        <md>
+                            (y+2)(y-1)(y-3)=0.
+                        </md>
+                        The resulting equilibrium
+                        points are
+                        <md>
+                            y=-2,\qquad y=1,\qquad y=3.
+                        </md>
+                        Consequently, the equilibrium
+                        solutions are the constant
+                        functions
+                        <md>
+                            y_1(x)=-2,\qquad
+                            y_2(x)=1,\qquad
+                            y_3(x)=3.
+                        </md>
+                    </p>
+                    <p>
+                        Notice that we have determined
+                        three solutions to the
+                        differential equation without
+                        using separation of variables
+                        or the Laplace transform.
+                    </p>
+                </statement>
+            </example>
+
+            <example>
+                <title>Equations without Equilibrium Solutions</title>
+
+                <statement>
+                    <p>
+                        Consider the autonomous
+                        differential equation
+                        <md>
+                            y'=y^2+1.
+                        </md>
+                        An equilibrium point would
+                        satisfy
+                        <md>
+                            y^2+1=0.
+                        </md>
+                        Since this equation has no
+                        real solutions, the differential
+                        equation has no real equilibrium
+                        solutions.
+                    </p>
+                    <p>
+                        Further, since
+                        <md>
+                            y^2+1\gt 0
+                        </md>
+                        for every real value of <m>y</m>,
+                        every real solution is increasing
+                        throughout its interval of
+                        existence.
+                    </p>
+                </statement>
+            </example>
+
+            <remark>
+                <p>
+                    An autonomous differential equation
+                    need not have an equilibrium
+                    solution.
+                </p>
+                <p>
+                    It may have no equilibrium
+                    solutions, finitely many equilibrium
+                    solutions, or infinitely many
+                    equilibrium solutions.
+                </p>
+                <p>
+                    For example, the differential
+                    equation
+                    <md>
+                        y'=\sin(y)
+                    </md>
+                    has an equilibrium solution
+                    corresponding to every integer
+                    multiple of <m>\pi</m>.
+                </p>
+            </remark>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-fo5-phase-lines">
+            <title>From Slope Fields to Phase Lines</title>
+
+            <p>
+                Recall that the slope field of an
+                autonomous differential equation
+                contains identical slopes along
+                horizontal lines.
+            </p>
+            <p>
+                Consequently, we can determine whether
+                a solution increases or decreases
+                at a particular value of the dependent
+                variable without knowing the value
+                of the independent variable.
+            </p>
+            <p>
+                For example, consider again
+                <md>
+                    y'=0.1y(5-y).
+                </md>
+                If <m>y=2</m>, then
+                <md>
+                    y'=0.1(2)(5-2)=0.6.
+                </md>
+                Regardless of when a solution attains
+                the value two, the solution is
+                increasing at that point.
+            </p>
+            <p>
+                Similarly, if <m>y=6</m>, then
+                <md>
+                    y'=0.1(6)(5-6)=-0.6.
+                </md>
+                Regardless of when a solution attains
+                the value six, the solution is
+                decreasing at that point.
+            </p>
+            <p>
+                Thus, rather than drawing a slope
+                field in a two-dimensional coordinate
+                plane, we can represent the direction
+                of change using arrows on a single
+                axis representing the dependent
+                variable.
+            </p>
+
+            <definition xml:id="def-phase-line">
+                <title>Phase Line/Phase Diagram</title>
+
+                <idx><h>phase line</h></idx>
+                <idx><h>phase diagram</h></idx>
+
+                <statement>
+                    <p>
+                        A <term>phase line</term>, also
+                        called a <term>phase diagram</term>
+                        in the context of a scalar
+                        autonomous differential equation,
+                        is a one-dimensional graphical
+                        representation of the direction
+                        of change of solutions to
+                        <md>
+                            y'=f(y).
+                        </md>
+                    </p>
+                    <p>
+                        Equilibrium points are marked
+                        on the line, and arrows indicate
+                        whether the dependent variable
+                        increases or decreases between
+                        equilibrium points.
+                    </p>
+                </statement>
+            </definition>
+
+            <figure xml:id="fo7-phase-line">
+                <caption>
+                    The phase line associated with
+                    <m>y'=0.1y(5-y)</m>.
+                </caption>
+                <image width="40%">
+                    <xi:include href="img/fo5-logistic-phaseline.xml"/>
+                </image>
+            </figure>
+
+            <p>
+                The phase line in
+                <xref ref="fo7-phase-line"/>
+                contains much of the qualitative
+                information present in the slope
+                field in
+                <xref ref="autonomous-logistic-slopefield-1"/>.
+            </p>
+            <p>
+                In particular,
+                <ul>
+                    <li>
+                        <p>
+                            The equilibrium points
+                            are located at zero and
+                            five.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The downward arrow below
+                            zero indicates that
+                            solutions decrease when
+                            <m>y\lt 0</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The upward arrow between
+                            zero and five indicates
+                            that solutions increase
+                            when <m>0\lt y\lt 5</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The downward arrow above
+                            five indicates that
+                            solutions decrease when
+                            <m>y\gt 5</m>.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+
+            <remark>
+                <p>
+                    The arrows on a phase line describe
+                    the direction in which the dependent
+                    variable changes as the independent
+                    variable increases.
+                </p>
+                <p>
+                    They do not describe the magnitude
+                    of the rate of change.
+                </p>
+                <p>
+                    Consequently, a phase line is a
+                    simpler representation than a
+                    slope field, but it does not
+                    retain all of the information
+                    contained in the slope field.
+                </p>
+            </remark>
+
+            <remark>
+                <p>
+                    A phase line can be drawn vertically
+                    or horizontally.
+                </p>
+                <p>
+                    When drawn vertically, upward arrows
+                    indicate increasing behavior and
+                    downward arrows indicate decreasing
+                    behavior.
+                </p>
+                <p>
+                    When drawn horizontally, rightward
+                    arrows indicate increasing behavior
+                    and leftward arrows indicate
+                    decreasing behavior.
+                </p>
+                <p>
+                    In these notes, we will generally
+                    draw phase lines vertically so that
+                    their orientation agrees with the
+                    dependent-variable axis of a
+                    slope field.
+                </p>
+            </remark>
+
+            <assemblage>
+                <title>Constructing a Phase Line</title>
+
+                <p>
+                    Suppose that <m>f</m> is continuous
+                    on an interval and that we wish to
+                    construct a phase line for
+                    <md>
+                        y'=f(y).
+                    </md>
+                    <ol>
+                        <li>
+                            <p>
+                                Determine the equilibrium
+                                points by solving
+                                <m>f(y)=0</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Draw a line representing
+                                the dependent variable
+                                and mark the equilibrium
+                                points.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the sign of
+                                <m>f(y)</m> on each
+                                interval between
+                                consecutive equilibrium
+                                points and on the
+                                remaining intervals of
+                                the domain.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Draw an arrow in the
+                                direction of increasing
+                                values wherever
+                                <m>f(y)\gt 0</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Draw an arrow in the
+                                direction of decreasing
+                                values wherever
+                                <m>f(y)\lt 0</m>.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </assemblage>
+
+            <remark>
+                <p>
+                    Continuity is important in the
+                    preceding process.
+                </p>
+                <p>
+                    If <m>f</m> is continuous and has
+                    no zeros on an interval, then
+                    the Intermediate Value Theorem
+                    guarantees that <m>f</m> cannot
+                    change signs on that interval.
+                </p>
+                <p>
+                    Consequently, evaluating <m>f</m>
+                    at one point in such an interval
+                    is sufficient to determine its
+                    sign throughout the interval.
+                </p>
+            </remark>
+
+            <example>
+                <title>Constructing a Phase Line Algebraically</title>
+
+                <statement>
+                    <p>
+                        Consider the differential
+                        equation
+                        <md>
+                            y'=(y+2)(y-1)(y-3).
+                        </md>
+                        We previously determined
+                        the equilibrium points
+                        <md>
+                            y=-2,\qquad y=1,\qquad y=3.
+                        </md>
+                        These equilibrium points
+                        partition the real number
+                        line into four intervals.
+                    </p>
+                    <p>
+                        Since the function
+                        <md>
+                            f(y)=(y+2)(y-1)(y-3)
+                        </md>
+                        is continuous, we can
+                        determine its sign on each
+                        interval by evaluating it
+                        at a representative value.
+                    </p>
+
+                    <table>
+                        <title>
+                            Sign Analysis for
+                            <m>f(y)=(y+2)(y-1)(y-3)</m>
+                        </title>
+                        <tabular halign="center" top="medium">
+                            <row header="yes" bottom="medium">
+                                <cell>Interval</cell>
+                                <cell>Test Value</cell>
+                                <cell><m>f(y)</m></cell>
+                                <cell>Direction</cell>
+                            </row>
+                            <row>
+                                <cell><m>(-\infty,-2)</m></cell>
+                                <cell><m>-3</m></cell>
+                                <cell><m>-24</m></cell>
+                                <cell>Decreasing</cell>
+                            </row>
+                            <row>
+                                <cell><m>(-2,1)</m></cell>
+                                <cell><m>0</m></cell>
+                                <cell><m>6</m></cell>
+                                <cell>Increasing</cell>
+                            </row>
+                            <row>
+                                <cell><m>(1,3)</m></cell>
+                                <cell><m>2</m></cell>
+                                <cell><m>-4</m></cell>
+                                <cell>Decreasing</cell>
+                            </row>
+                            <row bottom="medium">
+                                <cell><m>(3,\infty)</m></cell>
+                                <cell><m>4</m></cell>
+                                <cell><m>18</m></cell>
+                                <cell>Increasing</cell>
+                            </row>
+                        </tabular>
+                    </table>
+
+                    <figure xml:id="fig-fo5-cubic-analysis">
+                        <caption>
+                            The graph of
+                            <m>f(y)=(y+2)(y-1)(y-3)</m>
+                            and the corresponding phase
+                            line for <m>y'=f(y)</m>.
+                        </caption>
+                        <sidebyside widths="65% 30%">
+                            <image>
+                                <xi:include href="img/fo5-cubic-rate-function.xml"/>
+                            </image>
+                            <image>
+                                <xi:include href="img/fo5-cubic-phaseline.xml"/>
+                            </image>
+                        </sidebyside>
+                    </figure>
+
+                    <p>
+                        Notice that we have constructed
+                        the phase line without
+                        constructing a slope field
+                        or determining expressions
+                        for the nonconstant solutions.
+                    </p>
+                    <p>
+                        Further, notice the relationship
+                        between the graph of the rate
+                        function <m>f</m> and the
+                        phase line.
+                    </p>
+                    <p>
+                        Where the graph of <m>f</m>
+                        lies above its horizontal
+                        axis, the phase line contains
+                        upward arrows.
+                        Where the graph of <m>f</m>
+                        lies below its horizontal
+                        axis, the phase line contains
+                        downward arrows.
+                    </p>
+                </statement>
+            </example>
+
+            <remark>
+                <p>
+                    The graph of the rate function
+                    <m>f(y)</m> is not the graph of
+                    a solution to the differential
+                    equation.
+                </p>
+                <p>
+                    The graph of <m>f</m> describes
+                    the relationship between the
+                    value of the dependent variable
+                    and its rate of change.
+                </p>
+                <p>
+                    A solution curve, on the other
+                    hand, describes how the dependent
+                    variable changes as a function
+                    of the independent variable.
+                </p>
+            </remark>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-fo5-classifying-equilibria">
+            <title>Classifying Equilibrium Solutions</title>
+
+            <p>
+                Equilibrium solutions provide more
+                than examples of constant solutions
+                to a differential equation.
+            </p>
+            <p>
+                They also provide a means of organizing
+                the behavior of nearby nonconstant
+                solutions.
+            </p>
+            <p>
+                For example, suppose that a system
+                is initially at an equilibrium
+                value and that a small disturbance
+                changes the value of the dependent
+                variable.
+            </p>
+            <p>
+                We might ask whether the system
+                returns toward its original
+                equilibrium value or moves farther
+                away from it.
+            </p>
+            <p>
+                The phase line provides a graphical
+                means of investigating this question.
+            </p>
+
+            <definition xml:id="def-equilibrium-source-sink-node">
+                <title>Source/Sink/Node</title>
+
+                <idx><h>source</h></idx>
+                <idx><h>sink</h></idx>
+                <idx><h>node</h></idx>
+                <idx><h>semistable equilibrium</h></idx>
+
+                <statement>
+                    <p>
+                        Suppose that <m>c</m> is an
+                        isolated equilibrium point
+                        of an autonomous differential
+                        equation.
+                    </p>
+                    <p>
+                        The equilibrium solution
+                        <m>y(x)=c</m> is said to be
+                        a <term>source</term> if
+                        sufficiently nearby nonconstant
+                        solutions move away from
+                        the equilibrium value on
+                        both sides as the independent
+                        variable increases.
+                    </p>
+                    <p>
+                        The equilibrium solution is
+                        said to be a <term>sink</term>
+                        if sufficiently nearby
+                        nonconstant solutions move
+                        toward the equilibrium value
+                        on both sides.
+                    </p>
+                    <p>
+                        The equilibrium solution is
+                        said to be a <term>node</term>,
+                        or a <term>semistable equilibrium</term>,
+                        if sufficiently nearby
+                        nonconstant solutions move
+                        toward the equilibrium value
+                        on one side and away from
+                        it on the other.
+                    </p>
+                </statement>
+            </definition>
+
+            <figure xml:id="fig-fo5-equilibrium-types">
+                <caption>
+                    The four possible local phase-line
+                    patterns associated with an
+                    isolated equilibrium point.
+                </caption>
+                <image width="95%">
+                    <xi:include href="img/fo5-equilibrium-types.xml"/>
+                </image>
+            </figure>
+
+            <p>
+                Notice in
+                <xref ref="fig-fo5-equilibrium-types"/>
+                that the classification of an
+                equilibrium point depends on the
+                directions of the arrows immediately
+                above and below that point.
+            </p>
+            <p>
+                Consequently, we do not need to know
+                the behavior of solutions far away
+                from an equilibrium point in order
+                to classify it.
+            </p>
+
+            <remark>
+                <p>
+                    The classifications of source,
+                    sink, and node are local
+                    classifications.
+                </p>
+                <p>
+                    Under the usual continuity and
+                    uniqueness assumptions, a sink
+                    is an asymptotically stable
+                    equilibrium because sufficiently
+                    nearby solutions remain nearby
+                    and approach the equilibrium
+                    value.
+                </p>
+                <p>
+                    A source is unstable because
+                    arbitrarily small disturbances
+                    can produce solutions that move
+                    away from the equilibrium value.
+                </p>
+                <p>
+                    A semistable equilibrium attracts
+                    solutions from one side and
+                    repels solutions from the other.
+                    It is therefore not stable with
+                    respect to arbitrary sufficiently
+                    small disturbances from both
+                    sides.
+                </p>
+                <p>
+                    The term node will have a
+                    different geometric meaning
+                    when we investigate systems
+                    of differential equations in
+                    Module SD.
+                </p>
+            </remark>
+
+            <example>
+                <title>Classifying the Logistic Equilibria</title>
+
+                <statement>
+                    <p>
+                        Consider again the differential
+                        equation
+                        <md>
+                            y'=0.1y(5-y).
+                        </md>
+                        From <xref ref="fo7-phase-line"/>,
+                        we see that the arrows
+                        immediately above and below
+                        zero point away from zero.
+                    </p>
+                    <p>
+                        Consequently, the equilibrium
+                        solution <m>y(x)=0</m> is a
+                        source.
+                    </p>
+                    <p>
+                        On the other hand, the arrows
+                        immediately above and below
+                        five point toward five.
+                        Consequently, the equilibrium
+                        solution <m>y(x)=5</m> is a
+                        sink.
+                    </p>
+
+                    <figure xml:id="fig-fo5-logistic-initial-values">
+                        <caption>
+                            Investigating the behavior
+                            of logistic solutions
+                            corresponding to different
+                            initial values.
+                        </caption>
+                        <interactive label="fo5-logistic-initial-values"
+                            platform="doenetml"
+                            width="90%" aspect="4:3">
+                            <slate surface="doenetml">
+                                <xi:include
+                                    href="img/fo5-logistic-initial-values.doenetml"
+                                    parse="text"/>
+                            </slate>
+                        </interactive>
+                    </figure>
+
+                    <p>
+                        In
+                        <xref ref="fig-fo5-logistic-initial-values"/>,
+                        select different nonnegative
+                        initial values.
+                    </p>
+                    <p>
+                        In particular, compare
+                        solutions beginning slightly
+                        above and slightly below
+                        five.
+                    </p>
+                    <p>
+                        How does changing the initial
+                        value influence the behavior
+                        of the solution?
+                    </p>
+                    <p>
+                        Next, compare the constant
+                        solution beginning at zero
+                        with solutions beginning at
+                        small positive values.
+                    </p>
+                    <p>
+                        Although these initial values
+                        are close together, their
+                        corresponding solutions exhibit
+                        substantially different
+                        long-term behavior.
+                    </p>
+                </statement>
+            </example>
+
+            <example>
+                <title>Investigating a Semistable Equilibrium</title>
+
+                <statement>
+                    <p>
+                        Consider the differential
+                        equation
+                        <md>
+                            y'=y^2.
+                        </md>
+                        The only equilibrium point
+                        is zero.
+                    </p>
+                    <p>
+                        Since
+                        <md>
+                            y^2\gt 0
+                        </md>
+                        whenever <m>y\neq 0</m>,
+                        solutions increase both
+                        above and below the
+                        equilibrium value.
+                    </p>
+                    <p>
+                        Consequently, solutions
+                        beginning below zero move
+                        toward zero, whereas
+                        solutions beginning above
+                        zero move away from zero.
+                    </p>
+
+                    <figure xml:id="fig-fo5-semistable">
+                        <caption>
+                            The slope field and phase
+                            line for <m>y'=y^2</m>.
+                            The equilibrium solution
+                            <m>y(x)=0</m> is semistable.
+                        </caption>
+                        <sidebyside widths="70% 25%">
+                            <image>
+                                <xi:include href="img/fo5-semistable-field.xml"/>
+                            </image>
+                            <image>
+                                <xi:include href="img/fo5-semistable-phaseline.xml"/>
+                            </image>
+                        </sidebyside>
+                    </figure>
+
+                    <p>
+                        Thus, the equilibrium
+                        solution <m>y(x)=0</m>
+                        exhibits both source and
+                        sink behavior.
+                        It is a semistable
+                        equilibrium.
+                    </p>
+                </statement>
+            </example>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-fo5-derivative-test">
+            <title>Classifying Equilibria Using the Rate Function</title>
+
+            <p>
+                Thus far, we have classified
+                equilibrium solutions by determining
+                the signs of the rate function
+                on either side of an equilibrium
+                point.
+            </p>
+            <p>
+                However, recall from differential
+                calculus that the derivative of a
+                function provides information about
+                its local behavior.
+            </p>
+            <p>
+                Suppose that <m>c</m> is an
+                equilibrium point of the
+                differential equation
+                <md>
+                    y'=f(y).
+                </md>
+                Then <m>f(c)=0</m>.
+            </p>
+            <p>
+                If <m>f'(c)\gt 0</m>, then the
+                graph of <m>f</m> crosses its
+                horizontal axis from below to
+                above at <m>c</m>.
+            </p>
+            <p>
+                Consequently, the rate function
+                is negative immediately below
+                <m>c</m> and positive immediately
+                above <m>c</m>.
+            </p>
+            <p>
+                The corresponding arrows on the
+                phase line point away from
+                the equilibrium value.
+            </p>
+            <p>
+                Similarly, if <m>f'(c)\lt 0</m>,
+                then the graph of <m>f</m> crosses
+                its horizontal axis from above
+                to below, and the corresponding
+                arrows point toward the equilibrium
+                value.
+            </p>
+
+            <theorem xml:id="thm-fo5-derivative-test">
+                <title>Derivative Test for Equilibrium Solutions</title>
+
+                <statement>
+                    <p>
+                        Suppose that <m>f</m> is
+                        continuously differentiable
+                        near an equilibrium point
+                        <m>c</m> of the autonomous
+                        differential equation
+                        <md>
+                            y'=f(y).
+                        </md>
+                        <ul>
+                            <li>
+                                <p>
+                                    If
+                                    <m>f'(c)\gt 0</m>,
+                                    then the equilibrium
+                                    solution is a source.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    If
+                                    <m>f'(c)\lt 0</m>,
+                                    then the equilibrium
+                                    solution is a sink.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    If
+                                    <m>f'(c)=0</m>,
+                                    then the test is
+                                    inconclusive.
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+                </statement>
+            </theorem>
+
+            <example>
+                <title>Applying the Derivative Test</title>
+
+                <statement>
+                    <p>
+                        Consider the differential
+                        equation
+                        <md>
+                            y'=0.1y(5-y).
+                        </md>
+                        The equilibrium points
+                        are zero and five.
+                    </p>
+                    <p>
+                        Letting
+                        <md>
+                            f(y)=0.1y(5-y),
+                        </md>
+                        we obtain
+                        <md>
+                            f'(y)=0.5-0.2y.
+                        </md>
+                        Consequently,
+                        <md>
+                            f'(0)=0.5\gt 0,
+                        </md>
+                        so the equilibrium
+                        solution <m>y(x)=0</m>
+                        is a source.
+                    </p>
+                    <p>
+                        Similarly,
+                        <md>
+                            f'(5)=-0.5\lt 0,
+                        </md>
+                        so the equilibrium
+                        solution <m>y(x)=5</m>
+                        is a sink.
+                    </p>
+                </statement>
+            </example>
+
+            <example>
+                <title>When the Derivative Test Is Inconclusive</title>
+
+                <statement>
+                    <p>
+                        Consider the three
+                        differential equations
+                        <md>
+                            <mrow>
+                                y' \amp =y^3,
+                            </mrow>
+                            <mrow>
+                                y' \amp =-y^3,
+                            </mrow>
+                            <mrow>
+                                y' \amp =y^2.
+                            </mrow>
+                        </md>
+                        Each differential equation
+                        has an equilibrium point
+                        at zero.
+                    </p>
+                    <p>
+                        Further, the derivative
+                        of each corresponding
+                        rate function is zero
+                        at that equilibrium point.
+                    </p>
+                    <p>
+                        Consequently, the derivative
+                        test is inconclusive in
+                        all three cases.
+                    </p>
+
+                    <figure xml:id="fig-fo5-inconclusive-test">
+                        <caption>
+                            Three rate functions
+                            having a horizontal
+                            tangent at their
+                            equilibrium point but
+                            producing different
+                            phase-line behavior.
+                        </caption>
+                        <image width="95%">
+                            <xi:include href="img/fo5-inconclusive-test.xml"/>
+                        </image>
+                    </figure>
+
+                    <p>
+                        Nevertheless, examining
+                        the signs of the rate
+                        functions shows that
+                        <ul>
+                            <li>
+                                <p>
+                                    For <m>y'=y^3</m>,
+                                    the equilibrium
+                                    solution is a source.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    For <m>y'=-y^3</m>,
+                                    the equilibrium
+                                    solution is a sink.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    For <m>y'=y^2</m>,
+                                    the equilibrium
+                                    solution is semistable.
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+                </statement>
+            </example>
+
+            <remark>
+                <p>
+                    The derivative test provides
+                    sufficient conditions for
+                    identifying sources and sinks.
+                </p>
+                <p>
+                    However, an equilibrium point
+                    at which <m>f'(c)=0</m> may
+                    be a source, a sink, or a
+                    semistable equilibrium.
+                </p>
+                <p>
+                    Consequently, the sign analysis
+                    used to construct a phase line
+                    remains the more general method
+                    for classifying isolated
+                    equilibrium points.
+                </p>
+            </remark>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-fo5-long-term-behavior">
+            <title>Predicting the Long-Term Behavior of Solutions</title>
+
+            <p>
+                In FO4, we investigated the
+                relationship between initial
+                conditions and solution curves.
+            </p>
+            <p>
+                In particular, we observed that
+                under appropriate conditions,
+                two distinct solution curves
+                cannot intersect.
+            </p>
+            <p>
+                For autonomous differential
+                equations, this observation
+                has an important consequence.
+            </p>
+
+            <theorem xml:id="thm-fo5-equilibrium-boundaries">
+                <title>Equilibrium Solutions as Boundaries</title>
+
+                <statement>
+                    <p>
+                        Suppose that <m>f</m> is
+                        continuously differentiable
+                        on an interval and that
+                        <m>c</m> is an equilibrium
+                        point of
+                        <md>
+                            y'=f(y).
+                        </md>
+                        A nonconstant solution
+                        cannot attain the equilibrium
+                        value <m>c</m> at an input
+                        in its interval of existence.
+                    </p>
+                </statement>
+            </theorem>
+
+            <p>
+                To understand the preceding result,
+                suppose that a nonconstant solution
+                satisfies
+                <md>
+                    y(a)=c.
+                </md>
+                Since <m>c</m> is an equilibrium
+                point, the constant function
+                <md>
+                    y(x)=c
+                </md>
+                also satisfies the differential
+                equation and the initial
+                condition <m>y(a)=c</m>.
+            </p>
+            <p>
+                This would produce two distinct
+                solutions to the same initial
+                value problem, contradicting
+                uniqueness.
+            </p>
+            <p>
+                Consequently, a nonconstant
+                solution cannot cross an
+                equilibrium solution.
+            </p>
+
+            <remark>
+                <p>
+                    Equilibrium solutions therefore
+                    partition the possible values
+                    of the dependent variable into
+                    regions.
+                </p>
+                <p>
+                    Under the assumptions of the
+                    preceding theorem, a solution
+                    beginning between two consecutive
+                    equilibrium values remains
+                    between those equilibrium
+                    values throughout its interval
+                    of existence.
+                </p>
+                <p>
+                    If the rate function is
+                    continuously differentiable
+                    on an open interval containing
+                    both equilibrium values, then
+                    such a solution exists for all
+                    forward values of the independent
+                    variable.
+                </p>
+            </remark>
+
+            <example>
+                <title>Predicting Limits from a Phase Line</title>
+
+                <statement>
+                    <p>
+                        Consider again
+                        <md>
+                            y'=(y+2)(y-1)(y-3).
+                        </md>
+                        Its phase line is given in
+                        <xref ref="fig-fo5-cubic-analysis"/>.
+                    </p>
+                    <p>
+                        Suppose that a solution
+                        satisfies the initial
+                        condition
+                        <md>
+                            y(0)=0.
+                        </md>
+                        Since zero lies between
+                        the equilibrium values
+                        negative two and one,
+                        the solution remains
+                        between those values.
+                    </p>
+                    <p>
+                        Further, the phase line
+                        indicates that the
+                        solution is increasing.
+                    </p>
+                    <p>
+                        Consequently, the solution
+                        is increasing and bounded
+                        above by one.
+                        It therefore approaches
+                        a finite limiting value.
+                    </p>
+                    <p>
+                        That limiting value must
+                        be an equilibrium point.
+                        Since one is the only
+                        possible equilibrium value
+                        in the direction of change,
+                        we obtain
+                        <md>
+                            \lim_{x\to\infty}y(x)=1.
+                        </md>
+                    </p>
+                    <p>
+                        Similarly, a solution
+                        satisfying
+                        <md>
+                            y(0)=2
+                        </md>
+                        is decreasing and bounded
+                        below by one.
+                        Consequently,
+                        <md>
+                            \lim_{x\to\infty}y(x)=1.
+                        </md>
+                    </p>
+
+                    <figure xml:id="fig-fo5-cubic-solutions">
+                        <caption>
+                            Solution curves for
+                            <m>y'=(y+2)(y-1)(y-3)</m>.
+                            Solutions beginning
+                            between negative two
+                            and three approach
+                            the equilibrium value
+                            one.
+                        </caption>
+                        <image width="85%">
+                            <xi:include href="img/fo5-cubic-solutions.xml"/>
+                        </image>
+                    </figure>
+
+                    <p>
+                        Notice that the equilibrium
+                        solution <m>y(x)=1</m>
+                        is a sink.
+                    </p>
+                    <p>
+                        In fact, every solution
+                        beginning in the interval
+                        <m>(-2,3)</m> approaches
+                        this equilibrium value as
+                        <m>x\to\infty</m>.
+                    </p>
+                </statement>
+            </example>
+
+            <definition xml:id="def-fo5-basin-attraction">
+                <title>Basin of Attraction</title>
+
+                <idx><h>basin of attraction</h></idx>
+
+                <statement>
+                    <p>
+                        The <term>basin of attraction</term>
+                        of an equilibrium point
+                        <m>c</m> is the collection
+                        of initial values for which
+                        the corresponding solutions
+                        exist for all forward values
+                        of the independent variable
+                        and approach <m>c</m> as
+                        the independent variable
+                        tends to infinity.
+                    </p>
+                </statement>
+            </definition>
+
+            <example>
+                <statement>
+                    <p>
+                        For the differential equation
+                        <md>
+                            y'=(y+2)(y-1)(y-3),
+                        </md>
+                        the basin of attraction
+                        of the equilibrium point
+                        <m>y=1</m> is
+                        <md>
+                            (-2,3).
+                        </md>
+                    </p>
+                    <p>
+                        The endpoints of this
+                        interval are not included
+                        because solutions beginning
+                        at negative two or three
+                        remain at their respective
+                        equilibrium values.
+                    </p>
+                    <p>
+                        For the logistic differential
+                        equation
+                        <md>
+                            y'=0.1y(5-y),
+                        </md>
+                        the basin of attraction
+                        of the equilibrium point
+                        <m>y=5</m> is
+                        <md>
+                            (0,\infty).
+                        </md>
+                    </p>
+                </statement>
+            </example>
+
+            <remark>
+                <p>
+                    Suppose that a solution to
+                    <m>y'=f(y)</m> exists for all
+                    sufficiently large values of
+                    <m>x</m> and satisfies
+                    <md>
+                        \lim_{x\to\infty}y(x)=L.
+                    </md>
+                    If <m>f</m> is continuous at
+                    <m>L</m>, then
+                    <md>
+                        f(L)=0.
                     </md>
                 </p>
-            </statement>
-        </definition>
+                <p>
+                    Indeed, if <m>f(L)</m> were
+                    nonzero, continuity would
+                    imply that the derivative
+                    eventually remained bounded
+                    away from zero.
+                    The solution could not then
+                    approach a finite limiting
+                    value.
+                </p>
+                <p>
+                    Thus, finite limiting values
+                    of solutions to continuous
+                    autonomous differential
+                    equations must be equilibrium
+                    values, provided those limiting
+                    values lie in the domain of
+                    the rate function.
+                </p>
+            </remark>
 
-        <example>
-            <statement>
-                <p>
-                    In <xref ref="ex-autonomous-logistic"/>, we see from <xref ref="autonomous-logistic-slopefield-1"/> that there are two equilibrium solutions: <m>y(x) = 5</m> and <m>y(x) = 0</m>.
-                </p>
-                <p>
-                    If we assume that the example describes the growth of a population, then the equilibrium solutions are communicating the carrying capacity of the population (<m>y(x) = 5</m>) and the zero-population point (<m>y(x) = 0</m>).
-                </p>
-                <p>
-                    For initial values within the interval <m>[0,5]</m>, we see population growth to the equilibrium point; for initial values outside of the equilibrium solutions, we see either a tendency away from (initial conditions below 0) or toward (initial conditions above 5) the equilibrium solutions. Physically, the first set of initial conditions don't make sense in a population context, but the second set of initial conditions demonstrate that when population is above the carrying capacity, it will always tend back toward the carrying capacity of the system.
-                </p>
-            </statement>
-        </example>
-        
-        <note>
-            <p>
-                When analyzing the qualitative behavior of autonomous differential equations, we can use a <em>phase line</em> or <em>phase diagram</em> to capture the entirety of the behavior without sketching the slope field.
-            </p>
-        </note>
+            <example>
+                <title>Unbounded Behavior and Finite-Time Blow-Up</title>
 
-        <definition xml:id="def-phase-line">
-            <title>Phase Line/Phase Diagram</title>
-            <idx><h>phase line</h></idx>
-            <idx><h>phase diagram</h></idx>
-            <statement>
-                <p>
-                    For an autonomous differential equation, the <term>phase line</term> or <term>phase diagram</term> for the differential equation is a diagram which captures the long-term behavior, drawn in the form of a line.
-                </p>
-            </statement>
-        </definition>
+                <statement>
+                    <p>
+                        Consider the initial value
+                        problem
+                        <md>
+                            y'=y^2,\qquad y(0)=1.
+                        </md>
+                        From the phase line in
+                        <xref ref="fig-fo5-semistable"/>,
+                        we know that the solution
+                        increases away from the
+                        equilibrium value zero.
+                    </p>
+                    <p>
+                        However, the phase line
+                        does not tell us how
+                        quickly the solution
+                        increases.
+                    </p>
+                    <p>
+                        Using separation of
+                        variables, we obtain
+                        <md>
+                            <mrow>
+                                \dfrac{dy}{y^2}
+                                \amp =dx
+                            </mrow>
+                            <mrow>
+                                -\dfrac{1}{y}
+                                \amp =x+C
+                            </mrow>
+                            <mrow>
+                                y
+                                \amp =-\dfrac{1}{x+C}.
+                            </mrow>
+                        </md>
+                        Applying the initial
+                        condition gives
+                        <md>
+                            y(x)=\dfrac{1}{1-x}.
+                        </md>
+                    </p>
+                    <p>
+                        The maximal interval of
+                        existence containing
+                        the initial input is
+                        <md>
+                            (-\infty,1).
+                        </md>
+                        Further,
+                        <md>
+                            \lim_{x\to 1^-}y(x)=\infty.
+                        </md>
+                    </p>
+                    <p>
+                        Thus, the solution becomes
+                        unbounded as the independent
+                        variable approaches a
+                        finite value.
+                    </p>
+                    <p>
+                        This phenomenon is called
+                        <em>finite-time blow-up</em>.
+                    </p>
+                </statement>
+            </example>
 
-        <example>
-            <statement>
+            <remark>
                 <p>
-                    Again drawing on <xref ref="ex-autonomous-logistic"/>, from the slope field in <xref ref="autonomous-logistic-slopefield-1"/>, we note that initial conditions above the carrying capacity result in solutions tending down toward the carrying capacity, while those below the zero-point tend toward <m>-\infty</m>. 
+                    Consider the differential
+                    equations
+                    <md>
+                        y'=y
+                        \qquad\text{and}\qquad
+                        y'=y^3.
+                    </md>
+                    Both differential equations
+                    have the same phase line:
+                    zero is an equilibrium point,
+                    positive solutions increase,
+                    and negative solutions decrease.
                 </p>
                 <p>
-                    To draw the phase line, draw a line (traditionally vertical, but horizontal communicates the same idea) with the equilibrium points marked.
+                    However, their solutions
+                    exhibit different behavior
+                    with respect to their intervals
+                    of existence.
                 </p>
-                <p>
-                    Then, use the information given to draw arrows in the segments created to indicate the direction of flow of the solutions. 
-                </p>
-                <p>
-                    The phase line for <xref ref="autonomous-logistic-slopefield-1"/> is shown below.
-                </p>
-                <figure xml:id="fo7-phase-line">
-                    <image width ="60%">
-                        <xi:include href="img/autonomous-logistic-phaseline-1.xml"/>
+
+                <figure xml:id="fig-fo5-same-phase-line">
+                    <caption>
+                        The solutions to
+                        <m>y'=y</m> and <m>y'=y^3</m>
+                        satisfying <m>y(0)=1</m>.
+                        The equations have identical
+                        phase lines but different
+                        intervals of existence.
+                    </caption>
+                    <image width="85%">
+                        <xi:include href="img/fo5-same-phase-line.xml"/>
                     </image>
-                    <caption>The phase line for the solutions to the equation <m>y' = 0.1y(5-y)</m></caption>
                 </figure>
+
+                <p>
+                    The solution to
+                    <m>y'=y</m> satisfying
+                    <m>y(0)=1</m> is
+                    <md>
+                        y(x)=e^x,
+                    </md>
+                    which exists for all real
+                    values of <m>x</m>.
+                </p>
+                <p>
+                    The solution to
+                    <m>y'=y^3</m> satisfying
+                    <m>y(0)=1</m> is
+                    <md>
+                        y(x)=\dfrac{1}{\sqrt{1-2x}},
+                    </md>
+                    whose maximal interval of
+                    existence is
+                    <md>
+                        (-\infty,1/2).
+                    </md>
+                </p>
+                <p>
+                    Consequently, a phase line
+                    provides information about
+                    the direction of change of
+                    solutions but does not, by
+                    itself, determine their
+                    intervals of existence.
+                </p>
+            </remark>
+
+        </subsubsection>
+
+    </subsection>
+
+    <subsection xml:id="sec-fo5-parameter-dependent-equations">
+        <title>Parameter-Dependent Autonomous Equations</title>
+
+        <p>
+            In the preceding examples, the rate
+            function associated with each
+            differential equation was fixed.
+        </p>
+        <p>
+            However, when using differential
+            equations to model phenomena, the
+            rate function often depends on
+            one or more parameters.
+        </p>
+        <p>
+            For example, consider the logistic
+            differential equation
+            <md>
+                y'=ky(K-y),
+            </md>
+            where <m>k</m> and <m>K</m> are
+            positive constants.
+        </p>
+        <p>
+            Changing the value of <m>k</m>
+            influences the magnitude of the
+            rate of change without changing
+            the equilibrium values or the
+            directions of change between them.
+        </p>
+        <p>
+            Changing the value of <m>K</m>,
+            however, changes the location
+            of one of the equilibrium points.
+        </p>
+        <p>
+            More generally, changing a parameter
+            may change the number of equilibrium
+            solutions or the classifications
+            of those equilibrium solutions.
+        </p>
+
+        <example>
+            <title>Investigating a Family of Autonomous Equations</title>
+
+            <statement>
+                <p>
+                    Consider the family of
+                    differential equations
+                    <md>
+                        y'=y^3-\mu y,
+                    </md>
+                    where <m>\mu</m> is a real
+                    parameter.
+                </p>
+                <p>
+                    To determine the equilibrium
+                    solutions, we solve
+                    <md>
+                        <mrow>
+                            y^3-\mu y
+                            \amp =0
+                        </mrow>
+                        <mrow>
+                            y(y^2-\mu)
+                            \amp =0.
+                        </mrow>
+                    </md>
+                    Notice that <m>y=0</m>
+                    is an equilibrium point
+                    for every value of
+                    <m>\mu</m>.
+                </p>
+                <p>
+                    Additional equilibrium points
+                    must satisfy
+                    <md>
+                        y^2=\mu.
+                    </md>
+                    Consequently, the number
+                    of equilibrium points depends
+                    on the sign of <m>\mu</m>.
+                </p>
+
+                <figure xml:id="fig-fo5-parameter-investigation">
+                    <caption>
+                        Investigating how the
+                        parameter <m>\mu</m>
+                        influences the rate
+                        function and its zeros.
+                    </caption>
+                    <interactive label="fo5-parameter-investigation"
+                        platform="doenetml"
+                        width="90%" aspect="4:3">
+                        <slate surface="doenetml">
+                            <xi:include
+                                href="img/fo5-parameter-investigation.doenetml"
+                                parse="text"/>
+                        </slate>
+                    </interactive>
+                </figure>
+
+                <p>
+                    In
+                    <xref ref="fig-fo5-parameter-investigation"/>,
+                    vary the parameter <m>\mu</m>.
+                </p>
+                <p>
+                    Observe how the number of
+                    zeros of the rate function
+                    changes as <m>\mu</m> passes
+                    through zero.
+                </p>
+                <p>
+                    Further, observe how the
+                    rate function changes sign
+                    near the equilibrium point
+                    at zero.
+                </p>
             </statement>
         </example>
 
-        <definition xml:id="def-equilibrium-source-sink-node">
-            <title>Source/Sink/Node</title>
-            <idx><h>source</h></idx>
-            <idx><h>sink</h></idx>
-            <idx><h>node</h></idx>
+        <p>
+            We can analyze the family of
+            differential equations by
+            considering three cases.
+        </p>
+
+        <example>
+            <title>Case 1: Negative Parameter Values</title>
+
             <statement>
                 <p>
-                    An equilibrium solution is said to be a <term>source</term> if solution curves nearby tend away from the equilibrium solution.
+                    Suppose that <m>\mu\lt 0</m>.
+                    Since the equation
+                    <md>
+                        y^2=\mu
+                    </md>
+                    has no real solutions, zero
+                    is the only equilibrium
+                    point.
                 </p>
                 <p>
-                    An equilibrium solution is said to be a <term>sink</term> if solution curves nearby tend toward the equilibrium solution.
+                    Further, since
+                    <md>
+                        y^2-\mu\gt 0
+                    </md>
+                    for every real value of
+                    <m>y</m>, the sign of
+                    <md>
+                        f(y)=y(y^2-\mu)
+                    </md>
+                    is determined by the
+                    sign of <m>y</m>.
                 </p>
                 <p>
-                    An equilibrium solution is said to be a <term>node</term> if it exhibits both source and sink behavior.
+                    Consequently, negative
+                    solutions decrease and
+                    positive solutions increase.
+                    The equilibrium solution
+                    <m>y(x)=0</m> is a source.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>Case 2: The Parameter Value Zero</title>
+
+            <statement>
+                <p>
+                    Suppose that <m>\mu=0</m>.
+                    The differential equation
+                    becomes
+                    <md>
+                        y'=y^3.
+                    </md>
+                    Again, zero is the only
+                    equilibrium point.
+                </p>
+                <p>
+                    Negative solutions decrease
+                    and positive solutions
+                    increase.
+                    Consequently, the equilibrium
+                    solution <m>y(x)=0</m>
+                    remains a source.
+                </p>
+                <p>
+                    Notice that although
+                    <md>
+                        f'(0)=0,
+                    </md>
+                    the equilibrium solution
+                    is not semistable.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>Case 3: Positive Parameter Values</title>
+
+            <statement>
+                <p>
+                    Suppose that <m>\mu\gt 0</m>.
+                    The equation
+                    <md>
+                        y(y^2-\mu)=0
+                    </md>
+                    now has three distinct
+                    real solutions:
+                    <md>
+                        y=-\sqrt{\mu},
+                        \qquad y=0,
+                        \qquad y=\sqrt{\mu}.
+                    </md>
+                </p>
+                <p>
+                    We can classify these
+                    equilibrium points using
+                    the derivative test.
+                </p>
+                <p>
+                    Since
+                    <md>
+                        f(y)=y^3-\mu y,
+                    </md>
+                    we obtain
+                    <md>
+                        f'(y)=3y^2-\mu.
+                    </md>
+                    Evaluating at zero gives
+                    <md>
+                        f'(0)=-\mu\lt 0.
+                    </md>
+                    Consequently, zero is
+                    now a sink.
+                </p>
+                <p>
+                    Evaluating at the remaining
+                    equilibrium points gives
+                    <md>
+                        f'(\pm\sqrt{\mu})
+                        =3\mu-\mu
+                        =2\mu\gt 0.
+                    </md>
+                    Consequently, both
+                    <m>-\sqrt{\mu}</m> and
+                    <m>\sqrt{\mu}</m> are
+                    sources.
+                </p>
+            </statement>
+        </example>
+
+        <figure xml:id="fig-fo5-parameter-phase-lines">
+            <caption>
+                Phase lines for
+                <m>y'=y^3-\mu y</m>
+                corresponding to five
+                different parameter values.
+            </caption>
+            <image width="95%">
+                <xi:include href="img/fo5-parameter-phase-lines.xml"/>
+            </image>
+        </figure>
+
+        <p>
+            Notice in
+            <xref ref="fig-fo5-parameter-phase-lines"/>
+            that the qualitative structure
+            of the differential equation
+            changes as the parameter passes
+            through zero.
+        </p>
+        <p>
+            For negative parameter values,
+            the differential equation has
+            one equilibrium solution, which
+            is a source.
+        </p>
+        <p>
+            For positive parameter values,
+            the differential equation has
+            three equilibrium solutions:
+            two sources and one sink.
+        </p>
+
+        <definition xml:id="def-fo5-bifurcation">
+            <title>Bifurcation</title>
+
+            <idx><h>bifurcation</h></idx>
+
+            <statement>
+                <p>
+                    A <term>bifurcation</term> is
+                    a qualitative change in the
+                    behavior of a parameter-dependent
+                    differential equation as a
+                    parameter passes through a
+                    particular value.
+                </p>
+                <p>
+                    Such a change may involve
+                    the creation or disappearance
+                    of equilibrium solutions or
+                    a change in their stability.
+                </p>
+                <p>
+                    A parameter value at which
+                    such a change occurs is
+                    called a
+                    <term>bifurcation value</term>.
                 </p>
             </statement>
         </definition>
 
-        <example>
+        <p>
+            For the family of differential
+            equations
+            <md>
+                y'=y^3-\mu y,
+            </md>
+            the bifurcation value is
+            <m>\mu=0</m>.
+        </p>
+        <p>
+            We can represent the equilibrium
+            points associated with different
+            parameter values in a coordinate
+            plane whose horizontal axis
+            represents the parameter and
+            whose vertical axis represents
+            the equilibrium value.
+        </p>
+
+        <definition xml:id="def-fo5-bifurcation-diagram">
+            <title>Bifurcation Diagram</title>
+
+            <idx><h>bifurcation diagram</h></idx>
+
             <statement>
                 <p>
-                    For <xref ref="autonomous-logistic-slopefield-1"/> and <xref ref="fo7-phase-line"/>, the equilibrium solution <m>y(x) = 5</m> is a sink because the solutions on either side tend toward 5; on the other hand, <m>y(x) = 0</m> is a source because the solutions on either side tend away from 0.
+                    A <term>bifurcation diagram</term>
+                    is a graphical representation
+                    of the equilibrium values
+                    of a parameter-dependent
+                    autonomous differential
+                    equation as functions or
+                    relations of the parameter.
+                </p>
+                <p>
+                    Different line styles may
+                    be used to distinguish
+                    attracting and repelling
+                    equilibrium branches.
                 </p>
             </statement>
-        </example>
+        </definition>
+
+        <figure xml:id="fig-fo5-bifurcation-diagram">
+            <caption>
+                The bifurcation diagram for
+                <m>y'=y^3-\mu y</m>.
+                Solid curves represent sinks,
+                and dashed curves represent
+                sources.
+            </caption>
+            <image width="80%">
+                <xi:include href="img/fo5-bifurcation-diagram.xml"/>
+            </image>
+        </figure>
+
+        <p>
+            Notice that the bifurcation diagram
+            represents the equilibrium points
+            determined by
+            <md>
+                y(y^2-\mu)=0.
+            </md>
+            The horizontal branch corresponds
+            to the equilibrium point
+            <m>y=0</m>, which exists for
+            every parameter value.
+        </p>
+        <p>
+            The two remaining branches
+            correspond to the equilibrium
+            points
+            <md>
+                y=\pm\sqrt{\mu},
+            </md>
+            which exist only when
+            <m>\mu\geq 0</m> and are distinct
+            from zero when <m>\mu\gt 0</m>.
+        </p>
+        <p>
+            The change in line style along
+            the horizontal branch indicates
+            the change in classification
+            of the equilibrium solution
+            <m>y(x)=0</m>.
+        </p>
+
+        <remark>
+            <p>
+                A bifurcation diagram is not
+                a graph of a solution to a
+                differential equation.
+            </p>
+            <p>
+                Rather, it describes how the
+                equilibrium points and their
+                classifications depend on a
+                parameter.
+            </p>
+            <p>
+                Consequently, it summarizes
+                information associated with
+                an entire family of autonomous
+                differential equations.
+            </p>
+        </remark>
+
+    </subsection>
+
+    <subsection xml:id="sec-fo5-synthesis">
+        <title>Synthesizing Qualitative Information</title>
+
+        <p>
+            Throughout this section, we have
+            encountered several representations
+            of autonomous differential equations.
+        </p>
+        <p>
+            Each representation provides
+            information about the relationship
+            between the dependent variable
+            and its rate of change.
+        </p>
+
+        <table>
+            <title>
+                Representations of Autonomous
+                Differential Equations
+            </title>
+            <tabular top="medium">
+                <row header="yes" bottom="medium">
+                    <cell>Representation</cell>
+                    <cell>Information Communicated</cell>
+                </row>
+                <row>
+                    <cell>Differential equation</cell>
+                    <cell>
+                        The relationship between
+                        the dependent variable
+                        and its rate of change.
+                    </cell>
+                </row>
+                <row>
+                    <cell>Rate function</cell>
+                    <cell>
+                        The sign and magnitude
+                        of the rate of change
+                        at each value of the
+                        dependent variable.
+                    </cell>
+                </row>
+                <row>
+                    <cell>Slope field</cell>
+                    <cell>
+                        The slopes of solution
+                        curves at points in
+                        the coordinate plane.
+                    </cell>
+                </row>
+                <row>
+                    <cell>Phase line</cell>
+                    <cell>
+                        Equilibrium values and
+                        the directions of change
+                        of solutions.
+                    </cell>
+                </row>
+                <row>
+                    <cell>Solution curve</cell>
+                    <cell>
+                        The behavior of an
+                        individual solution
+                        as the independent
+                        variable changes.
+                    </cell>
+                </row>
+                <row bottom="medium">
+                    <cell>Bifurcation diagram</cell>
+                    <cell>
+                        Changes in equilibrium
+                        values and their stability
+                        as a parameter varies.
+                    </cell>
+                </row>
+            </tabular>
+        </table>
+
         <exercise>
             <statement>
                 <p>
-                    For each differential equation below, draw the phase line and classify each equilibrium solution as a sink, source, or node.
+                    For each differential equation
+                    below, determine the equilibrium
+                    solutions, construct a phase line,
+                    and classify each equilibrium
+                    solution as a source, sink,
+                    or node.
                 </p>
                 <p>
                     <ol marker="a.">
                         <li>
                             <p>
-                                <m>y' = y(y-2)(y+3)</m>
+                                <m>y'=y(y-2)(y+3)</m>
                             </p>
                         </li>
                         <li>
                             <p>
-                                <m>y' = y^2(y-2)(y+1)</m>
+                                <m>y'=y^2(y-2)(y+1)</m>
                             </p>
                         </li>
                         <li>
                             <p>
-                                <m>y' = \cos(y)</m>
+                                <m>y'=\cos(y)</m>
                             </p>
                         </li>
                         <li>
                             <p>
-                                <m>y' = \sin^2(y)</m>
+                                <m>y'=\sin^2(y)</m>
                             </p>
                         </li>
                     </ol>
                 </p>
             </statement>
         </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Consider the differential
+                    equation
+                    <md>
+                        y'=y(4-y).
+                    </md>
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                Determine the
+                                equilibrium solutions.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Construct a phase
+                                line and classify
+                                the equilibrium
+                                solutions.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the
+                                limiting behavior
+                                of solutions
+                                satisfying
+                                <m>y(0)=1</m>
+                                and <m>y(0)=6</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the basin
+                                of attraction of
+                                each sink.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Explain what can
+                                and cannot be
+                                concluded from the
+                                phase line about
+                                a solution satisfying
+                                <m>y(0)=-1</m>.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Consider the family of
+                    differential equations
+                    <md>
+                        y'=y^2-\mu.
+                    </md>
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                Determine the
+                                equilibrium points
+                                when <m>\mu\lt 0</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the
+                                equilibrium points
+                                when <m>\mu=0</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the
+                                equilibrium points
+                                when <m>\mu\gt 0</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Construct a phase
+                                line corresponding
+                                to each case.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Classify each
+                                equilibrium solution.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Identify the
+                                bifurcation value
+                                and sketch the
+                                bifurcation diagram.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Construct an autonomous
+                    differential equation
+                    exhibiting each of the
+                    following characteristics.
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                Exactly one
+                                equilibrium solution,
+                                which is a sink.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Exactly one
+                                equilibrium solution,
+                                which is a source.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Exactly one
+                                equilibrium solution,
+                                which is semistable.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Exactly three
+                                equilibrium solutions,
+                                two of which are
+                                sinks.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                No equilibrium
+                                solutions, with
+                                every solution
+                                decreasing.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <assemblage>
+            <title>Understanding Autonomous Differential Equations</title>
+
+            <p>
+                The following ideas are particularly
+                important when investigating
+                autonomous differential equations.
+                <ul>
+                    <li>
+                        <p>
+                            An autonomous differential
+                            equation describes a
+                            rate of change that
+                            depends only on the
+                            dependent variable.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Equilibrium solutions
+                            are constant functions
+                            corresponding to zeros
+                            of the rate function.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            A phase line represents
+                            equilibrium points and
+                            the directions of
+                            change of solutions.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The directions of
+                            change near an equilibrium
+                            point determine whether
+                            it is a source, sink,
+                            or semistable equilibrium.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Under appropriate
+                            uniqueness assumptions,
+                            equilibrium solutions
+                            act as boundaries that
+                            nonconstant solutions
+                            cannot cross.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Phase lines can help
+                            us determine the
+                            limiting behavior of
+                            solutions, but do not
+                            independently determine
+                            their intervals of
+                            existence.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Changing a parameter
+                            may change the number,
+                            location, or stability
+                            of equilibrium solutions.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+        </assemblage>
+
+        <p>
+            In this section, we have investigated
+            how the structure of an autonomous
+            differential equation determines
+            the qualitative behavior of its
+            solutions.
+        </p>
+        <p>
+            These ideas are particularly useful
+            when differential equations are
+            used to model physical, biological,
+            and other phenomena.
+        </p>
+        <p>
+            Equilibrium solutions may represent
+            steady temperatures, population
+            capacities, chemical concentrations,
+            or other states in which a quantity
+            remains unchanged.
+        </p>
+        <p>
+            Further, the classification of
+            equilibrium solutions can help
+            us understand how a system responds
+            to disturbances from those states.
+        </p>
+        <p>
+            In FO6, we will investigate how
+            differential equations can be
+            developed from descriptions of
+            phenomena and how both quantitative
+            and qualitative analysis can help
+            us understand the resulting models.
+        </p>
+
     </subsection>
 
 </section>

@@ -1,0 +1,83 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo5-logistic-slopefield">
+
+    <diagram dimensions="(500,350)" margins="15">
+
+        <definition>f(x,y)=0.1*y*(5-y)</definition>
+
+        <definition>sol(x,b)=5*b/(b+(5-b)*exp(-0.5*x))</definition>
+
+        <definition>g1(x)=sol(x,0.5)</definition>
+        <definition>g2(x)=sol(x,1.5)</definition>
+        <definition>g3(x)=sol(x,3)</definition>
+        <definition>g4(x)=sol(x,6)</definition>
+        <definition>g5(x)=sol(x,7)</definition>
+        <definition>g6(x)=sol(x,-0.5)</definition>
+
+        <coordinates bbox="(0,-2,10,8)">
+
+            <grid/>
+
+            <axes xlabel="x" ylabel="y"/>
+
+            <slope-field at="field"
+                         function="f"
+                         stroke="black"
+                         thickness="1"/>
+
+            <group at="positive-solutions">
+
+                <graph function="g1"
+                       stroke="darkblue" thickness="3"/>
+
+                <graph function="g2"
+                       stroke="darkblue" thickness="3"/>
+
+                <graph function="g3"
+                       stroke="darkblue" thickness="3"/>
+
+                <graph function="g4"
+                       stroke="darkblue" thickness="3"/>
+
+                <graph function="g5"
+                       stroke="darkblue" thickness="3"/>
+
+            </group>
+
+            <graph at="negative-solution"
+                   function="g6"
+                   domain="(0,2)"
+                   stroke="darkblue"
+                   thickness="3"/>
+
+            <group at="equilibria">
+
+                <line p1="(0,0)" p2="(10,0)"
+                      stroke="darkred" thickness="3"/>
+
+                <line p1="(0,5)" p2="(10,5)"
+                      stroke="darkred" thickness="3"/>
+
+            </group>
+
+        </coordinates>
+
+        <annotations text="Logistic slope field with equilibrium and nonconstant solutions">
+
+            <annotation ref="field"
+                        text="Slopes are positive between zero and five and negative outside this interval."/>
+
+            <annotation ref="positive-solutions"
+                        text="Solutions beginning between zero and five increase toward five. Solutions beginning above five decrease toward five."/>
+
+            <annotation ref="negative-solution"
+                        text="A solution beginning below zero decreases away from zero."/>
+
+            <annotation ref="equilibria"
+                        text="Two horizontal equilibrium solutions at y equals zero and y equals five."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

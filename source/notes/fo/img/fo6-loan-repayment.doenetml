@@ -1,0 +1,66 @@
+<p>
+    Consider a loan with an initial balance
+    of 10000 dollars and a continuously
+    compounded annual interest rate of
+    6 percent.
+</p>
+
+<slider name="p"
+        from="0"
+        to="1800"
+        step="100"
+        initialValue="1200"
+        showValue="true">
+    <label>Annual repayment rate (dollars)</label>
+</slider>
+
+<graph xmin="0"
+       xmax="20"
+       ymin="-2000"
+       ymax="25000">
+
+    <xLabel>Time (years)</xLabel>
+    <yLabel>Balance (dollars)</yLabel>
+
+    <function styleNumber="2">
+        0
+    </function>
+
+    <function styleNumber="1">
+        $p/0.06+(10000-$p/0.06)*exp(0.06*x)
+    </function>
+
+    <point fixed="true">
+        (0,10000)
+    </point>
+
+</graph>
+
+<p>
+    The initial rate of change of the
+    outstanding balance is
+    <math simplify="full">600-$p</math>
+    dollars per year.
+</p>
+
+<p>
+    Determine the repayment rate for which
+    the outstanding balance remains constant.
+</p>
+
+<p>
+    What happens when the repayment rate is
+    smaller than this value?
+</p>
+
+<p>
+    What happens when the repayment rate is
+    greater than this value?
+</p>
+
+<p>
+    The mathematical solution may extend
+    below zero. The physical model ceases
+    to apply once the outstanding balance
+    reaches zero.
+</p>

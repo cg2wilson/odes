@@ -1,0 +1,70 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo5-same-phase-line">
+
+    <diagram dimensions="(500,350)" margins="15">
+
+        <definition>f(x)=exp(x)</definition>
+        <definition>g(x)=1/sqrt(1-2*x)</definition>
+
+        <coordinates bbox="(-0.2,-0.5,2.2,8.5)">
+
+            <grid/>
+
+            <axes xlabel="x" ylabel="y"/>
+
+            <line at="asymptote"
+                  p1="(0.5,0)" p2="(0.5,8)"
+                  stroke="black"
+                  thickness="1"
+                  dash="5 4"/>
+
+            <graph at="exponential-solution"
+                   function="f"
+                   domain="(0,2)"
+                   stroke="darkblue"
+                   thickness="3"/>
+
+            <graph at="cubic-solution"
+                   function="g"
+                   domain="(0,0.492)"
+                   stroke="darkred"
+                   thickness="3"/>
+
+            <point at="initial-condition"
+                   p="(0,1)"
+                   size="5"
+                   fill="black"/>
+
+            <label anchor="(1.5,3.5)" alignment="east">
+                <m>y=e^x</m>
+            </label>
+
+            <label anchor="(0.65,6.5)" alignment="east">
+                <m>y=\frac{1}{\sqrt{1-2x}}</m>
+            </label>
+
+            <label anchor="(0.5,8.2)" alignment="center">
+                <m>x=\frac12</m>
+            </label>
+
+        </coordinates>
+
+        <annotations text="Two solutions with identical phase-line behavior but different intervals of existence">
+
+            <annotation ref="initial-condition"
+                        text="Both solutions satisfy the initial condition y of zero equals one."/>
+
+            <annotation ref="exponential-solution"
+                        text="The exponential solution increases without bound as x tends to infinity and exists for every real input."/>
+
+            <annotation ref="cubic-solution"
+                        text="The solution to y prime equals y cubed increases without bound as x approaches one half from the left."/>
+
+            <annotation ref="asymptote"
+                        text="A dashed vertical line at x equals one half represents the finite-time blow-up of the cubic solution."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

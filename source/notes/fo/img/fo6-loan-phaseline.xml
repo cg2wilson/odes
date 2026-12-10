@@ -1,0 +1,63 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo6-loan-phaseline">
+
+    <diagram dimensions="(300,300)" margins="10">
+
+        <coordinates bbox="(-2,-3.5,4,3.5)">
+
+            <line p1="(0,-3)" p2="(0,3)"
+                  stroke="black" thickness="1"/>
+
+            <label anchor="(0,3.3)" color="black">
+                <m>A</m>
+            </label>
+
+            <point at="equilibrium"
+                   p="(0,0)" size="5"
+                   fill="darkred"
+                   alignment="east">
+                <m>\frac{p}{r}</m>
+            </point>
+
+            <line at="increasing"
+                  p1="(0,0.5)" p2="(0,2.5)"
+                  arrows="1"
+                  stroke="darkblue"
+                  thickness="3"/>
+
+            <line at="decreasing"
+                  p1="(0,-0.5)" p2="(0,-2.5)"
+                  arrows="1"
+                  stroke="darkblue"
+                  thickness="3"/>
+
+            <label anchor="(2,1.5)" color="black">
+                Balance increases
+            </label>
+
+            <label anchor="(2,-1.5)" color="black">
+                Balance decreases
+            </label>
+
+            <label anchor="(-1,0)" color="black">
+                Source
+            </label>
+
+        </coordinates>
+
+        <annotations text="Phase line for the loan repayment model">
+
+            <annotation ref="equilibrium"
+                        text="The equilibrium balance is p divided by r. At this balance, repayments equal accrued interest."/>
+
+            <annotation ref="increasing"
+                        text="Above the equilibrium, the outstanding balance increases."/>
+
+            <annotation ref="decreasing"
+                        text="Below the equilibrium, the outstanding balance decreases. The physical loan model ends when the balance reaches zero."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

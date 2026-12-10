@@ -1,0 +1,35 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo5-autonomous-field">
+
+    <diagram dimensions="(300,320)" margins="15">
+
+        <definition>f(x,y)=2-y</definition>
+
+        <coordinates bbox="(-3,-3,3,3)"
+                     destination="(0,0,270,270)">
+
+            <grid/>
+
+            <axes xlabel="x" ylabel="y"/>
+
+            <slope-field at="field"
+                         function="f"
+                         stroke="black"
+                         thickness="2"/>
+
+        </coordinates>
+
+        <label anchor="(135,290)" alignment="center">
+            <m>y'=2-y</m>
+        </label>
+
+        <annotations text="Slope field of an autonomous differential equation">
+
+            <annotation ref="field"
+                        text="Slopes are identical along each horizontal line. Slopes are positive below y equals two, zero at y equals two, and negative above y equals two."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

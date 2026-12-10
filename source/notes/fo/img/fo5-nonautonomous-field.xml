@@ -1,0 +1,35 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo5-nonautonomous-field">
+
+    <diagram dimensions="(300,320)" margins="15">
+
+        <definition>f(x,y)=x-y</definition>
+
+        <coordinates bbox="(-3,-3,3,3)"
+                     destination="(0,0,270,270)">
+
+            <grid/>
+
+            <axes xlabel="x" ylabel="y"/>
+
+            <slope-field at="field"
+                         function="f"
+                         stroke="black"
+                         thickness="2"/>
+
+        </coordinates>
+
+        <label anchor="(135,290)" alignment="center">
+            <m>y'=x-y</m>
+        </label>
+
+        <annotations text="Slope field of a nonautonomous differential equation">
+
+            <annotation ref="field"
+                        text="Slopes are zero along the diagonal y equals x, positive below the diagonal, and negative above it. Slopes vary along horizontal lines."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

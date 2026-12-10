@@ -1,0 +1,75 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo5-semistable-field">
+
+    <diagram dimensions="(400,320)" margins="15">
+
+        <definition>f(x,y)=y^2</definition>
+
+        <definition>g1(x)=-1/(1+x)</definition>
+        <definition>g2(x)=-2/(1+2*x)</definition>
+        <definition>g3(x)=0.5/(1-0.5*x)</definition>
+        <definition>g4(x)=1/(1-x)</definition>
+
+        <coordinates bbox="(0,-3,4,3)">
+
+            <grid/>
+
+            <axes xlabel="x" ylabel="y"/>
+
+            <slope-field at="field"
+                         function="f"
+                         stroke="black"
+                         thickness="1"/>
+
+            <group at="attracted-solutions">
+
+                <graph function="g1"
+                       stroke="darkblue"
+                       thickness="3"/>
+
+                <graph function="g2"
+                       stroke="darkblue"
+                       thickness="3"/>
+
+            </group>
+
+            <group at="repelled-solutions">
+
+                <graph function="g3"
+                       domain="(0,1.66)"
+                       stroke="darkblue"
+                       thickness="3"/>
+
+                <graph function="g4"
+                       domain="(0,0.66)"
+                       stroke="darkblue"
+                       thickness="3"/>
+
+            </group>
+
+            <line at="equilibrium"
+                  p1="(0,0)" p2="(4,0)"
+                  stroke="darkred"
+                  thickness="3"/>
+
+        </coordinates>
+
+        <annotations text="Slope field and solutions for y prime equals y squared">
+
+            <annotation ref="field"
+                        text="Slopes are positive everywhere except along y equals zero, where slopes are zero."/>
+
+            <annotation ref="equilibrium"
+                        text="The horizontal equilibrium solution y equals zero."/>
+
+            <annotation ref="attracted-solutions"
+                        text="Negative solutions increase toward zero."/>
+
+            <annotation ref="repelled-solutions"
+                        text="Positive solutions increase away from zero and become unbounded in finite time."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

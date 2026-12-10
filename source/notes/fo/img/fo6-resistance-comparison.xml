@@ -1,0 +1,80 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo6-resistance-comparison">
+
+    <diagram dimensions="(500,350)" margins="15">
+
+        <definition>f(t)=10*t</definition>
+
+        <definition>g(t)=20*(1-exp(-t/2))</definition>
+
+        <definition>
+            h(t)=20*(exp(t)-1)/(exp(t)+1)
+        </definition>
+
+        <coordinates bbox="(0,-5,10,105)">
+
+            <grid/>
+
+            <axes xlabel="t" ylabel="v"/>
+
+            <line at="terminal-velocity"
+                  p1="(0,20)" p2="(10,20)"
+                  stroke="black"
+                  thickness="1"
+                  dash="3 4"/>
+
+            <graph at="no-resistance"
+                   function="f"
+                   domain="(0,10)"
+                   stroke="black"
+                   thickness="2"
+                   dash="8 4"/>
+
+            <graph at="linear-resistance"
+                   function="g"
+                   domain="(0,10)"
+                   stroke="darkblue"
+                   thickness="3"/>
+
+            <graph at="quadratic-resistance"
+                   function="h"
+                   domain="(0,10)"
+                   stroke="darkred"
+                   thickness="3"
+                   dash="6 3"/>
+
+            <label anchor="(7,80)" color="black">
+                No resistance
+            </label>
+
+            <label anchor="(5,30)" color="black">
+                Quadratic resistance
+            </label>
+
+            <label anchor="(5,8)" color="black">
+                Linear resistance
+            </label>
+
+            <point p="(0,0)" size="4" fill="black"/>
+
+        </coordinates>
+
+        <annotations text="Comparison of three falling-body models">
+
+            <annotation ref="no-resistance"
+                        text="Without resistance, velocity increases linearly without bound."/>
+
+            <annotation ref="linear-resistance"
+                        text="With linear resistance, velocity increases toward 20 meters per second."/>
+
+            <annotation ref="quadratic-resistance"
+                        text="With quadratic resistance, velocity also increases toward 20 meters per second, but approaches that value more quickly for the chosen parameters."/>
+
+            <annotation ref="terminal-velocity"
+                        text="A horizontal reference line indicates the common terminal velocity of 20 meters per second."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

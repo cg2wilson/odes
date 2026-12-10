@@ -1,0 +1,140 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo6-equilibrium-comparison">
+
+    <diagram dimensions="(650,330)" margins="10">
+
+        <definition>
+            f(t,b)=5+(b-5)*exp(-0.5*t)
+        </definition>
+
+        <definition>
+            g(t,b)=5+(b-5)*exp(0.5*t)
+        </definition>
+
+        <definition>f1(t)=f(t,1)</definition>
+        <definition>f2(t)=f(t,3)</definition>
+        <definition>f3(t)=f(t,4)</definition>
+        <definition>f4(t)=f(t,6)</definition>
+        <definition>f5(t)=f(t,7)</definition>
+        <definition>f6(t)=f(t,9)</definition>
+
+        <definition>g1(t)=g(t,1)</definition>
+        <definition>g2(t)=g(t,3)</definition>
+        <definition>g3(t)=g(t,4)</definition>
+        <definition>g4(t)=g(t,6)</definition>
+        <definition>g5(t)=g(t,7)</definition>
+        <definition>g6(t)=g(t,9)</definition>
+
+        <coordinates bbox="(0,0,5,10)"
+                     destination="(35,40,290,255)">
+
+            <grid/>
+
+            <axes xlabel="t" ylabel="Q"/>
+
+            <group at="attracting-solutions">
+
+                <graph function="f1"
+                       stroke="darkblue" thickness="2"/>
+
+                <graph function="f2"
+                       stroke="darkblue" thickness="2"/>
+
+                <graph function="f3"
+                       stroke="darkblue" thickness="2"/>
+
+                <graph function="f4"
+                       stroke="darkblue" thickness="2"/>
+
+                <graph function="f5"
+                       stroke="darkblue" thickness="2"/>
+
+                <graph function="f6"
+                       stroke="darkblue" thickness="2"/>
+
+            </group>
+
+            <line at="attracting-equilibrium"
+                  p1="(0,5)" p2="(5,5)"
+                  stroke="darkred" thickness="3"
+                  dash="6 4"/>
+
+        </coordinates>
+
+        <label anchor="(162.5,305)" color="black">
+            <m>Q'=0.5(5-Q)</m>
+        </label>
+
+        <label anchor="(162.5,280)" color="black">
+            Attracting equilibrium
+        </label>
+
+        <coordinates bbox="(0,0,5,10)"
+                     destination="(360,40,615,255)">
+
+            <grid/>
+
+            <axes xlabel="t" ylabel="Q"/>
+
+            <group at="repelling-solutions">
+
+                <graph function="g1"
+                       domain="(0,2*log(5/4))"
+                       stroke="darkblue" thickness="2"/>
+
+                <graph function="g2"
+                       domain="(0,2*log(5/2))"
+                       stroke="darkblue" thickness="2"/>
+
+                <graph function="g3"
+                       domain="(0,2*log(5))"
+                       stroke="darkblue" thickness="2"/>
+
+                <graph function="g4"
+                       domain="(0,2*log(5))"
+                       stroke="darkblue" thickness="2"/>
+
+                <graph function="g5"
+                       domain="(0,2*log(5/2))"
+                       stroke="darkblue" thickness="2"/>
+
+                <graph function="g6"
+                       domain="(0,2*log(5/4))"
+                       stroke="darkblue" thickness="2"/>
+
+            </group>
+
+            <line at="repelling-equilibrium"
+                  p1="(0,5)" p2="(5,5)"
+                  stroke="darkred" thickness="3"
+                  dash="6 4"/>
+
+        </coordinates>
+
+        <label anchor="(487.5,305)" color="black">
+            <m>Q'=0.5(Q-5)</m>
+        </label>
+
+        <label anchor="(487.5,280)" color="black">
+            Repelling equilibrium
+        </label>
+
+        <annotations text="Comparison of attracting and repelling equilibrium solutions">
+
+            <annotation ref="attracting-equilibrium"
+                        text="The left differential equation has an attracting equilibrium at Q equals five."/>
+
+            <annotation ref="attracting-solutions"
+                        text="Solutions beginning above five decrease toward five. Solutions beginning below five increase toward five."/>
+
+            <annotation ref="repelling-equilibrium"
+                        text="The right differential equation has a repelling equilibrium at Q equals five."/>
+
+            <annotation ref="repelling-solutions"
+                        text="Solutions beginning above five increase away from five. Solutions beginning below five decrease away from five."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>
