@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: denver                         *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>SO4: Unit Step and Impulse Functions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+</style>
+<script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
+startMathJax({
+hasWebworkReps: false,
+hasSage: false,
+isReact: false,
+htmlPresentation: false,
+lang: "en-US",
+});
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="book">
+<meta name="twitter:title" content="Ordinary Differential Equations">
+<meta property="og:title" content="Ordinary Differential Equations">
+<meta property="book:title" content="Ordinary Differential Equations">
+<meta name="twitter:description" content="Spring 2027">
+<meta property="og:description" content="Spring 2027">
+<meta name="twitter:card" content="summary">
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
+<!--** No external communication:                              **-->
+<!--**     log level is 0, Runestone Services are disabled     **-->
+<script type="text/javascript">
+eBookConfig = {};
+eBookConfig.useRunestoneServices = false;
+eBookConfig.host = 'http://127.0.0.1:8000';
+eBookConfig.course = 'PTX_Course_Title_Here';
+eBookConfig.basecourse = 'PTX_Base_Course';
+eBookConfig.isLoggedIn = false;
+eBookConfig.email = '';
+eBookConfig.logLevel = 0;
+eBookConfig.username = '';
+eBookConfig.enableScratchAC = false;
+eBookConfig.runestone_version = '8.4.5';
+</script>
+<!--*** Runestone Services ***-->
+<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/pretext/js/dist/diagcess/diagcess.js"></script><script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script>
+</head>
+<body class="pretext book ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead" role="banner"><div class="ptx-banner"><div class="title-container">
+<div class="heading ptx-banner-heading"><a href="root-1-2.html"><span class="title">Ordinary Differential Equations</span> <span class="subtitle">Spring 2027</span></a></div>
+<p class="byline">Cory Wilson</p>
+</div></div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><div class="ptx-navbar-contents">
+<button id="ptx-toc-toggle" type="button" aria-controls="ptx-sidebar" class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="ptx-search-box">
+<div class="ptx-search-widget"><button id="ptx-search-button" type="button" class="ptx-search-button button" title="Search Book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<dialog id="ptx-search-dialog" class="ptx-dialog ptx-search-dialog"><div class="ptx-search-dialog-controls">
+<input aria-label="Search term" id="ptx-search-terms" class="ptx-search-terms" type="text" name="terms" placeholder="Search terms"><button aria-label="Close" id="ptx-search-close" class="ptx-search-close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div id="ptx-search-status" class="ptx-search-status" aria-live="polite" aria-atomic="true"></div>
+<h2 class="heading ptx-search-results-heading">Search Results: </h2>
+<div id="ptx-search-empty" class="ptx-search-empty"><span>No results.</span></div>
+<ol id="ptx-search-results" class="ptx-search-results"></ol></dialog>
+</div>
+<span class="nav-other-controls"><button id="ptx-embed-button" class="ptx-embed-button button" title="Embed this page"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe86f;</span><span class="name">Embed</span></button><dialog class="ptx-dialog ptx-embed-popup" id="ptx-embed-popup"><div class="ptx-embed-popup-controls">
+<p>Copy the code below to embed this page in your own website or LMS page.</p>
+<button class="ptx-embed-close-button button" id="ptx-embed-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-embed-code-container">
+<textarea class="ptx-embed-code-textbox" id="ptx-embed-code-textbox" readonly aria-label="Embed"><iframe src="https://example.com/embed" width="100%" height="1000"></iframe></textarea><button autofocus="autofocus" class="ptx-embed-copy-button button" id="ptx-embed-copy-button" title="Copy"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe14d;</span><span class="name">Copy</span></button>
+</div></dialog><button id="ptx-read-aloud-button" class="ptx-read-aloud-button button" title="Read aloud" aria-expanded="false"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf1bc;</span><span class="name">Read aloud</span></button><div id="ptx-read-aloud-player" class="ptx-read-aloud-player" hidden="hidden" role="group" aria-label="Read aloud">
+<button id="ptx-read-aloud-prev" class="button" title="Previous sentence"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe045;</span></button><button id="ptx-read-aloud-toggle" class="ptx-read-aloud-toggle button" title="Play"><span class="ptx-read-aloud-icon-play"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe037;</span></span><span class="ptx-read-aloud-icon-pause"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe034;</span></span></button><button id="ptx-read-aloud-next" class="button" title="Next sentence"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe044;</span></button><a id="ptx-read-aloud-continue" class="ptx-read-aloud-continue button" hidden="hidden">Continue<span class="icon material-symbols-outlined" aria-hidden="true">&#xe037;</span></a><button id="ptx-read-aloud-settings-button" class="ptx-read-aloud-settings-button button" title="Reading settings"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe429;</span></button>
+</div>
+<dialog class="ptx-dialog ptx-read-aloud-settings-popup" id="ptx-read-aloud-settings-popup"><div class="ptx-readability-options-popup-controls">
+<h2 class="heading">Read aloud settings</h2>
+<button class="ptx-read-aloud-settings-close-button button" id="ptx-read-aloud-settings-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-readability-options-group">
+<label for="ptx-read-aloud-voice"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe91f;</span><span>Voice</span></label><select id="ptx-read-aloud-voice"></select><label class="ptx-readability-slider-label" for="ptx-read-aloud-rate"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe9e4;</span><span>Reading speed</span><output id="ptx-read-aloud-rate-value" for="ptx-read-aloud-rate">1×</output></label><input type="range" id="ptx-read-aloud-rate" min="0.5" max="2" step="0.1" value="1"><label for="ptx-read-aloud-asides"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d7;</span><span>Collapsed content</span></label><select id="ptx-read-aloud-asides"><option value="skip">Announce, do not read</option>
+<option value="read">Read automatically</option></select><label for="ptx-read-aloud-autoscroll"><input type="checkbox" id="ptx-read-aloud-autoscroll" checked><span>Follow along (auto-scroll)</span></label><label for="ptx-read-aloud-autocontinue"><input type="checkbox" id="ptx-read-aloud-autocontinue"><span>Continue to the next page automatically</span></label>
+</div></dialog><button id="ptx-readability-options-button" class="ptx-readability-options-button button" title="Readability settings"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf6f1;</span><span class="name">Readability settings</span></button><dialog class="ptx-dialog ptx-readability-options-popup" id="ptx-readability-options-popup"><div class="ptx-readability-options-popup-controls">
+<h2 class="heading">Readability settings</h2>
+<button class="ptx-readability-options-close-button button" id="ptx-readability-options-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-readability-options-group">
+<label class="ptx-readability-slider-label" for="ptx-readability-line-height"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe240;</span><span>Line height</span><output id="ptx-readability-line-height-value" for="ptx-readability-line-height">1.35</output></label><input type="range" id="ptx-readability-line-height" min="1.10" max="3" step="0.05" value="1.35">
+</div>
+<div class="ptx-readability-options-group">
+<label class="ptx-readability-slider-label" for="ptx-readability-font-size"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe245;</span><span>Content font size</span><output id="ptx-readability-font-size-value" for="ptx-readability-font-size">100%</output></label><input type="range" id="ptx-readability-font-size" min="0.8" max="1.5" step="0.05" value="1">
+</div>
+<fieldset class="ptx-readability-options-group ptx-readability-options-group-theme">
+<legend>Theme</legend>
+<label for="ptx-readability-theme-system"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-system" value="system"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe1ab;</span><span>System</span></label><label for="ptx-readability-theme-light"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-light" value="light"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe518;</span><span>Light</span></label><label for="ptx-readability-theme-dark"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-dark" value="dark"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe51c;</span><span>Dark</span></label>
+</fieldset>
+<fieldset class="ptx-readability-options-group">
+<legend>Assistive technologies</legend>
+<label for="ptx-readability-accessible-permalinks"><input type="checkbox" id="ptx-readability-accessible-permalinks"><span>🔗</span><span>Expose permalinks</span></label>
+</fieldset>
+<div class="ptx-readability-options-group"><button type="button" class="ptx-readability-reset-button button" id="ptx-readability-reset-button"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf053;</span><span class="name">Reset All</span></button></div></dialog></span><span class="treebuttons"><a class="previous-button button" href="worksheet-SO3.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="mod2ws.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="worksheet-SO5.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span>
+</div></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lrbrace}[1]{\left\lbrace #1 \right\rbrace}
+\newcommand{\lrpar}[1]{\left( #1 \right)}
+\newcommand{\lrangle}[1]{\left\langle #1 \right\rangle}
+\newcommand{\inv}[1]{#1^{-1}}
+\newcommand{\ds}{\displaystyle}
+\renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" role="complementary" class="ptx-sidebar"><nav id="ptx-toc" tabindex="-1" aria-label="Contents" class="ptx-toc depth2 focused" data-preexpanded-levels="0" data-max-levels="2"><ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-frontmatter"><div class="toc-title-box"><a href="frontmatter.html" class="internal"><span class="title">Front Matter</span></a></div></li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="course-documents.html" class="internal"><span class="codenumber">0</span> <span class="title">Course Information</span></a></div>
+<ul id="ptx-toc-group-course-documents" class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="course-details.html" class="internal"><span class="codenumber">0.1</span> <span class="title">Course Details</span></a></div>
+<ul id="ptx-toc-group-course-details" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="course-details.html#sec-course-calendar" class="internal"><span class="codenumber">0.1.1</span> <span class="title">Course Calendar</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="course-details.html#sec-course-information" class="internal"><span class="codenumber">0.1.2</span> <span class="title">Course Information</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="learning-objectives.html" class="internal"><span class="codenumber">0.2</span> <span class="title">Learning Objectives</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="mod1.html" class="internal"><span class="codenumber">1</span> <span class="title">Module FO: First-Order Differential Equations</span></a></div>
+<ul id="ptx-toc-group-mod1" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="mod1-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="fo1.html" class="internal"><span class="codenumber">1.1</span> <span class="title">FO1: Solutions to Differential Equations</span></a></div>
+<ul id="ptx-toc-group-fo1" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo1.html#sec-ode-what-is" class="internal"><span class="codenumber">1.1.1</span> <span class="title">What Is a Differential Equation?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo1.html#sec-ode-solutions-to" class="internal"><span class="codenumber">1.1.2</span> <span class="title">Testing Solutions to ODEs</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo1.html#sec-ode-classifying" class="internal"><span class="codenumber">1.1.3</span> <span class="title">Classifying Differential Equations</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="fo2.html" class="internal"><span class="codenumber">1.2</span> <span class="title">FO2: Separation of Variables</span></a></div>
+<ul id="ptx-toc-group-fo2" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo2.html#sec-separation-of-variables-intro" class="internal"><span class="codenumber">1.2.1</span> <span class="title">Separation of Variables</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo2.html#sec-separation-of-variables-applications" class="internal"><span class="codenumber">1.2.2</span> <span class="title">Applications of Separation of Variables</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="fo3.html" class="internal"><span class="codenumber">1.3</span> <span class="title">FO3: The Laplace Transform (First-Order Equations)</span></a></div>
+<ul id="ptx-toc-group-fo3" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo3.html#sec-laplace-transform-intro" class="internal"><span class="codenumber">1.3.1</span> <span class="title">The Laplace Transform</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo3.html#sec-laplace-transform-properties" class="internal"><span class="codenumber">1.3.2</span> <span class="title">Properties of the Laplace Transform</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo3.html#sec-laplace-transform-solving-first-order" class="internal"><span class="codenumber">1.3.3</span> <span class="title">Solving First Order Equations with the Laplace Transform</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="fo4.html" class="internal"><span class="codenumber">1.4</span> <span class="title">FO4: Slope Fields</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="fo5.html" class="internal"><span class="codenumber">1.5</span> <span class="title">FO5: Equilibrium Points &amp; Autonomous Equations</span></a></div>
+<ul id="ptx-toc-group-fo5" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo5.html#sec-autonomous-equations" class="internal"><span class="codenumber">1.5.1</span> <span class="title">Autonomous Equations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo5.html#sec-equilibrium-solutions-autonomous" class="internal"><span class="codenumber">1.5.2</span> <span class="title">Equilibrium Solutions &amp; Phase Lines</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="fo6.html" class="internal"><span class="codenumber">1.6</span> <span class="title">FO6: Applications of First-Order Differential Equations</span></a></div>
+<ul id="ptx-toc-group-fo6" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo6.html#sec-first-order-applications-mixing-first-order" class="internal"><span class="codenumber">1.6.1</span> <span class="title">Mixing Problems</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo6.html#sec-first-order-applications-finance" class="internal"><span class="codenumber">1.6.2</span> <span class="title">Financial Applications</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo6.html#sec-first-order-applications-physics-engineering" class="internal"><span class="codenumber">1.6.3</span> <span class="title">Physics/Engineering Applications</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="mod1ws.html" class="internal"><span class="codenumber">2</span> <span class="title">Module FO Worksheets</span></a></div>
+<ul id="ptx-toc-group-mod1ws" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="mod1ws-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO1.html" class="internal"><span class="codenumber">2.1</span> <span class="title">FO1: Solutions to Differential Equations</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO2.html" class="internal"><span class="codenumber">2.2</span> <span class="title">FO2: Separation of Variables</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO3.html" class="internal"><span class="codenumber">2.3</span> <span class="title">FO3: The Laplace Transform (First-Order Equations)</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO4.html" class="internal"><span class="codenumber">2.4</span> <span class="title">FO4: Slope Fields</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO5.html" class="internal"><span class="codenumber">2.5</span> <span class="title">FO5: Equilibrium Points &amp; Autonomous Equations</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO6.html" class="internal"><span class="codenumber">2.6</span> <span class="title">FO6: Applications of First-Order Differential Equations</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="mod2.html" class="internal"><span class="codenumber">3</span> <span class="title">Module SO: Second-Order Differential Equations</span></a></div>
+<ul id="ptx-toc-group-mod2" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="mod2-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so1.html" class="internal"><span class="codenumber">3.1</span> <span class="title">SO1: Linear Homogeneous Differential Equations</span></a></div>
+<ul id="ptx-toc-group-so1" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so" class="internal"><span class="codenumber">3.1.1</span> <span class="title">Solving Second Order Linear Homogeneous Constant Coefficient ODEs</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so-realroots" class="internal"><span class="codenumber">3.1.2</span> <span class="title">Two Real Roots</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so-repeatedroots" class="internal"><span class="codenumber">3.1.3</span> <span class="title">One Repeated Root</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so-complexroots" class="internal"><span class="codenumber">3.1.4</span> <span class="title">Two Complex Roots</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so2.html" class="internal"><span class="codenumber">3.2</span> <span class="title">SO2: Linear Non-Homogeneous Differential Equations</span></a></div>
+<ul id="ptx-toc-group-so2" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so2.html#sec-linear-nonhomo-const-coeff-so" class="internal"><span class="codenumber">3.2.1</span> <span class="title">Solving Second Order Linear Nonhomogeneous Constant Coefficient ODEs</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so3.html" class="internal"><span class="codenumber">3.3</span> <span class="title">SO3: The Laplace Transform (Second-Order Equations)</span></a></div>
+<ul id="ptx-toc-group-so3" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so3.html#sec-laplace-second-order-deriv" class="internal"><span class="codenumber">3.3.1</span> <span class="title">The Laplace Transform for Second-Order Derivatives</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so4.html" class="internal"><span class="codenumber">3.4</span> <span class="title">SO4: The Laplace Transform (Unit Step and Impulse Functions)</span></a></div>
+<ul id="ptx-toc-group-so4" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so4.html#sec-laplace-unit-functions" class="internal"><span class="codenumber">3.4.1</span> <span class="title">Unit Step/Heaviside Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so4.html#sec-laplace-discontinuous-forcing" class="internal"><span class="codenumber">3.4.2</span> <span class="title">Solving Equations with Discontinuous Forcing</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so4.html#sec-laplace-impulse-functions" class="internal"><span class="codenumber">3.4.3</span> <span class="title">Impulse/Delta Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so4.html#sec-laplace-impulse-forcing" class="internal"><span class="codenumber">3.4.4</span> <span class="title">Solving Equations with Impulse-like Forcing</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so5.html" class="internal"><span class="codenumber">3.5</span> <span class="title">SO5: The Laplace Transform (Convolutions)</span></a></div>
+<ul id="ptx-toc-group-so5" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so5.html#sec-convolution" class="internal"><span class="codenumber">3.5.1</span> <span class="title">Convolutions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so5.html#sec-convolution-laplace" class="internal"><span class="codenumber">3.5.2</span> <span class="title">Convolutions &amp; The Laplace Transform</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so6.html" class="internal"><span class="codenumber">3.6</span> <span class="title">SO6: Applications of Second-Order Differential Equations</span></a></div>
+<ul id="ptx-toc-group-so6" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so6.html#sec-second-order-apps-harmonic" class="internal"><span class="codenumber">3.6.1</span> <span class="title">Harmonic Motion</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so6.html#sec-second-order-apps-circuits" class="internal"><span class="codenumber">3.6.2</span> <span class="title">Circuits</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so6.html#sec-second-order-apps-" class="internal"><span class="codenumber">3.6.3</span> <span class="title"></span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter contains-active">
+<div class="toc-title-box"><a href="mod2ws.html" class="internal"><span class="codenumber">4</span> <span class="title">Module SO Worksheets</span></a></div>
+<ul class="structural toc-item-list contains-active" id="ptx-toc-group-mod2ws">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="mod2ws-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO1.html" class="internal"><span class="codenumber">4.1</span> <span class="title">SO1: Linear Homogeneous Differential Equations</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO2.html" class="internal"><span class="codenumber">4.2</span> <span class="title">SO2: Linear Nonhomogeneous Differential Equations</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO3.html" class="internal"><span class="codenumber">4.3</span> <span class="title">SO3: Laplace Transforms and Second-Order Differential Equations</span></a></div></li>
+<li class="toc-item toc-worksheet active"><div class="toc-title-box"><a href="worksheet-SO4.html" class="internal"><span class="codenumber">4.4</span> <span class="title">SO4: Unit Step and Impulse Functions</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO5.html" class="internal"><span class="codenumber">4.5</span> <span class="title">SO5: Convolution</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO6.html" class="internal"><span class="codenumber">4.6</span> <span class="title">SO6: Applications of Second-Order Differential Equations</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="mod3.html" class="internal"><span class="codenumber">5</span> <span class="title">Module SD: Systems of Differential Equations</span></a></div>
+<ul id="ptx-toc-group-mod3" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="mod3-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sd1.html" class="internal"><span class="codenumber">5.1</span> <span class="title">SD1: Matrix Essentials</span></a></div>
+<ul id="ptx-toc-group-sd1" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd1.html#sec-matrices" class="internal"><span class="codenumber">5.1.1</span> <span class="title">Matrices</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd1.html#sec-matrix-algebra" class="internal"><span class="codenumber">5.1.2</span> <span class="title">Matrix Algebra</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd1.html#sec-matrix-determinants" class="internal"><span class="codenumber">5.1.3</span> <span class="title">Determinants</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sd2.html" class="internal"><span class="codenumber">5.2</span> <span class="title">SD2: Eigenvalues &amp; Eigenvectors; Linear Independence</span></a></div>
+<ul id="ptx-toc-group-sd2" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd2.html#sec-systems-eigenvalues-eigenvectors" class="internal"><span class="codenumber">5.2.1</span> <span class="title">Eigenvalues &amp; Eigenvectors</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd2.html#sec-systems-finding-eigenvalues" class="internal"><span class="codenumber">5.2.2</span> <span class="title">Finding Eigenvalues</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd2.html#sec-systems-finding-eigenvectors" class="internal"><span class="codenumber">5.2.3</span> <span class="title">Finding Eigenvectors</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="sd3.html" class="internal"><span class="codenumber">5.3</span> <span class="title">SD3: Complex &amp; Real Eigenvalues</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="sd4.html" class="internal"><span class="codenumber">5.4</span> <span class="title">SD4: Repeated Eigenvalues</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="sd5.html" class="internal"><span class="codenumber">5.5</span> <span class="title">SD5: Phase Plane Analysis</span></a></div></li>
+</ul>
+</li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content">
+<div class="print-preview-header">
+<h2 class="print-preview">Print preview</h2>
+<div class="print-controls">
+<button type="button" id="ptx-print-options-button" class="ptx-print-options-button button" title="Printing options"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf6f1;</span><span class="name">Printing options</span></button><dialog class="ptx-dialog ptx-print-options-popup" id="ptx-print-options-popup"><div class="ptx-print-options-popup-controls">
+<h2 class="heading">Printing options</h2>
+<button type="button" class="ptx-print-options-close-button button" id="ptx-print-options-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-print-options-group">
+<div class="print-option-row papersize-select" id="papersize-select" role="radiogroup" aria-labelledby="ptx-print-papersize-label">
+<span class="print-option-label" id="ptx-print-papersize-label"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe873;</span><span>Paper size</span></span><span class="papersize-choices"><label><input type="radio" name="papersize" value="a4"><span>A4</span></label><label><input type="radio" name="papersize" value="letter"><span>Letter</span></label></span>
+</div>
+<div class="print-option-row">
+<label for="ptx-print-font-size"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe245;</span><span>Font size</span></label><select id="ptx-print-font-size"><option value="10">10 pt</option>
+<option value="" selected>11 pt (standard)</option>
+<option value="12">12 pt</option>
+<option value="14">14 pt</option>
+<option value="16">16 pt</option>
+<option value="18">18 pt</option>
+<option value="20">20 pt</option></select>
+</div>
+<div class="print-option-row">
+<label for="ptx-print-line-spacing"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe240;</span><span>Line spacing</span></label><select id="ptx-print-line-spacing"><option value="1.15">1.15</option>
+<option value="" selected>1.35 (standard)</option>
+<option value="1.5">1.5</option>
+<option value="1.75">1.75</option>
+<option value="2">2</option>
+<option value="2.5">2.5</option></select>
+</div>
+<div class="print-option-row">
+<label for="ptx-print-letter-spacing"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf773;</span><span>Letter spacing</span></label><select id="ptx-print-letter-spacing"><option value="" selected>Standard</option>
+<option value="wide">Wide</option>
+<option value="wider">Wider</option>
+<option value="widest">Widest</option></select>
+</div>
+<div class="print-option-row">
+<label for="ptx-print-font"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe167;</span><span>Font</span></label><select id="ptx-print-font"><option value="" selected>Serif (standard)</option>
+<option value="sans-serif">Sans serif</option>
+<option value="hyperlegible">Atkinson Hyperlegible</option>
+<option value="lexend">Lexend</option>
+<option value="andika">Andika</option></select>
+</div>
+</div>
+<div class="ptx-print-options-group header-footer-options">
+<div class="header-option">
+<span class="title">Print headers</span><label><input type="checkbox" id="print-first-page-header-checkbox" checked><span>First page</span></label><label><input type="checkbox" id="print-running-header-checkbox" checked><span>Running</span></label>
+</div>
+<div class="footer-option">
+<span class="title">Print footers</span><label><input type="checkbox" id="print-first-page-footer-checkbox" checked><span>First page</span></label><label><input type="checkbox" id="print-running-footer-checkbox" checked><span>Running</span></label>
+</div>
+</div>
+<div class="ptx-print-options-group highlight-workspace-option"><label for="highlight-workspace-checkbox"><input type="checkbox" id="highlight-workspace-checkbox"><span>Highlight workspace</span></label></div>
+<div class="ptx-print-options-group"><button type="button" class="ptx-print-options-reset-button button" id="ptx-print-options-reset-button"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf053;</span><span class="name">Reset All</span></button></div></dialog><button class="print-button" title="Print" onClick="window.print()"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8ad;</span><span class="name">Print</span></button>
+</div>
+</div>
+<section class="worksheet" id="worksheet-SO4" data-margins="0.75in 0.75in 0.75in 0.75in">
+<h1 class="heading hide-type">
+<span class="type">Worksheet</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">4.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">SO4: Unit Step and Impulse Functions</span><div class="print-links"><a href="?printpreview=worksheet-SO4" class="print-link" title="Print preview"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8ad;</span></a></div>
+</h1>
+<article class="objectives goal-like" id="worksheet-SO4-2"><h2 class="heading"><span class="type">Objectives</span></h2>
+<ul class="disc" id="worksheet-SO4-2-1">
+<li id="worksheet-SO4-2-1-1">
+<div class="para" id="worksheet-SO4-2-1-1-1">I can use the Laplace transform to solve differential equations involving unit step or impulse functions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-SO4-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Objective"><a tabindex="-1" href="#worksheet-SO4-2-1-1" title="Copy heading and permalink for Objective" aria-label="Copy heading and permalink for Objective">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Objectives 4.4"><a tabindex="-1" href="#worksheet-SO4-2" title="Copy heading and permalink for Objectives 4.4" aria-label="Copy heading and permalink for Objectives 4.4">🔗</a></div>
+</article>
+<section class="introduction" id="worksheet-SO4-3">
+<div class="para" id="worksheet-SO4-3-1">In SO2 and SO3, we developed techniques for solving linear nonhomogeneous differential equations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-SO4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="worksheet-SO4-3-2">However, the quantities influencing a system do not necessarily behave in the same way throughout time. A force may be applied after a period of inactivity, removed after a specified amount of time, or applied over an extremely short interval of time.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-SO4-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="worksheet-SO4-3-3">How can we represent these changes mathematically, and how can we determine their effects on the solutions to differential equations?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-SO4-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="worksheet-SO4-3-4">
+<div class="para">Throughout this worksheet, we will use the notation</div>
+<div class="displaymath process-math" id="worksheet-SO4-3-4-1">
+\begin{gather*}
+Y(s)=\mathcal{L}\{y(t)\},\\
+F(s)=\mathcal{L}\{f(t)\}.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-SO4-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></section><section class="onepage" id="worksheet-SO4-4">
+<article class="exercise exercise-like" id="SO4-investigation-1"><h2 class="heading">
+<span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">When the Forcing Term Changes.</span>
+</h2>
+<div class="introduction" id="SO4-investigation-1-2">
+<div class="para logical" id="SO4-investigation-1-2-1">
+<div class="para">Consider the initial value problem</div>
+<div class="displaymath process-math" id="SO4-investigation-1-2-1-1">
+\begin{gather*}
+y''+4y=f(t),\\
+y(0)=0,\qquad y'(0)=0,
+\end{gather*}
+</div>
+<div class="para">where</div>
+<div class="displaymath process-math" id="SO4-investigation-1-2-1-2">
+\begin{align*}
+f(t)=
+\begin{cases}
+0, &amp; 0\leq t\lt 2,\\
+8, &amp; t\geq 2.
+\end{cases}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="SO4-investigation-1-2-2"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/so4-delayed-forcing-diagcess.svg" data-cml="generated/prefigure/so4-delayed-forcing-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">4.4.1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 4.4.1"><a tabindex="-1" href="#SO4-investigation-1-2-2" title="Copy heading and permalink for Figure 4.4.1" aria-label="Copy heading and permalink for Figure 4.4.1">🔗</a></div></figcaption>
+</figure>
+</div>
+<article class="task exercise-like" id="SO4-investigation-1-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Interpret.</span>
+</h3>
+<div class="para" id="SO4-investigation-1-3-2-1">Describe the behavior of the forcing term before and after <span class="process-math">\(t=2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-1-3-2-2">Without solving the differential equation, predict the behavior of its solution on the interval <span class="process-math">\(0\leq t\lt 2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-1-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.1.a: Interpret"><a tabindex="-1" href="#SO4-investigation-1-3" title="Copy heading and permalink for Task 4.4.1.a: Interpret" aria-label="Copy heading and permalink for Task 4.4.1.a: Interpret">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-1-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
+</h3>
+<div class="para" id="SO4-investigation-1-4-2-1">Determine the solution to the initial value problem on the interval <span class="process-math">\(0\leq t\lt 2\)</span> using a previously developed solution technique.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-1-4-2-2">Determine the values that <span class="process-math">\(y(2)\)</span> and <span class="process-math">\(y'(2)\)</span> should have if both quantities remain continuous.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-1-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.1.b: Investigate"><a tabindex="-1" href="#SO4-investigation-1-4" title="Copy heading and permalink for Task 4.4.1.b: Investigate" aria-label="Copy heading and permalink for Task 4.4.1.b: Investigate">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-1-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Discuss.</span>
+</h3>
+<div class="para" id="SO4-investigation-1-5-2-1">Explain how you could use the method of undetermined coefficients to determine the solution for <span class="process-math">\(t\geq 2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-1-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-1-5-2-2">Why would this approach become increasingly cumbersome if the forcing term changed several times?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-1-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.1.c: Discuss"><a tabindex="-1" href="#SO4-investigation-1-5" title="Copy heading and permalink for Task 4.4.1.c: Discuss" aria-label="Copy heading and permalink for Task 4.4.1.c: Discuss">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-1-6"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Motivate.</span>
+</h3>
+<div class="para" id="SO4-investigation-1-6-2-1">What advantages might there be to representing the entire forcing term with a single mathematical expression rather than treating each interval separately?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-1-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.1.d: Motivate"><a tabindex="-1" href="#SO4-investigation-1-6" title="Copy heading and permalink for Task 4.4.1.d: Motivate" aria-label="Copy heading and permalink for Task 4.4.1.d: Motivate">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.4.1: When the Forcing Term Changes"><a tabindex="-1" href="#SO4-investigation-1" title="Copy heading and permalink for Worksheet Exercise 4.4.1: When the Forcing Term Changes" aria-label="Copy heading and permalink for Worksheet Exercise 4.4.1: When the Forcing Term Changes">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO4-5">
+<article class="exercise exercise-like" id="SO4-investigation-2"><h2 class="heading">
+<span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Representing Changes Using Unit Step Functions.</span>
+</h2>
+<div class="introduction" id="SO4-investigation-2-2">
+<div class="para logical" id="SO4-investigation-2-2-1">
+<div class="para">The unit step function, also called the Heaviside function, is defined by</div>
+<div class="displaymath process-math" id="SO4-investigation-2-2-1-1">
+\begin{align*}
+u(t-a)=
+\begin{cases}
+0, &amp; t\lt a,\\
+1, &amp; t\geq a.
+\end{cases}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="SO4-investigation-2-2-2">The parameter <span class="process-math">\(a\)</span> determines when the function changes from zero to one.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="SO4-investigation-2-2-3"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/so4-unit-step-diagcess.svg" data-cml="generated/prefigure/so4-unit-step-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">4.4.2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 4.4.2"><a tabindex="-1" href="#SO4-investigation-2-2-3" title="Copy heading and permalink for Figure 4.4.2" aria-label="Copy heading and permalink for Figure 4.4.2">🔗</a></div></figcaption>
+</figure>
+</div>
+<article class="task exercise-like" id="SO4-investigation-2-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
+</h3>
+<div class="para logical" id="SO4-investigation-2-3-2-1">
+<div class="para">Distribute the following functions among your group members.</div>
+<div class="displaymath process-math" id="SO4-investigation-2-3-2-1-1">
+\begin{gather*}
+\text{A:}\qquad f(t)=3u(t-2),\\
+\text{B:}\qquad f(t)=3-3u(t-2),\\
+\text{C:}\qquad
+f(t)=3u(t-2)-3u(t-5),\\
+\text{D:}\qquad
+f(t)=2+3u(t-2)-4u(t-5).
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-2-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-2-3-2-2">Express your assigned function as a piecewise-defined function and describe its behavior to your group members.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-2-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.2.a: Investigate"><a tabindex="-1" href="#SO4-investigation-2-3" title="Copy heading and permalink for Task 4.4.2.a: Investigate" aria-label="Copy heading and permalink for Task 4.4.2.a: Investigate">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-2-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Connect.</span>
+</h3>
+<div class="para" id="SO4-investigation-2-4-2-1">Match each function above to its corresponding graph.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like" id="SO4-investigation-2-4-2-2"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;"><img src="generated/prefigure/so4-step-comparison.svg" role="img" class="contained"></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">4.4.3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 4.4.3"><a tabindex="-1" href="#SO4-investigation-2-4-2-2" title="Copy heading and permalink for Figure 4.4.3" aria-label="Copy heading and permalink for Figure 4.4.3">🔗</a></div></figcaption>
+</figure> 
+<div class="para" id="SO4-investigation-2-4-2-3">Explain how the coefficients of the unit step functions determine the changes in the values of the functions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-2-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.2.b: Connect"><a tabindex="-1" href="#SO4-investigation-2-4" title="Copy heading and permalink for Task 4.4.2.b: Connect" aria-label="Copy heading and permalink for Task 4.4.2.b: Connect">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-2-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct.</span>
+</h3>
+<div class="para logical" id="SO4-investigation-2-5-2-1">
+<div class="para">Use unit step functions to represent the function</div>
+<div class="displaymath process-math" id="SO4-investigation-2-5-2-1-1">
+\begin{align*}
+f(t)=
+\begin{cases}
+2, &amp; 0\leq t\lt 1,\\
+6, &amp; 1\leq t\lt 4,\\
+3, &amp; 4\leq t\lt 6,\\
+0, &amp; t\geq 6.
+\end{cases}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-2-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.2.c: Construct"><a tabindex="-1" href="#SO4-investigation-2-5" title="Copy heading and permalink for Task 4.4.2.c: Construct" aria-label="Copy heading and permalink for Task 4.4.2.c: Construct">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-2-6"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
+</h3>
+<div class="para" id="SO4-investigation-2-6-2-1">Describe a general strategy for representing a piecewise-constant function using unit step functions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-2-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.2.d: Generalize"><a tabindex="-1" href="#SO4-investigation-2-6" title="Copy heading and permalink for Task 4.4.2.d: Generalize" aria-label="Copy heading and permalink for Task 4.4.2.d: Generalize">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.4.2: Representing Changes Using Unit Step Functions"><a tabindex="-1" href="#SO4-investigation-2" title="Copy heading and permalink for Worksheet Exercise 4.4.2: Representing Changes Using Unit Step Functions" aria-label="Copy heading and permalink for Worksheet Exercise 4.4.2: Representing Changes Using Unit Step Functions">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO4-6">
+<article class="exercise exercise-like" id="SO4-investigation-3"><h2 class="heading">
+<span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Transforming Delayed Functions.</span>
+</h2>
+<article class="task exercise-like" id="SO4-investigation-3-2"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Develop.</span>
+</h3>
+<div class="para logical" id="SO4-investigation-3-2-2-1">
+<div class="para">Use the definition of the Laplace transform to determine</div>
+<div class="displaymath process-math" id="SO4-investigation-3-2-2-1-1">
+\begin{gather*}
+\mathcal{L}\{u(t-a)\},
+\end{gather*}
+</div>
+<div class="para">where <span class="process-math">\(a\geq 0\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-3-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-3-2-2-2">Explain how the unit step function affects the interval over which the integral must be evaluated.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-3-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.3.a: Develop"><a tabindex="-1" href="#SO4-investigation-3-2" title="Copy heading and permalink for Task 4.4.3.a: Develop" aria-label="Copy heading and permalink for Task 4.4.3.a: Develop">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-3-3"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare.</span>
+</h3>
+<div class="para logical" id="SO4-investigation-3-3-2-1">
+<div class="para">Consider the following functions.</div>
+<div class="displaymath process-math" id="SO4-investigation-3-3-2-1-1">
+\begin{gather*}
+f(t)=t,\\
+g(t)=u(t-2)(t-2),\\
+h(t)=u(t-2)t.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-3-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like" id="SO4-investigation-3-3-2-2"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;"><img src="generated/prefigure/so4-delayed-functions.svg" role="img" class="contained"></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">4.4.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 4.4.4"><a tabindex="-1" href="#SO4-investigation-3-3-2-2" title="Copy heading and permalink for Figure 4.4.4" aria-label="Copy heading and permalink for Figure 4.4.4">🔗</a></div></figcaption>
+</figure> 
+<div class="para" id="SO4-investigation-3-3-2-3">Determine which graph corresponds to each function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-3-3-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-3-3-2-4">Which function represents a horizontal translation of <span class="process-math">\(f(t)\)</span> with zero values before <span class="process-math">\(t=2\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-3-3-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-3-3-2-5">Explain why multiplying a function by <span class="process-math">\(u(t-a)\)</span> is not necessarily equivalent to delaying the function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-3-3-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.3.b: Compare"><a tabindex="-1" href="#SO4-investigation-3-3" title="Copy heading and permalink for Task 4.4.3.b: Compare" aria-label="Copy heading and permalink for Task 4.4.3.b: Compare">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-3-4"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Develop.</span>
+</h3>
+<div class="para" id="SO4-investigation-3-4-2-1">Suppose that <span class="process-math">\(F(s)=\mathcal{L}\{f(t)\}\)</span> and <span class="process-math">\(a\geq 0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-3-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="SO4-investigation-3-4-2-2">
+<div class="para">Begin with the integral</div>
+<div class="displaymath process-math" id="SO4-investigation-3-4-2-2-1">
+\begin{gather*}
+\mathcal{L}\{u(t-a)f(t-a)\}
+=\int_a^\infty
+e^{-st}f(t-a)\,dt.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-3-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="SO4-investigation-3-4-2-3">
+<div class="para">Use the substitution <span class="process-math">\(\tau=t-a\)</span> to establish the second shifting theorem:</div>
+<div class="displaymath process-math" id="SO4-investigation-3-4-2-3-2">
+\begin{gather*}
+\mathcal{L}\{u(t-a)f(t-a)\}
+=e^{-as}F(s).
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-3-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.3.c: Develop"><a tabindex="-1" href="#SO4-investigation-3-4" title="Copy heading and permalink for Task 4.4.3.c: Develop" aria-label="Copy heading and permalink for Task 4.4.3.c: Develop">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-3-5"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Apply.</span>
+</h3>
+<div class="para logical" id="SO4-investigation-3-5-2-1">
+<div class="para">Distribute the following functions among your group members and determine their Laplace transforms.</div>
+<div class="displaymath process-math" id="SO4-investigation-3-5-2-1-1">
+\begin{gather*}
+\text{A:}\qquad
+u(t-3)(t-3),\\
+\text{B:}\qquad
+u(t-3)t,\\
+\text{C:}\qquad
+u(t-3)e^{-2(t-3)},\\
+\text{D:}\qquad
+u(t-3)\sin(2(t-3)).
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-3-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-3-5-2-2">Explain any additional algebraic work required before applying the second shifting theorem.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-3-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.3.d: Apply"><a tabindex="-1" href="#SO4-investigation-3-5" title="Copy heading and permalink for Task 4.4.3.d: Apply" aria-label="Copy heading and permalink for Task 4.4.3.d: Apply">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.4.3: Transforming Delayed Functions"><a tabindex="-1" href="#SO4-investigation-3" title="Copy heading and permalink for Worksheet Exercise 4.4.3: Transforming Delayed Functions" aria-label="Copy heading and permalink for Worksheet Exercise 4.4.3: Transforming Delayed Functions">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO4-7">
+<article class="exercise exercise-like" id="SO4-investigation-4"><h2 class="heading">
+<span class="codenumber">4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Solving Differential Equations with Step Forcing.</span>
+</h2>
+<div class="introduction" id="SO4-investigation-4-2">
+<div class="para logical" id="SO4-investigation-4-2-1">
+<div class="para">Recall the initial value problem from Investigation 1.</div>
+<div class="displaymath process-math" id="SO4-investigation-4-2-1-1">
+\begin{gather*}
+y''+4y=f(t),\\
+y(0)=0,\qquad y'(0)=0,
+\end{gather*}
+</div>
+<div class="para">where</div>
+<div class="displaymath process-math" id="SO4-investigation-4-2-1-2">
+\begin{align*}
+f(t)=
+\begin{cases}
+0, &amp; 0\leq t\lt 2,\\
+8, &amp; t\geq 2.
+\end{cases}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like" id="SO4-investigation-4-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Represent.</span>
+</h3>
+<div class="para" id="SO4-investigation-4-3-2-1">Express the forcing term using a unit step function and determine its Laplace transform.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-4-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.4.a: Represent"><a tabindex="-1" href="#SO4-investigation-4-3" title="Copy heading and permalink for Task 4.4.4.a: Represent" aria-label="Copy heading and permalink for Task 4.4.4.a: Represent">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-4-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Transform.</span>
+</h3>
+<div class="para" id="SO4-investigation-4-4-2-1">Apply the Laplace transform to the differential equation and solve the resulting algebraic equation for <span class="process-math">\(Y(s)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-4-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="SO4-investigation-4-4-2-2">
+<div class="para">Express your result in the form</div>
+<div class="displaymath process-math" id="SO4-investigation-4-4-2-2-1">
+\begin{gather*}
+Y(s)=e^{-2s}G(s).
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-4-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.4.b: Transform"><a tabindex="-1" href="#SO4-investigation-4-4" title="Copy heading and permalink for Task 4.4.4.b: Transform" aria-label="Copy heading and permalink for Task 4.4.4.b: Transform">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-4-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Invert.</span>
+</h3>
+<div class="para logical" id="SO4-investigation-4-5-2-1">
+<div class="para">Use partial fraction decomposition to determine</div>
+<div class="displaymath process-math" id="SO4-investigation-4-5-2-1-1">
+\begin{gather*}
+g(t)=\mathcal{L}^{-1}\{G(s)\}.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-4-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-4-5-2-2">Apply the second shifting theorem to determine the solution <span class="process-math">\(y(t)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-4-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.4.c: Invert"><a tabindex="-1" href="#SO4-investigation-4-5" title="Copy heading and permalink for Task 4.4.4.c: Invert" aria-label="Copy heading and permalink for Task 4.4.4.c: Invert">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-4-6"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Interpret.</span>
+</h3>
+<div class="para" id="SO4-investigation-4-6-2-1">Express your solution as a piecewise-defined function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-4-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-4-6-2-2">Compare the behavior of <span class="process-math">\(y(t)\)</span> before and after <span class="process-math">\(t=2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-4-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-4-6-2-3">Determine whether <span class="process-math">\(y(t)\)</span> and <span class="process-math">\(y'(t)\)</span> are continuous at <span class="process-math">\(t=2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-4-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.4.d: Interpret"><a tabindex="-1" href="#SO4-investigation-4-6" title="Copy heading and permalink for Task 4.4.4.d: Interpret" aria-label="Copy heading and permalink for Task 4.4.4.d: Interpret">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-4-7"><h3 class="heading">
+<span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extend.</span>
+</h3>
+<div class="para logical" id="SO4-investigation-4-7-2-1">
+<div class="para">Suppose that the forcing term is removed at <span class="process-math">\(t=4\text{,}\)</span> so that</div>
+<div class="displaymath process-math" id="SO4-investigation-4-7-2-1-2">
+\begin{gather*}
+f(t)=8u(t-2)-8u(t-4).
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-4-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-4-7-2-2">Use your previous computations to determine the solution to this modified initial value problem.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-4-7-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-4-7-2-3">Explain why it is unnecessary to repeat the entire solution process.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-4-7-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.4.e: Extend"><a tabindex="-1" href="#SO4-investigation-4-7" title="Copy heading and permalink for Task 4.4.4.e: Extend" aria-label="Copy heading and permalink for Task 4.4.4.e: Extend">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.4.4: Solving Differential Equations with Step Forcing"><a tabindex="-1" href="#SO4-investigation-4" title="Copy heading and permalink for Worksheet Exercise 4.4.4: Solving Differential Equations with Step Forcing" aria-label="Copy heading and permalink for Worksheet Exercise 4.4.4: Solving Differential Equations with Step Forcing">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO4-8">
+<article class="exercise exercise-like" id="SO4-investigation-5"><h2 class="heading">
+<span class="codenumber">5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">From Sustained Forcing to Instantaneous Forcing.</span>
+</h2>
+<div class="introduction" id="SO4-investigation-5-2">
+<div class="para" id="SO4-investigation-5-2-1">Suppose that a forcing term acts over a short interval of time.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="SO4-investigation-5-2-2">
+<div class="para">Consider the family of functions</div>
+<div class="displaymath process-math" id="SO4-investigation-5-2-2-1">
+\begin{gather*}
+p_h(t)=
+\frac{1}{h}
+\left[u(t-2)-u(t-2-h)\right],
+\end{gather*}
+</div>
+<div class="para">where <span class="process-math">\(h\gt 0\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="SO4-investigation-5-2-3"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;"><img src="generated/prefigure/so4-pulse-family.svg" role="img" class="contained"></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">4.4.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 4.4.5"><a tabindex="-1" href="#SO4-investigation-5-2-3" title="Copy heading and permalink for Figure 4.4.5" aria-label="Copy heading and permalink for Figure 4.4.5">🔗</a></div></figcaption>
+</figure>
+</div>
+<article class="task exercise-like" id="SO4-investigation-5-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
+</h3>
+<div class="para" id="SO4-investigation-5-3-2-1">Complete the following table describing the behavior of <span class="process-math">\(p_h(t)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-5-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="tabular-box natural-width"><table class="tabular">
+<tr class="header-horizontal">
+<th scope="col" class="l m b1 r0 l0 t0 lines"><span class="process-math">\(h\)</span></th>
+<th scope="col" class="l m b1 r0 l0 t0 lines">Pulse height</th>
+<th scope="col" class="l m b1 r0 l0 t0 lines">Pulse width</th>
+<th scope="col" class="l m b1 r0 l0 t0 lines">Area</th>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(1\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(0.5\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(0.25\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(0.1\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+</table></div> 
+<div class="para" id="SO4-investigation-5-3-2-3">Describe what changes and what remains unchanged as <span class="process-math">\(h\)</span> approaches zero.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-5-3-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.5.a: Investigate"><a tabindex="-1" href="#SO4-investigation-5-3" title="Copy heading and permalink for Task 4.4.5.a: Investigate" aria-label="Copy heading and permalink for Task 4.4.5.a: Investigate">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-5-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Transform.</span>
+</h3>
+<div class="para logical" id="SO4-investigation-5-4-2-1">
+<div class="para">Use your knowledge of unit step functions to establish that</div>
+<div class="displaymath process-math" id="SO4-investigation-5-4-2-1-1">
+\begin{gather*}
+\mathcal{L}\{p_h(t)\}
+=e^{-2s}
+\frac{1-e^{-hs}}{hs}.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-5-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="SO4-investigation-5-4-2-2">
+<div class="para">Evaluate</div>
+<div class="displaymath process-math" id="SO4-investigation-5-4-2-2-1">
+\begin{gather*}
+\lim_{h\to 0^+}
+\mathcal{L}\{p_h(t)\}.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-5-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.5.b: Transform"><a tabindex="-1" href="#SO4-investigation-5-4" title="Copy heading and permalink for Task 4.4.5.b: Transform" aria-label="Copy heading and permalink for Task 4.4.5.b: Transform">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-5-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Formalize.</span>
+</h3>
+<div class="para" id="SO4-investigation-5-5-2-1">The limiting behavior of these pulses is modeled using the Dirac delta, denoted by <span class="process-math">\(\delta(t-2)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-5-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-5-5-2-2">The Dirac delta is not an ordinary function. It is a generalized function that represents an instantaneous unit impulse.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-5-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="SO4-investigation-5-5-2-3">
+<div class="para">More generally, for <span class="process-math">\(a\gt 0\text{,}\)</span>
+</div>
+<div class="displaymath process-math" id="SO4-investigation-5-5-2-3-2">
+\begin{gather*}
+\mathcal{L}\{\delta(t-a)\}
+=e^{-as}.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-5-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-5-5-2-4">Explain how this transform relationship is motivated by the preceding investigation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-5-5-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.5.c: Formalize"><a tabindex="-1" href="#SO4-investigation-5-5" title="Copy heading and permalink for Task 4.4.5.c: Formalize" aria-label="Copy heading and permalink for Task 4.4.5.c: Formalize">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-5-6"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Interpret.</span>
+</h3>
+<div class="para logical" id="SO4-investigation-5-6-2-1">
+<div class="para">Explain the distinction between the forcing terms</div>
+<div class="displaymath process-math" id="SO4-investigation-5-6-2-1-1">
+\begin{gather*}
+5u(t-2)\\
+\text{and}\\
+5\delta(t-2).
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-5-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-5-6-2-2">What does the coefficient <span class="process-math">\(5\)</span> represent in each case?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-5-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.5.d: Interpret"><a tabindex="-1" href="#SO4-investigation-5-6" title="Copy heading and permalink for Task 4.4.5.d: Interpret" aria-label="Copy heading and permalink for Task 4.4.5.d: Interpret">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.4.5: From Sustained Forcing to Instantaneous Forcing"><a tabindex="-1" href="#SO4-investigation-5" title="Copy heading and permalink for Worksheet Exercise 4.4.5: From Sustained Forcing to Instantaneous Forcing" aria-label="Copy heading and permalink for Worksheet Exercise 4.4.5: From Sustained Forcing to Instantaneous Forcing">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO4-9">
+<article class="exercise exercise-like" id="SO4-investigation-6"><h2 class="heading">
+<span class="codenumber">6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Solving Differential Equations with Impulse Forcing.</span>
+</h2>
+<div class="introduction" id="SO4-investigation-6-2">
+<div class="para logical" id="SO4-investigation-6-2-1">
+<div class="para">Consider the initial value problem</div>
+<div class="displaymath process-math" id="SO4-investigation-6-2-1-1">
+\begin{gather*}
+y''+4y=8\delta(t-2),\\
+y(0)=0,\qquad y'(0)=0.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like" id="SO4-investigation-6-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predict.</span>
+</h3>
+<div class="para" id="SO4-investigation-6-3-2-1">Describe when the forcing term acts on the system.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-6-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-6-3-2-2">Predict whether the solution must return to zero immediately after the impulse has acted. Explain your reasoning.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-6-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.6.a: Predict"><a tabindex="-1" href="#SO4-investigation-6-3" title="Copy heading and permalink for Task 4.4.6.a: Predict" aria-label="Copy heading and permalink for Task 4.4.6.a: Predict">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-6-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Transform.</span>
+</h3>
+<div class="para" id="SO4-investigation-6-4-2-1">Apply the Laplace transform to the differential equation and solve for <span class="process-math">\(Y(s)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-6-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-6-4-2-2">Identify the factor associated with the timing of the impulse.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-6-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.6.b: Transform"><a tabindex="-1" href="#SO4-investigation-6-4" title="Copy heading and permalink for Task 4.4.6.b: Transform" aria-label="Copy heading and permalink for Task 4.4.6.b: Transform">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-6-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Invert.</span>
+</h3>
+<div class="para" id="SO4-investigation-6-5-2-1">Use the second shifting theorem to determine <span class="process-math">\(y(t)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-6-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-6-5-2-2">Express the solution as a piecewise-defined function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-6-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.6.c: Invert"><a tabindex="-1" href="#SO4-investigation-6-5" title="Copy heading and permalink for Task 4.4.6.c: Invert" aria-label="Copy heading and permalink for Task 4.4.6.c: Invert">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-6-6"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
+</h3>
+<div class="para logical" id="SO4-investigation-6-6-2-1">
+<div class="para">Determine the one-sided limits</div>
+<div class="displaymath process-math" id="SO4-investigation-6-6-2-1-1">
+\begin{gather*}
+\lim_{t\to 2^-}y(t),
+\qquad
+\lim_{t\to 2^+}y(t),\\
+\lim_{t\to 2^-}y'(t),
+\qquad
+\lim_{t\to 2^+}y'(t).
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-6-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-6-6-2-2">Which quantity remains continuous at <span class="process-math">\(t=2\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-6-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-6-6-2-3">Which quantity experiences an instantaneous change?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-6-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.6.d: Investigate"><a tabindex="-1" href="#SO4-investigation-6-6" title="Copy heading and permalink for Task 4.4.6.d: Investigate" aria-label="Copy heading and permalink for Task 4.4.6.d: Investigate">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-investigation-6-7"><h3 class="heading">
+<span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare.</span>
+</h3>
+<div class="para" id="SO4-investigation-6-7-2-1">Compare your solution with the solution obtained in Investigation 4 for the forcing term <span class="process-math">\(8u(t-2)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-6-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like" id="SO4-investigation-6-7-2-2"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/so4-response-comparison-diagcess.svg" data-cml="generated/prefigure/so4-response-comparison-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">4.4.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 4.4.6"><a tabindex="-1" href="#SO4-investigation-6-7-2-2" title="Copy heading and permalink for Figure 4.4.6" aria-label="Copy heading and permalink for Figure 4.4.6">🔗</a></div></figcaption>
+</figure> 
+<div class="para" id="SO4-investigation-6-7-2-3">Match each graph to its corresponding initial value problem.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-6-7-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-investigation-6-7-2-4">Explain how the graphical representations reflect the different types of forcing.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-investigation-6-7-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.6.e: Compare"><a tabindex="-1" href="#SO4-investigation-6-7" title="Copy heading and permalink for Task 4.4.6.e: Compare" aria-label="Copy heading and permalink for Task 4.4.6.e: Compare">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.4.6: Solving Differential Equations with Impulse Forcing"><a tabindex="-1" href="#SO4-investigation-6" title="Copy heading and permalink for Worksheet Exercise 4.4.6: Solving Differential Equations with Impulse Forcing" aria-label="Copy heading and permalink for Worksheet Exercise 4.4.6: Solving Differential Equations with Impulse Forcing">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO4-10">
+<article class="exercise exercise-like" id="SO4-synthesis"><h2 class="heading">
+<span class="codenumber">7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Connecting Forcing Terms and Their Effects.</span>
+</h2>
+<article class="task exercise-like" id="SO4-synthesis-2"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Synthesize.</span>
+</h3>
+<div class="para" id="SO4-synthesis-2-2-1">Complete the following table.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-synthesis-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="tabular-box natural-width"><table class="tabular">
+<tr class="header-horizontal">
+<th scope="col" class="l m b1 r0 l0 t0 lines">Forcing term</th>
+<th scope="col" class="l m b1 r0 l0 t0 lines">Description</th>
+<th scope="col" class="l m b1 r0 l0 t0 lines">Laplace transform</th>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(Ku(t-a)\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(K[u(t-a)-u(t-b)]\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(K\delta(t-a)\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(u(t-a)f(t-a)\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+</table></div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.7.a: Synthesize"><a tabindex="-1" href="#SO4-synthesis-2" title="Copy heading and permalink for Task 4.4.7.a: Synthesize" aria-label="Copy heading and permalink for Task 4.4.7.a: Synthesize">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-synthesis-3"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Evaluate.</span>
+</h3>
+<div class="para" id="SO4-synthesis-3-2-1">A student claims that whenever a forcing term changes discontinuously, the solution to the differential equation must also change discontinuously.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-synthesis-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-synthesis-3-2-2">Evaluate this claim using evidence from Investigations 4 and 6.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-synthesis-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.7.b: Evaluate"><a tabindex="-1" href="#SO4-synthesis-3" title="Copy heading and permalink for Task 4.4.7.b: Evaluate" aria-label="Copy heading and permalink for Task 4.4.7.b: Evaluate">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-synthesis-4"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Connect.</span>
+</h3>
+<div class="para" id="SO4-synthesis-4-2-1">Explain the role of the factor <span class="process-math">\(e^{-as}\)</span> in the Laplace transforms of both delayed functions and impulse functions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-synthesis-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-synthesis-4-2-2">Why does the presence of this factor not necessarily indicate that the original expression represents an impulse?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-synthesis-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.7.c: Connect"><a tabindex="-1" href="#SO4-synthesis-4" title="Copy heading and permalink for Task 4.4.7.c: Connect" aria-label="Copy heading and permalink for Task 4.4.7.c: Connect">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-synthesis-5"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Reflect.</span>
+</h3>
+<div class="para" id="SO4-synthesis-5-2-1">Return to the motivating question from SO3 concerning the value of developing another solution technique.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-synthesis-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-synthesis-5-2-2">Explain why the Laplace transform is particularly useful when solving differential equations whose forcing terms change abruptly or act instantaneously.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-synthesis-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-synthesis-5-2-3">Support your explanation with mathematical evidence from this worksheet.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-synthesis-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.7.d: Reflect"><a tabindex="-1" href="#SO4-synthesis-5" title="Copy heading and permalink for Task 4.4.7.d: Reflect" aria-label="Copy heading and permalink for Task 4.4.7.d: Reflect">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.4.7: Connecting Forcing Terms and Their Effects"><a tabindex="-1" href="#SO4-synthesis" title="Copy heading and permalink for Worksheet Exercise 4.4.7: Connecting Forcing Terms and Their Effects" aria-label="Copy heading and permalink for Worksheet Exercise 4.4.7: Connecting Forcing Terms and Their Effects">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO4-11">
+<article class="exercise exercise-like" id="SO4-practice-representation"><h2 class="heading">
+<span class="codenumber">8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Additional Practice: Representing Forcing Terms.</span>
+</h2>
+<article class="task exercise-like" id="SO4-practice-representation-2"><h3 class="heading"><span class="codenumber">(a)</span></h3>
+<div class="para logical" id="SO4-practice-representation-2-1-1">
+<div class="para">Express the following function using unit step functions.</div>
+<div class="displaymath process-math" id="SO4-practice-representation-2-1-1-1">
+\begin{align*}
+f(t)=
+\begin{cases}
+0, &amp; 0\leq t\lt 2,\\
+5, &amp; 2\leq t\lt 4,\\
+-2, &amp; 4\leq t\lt 6,\\
+0, &amp; t\geq 6.
+\end{cases}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-representation-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.8.a"><a tabindex="-1" href="#SO4-practice-representation-2" title="Copy heading and permalink for Task 4.4.8.a" aria-label="Copy heading and permalink for Task 4.4.8.a">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-practice-representation-3"><h3 class="heading"><span class="codenumber">(b)</span></h3>
+<div class="para logical" id="SO4-practice-representation-3-1-1">
+<div class="para">Express the following function using unit step functions.</div>
+<div class="displaymath process-math" id="SO4-practice-representation-3-1-1-1">
+\begin{align*}
+f(t)=
+\begin{cases}
+t, &amp; 0\leq t\lt 3,\\
+3, &amp; t\geq 3.
+\end{cases}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-representation-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-practice-representation-3-1-2">Determine its Laplace transform.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-representation-3-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.8.b"><a tabindex="-1" href="#SO4-practice-representation-3" title="Copy heading and permalink for Task 4.4.8.b" aria-label="Copy heading and permalink for Task 4.4.8.b">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-practice-representation-4"><h3 class="heading"><span class="codenumber">(c)</span></h3>
+<div class="para logical" id="SO4-practice-representation-4-1-1">
+<div class="para">Express the following function as a piecewise-defined function.</div>
+<div class="displaymath process-math" id="SO4-practice-representation-4-1-1-1">
+\begin{gather*}
+f(t)=2+4u(t-1)-3u(t-4).
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-representation-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-practice-representation-4-1-2">Determine its Laplace transform.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-representation-4-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.8.c"><a tabindex="-1" href="#SO4-practice-representation-4" title="Copy heading and permalink for Task 4.4.8.c" aria-label="Copy heading and permalink for Task 4.4.8.c">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-practice-representation-5"><h3 class="heading"><span class="codenumber">(d)</span></h3>
+<div class="para" id="SO4-practice-representation-5-1-1">A forcing term initially has magnitude zero. At <span class="process-math">\(t=2\text{,}\)</span> it increases to magnitude four. At <span class="process-math">\(t=5\text{,}\)</span> it begins decreasing at a constant rate of one unit per unit of time. At <span class="process-math">\(t=9\text{,}\)</span> it reaches zero and remains there.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-representation-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-practice-representation-5-1-2">Construct an expression for this forcing term using unit step functions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-representation-5-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.8.d"><a tabindex="-1" href="#SO4-practice-representation-5" title="Copy heading and permalink for Task 4.4.8.d" aria-label="Copy heading and permalink for Task 4.4.8.d">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.4.8: Additional Practice: Representing Forcing Terms"><a tabindex="-1" href="#SO4-practice-representation" title="Copy heading and permalink for Worksheet Exercise 4.4.8: Additional Practice: Representing Forcing Terms" aria-label="Copy heading and permalink for Worksheet Exercise 4.4.8: Additional Practice: Representing Forcing Terms">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO4-12">
+<article class="exercise exercise-like" id="SO4-practice-transforms"><h2 class="heading">
+<span class="codenumber">9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Additional Practice: Laplace and Inverse Laplace Transforms.</span>
+</h2>
+<article class="task exercise-like" id="SO4-practice-transforms-2"><h3 class="heading"><span class="codenumber">(a)</span></h3>
+<div class="para logical" id="SO4-practice-transforms-2-1-1">
+<div class="para">Determine</div>
+<div class="displaymath process-math" id="SO4-practice-transforms-2-1-1-1">
+\begin{gather*}
+\mathcal{L}\{u(t-2)t^2\}.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-transforms-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.9.a"><a tabindex="-1" href="#SO4-practice-transforms-2" title="Copy heading and permalink for Task 4.4.9.a" aria-label="Copy heading and permalink for Task 4.4.9.a">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-practice-transforms-3"><h3 class="heading"><span class="codenumber">(b)</span></h3>
+<div class="para logical" id="SO4-practice-transforms-3-1-1">
+<div class="para">Determine</div>
+<div class="displaymath process-math" id="SO4-practice-transforms-3-1-1-1">
+\begin{gather*}
+\mathcal{L}
+\{u(t-3)e^{-2(t-3)}\}.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-transforms-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.9.b"><a tabindex="-1" href="#SO4-practice-transforms-3" title="Copy heading and permalink for Task 4.4.9.b" aria-label="Copy heading and permalink for Task 4.4.9.b">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-practice-transforms-4"><h3 class="heading"><span class="codenumber">(c)</span></h3>
+<div class="para logical" id="SO4-practice-transforms-4-1-1">
+<div class="para">Determine</div>
+<div class="displaymath process-math" id="SO4-practice-transforms-4-1-1-1">
+\begin{gather*}
+\mathcal{L}
+\{4\delta(t-1)-2\delta(t-4)\}.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-transforms-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.9.c"><a tabindex="-1" href="#SO4-practice-transforms-4" title="Copy heading and permalink for Task 4.4.9.c" aria-label="Copy heading and permalink for Task 4.4.9.c">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-practice-transforms-5"><h3 class="heading"><span class="codenumber">(d)</span></h3>
+<div class="para logical" id="SO4-practice-transforms-5-1-1">
+<div class="para">Determine</div>
+<div class="displaymath process-math" id="SO4-practice-transforms-5-1-1-1">
+\begin{gather*}
+\mathcal{L}^{-1}
+\left\{\frac{e^{-3s}}{s^2+4}\right\}.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-transforms-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.9.d"><a tabindex="-1" href="#SO4-practice-transforms-5" title="Copy heading and permalink for Task 4.4.9.d" aria-label="Copy heading and permalink for Task 4.4.9.d">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-practice-transforms-6"><h3 class="heading"><span class="codenumber">(e)</span></h3>
+<div class="para logical" id="SO4-practice-transforms-6-1-1">
+<div class="para">Determine</div>
+<div class="displaymath process-math" id="SO4-practice-transforms-6-1-1-1">
+\begin{gather*}
+\mathcal{L}^{-1}
+\left\{
+\frac{e^{-2s}}{(s+1)(s+2)}
+\right\}.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-transforms-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.9.e"><a tabindex="-1" href="#SO4-practice-transforms-6" title="Copy heading and permalink for Task 4.4.9.e" aria-label="Copy heading and permalink for Task 4.4.9.e">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.4.9: Additional Practice: Laplace and Inverse Laplace Transforms"><a tabindex="-1" href="#SO4-practice-transforms" title="Copy heading and permalink for Worksheet Exercise 4.4.9: Additional Practice: Laplace and Inverse Laplace Transforms" aria-label="Copy heading and permalink for Worksheet Exercise 4.4.9: Additional Practice: Laplace and Inverse Laplace Transforms">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO4-13">
+<article class="exercise exercise-like" id="SO4-practice-step"><h2 class="heading">
+<span class="codenumber">10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Additional Practice: Differential Equations with Step Forcing.</span>
+</h2>
+<div class="introduction" id="SO4-practice-step-2">
+<div class="para" id="SO4-practice-step-2-1">Solve each initial value problem using the Laplace transform.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-step-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like" id="SO4-practice-step-3"><h3 class="heading"><span class="codenumber">(a)</span></h3>
+<div class="para logical" id="SO4-practice-step-3-1-1">
+<div class="displaymath process-math" id="SO4-practice-step-3-1-1-1">
+\begin{gather*}
+y'+2y=6u(t-3),\\
+y(0)=0.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-step-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.10.a"><a tabindex="-1" href="#SO4-practice-step-3" title="Copy heading and permalink for Task 4.4.10.a" aria-label="Copy heading and permalink for Task 4.4.10.a">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-practice-step-4"><h3 class="heading"><span class="codenumber">(b)</span></h3>
+<div class="para logical" id="SO4-practice-step-4-1-1">
+<div class="displaymath process-math" id="SO4-practice-step-4-1-1-1">
+\begin{gather*}
+y''+9y=18u(t-1),\\
+y(0)=0,\qquad y'(0)=0.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-step-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.10.b"><a tabindex="-1" href="#SO4-practice-step-4" title="Copy heading and permalink for Task 4.4.10.b" aria-label="Copy heading and permalink for Task 4.4.10.b">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-practice-step-5"><h3 class="heading"><span class="codenumber">(c)</span></h3>
+<div class="para logical" id="SO4-practice-step-5-1-1">
+<div class="displaymath process-math" id="SO4-practice-step-5-1-1-1">
+\begin{gather*}
+y''+3y'+2y=6u(t-2),\\
+y(0)=1,\qquad y'(0)=0.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-step-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.10.c"><a tabindex="-1" href="#SO4-practice-step-5" title="Copy heading and permalink for Task 4.4.10.c" aria-label="Copy heading and permalink for Task 4.4.10.c">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-practice-step-6"><h3 class="heading"><span class="codenumber">(d)</span></h3>
+<div class="para logical" id="SO4-practice-step-6-1-1">
+<div class="displaymath process-math" id="SO4-practice-step-6-1-1-1">
+\begin{gather*}
+y''+4y=8[u(t-1)-u(t-3)],\\
+y(0)=0,\qquad y'(0)=0.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-step-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.10.d"><a tabindex="-1" href="#SO4-practice-step-6" title="Copy heading and permalink for Task 4.4.10.d" aria-label="Copy heading and permalink for Task 4.4.10.d">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.4.10: Additional Practice: Differential Equations with Step Forcing"><a tabindex="-1" href="#SO4-practice-step" title="Copy heading and permalink for Worksheet Exercise 4.4.10: Additional Practice: Differential Equations with Step Forcing" aria-label="Copy heading and permalink for Worksheet Exercise 4.4.10: Additional Practice: Differential Equations with Step Forcing">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO4-14">
+<article class="exercise exercise-like" id="SO4-practice-impulse"><h2 class="heading">
+<span class="codenumber">11<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Additional Practice: Differential Equations with Impulse Forcing.</span>
+</h2>
+<div class="introduction" id="SO4-practice-impulse-2">
+<div class="para" id="SO4-practice-impulse-2-1">Solve each initial value problem using the Laplace transform.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-impulse-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like" id="SO4-practice-impulse-3"><h3 class="heading"><span class="codenumber">(a)</span></h3>
+<div class="para logical" id="SO4-practice-impulse-3-1-1">
+<div class="displaymath process-math" id="SO4-practice-impulse-3-1-1-1">
+\begin{gather*}
+y'+3y=6\delta(t-2),\\
+y(0)=0.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-impulse-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-practice-impulse-3-1-2">Determine the change in <span class="process-math">\(y(t)\)</span> at <span class="process-math">\(t=2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-impulse-3-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.11.a"><a tabindex="-1" href="#SO4-practice-impulse-3" title="Copy heading and permalink for Task 4.4.11.a" aria-label="Copy heading and permalink for Task 4.4.11.a">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-practice-impulse-4"><h3 class="heading"><span class="codenumber">(b)</span></h3>
+<div class="para logical" id="SO4-practice-impulse-4-1-1">
+<div class="displaymath process-math" id="SO4-practice-impulse-4-1-1-1">
+\begin{gather*}
+y''+9y=6\delta(t-1),\\
+y(0)=0,\qquad y'(0)=0.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-impulse-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-practice-impulse-4-1-2">Determine the change in <span class="process-math">\(y'(t)\)</span> at <span class="process-math">\(t=1\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-impulse-4-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.11.b"><a tabindex="-1" href="#SO4-practice-impulse-4" title="Copy heading and permalink for Task 4.4.11.b" aria-label="Copy heading and permalink for Task 4.4.11.b">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-practice-impulse-5"><h3 class="heading"><span class="codenumber">(c)</span></h3>
+<div class="para logical" id="SO4-practice-impulse-5-1-1">
+<div class="displaymath process-math" id="SO4-practice-impulse-5-1-1-1">
+\begin{gather*}
+y''+3y'+2y=4\delta(t-2),\\
+y(0)=1,\qquad y'(0)=0.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-impulse-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.11.c"><a tabindex="-1" href="#SO4-practice-impulse-5" title="Copy heading and permalink for Task 4.4.11.c" aria-label="Copy heading and permalink for Task 4.4.11.c">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO4-practice-impulse-6"><h3 class="heading"><span class="codenumber">(d)</span></h3>
+<div class="para logical" id="SO4-practice-impulse-6-1-1">
+<div class="displaymath process-math" id="SO4-practice-impulse-6-1-1-1">
+\begin{gather*}
+y''+4y=
+8\delta(t-1)-8\delta(t-3),\\
+y(0)=0,\qquad y'(0)=0.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-impulse-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO4-practice-impulse-6-1-2">Describe the effects of the two impulses on the behavior of the solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO4-practice-impulse-6-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.4.11.d"><a tabindex="-1" href="#SO4-practice-impulse-6" title="Copy heading and permalink for Task 4.4.11.d" aria-label="Copy heading and permalink for Task 4.4.11.d">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.4.11: Additional Practice: Differential Equations with Impulse Forcing"><a tabindex="-1" href="#SO4-practice-impulse" title="Copy heading and permalink for Worksheet Exercise 4.4.11: Additional Practice: Differential Equations with Impulse Forcing" aria-label="Copy heading and permalink for Worksheet Exercise 4.4.11: Additional Practice: Differential Equations with Impulse Forcing">🔗</a></div>
+</article></section><div class="autopermalink" aria-hidden="true" data-description="Worksheet 4.4: SO4: Unit Step and Impulse Functions"><a tabindex="-1" href="#worksheet-SO4" title="Copy heading and permalink for Worksheet 4.4: SO4: Unit Step and Impulse Functions" aria-label="Copy heading and permalink for Worksheet 4.4: SO4: Unit Step and Impulse Functions">🔗</a></div>
+</section>
+</div>
+<div id="ptx-content-footer" class="ptx-content-footer">
+<a class="previous-button button" href="worksheet-SO3.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="worksheet-SO5.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" alt="Runestone Academy logo" src="data:image/png;base64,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"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" alt="MathJax logo" src="data:image/png;base64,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"></a>
+</div>
+<script>diagcess.Base.init()</script>
+</body>
+</html>

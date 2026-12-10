@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: denver                         *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>FO5: Equilibrium Points &amp; Autonomous Equations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+</style>
+<script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
+startMathJax({
+hasWebworkReps: false,
+hasSage: false,
+isReact: false,
+htmlPresentation: false,
+lang: "en-US",
+});
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="book">
+<meta name="twitter:title" content="Ordinary Differential Equations">
+<meta property="og:title" content="Ordinary Differential Equations">
+<meta property="book:title" content="Ordinary Differential Equations">
+<meta name="twitter:description" content="Spring 2027">
+<meta property="og:description" content="Spring 2027">
+<meta name="twitter:card" content="summary">
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
+<!--** No external communication:                              **-->
+<!--**     log level is 0, Runestone Services are disabled     **-->
+<script type="text/javascript">
+eBookConfig = {};
+eBookConfig.useRunestoneServices = false;
+eBookConfig.host = 'http://127.0.0.1:8000';
+eBookConfig.course = 'PTX_Course_Title_Here';
+eBookConfig.basecourse = 'PTX_Base_Course';
+eBookConfig.isLoggedIn = false;
+eBookConfig.email = '';
+eBookConfig.logLevel = 0;
+eBookConfig.username = '';
+eBookConfig.enableScratchAC = false;
+eBookConfig.runestone_version = '8.4.5';
+</script>
+<!--*** Runestone Services ***-->
+<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/pretext/js/dist/diagcess/diagcess.js"></script><script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script>
+</head>
+<body class="pretext book ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead" role="banner"><div class="ptx-banner"><div class="title-container">
+<div class="heading ptx-banner-heading"><a href="root-1-2.html"><span class="title">Ordinary Differential Equations</span> <span class="subtitle">Spring 2027</span></a></div>
+<p class="byline">Cory Wilson</p>
+</div></div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><div class="ptx-navbar-contents">
+<button id="ptx-toc-toggle" type="button" aria-controls="ptx-sidebar" class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="ptx-search-box">
+<div class="ptx-search-widget"><button id="ptx-search-button" type="button" class="ptx-search-button button" title="Search Book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<dialog id="ptx-search-dialog" class="ptx-dialog ptx-search-dialog"><div class="ptx-search-dialog-controls">
+<input aria-label="Search term" id="ptx-search-terms" class="ptx-search-terms" type="text" name="terms" placeholder="Search terms"><button aria-label="Close" id="ptx-search-close" class="ptx-search-close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div id="ptx-search-status" class="ptx-search-status" aria-live="polite" aria-atomic="true"></div>
+<h2 class="heading ptx-search-results-heading">Search Results: </h2>
+<div id="ptx-search-empty" class="ptx-search-empty"><span>No results.</span></div>
+<ol id="ptx-search-results" class="ptx-search-results"></ol></dialog>
+</div>
+<span class="nav-other-controls"><button id="ptx-embed-button" class="ptx-embed-button button" title="Embed this page"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe86f;</span><span class="name">Embed</span></button><dialog class="ptx-dialog ptx-embed-popup" id="ptx-embed-popup"><div class="ptx-embed-popup-controls">
+<p>Copy the code below to embed this page in your own website or LMS page.</p>
+<button class="ptx-embed-close-button button" id="ptx-embed-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-embed-code-container">
+<textarea class="ptx-embed-code-textbox" id="ptx-embed-code-textbox" readonly aria-label="Embed"><iframe src="https://example.com/embed" width="100%" height="1000"></iframe></textarea><button autofocus="autofocus" class="ptx-embed-copy-button button" id="ptx-embed-copy-button" title="Copy"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe14d;</span><span class="name">Copy</span></button>
+</div></dialog><button id="ptx-read-aloud-button" class="ptx-read-aloud-button button" title="Read aloud" aria-expanded="false"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf1bc;</span><span class="name">Read aloud</span></button><div id="ptx-read-aloud-player" class="ptx-read-aloud-player" hidden="hidden" role="group" aria-label="Read aloud">
+<button id="ptx-read-aloud-prev" class="button" title="Previous sentence"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe045;</span></button><button id="ptx-read-aloud-toggle" class="ptx-read-aloud-toggle button" title="Play"><span class="ptx-read-aloud-icon-play"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe037;</span></span><span class="ptx-read-aloud-icon-pause"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe034;</span></span></button><button id="ptx-read-aloud-next" class="button" title="Next sentence"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe044;</span></button><a id="ptx-read-aloud-continue" class="ptx-read-aloud-continue button" hidden="hidden">Continue<span class="icon material-symbols-outlined" aria-hidden="true">&#xe037;</span></a><button id="ptx-read-aloud-settings-button" class="ptx-read-aloud-settings-button button" title="Reading settings"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe429;</span></button>
+</div>
+<dialog class="ptx-dialog ptx-read-aloud-settings-popup" id="ptx-read-aloud-settings-popup"><div class="ptx-readability-options-popup-controls">
+<h2 class="heading">Read aloud settings</h2>
+<button class="ptx-read-aloud-settings-close-button button" id="ptx-read-aloud-settings-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-readability-options-group">
+<label for="ptx-read-aloud-voice"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe91f;</span><span>Voice</span></label><select id="ptx-read-aloud-voice"></select><label class="ptx-readability-slider-label" for="ptx-read-aloud-rate"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe9e4;</span><span>Reading speed</span><output id="ptx-read-aloud-rate-value" for="ptx-read-aloud-rate">1×</output></label><input type="range" id="ptx-read-aloud-rate" min="0.5" max="2" step="0.1" value="1"><label for="ptx-read-aloud-asides"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d7;</span><span>Collapsed content</span></label><select id="ptx-read-aloud-asides"><option value="skip">Announce, do not read</option>
+<option value="read">Read automatically</option></select><label for="ptx-read-aloud-autoscroll"><input type="checkbox" id="ptx-read-aloud-autoscroll" checked><span>Follow along (auto-scroll)</span></label><label for="ptx-read-aloud-autocontinue"><input type="checkbox" id="ptx-read-aloud-autocontinue"><span>Continue to the next page automatically</span></label>
+</div></dialog><button id="ptx-readability-options-button" class="ptx-readability-options-button button" title="Readability settings"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf6f1;</span><span class="name">Readability settings</span></button><dialog class="ptx-dialog ptx-readability-options-popup" id="ptx-readability-options-popup"><div class="ptx-readability-options-popup-controls">
+<h2 class="heading">Readability settings</h2>
+<button class="ptx-readability-options-close-button button" id="ptx-readability-options-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-readability-options-group">
+<label class="ptx-readability-slider-label" for="ptx-readability-line-height"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe240;</span><span>Line height</span><output id="ptx-readability-line-height-value" for="ptx-readability-line-height">1.35</output></label><input type="range" id="ptx-readability-line-height" min="1.10" max="3" step="0.05" value="1.35">
+</div>
+<div class="ptx-readability-options-group">
+<label class="ptx-readability-slider-label" for="ptx-readability-font-size"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe245;</span><span>Content font size</span><output id="ptx-readability-font-size-value" for="ptx-readability-font-size">100%</output></label><input type="range" id="ptx-readability-font-size" min="0.8" max="1.5" step="0.05" value="1">
+</div>
+<fieldset class="ptx-readability-options-group ptx-readability-options-group-theme">
+<legend>Theme</legend>
+<label for="ptx-readability-theme-system"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-system" value="system"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe1ab;</span><span>System</span></label><label for="ptx-readability-theme-light"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-light" value="light"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe518;</span><span>Light</span></label><label for="ptx-readability-theme-dark"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-dark" value="dark"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe51c;</span><span>Dark</span></label>
+</fieldset>
+<fieldset class="ptx-readability-options-group">
+<legend>Assistive technologies</legend>
+<label for="ptx-readability-accessible-permalinks"><input type="checkbox" id="ptx-readability-accessible-permalinks"><span>🔗</span><span>Expose permalinks</span></label>
+</fieldset>
+<div class="ptx-readability-options-group"><button type="button" class="ptx-readability-reset-button button" id="ptx-readability-reset-button"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf053;</span><span class="name">Reset All</span></button></div></dialog></span><span class="treebuttons"><a class="previous-button button" href="worksheet-FO4.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="mod1ws.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="worksheet-FO6.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span>
+</div></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lrbrace}[1]{\left\lbrace #1 \right\rbrace}
+\newcommand{\lrpar}[1]{\left( #1 \right)}
+\newcommand{\lrangle}[1]{\left\langle #1 \right\rangle}
+\newcommand{\inv}[1]{#1^{-1}}
+\newcommand{\ds}{\displaystyle}
+\renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" role="complementary" class="ptx-sidebar"><nav id="ptx-toc" tabindex="-1" aria-label="Contents" class="ptx-toc depth2 focused" data-preexpanded-levels="0" data-max-levels="2"><ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-frontmatter"><div class="toc-title-box"><a href="frontmatter.html" class="internal"><span class="title">Front Matter</span></a></div></li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="course-documents.html" class="internal"><span class="codenumber">0</span> <span class="title">Course Information</span></a></div>
+<ul id="ptx-toc-group-course-documents" class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="course-details.html" class="internal"><span class="codenumber">0.1</span> <span class="title">Course Details</span></a></div>
+<ul id="ptx-toc-group-course-details" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="course-details.html#sec-course-calendar" class="internal"><span class="codenumber">0.1.1</span> <span class="title">Course Calendar</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="course-details.html#sec-course-information" class="internal"><span class="codenumber">0.1.2</span> <span class="title">Course Information</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="learning-objectives.html" class="internal"><span class="codenumber">0.2</span> <span class="title">Learning Objectives</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="mod1.html" class="internal"><span class="codenumber">1</span> <span class="title">Module FO: First-Order Differential Equations</span></a></div>
+<ul id="ptx-toc-group-mod1" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="mod1-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="fo1.html" class="internal"><span class="codenumber">1.1</span> <span class="title">FO1: Solutions to Differential Equations</span></a></div>
+<ul id="ptx-toc-group-fo1" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo1.html#sec-ode-what-is" class="internal"><span class="codenumber">1.1.1</span> <span class="title">What Is a Differential Equation?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo1.html#sec-ode-solutions-to" class="internal"><span class="codenumber">1.1.2</span> <span class="title">Testing Solutions to ODEs</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo1.html#sec-ode-classifying" class="internal"><span class="codenumber">1.1.3</span> <span class="title">Classifying Differential Equations</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="fo2.html" class="internal"><span class="codenumber">1.2</span> <span class="title">FO2: Separation of Variables</span></a></div>
+<ul id="ptx-toc-group-fo2" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo2.html#sec-separation-of-variables-intro" class="internal"><span class="codenumber">1.2.1</span> <span class="title">Separation of Variables</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo2.html#sec-separation-of-variables-applications" class="internal"><span class="codenumber">1.2.2</span> <span class="title">Applications of Separation of Variables</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="fo3.html" class="internal"><span class="codenumber">1.3</span> <span class="title">FO3: The Laplace Transform (First-Order Equations)</span></a></div>
+<ul id="ptx-toc-group-fo3" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo3.html#sec-laplace-transform-intro" class="internal"><span class="codenumber">1.3.1</span> <span class="title">The Laplace Transform</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo3.html#sec-laplace-transform-properties" class="internal"><span class="codenumber">1.3.2</span> <span class="title">Properties of the Laplace Transform</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo3.html#sec-laplace-transform-solving-first-order" class="internal"><span class="codenumber">1.3.3</span> <span class="title">Solving First Order Equations with the Laplace Transform</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="fo4.html" class="internal"><span class="codenumber">1.4</span> <span class="title">FO4: Slope Fields</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="fo5.html" class="internal"><span class="codenumber">1.5</span> <span class="title">FO5: Equilibrium Points &amp; Autonomous Equations</span></a></div>
+<ul id="ptx-toc-group-fo5" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo5.html#sec-autonomous-equations" class="internal"><span class="codenumber">1.5.1</span> <span class="title">Autonomous Equations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo5.html#sec-equilibrium-solutions-autonomous" class="internal"><span class="codenumber">1.5.2</span> <span class="title">Equilibrium Solutions &amp; Phase Lines</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="fo6.html" class="internal"><span class="codenumber">1.6</span> <span class="title">FO6: Applications of First-Order Differential Equations</span></a></div>
+<ul id="ptx-toc-group-fo6" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo6.html#sec-first-order-applications-mixing-first-order" class="internal"><span class="codenumber">1.6.1</span> <span class="title">Mixing Problems</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo6.html#sec-first-order-applications-finance" class="internal"><span class="codenumber">1.6.2</span> <span class="title">Financial Applications</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo6.html#sec-first-order-applications-physics-engineering" class="internal"><span class="codenumber">1.6.3</span> <span class="title">Physics/Engineering Applications</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter contains-active">
+<div class="toc-title-box"><a href="mod1ws.html" class="internal"><span class="codenumber">2</span> <span class="title">Module FO Worksheets</span></a></div>
+<ul class="structural toc-item-list contains-active" id="ptx-toc-group-mod1ws">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="mod1ws-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO1.html" class="internal"><span class="codenumber">2.1</span> <span class="title">FO1: Solutions to Differential Equations</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO2.html" class="internal"><span class="codenumber">2.2</span> <span class="title">FO2: Separation of Variables</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO3.html" class="internal"><span class="codenumber">2.3</span> <span class="title">FO3: The Laplace Transform (First-Order Equations)</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO4.html" class="internal"><span class="codenumber">2.4</span> <span class="title">FO4: Slope Fields</span></a></div></li>
+<li class="toc-item toc-worksheet active"><div class="toc-title-box"><a href="worksheet-FO5.html" class="internal"><span class="codenumber">2.5</span> <span class="title">FO5: Equilibrium Points &amp; Autonomous Equations</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO6.html" class="internal"><span class="codenumber">2.6</span> <span class="title">FO6: Applications of First-Order Differential Equations</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="mod2.html" class="internal"><span class="codenumber">3</span> <span class="title">Module SO: Second-Order Differential Equations</span></a></div>
+<ul id="ptx-toc-group-mod2" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="mod2-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so1.html" class="internal"><span class="codenumber">3.1</span> <span class="title">SO1: Linear Homogeneous Differential Equations</span></a></div>
+<ul id="ptx-toc-group-so1" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so" class="internal"><span class="codenumber">3.1.1</span> <span class="title">Solving Second Order Linear Homogeneous Constant Coefficient ODEs</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so-realroots" class="internal"><span class="codenumber">3.1.2</span> <span class="title">Two Real Roots</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so-repeatedroots" class="internal"><span class="codenumber">3.1.3</span> <span class="title">One Repeated Root</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so-complexroots" class="internal"><span class="codenumber">3.1.4</span> <span class="title">Two Complex Roots</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so2.html" class="internal"><span class="codenumber">3.2</span> <span class="title">SO2: Linear Non-Homogeneous Differential Equations</span></a></div>
+<ul id="ptx-toc-group-so2" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so2.html#sec-linear-nonhomo-const-coeff-so" class="internal"><span class="codenumber">3.2.1</span> <span class="title">Solving Second Order Linear Nonhomogeneous Constant Coefficient ODEs</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so3.html" class="internal"><span class="codenumber">3.3</span> <span class="title">SO3: The Laplace Transform (Second-Order Equations)</span></a></div>
+<ul id="ptx-toc-group-so3" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so3.html#sec-laplace-second-order-deriv" class="internal"><span class="codenumber">3.3.1</span> <span class="title">The Laplace Transform for Second-Order Derivatives</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so4.html" class="internal"><span class="codenumber">3.4</span> <span class="title">SO4: The Laplace Transform (Unit Step and Impulse Functions)</span></a></div>
+<ul id="ptx-toc-group-so4" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so4.html#sec-laplace-unit-functions" class="internal"><span class="codenumber">3.4.1</span> <span class="title">Unit Step/Heaviside Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so4.html#sec-laplace-discontinuous-forcing" class="internal"><span class="codenumber">3.4.2</span> <span class="title">Solving Equations with Discontinuous Forcing</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so4.html#sec-laplace-impulse-functions" class="internal"><span class="codenumber">3.4.3</span> <span class="title">Impulse/Delta Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so4.html#sec-laplace-impulse-forcing" class="internal"><span class="codenumber">3.4.4</span> <span class="title">Solving Equations with Impulse-like Forcing</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so5.html" class="internal"><span class="codenumber">3.5</span> <span class="title">SO5: The Laplace Transform (Convolutions)</span></a></div>
+<ul id="ptx-toc-group-so5" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so5.html#sec-convolution" class="internal"><span class="codenumber">3.5.1</span> <span class="title">Convolutions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so5.html#sec-convolution-laplace" class="internal"><span class="codenumber">3.5.2</span> <span class="title">Convolutions &amp; The Laplace Transform</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so6.html" class="internal"><span class="codenumber">3.6</span> <span class="title">SO6: Applications of Second-Order Differential Equations</span></a></div>
+<ul id="ptx-toc-group-so6" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so6.html#sec-second-order-apps-harmonic" class="internal"><span class="codenumber">3.6.1</span> <span class="title">Harmonic Motion</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so6.html#sec-second-order-apps-circuits" class="internal"><span class="codenumber">3.6.2</span> <span class="title">Circuits</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so6.html#sec-second-order-apps-" class="internal"><span class="codenumber">3.6.3</span> <span class="title"></span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="mod2ws.html" class="internal"><span class="codenumber">4</span> <span class="title">Module SO Worksheets</span></a></div>
+<ul id="ptx-toc-group-mod2ws" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="mod2ws-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO1.html" class="internal"><span class="codenumber">4.1</span> <span class="title">SO1: Linear Homogeneous Differential Equations</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO2.html" class="internal"><span class="codenumber">4.2</span> <span class="title">SO2: Linear Nonhomogeneous Differential Equations</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO3.html" class="internal"><span class="codenumber">4.3</span> <span class="title">SO3: Laplace Transforms and Second-Order Differential Equations</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO4.html" class="internal"><span class="codenumber">4.4</span> <span class="title">SO4: Unit Step and Impulse Functions</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO5.html" class="internal"><span class="codenumber">4.5</span> <span class="title">SO5: Convolution</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO6.html" class="internal"><span class="codenumber">4.6</span> <span class="title">SO6: Applications of Second-Order Differential Equations</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="mod3.html" class="internal"><span class="codenumber">5</span> <span class="title">Module SD: Systems of Differential Equations</span></a></div>
+<ul id="ptx-toc-group-mod3" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="mod3-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sd1.html" class="internal"><span class="codenumber">5.1</span> <span class="title">SD1: Matrix Essentials</span></a></div>
+<ul id="ptx-toc-group-sd1" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd1.html#sec-matrices" class="internal"><span class="codenumber">5.1.1</span> <span class="title">Matrices</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd1.html#sec-matrix-algebra" class="internal"><span class="codenumber">5.1.2</span> <span class="title">Matrix Algebra</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd1.html#sec-matrix-determinants" class="internal"><span class="codenumber">5.1.3</span> <span class="title">Determinants</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sd2.html" class="internal"><span class="codenumber">5.2</span> <span class="title">SD2: Eigenvalues &amp; Eigenvectors; Linear Independence</span></a></div>
+<ul id="ptx-toc-group-sd2" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd2.html#sec-systems-eigenvalues-eigenvectors" class="internal"><span class="codenumber">5.2.1</span> <span class="title">Eigenvalues &amp; Eigenvectors</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd2.html#sec-systems-finding-eigenvalues" class="internal"><span class="codenumber">5.2.2</span> <span class="title">Finding Eigenvalues</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd2.html#sec-systems-finding-eigenvectors" class="internal"><span class="codenumber">5.2.3</span> <span class="title">Finding Eigenvectors</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="sd3.html" class="internal"><span class="codenumber">5.3</span> <span class="title">SD3: Complex &amp; Real Eigenvalues</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="sd4.html" class="internal"><span class="codenumber">5.4</span> <span class="title">SD4: Repeated Eigenvalues</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="sd5.html" class="internal"><span class="codenumber">5.5</span> <span class="title">SD5: Phase Plane Analysis</span></a></div></li>
+</ul>
+</li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content">
+<div class="print-preview-header">
+<h2 class="print-preview">Print preview</h2>
+<div class="print-controls">
+<button type="button" id="ptx-print-options-button" class="ptx-print-options-button button" title="Printing options"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf6f1;</span><span class="name">Printing options</span></button><dialog class="ptx-dialog ptx-print-options-popup" id="ptx-print-options-popup"><div class="ptx-print-options-popup-controls">
+<h2 class="heading">Printing options</h2>
+<button type="button" class="ptx-print-options-close-button button" id="ptx-print-options-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-print-options-group">
+<div class="print-option-row papersize-select" id="papersize-select" role="radiogroup" aria-labelledby="ptx-print-papersize-label">
+<span class="print-option-label" id="ptx-print-papersize-label"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe873;</span><span>Paper size</span></span><span class="papersize-choices"><label><input type="radio" name="papersize" value="a4"><span>A4</span></label><label><input type="radio" name="papersize" value="letter"><span>Letter</span></label></span>
+</div>
+<div class="print-option-row">
+<label for="ptx-print-font-size"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe245;</span><span>Font size</span></label><select id="ptx-print-font-size"><option value="10">10 pt</option>
+<option value="" selected>11 pt (standard)</option>
+<option value="12">12 pt</option>
+<option value="14">14 pt</option>
+<option value="16">16 pt</option>
+<option value="18">18 pt</option>
+<option value="20">20 pt</option></select>
+</div>
+<div class="print-option-row">
+<label for="ptx-print-line-spacing"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe240;</span><span>Line spacing</span></label><select id="ptx-print-line-spacing"><option value="1.15">1.15</option>
+<option value="" selected>1.35 (standard)</option>
+<option value="1.5">1.5</option>
+<option value="1.75">1.75</option>
+<option value="2">2</option>
+<option value="2.5">2.5</option></select>
+</div>
+<div class="print-option-row">
+<label for="ptx-print-letter-spacing"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf773;</span><span>Letter spacing</span></label><select id="ptx-print-letter-spacing"><option value="" selected>Standard</option>
+<option value="wide">Wide</option>
+<option value="wider">Wider</option>
+<option value="widest">Widest</option></select>
+</div>
+<div class="print-option-row">
+<label for="ptx-print-font"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe167;</span><span>Font</span></label><select id="ptx-print-font"><option value="" selected>Serif (standard)</option>
+<option value="sans-serif">Sans serif</option>
+<option value="hyperlegible">Atkinson Hyperlegible</option>
+<option value="lexend">Lexend</option>
+<option value="andika">Andika</option></select>
+</div>
+</div>
+<div class="ptx-print-options-group header-footer-options">
+<div class="header-option">
+<span class="title">Print headers</span><label><input type="checkbox" id="print-first-page-header-checkbox" checked><span>First page</span></label><label><input type="checkbox" id="print-running-header-checkbox" checked><span>Running</span></label>
+</div>
+<div class="footer-option">
+<span class="title">Print footers</span><label><input type="checkbox" id="print-first-page-footer-checkbox" checked><span>First page</span></label><label><input type="checkbox" id="print-running-footer-checkbox" checked><span>Running</span></label>
+</div>
+</div>
+<div class="ptx-print-options-group highlight-workspace-option"><label for="highlight-workspace-checkbox"><input type="checkbox" id="highlight-workspace-checkbox"><span>Highlight workspace</span></label></div>
+<div class="ptx-print-options-group"><button type="button" class="ptx-print-options-reset-button button" id="ptx-print-options-reset-button"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf053;</span><span class="name">Reset All</span></button></div></dialog><button class="print-button" title="Print" onClick="window.print()"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8ad;</span><span class="name">Print</span></button>
+</div>
+</div>
+<section class="worksheet" id="worksheet-FO5" data-margins="0.75in 0.75in 0.75in 0.75in">
+<h1 class="heading hide-type">
+<span class="type">Worksheet</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">FO5: Equilibrium Points &amp; Autonomous Equations</span><div class="print-links"><a href="?printpreview=worksheet-FO5" class="print-link" title="Print preview"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8ad;</span></a></div>
+</h1>
+<section class="introduction" id="worksheet-FO5-2">
+<article class="objectives goal-like" id="worksheet-FO5-2-1"><h2 class="heading"><span class="type">Objectives</span></h2>
+<ul class="disc" id="worksheet-FO5-2-1-1">
+<li id="worksheet-FO5-2-1-1-1">
+<div class="para" id="worksheet-FO5-2-1-1-1-1">I can determine the equilibrium solutions of autonomous differential equations and use a phase line (and associated terminology) to describe their behavior.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-FO5-2-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Objective"><a tabindex="-1" href="#worksheet-FO5-2-1-1-1" title="Copy heading and permalink for Objective" aria-label="Copy heading and permalink for Objective">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Objectives"><a tabindex="-1" href="#worksheet-FO5-2-1" title="Copy heading and permalink for Objectives" aria-label="Copy heading and permalink for Objectives">🔗</a></div>
+</article>
+<div class="para" id="worksheet-FO5-2-2">In our previous investigations, we used slope fields to reason about the behavior of solutions to differential equations without determining explicit formulas for those solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-FO5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="worksheet-FO5-2-3">Throughout these investigations, your group will examine a particular class of differential equations for which qualitative information can be represented in a substantially simpler way.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-FO5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="worksheet-FO5-2-4">Your group should develop shared graphical representations, mathematical conjectures, and arguments supporting those conjectures. Everyone should be prepared to explain the reasoning behind the group’s conclusions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-FO5-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></section><section class="onepage" id="worksheet-FO5-3">
+<article class="exercise exercise-like" id="FO5-investigation-1"><h2 class="heading">
+<span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Recognizing Autonomous Differential Equations.</span>
+</h2>
+<div class="introduction" id="FO5-investigation-1-2">
+<div class="para" id="FO5-investigation-1-2-1">Consider the following six differential equations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="sbsgroup">
+<div class="sidebyside">
+<div class="sbsrow" style="margin-left:0%;margin-right:0%;grid-template-columns:30% 30% 30%;column-gap:5%;">
+<div class="sbspanel sbspanel--top top" style="">
+<div class="para" id="FO5-investigation-1-2-2-1-1">
+<em class="emphasis">A:</em> <span class="process-math">\(y'=y-2\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-2-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<div class="sbspanel sbspanel--top top" style="">
+<div class="para" id="FO5-investigation-1-2-2-1-2">
+<em class="emphasis">B:</em> <span class="process-math">\(y'=t-2\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-2-2-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<div class="sbspanel sbspanel--top top" style="">
+<div class="para" id="FO5-investigation-1-2-2-1-3">
+<em class="emphasis">C:</em> <span class="process-math">\(y'=y^2-4\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-2-2-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+</div>
+</div>
+<div class="sidebyside">
+<div class="sbsrow" style="margin-left:0%;margin-right:0%;grid-template-columns:30% 30% 30%;column-gap:5%;">
+<div class="sbspanel sbspanel--top top" style="">
+<div class="para" id="FO5-investigation-1-2-2-2-1">
+<em class="emphasis">D:</em> <span class="process-math">\(y'=t+y\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<div class="sbspanel sbspanel--top top" style="">
+<div class="para" id="FO5-investigation-1-2-2-2-2">
+<em class="emphasis">E:</em> <span class="process-math">\(y'=3\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-2-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<div class="sbspanel sbspanel--top top" style="">
+<div class="para" id="FO5-investigation-1-2-2-2-3">
+<em class="emphasis">F:</em> <span class="process-math">\(y'=ty\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-2-2-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<article class="task exercise-like" id="FO5-investigation-1-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Classify.</span>
+</h3>
+<div class="para" id="FO5-investigation-1-3-2-1">Organize the differential equations into groups according to their mathematical structure.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-1-3-2-2">Compare the classification systems proposed by members of your group. Develop a shared classification system and explain the criteria used to distinguish among your categories.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.1.a: Classify"><a tabindex="-1" href="#FO5-investigation-1-3" title="Copy heading and permalink for Task 2.5.1.a: Classify" aria-label="Copy heading and permalink for Task 2.5.1.a: Classify">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-1-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predict.</span>
+</h3>
+<div class="para logical" id="FO5-investigation-1-4-2-1">
+<div class="para">Suppose that <span class="process-math">\(g\)</span> and <span class="process-math">\(h\)</span> are solutions to the same differential equation and satisfy</div>
+<div class="displaymath process-math" id="FO5-investigation-1-4-2-1-3">
+\begin{gather*}
+g(1)=h(3)=2.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-1-4-2-2">For each differential equation, determine whether <span class="process-math">\(g'(1)=h'(3)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-1-4-2-3">For which equations is knowing the value of a solution sufficient to determine its derivative, regardless of the value of the independent variable?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.1.b: Predict"><a tabindex="-1" href="#FO5-investigation-1-4" title="Copy heading and permalink for Task 2.5.1.b: Predict" aria-label="Copy heading and permalink for Task 2.5.1.b: Predict">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-1-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Conjecture.</span>
+</h3>
+<div class="para" id="FO5-investigation-1-5-2-1">Predict how the slope fields associated with these differential equations might reflect the algebraic characteristics identified by your group.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-1-5-2-2">What graphical characteristics would allow you to distinguish equations for which the derivative depends only on the dependent variable?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.1.c: Conjecture"><a tabindex="-1" href="#FO5-investigation-1-5" title="Copy heading and permalink for Task 2.5.1.c: Conjecture" aria-label="Copy heading and permalink for Task 2.5.1.c: Conjecture">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.5.1: Recognizing Autonomous Differential Equations"><a tabindex="-1" href="#FO5-investigation-1" title="Copy heading and permalink for Worksheet Exercise 2.5.1: Recognizing Autonomous Differential Equations" aria-label="Copy heading and permalink for Worksheet Exercise 2.5.1: Recognizing Autonomous Differential Equations">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO5-4">
+<article class="exercise exercise-like" id="FO5-investigation-1-continued"><h2 class="heading">
+<span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Recognizing Autonomous Differential Equations (Continued).</span>
+</h2>
+<div class="introduction" id="FO5-investigation-1-continued-2">
+<div class="para" id="FO5-investigation-1-continued-2-1">The following six slope fields correspond to the differential equations from the preceding page.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-continued-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="FO5-investigation-1-continued-2-2"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/FO5-autonomous-fields-diagcess.svg" data-cml="generated/prefigure/FO5-autonomous-fields-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.5.1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.5.1"><a tabindex="-1" href="#FO5-investigation-1-continued-2-2" title="Copy heading and permalink for Figure 2.5.1" aria-label="Copy heading and permalink for Figure 2.5.1">🔗</a></div></figcaption>
+</figure>
+</div>
+<article class="task exercise-like" id="FO5-investigation-1-continued-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Match.</span>
+</h3>
+<div class="para" id="FO5-investigation-1-continued-3-2-1">Match each differential equation with its corresponding slope field.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-continued-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-1-continued-3-2-2">Justify each match using the algebraic structure of the differential equation and the graphical characteristics of the slope field.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-continued-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.2.a: Match"><a tabindex="-1" href="#FO5-investigation-1-continued-3" title="Copy heading and permalink for Task 2.5.2.a: Match" aria-label="Copy heading and permalink for Task 2.5.2.a: Match">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-1-continued-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Formalize.</span>
+</h3>
+<div class="para logical" id="FO5-investigation-1-continued-4-2-1">
+<div class="para">A first-order differential equation is called an <dfn class="terminology">autonomous differential equation</dfn> if it can be expressed in the form</div>
+<div class="displaymath process-math" id="FO5-investigation-1-continued-4-2-1-2">
+\begin{gather*}
+\frac{dy}{dt}=f(y).
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-continued-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-1-continued-4-2-2">Identify the autonomous differential equations from the preceding investigation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-continued-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-1-continued-4-2-3">Explain how this definition relates to your group’s original classification system.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-continued-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.2.b: Formalize"><a tabindex="-1" href="#FO5-investigation-1-continued-4" title="Copy heading and permalink for Task 2.5.2.b: Formalize" aria-label="Copy heading and permalink for Task 2.5.2.b: Formalize">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-1-continued-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
+</h3>
+<div class="para" id="FO5-investigation-1-continued-5-2-1">Explain why examining the slope segments along a single vertical line is sufficient to recover the displayed slope information in an autonomous slope field.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-continued-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-1-continued-5-2-2">What makes this possible for autonomous differential equations but not generally possible for nonautonomous differential equations?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-1-continued-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.2.c: Generalize"><a tabindex="-1" href="#FO5-investigation-1-continued-5" title="Copy heading and permalink for Task 2.5.2.c: Generalize" aria-label="Copy heading and permalink for Task 2.5.2.c: Generalize">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.5.2: Recognizing Autonomous Differential Equations (Continued)"><a tabindex="-1" href="#FO5-investigation-1-continued" title="Copy heading and permalink for Worksheet Exercise 2.5.2: Recognizing Autonomous Differential Equations (Continued)" aria-label="Copy heading and permalink for Worksheet Exercise 2.5.2: Recognizing Autonomous Differential Equations (Continued)">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO5-5">
+<article class="exercise exercise-like" id="FO5-investigation-2"><h2 class="heading">
+<span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">From Slope Fields to Phase Lines.</span>
+</h2>
+<div class="introduction" id="FO5-investigation-2-2">
+<div class="para logical" id="FO5-investigation-2-2-1">
+<div class="para">Consider the autonomous differential equation</div>
+<div class="displaymath process-math" id="FO5-investigation-2-2-1-1">
+\begin{gather*}
+y'=y(4-y).
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="FO5-investigation-2-2-2"><div class="image-box" style="width: 65%; margin-left: 17.5%; margin-right: 17.5%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/FO5-logistic-field-diagcess.svg" data-cml="generated/prefigure/FO5-logistic-field-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.5.2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.5.2"><a tabindex="-1" href="#FO5-investigation-2-2-2" title="Copy heading and permalink for Figure 2.5.2" aria-label="Copy heading and permalink for Figure 2.5.2">🔗</a></div></figcaption>
+</figure>
+</div>
+<article class="task exercise-like" id="FO5-investigation-2-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Observe.</span>
+</h3>
+<div class="para" id="FO5-investigation-2-3-2-1">Identify any horizontal lines that could represent solutions to the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-2-3-2-2">Explain how the slope field supports your conclusions. Verify your proposed solutions algebraically.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.3.a: Observe"><a tabindex="-1" href="#FO5-investigation-2-3" title="Copy heading and permalink for Task 2.5.3.a: Observe" aria-label="Copy heading and permalink for Task 2.5.3.a: Observe">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-2-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predict.</span>
+</h3>
+<div class="para" id="FO5-investigation-2-4-2-1">Distribute the following initial conditions among your group members.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="FO5-investigation-2-4-2-2">
+\begin{gather*}
+y(0)=-1,\qquad y(0)=1,\\
+y(0)=3,\qquad y(0)=5.
+\end{gather*}
+</div>
+<div class="para" id="FO5-investigation-2-4-2-3">Sketch the corresponding solution curves directly on the slope field.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-2-4-2-4">Compare the increasing and decreasing behavior of the four solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-4-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.3.b: Predict"><a tabindex="-1" href="#FO5-investigation-2-4" title="Copy heading and permalink for Task 2.5.3.b: Predict" aria-label="Copy heading and permalink for Task 2.5.3.b: Predict">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-2-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Formalize.</span>
+</h3>
+<div class="para" id="FO5-investigation-2-5-2-1">An <dfn class="terminology">equilibrium solution</dfn> of an autonomous differential equation is a constant solution <span class="process-math">\(y(t)=c\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-2-5-2-2">Explain why finding the zeros of <span class="process-math">\(f(y)\)</span> determines all equilibrium solutions of <span class="process-math">\(y'=f(y)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.3.c: Formalize"><a tabindex="-1" href="#FO5-investigation-2-5" title="Copy heading and permalink for Task 2.5.3.c: Formalize" aria-label="Copy heading and permalink for Task 2.5.3.c: Formalize">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.5.3: From Slope Fields to Phase Lines"><a tabindex="-1" href="#FO5-investigation-2" title="Copy heading and permalink for Worksheet Exercise 2.5.3: From Slope Fields to Phase Lines" aria-label="Copy heading and permalink for Worksheet Exercise 2.5.3: From Slope Fields to Phase Lines">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO5-6">
+<article class="exercise exercise-like" id="FO5-investigation-2-continued"><h2 class="heading">
+<span class="codenumber">4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">From Slope Fields to Phase Lines (Continued).</span>
+</h2>
+<article class="task exercise-like" id="FO5-investigation-2-continued-2"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Represent.</span>
+</h3>
+<div class="para logical" id="FO5-investigation-2-continued-2-2-1">
+<div class="para">Recall the differential equation</div>
+<div class="displaymath process-math" id="FO5-investigation-2-continued-2-2-1-1">
+\begin{gather*}
+y'=y(4-y).
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-continued-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-2-continued-2-2-2">On the vertical number line provided below, identify the equilibrium values.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-continued-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-2-continued-2-2-3">Use upward-pointing arrows to represent intervals on which solutions increase and downward-pointing arrows to represent intervals on which solutions decrease.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-continued-2-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like" id="FO5-investigation-2-continued-2-2-4">
+<div class="sidebyside">
+<div class="sbsrow" style="margin-left:0%;margin-right:0%;grid-template-columns:65% 25%;column-gap:10%;">
+<div class="sbspanel sbspanel--top top" style=""><div class="image-box"><div class="ChemAccess-element" data-src="generated/prefigure/FO5-logistic-field-1-diagcess.svg" data-cml="generated/prefigure/FO5-logistic-field-1-annotations.xml"></div></div></div>
+<div class="sbspanel sbspanel--top top" style=""><div class="image-box"><div class="ChemAccess-element" data-src="generated/prefigure/FO5-logistic-phase-blank-diagcess.svg" data-cml="generated/prefigure/FO5-logistic-phase-blank-annotations.xml"></div></div></div>
+</div>
+</div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details><figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.5.3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.5.3"><a tabindex="-1" href="#FO5-investigation-2-continued-2-2-4" title="Copy heading and permalink for Figure 2.5.3" aria-label="Copy heading and permalink for Figure 2.5.3">🔗</a></div></figcaption>
+</figure> 
+<div class="para" id="FO5-investigation-2-continued-2-2-5">This graphical representation of an autonomous differential equation is called a <dfn class="terminology">phase line</dfn>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-continued-2-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.4.a: Represent"><a tabindex="-1" href="#FO5-investigation-2-continued-2" title="Copy heading and permalink for Task 2.5.4.a: Represent" aria-label="Copy heading and permalink for Task 2.5.4.a: Represent">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-2-continued-3"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Connect.</span>
+</h3>
+<div class="para" id="FO5-investigation-2-continued-3-2-1">Explain the relationship between the signs of <span class="process-math">\(f(y)\text{,}\)</span> the orientations of the slope segments, and the directions of the arrows on the phase line.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-continued-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.4.b: Connect"><a tabindex="-1" href="#FO5-investigation-2-continued-3" title="Copy heading and permalink for Task 2.5.4.b: Connect" aria-label="Copy heading and permalink for Task 2.5.4.b: Connect">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-2-continued-4"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Evaluate.</span>
+</h3>
+<div class="para" id="FO5-investigation-2-continued-4-2-1">A student makes the following claim.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-continued-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<blockquote class="blockquote" id="FO5-investigation-2-continued-4-2-2">
+<div class="para" id="FO5-investigation-2-continued-4-2-2-1">A phase line contains all of the information contained in a slope field for an autonomous differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-continued-4-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Quotation"><a tabindex="-1" href="#FO5-investigation-2-continued-4-2-2" title="Copy heading and permalink for Quotation" aria-label="Copy heading and permalink for Quotation">🔗</a></div>
+</blockquote> 
+<div class="para" id="FO5-investigation-2-continued-4-2-3">Develop a response to this claim. Identify information retained by the phase line and information that is no longer represented.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-2-continued-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.4.c: Evaluate"><a tabindex="-1" href="#FO5-investigation-2-continued-4" title="Copy heading and permalink for Task 2.5.4.c: Evaluate" aria-label="Copy heading and permalink for Task 2.5.4.c: Evaluate">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.5.4: From Slope Fields to Phase Lines (Continued)"><a tabindex="-1" href="#FO5-investigation-2-continued" title="Copy heading and permalink for Worksheet Exercise 2.5.4: From Slope Fields to Phase Lines (Continued)" aria-label="Copy heading and permalink for Worksheet Exercise 2.5.4: From Slope Fields to Phase Lines (Continued)">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO5-7">
+<article class="exercise exercise-like" id="FO5-investigation-3"><h2 class="heading">
+<span class="codenumber">5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Classifying Equilibrium Solutions.</span>
+</h2>
+<div class="introduction" id="FO5-investigation-3-2">
+<div class="para" id="FO5-investigation-3-2-1">Each of the following phase lines represents an autonomous differential equation having exactly one equilibrium solution, <span class="process-math">\(y(t)=c\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="FO5-investigation-3-2-2"><div class="image-box" style="width: 85%; margin-left: 7.5%; margin-right: 7.5%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/FO5-stability-types-diagcess.svg" data-cml="generated/prefigure/FO5-stability-types-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.5.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.5.4"><a tabindex="-1" href="#FO5-investigation-3-2-2" title="Copy heading and permalink for Figure 2.5.4" aria-label="Copy heading and permalink for Figure 2.5.4">🔗</a></div></figcaption>
+</figure>
+</div>
+<article class="task exercise-like" id="FO5-investigation-3-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
+</h3>
+<div class="para" id="FO5-investigation-3-3-2-1">Assign each phase line to a member of your group.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-3-3-2-2">Describe the forward behavior of solutions whose initial values are slightly above or slightly below the equilibrium value.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-3-3-2-3">Sketch representative solution curves for your assigned phase line on a separate coordinate plane.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-3-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.5.a: Investigate"><a tabindex="-1" href="#FO5-investigation-3-3" title="Copy heading and permalink for Task 2.5.5.a: Investigate" aria-label="Copy heading and permalink for Task 2.5.5.a: Investigate">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-3-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare.</span>
+</h3>
+<div class="para" id="FO5-investigation-3-4-2-1">Organize your group’s observations in the following table.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="tabular-box natural-width"><table class="tabular">
+<tr class="header-horizontal">
+<th scope="col" class="l m b1 r0 l0 t0 lines">Phase line</th>
+<th scope="col" class="l m b1 r0 l0 t0 lines">Behavior from below</th>
+<th scope="col" class="l m b1 r0 l0 t0 lines">Behavior from above</th>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines">A</td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines">B</td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines">C</td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines">D</td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+</table></div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.5.b: Compare"><a tabindex="-1" href="#FO5-investigation-3-4" title="Copy heading and permalink for Task 2.5.5.b: Compare" aria-label="Copy heading and permalink for Task 2.5.5.b: Compare">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-3-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Classify.</span>
+</h3>
+<div class="para" id="FO5-investigation-3-5-2-1">Develop a classification system for the equilibrium solutions based on the behavior of nearby solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-3-5-2-2">Which equilibrium solutions should belong to the same classification? Justify your reasoning.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.5.c: Classify"><a tabindex="-1" href="#FO5-investigation-3-5" title="Copy heading and permalink for Task 2.5.5.c: Classify" aria-label="Copy heading and permalink for Task 2.5.5.c: Classify">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.5.5: Classifying Equilibrium Solutions"><a tabindex="-1" href="#FO5-investigation-3" title="Copy heading and permalink for Worksheet Exercise 2.5.5: Classifying Equilibrium Solutions" aria-label="Copy heading and permalink for Worksheet Exercise 2.5.5: Classifying Equilibrium Solutions">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO5-8">
+<article class="exercise exercise-like" id="FO5-investigation-3-continued"><h2 class="heading">
+<span class="codenumber">6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Classifying Equilibrium Solutions (Continued).</span>
+</h2>
+<div class="introduction" id="FO5-investigation-3-continued-2">
+<div class="para" id="FO5-investigation-3-continued-2-1">For isolated equilibrium solutions of autonomous differential equations satisfying the usual existence and uniqueness conditions, we use the following terminology.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="FO5-investigation-3-continued-2-2">
+<ul class="disc" id="FO5-investigation-3-continued-2-2-1">
+<li id="FO5-investigation-3-continued-2-2-1-1">
+<div class="para" id="FO5-investigation-3-continued-2-2-1-1-1">An equilibrium solution is called <dfn class="terminology">stable</dfn> or a <dfn class="terminology">sink</dfn> if sufficiently nearby solutions remain nearby and approach the equilibrium as time increases.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-2-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO5-investigation-3-continued-2-2-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="FO5-investigation-3-continued-2-2-1-2">
+<div class="para" id="FO5-investigation-3-continued-2-2-1-2-1">An equilibrium solution is said to be <dfn class="terminology">unstable</dfn> or a <dfn class="terminology">source</dfn> if solutions starting arbitrarily close to the equilibrium can eventually leave a fixed neighborhood of it.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-2-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO5-investigation-3-continued-2-2-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="FO5-investigation-3-continued-2-2-1-3">
+<div class="para" id="FO5-investigation-3-continued-2-2-1-3-1">An isolated equilibrium solution is <dfn class="terminology">semistable</dfn> or a <dfn class="terminology">node</dfn> if nearby solutions approach the equilibrium from one side and move away from it on the other side.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-2-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO5-investigation-3-continued-2-2-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="FO5-investigation-3-continued-2-3">In our phase-line classifications, we distinguish semistable equilibria from equilibria that repel solutions on both sides, although semistable equilibria are unstable in the formal two-sided sense.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like" id="FO5-investigation-3-continued-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Formalize.</span>
+</h3>
+<div class="para" id="FO5-investigation-3-continued-3-2-1">Classify each equilibrium from the preceding investigation using the terminology introduced above.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-3-continued-3-2-2">Explain how these classifications relate to the classification system developed by your group.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.6.a: Formalize"><a tabindex="-1" href="#FO5-investigation-3-continued-3" title="Copy heading and permalink for Task 2.5.6.a: Formalize" aria-label="Copy heading and permalink for Task 2.5.6.a: Formalize">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-3-continued-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Match.</span>
+</h3>
+<div class="para" id="FO5-investigation-3-continued-4-2-1">The four phase lines correspond to the following differential equations, with <span class="process-math">\(c=2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="sbsgroup">
+<div class="sidebyside">
+<div class="sbsrow" style="margin-left:0%;margin-right:0%;grid-template-columns:45% 45%;column-gap:10%;">
+<div class="sbspanel sbspanel--top top" style="">
+<div class="para" id="FO5-investigation-3-continued-4-2-2-1-1">
+<span class="process-math">\(y'=(y-2)^2\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-4-2-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<div class="sbspanel sbspanel--top top" style="">
+<div class="para" id="FO5-investigation-3-continued-4-2-2-1-2">
+<span class="process-math">\(y'=2-y\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-4-2-2-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+</div>
+</div>
+<div class="sidebyside">
+<div class="sbsrow" style="margin-left:0%;margin-right:0%;grid-template-columns:45% 45%;column-gap:10%;">
+<div class="sbspanel sbspanel--top top" style="">
+<div class="para" id="FO5-investigation-3-continued-4-2-2-2-1">
+<span class="process-math">\(y'=-(y-2)^2\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-4-2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<div class="sbspanel sbspanel--top top" style="">
+<div class="para" id="FO5-investigation-3-continued-4-2-2-2-2">
+<span class="process-math">\(y'=y-2\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-4-2-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+</div>
+</div>
+</div> 
+<div class="para" id="FO5-investigation-3-continued-4-2-3">Match each differential equation with its corresponding phase line. Support each match with an algebraic argument.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.6.b: Match"><a tabindex="-1" href="#FO5-investigation-3-continued-4" title="Copy heading and permalink for Task 2.5.6.b: Match" aria-label="Copy heading and permalink for Task 2.5.6.b: Match">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-3-continued-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
+</h3>
+<div class="para" id="FO5-investigation-3-continued-5-2-1">A student claims that the stability of an equilibrium solution can be determined simply by finding the zeros of <span class="process-math">\(f(y)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-3-continued-5-2-2">Use the preceding differential equations to evaluate this claim. What additional mathematical information is necessary?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-3-continued-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.6.c: Generalize"><a tabindex="-1" href="#FO5-investigation-3-continued-5" title="Copy heading and permalink for Task 2.5.6.c: Generalize" aria-label="Copy heading and permalink for Task 2.5.6.c: Generalize">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.5.6: Classifying Equilibrium Solutions (Continued)"><a tabindex="-1" href="#FO5-investigation-3-continued" title="Copy heading and permalink for Worksheet Exercise 2.5.6: Classifying Equilibrium Solutions (Continued)" aria-label="Copy heading and permalink for Worksheet Exercise 2.5.6: Classifying Equilibrium Solutions (Continued)">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO5-9">
+<article class="exercise exercise-like" id="FO5-investigation-4"><h2 class="heading">
+<span class="codenumber">7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predicting the Behavior of Solutions.</span>
+</h2>
+<div class="introduction" id="FO5-investigation-4-2">
+<div class="para logical" id="FO5-investigation-4-2-1">
+<div class="para">Consider the autonomous differential equation</div>
+<div class="displaymath process-math" id="FO5-investigation-4-2-1-1">
+\begin{gather*}
+y'=(y+2)(y-1)(y-3).
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like" id="FO5-investigation-4-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predict.</span>
+</h3>
+<div class="para" id="FO5-investigation-4-3-2-1">Determine all equilibrium solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-4-3-2-2">Is knowing the locations of the equilibrium values sufficient to predict the behavior of nearby solutions?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.7.a: Predict"><a tabindex="-1" href="#FO5-investigation-4-3" title="Copy heading and permalink for Task 2.5.7.a: Predict" aria-label="Copy heading and permalink for Task 2.5.7.a: Predict">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-4-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
+</h3>
+<div class="para" id="FO5-investigation-4-4-2-1">Distribute the intervals determined by the equilibrium values among your group members.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-4-4-2-2">Determine the sign of <span class="process-math">\(y'\)</span> on each interval. Combine your results to complete the phase line below.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like" id="FO5-investigation-4-4-2-3"><div class="image-box" style="width: 25%; margin-left: 37.5%; margin-right: 37.5%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/FO5-cubic-phase-blank-diagcess.svg" data-cml="generated/prefigure/FO5-cubic-phase-blank-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.5.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.5.5"><a tabindex="-1" href="#FO5-investigation-4-4-2-3" title="Copy heading and permalink for Figure 2.5.5" aria-label="Copy heading and permalink for Figure 2.5.5">🔗</a></div></figcaption>
+</figure> 
+<div class="para" id="FO5-investigation-4-4-2-4">Classify each equilibrium solution and justify your classifications.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-4-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.7.b: Investigate"><a tabindex="-1" href="#FO5-investigation-4-4" title="Copy heading and permalink for Task 2.5.7.b: Investigate" aria-label="Copy heading and permalink for Task 2.5.7.b: Investigate">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-4-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Conjecture.</span>
+</h3>
+<div class="para" id="FO5-investigation-4-5-2-1">Suppose that the initial value of a solution lies between two consecutive equilibrium values.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-4-5-2-2">What restrictions do you expect this to impose on the subsequent behavior of the solution?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-4-5-2-3">Can the solution cross either equilibrium solution? Explain your reasoning.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.7.c: Conjecture"><a tabindex="-1" href="#FO5-investigation-4-5" title="Copy heading and permalink for Task 2.5.7.c: Conjecture" aria-label="Copy heading and permalink for Task 2.5.7.c: Conjecture">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.5.7: Predicting the Behavior of Solutions"><a tabindex="-1" href="#FO5-investigation-4" title="Copy heading and permalink for Worksheet Exercise 2.5.7: Predicting the Behavior of Solutions" aria-label="Copy heading and permalink for Worksheet Exercise 2.5.7: Predicting the Behavior of Solutions">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO5-10">
+<article class="exercise exercise-like" id="FO5-investigation-4-continued"><h2 class="heading">
+<span class="codenumber">8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predicting the Behavior of Solutions (Continued).</span>
+</h2>
+<article class="task exercise-like" id="FO5-investigation-4-continued-2"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Analyze.</span>
+</h3>
+<div class="para" id="FO5-investigation-4-continued-2-2-1">Distribute the initial conditions in the following table among your group members.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-continued-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-4-continued-2-2-2">Describe the qualitative behavior of each solution on its maximal forward interval of existence.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-continued-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="tabular-box natural-width"><table class="tabular">
+<tr class="header-horizontal">
+<th scope="col" class="l m b1 r0 l0 t0 lines"><span class="process-math">\(y(0)\)</span></th>
+<th scope="col" class="l m b1 r0 l0 t0 lines">Monotonicity</th>
+<th scope="col" class="l m b1 r0 l0 t0 lines">Bounded above?</th>
+<th scope="col" class="l m b1 r0 l0 t0 lines">Bounded below?</th>
+<th scope="col" class="l m b1 r0 l0 t0 lines">Forward behavior</th>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(-3\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(-2\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(0\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(1\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(2\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(3\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(4\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+</table></div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.8.a: Analyze"><a tabindex="-1" href="#FO5-investigation-4-continued-2" title="Copy heading and permalink for Task 2.5.8.a: Analyze" aria-label="Copy heading and permalink for Task 2.5.8.a: Analyze">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-4-continued-3"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Represent.</span>
+</h3>
+<div class="para" id="FO5-investigation-4-continued-3-2-1">Sketch all seven solution curves on the shared coordinate plane below without explicitly solving the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-continued-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like" id="FO5-investigation-4-continued-3-2-2"><div class="image-box" style="width: 80%; margin-left: 10%; margin-right: 10%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/FO5-cubic-solution-grid-diagcess.svg" data-cml="generated/prefigure/FO5-cubic-solution-grid-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.5.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.5.6"><a tabindex="-1" href="#FO5-investigation-4-continued-3-2-2" title="Copy heading and permalink for Figure 2.5.6" aria-label="Copy heading and permalink for Figure 2.5.6">🔗</a></div></figcaption>
+</figure> 
+<div class="para" id="FO5-investigation-4-continued-3-2-3">Your sketches should communicate the locations of equilibrium solutions, increasing and decreasing behavior, and the relationships among neighboring solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-continued-3-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-4-continued-3-2-4">Do not assume that every solution exists for all future time.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-continued-3-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.8.b: Represent"><a tabindex="-1" href="#FO5-investigation-4-continued-3" title="Copy heading and permalink for Task 2.5.8.b: Represent" aria-label="Copy heading and permalink for Task 2.5.8.b: Represent">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.5.8: Predicting the Behavior of Solutions (Continued)"><a tabindex="-1" href="#FO5-investigation-4-continued" title="Copy heading and permalink for Worksheet Exercise 2.5.8: Predicting the Behavior of Solutions (Continued)" aria-label="Copy heading and permalink for Worksheet Exercise 2.5.8: Predicting the Behavior of Solutions (Continued)">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO5-11">
+<article class="exercise exercise-like" id="FO5-investigation-4-claims"><h2 class="heading">
+<span class="codenumber">9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Evaluating Claims About Autonomous Equations.</span>
+</h2>
+<div class="introduction" id="FO5-investigation-4-claims-2">
+<div class="para" id="FO5-investigation-4-claims-2-1">Assume throughout this investigation that <span class="process-math">\(f\)</span> is continuously differentiable and that <span class="process-math">\(y'=f(y)\)</span> is defined for all real values of <span class="process-math">\(y\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-claims-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like" id="FO5-investigation-4-claims-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Evaluate Claim A.</span>
+</h3>
+<blockquote class="blockquote" id="FO5-investigation-4-claims-3-2-1">
+<div class="para" id="FO5-investigation-4-claims-3-2-1-1">Every solution to an autonomous differential equation must approach an equilibrium solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-claims-3-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Quotation"><a tabindex="-1" href="#FO5-investigation-4-claims-3-2-1" title="Copy heading and permalink for Quotation" aria-label="Copy heading and permalink for Quotation">🔗</a></div>
+</blockquote> 
+<div class="para" id="FO5-investigation-4-claims-3-2-2">Determine whether this claim is mathematically valid. Provide a justification or counterexample.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-claims-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.9.a: Evaluate Claim A"><a tabindex="-1" href="#FO5-investigation-4-claims-3" title="Copy heading and permalink for Task 2.5.9.a: Evaluate Claim A" aria-label="Copy heading and permalink for Task 2.5.9.a: Evaluate Claim A">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-4-claims-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Evaluate Claim B.</span>
+</h3>
+<blockquote class="blockquote" id="FO5-investigation-4-claims-4-2-1">
+<div class="para" id="FO5-investigation-4-claims-4-2-1-1">A solution whose initial value lies strictly between two consecutive equilibrium values must remain strictly between those values throughout its interval of existence.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-claims-4-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Quotation"><a tabindex="-1" href="#FO5-investigation-4-claims-4-2-1" title="Copy heading and permalink for Quotation" aria-label="Copy heading and permalink for Quotation">🔗</a></div>
+</blockquote> 
+<div class="para" id="FO5-investigation-4-claims-4-2-2">Explain how the uniqueness of solutions relates to this claim.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-claims-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-4-claims-4-2-3">What would happen if a nonconstant solution intersected an equilibrium solution?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-claims-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.9.b: Evaluate Claim B"><a tabindex="-1" href="#FO5-investigation-4-claims-4" title="Copy heading and permalink for Task 2.5.9.b: Evaluate Claim B" aria-label="Copy heading and permalink for Task 2.5.9.b: Evaluate Claim B">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-4-claims-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Evaluate Claim C.</span>
+</h3>
+<blockquote class="blockquote" id="FO5-investigation-4-claims-5-2-1">
+<div class="para" id="FO5-investigation-4-claims-5-2-1-1">If a solution exists for all future time, is increasing, and is bounded above, then it must approach an equilibrium value.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-claims-5-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Quotation"><a tabindex="-1" href="#FO5-investigation-4-claims-5-2-1" title="Copy heading and permalink for Quotation" aria-label="Copy heading and permalink for Quotation">🔗</a></div>
+</blockquote> 
+<div class="para" id="FO5-investigation-4-claims-5-2-2">Suppose that the solution approaches a finite value <span class="process-math">\(L\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-claims-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-4-claims-5-2-3">What would happen to the solution if <span class="process-math">\(f(L)&gt;0\text{?}\)</span> What if <span class="process-math">\(f(L)&lt;0\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-claims-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-4-claims-5-2-4">Use your reasoning to determine what must be true about <span class="process-math">\(f(L)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-claims-5-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.9.c: Evaluate Claim C"><a tabindex="-1" href="#FO5-investigation-4-claims-5" title="Copy heading and permalink for Task 2.5.9.c: Evaluate Claim C" aria-label="Copy heading and permalink for Task 2.5.9.c: Evaluate Claim C">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-4-claims-6"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
+</h3>
+<div class="para" id="FO5-investigation-4-claims-6-2-1">Develop a corresponding statement for decreasing solutions that are bounded below.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-4-claims-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.9.d: Generalize"><a tabindex="-1" href="#FO5-investigation-4-claims-6" title="Copy heading and permalink for Task 2.5.9.d: Generalize" aria-label="Copy heading and permalink for Task 2.5.9.d: Generalize">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.5.9: Evaluating Claims About Autonomous Equations"><a tabindex="-1" href="#FO5-investigation-4-claims" title="Copy heading and permalink for Worksheet Exercise 2.5.9: Evaluating Claims About Autonomous Equations" aria-label="Copy heading and permalink for Worksheet Exercise 2.5.9: Evaluating Claims About Autonomous Equations">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO5-12">
+<article class="exercise exercise-like" id="FO5-investigation-5"><h2 class="heading">
+<span class="codenumber">10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Changing the Differential Equation.</span>
+</h2>
+<div class="introduction" id="FO5-investigation-5-2">
+<div class="para logical" id="FO5-investigation-5-2-1">
+<div class="para">Consider the family of autonomous differential equations</div>
+<div class="displaymath process-math" id="FO5-investigation-5-2-1-1">
+\begin{gather*}
+y'=y^3-\mu y,
+\end{gather*}
+</div>
+<div class="para">where <span class="process-math">\(\mu\)</span> is a real-valued parameter.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like" id="FO5-investigation-5-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predict.</span>
+</h3>
+<div class="para" id="FO5-investigation-5-3-2-1">Discuss how changing the value of <span class="process-math">\(\mu\)</span> might affect the number, locations, and classifications of equilibrium solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-5-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.10.a: Predict"><a tabindex="-1" href="#FO5-investigation-5-3" title="Copy heading and permalink for Task 2.5.10.a: Predict" aria-label="Copy heading and permalink for Task 2.5.10.a: Predict">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-5-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
+</h3>
+<div class="para logical" id="FO5-investigation-5-4-2-1">
+<div class="para">Distribute the following parameter values among your group members.</div>
+<div class="displaymath process-math" id="FO5-investigation-5-4-2-1-1">
+\begin{gather*}
+\mu=-2,\quad -1,\quad 0,\quad 1,\quad 2.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-5-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-5-4-2-2">For each parameter value, determine the equilibrium solutions and complete the corresponding phase line.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-5-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like" id="FO5-investigation-5-4-2-3"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/FO5-parameter-phase-blank-diagcess.svg" data-cml="generated/prefigure/FO5-parameter-phase-blank-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.5.7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.5.7"><a tabindex="-1" href="#FO5-investigation-5-4-2-3" title="Copy heading and permalink for Figure 2.5.7" aria-label="Copy heading and permalink for Figure 2.5.7">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Task 2.5.10.b: Investigate"><a tabindex="-1" href="#FO5-investigation-5-4" title="Copy heading and permalink for Task 2.5.10.b: Investigate" aria-label="Copy heading and permalink for Task 2.5.10.b: Investigate">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-5-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare.</span>
+</h3>
+<div class="para" id="FO5-investigation-5-5-2-1">Combine your group’s results in the following table.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-5-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="tabular-box natural-width"><table class="tabular">
+<tr class="header-horizontal">
+<th scope="col" class="l m b1 r0 l0 t0 lines"><span class="process-math">\(\mu\)</span></th>
+<th scope="col" class="l m b1 r0 l0 t0 lines">Number of equilibria</th>
+<th scope="col" class="l m b1 r0 l0 t0 lines">Equilibrium values</th>
+<th scope="col" class="l m b1 r0 l0 t0 lines">Classifications</th>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(-2\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(-1\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(0\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(1\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(2\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+</table></div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.10.c: Compare"><a tabindex="-1" href="#FO5-investigation-5-5" title="Copy heading and permalink for Task 2.5.10.c: Compare" aria-label="Copy heading and permalink for Task 2.5.10.c: Compare">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.5.10: Changing the Differential Equation"><a tabindex="-1" href="#FO5-investigation-5" title="Copy heading and permalink for Worksheet Exercise 2.5.10: Changing the Differential Equation" aria-label="Copy heading and permalink for Worksheet Exercise 2.5.10: Changing the Differential Equation">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO5-13">
+<article class="exercise exercise-like" id="FO5-investigation-5-continued"><h2 class="heading">
+<span class="codenumber">11<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Changing the Differential Equation (Continued).</span>
+</h2>
+<article class="task exercise-like" id="FO5-investigation-5-continued-2"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
+</h3>
+<div class="para logical" id="FO5-investigation-5-continued-2-2-1">
+<div class="para">Rather than investigating additional individual values of <span class="process-math">\(\mu\text{,}\)</span> determine the equilibrium solutions and their classifications for each of the following cases.</div>
+<div class="displaymath process-math" id="FO5-investigation-5-continued-2-2-1-2">
+\begin{gather*}
+\mu&lt;0,\qquad \mu=0,\qquad \mu&gt;0.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-5-continued-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-5-continued-2-2-2">Justify why these three cases are sufficient to describe the equilibrium behavior of the entire family of differential equations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-5-continued-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.11.a: Generalize"><a tabindex="-1" href="#FO5-investigation-5-continued-2" title="Copy heading and permalink for Task 2.5.11.a: Generalize" aria-label="Copy heading and permalink for Task 2.5.11.a: Generalize">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-5-continued-3"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Represent.</span>
+</h3>
+<div class="para" id="FO5-investigation-5-continued-3-2-1">The following coordinate plane represents the parameter <span class="process-math">\(\mu\)</span> on the horizontal axis and equilibrium values on the vertical axis.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-5-continued-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like" id="FO5-investigation-5-continued-3-2-2"><div class="image-box" style="width: 80%; margin-left: 10%; margin-right: 10%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/FO5-bifurcation-blank-diagcess.svg" data-cml="generated/prefigure/FO5-bifurcation-blank-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.5.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.5.8"><a tabindex="-1" href="#FO5-investigation-5-continued-3-2-2" title="Copy heading and permalink for Figure 2.5.8" aria-label="Copy heading and permalink for Figure 2.5.8">🔗</a></div></figcaption>
+</figure> 
+<div class="para" id="FO5-investigation-5-continued-3-2-3">Represent the locations of all equilibrium solutions as functions of <span class="process-math">\(\mu\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-5-continued-3-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-5-continued-3-2-4">Use solid curves to represent asymptotically stable equilibria and dashed curves to represent unstable equilibria.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-5-continued-3-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.11.b: Represent"><a tabindex="-1" href="#FO5-investigation-5-continued-3" title="Copy heading and permalink for Task 2.5.11.b: Represent" aria-label="Copy heading and permalink for Task 2.5.11.b: Represent">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-5-continued-4"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Reflect.</span>
+</h3>
+<div class="para" id="FO5-investigation-5-continued-4-2-1">Explain what happens to the equilibrium solutions as <span class="process-math">\(\mu\)</span> passes through zero.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-5-continued-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-5-continued-4-2-2">A qualitative change in the behavior of a differential equation resulting from a change in a parameter is called a <dfn class="terminology">bifurcation</dfn>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-5-continued-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-5-continued-4-2-3">Explain how this terminology relates to your investigation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-5-continued-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.11.c: Reflect"><a tabindex="-1" href="#FO5-investigation-5-continued-4" title="Copy heading and permalink for Task 2.5.11.c: Reflect" aria-label="Copy heading and permalink for Task 2.5.11.c: Reflect">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.5.11: Changing the Differential Equation (Continued)"><a tabindex="-1" href="#FO5-investigation-5-continued" title="Copy heading and permalink for Worksheet Exercise 2.5.11: Changing the Differential Equation (Continued)" aria-label="Copy heading and permalink for Worksheet Exercise 2.5.11: Changing the Differential Equation (Continued)">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO5-14">
+<article class="exercise exercise-like" id="FO5-investigation-6"><h2 class="heading">
+<span class="codenumber">12<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Reverse-Engineering Phase Lines.</span>
+</h2>
+<div class="introduction" id="FO5-investigation-6-2">
+<div class="para" id="FO5-investigation-6-2-1">In the preceding investigations, you constructed phase lines associated with autonomous differential equations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="FO5-investigation-6-2-2">We now reverse this process. Your instructor will assign your group one of the following phase lines.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="FO5-investigation-6-2-3"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/FO5-phase-challenges-diagcess.svg" data-cml="generated/prefigure/FO5-phase-challenges-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.5.9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.5.9"><a tabindex="-1" href="#FO5-investigation-6-2-3" title="Copy heading and permalink for Figure 2.5.9" aria-label="Copy heading and permalink for Figure 2.5.9">🔗</a></div></figcaption>
+</figure>
+</div>
+<article class="task exercise-like" id="FO5-investigation-6-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct.</span>
+</h3>
+<div class="para" id="FO5-investigation-6-3-2-1">Construct a polynomial autonomous differential equation whose phase line agrees with your assigned phase line.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-6-3-2-2">Provide a mathematical argument establishing that your differential equation satisfies all of the specified graphical characteristics.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.12.a: Construct"><a tabindex="-1" href="#FO5-investigation-6-3" title="Copy heading and permalink for Task 2.5.12.a: Construct" aria-label="Copy heading and permalink for Task 2.5.12.a: Construct">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-6-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Exchange and Review.</span>
+</h3>
+<div class="para" id="FO5-investigation-6-4-2-1">Exchange your differential equation with another group without providing your assigned phase line.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-6-4-2-2">Construct the phase line associated with the other group’s differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-6-4-2-3">Compare your result with their original phase line and resolve any discrepancies.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.12.b: Exchange and Review"><a tabindex="-1" href="#FO5-investigation-6-4" title="Copy heading and permalink for Task 2.5.12.b: Exchange and Review" aria-label="Copy heading and permalink for Task 2.5.12.b: Exchange and Review">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.5.12: Reverse-Engineering Phase Lines"><a tabindex="-1" href="#FO5-investigation-6" title="Copy heading and permalink for Worksheet Exercise 2.5.12: Reverse-Engineering Phase Lines" aria-label="Copy heading and permalink for Worksheet Exercise 2.5.12: Reverse-Engineering Phase Lines">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO5-15">
+<article class="exercise exercise-like" id="FO5-investigation-6-continued"><h2 class="heading">
+<span class="codenumber">13<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Reverse-Engineering Phase Lines (Continued).</span>
+</h2>
+<article class="task exercise-like" id="FO5-investigation-6-continued-2"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extend.</span>
+</h3>
+<div class="para" id="FO5-investigation-6-continued-2-2-1">Construct a second polynomial differential equation having exactly the same phase line as your first differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-continued-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-6-continued-2-2-2">Justify why the two phase lines are identical.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-continued-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-6-continued-2-2-3">Must the two differential equations have the same solution curves?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-continued-2-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.13.a: Extend"><a tabindex="-1" href="#FO5-investigation-6-continued-2" title="Copy heading and permalink for Task 2.5.13.a: Extend" aria-label="Copy heading and permalink for Task 2.5.13.a: Extend">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-6-continued-3"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
+</h3>
+<div class="para logical" id="FO5-investigation-6-continued-3-2-1">
+<div class="para">Consider the following family of differential equations, where <span class="process-math">\(n\)</span> is a positive integer.</div>
+<div class="displaymath process-math" id="FO5-investigation-6-continued-3-2-1-2">
+\begin{gather*}
+y'=(y-1)^n.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-continued-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-6-continued-3-2-2">Distribute several different values of <span class="process-math">\(n\)</span> among your group members.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-continued-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-investigation-6-continued-3-2-3">Construct the corresponding phase lines and compare the classifications of the equilibrium solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-continued-3-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="FO5-investigation-6-continued-3-2-4">
+<div class="para">Repeat the investigation for</div>
+<div class="displaymath process-math" id="FO5-investigation-6-continued-3-2-4-1">
+\begin{gather*}
+y'=-(y-1)^n.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-continued-3-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.13.b: Investigate"><a tabindex="-1" href="#FO5-investigation-6-continued-3" title="Copy heading and permalink for Task 2.5.13.b: Investigate" aria-label="Copy heading and permalink for Task 2.5.13.b: Investigate">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-investigation-6-continued-4"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
+</h3>
+<div class="para" id="FO5-investigation-6-continued-4-2-1">Develop a conjecture concerning the relationship between the multiplicity of a root of a polynomial <span class="process-math">\(f(y)\)</span> and the classification of the corresponding equilibrium solution of <span class="process-math">\(y'=f(y)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-continued-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="FO5-investigation-6-continued-4-2-2">
+<div class="para">Address the following questions in your conjecture.</div>
+<ul class="disc" id="FO5-investigation-6-continued-4-2-2-1">
+<li id="FO5-investigation-6-continued-4-2-2-1-1">
+<div class="para" id="FO5-investigation-6-continued-4-2-2-1-1-1">What happens to the sign of <span class="process-math">\(f(y)\)</span> at a root of even multiplicity?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-continued-4-2-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO5-investigation-6-continued-4-2-2-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="FO5-investigation-6-continued-4-2-2-1-2">
+<div class="para" id="FO5-investigation-6-continued-4-2-2-1-2-1">What happens to the sign of <span class="process-math">\(f(y)\)</span> at a root of odd multiplicity?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-continued-4-2-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO5-investigation-6-continued-4-2-2-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="FO5-investigation-6-continued-4-2-2-1-3">
+<div class="para" id="FO5-investigation-6-continued-4-2-2-1-3-1">Is multiplicity alone sufficient to distinguish an asymptotically stable equilibrium from an unstable equilibrium?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-continued-4-2-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO5-investigation-6-continued-4-2-2-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-investigation-6-continued-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.13.c: Generalize"><a tabindex="-1" href="#FO5-investigation-6-continued-4" title="Copy heading and permalink for Task 2.5.13.c: Generalize" aria-label="Copy heading and permalink for Task 2.5.13.c: Generalize">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.5.13: Reverse-Engineering Phase Lines (Continued)"><a tabindex="-1" href="#FO5-investigation-6-continued" title="Copy heading and permalink for Worksheet Exercise 2.5.13: Reverse-Engineering Phase Lines (Continued)" aria-label="Copy heading and permalink for Worksheet Exercise 2.5.13: Reverse-Engineering Phase Lines (Continued)">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO5-16">
+<article class="exercise exercise-like" id="FO5-synthesis"><h2 class="heading">
+<span class="codenumber">14<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Developing a Collective Understanding.</span>
+</h2>
+<div class="introduction" id="FO5-synthesis-2">
+<div class="para" id="FO5-synthesis-2-1">Draw upon your group’s work throughout the preceding investigations to develop responses to the following questions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-synthesis-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="FO5-synthesis-2-2">Your responses should communicate mathematical ideas rather than simply describe computational procedures.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-synthesis-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like" id="FO5-synthesis-3"><h3 class="heading"><span class="codenumber">(a)</span></h3>
+<div class="para" id="FO5-synthesis-3-1-1">Explain why autonomous differential equations can be represented using phase lines.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-synthesis-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-synthesis-3-1-2">What properties of autonomous differential equations make this representation possible?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-synthesis-3-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.14.a"><a tabindex="-1" href="#FO5-synthesis-3" title="Copy heading and permalink for Task 2.5.14.a" aria-label="Copy heading and permalink for Task 2.5.14.a">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-synthesis-4"><h3 class="heading"><span class="codenumber">(b)</span></h3>
+<div class="para" id="FO5-synthesis-4-1-1">Explain the relationship among a zero of <span class="process-math">\(f(y)\text{,}\)</span> an equilibrium solution of <span class="process-math">\(y'=f(y)\text{,}\)</span> and a horizontal solution curve in the corresponding slope field.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-synthesis-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.14.b"><a tabindex="-1" href="#FO5-synthesis-4" title="Copy heading and permalink for Task 2.5.14.b" aria-label="Copy heading and permalink for Task 2.5.14.b">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-synthesis-5"><h3 class="heading"><span class="codenumber">(c)</span></h3>
+<div class="para" id="FO5-synthesis-5-1-1">Explain how the behavior of <span class="process-math">\(f(y)\)</span> near an equilibrium value determines the classification of the equilibrium solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-synthesis-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-synthesis-5-1-2">Include the meanings of asymptotically stable, unstable, and semistable equilibria in your explanation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-synthesis-5-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.14.c"><a tabindex="-1" href="#FO5-synthesis-5" title="Copy heading and permalink for Task 2.5.14.c" aria-label="Copy heading and permalink for Task 2.5.14.c">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-synthesis-6"><h3 class="heading"><span class="codenumber">(d)</span></h3>
+<div class="para" id="FO5-synthesis-6-1-1">Develop a strategy for predicting the qualitative behavior of a solution to an autonomous differential equation when an initial condition is provided.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-synthesis-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-synthesis-6-1-2">Explain the role of equilibrium solutions, signs of derivatives, and uniqueness of solutions in your strategy.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-synthesis-6-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.14.d"><a tabindex="-1" href="#FO5-synthesis-6" title="Copy heading and permalink for Task 2.5.14.d" aria-label="Copy heading and permalink for Task 2.5.14.d">🔗</a></div>
+</article>
+<article class="task exercise-like" id="FO5-synthesis-7"><h3 class="heading"><span class="codenumber">(e)</span></h3>
+<div class="para" id="FO5-synthesis-7-1-1">A student claims that two autonomous differential equations having identical phase lines must have identical solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-synthesis-7-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-synthesis-7-1-2">Evaluate this claim and explain what mathematical information a phase line retains and what information it omits.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-synthesis-7-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO5-synthesis-7-1-3">Support your response with an example or counterexample.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO5-synthesis-7-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.5.14.e"><a tabindex="-1" href="#FO5-synthesis-7" title="Copy heading and permalink for Task 2.5.14.e" aria-label="Copy heading and permalink for Task 2.5.14.e">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.5.14: Developing a Collective Understanding"><a tabindex="-1" href="#FO5-synthesis" title="Copy heading and permalink for Worksheet Exercise 2.5.14: Developing a Collective Understanding" aria-label="Copy heading and permalink for Worksheet Exercise 2.5.14: Developing a Collective Understanding">🔗</a></div>
+</article></section><div class="autopermalink" aria-hidden="true" data-description="Worksheet 2.5: FO5: Equilibrium Points &amp; Autonomous Equations"><a tabindex="-1" href="#worksheet-FO5" title="Copy heading and permalink for Worksheet 2.5: FO5: Equilibrium Points &amp; Autonomous Equations" aria-label="Copy heading and permalink for Worksheet 2.5: FO5: Equilibrium Points &amp; Autonomous Equations">🔗</a></div>
+</section>
+</div>
+<div id="ptx-content-footer" class="ptx-content-footer">
+<a class="previous-button button" href="worksheet-FO4.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="worksheet-FO6.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" alt="Runestone Academy logo" src="data:image/png;base64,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"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" alt="MathJax logo" src="data:image/png;base64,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"></a>
+</div>
+<script>diagcess.Base.init()</script>
+</body>
+</html>

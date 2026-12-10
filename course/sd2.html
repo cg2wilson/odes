@@ -39,8 +39,8 @@ lang: "en-US",
 <meta name="twitter:description" content="Spring 2027">
 <meta property="og:description" content="Spring 2027">
 <meta name="twitter:card" content="summary">
-<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.55"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.55"></script><!--** eBookCongig is necessary to configure interactive       **-->
-<!--** Runestone components to run locally in reader's browser **-->
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
 <!--** No external communication:                              **-->
 <!--**     log level is 0, Runestone Services are disabled     **-->
 <script type="text/javascript">
@@ -51,26 +51,14 @@ eBookConfig.course = 'PTX_Course_Title_Here';
 eBookConfig.basecourse = 'PTX_Base_Course';
 eBookConfig.isLoggedIn = false;
 eBookConfig.email = '';
-eBookConfig.isInstructor = false;
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
-eBookConfig.readings = null;
-eBookConfig.activities = null;
-eBookConfig.downloadsEnabled = false;
-eBookConfig.allow_pairs = false;
 eBookConfig.enableScratchAC = false;
-eBookConfig.build_info = "";
-eBookConfig.python3 = null;
-eBookConfig.runestone_version = '8.3.6';
-eBookConfig.jobehost = '';
-eBookConfig.proxyuri_runs = '';
-eBookConfig.proxyuri_files = '';
-eBookConfig.enable_chatcodes =  false;
+eBookConfig.runestone_version = '8.4.5';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.4beca1fdeed766a2.bundle.js"></script><script src="_static/prefix-926.5c7038c8ef173faf.bundle.js"></script><script src="_static/prefix-runestone.ebd33f6a21eed414.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-926.229729d09512acc9.css">
-<link rel="stylesheet" type="text/css" href="_static/prefix-runestone.9963089870a016c8.css">
-<script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/pretext/js/dist/diagcess/diagcess.js"></script><script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
 <body class="pretext book ignore-math">
@@ -131,7 +119,8 @@ eBookConfig.enable_chatcodes =  false;
 \newcommand{\lrpar}[1]{\left( #1 \right)}
 \newcommand{\lrangle}[1]{\left\langle #1 \right\rangle}
 \newcommand{\inv}[1]{#1^{-1}}
-\newocmmand{\ds}{\displaystyle}
+\newcommand{\ds}{\displaystyle}
+\renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
 \newcommand{\lt}{&lt;}
 \newcommand{\gt}{&gt;}
 \newcommand{\amp}{&amp;}
@@ -143,13 +132,16 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-frontmatter"><div class="toc-title-box"><a href="frontmatter.html" class="internal"><span class="title">Front Matter</span></a></div></li>
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="course-documents.html" class="internal"><span class="codenumber">0</span> <span class="title">Course Information</span></a></div>
-<ul id="ptx-toc-group-course-documents" class="structural toc-item-list"><li class="toc-item toc-section">
+<ul id="ptx-toc-group-course-documents" class="structural toc-item-list">
+<li class="toc-item toc-section">
 <div class="toc-title-box"><a href="course-details.html" class="internal"><span class="codenumber">0.1</span> <span class="title">Course Details</span></a></div>
 <ul id="ptx-toc-group-course-details" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="course-details.html#sec-course-calendar" class="internal"><span class="title">Course Calendar</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="course-details.html#sec-course-information" class="internal"><span class="title">Course Information</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="course-details.html#sec-course-calendar" class="internal"><span class="codenumber">0.1.1</span> <span class="title">Course Calendar</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="course-details.html#sec-course-information" class="internal"><span class="codenumber">0.1.2</span> <span class="title">Course Information</span></a></div></li>
 </ul>
-</li></ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="learning-objectives.html" class="internal"><span class="codenumber">0.2</span> <span class="title">Learning Objectives</span></a></div></li>
+</ul>
 </li>
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="mod1.html" class="internal"><span class="codenumber">1</span> <span class="title">Module FO: First-Order Differential Equations</span></a></div>
@@ -158,93 +150,145 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-section">
 <div class="toc-title-box"><a href="fo1.html" class="internal"><span class="codenumber">1.1</span> <span class="title">FO1: Solutions to Differential Equations</span></a></div>
 <ul id="ptx-toc-group-fo1" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo1.html#sec-ode-what-is" class="internal"><span class="title">What Is a Differential Equation?</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo1.html#sec-ode-solutions-to" class="internal"><span class="title">Testing Solutions to ODEs</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo1.html#sec-ode-classifying" class="internal"><span class="title">Classifying Differential Equations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo1.html#sec-ode-what-is" class="internal"><span class="codenumber">1.1.1</span> <span class="title">What Is a Differential Equation?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo1.html#sec-ode-solutions-to" class="internal"><span class="codenumber">1.1.2</span> <span class="title">Testing Solutions to ODEs</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo1.html#sec-ode-classifying" class="internal"><span class="codenumber">1.1.3</span> <span class="title">Classifying Differential Equations</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section">
 <div class="toc-title-box"><a href="fo2.html" class="internal"><span class="codenumber">1.2</span> <span class="title">FO2: Separation of Variables</span></a></div>
 <ul id="ptx-toc-group-fo2" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo2.html#sec-separation-of-variables-intro" class="internal"><span class="title">Separation of Variables</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo2.html#sec-separation-of-variables-applications" class="internal"><span class="title">Applications of Separation of Variables</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo2.html#sec-separation-of-variables-intro" class="internal"><span class="codenumber">1.2.1</span> <span class="title">Separation of Variables</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo2.html#sec-separation-of-variables-applications" class="internal"><span class="codenumber">1.2.2</span> <span class="title">Applications of Separation of Variables</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="fo3.html" class="internal"><span class="codenumber">1.3</span> <span class="title">FO3: The Integrating Factor</span></a></div>
+<div class="toc-title-box"><a href="fo3.html" class="internal"><span class="codenumber">1.3</span> <span class="title">FO3: The Laplace Transform (First-Order Equations)</span></a></div>
 <ul id="ptx-toc-group-fo3" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo3.html#sec-linear-equations" class="internal"><span class="title">Linear Equations</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo3.html#sec-integrating-factor" class="internal"><span class="title">The Integrating Factor</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo3.html#sec-laplace-transform-intro" class="internal"><span class="codenumber">1.3.1</span> <span class="title">The Laplace Transform</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo3.html#sec-laplace-transform-properties" class="internal"><span class="codenumber">1.3.2</span> <span class="title">Properties of the Laplace Transform</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo3.html#sec-laplace-transform-solving-first-order" class="internal"><span class="codenumber">1.3.3</span> <span class="title">Solving First Order Equations with the Laplace Transform</span></a></div></li>
 </ul>
 </li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="fo4.html" class="internal"><span class="codenumber">1.4</span> <span class="title">FO4: Slope Fields</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="fo4.html" class="internal"><span class="codenumber">1.4</span> <span class="title">FO4: The Laplace Transform (First-Order Equations)</span></a></div>
-<ul id="ptx-toc-group-fo4" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo4.html#sec-laplace-transform-intro" class="internal"><span class="title">The Laplace Transform</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo4.html#sec-laplace-transform-properties" class="internal"><span class="title">Properties of the Laplace Transform</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo4.html#sec-laplace-transform-solving-first-order" class="internal"><span class="title">Solving First Order Equations with the Laplace Transform</span></a></div></li>
-</ul>
-</li>
-<li class="toc-item toc-section">
-<div class="toc-title-box"><a href="fo5.html" class="internal"><span class="codenumber">1.5</span> <span class="title">FO5: Applications of First-Order Differential Equations</span></a></div>
+<div class="toc-title-box"><a href="fo5.html" class="internal"><span class="codenumber">1.5</span> <span class="title">FO5: Equilibrium Points &amp; Autonomous Equations</span></a></div>
 <ul id="ptx-toc-group-fo5" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo5.html#sec-first-order-applications-mixing-first-order" class="internal"><span class="title">Mixing Problems</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo5.html#sec-first-order-applications-finance" class="internal"><span class="title">Financial Applications</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo5.html#sec-first-order-applications-physics-engineering" class="internal"><span class="title">Physics/Engineering Applications</span></a></div></li>
-</ul>
-</li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="fo6.html" class="internal"><span class="codenumber">1.6</span> <span class="title">FO6: Slope Fields</span></a></div></li>
-<li class="toc-item toc-section">
-<div class="toc-title-box"><a href="fo7.html" class="internal"><span class="codenumber">1.7</span> <span class="title">FO7: Equilibrium Points &amp; Autonomous Equations</span></a></div>
-<ul id="ptx-toc-group-fo7" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo7.html#sec-autonomous-equations" class="internal"><span class="title">Autonomous Equations</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo7.html#sec-equilibrium-solutions-autonomous" class="internal"><span class="title">Equilibrium Solutions &amp; Phase Lines</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo5.html#sec-autonomous-equations" class="internal"><span class="codenumber">1.5.1</span> <span class="title">Autonomous Equations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo5.html#sec-equilibrium-solutions-autonomous" class="internal"><span class="codenumber">1.5.2</span> <span class="title">Equilibrium Solutions &amp; Phase Lines</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="fo8.html" class="internal"><span class="codenumber">1.8</span> <span class="title">FO8: Bifurcations</span></a></div>
-<ul id="ptx-toc-group-fo8" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo8.html#sec-bifurcations" class="internal"><span class="title">Bifurcations</span></a></div></li></ul>
+<div class="toc-title-box"><a href="fo6.html" class="internal"><span class="codenumber">1.6</span> <span class="title">FO6: Applications of First-Order Differential Equations</span></a></div>
+<ul id="ptx-toc-group-fo6" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo6.html#sec-first-order-applications-mixing-first-order" class="internal"><span class="codenumber">1.6.1</span> <span class="title">Mixing Problems</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo6.html#sec-first-order-applications-finance" class="internal"><span class="codenumber">1.6.2</span> <span class="title">Financial Applications</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fo6.html#sec-first-order-applications-physics-engineering" class="internal"><span class="codenumber">1.6.3</span> <span class="title">Physics/Engineering Applications</span></a></div></li>
+</ul>
 </li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="mod2.html" class="internal"><span class="codenumber">2</span> <span class="title">Module SO: Second-Order Differential Equations</span></a></div>
+<div class="toc-title-box"><a href="mod1ws.html" class="internal"><span class="codenumber">2</span> <span class="title">Module FO Worksheets</span></a></div>
+<ul id="ptx-toc-group-mod1ws" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="mod1ws-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO1.html" class="internal"><span class="codenumber">2.1</span> <span class="title">FO1: Solutions to Differential Equations</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO2.html" class="internal"><span class="codenumber">2.2</span> <span class="title">FO2: Separation of Variables</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO3.html" class="internal"><span class="codenumber">2.3</span> <span class="title">FO3: The Laplace Transform (First-Order Equations)</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO4.html" class="internal"><span class="codenumber">2.4</span> <span class="title">FO4: Slope Fields</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO5.html" class="internal"><span class="codenumber">2.5</span> <span class="title">FO5: Equilibrium Points &amp; Autonomous Equations</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-FO6.html" class="internal"><span class="codenumber">2.6</span> <span class="title">FO6: Applications of First-Order Differential Equations</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="mod2.html" class="internal"><span class="codenumber">3</span> <span class="title">Module SO: Second-Order Differential Equations</span></a></div>
 <ul id="ptx-toc-group-mod2" class="structural toc-item-list">
 <li class="toc-item toc-introduction"><div class="toc-title-box"><a href="mod2-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="so1.html" class="internal"><span class="codenumber">2.1</span> <span class="title">SO1: Linear Homogeneous Differential Equations</span></a></div>
-<ul id="ptx-toc-group-so1" class="structural toc-item-list"><li class="toc-item toc-subsection">
-<div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so" class="internal"><span class="title">Solving Second Order Linear Homogeneous Constant Coefficient ODEs</span></a></div>
-<ul id="ptx-toc-group-sec-linear-homo-const-coeff-so" class="structural toc-item-list">
-<li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so-realroots" class="internal"><span class="title">Two Real Roots</span></a></div></li>
-<li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so-repeatedroots" class="internal"><span class="title">One Repeated Root</span></a></div></li>
-<li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so-complexroots" class="internal"><span class="title">Two Complex Roots</span></a></div></li>
+<div class="toc-title-box"><a href="so1.html" class="internal"><span class="codenumber">3.1</span> <span class="title">SO1: Linear Homogeneous Differential Equations</span></a></div>
+<ul id="ptx-toc-group-so1" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so" class="internal"><span class="codenumber">3.1.1</span> <span class="title">Solving Second Order Linear Homogeneous Constant Coefficient ODEs</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so-realroots" class="internal"><span class="codenumber">3.1.2</span> <span class="title">Two Real Roots</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so-repeatedroots" class="internal"><span class="codenumber">3.1.3</span> <span class="title">One Repeated Root</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so1.html#sec-linear-homo-const-coeff-so-complexroots" class="internal"><span class="codenumber">3.1.4</span> <span class="title">Two Complex Roots</span></a></div></li>
 </ul>
-</li></ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="so2.html" class="internal"><span class="codenumber">2.2</span> <span class="title">SO2: Linear Non-Homogeneous Differential Equations</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="so3.html" class="internal"><span class="codenumber">2.3</span> <span class="title">SO3: The Laplace Transform (Second-Order Equations)</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="so4.html" class="internal"><span class="codenumber">2.4</span> <span class="title">SO4: The Laplace Transform (Unit Step and Impulse Functions)</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="so5.html" class="internal"><span class="codenumber">2.5</span> <span class="title">SO5: The Laplace Transform (Convolutions)</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="so6.html" class="internal"><span class="codenumber">2.6</span> <span class="title">SO6: Applications of Second-Order Differential Equations</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so2.html" class="internal"><span class="codenumber">3.2</span> <span class="title">SO2: Linear Non-Homogeneous Differential Equations</span></a></div>
+<ul id="ptx-toc-group-so2" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so2.html#sec-linear-nonhomo-const-coeff-so" class="internal"><span class="codenumber">3.2.1</span> <span class="title">Solving Second Order Linear Nonhomogeneous Constant Coefficient ODEs</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so3.html" class="internal"><span class="codenumber">3.3</span> <span class="title">SO3: The Laplace Transform (Second-Order Equations)</span></a></div>
+<ul id="ptx-toc-group-so3" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so3.html#sec-laplace-second-order-deriv" class="internal"><span class="codenumber">3.3.1</span> <span class="title">The Laplace Transform for Second-Order Derivatives</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so4.html" class="internal"><span class="codenumber">3.4</span> <span class="title">SO4: The Laplace Transform (Unit Step and Impulse Functions)</span></a></div>
+<ul id="ptx-toc-group-so4" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so4.html#sec-laplace-unit-functions" class="internal"><span class="codenumber">3.4.1</span> <span class="title">Unit Step/Heaviside Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so4.html#sec-laplace-discontinuous-forcing" class="internal"><span class="codenumber">3.4.2</span> <span class="title">Solving Equations with Discontinuous Forcing</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so4.html#sec-laplace-impulse-functions" class="internal"><span class="codenumber">3.4.3</span> <span class="title">Impulse/Delta Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so4.html#sec-laplace-impulse-forcing" class="internal"><span class="codenumber">3.4.4</span> <span class="title">Solving Equations with Impulse-like Forcing</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so5.html" class="internal"><span class="codenumber">3.5</span> <span class="title">SO5: The Laplace Transform (Convolutions)</span></a></div>
+<ul id="ptx-toc-group-so5" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so5.html#sec-convolution" class="internal"><span class="codenumber">3.5.1</span> <span class="title">Convolutions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so5.html#sec-convolution-laplace" class="internal"><span class="codenumber">3.5.2</span> <span class="title">Convolutions &amp; The Laplace Transform</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="so6.html" class="internal"><span class="codenumber">3.6</span> <span class="title">SO6: Applications of Second-Order Differential Equations</span></a></div>
+<ul id="ptx-toc-group-so6" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so6.html#sec-second-order-apps-harmonic" class="internal"><span class="codenumber">3.6.1</span> <span class="title">Harmonic Motion</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so6.html#sec-second-order-apps-circuits" class="internal"><span class="codenumber">3.6.2</span> <span class="title">Circuits</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="so6.html#sec-second-order-apps-" class="internal"><span class="codenumber">3.6.3</span> <span class="title"></span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="mod2ws.html" class="internal"><span class="codenumber">4</span> <span class="title">Module SO Worksheets</span></a></div>
+<ul id="ptx-toc-group-mod2ws" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="mod2ws-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO1.html" class="internal"><span class="codenumber">4.1</span> <span class="title">SO1: Linear Homogeneous Differential Equations</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO2.html" class="internal"><span class="codenumber">4.2</span> <span class="title">SO2: Linear Nonhomogeneous Differential Equations</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO3.html" class="internal"><span class="codenumber">4.3</span> <span class="title">SO3: Laplace Transforms and Second-Order Differential Equations</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO4.html" class="internal"><span class="codenumber">4.4</span> <span class="title">SO4: Unit Step and Impulse Functions</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO5.html" class="internal"><span class="codenumber">4.5</span> <span class="title">SO5: Convolution</span></a></div></li>
+<li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheet-SO6.html" class="internal"><span class="codenumber">4.6</span> <span class="title">SO6: Applications of Second-Order Differential Equations</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter contains-active">
-<div class="toc-title-box"><a href="mod3.html" class="internal"><span class="codenumber">3</span> <span class="title">Module SD: Systems of Differential Equations</span></a></div>
+<div class="toc-title-box"><a href="mod3.html" class="internal"><span class="codenumber">5</span> <span class="title">Module SD: Systems of Differential Equations</span></a></div>
 <ul class="structural toc-item-list contains-active" id="ptx-toc-group-mod3">
 <li class="toc-item toc-introduction"><div class="toc-title-box"><a href="mod3-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="sd1.html" class="internal"><span class="codenumber">3.1</span> <span class="title">SD1: Solutions to Differential Equations</span></a></div></li>
-<li class="toc-item toc-section active"><div class="toc-title-box"><a href="sd2.html" class="internal"><span class="codenumber">3.2</span> <span class="title">SD2: Eigenvalues &amp; Eigenvectors; Linear Independence</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="sd3.html" class="internal"><span class="codenumber">3.3</span> <span class="title">SD3: Complex &amp; Real Eigenvalues</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="sd4.html" class="internal"><span class="codenumber">3.4</span> <span class="title">SD4: Repeated Eigenvalues</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="sd5.html" class="internal"><span class="codenumber">3.5</span> <span class="title">SD5: Applications of Systems of Equations</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sd1.html" class="internal"><span class="codenumber">5.1</span> <span class="title">SD1: Matrix Essentials</span></a></div>
+<ul id="ptx-toc-group-sd1" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd1.html#sec-matrices" class="internal"><span class="codenumber">5.1.1</span> <span class="title">Matrices</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd1.html#sec-matrix-algebra" class="internal"><span class="codenumber">5.1.2</span> <span class="title">Matrix Algebra</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd1.html#sec-matrix-determinants" class="internal"><span class="codenumber">5.1.3</span> <span class="title">Determinants</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section contains-active">
+<div class="toc-title-box"><a href="sd2.html" class="internal"><span class="codenumber">5.2</span> <span class="title">SD2: Eigenvalues &amp; Eigenvectors; Linear Independence</span></a></div>
+<ul class="structural toc-item-list active" id="ptx-toc-group-sd2">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd2.html#sec-systems-eigenvalues-eigenvectors" class="internal"><span class="codenumber">5.2.1</span> <span class="title">Eigenvalues &amp; Eigenvectors</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd2.html#sec-systems-finding-eigenvalues" class="internal"><span class="codenumber">5.2.2</span> <span class="title">Finding Eigenvalues</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sd2.html#sec-systems-finding-eigenvectors" class="internal"><span class="codenumber">5.2.3</span> <span class="title">Finding Eigenvectors</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="sd3.html" class="internal"><span class="codenumber">5.3</span> <span class="title">SD3: Complex &amp; Real Eigenvalues</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="sd4.html" class="internal"><span class="codenumber">5.4</span> <span class="title">SD4: Repeated Eigenvalues</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="sd5.html" class="internal"><span class="codenumber">5.5</span> <span class="title">SD5: Phase Plane Analysis</span></a></div></li>
 </ul>
 </li>
 </ul></nav></div>
 <main class="ptx-main"><div id="ptx-content" class="ptx-content">
 <section class="section" id="sd2">
 <h1 class="heading hide-type">
-<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">SD2: Eigenvalues &amp; Eigenvectors; Linear Independence</span>
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">SD2: Eigenvalues &amp; Eigenvectors; Linear Independence</span>
 </h1>
 <article class="objectives goal-like" id="sd2-2"><h2 class="heading"><span class="type">Objectives</span></h2>
 <ul class="disc" id="sd2-2-1">
@@ -254,10 +298,162 @@ eBookConfig.enable_chatcodes =  false;
 <div class="autopermalink" aria-hidden="true" data-description="Objective"><a tabindex="-1" href="#sd2-2-1-1" title="Copy heading and permalink for Objective" aria-label="Copy heading and permalink for Objective">🔗</a></div>
 </li>
 </ul>
-<div class="autopermalink" aria-hidden="true" data-description="Objectives 3.2"><a tabindex="-1" href="#sd2-2" title="Copy heading and permalink for Objectives 3.2" aria-label="Copy heading and permalink for Objectives 3.2">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Objectives 5.2"><a tabindex="-1" href="#sd2-2" title="Copy heading and permalink for Objectives 5.2" aria-label="Copy heading and permalink for Objectives 5.2">🔗</a></div>
 </article>
-<div class="para" id="sd2-3"><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sd2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 3.2: SD2: Eigenvalues &amp; Eigenvectors; Linear Independence"><a tabindex="-1" href="#sd2" title="Copy heading and permalink for Section 3.2: SD2: Eigenvalues &amp; Eigenvectors; Linear Independence" aria-label="Copy heading and permalink for Section 3.2: SD2: Eigenvalues &amp; Eigenvectors; Linear Independence">🔗</a></div>
+<section class="subsection" id="sec-systems-eigenvalues-eigenvectors">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.2.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Eigenvalues &amp; Eigenvectors</span>
+</h2>
+<article class="definition definition-like" id="def-eigenvalue"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.2.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Eigenvalues &amp; Eigenvectors.</span>
+</h3>
+<div class="para logical" id="def-eigenvalue-4-1">
+<div class="para">Let <span class="process-math">\(A\)</span> be a square matrix. A nonzero vector <span class="process-math">\(\vec{v}\in \R^n\)</span> is called an <dfn class="terminology">eigenvector</dfn> of <span class="process-math">\(A\)</span> if there is some scalar value <span class="process-math">\(\lambda\)</span> such that</div>
+<div class="displaymath process-math" id="def-eigenvalue-4-1-6">
+\begin{equation*}
+A\vec{v} = \lambda\vec{v}
+\end{equation*}
+</div>
+<div class="para">the scalar value <span class="process-math">\(\lambda\)</span> is called an <dfn class="terminology">eigenvalue</dfn> of <span class="process-math">\(A\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#def-eigenvalue-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Definition 5.2.1: Eigenvalues &amp; Eigenvectors"><a tabindex="-1" href="#def-eigenvalue" title="Copy heading and permalink for Definition 5.2.1: Eigenvalues &amp; Eigenvectors" aria-label="Copy heading and permalink for Definition 5.2.1: Eigenvalues &amp; Eigenvectors">🔗</a></div>
+</article>
+<article class="example example-like" id="sec-systems-eigenvalues-eigenvectors-3"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.2.2</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="sec-systems-eigenvalues-eigenvectors-3-1-1">The matrix <span class="process-math">\(A = \begin{pmatrix} 1 \amp 0 \\ 1\amp 2\end{pmatrix}\)</span> has two eigenvalues: <span class="process-math">\(\lambda_1 = 1\)</span> and <span class="process-math">\(\lambda_2 = 2\text{.}\)</span> The corresponding eigenvectors are <span class="process-math">\(\vec{v}_1 = \begin{pmatrix}1 \\ -1\end{pmatrix}\)</span> and <span class="process-math">\(\vec{v}_2 = \begin{pmatrix} 0 \\ 1\end{pmatrix}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-systems-eigenvalues-eigenvectors-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="sec-systems-eigenvalues-eigenvectors-3-1-2">
+<div class="para">We can check this by doing the multiplication:</div>
+<div class="displaymath process-math" id="sec-systems-eigenvalues-eigenvectors-3-1-2-1">
+\begin{equation*}
+\begin{pmatrix}
+1 \amp 0 \\ 1 \amp 2
+\end{pmatrix}
+\begin{pmatrix}
+0 \\ 1 
+\end{pmatrix} 
+= 
+\begin{pmatrix}
+0 \\ 1 
+\end{pmatrix} 
+\end{equation*}
+</div>
+<div class="para">which is precisely the same as</div>
+<div class="displaymath process-math" id="sec-systems-eigenvalues-eigenvectors-3-1-2-2">
+\begin{equation*}
+2\cdot
+\begin{pmatrix}
+0 \\ 1
+\end{pmatrix}
+=
+\begin{pmatrix}
+0 \\ 2 
+\end{pmatrix} 
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-systems-eigenvalues-eigenvectors-3-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="sec-systems-eigenvalues-eigenvectors-3-1-3">
+<div class="para">For the second eigenpair, we have</div>
+<div class="displaymath process-math" id="sec-systems-eigenvalues-eigenvectors-3-1-3-1">
+\begin{equation*}
+\begin{pmatrix}
+1 \amp 0 \\ 1 \amp 2
+\end{pmatrix}
+\begin{pmatrix}
+1 \\ -1 
+\end{pmatrix} 
+= 
+\begin{pmatrix}
+1 \\ -1 
+\end{pmatrix} 
+\end{equation*}
+</div>
+<div class="para">which is precisely the same as</div>
+<div class="displaymath process-math" id="sec-systems-eigenvalues-eigenvectors-3-1-3-2">
+\begin{equation*}
+1\cdot
+\begin{pmatrix}
+1 \\ -1
+\end{pmatrix}
+=
+\begin{pmatrix}
+1 \\ -1 
+\end{pmatrix} 
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-systems-eigenvalues-eigenvectors-3-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 5.2.2"><a tabindex="-1" href="#sec-systems-eigenvalues-eigenvectors-3" title="Copy heading and permalink for Example 5.2.2" aria-label="Copy heading and permalink for Example 5.2.2">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subsection 5.2.1: Eigenvalues &amp; Eigenvectors"><a tabindex="-1" href="#sec-systems-eigenvalues-eigenvectors" title="Copy heading and permalink for Subsection 5.2.1: Eigenvalues &amp; Eigenvectors" aria-label="Copy heading and permalink for Subsection 5.2.1: Eigenvalues &amp; Eigenvectors">🔗</a></div>
+</section>
+<section class="subsection" id="sec-systems-finding-eigenvalues">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.2.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding Eigenvalues</span>
+</h2>
+<article class="assemblage assemblage-like" id="sec-systems-finding-eigenvalues-2"><h3 class="heading"><span class="title">Finding Eigenvalues.</span></h3>
+<div class="para" id="sec-systems-finding-eigenvalues-2-2">The eigenvalues of matrix <span class="process-math">\(A\)</span> are the solutions the equation <span class="process-math">\(\det (A - \lambda I)=0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-systems-finding-eigenvalues-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Assemblage: Finding Eigenvalues"><a tabindex="-1" href="#sec-systems-finding-eigenvalues-2" title="Copy heading and permalink for Assemblage: Finding Eigenvalues" aria-label="Copy heading and permalink for Assemblage: Finding Eigenvalues">🔗</a></div>
+</article>
+<article class="example example-like" id="sec-systems-finding-eigenvalues-3"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.2.3</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para logical" id="sec-systems-finding-eigenvalues-3-1-1">
+<div class="para">Consider the matrix <span class="process-math">\(A = \begin{pmatrix} 7 \amp 1 \\ -1 \amp 2\end{pmatrix}\text{.}\)</span> To find the eigenvalues, we first compute</div>
+<div class="displaymath process-math" id="sec-systems-finding-eigenvalues-3-1-1-2">
+\begin{align*}
+A - \lambda I \amp =  \begin{pmatrix} 7 \amp 1 \\ -1 \amp 2\end{pmatrix} - \lambda \begin{pmatrix} 1 \amp 0 \\ 0 \amp 1\end{pmatrix}\\
+\amp = \begin{pmatrix} 7 \amp 1 \\ -1 \amp 2\end{pmatrix} - \begin{pmatrix} \lambda \amp 0 \\ 0 \amp \lambda\end{pmatrix} \\
+\amp =  \begin{pmatrix} 7 - \lambda \amp 1 \\ -1 \amp 2  - \lambda\end{pmatrix}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-systems-finding-eigenvalues-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="sec-systems-finding-eigenvalues-3-1-2">
+<div class="para">Next, we find the determinant of the resulting matrix:</div>
+<div class="displaymath process-math" id="sec-systems-finding-eigenvalues-3-1-2-1">
+\begin{align*}
+\det (A - \lambda I) \amp = \det \begin{pmatrix} 7 - \lambda \amp 1 \\ -1 \amp 2  - \lambda\end{pmatrix} \\
+\amp = (7-\lambda)(2-\lambda) - (-1) \\
+\amp = 15 - 9\lambda + \lambda^2
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-systems-finding-eigenvalues-3-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="sec-systems-finding-eigenvalues-3-1-3">
+<div class="para">Finally, solve the resulting equation:</div>
+<div class="displaymath process-math" id="sec-systems-finding-eigenvalues-3-1-3-1">
+\begin{align*}
+\lambda^2 - 9\lambda + 15 = 0 \amp \iff \lambda = \dfrac{9 \pm \sqrt{81 - 4(1)(15)}}{2}\\
+\amp \iff \lambda = \dfrac{9 \pm \sqrt{21}}{2} 
+\end{align*}
+</div>
+<div class="para">So the matrix has two eigenvalues, <span class="process-math">\(\dfrac{9 + \sqrt{21}}{2}\)</span> and <span class="process-math">\(\dfrac{9-\sqrt{21}}{2}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-systems-finding-eigenvalues-3-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 5.2.3"><a tabindex="-1" href="#sec-systems-finding-eigenvalues-3" title="Copy heading and permalink for Example 5.2.3" aria-label="Copy heading and permalink for Example 5.2.3">🔗</a></div>
+</article>
+<article class="example example-like" id="sec-systems-finding-eigenvalues-4"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.2.4</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="sec-systems-finding-eigenvalues-4-1-1"><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-systems-finding-eigenvalues-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 5.2.4"><a tabindex="-1" href="#sec-systems-finding-eigenvalues-4" title="Copy heading and permalink for Example 5.2.4" aria-label="Copy heading and permalink for Example 5.2.4">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subsection 5.2.2: Finding Eigenvalues"><a tabindex="-1" href="#sec-systems-finding-eigenvalues" title="Copy heading and permalink for Subsection 5.2.2: Finding Eigenvalues" aria-label="Copy heading and permalink for Subsection 5.2.2: Finding Eigenvalues">🔗</a></div>
+</section>
+<section class="subsection" id="sec-systems-finding-eigenvectors">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.2.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding Eigenvectors</span>
+</h2>
+<article class="assemblage assemblage-like" id="sec-systems-finding-eigenvectors-2"><h3 class="heading"><span class="title">Finding Eigenvectors.</span></h3>
+<div class="para" id="sec-systems-finding-eigenvectors-2-2"><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-systems-finding-eigenvectors-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Assemblage: Finding Eigenvectors"><a tabindex="-1" href="#sec-systems-finding-eigenvectors-2" title="Copy heading and permalink for Assemblage: Finding Eigenvectors" aria-label="Copy heading and permalink for Assemblage: Finding Eigenvectors">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subsection 5.2.3: Finding Eigenvectors"><a tabindex="-1" href="#sec-systems-finding-eigenvectors" title="Copy heading and permalink for Subsection 5.2.3: Finding Eigenvectors" aria-label="Copy heading and permalink for Subsection 5.2.3: Finding Eigenvectors">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Section 5.2: SD2: Eigenvalues &amp; Eigenvectors; Linear Independence"><a tabindex="-1" href="#sd2" title="Copy heading and permalink for Section 5.2: SD2: Eigenvalues &amp; Eigenvectors; Linear Independence" aria-label="Copy heading and permalink for Section 5.2: SD2: Eigenvalues &amp; Eigenvectors; Linear Independence">🔗</a></div>
 </section>
 </div>
 <div id="ptx-content-footer" class="ptx-content-footer">
@@ -267,5 +463,6 @@ eBookConfig.enable_chatcodes =  false;
 <div id="ptx-page-footer" class="ptx-page-footer">
 <a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" alt="Runestone Academy logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHYAAABgCAMAAAD/9nalAAABgFBMVEXqZAYScdXkjhrZKQDpVQvsjRF6aXFYYJFnkJevKwCcRzQxbbGHT1nKLwDeQQo/P38AJP94jYKZmWbhKgD/sBHMmWYAAAABfvYBhP0AfvzSPQr1og/yhwvrRgoAAP/+fgD0lg3/AAAAffUAqv8A///0eAoAfvb1pA4AVf8AfvYAffYAfvb0Rgr8qQPaQAoAffb1Zwq+PgD3WAr//wDGNgXzRgnyhAoAgPrJOQoAh/v2pAwAhfn+VQDyhgkAgfz1pQ4AhfwAg/z1pQ0Ah/oAf7+6NgrSKwDrRgnMOQfLOguqVQDxJAD5VwnyeAn0mg35PQHoRgr0oQ71Zwnyegn0mg0AlP/IOAjzmAwAaP/oJgDpRAvxHQDmRQoAVap/AAC2OBG/fwDHOQr1WAn3VgnyeAn0lgzdQAryiQrEOAnyaQkAkP8BkP/xRwf1eQnylgzaJwDUQg75Zwj1aAn0dwnxmRDxoA4Af38Alf/1WQnyiArxmw7/ugN/fwDTQA/anQD0Ugr9ymCvAAAAgHRSTlMhDVAaUyMOGB0HGhgZhrAEB0oFYP8FAPz9B/z8/vwBA/0BLgMB/NCNA09vr3MF/I39Bf0Bj4p10a0TcC0EirBRbo8uTwSPb08S0AMvjY0QB9GrkHWvLm7MB02sLC8DAnEEUm2rVJHTri9zSP8O0E9YcK/RrXPWAgXMzS4GAokHWscQg/MAAArDSURBVHjavZqJW9rKGodj957l7nfIFEkMRExYpAiCyiIULaJVsa51qbVu97THLlq7ntP+6+ebSQIzkwSw2js+T60KefP75lsnSKjHpWP4B4fD4XH4HsHockvq8XWEE67KgUAgWq6EETJ2/h9YjHAlL7dWCsBKRP/R2AgKAyzgLPh/uUB+vfNDsRgVGKgNzlfobr//YVgd4zxPtclVsDUyDOXHYCMo7qaykqf0H4CNIFN2A8mi38smkC/qXt2xCsZRWWAKkmMAVq4YO4ViPCafMsMYj9OvcNiMpcguY4SvFIsxZtXJcmxcfMmHWvllvg/jq8RGUIql5sF5sYF1RdFhvcc4giPwKlMuo4hydViDJApGaxh9cF1diZBXVS9i5u5YNnhkE214vuwDcGPgBleE5YNHjvsq2gDHi8FNXglW0dn8JMsFxfANM5SXwwq+EizmgkeOIr2jE8R7ltsNy7lxpZPXkBRqosjVYDmHCnfCGkpBjm5g5fJYBbF5ES7aMQUaF5DbEauj8YDM+jF7TS1tLa2NBbm4N7lSZxtz2FiXhLBD5eLLYxUmauUAu7UamtnbW1u7kahLSGN3F2P9sliuvsMVGfupaCx0L0TWKEoz+ftlrKfd7YTFOmfjFCP2KZq5B2t4OBRq/t6Si3WoVuO9lCKp96hlbZxGaxRL5NZRsS039jKFLofFfPGJspumFRu2WGLlFlYx9DjcnnEJrCLkCtaPZ9H/7rWwobaV6a3me/Aqqdd8HMBK+2JFlHVMHAqNfNMWmZxhQnxvKN+L5U1MxEbY6CFiQ3+rU+w++DV7t+DNH74TK1JlVqztUKFtNEqwI8W2lck7q92ThuRL5QYBTiyEzxihHkmzdUK9/xwtsi0OcMERlAtjFReVy7Wa5VChN0idaQJ25GNGY99toArUSOM71Jr8qMVXlrTtUNvgWqNAHbkvsbtLuGaXjk7yHAOqApWvPSjdoDZGT4tom2Ifs1amnVW4c+GQunXG1J+4hFdEe9TGCZKMix+Bev9U1dzRZ3aws+RRdsKCVuECs9ShhocXwbUW0SOCHTxoZyqrUht94Pz+aUPqPlZCDWAb4KdO0JL9LCKJYudR0iUXsrPRM5Z0gDw1rnNjhhO0dVrwtMWP9wE7qCLezLoC1ct/HpO6jpV5rHAHBdrThm1jAgIrU+yBprrK18tYz1hxhpbFgmJXAag7s1a5lyj2DKnuNAeNgdITVlFwgMeKd+wErVNlteLpIGDByqq72TX9xiKp4wztilgwbJqKPZqxN1NFjwE62J9zYRXTf2ZyqY3KgolFsXtUbKuDAitT7CeUcbWdsq9TSUJjzNvYPTxaVWA4JFlbS/T/cUKw/Te9rdwLdoePHqjtQiFxqsDRrNbuIZf7gTpQcmNjrj3yxk7xfiy7uk8raIdDCe33YnpxcVElSyJi+z9JmubWMO49v0idekXo2sQ33W3YxYddJ0DtH7gmZCo6QfkMRVKHxOjeWacKNNF2vf7t+fPnv8Fanh+k2JKYIMlw4pMxRJdiJzyua2OqACk+zRFS32mmGOy3sAMLgjNbm9sdq6CNqOxXAtqt2zC0qImQjaVcugZeCQmSZLyo9+ZK/vHj7rMdh9qEtyVGWmod7Irgy5hcznsUl4Q8yjqULpZLDTXsxJimhXaEE0us/IfLeGZ3rMHGj9sbnCpAxgCtiPbv8zYeCL5zyY3Lqe5YLmzd5nGqAC0+mirtszYGscF1l0+l5KiidDdyuxDIUfFUXEN37zHFR0XFU97GAwOfebm0imL0viu2nS3c1kk7QVt0glg6ZcWC3CEeS3zFO2FIftnC/XLVrgKt4lOkxYcRGzxf4HsbRY96b67kcwxFjIOF2mMNl5AYHUlJJPHY4AM+UxHzxb2O7oR00coWED6KV9CCjZnJQ0UHDBWwQzyW9oPYgyv5JCmwjWBjLW0FbYKdAEjVY8QGg194Z9ZpNZjqiGWTlCtqraAdJjbWuA0vDbTFBoOT2jPeypAf+9zTnyQ6noOtCZnRGeA3eWcFCnDb2CVerULkepwZ+WILaMezCiTax1B0ZYqZ4zY1GBQSJC0H7hNByeeIUVTrVAFIjE+FuMqo6wx2QkiQBop7HJFJPuVWTOGaHbSbrdaN2d6b6y1q8FxMkOSBDharil+WEqJcdRyqrqVdbplENweCDhZC1111XWEhVKCC7N2XO1WAPYNiuZ+DrTUkdpAk92HhKYJfmZejbFegITtoR1Haq0dR0asW9vyL5p4hxZlT8jm25o/K7VnAOq7wWl8Y7mexlSPH6sJDE1+1XE6zB/hQc8ZvTv6KJtpWFrGK66GJX3fBYa0BftjXxpadhxzugnscikMeMFxYO7uzngz9vC4ELVt8XAvS1ZKNnUTP/J8RZTKsWlVNZpASYSoQs7fabGOYuHFTlMGlK/WLxf3Pkmhl0BOFHimiZVSVUat+XqB/TLY/cMB5sjY7dq9xdNSs+ziUY+aFpeD5+bk7hCCGanL+zi0abLQToNjkxNDQxORnBf0jRR+3e/TmM+mZmbtdjk3BFMkvX79+dW+A+q9bUXkD3ZwE0CS5KYqdPbj2ivxmaOLBnVg8StE1LktpzL8duBkHzyKf0Z/vXKPaXh1I5O+Wka/lSvPLwCZ/mbj2z5qZimP1v0nm/RpZ3Z8BZDT4ciGTk/TCrw6W50u5m6REUexiIlG/cZDLlZaXc7l39K4eLFhpL6n2APP0bNW664UHxIzvcrnlUi53cKOeqNt7OzX19+16YnQ0kUjcACz8Nffu3RBlU9dQnyUzF2SqySSHJOvgW4JAvm3v9GE7gNamd3f34E4SwIahdZm+7vCQopMXlM0hD+mVln97TmXV93Z3s3uk6ZAQNmvh23NzTx5mpwH+JkEXYRPlBE3YUiu2e0NOEmSpBB4DRLre7O5OZ9eezF3vK9TCoDZFPqRSrlZWC7/MPfk3ha9Z8EePHs/Pw3sPD5d6kG0jkwS5QpHzjx+NWsTp6ezDJ3OLePVFtUziJCzRjtz6hEy+XK2t4p9AOIFn/3xDNsNmH66sUDZNexlxt1mVKyuUCEiw659Zizgzvlqr5m0OtKUSeSrg/GTDK7XVvpkWHN5N2I/nS8cEPdRy8mdqRkAurawclwiRIHkix4iPw6btkM/FxAMBEf6i8PN1gP+anR7LZi32/NnxsSXbkgu7Tb/ZyOMzS2Q2O0aIW0Cs2Bqd60ZTMfIhPslJRhjgkKBaydGCV0H57bmt1w/hSmNjm5ub+/tv354dr6+vLw3Zu02Q6+ufjs/e7u9vbsKrskTjT75EetgskSNkAzvPAnDBjJWjvHDib4XCLQofo3Bgn518IuwJijx5+9YijmUfzm39UnhRKXNEGYgFbD8lwobOlHmFfChHaSlPxaOi1am/bVF4o3HUbH48PTnp7z85/dhsHjWA+Hpr65ZIDATKKdMm6lOU6HXCqtufCKINbjjmAa/UCji9NUfZjWYzdNRoAHHu+u1CTSBG46maQ8TC4wrPx086hhtzhNdiqaiXv/Vd34IU8+vrres/g6uWAwLRDGOnPcf6RZ7f6syW+/jbi1UnAbSJ5YoZ7rOJEdzbob3HIzADT71v+5todZaYj8ccjTv+xJ6wHv5WMKvxqBP+TnAA0f6wmtGFeAFs29+Mlr9VUiTSAkw4okgvxAtjnedo2IF/CJsXJ9L1F+diDpU1L1tmAAAAAElFTkSuQmCC"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" alt="MathJax logo" src="data:image/png;base64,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"></a>
 </div>
+<script>diagcess.Base.init()</script>
 </body>
 </html>
