@@ -1,0 +1,96 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo4-exponential-solutions">
+
+    <diagram dimensions="(400,400)" margins="25">
+
+        <definition>
+            f(x,y) = y
+        </definition>
+
+        <definition>
+            g(x) = exp(x)
+        </definition>
+
+        <definition>
+            h(x) = 2*exp(x)
+        </definition>
+
+        <definition>
+            j(x) = -exp(x)
+        </definition>
+
+        <definition>
+            k(x) = -2*exp(x)
+        </definition>
+
+        <coordinates bbox="(-3,-6.5,3,6.5)">
+
+            <grid/>
+            <axes xlabel="x" ylabel="y"/>
+
+            <slope-field at="slope-field"
+                         function="f"
+                         stroke="black"
+                         spacings="((-2.5,0.5,2.5),(-6,1,6))"
+                         thickness="1"
+                         arrows="no"/>
+
+            <graph at="positive-solution-1"
+                   function="g"
+                   stroke="darkblue"
+                   thickness="3"/>
+
+            <graph at="positive-solution-2"
+                   function="h"
+                   stroke="darkblue"
+                   thickness="3"
+                   dash="6 4"/>
+
+            <graph at="negative-solution-1"
+                   function="j"
+                   stroke="darkred"
+                   thickness="3"/>
+
+            <graph at="negative-solution-2"
+                   function="k"
+                   stroke="darkred"
+                   thickness="3"
+                   dash="6 4"/>
+
+            <line at="constant-solution"
+                  p1="(-3,0)"
+                  p2="(3,0)"
+                  stroke="darkgreen"
+                  thickness="3"/>
+
+            <label anchor="(-2,0.6)" color="black">
+                <m>y=0</m>
+            </label>
+
+        </coordinates>
+
+        <annotations text="The slope field for y prime equals y with five solution curves.">
+
+            <annotation ref="slope-field"
+                        text="Slopes are identical along horizontal lines. Slopes are positive above the horizontal axis, negative below the horizontal axis, and zero on the horizontal axis."/>
+
+            <annotation ref="positive-solution-1"
+                        text="The solution y equals e to the x."/>
+
+            <annotation ref="positive-solution-2"
+                        text="The solution y equals two e to the x."/>
+
+            <annotation ref="negative-solution-1"
+                        text="The solution y equals negative e to the x."/>
+
+            <annotation ref="negative-solution-2"
+                        text="The solution y equals negative two e to the x."/>
+
+            <annotation ref="constant-solution"
+                        text="The constant solution y equals zero separates positive and negative solutions."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

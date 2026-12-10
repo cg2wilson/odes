@@ -1,0 +1,112 @@
+<p>
+    Consider the initial value problem
+    <m>x'=(1-2t)x</m>,
+    <m>x(0)=b</m>.
+</p>
+
+<slider name="b"
+        from="-5"
+        to="5"
+        step="0.5"
+        initialValue="5"
+        showValue="true">
+    <label>Initial value b</label>
+</slider>
+
+<booleanInput name="showSolution"
+              prefill="false">
+    <label>Show solution curve</label>
+</booleanInput>
+
+<graph xmin="-2"
+       xmax="4"
+       ymin="-8"
+       ymax="8">
+
+    <xLabel>t</xLabel>
+    <yLabel>x</yLabel>
+
+    <map>
+        <template>
+            <map>
+                <template>
+                    <lineSegment
+                        endpoints="
+                        ($u-0.14/sqrt(1+((1-2*$u)*$v)^2),
+                         $v-0.14*(1-2*$u)*$v/sqrt(1+((1-2*$u)*$v)^2))
+                        ($u+0.14/sqrt(1+((1-2*$u)*$v)^2),
+                         $v+0.14*(1-2*$u)*$v/sqrt(1+((1-2*$u)*$v)^2))
+                        "
+                        fixed="true"
+                        styleNumber="2"/>
+                </template>
+
+                <sources alias="v">
+                    <sequence from="-7"
+                              to="7"
+                              step="1"/>
+                </sources>
+            </map>
+        </template>
+
+        <sources alias="u">
+            <sequence from="-2"
+                      to="4"
+                      step="0.5"/>
+        </sources>
+    </map>
+
+    <lineSegment
+        endpoints="(0.5,-8) (0.5,8)"
+        fixed="true"
+        styleNumber="3"/>
+
+    <point fixed="true"
+           styleNumber="1">
+        (0,$b)
+    </point>
+
+    <function styleNumber="1"
+              hide="not $showSolution">
+        $b*e^(x-x^2)
+    </function>
+
+    <point fixed="true"
+           styleNumber="3"
+           hide="not $showSolution">
+        (0.5,$b*e^(0.25))
+    </point>
+
+</graph>
+
+<p>
+    Before revealing the solution curve,
+    use the slope field to predict
+    the behavior of the solution.
+</p>
+
+<p>
+    On which intervals do you expect
+    the solution to increase?
+</p>
+
+<p>
+    On which intervals do you expect
+    the solution to decrease?
+</p>
+
+<p>
+    Reveal the solution curve and
+    compare it with your predictions.
+</p>
+
+<p>
+    Now select a negative initial value.
+    How does the behavior of the
+    solution change?
+</p>
+
+<p>
+    Finally, investigate the initial
+    value zero.
+</p>

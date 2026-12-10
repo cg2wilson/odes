@@ -1,0 +1,35 @@
+<prefigure xmlns="https://prefigure.org" label="sd1-matrix-vector">
+    <diagram dimensions="(300,300)" margins="15">
+
+        <coordinates bbox="(-1,-1,4,4)">
+            <grid-axes at="coordinate-plane" xlabel="x" ylabel="y"/>
+
+            <vector at="original-vector"
+                    v="(1,0)"
+                    stroke="blue"
+                    thickness="3"
+                    alignment="se">
+                <m>\vec{v}</m>
+            </vector>
+
+            <vector at="transformed-vector"
+                    v="(2,1)"
+                    stroke="darkorange"
+                    thickness="3"
+                    alignment="ne">
+                <m>A\vec{v}</m>
+            </vector>
+
+        </coordinates>
+
+        <annotations text="The geometric interpretation of matrix-vector multiplication.">
+            <annotation ref="coordinate-plane"
+                        text="The Cartesian coordinate plane."/>
+            <annotation ref="original-vector"
+                        text="The original vector v has components 1 and 0."/>
+            <annotation ref="transformed-vector"
+                        text="The transformed vector A v has components 2 and 1. Both its magnitude and direction differ from those of the original vector."/>
+        </annotations>
+
+    </diagram>
+</prefigure>

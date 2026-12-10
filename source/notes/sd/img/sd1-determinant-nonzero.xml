@@ -1,0 +1,91 @@
+<prefigure xmlns="https://prefigure.org" label="sd1-determinant-nonzero">
+    <diagram dimensions="(540,270)" margins="10">
+
+        <!-- Original unit square -->
+        <coordinates bbox="(-1,-1,4,4)"
+                     destination="(10,35,230,255)">
+
+            <grid-axes at="original-plane"
+                       xlabel="x"
+                       ylabel="y"/>
+
+            <polygon at="unit-square"
+                     points="((0,0),(1,0),(1,1),(0,1))"
+                     closed="yes"
+                     fill="lightblue"
+                     stroke="blue"
+                     thickness="2"/>
+
+            <point p="(0,0)" size="4"/>
+            <point p="(1,0)" size="4"/>
+            <point p="(1,1)" size="4"/>
+            <point p="(0,1)" size="4"/>
+
+        </coordinates>
+
+        <!-- Transformation arrow -->
+        <line at="transformation"
+              p1="(245,145)"
+              p2="(295,145)"
+              arrows="1"
+              thickness="2">
+            <m>A</m>
+        </line>
+
+        <!-- Transformed unit square -->
+        <coordinates bbox="(-1,-1,4,4)"
+                     destination="(310,35,530,255)">
+
+            <grid-axes at="transformed-plane"
+                       xlabel="x"
+                       ylabel="y"/>
+
+            <polygon at="parallelogram"
+                     points="((0,0),(2,1),(3,3),(1,2))"
+                     closed="yes"
+                     fill="lightgreen"
+                     stroke="darkgreen"
+                     thickness="2"/>
+
+            <point p="(0,0)" size="4"/>
+            <point p="(2,1)" size="4"/>
+            <point p="(3,3)" size="4"/>
+            <point p="(1,2)" size="4"/>
+
+        </coordinates>
+
+        <label at="original-area" anchor="(120,15)">
+            Area = 1
+        </label>
+
+        <label at="transformed-area" anchor="(420,15)">
+            Area = 3
+        </label>
+
+        <annotations text="The geometric interpretation of a nonzero determinant.">
+
+            <annotation ref="original-plane"
+                        text="The original Cartesian coordinate plane."/>
+
+            <annotation ref="unit-square"
+                        text="The unit square has vertices at the origin, 1 comma 0, 1 comma 1, and 0 comma 1."/>
+
+            <annotation ref="original-area"
+                        text="The area of the unit square is 1."/>
+
+            <annotation ref="transformation"
+                        text="Each point in the unit square is transformed by the matrix A."/>
+
+            <annotation ref="transformed-plane"
+                        text="The Cartesian coordinate plane containing the transformed region, using the same scale as the original plane."/>
+
+            <annotation ref="parallelogram"
+                        text="The resulting parallelogram has vertices at the origin, 2 comma 1, 3 comma 3, and 1 comma 2."/>
+
+            <annotation ref="transformed-area"
+                        text="The area of the parallelogram is 3, which is three times the area of the original square."/>
+
+        </annotations>
+
+    </diagram>
+</prefigure>

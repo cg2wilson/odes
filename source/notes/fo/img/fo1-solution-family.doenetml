@@ -1,0 +1,27 @@
+<p>
+    Explore the family of solutions to
+    <m>y'=2x</m>.
+</p>
+
+<slider name="c"
+        from="-4"
+        to="4"
+        step="0.5"
+        initialValue="0"
+        showValue="true">
+    <label>Constant C</label>
+</slider>
+
+<graph xmin="-3"
+       xmax="3"
+       ymin="-5"
+       ymax="10">
+
+    <xLabel>x</xLabel>
+    <yLabel>y</yLabel>
+
+    <function>
+        x^2+$c
+    </function>
+
+</graph>

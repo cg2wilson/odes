@@ -1,0 +1,79 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo4-individual-slopes">
+
+    <diagram dimensions="(400,400)" margins="25">
+
+        <coordinates bbox="(-1,-1,4.5,4.5)">
+
+            <grid/>
+            <axes xlabel="x" ylabel="y"/>
+
+            <line at="positive-slope"
+                  p1="(1.65,0.65)"
+                  p2="(2.35,1.35)"
+                  stroke="darkblue"
+                  thickness="3"/>
+
+            <point p="(2,1)"
+                   fill="darkblue"/>
+
+            <label anchor="(2.8,0.8)" color="black">
+                <m>(2,1)</m>
+            </label>
+
+            <label anchor="(2.8,0.4)" color="black">
+                <m>m=1</m>
+            </label>
+
+            <line at="negative-slope"
+                  p1="(0.8,3.4)"
+                  p2="(1.2,2.6)"
+                  stroke="darkred"
+                  thickness="3"/>
+
+            <point p="(1,3)"
+                   fill="darkred"/>
+
+            <label anchor="(1.8,3.5)" color="black">
+                <m>(1,3)</m>
+            </label>
+
+            <label anchor="(1.8,3.1)" color="black">
+                <m>m=-2</m>
+            </label>
+
+            <line at="zero-slope"
+                  p1="(1.5,2)"
+                  p2="(2.5,2)"
+                  stroke="darkgreen"
+                  thickness="3"/>
+
+            <point p="(2,2)"
+                   fill="darkgreen"/>
+
+            <label anchor="(3,2.3)" color="black">
+                <m>(2,2)</m>
+            </label>
+
+            <label anchor="(3,1.9)" color="black">
+                <m>m=0</m>
+            </label>
+
+        </coordinates>
+
+        <annotations text="Three line segments illustrating the slopes prescribed by the differential equation y prime equals x minus y.">
+
+            <annotation ref="positive-slope"
+                        text="At the point two comma one, the prescribed slope is positive one."/>
+
+            <annotation ref="negative-slope"
+                        text="At the point one comma three, the prescribed slope is negative two."/>
+
+            <annotation ref="zero-slope"
+                        text="At the point two comma two, the prescribed slope is zero."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

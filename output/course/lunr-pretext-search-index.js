@@ -34,7 +34,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "1.1",
   "title": "FO1: Solutions to Differential Equations",
-  "body": " FO1: Solutions to Differential Equations     I can determine if a function or family of functions is a solution to a given differential equation, classify a differential equation as linear or nonlinear, and identify its order.      What Is a Differential Equation?   (Ordinary\/Partial) Differential Equation  differential equation (ordinary)  differential equation (partial)   A differential equation is an equation which relates a function to its derivatives. There are two kinds of differential equations: ordinary differential equations (ODEs) and partial differential equations (PDEs).  In this course, we will restrict our focus to ordinary differential equations.      An example of an ordinary differential equation is the familiar which asks the question: \"What function y(x) has a derivative equal to 2x?\" The solution to this differential equation is the family of functions where C is an arbitrary constant. We can check that this is a solution by differentiating; , so we have have satisfied the condition stated by the differential equation.      Other examples of ordinary differential equations are         Below are examples of partial differential equations:  The wave equation:   The heat equation:       Testing Solutions to ODEs   Solution to a Differential Equation  differential equation (solution to)   A solution to a differential equation is a function which satisfies the rules imposed by the equation.      The family of functions are solutions to the differential equation because      Exponential Growth   The family is a solution to the differential equation for some constant because and . Setting , we have .  This differential equation models exponential growth . In reality, few things grow exponentially due to constraints in the environment. Despite its lack of realism, we can use the exponential growth equation to help build other, more useful models.      The acceleration of an object in free-fall is given by where is the gravitational constant. Find its position function, knowing that m and m\/s.  You likely would have encountered this kind of problem when learning integration\/antiderivatives; the solution requires integrating acceleration to find velocity and then using velocity to find position. First, we have Since , we have and . Next, we integrate again to find position: Since , we have and .      Show that the family is is a solution to the differential equation       For the differential equation Show that the families and are both solutions to the ODE. Is a solution as well?      Let , , and . Show that each of these functions is a solution to the differential equation What about ?     Principle of Superposition  principle of superposition   Linear combinations of solutions to a differential equation are also solutions to the same differential equation.      Classifying Differential Equations   Linear\/Nonlinear Differential Equations  differential equations (linear)  differential equations (nonlinear)   A differential equation is linear if it can be written in the form where the coefficients and depend only on the independent variable . Otherwise, the differential equation is nonlinear .     Order of a Differential Equation  differential equation (order)   The order of a differential equation is the order of the highest derivative in the equation.     (Non)Homogeneous Differential Equation  differential equation (homogeneous)  differential equation (nonhomogeneous)   A differential equation is homogeneous if all terms depend on the dependent variable, i.e. if no term is a function of the independent variable alone. Otherwise the equation is nonhomogeneous .     A homogeneous, linear ODE can always be put into the form      The equation has order 3, is linear, and homogeneous. However, is nonhomogeneous.      Determine the order, linearity status, and homogeneity status of the following ODEs:                      "
+  "body": " FO1: Solutions to Differential Equations     I can determine if a function or family of functions is a solution to a given differential equation, classify a differential equation as linear or nonlinear, and identify its order.      Throughout your previous mathematics courses, you have encountered many situations in which you were asked to solve an equation. For example, consider the algebraic equation To solve this equation is to determine the values of which satisfy the relationship described by the equation. In this case, the solutions are the numbers and .  In this course, we will be interested in a different kind of equation. Rather than determining an unknown number, we will frequently be interested in determining an unknown function. Further, our equations will describe relationships between quantities and their rates of change.  For example, suppose that we are interested in the behavior of a population over time. We may not know the size of the population at every moment in time, but we may know something about how the population changes. Perhaps the rate at which the population grows is proportional to the current size of the population.  Can we use information about the rate of change of the population to determine the size of the population at any moment in time?  Questions such as this motivate our study of differential equations. Before developing techniques for solving differential equations, however, we need to establish what a differential equation is and what it means for a function to be a solution.    What Is a Differential Equation?   (Ordinary\/Partial) Differential Equation  differential equation (ordinary)  differential equation (partial)   A differential equation is an equation involving one or more derivatives of an unknown function. The equation may also involve the function itself and its independent variables.  There are two kinds of differential equations that we will distinguish:   An ordinary differential equation (ODE) involves derivatives of an unknown function with respect to a single independent variable.    A partial differential equation (PDE) involves partial derivatives of an unknown function of multiple independent variables.     In this course, we will restrict our focus to ordinary differential equations.      An example of an ordinary differential equation is the familiar This equation asks the question: What functions have a derivative equal to ?  From our study of antiderivatives, we know that the functions satisfying this condition are given by where is an arbitrary constant. We can check that these functions satisfy the differential equation by differentiating: Thus, regardless of the value of , the derivative of is equal to .  Notice that the differential equation does not determine a single function. Rather, it determines an entire family of functions which share a particular mathematical property.   A family of functions satisfying .    In , vary the value of and observe how the graph of the function changes.  Although changing translates the graph vertically, it does not change the derivative of the function. In particular, at any fixed value of , every member of the family has the same slope.     Although we may not know the function described by a differential equation, the equation itself provides us with information about the function.  For example, the differential equation tells us that any solution must have a negative derivative when is negative, a derivative equal to zero when , and a positive derivative when is positive.  Consequently, even without explicitly determining a solution, we know that any solution defined on an open interval containing zero must decrease to the left of zero and increase to the right of zero. Such a solution must have a local minimum at .  Thus, there is a distinction between knowing an explicit formula for a function and knowing something about the behavior of that function. This distinction will be important throughout our study of differential equations.     Other examples of ordinary differential equations are  and   In each of these equations, the unknown quantity is a function. In the first and third equations, the dependent variable is and the independent variable is . In the second equation, the dependent variable is and the independent variable is .  The letters used to represent the dependent and independent variables do not determine the mathematical roles of those variables. We must identify those roles from the context of the equation.     We will use several different notations for derivatives throughout this course. For example, if is a function of , then and Similarly, we will use to denote the th derivative of with respect to .  When the independent variable represents time, we may also encounter the notation These notations represent the same mathematical operations, but different notations may be more convenient in different contexts.     Below are examples of partial differential equations.  The wave equation:   The heat equation:   In both equations, the unknown function depends on two independent variables. For example, in the heat equation, might represent the temperature at position and time along a thin metal rod.  The partial derivatives appearing in the equation describe how the temperature changes with respect to position and time. The equation establishes a relationship between these different kinds of change.     Describing Change with a Differential Equation   Suppose that represents the size of a population at time , measured in years. Further, suppose that the population grows at a rate proportional to its current size.  Since represents the rate of change of the population, we can express this relationship mathematically as where is a positive constant of proportionality.  If , for example, then If the population is currently 1000, then the population is increasing at a rate of individuals per year.  If the population is instead 2000, then the population is increasing at a rate of individuals per year.  Notice that the rate of change of the population is not constant. Rather, the rate of change depends on the current size of the population.  The differential equation does not directly tell us the size of the population at any particular time. Instead, it establishes a relationship between the size of the population and the rate at which the population changes.     Many of the differential equations that we encounter throughout this course will arise from relationships between measurable quantities. For example,   The rate of change of a population may depend on the size of the population.    The rate at which an object cools may depend on the difference between the temperature of the object and the temperature of its surroundings.    The acceleration of an object attached to a spring may depend on the position and velocity of the object.   In each of these situations, we can use information about how quantities are related to their rates of change to construct a differential equation.  Once we have constructed a differential equation, we can investigate its solutions to learn about the behavior of the quantities being modeled.     Testing Solutions to ODEs  Now that we have established what a differential equation is, we turn our attention to what it means for a function to be a solution to a differential equation.   Solution to a Differential Equation  differential equation (solution to)   A solution to a differential equation on an interval is a function which has the required derivatives and satisfies the differential equation at every point in .  In particular, if a differential equation is given by then a function is a solution on an interval if for every , with all expressions in the equation defined.     There is an important distinction between determining a solution to a differential equation and determining whether a given function is a solution to a differential equation.  To determine a solution, we must construct a function which satisfies the conditions imposed by the equation. To test a solution, however, we are already given a function and simply need to determine whether that function satisfies the equation.  Throughout this course, we will develop several techniques for determining solutions to differential equations. Regardless of the technique used to obtain a solution, however, we can always return to the definition of a solution to verify our result.    Testing a Solution to a Differential Equation  To determine whether a given function is a solution to a differential equation:   Identify the dependent variable, independent variable, and derivatives appearing in the differential equation.    Determine the required derivatives of the proposed solution.    Substitute the proposed solution and its derivatives into the differential equation.    Simplify the resulting expressions and determine whether the equation is satisfied throughout the interval under consideration.     If the proposed solution contains arbitrary constants, we must also determine whether the equation is satisfied for every value of those constants or only for particular values.     Determine whether the functions are solutions to the differential equation   For the first function, we have Substituting into the differential equation gives Since this equation is satisfied for every , we conclude that is a solution.  For the second function, we have Substituting into the differential equation gives This equation is not satisfied for any real value of . Thus, is not a solution to the differential equation.      Consider the differential equation Determine whether is a solution.  Differentiating the proposed solution gives Substituting into the differential equation gives This equation is satisfied when and when . However, it is not satisfied throughout any interval of positive length.  Consequently, is not a solution to the differential equation on any interval of positive length.     A function is not necessarily a solution to a differential equation simply because the equation is satisfied at one or more particular values of the independent variable. The equation must be satisfied at every point in the interval on which the function is claimed to be a solution.    Testing a Solution Involving Higher-Order Derivatives   Determine whether is a solution to the differential equation   Since the second derivative of the dependent variable appears in the differential equation, we must determine both the first and second derivatives of the proposed solution: Substituting into the differential equation gives Thus, is a solution on .  Similarly, we can show that is also a solution to the differential equation. Notice that these two solutions are different functions, but both satisfy the same relationship between the function and its second derivative.     Family of Solutions  differential equation (family of solutions)   A family of solutions to a differential equation is a collection of functions, each of which is a solution to the differential equation.  We will frequently describe such a collection of functions using one or more arbitrary constants. For example, represents a collection of functions obtained by assigning different values to the constants .  If every function in the collection is a solution to the differential equation for the allowed values of the constants, then the collection is a family of solutions.     Exponential Growth   Consider the differential equation where is a fixed constant.  We claim that the family of functions is a family of solutions to the differential equation.  Differentiating, we obtain Since this relationship is satisfied regardless of the value of , every member of the family is a solution to the differential equation.  Notice that the constants and play different roles. The value of is specified by the differential equation, while the value of distinguishes different solutions to that differential equation.  Further, since the constant represents the value of the dependent variable when .   The mathematical roles of the constants and in the family .    In , first vary the value of while keeping fixed. Notice that changing changes the initial value of the solution but does not change the differential equation.  Next, keep fixed and vary the value of . Notice that changing changes the relationship between the function and its derivative.  When is positive, the sign of determines the behavior of the solution:   If is positive, then the function exhibits exponential growth.    If is negative, then the function exhibits exponential decay.    If , then the function is constant.     What happens when ? Notice that the zero function is a solution regardless of the value of .  This differential equation is one of the simplest mathematical models of growth and decay. Although few populations can grow exponentially indefinitely due to constraints in their environments, this equation provides a foundation for constructing more realistic mathematical models.     We must distinguish between a parameter appearing in a differential equation and an arbitrary constant appearing in a family of solutions.  Changing a parameter in a differential equation may change the relationship that its solutions must satisfy. Changing an arbitrary constant in a family of solutions selects a different function satisfying the same relationship.    Determining Parameters in a Proposed Solution   For which values of is the function a solution to the differential equation   Differentiating the proposed solution gives Substituting into the differential equation, we obtain Since for every real value of , we must have Thus, or . Consequently, the functions are both solutions to the differential equation.  Notice that we were able to use an algebraic equation to determine which members of a proposed family of functions satisfy a differential equation.  We will make use of this observation when we develop techniques for solving higher-order differential equations in Module SO.     Intervals of Validity   Consider the differential equation and the proposed solution Differentiating, we obtain Further, Thus, the proposed solution satisfies the differential equation whenever .  However, the function and its derivative are both undefined at . Consequently, we cannot say that is a solution on .   The expression describes solutions to on two separate intervals.    f(x)=-1\/x        I_1=(-\\infty,0)    I_2=(0,\\infty)           As illustrated in , the function has two separate branches. The branch to the left of zero is a solution on the interval , while the branch to the right of zero is a solution on the interval .  Notice that both branches are increasing. This is consistent with the differential equation, since is positive whenever .     When describing a solution to a differential equation, we are often interested not only in the function itself, but also in the interval on which the function is a solution.  An expression may satisfy the algebraic relationship described by a differential equation wherever it is defined, but this does not imply that the expression is a solution on every interval.  Further, the mathematical interval on which a solution is defined may differ from the interval on which the solution is meaningful in the context of an applied problem.    General and Particular Solutions  differential equation (general solution)  differential equation (particular solution)   A general solution to a differential equation on an interval is a description of all solutions to the differential equation on that interval.  A particular solution is an individual solution to the differential equation.  When a general solution is expressed as a family of functions involving arbitrary constants, we can obtain particular solutions by assigning specific values to those constants.      Consider again the differential equation We have already shown that the family is a family of solutions to the differential equation.  In fact, we know from our study of antiderivatives that any two antiderivatives of on an interval must differ by a constant. Thus, every solution to the differential equation on an interval must be of the form Consequently, this family is the general solution to the differential equation.  The functions  and are examples of particular solutions to the differential equation.     Showing that a family of functions consists entirely of solutions to a differential equation does not, by itself, establish that the family is the general solution. To establish that a family is the general solution, we must also establish that every solution to the differential equation on the interval under consideration is represented by that family.     Consider the differential equation We claim that the family is a family of solutions.  Differentiating twice gives Substituting into the differential equation gives Thus, every member of the family is a solution to the differential equation.  However, notice that the function is also a solution to the differential equation, but there is no constant for which for every .  Consequently, although is a family of solutions, it is not the general solution to the differential equation on .     Initial Conditions and Initial Value Problems  initial condition  initial value problem   An initial condition specifies the value of a solution or one of its derivatives at a particular value of the independent variable.  A differential equation together with one or more initial conditions specified at the same value of the independent variable is called an initial value problem (IVP).  A solution to an initial value problem must satisfy both the differential equation and all of the specified initial conditions.      Consider the initial value problem The general solution to the differential equation is given by To determine which member of the family satisfies the initial condition, we substitute into the general solution: Thus, the solution to the initial value problem is    An initial condition selects a member of the family of solutions to .    In , vary the coordinates of the point representing the initial condition .  Since the general solution is given by , the initial condition requires that Consequently, the solution to the initial value problem is given by   Can you identify two different initial conditions which select the same particular solution?  Notice that the differential equation describes a property shared by an entire family of functions. The initial condition provides additional information which allows us to distinguish a particular member of that family.     Initial Conditions and Exponential Growth   Suppose that a population satisfies the differential equation From , we know that functions of the form are solutions to this differential equation.  Suppose that the initial size of the population is 500 individuals. Then our initial condition is Substituting into the family of solutions gives Thus, a solution to the initial value problem is   If the initial population were instead 1000 individuals, then the corresponding solution would be   Although the two populations have different sizes at any given time, they satisfy the same relationship between population size and rate of change. That relationship is described by the differential equation.     Motion of an Object in Free-Fall   Suppose that an object is falling under the influence of gravity. Neglecting air resistance and taking the upward direction to be positive, the acceleration of the object is given by where represents the position of the object and is the positive magnitude of the acceleration due to gravity.  Determine the position function knowing that the initial position of the object is 1000 meters above the ground and its initial velocity is meters per second.  Mathematically, we are interested in solving the initial value problem   You likely would have encountered this kind of problem when learning about antiderivatives. To determine the position function, we first integrate acceleration to determine velocity: Since , we have and hence   Next, we integrate velocity to determine position: Since , we have Consequently, the solution to the initial value problem is   To verify our solution, notice that Further, Thus, our solution satisfies both the differential equation and the two initial conditions.  Although the position function is mathematically defined for every real value of , our model is only physically meaningful for times between the beginning of the observation and the moment at which the object reaches the ground.     In the preceding example, integrating the acceleration function twice gives rise to two arbitrary constants: Notice that Thus, the arbitrary constants correspond to the initial position and initial velocity of the object.  Knowing the acceleration of the object does not uniquely determine its motion. Objects having the same acceleration may begin at different positions or with different velocities.  In many of the problems we will encounter throughout this course, a differential equation involving an th derivative will require appropriate initial conditions to determine a unique solution.  However, specifying initial conditions does not automatically guarantee that a solution exists or that the solution is unique.     Determine which of the following functions are solutions to the differential equation For each proposed solution, justify your conclusion.                             Use your results to propose a family of solutions to the differential equation.      Show that the family of functions is a family of solutions to the differential equation where is a fixed constant.  What is the mathematical role of the constant ? What is the mathematical role of the constant ?      Consider the differential equation Show that the families and are both families of solutions to the differential equation.  Now consider the family Is every member of this family also a solution to the differential equation?      Let  and Show that each of these functions is a solution to the differential equation on the interval .  What about the function   Can you identify another interval on which all four functions are solutions to the differential equation?    In the preceding exercises, we have encountered situations in which adding two solutions to a differential equation results in another solution to the same differential equation. We will now investigate whether this is a property of all differential equations or only certain kinds of differential equations.   Linear Combination of Functions  linear combination (functions)   Let be functions defined on a common interval and let be constants.  A function of the form is called a linear combination of the functions .      Consider the differential equation We can show that the functions are both solutions to the differential equation.  Now consider the linear combination Differentiating twice, we obtain Substituting into the differential equation gives Thus, every linear combination of and is also a solution to the differential equation.  Consequently, by identifying just two solutions to the differential equation, we have been able to construct an entire family of solutions.      Consider instead the differential equation We have already shown that the function is a solution on .  Is the function also a solution?  Differentiating gives However, Since on , we conclude that is not a solution to the differential equation.  Thus, multiplying a solution to a differential equation by a constant does not necessarily result in another solution.      Consider the differential equation The functions are both solutions to the differential equation.  However, their sum is given by Differentiating gives Thus, their sum is not a solution to the differential equation.  Interestingly, their average is given by which is a solution to the differential equation.  Thus, some linear combinations of solutions to this differential equation are themselves solutions, while others are not.    The preceding examples illustrate that the ability to construct new solutions from existing solutions depends on the mathematical structure of the differential equation. There is a particularly important class of differential equations, called linear homogeneous differential equations, for which linear combinations of solutions are guaranteed to be solutions.   Principle of Superposition  principle of superposition   Let be solutions to the same linear homogeneous differential equation on a common interval . Then any linear combination is also a solution to the differential equation on , where are arbitrary constants.     The principle of superposition will be particularly useful when we begin solving higher-order differential equations in Module SO and systems of differential equations in Module SD.  Rather than attempting to determine an entire family of solutions at once, we will frequently determine several individual solutions and then construct a family of solutions by taking linear combinations of those individual solutions.  To understand when we can make use of the principle of superposition, we must first establish what it means for a differential equation to be linear and homogeneous.     Classifying Differential Equations  We have now encountered several different kinds of differential equations. Although all of these equations describe relationships involving functions and their derivatives, the mathematical structures of the equations may be quite different.  As we develop techniques for solving differential equations, we will find that a technique which is appropriate for one differential equation may not be appropriate for another. Consequently, it is useful to develop terminology which allows us to describe the mathematical structure of a differential equation.   Linear\/Nonlinear Differential Equations  differential equations (linear)  differential equations (nonlinear)   A differential equation is linear if it can be written in the form where the coefficients and the function depend only on the independent variable , and is not identically zero.  Otherwise, the differential equation is said to be nonlinear .     When determining whether a differential equation is linear, we are interested in how the dependent variable and its derivatives appear in the equation.  In particular, a linear differential equation cannot contain uncancelled terms involving   Nonlinear powers of the dependent variable or its derivatives, such as or .    Products involving the dependent variable and its derivatives, such as or .    Nonlinear functions of the dependent variable or its derivatives, such as or .     However, the coefficients of the dependent variable and its derivatives may themselves be nonlinear functions of the independent variable.  Thus, the presence of an exponential, trigonometric, or polynomial expression in a differential equation does not necessarily imply that the differential equation is nonlinear.     Consider the differential equation Although the function is not a linear function of , the differential equation is linear because the dependent variable and its derivative appear linearly in the equation.  In the notation of , we have       The differential equation is also linear.  Although several of the coefficients are nonlinear functions of , each coefficient depends only on the independent variable. In particular, Consequently, the differential equation has the form of a linear differential equation.      Consider the differential equations and Although the equations appear similar, they have different mathematical structures.  The first equation is linear because is a function of the independent variable and serves as a coefficient of .  The second equation is nonlinear because the dependent variable appears as the input to the sine function.  Thus, it is important to distinguish between nonlinear functions of the independent variable and nonlinear expressions involving the dependent variable.      The differential equation is nonlinear because it contains a product of the dependent variable and its derivative.  On an interval on which is nonzero, we can rearrange the differential equation to obtain However, this does not make the differential equation linear. The dependent variable still appears nonlinearly in the equation.     A linear differential equation does not necessarily have linear functions as its solutions.  For example, the differential equation is linear, but its nonzero solutions are exponential functions of the form The term linear describes the mathematical structure of the differential equation, not the shape of the graphs of its solutions.    When classifying a differential equation, we may first need to rearrange or simplify the equation.  For example, the equation appears to contain a nonlinear term. However, subtracting from both sides gives which is a linear differential equation.  Consequently, we must consider the mathematical relationship described by the equation rather than simply the appearance of the equation.  We must also be careful that any algebraic operations used to rearrange a differential equation preserve the solutions under consideration. For example, dividing by an expression involving the dependent variable may require us to exclude certain values of that variable.    Order of a Differential Equation  differential equation (order)   The order of a differential equation is the order of the highest derivative of the dependent variable appearing in the equation after simplification.      Consider the differential equation Since the highest derivative appearing in the equation is the first derivative of , the equation is a first-order differential equation.  Similarly, the equation is a second-order differential equation, while the equation is a fourth-order differential equation.  Notice that a differential equation need not contain every derivative up to its highest-order derivative.      Consider the differential equation Although the equation contains powers of the dependent variable and its derivative, the highest derivative appearing in the equation is the first derivative.  Thus, the equation is a first-order, nonlinear differential equation.  In contrast, the differential equation is a second-order, nonlinear differential equation.     The order of a differential equation provides information about the kinds of relationships described by the equation.  For example, a first-order differential equation may describe a relationship between a quantity and its rate of change. A second-order differential equation may additionally describe how the rate of change of that quantity is itself changing.  Recall our example involving the motion of an object. If represents the position of the object, then represents its velocity, while represents its acceleration.  Thus, a second-order differential equation involving position can describe relationships involving the position, velocity, and acceleration of an object.    (Non)Homogeneous Differential Equation  differential equation (homogeneous)  differential equation (nonhomogeneous)  forcing term   Consider a linear differential equation written in the form   If for every in the interval under consideration, then the differential equation is said to be homogeneous .  Otherwise, the differential equation is said to be nonhomogeneous .  The function appearing on the right-hand side of the differential equation is frequently referred to as the forcing term .     Throughout this course, we will use the terms homogeneous and nonhomogeneous in the context of linear differential equations.  There are other uses of the term homogeneous in the study of differential equations, but those uses are distinct from the definition given here.     The differential equation is a third-order, linear, homogeneous differential equation.  However, the differential equation is a third-order, linear, nonhomogeneous differential equation.  Notice that the two differential equations have the same order and the same coefficients. The only difference is the presence of the forcing term in the second differential equation.      Consider the differential equation Although the right-hand side of the differential equation is zero, the equation is not homogeneous.  Rearranging the equation into the form given in , we obtain Thus, the forcing term is given by , and the equation is a first-order, linear, nonhomogeneous differential equation.  Consequently, we cannot determine whether a linear differential equation is homogeneous simply by checking whether one side of the equation is equal to zero.      Consider the differential equation If we think of as the position of an object, then the equation can be written as Thus, the acceleration of the object is determined entirely by its position.  Now consider the differential equation Rearranging gives In this case, the acceleration of the object is determined by both its position and an additional influence which varies with time.  The first equation is linear and homogeneous, while the second is linear and nonhomogeneous.  In Module SO, we will investigate how the presence of a forcing term influences the behavior of solutions to a differential equation.     Classifying a Differential Equation  When classifying a differential equation, we will generally be interested in answering the following questions:   What are the dependent and independent variables?    What is the highest-order derivative of the dependent variable appearing in the equation?    Can the equation be written in the form of a linear differential equation?    If the equation is linear, is the forcing term identically zero?     The answers to these questions allow us to determine the order of the differential equation, whether the differential equation is linear or nonlinear, and, when appropriate, whether the differential equation is homogeneous or nonhomogeneous.     The following table illustrates the classification of several differential equations that we have encountered.   Classification of Differential Equations    Differential Equation  Order  Linearity  Homogeneity     1  Linear  Nonhomogeneous     1  Linear  Homogeneous     1  Nonlinear  Not applicable     2  Linear  Homogeneous     2  Linear  Nonhomogeneous     2  Nonlinear  Not applicable     3  Linear  Homogeneous     4  Nonlinear  Not applicable       Now that we have established what it means for a differential equation to be linear and homogeneous, we can return to the principle of superposition.   Understanding the Principle of Superposition   Suppose that and are both solutions to the linear homogeneous differential equation on a common interval.  Since and are solutions, we know that and   Now consider the linear combination Since and are constants, we have Substituting into the differential equation gives Thus, is also a solution to the differential equation.  Notice that this argument depends on two important properties of the differential equation.   Since the differential equation is linear, we can separate the expression involving the linear combination into expressions involving the individual solutions.    Since the differential equation is homogeneous, each of those expressions is equal to zero.   Consequently, both linearity and homogeneity play important roles in the principle of superposition.     If the differential equation in the preceding example were instead nonhomogeneous, then we would have If and were both solutions to this differential equation, then the same argument would give where .  Thus, since the forcing term is not identically zero, the linear combination would satisfy the original nonhomogeneous differential equation precisely when .  This explains why, in one of our earlier examples, the average of two solutions to the differential equation was also a solution, while the sum of the two solutions was not.  In Module SO, we will further investigate the relationship between solutions to homogeneous and nonhomogeneous linear differential equations.     Determine the order and linearity status of each of the following differential equations. If the differential equation is linear, also determine whether it is homogeneous or nonhomogeneous.                                            For each differential equation, determine whether the principle of superposition guarantees that arbitrary linear combinations of solutions are also solutions.      Construct an example of each of the following kinds of differential equations:   A first-order, linear, homogeneous differential equation.    A first-order, linear, nonhomogeneous differential equation.    A first-order, nonlinear differential equation.    A second-order, linear, homogeneous differential equation with at least one nonconstant coefficient.    A third-order, nonlinear differential equation.     Explain how the mathematical structure of each equation satisfies the given description.     Understanding Differential Equations  Throughout this section, we have primarily been concerned with understanding differential equations and their solutions rather than developing techniques for determining those solutions.  The following ideas will provide a foundation for our subsequent study of differential equations:   A differential equation describes a relationship involving a function and its derivatives.    A solution is a function which satisfies that relationship throughout an interval.    A differential equation may have an entire family of solutions rather than a single solution.    Initial conditions provide additional information about the particular solution being sought.    The mathematical structure of a differential equation influences the mathematical properties of its solutions.      As we begin developing techniques for solving differential equations, we will frequently use the structure of a differential equation to determine which techniques are appropriate.  In the next section, we will begin investigating a technique for determining solutions to certain first-order differential equations. This technique will build upon familiar ideas from differential and integral calculus.   "
 },
 {
   "id": "fo1-2",
@@ -52,7 +52,7 @@ var ptx_lunr_docs = [
   "type": "Definition",
   "number": "1.1.1",
   "title": "(Ordinary\/Partial) Differential Equation.",
-  "body": " (Ordinary\/Partial) Differential Equation  differential equation (ordinary)  differential equation (partial)   A differential equation is an equation which relates a function to its derivatives. There are two kinds of differential equations: ordinary differential equations (ODEs) and partial differential equations (PDEs).  In this course, we will restrict our focus to ordinary differential equations.   "
+  "body": " (Ordinary\/Partial) Differential Equation  differential equation (ordinary)  differential equation (partial)   A differential equation is an equation involving one or more derivatives of an unknown function. The equation may also involve the function itself and its independent variables.  There are two kinds of differential equations that we will distinguish:   An ordinary differential equation (ODE) involves derivatives of an unknown function with respect to a single independent variable.    A partial differential equation (PDE) involves partial derivatives of an unknown function of multiple independent variables.     In this course, we will restrict our focus to ordinary differential equations.   "
 },
 {
   "id": "sec-ode-what-is-3",
@@ -61,151 +61,538 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "1.1.2",
   "title": "",
-  "body": "  An example of an ordinary differential equation is the familiar which asks the question: \"What function y(x) has a derivative equal to 2x?\" The solution to this differential equation is the family of functions where C is an arbitrary constant. We can check that this is a solution by differentiating; , so we have have satisfied the condition stated by the differential equation.   "
+  "body": "  An example of an ordinary differential equation is the familiar This equation asks the question: What functions have a derivative equal to ?  From our study of antiderivatives, we know that the functions satisfying this condition are given by where is an arbitrary constant. We can check that these functions satisfy the differential equation by differentiating: Thus, regardless of the value of , the derivative of is equal to .  Notice that the differential equation does not determine a single function. Rather, it determines an entire family of functions which share a particular mathematical property.   A family of functions satisfying .    In , vary the value of and observe how the graph of the function changes.  Although changing translates the graph vertically, it does not change the derivative of the function. In particular, at any fixed value of , every member of the family has the same slope.   "
 },
 {
   "id": "sec-ode-what-is-4",
   "level": "2",
   "url": "fo1.html#sec-ode-what-is-4",
-  "type": "Example",
-  "number": "1.1.3",
+  "type": "Remark",
+  "number": "1.1.4",
   "title": "",
-  "body": "  Other examples of ordinary differential equations are      "
+  "body": " Although we may not know the function described by a differential equation, the equation itself provides us with information about the function.  For example, the differential equation tells us that any solution must have a negative derivative when is negative, a derivative equal to zero when , and a positive derivative when is positive.  Consequently, even without explicitly determining a solution, we know that any solution defined on an open interval containing zero must decrease to the left of zero and increase to the right of zero. Such a solution must have a local minimum at .  Thus, there is a distinction between knowing an explicit formula for a function and knowing something about the behavior of that function. This distinction will be important throughout our study of differential equations.  "
 },
 {
   "id": "sec-ode-what-is-5",
   "level": "2",
   "url": "fo1.html#sec-ode-what-is-5",
   "type": "Example",
-  "number": "1.1.4",
+  "number": "1.1.5",
   "title": "",
-  "body": "  Below are examples of partial differential equations:  The wave equation:   The heat equation:    "
+  "body": "  Other examples of ordinary differential equations are  and   In each of these equations, the unknown quantity is a function. In the first and third equations, the dependent variable is and the independent variable is . In the second equation, the dependent variable is and the independent variable is .  The letters used to represent the dependent and independent variables do not determine the mathematical roles of those variables. We must identify those roles from the context of the equation.   "
+},
+{
+  "id": "sec-ode-what-is-6",
+  "level": "2",
+  "url": "fo1.html#sec-ode-what-is-6",
+  "type": "Remark",
+  "number": "1.1.6",
+  "title": "",
+  "body": " We will use several different notations for derivatives throughout this course. For example, if is a function of , then and Similarly, we will use to denote the th derivative of with respect to .  When the independent variable represents time, we may also encounter the notation These notations represent the same mathematical operations, but different notations may be more convenient in different contexts.  "
+},
+{
+  "id": "sec-ode-what-is-7",
+  "level": "2",
+  "url": "fo1.html#sec-ode-what-is-7",
+  "type": "Example",
+  "number": "1.1.7",
+  "title": "",
+  "body": "  Below are examples of partial differential equations.  The wave equation:   The heat equation:   In both equations, the unknown function depends on two independent variables. For example, in the heat equation, might represent the temperature at position and time along a thin metal rod.  The partial derivatives appearing in the equation describe how the temperature changes with respect to position and time. The equation establishes a relationship between these different kinds of change.   "
+},
+{
+  "id": "sec-ode-what-is-8",
+  "level": "2",
+  "url": "fo1.html#sec-ode-what-is-8",
+  "type": "Example",
+  "number": "1.1.8",
+  "title": "Describing Change with a Differential Equation.",
+  "body": " Describing Change with a Differential Equation   Suppose that represents the size of a population at time , measured in years. Further, suppose that the population grows at a rate proportional to its current size.  Since represents the rate of change of the population, we can express this relationship mathematically as where is a positive constant of proportionality.  If , for example, then If the population is currently 1000, then the population is increasing at a rate of individuals per year.  If the population is instead 2000, then the population is increasing at a rate of individuals per year.  Notice that the rate of change of the population is not constant. Rather, the rate of change depends on the current size of the population.  The differential equation does not directly tell us the size of the population at any particular time. Instead, it establishes a relationship between the size of the population and the rate at which the population changes.   "
+},
+{
+  "id": "sec-ode-what-is-9",
+  "level": "2",
+  "url": "fo1.html#sec-ode-what-is-9",
+  "type": "Remark",
+  "number": "1.1.9",
+  "title": "",
+  "body": " Many of the differential equations that we encounter throughout this course will arise from relationships between measurable quantities. For example,   The rate of change of a population may depend on the size of the population.    The rate at which an object cools may depend on the difference between the temperature of the object and the temperature of its surroundings.    The acceleration of an object attached to a spring may depend on the position and velocity of the object.   In each of these situations, we can use information about how quantities are related to their rates of change to construct a differential equation.  Once we have constructed a differential equation, we can investigate its solutions to learn about the behavior of the quantities being modeled.  "
 },
 {
   "id": "def-solution-to-de",
   "level": "2",
   "url": "fo1.html#def-solution-to-de",
   "type": "Definition",
-  "number": "1.1.5",
+  "number": "1.1.10",
   "title": "Solution to a Differential Equation.",
-  "body": " Solution to a Differential Equation  differential equation (solution to)   A solution to a differential equation is a function which satisfies the rules imposed by the equation.   "
+  "body": " Solution to a Differential Equation  differential equation (solution to)   A solution to a differential equation on an interval is a function which has the required derivatives and satisfies the differential equation at every point in .  In particular, if a differential equation is given by then a function is a solution on an interval if for every , with all expressions in the equation defined.   "
 },
 {
-  "id": "sec-ode-solutions-to-3",
+  "id": "sec-ode-solutions-to-4",
   "level": "2",
-  "url": "fo1.html#sec-ode-solutions-to-3",
-  "type": "Example",
-  "number": "1.1.6",
+  "url": "fo1.html#sec-ode-solutions-to-4",
+  "type": "Remark",
+  "number": "1.1.11",
   "title": "",
-  "body": "  The family of functions are solutions to the differential equation because    "
+  "body": " There is an important distinction between determining a solution to a differential equation and determining whether a given function is a solution to a differential equation.  To determine a solution, we must construct a function which satisfies the conditions imposed by the equation. To test a solution, however, we are already given a function and simply need to determine whether that function satisfies the equation.  Throughout this course, we will develop several techniques for determining solutions to differential equations. Regardless of the technique used to obtain a solution, however, we can always return to the definition of a solution to verify our result.  "
+},
+{
+  "id": "sec-ode-solutions-to-6",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-6",
+  "type": "Example",
+  "number": "1.1.12",
+  "title": "",
+  "body": "  Determine whether the functions are solutions to the differential equation   For the first function, we have Substituting into the differential equation gives Since this equation is satisfied for every , we conclude that is a solution.  For the second function, we have Substituting into the differential equation gives This equation is not satisfied for any real value of . Thus, is not a solution to the differential equation.   "
+},
+{
+  "id": "sec-ode-solutions-to-7",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-7",
+  "type": "Example",
+  "number": "1.1.13",
+  "title": "",
+  "body": "  Consider the differential equation Determine whether is a solution.  Differentiating the proposed solution gives Substituting into the differential equation gives This equation is satisfied when and when . However, it is not satisfied throughout any interval of positive length.  Consequently, is not a solution to the differential equation on any interval of positive length.   "
+},
+{
+  "id": "sec-ode-solutions-to-8",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-8",
+  "type": "Note",
+  "number": "1.1.14",
+  "title": "",
+  "body": " A function is not necessarily a solution to a differential equation simply because the equation is satisfied at one or more particular values of the independent variable. The equation must be satisfied at every point in the interval on which the function is claimed to be a solution.  "
+},
+{
+  "id": "sec-ode-solutions-to-9",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-9",
+  "type": "Example",
+  "number": "1.1.15",
+  "title": "Testing a Solution Involving Higher-Order Derivatives.",
+  "body": " Testing a Solution Involving Higher-Order Derivatives   Determine whether is a solution to the differential equation   Since the second derivative of the dependent variable appears in the differential equation, we must determine both the first and second derivatives of the proposed solution: Substituting into the differential equation gives Thus, is a solution on .  Similarly, we can show that is also a solution to the differential equation. Notice that these two solutions are different functions, but both satisfy the same relationship between the function and its second derivative.   "
+},
+{
+  "id": "def-family-of-solutions",
+  "level": "2",
+  "url": "fo1.html#def-family-of-solutions",
+  "type": "Definition",
+  "number": "1.1.16",
+  "title": "Family of Solutions.",
+  "body": " Family of Solutions  differential equation (family of solutions)   A family of solutions to a differential equation is a collection of functions, each of which is a solution to the differential equation.  We will frequently describe such a collection of functions using one or more arbitrary constants. For example, represents a collection of functions obtained by assigning different values to the constants .  If every function in the collection is a solution to the differential equation for the allowed values of the constants, then the collection is a family of solutions.   "
 },
 {
   "id": "exponential-growth-intro",
   "level": "2",
   "url": "fo1.html#exponential-growth-intro",
   "type": "Example",
-  "number": "1.1.7",
+  "number": "1.1.17",
   "title": "Exponential Growth.",
-  "body": " Exponential Growth   The family is a solution to the differential equation for some constant because and . Setting , we have .  This differential equation models exponential growth . In reality, few things grow exponentially due to constraints in the environment. Despite its lack of realism, we can use the exponential growth equation to help build other, more useful models.   "
+  "body": " Exponential Growth   Consider the differential equation where is a fixed constant.  We claim that the family of functions is a family of solutions to the differential equation.  Differentiating, we obtain Since this relationship is satisfied regardless of the value of , every member of the family is a solution to the differential equation.  Notice that the constants and play different roles. The value of is specified by the differential equation, while the value of distinguishes different solutions to that differential equation.  Further, since the constant represents the value of the dependent variable when .   The mathematical roles of the constants and in the family .    In , first vary the value of while keeping fixed. Notice that changing changes the initial value of the solution but does not change the differential equation.  Next, keep fixed and vary the value of . Notice that changing changes the relationship between the function and its derivative.  When is positive, the sign of determines the behavior of the solution:   If is positive, then the function exhibits exponential growth.    If is negative, then the function exhibits exponential decay.    If , then the function is constant.     What happens when ? Notice that the zero function is a solution regardless of the value of .  This differential equation is one of the simplest mathematical models of growth and decay. Although few populations can grow exponentially indefinitely due to constraints in their environments, this equation provides a foundation for constructing more realistic mathematical models.   "
 },
 {
-  "id": "sec-ode-solutions-to-5",
+  "id": "sec-ode-solutions-to-12",
   "level": "2",
-  "url": "fo1.html#sec-ode-solutions-to-5",
+  "url": "fo1.html#sec-ode-solutions-to-12",
+  "type": "Remark",
+  "number": "1.1.19",
+  "title": "",
+  "body": " We must distinguish between a parameter appearing in a differential equation and an arbitrary constant appearing in a family of solutions.  Changing a parameter in a differential equation may change the relationship that its solutions must satisfy. Changing an arbitrary constant in a family of solutions selects a different function satisfying the same relationship.  "
+},
+{
+  "id": "sec-ode-solutions-to-13",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-13",
   "type": "Example",
-  "number": "1.1.8",
-  "title": "",
-  "body": "  The acceleration of an object in free-fall is given by where is the gravitational constant. Find its position function, knowing that m and m\/s.  You likely would have encountered this kind of problem when learning integration\/antiderivatives; the solution requires integrating acceleration to find velocity and then using velocity to find position. First, we have Since , we have and . Next, we integrate again to find position: Since , we have and .   "
+  "number": "1.1.20",
+  "title": "Determining Parameters in a Proposed Solution.",
+  "body": " Determining Parameters in a Proposed Solution   For which values of is the function a solution to the differential equation   Differentiating the proposed solution gives Substituting into the differential equation, we obtain Since for every real value of , we must have Thus, or . Consequently, the functions are both solutions to the differential equation.  Notice that we were able to use an algebraic equation to determine which members of a proposed family of functions satisfy a differential equation.  We will make use of this observation when we develop techniques for solving higher-order differential equations in Module SO.   "
 },
 {
-  "id": "sec-ode-solutions-to-6",
+  "id": "sec-ode-solutions-to-14",
   "level": "2",
-  "url": "fo1.html#sec-ode-solutions-to-6",
-  "type": "Checkpoint",
-  "number": "1.1.9",
-  "title": "",
-  "body": "  Show that the family is is a solution to the differential equation    "
+  "url": "fo1.html#sec-ode-solutions-to-14",
+  "type": "Example",
+  "number": "1.1.21",
+  "title": "Intervals of Validity.",
+  "body": " Intervals of Validity   Consider the differential equation and the proposed solution Differentiating, we obtain Further, Thus, the proposed solution satisfies the differential equation whenever .  However, the function and its derivative are both undefined at . Consequently, we cannot say that is a solution on .   The expression describes solutions to on two separate intervals.    f(x)=-1\/x        I_1=(-\\infty,0)    I_2=(0,\\infty)           As illustrated in , the function has two separate branches. The branch to the left of zero is a solution on the interval , while the branch to the right of zero is a solution on the interval .  Notice that both branches are increasing. This is consistent with the differential equation, since is positive whenever .   "
 },
 {
-  "id": "sec-ode-solutions-to-7",
+  "id": "sec-ode-solutions-to-15",
   "level": "2",
-  "url": "fo1.html#sec-ode-solutions-to-7",
-  "type": "Checkpoint",
-  "number": "1.1.10",
+  "url": "fo1.html#sec-ode-solutions-to-15",
+  "type": "Remark",
+  "number": "1.1.23",
   "title": "",
-  "body": "  For the differential equation Show that the families and are both solutions to the ODE. Is a solution as well?   "
+  "body": " When describing a solution to a differential equation, we are often interested not only in the function itself, but also in the interval on which the function is a solution.  An expression may satisfy the algebraic relationship described by a differential equation wherever it is defined, but this does not imply that the expression is a solution on every interval.  Further, the mathematical interval on which a solution is defined may differ from the interval on which the solution is meaningful in the context of an applied problem.  "
 },
 {
-  "id": "sec-ode-solutions-to-8",
+  "id": "def-general-particular-solution",
   "level": "2",
-  "url": "fo1.html#sec-ode-solutions-to-8",
-  "type": "Checkpoint",
-  "number": "1.1.11",
+  "url": "fo1.html#def-general-particular-solution",
+  "type": "Definition",
+  "number": "1.1.24",
+  "title": "General and Particular Solutions.",
+  "body": " General and Particular Solutions  differential equation (general solution)  differential equation (particular solution)   A general solution to a differential equation on an interval is a description of all solutions to the differential equation on that interval.  A particular solution is an individual solution to the differential equation.  When a general solution is expressed as a family of functions involving arbitrary constants, we can obtain particular solutions by assigning specific values to those constants.   "
+},
+{
+  "id": "sec-ode-solutions-to-17",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-17",
+  "type": "Example",
+  "number": "1.1.25",
   "title": "",
-  "body": "  Let , , and . Show that each of these functions is a solution to the differential equation What about ?   "
+  "body": "  Consider again the differential equation We have already shown that the family is a family of solutions to the differential equation.  In fact, we know from our study of antiderivatives that any two antiderivatives of on an interval must differ by a constant. Thus, every solution to the differential equation on an interval must be of the form Consequently, this family is the general solution to the differential equation.  The functions  and are examples of particular solutions to the differential equation.   "
+},
+{
+  "id": "sec-ode-solutions-to-18",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-18",
+  "type": "Note",
+  "number": "1.1.26",
+  "title": "",
+  "body": " Showing that a family of functions consists entirely of solutions to a differential equation does not, by itself, establish that the family is the general solution. To establish that a family is the general solution, we must also establish that every solution to the differential equation on the interval under consideration is represented by that family.  "
+},
+{
+  "id": "sec-ode-solutions-to-19",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-19",
+  "type": "Example",
+  "number": "1.1.27",
+  "title": "",
+  "body": "  Consider the differential equation We claim that the family is a family of solutions.  Differentiating twice gives Substituting into the differential equation gives Thus, every member of the family is a solution to the differential equation.  However, notice that the function is also a solution to the differential equation, but there is no constant for which for every .  Consequently, although is a family of solutions, it is not the general solution to the differential equation on .   "
+},
+{
+  "id": "def-initial-value-problem",
+  "level": "2",
+  "url": "fo1.html#def-initial-value-problem",
+  "type": "Definition",
+  "number": "1.1.28",
+  "title": "Initial Conditions and Initial Value Problems.",
+  "body": " Initial Conditions and Initial Value Problems  initial condition  initial value problem   An initial condition specifies the value of a solution or one of its derivatives at a particular value of the independent variable.  A differential equation together with one or more initial conditions specified at the same value of the independent variable is called an initial value problem (IVP).  A solution to an initial value problem must satisfy both the differential equation and all of the specified initial conditions.   "
+},
+{
+  "id": "sec-ode-solutions-to-21",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-21",
+  "type": "Example",
+  "number": "1.1.29",
+  "title": "",
+  "body": "  Consider the initial value problem The general solution to the differential equation is given by To determine which member of the family satisfies the initial condition, we substitute into the general solution: Thus, the solution to the initial value problem is    An initial condition selects a member of the family of solutions to .    In , vary the coordinates of the point representing the initial condition .  Since the general solution is given by , the initial condition requires that Consequently, the solution to the initial value problem is given by   Can you identify two different initial conditions which select the same particular solution?  Notice that the differential equation describes a property shared by an entire family of functions. The initial condition provides additional information which allows us to distinguish a particular member of that family.   "
+},
+{
+  "id": "sec-ode-solutions-to-22",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-22",
+  "type": "Example",
+  "number": "1.1.31",
+  "title": "Initial Conditions and Exponential Growth.",
+  "body": " Initial Conditions and Exponential Growth   Suppose that a population satisfies the differential equation From , we know that functions of the form are solutions to this differential equation.  Suppose that the initial size of the population is 500 individuals. Then our initial condition is Substituting into the family of solutions gives Thus, a solution to the initial value problem is   If the initial population were instead 1000 individuals, then the corresponding solution would be   Although the two populations have different sizes at any given time, they satisfy the same relationship between population size and rate of change. That relationship is described by the differential equation.   "
+},
+{
+  "id": "sec-ode-solutions-to-23",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-23",
+  "type": "Example",
+  "number": "1.1.32",
+  "title": "Motion of an Object in Free-Fall.",
+  "body": " Motion of an Object in Free-Fall   Suppose that an object is falling under the influence of gravity. Neglecting air resistance and taking the upward direction to be positive, the acceleration of the object is given by where represents the position of the object and is the positive magnitude of the acceleration due to gravity.  Determine the position function knowing that the initial position of the object is 1000 meters above the ground and its initial velocity is meters per second.  Mathematically, we are interested in solving the initial value problem   You likely would have encountered this kind of problem when learning about antiderivatives. To determine the position function, we first integrate acceleration to determine velocity: Since , we have and hence   Next, we integrate velocity to determine position: Since , we have Consequently, the solution to the initial value problem is   To verify our solution, notice that Further, Thus, our solution satisfies both the differential equation and the two initial conditions.  Although the position function is mathematically defined for every real value of , our model is only physically meaningful for times between the beginning of the observation and the moment at which the object reaches the ground.   "
+},
+{
+  "id": "sec-ode-solutions-to-24",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-24",
+  "type": "Remark",
+  "number": "1.1.33",
+  "title": "",
+  "body": " In the preceding example, integrating the acceleration function twice gives rise to two arbitrary constants: Notice that Thus, the arbitrary constants correspond to the initial position and initial velocity of the object.  Knowing the acceleration of the object does not uniquely determine its motion. Objects having the same acceleration may begin at different positions or with different velocities.  In many of the problems we will encounter throughout this course, a differential equation involving an th derivative will require appropriate initial conditions to determine a unique solution.  However, specifying initial conditions does not automatically guarantee that a solution exists or that the solution is unique.  "
+},
+{
+  "id": "sec-ode-solutions-to-25",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-25",
+  "type": "Checkpoint",
+  "number": "1.1.34",
+  "title": "",
+  "body": "  Determine which of the following functions are solutions to the differential equation For each proposed solution, justify your conclusion.                             Use your results to propose a family of solutions to the differential equation.   "
+},
+{
+  "id": "sec-ode-solutions-to-26",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-26",
+  "type": "Checkpoint",
+  "number": "1.1.35",
+  "title": "",
+  "body": "  Show that the family of functions is a family of solutions to the differential equation where is a fixed constant.  What is the mathematical role of the constant ? What is the mathematical role of the constant ?   "
+},
+{
+  "id": "sec-ode-solutions-to-27",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-27",
+  "type": "Checkpoint",
+  "number": "1.1.36",
+  "title": "",
+  "body": "  Consider the differential equation Show that the families and are both families of solutions to the differential equation.  Now consider the family Is every member of this family also a solution to the differential equation?   "
+},
+{
+  "id": "sec-ode-solutions-to-28",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-28",
+  "type": "Checkpoint",
+  "number": "1.1.37",
+  "title": "",
+  "body": "  Let  and Show that each of these functions is a solution to the differential equation on the interval .  What about the function   Can you identify another interval on which all four functions are solutions to the differential equation?   "
+},
+{
+  "id": "def-linear-combination-functions",
+  "level": "2",
+  "url": "fo1.html#def-linear-combination-functions",
+  "type": "Definition",
+  "number": "1.1.38",
+  "title": "Linear Combination of Functions.",
+  "body": " Linear Combination of Functions  linear combination (functions)   Let be functions defined on a common interval and let be constants.  A function of the form is called a linear combination of the functions .   "
+},
+{
+  "id": "sec-ode-solutions-to-31",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-31",
+  "type": "Example",
+  "number": "1.1.39",
+  "title": "",
+  "body": "  Consider the differential equation We can show that the functions are both solutions to the differential equation.  Now consider the linear combination Differentiating twice, we obtain Substituting into the differential equation gives Thus, every linear combination of and is also a solution to the differential equation.  Consequently, by identifying just two solutions to the differential equation, we have been able to construct an entire family of solutions.   "
+},
+{
+  "id": "sec-ode-solutions-to-32",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-32",
+  "type": "Example",
+  "number": "1.1.40",
+  "title": "",
+  "body": "  Consider instead the differential equation We have already shown that the function is a solution on .  Is the function also a solution?  Differentiating gives However, Since on , we conclude that is not a solution to the differential equation.  Thus, multiplying a solution to a differential equation by a constant does not necessarily result in another solution.   "
+},
+{
+  "id": "sec-ode-solutions-to-33",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-33",
+  "type": "Example",
+  "number": "1.1.41",
+  "title": "",
+  "body": "  Consider the differential equation The functions are both solutions to the differential equation.  However, their sum is given by Differentiating gives Thus, their sum is not a solution to the differential equation.  Interestingly, their average is given by which is a solution to the differential equation.  Thus, some linear combinations of solutions to this differential equation are themselves solutions, while others are not.   "
 },
 {
   "id": "thm-linear-combinations-odes-solution",
   "level": "2",
   "url": "fo1.html#thm-linear-combinations-odes-solution",
   "type": "Theorem",
-  "number": "1.1.12",
+  "number": "1.1.42",
   "title": "Principle of Superposition.",
-  "body": " Principle of Superposition  principle of superposition   Linear combinations of solutions to a differential equation are also solutions to the same differential equation.   "
+  "body": " Principle of Superposition  principle of superposition   Let be solutions to the same linear homogeneous differential equation on a common interval . Then any linear combination is also a solution to the differential equation on , where are arbitrary constants.   "
+},
+{
+  "id": "sec-ode-solutions-to-36",
+  "level": "2",
+  "url": "fo1.html#sec-ode-solutions-to-36",
+  "type": "Remark",
+  "number": "1.1.43",
+  "title": "",
+  "body": " The principle of superposition will be particularly useful when we begin solving higher-order differential equations in Module SO and systems of differential equations in Module SD.  Rather than attempting to determine an entire family of solutions at once, we will frequently determine several individual solutions and then construct a family of solutions by taking linear combinations of those individual solutions.  To understand when we can make use of the principle of superposition, we must first establish what it means for a differential equation to be linear and homogeneous.  "
 },
 {
   "id": "def-linear-nonlinear-odes",
   "level": "2",
   "url": "fo1.html#def-linear-nonlinear-odes",
   "type": "Definition",
-  "number": "1.1.13",
+  "number": "1.1.44",
   "title": "Linear\/Nonlinear Differential Equations.",
-  "body": " Linear\/Nonlinear Differential Equations  differential equations (linear)  differential equations (nonlinear)   A differential equation is linear if it can be written in the form where the coefficients and depend only on the independent variable . Otherwise, the differential equation is nonlinear .   "
-},
-{
-  "id": "def-order-ode",
-  "level": "2",
-  "url": "fo1.html#def-order-ode",
-  "type": "Definition",
-  "number": "1.1.14",
-  "title": "Order of a Differential Equation.",
-  "body": " Order of a Differential Equation  differential equation (order)   The order of a differential equation is the order of the highest derivative in the equation.   "
-},
-{
-  "id": "def-homogeneous-nonhomogeneous-ode",
-  "level": "2",
-  "url": "fo1.html#def-homogeneous-nonhomogeneous-ode",
-  "type": "Definition",
-  "number": "1.1.15",
-  "title": "(Non)Homogeneous Differential Equation.",
-  "body": " (Non)Homogeneous Differential Equation  differential equation (homogeneous)  differential equation (nonhomogeneous)   A differential equation is homogeneous if all terms depend on the dependent variable, i.e. if no term is a function of the independent variable alone. Otherwise the equation is nonhomogeneous .   "
+  "body": " Linear\/Nonlinear Differential Equations  differential equations (linear)  differential equations (nonlinear)   A differential equation is linear if it can be written in the form where the coefficients and the function depend only on the independent variable , and is not identically zero.  Otherwise, the differential equation is said to be nonlinear .   "
 },
 {
   "id": "sec-ode-classifying-5",
   "level": "2",
   "url": "fo1.html#sec-ode-classifying-5",
-  "type": "Note",
-  "number": "1.1.16",
+  "type": "Remark",
+  "number": "1.1.45",
   "title": "",
-  "body": " A homogeneous, linear ODE can always be put into the form   "
+  "body": " When determining whether a differential equation is linear, we are interested in how the dependent variable and its derivatives appear in the equation.  In particular, a linear differential equation cannot contain uncancelled terms involving   Nonlinear powers of the dependent variable or its derivatives, such as or .    Products involving the dependent variable and its derivatives, such as or .    Nonlinear functions of the dependent variable or its derivatives, such as or .     However, the coefficients of the dependent variable and its derivatives may themselves be nonlinear functions of the independent variable.  Thus, the presence of an exponential, trigonometric, or polynomial expression in a differential equation does not necessarily imply that the differential equation is nonlinear.  "
 },
 {
   "id": "sec-ode-classifying-6",
   "level": "2",
   "url": "fo1.html#sec-ode-classifying-6",
   "type": "Example",
-  "number": "1.1.17",
+  "number": "1.1.46",
   "title": "",
-  "body": "  The equation has order 3, is linear, and homogeneous. However, is nonhomogeneous.   "
+  "body": "  Consider the differential equation Although the function is not a linear function of , the differential equation is linear because the dependent variable and its derivative appear linearly in the equation.  In the notation of , we have    "
 },
 {
   "id": "sec-ode-classifying-7",
   "level": "2",
   "url": "fo1.html#sec-ode-classifying-7",
-  "type": "Checkpoint",
-  "number": "1.1.18",
+  "type": "Example",
+  "number": "1.1.47",
   "title": "",
-  "body": "  Determine the order, linearity status, and homogeneity status of the following ODEs:                    "
+  "body": "  The differential equation is also linear.  Although several of the coefficients are nonlinear functions of , each coefficient depends only on the independent variable. In particular, Consequently, the differential equation has the form of a linear differential equation.   "
+},
+{
+  "id": "sec-ode-classifying-8",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-8",
+  "type": "Example",
+  "number": "1.1.48",
+  "title": "",
+  "body": "  Consider the differential equations and Although the equations appear similar, they have different mathematical structures.  The first equation is linear because is a function of the independent variable and serves as a coefficient of .  The second equation is nonlinear because the dependent variable appears as the input to the sine function.  Thus, it is important to distinguish between nonlinear functions of the independent variable and nonlinear expressions involving the dependent variable.   "
+},
+{
+  "id": "sec-ode-classifying-9",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-9",
+  "type": "Example",
+  "number": "1.1.49",
+  "title": "",
+  "body": "  The differential equation is nonlinear because it contains a product of the dependent variable and its derivative.  On an interval on which is nonzero, we can rearrange the differential equation to obtain However, this does not make the differential equation linear. The dependent variable still appears nonlinearly in the equation.   "
+},
+{
+  "id": "sec-ode-classifying-10",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-10",
+  "type": "Note",
+  "number": "1.1.50",
+  "title": "",
+  "body": " A linear differential equation does not necessarily have linear functions as its solutions.  For example, the differential equation is linear, but its nonzero solutions are exponential functions of the form The term linear describes the mathematical structure of the differential equation, not the shape of the graphs of its solutions.  "
+},
+{
+  "id": "sec-ode-classifying-11",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-11",
+  "type": "Remark",
+  "number": "1.1.51",
+  "title": "",
+  "body": " When classifying a differential equation, we may first need to rearrange or simplify the equation.  For example, the equation appears to contain a nonlinear term. However, subtracting from both sides gives which is a linear differential equation.  Consequently, we must consider the mathematical relationship described by the equation rather than simply the appearance of the equation.  We must also be careful that any algebraic operations used to rearrange a differential equation preserve the solutions under consideration. For example, dividing by an expression involving the dependent variable may require us to exclude certain values of that variable.  "
+},
+{
+  "id": "def-order-ode",
+  "level": "2",
+  "url": "fo1.html#def-order-ode",
+  "type": "Definition",
+  "number": "1.1.52",
+  "title": "Order of a Differential Equation.",
+  "body": " Order of a Differential Equation  differential equation (order)   The order of a differential equation is the order of the highest derivative of the dependent variable appearing in the equation after simplification.   "
+},
+{
+  "id": "sec-ode-classifying-13",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-13",
+  "type": "Example",
+  "number": "1.1.53",
+  "title": "",
+  "body": "  Consider the differential equation Since the highest derivative appearing in the equation is the first derivative of , the equation is a first-order differential equation.  Similarly, the equation is a second-order differential equation, while the equation is a fourth-order differential equation.  Notice that a differential equation need not contain every derivative up to its highest-order derivative.   "
+},
+{
+  "id": "sec-ode-classifying-14",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-14",
+  "type": "Example",
+  "number": "1.1.54",
+  "title": "",
+  "body": "  Consider the differential equation Although the equation contains powers of the dependent variable and its derivative, the highest derivative appearing in the equation is the first derivative.  Thus, the equation is a first-order, nonlinear differential equation.  In contrast, the differential equation is a second-order, nonlinear differential equation.   "
+},
+{
+  "id": "sec-ode-classifying-15",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-15",
+  "type": "Remark",
+  "number": "1.1.55",
+  "title": "",
+  "body": " The order of a differential equation provides information about the kinds of relationships described by the equation.  For example, a first-order differential equation may describe a relationship between a quantity and its rate of change. A second-order differential equation may additionally describe how the rate of change of that quantity is itself changing.  Recall our example involving the motion of an object. If represents the position of the object, then represents its velocity, while represents its acceleration.  Thus, a second-order differential equation involving position can describe relationships involving the position, velocity, and acceleration of an object.  "
+},
+{
+  "id": "def-homogeneous-nonhomogeneous-ode",
+  "level": "2",
+  "url": "fo1.html#def-homogeneous-nonhomogeneous-ode",
+  "type": "Definition",
+  "number": "1.1.56",
+  "title": "(Non)Homogeneous Differential Equation.",
+  "body": " (Non)Homogeneous Differential Equation  differential equation (homogeneous)  differential equation (nonhomogeneous)  forcing term   Consider a linear differential equation written in the form   If for every in the interval under consideration, then the differential equation is said to be homogeneous .  Otherwise, the differential equation is said to be nonhomogeneous .  The function appearing on the right-hand side of the differential equation is frequently referred to as the forcing term .   "
+},
+{
+  "id": "sec-ode-classifying-17",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-17",
+  "type": "Note",
+  "number": "1.1.57",
+  "title": "",
+  "body": " Throughout this course, we will use the terms homogeneous and nonhomogeneous in the context of linear differential equations.  There are other uses of the term homogeneous in the study of differential equations, but those uses are distinct from the definition given here.  "
+},
+{
+  "id": "sec-ode-classifying-18",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-18",
+  "type": "Example",
+  "number": "1.1.58",
+  "title": "",
+  "body": "  The differential equation is a third-order, linear, homogeneous differential equation.  However, the differential equation is a third-order, linear, nonhomogeneous differential equation.  Notice that the two differential equations have the same order and the same coefficients. The only difference is the presence of the forcing term in the second differential equation.   "
+},
+{
+  "id": "sec-ode-classifying-19",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-19",
+  "type": "Example",
+  "number": "1.1.59",
+  "title": "",
+  "body": "  Consider the differential equation Although the right-hand side of the differential equation is zero, the equation is not homogeneous.  Rearranging the equation into the form given in , we obtain Thus, the forcing term is given by , and the equation is a first-order, linear, nonhomogeneous differential equation.  Consequently, we cannot determine whether a linear differential equation is homogeneous simply by checking whether one side of the equation is equal to zero.   "
+},
+{
+  "id": "sec-ode-classifying-20",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-20",
+  "type": "Example",
+  "number": "1.1.60",
+  "title": "",
+  "body": "  Consider the differential equation If we think of as the position of an object, then the equation can be written as Thus, the acceleration of the object is determined entirely by its position.  Now consider the differential equation Rearranging gives In this case, the acceleration of the object is determined by both its position and an additional influence which varies with time.  The first equation is linear and homogeneous, while the second is linear and nonhomogeneous.  In Module SO, we will investigate how the presence of a forcing term influences the behavior of solutions to a differential equation.   "
+},
+{
+  "id": "sec-ode-classifying-22",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-22",
+  "type": "Example",
+  "number": "1.1.61",
+  "title": "",
+  "body": "  The following table illustrates the classification of several differential equations that we have encountered.   Classification of Differential Equations    Differential Equation  Order  Linearity  Homogeneity     1  Linear  Nonhomogeneous     1  Linear  Homogeneous     1  Nonlinear  Not applicable     2  Linear  Homogeneous     2  Linear  Nonhomogeneous     2  Nonlinear  Not applicable     3  Linear  Homogeneous     4  Nonlinear  Not applicable      "
+},
+{
+  "id": "sec-ode-classifying-24",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-24",
+  "type": "Example",
+  "number": "1.1.63",
+  "title": "Understanding the Principle of Superposition.",
+  "body": " Understanding the Principle of Superposition   Suppose that and are both solutions to the linear homogeneous differential equation on a common interval.  Since and are solutions, we know that and   Now consider the linear combination Since and are constants, we have Substituting into the differential equation gives Thus, is also a solution to the differential equation.  Notice that this argument depends on two important properties of the differential equation.   Since the differential equation is linear, we can separate the expression involving the linear combination into expressions involving the individual solutions.    Since the differential equation is homogeneous, each of those expressions is equal to zero.   Consequently, both linearity and homogeneity play important roles in the principle of superposition.   "
+},
+{
+  "id": "sec-ode-classifying-25",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-25",
+  "type": "Remark",
+  "number": "1.1.64",
+  "title": "",
+  "body": " If the differential equation in the preceding example were instead nonhomogeneous, then we would have If and were both solutions to this differential equation, then the same argument would give where .  Thus, since the forcing term is not identically zero, the linear combination would satisfy the original nonhomogeneous differential equation precisely when .  This explains why, in one of our earlier examples, the average of two solutions to the differential equation was also a solution, while the sum of the two solutions was not.  In Module SO, we will further investigate the relationship between solutions to homogeneous and nonhomogeneous linear differential equations.  "
+},
+{
+  "id": "sec-ode-classifying-26",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-26",
+  "type": "Checkpoint",
+  "number": "1.1.65",
+  "title": "",
+  "body": "  Determine the order and linearity status of each of the following differential equations. If the differential equation is linear, also determine whether it is homogeneous or nonhomogeneous.                                            For each differential equation, determine whether the principle of superposition guarantees that arbitrary linear combinations of solutions are also solutions.   "
+},
+{
+  "id": "sec-ode-classifying-27",
+  "level": "2",
+  "url": "fo1.html#sec-ode-classifying-27",
+  "type": "Checkpoint",
+  "number": "1.1.66",
+  "title": "",
+  "body": "  Construct an example of each of the following kinds of differential equations:   A first-order, linear, homogeneous differential equation.    A first-order, linear, nonhomogeneous differential equation.    A first-order, nonlinear differential equation.    A second-order, linear, homogeneous differential equation with at least one nonconstant coefficient.    A third-order, nonlinear differential equation.     Explain how the mathematical structure of each equation satisfies the given description.   "
 },
 {
   "id": "fo2",
@@ -214,7 +601,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "1.2",
   "title": "FO2: Separation of Variables",
-  "body": " FO2: Separation of Variables     I can determine when to use separation of variables to solve a first-order differential equation and appropriately apply the technique to find a solution.      Separation of Variables   Separable Differential Equation  separable differential equation  differential equation (separable)   A differential equation is said to be separable if it can be written in the form   Alternately, one can write a separable equation as where .      The equation is separable because we can write it as To solve it, we integrate both sides:       For the following ODEs, determine if it is separable. If it is, find the general solution. If it isn't, explain why.         with                    Applications of Separation of Variables   Exponential Growth\/Decay   Exponential growth, introduced in , is derived from a separable equation. We assume that growth of a population (bacteria, rabbits, etc.) is proportional to its population at time . Because growth describes a rate of change, we have Separation of variables shows that or If , we say that the population is experiencing growth; if , the population experiences decay.      The mean half-life of a prescription drug is 12.5 hours. Find the constant of proportionality for the drug.     Logistic Growth\/Decay   Exponential growth is not realistic for most population situations. Environmental constraints such as access to food, shelter, etc. will naturally limit the rate of population growth.  Let's make the assumption that the rate of change of population is positive until a certain value is reached; call that number . After the population reaches , the growth rate becomes negative (note: not the population , its growth rate). Based on these assumptions, we modify the exponential growth equation by multiplying by a function : What does look like? When is smaller than , we want to be close to 1; when , we want . After some experimentation, we might settle on . In particular, this tells us that when , there is zero population growth, which makes sense based on our assumptions.  Now we have which is a separable equation. You should check (this requires partial fraction decomposition, some log rules, and algebra) that the solution is given by here is called the carrying capacity of the population\/system.     Newton's Law of Cooling   Consider an object taken from a hotter environment and placed in a cooler one. We might assume that it cools in a way that is proportional the difference of its temperature and the temperature of the cooler environment. This results in the following differential equation: where is the temperature of the object, is a proportionality constant, and is the ambient temperature. This is a separable equation and results in the solution       Starbucks' tea is poured from a machine which dispenses water at approximately . You really don't want to drink basically boiling water, so you wait until it cools down to about . How long should you wait to drink the tea if the ambient temperature is ?     "
+  "body": " FO2: Separation of Variables     I can determine when to use separation of variables to solve a first-order differential equation and appropriately apply the technique to find a solution.      In the preceding section, we established what it means for a function to be a solution to a differential equation. Although we developed a process for testing proposed solutions, we have not yet developed a systematic process for determining those solutions.  Consider again the differential equation From our study of integral calculus, we know that we can recover the function by determining an antiderivative of . Consequently,   However, many of the differential equations that we will encounter describe relationships in which the rate of change of a quantity depends on the quantity itself.  For example, consider the differential equation Unlike our previous differential equation, the expression on the right-hand side involves both the independent variable and the unknown function.  We cannot immediately determine an antiderivative of with respect to because we do not yet know how depends on .  Can we rearrange the differential equation in a way that allows us to make use of the integration techniques that we already know?  In this section, we will develop a technique called separation of variables which allows us to do precisely that for certain first-order differential equations.    Separation of Variables   Separable Differential Equation  separable differential equation  differential equation (separable)   A first-order differential equation is said to be separable if it can be written in the form where is a function of the independent variable and is a function of the dependent variable.  Wherever , we can equivalently write the differential equation in the form or, using differential notation,      Notice that the definition of a separable differential equation describes a particular mathematical relationship between the independent and dependent variables.  In particular, the derivative of the dependent variable must be expressible as a product of a function of the independent variable and a function of the dependent variable.  This multiplicative structure is what allows us to rearrange the equation so that expressions involving the dependent variable appear on one side of the equation and expressions involving the independent variable appear on the other.    Recognizing Separable Differential Equations   Consider the differential equation This differential equation is separable because we can identify the functions   Similarly, the differential equation is separable because we can write   In both equations, the expression describing the derivative can be written as a product of two functions, each depending on only one of the two variables.      Consider the differential equation Although the right-hand side of the differential equation is initially written as a sum, we can factor the expression to obtain Consequently, the differential equation is separable.  Notice that determining whether a differential equation is separable may require some algebraic manipulation of the equation.      Consider instead the differential equation Unlike the preceding examples, the expression cannot be written as a product of a function of and a function of on an open rectangle.  To understand why, suppose that Setting gives while setting gives Wherever these expressions are nonzero, dividing the second equation by the first gives   The expression on the right-hand side is constant with respect to , while the expression on the left-hand side varies with . Consequently, these expressions cannot be equal throughout an interval.  The same argument can be made using any two distinct values of . Thus, the differential equation is not separable.     Recall that in the preceding section we classified differential equations as linear or nonlinear. Separability provides another way of describing the mathematical structure of a differential equation.  Consider the following examples.   Linearity and Separability    Differential Equation  Linear?  Separable?     Yes  Yes     Yes  No     No  Yes     No  No     Notice that linearity and separability are distinct properties. A differential equation may have both properties, one of the properties, or neither of the properties.  As we develop additional techniques for solving differential equations, we will find that different techniques depend on different mathematical properties of the equations.     The differential equation is separable because we can write In this case, and .  Similarly, the differential equation is separable because we can write   Thus, a differential equation need not explicitly contain both variables in the expression describing its derivative in order to be separable.    Now that we have established what it means for a differential equation to be separable, we turn our attention to determining solutions to these equations.   Motivating Separation of Variables   Consider the differential equation Suppose for the moment that we are interested in solutions which are nonzero throughout an interval.  Dividing both sides of the differential equation by gives Recall from our study of differential calculus that This follows from the chain rule.  Consequently, our differential equation can be written as We can now make use of antiderivatives: Exponentiating both sides gives   Since is continuous and nonzero throughout the interval, it must be either positive throughout the interval or negative throughout the interval. Thus, Defining , we obtain the family   However, recall that we initially assumed that was nonzero. We must return to the original differential equation to determine whether the zero function is also a solution.  If , then Thus, the zero function is also a solution. We can incorporate this solution into our family by allowing .  Consequently, the general solution is      There are two important ideas illustrated by the preceding example.   We were able to use the chain rule to recognize an expression involving the unknown function and its derivative as the derivative of a composite function.    Dividing by an expression involving the dependent variable required us to exclude certain possible solutions during the process of integration. We subsequently needed to determine whether those excluded functions were solutions to the original differential equation.     Both ideas will be important when we solve other separable differential equations.    Why Separation of Variables Works  Suppose that we have a separable differential equation of the form On an interval where , we can write   Let be an antiderivative of . That is, By the chain rule, Consequently, the differential equation can be written as   Integrating with respect to gives where is an antiderivative of .  Using differential notation, we can express this same process more compactly as   Thus, separation of variables is fundamentally an application of the chain rule and the relationship between differentiation and integration.    When integrating both sides of a differential equation, we could initially introduce an arbitrary constant on each side: Rearranging gives Since the difference of two arbitrary constants is itself an arbitrary constant, we can write Consequently, it is sufficient to introduce a single arbitrary constant when integrating both sides of the equation.     Solve the differential equation First, notice that is a constant solution to the differential equation.  For nonzero solutions, we can separate the variables and integrate: Exponentiating both sides gives Absorbing the sign and the positive constant into a new arbitrary constant gives Allowing incorporates the constant solution that we identified before dividing by .  We can verify the resulting family by differentiating: Thus, every member of the family satisfies the original differential equation.     Solving an Initial Value Problem   Solve the initial value problem Since the initial condition is specified at , we will work on an interval contained in .  Dividing by and factoring gives Thus, the differential equation is separable.  The zero function is a solution to the differential equation, but it does not satisfy the initial condition.  Separating the variables and integrating gives Exponentiating and absorbing constants gives   We now make use of the initial condition: Consequently, the solution on is   Although this expression is defined for all real values of , our process involved dividing by . We must return to the original differential equation if we wish to determine whether the solution extends through .  In this particular example, direct substitution shows that the resulting function satisfies the original equation on all of .     Implicit and Explicit Solutions  differential equation (implicit solution)  differential equation (explicit solution)   An explicit solution to a differential equation expresses the dependent variable directly as a function of the independent variable.  An implicit solution describes a relationship between the dependent and independent variables which implicitly determines a solution function on an appropriate interval.     Implicit Solutions   Solve the differential equation Separating the variables and integrating gives   Although we have obtained a relationship between and , it is not particularly convenient to solve this equation explicitly for .  However, notice that the function is strictly increasing because Further, its range is all of . Consequently, for each value of and , the implicit relationship determines exactly one value of .  We can verify that this relationship defines a solution by differentiating implicitly with respect to : Thus, the implicit relationship describes a family of solutions to the original differential equation.      Suppose that we additionally require the solution to the preceding differential equation to satisfy the initial condition .  Substituting the initial condition into our implicit solution gives Consequently, the solution to the initial value problem is implicitly described by   Notice that we were able to make use of the initial condition without first solving explicitly for the dependent variable.     It is not always possible or convenient to express the solutions to a differential equation explicitly.  Obtaining an implicit relationship which determines a solution is a legitimate way of solving a differential equation.  However, we must be careful to identify which portions of an implicit relationship actually define differentiable functions satisfying the original differential equation.    Constant Solutions   Consider the differential equation Before dividing by an expression involving , we should determine when that expression is equal to zero.  Solving gives and .  Notice that the constant functions both satisfy the differential equation. In each case, the derivative of the function and the expression on the right-hand side are both equal to zero.  For solutions which avoid these values, we can separate the variables: Using partial fraction decomposition, we obtain Consequently,   Exponentiating and absorbing the sign into an arbitrary constant gives Solving for , we obtain   Notice that allowing in this expression recovers the constant solution .  However, there is no value of for which the resulting expression is identically zero. Consequently, the solutions are described by on intervals where the denominator is nonzero, together with the additional constant solution      In the preceding example, dividing by initially excluded two constant solutions.  Although one of those solutions could subsequently be incorporated into our resulting family, the other could not.  Consequently, we cannot assume that every solution excluded during separation of variables will automatically be recovered by assigning a particular value to an arbitrary constant.  In FO5, we will investigate the mathematical significance of constant solutions and their relationships to the behavior of other solutions.    Intervals of Validity   Consider the differential equation First, notice that is a constant solution.  For nonzero solutions, separation of variables gives Solving for and redefining the arbitrary constant gives   Notice that the resulting expression is undefined when . Consequently, for any particular value of , the expression describes solutions on the intervals    Changing the arbitrary constant changes the intervals of validity of solutions to .    In , vary the arbitrary constant . Notice that changing changes the location of the vertical asymptote.  Unlike the families of exponential functions that we previously encountered, different members of this family have different maximal intervals of validity.     Initial Conditions and Intervals of Validity   Solve the initial value problem From the preceding example, the nonzero solutions are given by Substituting the initial condition gives Consequently,   The resulting expression is undefined when . Consequently, the maximal intervals on which this expression describes solutions are   However, the initial condition is specified at . Thus, the maximal interval of validity for the solution to the initial value problem is   Notice that as approaches from the left, the solution increases without bound.  This behavior is sometimes referred to as finite-time blow-up . Although the differential equation is defined for every real value of , the particular solution cannot be extended beyond a finite value of the independent variable.     More generally, consider the initial value problem If , substituting the initial condition into the family of solutions gives Consequently, This expression also incorporates the zero solution when .  The maximal interval of validity depends on the initial condition:   If , the maximal interval is .    If , the maximal interval is .    If , the solution is defined on all of .     Thus, the initial condition influences not only the particular solution but also the interval on which that solution exists.    Solving a Separable Differential Equation  To solve a separable differential equation:   Rearrange the differential equation into the form , if possible.    Determine the values of for which and identify any corresponding constant solutions.    For solutions avoiding these values, separate the variables:     Integrate both sides of the equation to obtain an implicit relationship between the dependent and independent variables.    When possible and appropriate, solve explicitly for the dependent variable.    Account for any constant solutions excluded during separation of variables.    If an initial condition is provided, use it to determine the appropriate particular solution.    Determine an appropriate interval of validity and verify the solution when necessary.        For each of the following differential equations, determine whether the equation is separable. Justify your conclusions.                            For each separable differential equation, identify the functions and .  Although the fourth equation is not separable according to our definition, can you use techniques from integral calculus to determine its general solution?      Solve each of the following differential equations using separation of variables. Be sure to account for any constant solutions.                         Solve each of the following initial value problems. Determine the maximal interval of validity of each solution.    ,      ,      ,      ,      ,          Applications of Separation of Variables  We have now developed a technique for determining solutions to separable differential equations. We turn our attention to several situations in which these equations arise naturally.  In each of the following examples, we will begin by considering a relationship between a quantity and its rate of change. We will then express that relationship as a differential equation and use separation of variables to determine its solutions.  Our goal is not simply to obtain a formula. Rather, we are interested in understanding how the assumptions used to construct a differential equation influence the behavior of its solutions.   Exponential Growth\/Decay   Recall the exponential growth model introduced in .  Suppose that the rate of change of a population is proportional to its current size. If represents the population at time , then this relationship can be expressed as where is a constant of proportionality.  When , we can equivalently write this relationship as The expression on the left-hand side represents the rate of change of the population relative to its current size. It is often referred to as the per-capita growth rate .  Thus, the assumption underlying exponential growth is that the per-capita growth rate remains constant.  Separating the variables and integrating gives Consequently, The constant solution is incorporated by allowing .  If the initial population is given by , then Thus, the solution to the initial value problem is   For a positive initial population, the sign of determines the behavior of the solution:   If , the population increases.    If , the population decreases.    If , the population remains constant.        The constant in the exponential growth model has units of reciprocal time.  For example, if population is measured in individuals and time is measured in years, then has units of individuals per year. Since the units of are inverse years.  This is also consistent with the solution , since the exponent must be dimensionless.    Determining a Proportionality Constant   Suppose that a population initially consists of 200 individuals. After five years, the population consists of 300 individuals. Assuming that the population exhibits exponential growth, determine a function describing the population at time .  Our mathematical model is Consequently, We can use the additional information to determine the constant of proportionality: Thus,   Using properties of exponential functions, we can equivalently write This form of the solution makes it particularly clear that the population is multiplied by a factor of every five years.     Doubling Time and Half-Life   Suppose that a positive quantity exhibits exponential growth according to Let represent the amount of time required for the quantity to double.  Then Thus, the doubling time depends only on the constant of proportionality and not on the initial quantity.  Similarly, if a positive quantity exhibits exponential decay according to then the half-life satisfies   Notice that both doubling time and half-life describe the time required for a quantity to change by a particular multiplicative factor.      Suppose that the amount of a prescription drug in the body is modeled by exponential decay and has a half-life of 12.5 hours.  Determine the constant of proportionality in the differential equation   What proportion of the initial amount remains after 25 hours? After 37.5 hours?     Logistic Growth\/Decay   Although exponential growth provides a useful mathematical model for certain populations, it is not realistic for most populations over long periods of time.  Environmental constraints such as access to food, water, shelter, and other resources influence the ability of a population to continue growing.  Recall that the exponential growth model assumes that That is, the per-capita growth rate is independent of the size of the population.  We will modify this assumption by allowing the per-capita growth rate to depend on the current size of the population: Equivalently,   Suppose that there is a population size which the environment can sustain over long periods of time. We would like our function to have the following properties:   When is small relative to , should be close to one.    When , should be positive.    When , should be zero.    When , should be negative.     One of the simplest functions satisfying these properties is Consequently, our modified mathematical model is where .     Logistic Differential Equation  logistic differential equation  carrying capacity   A differential equation of the form where and , is called a logistic differential equation .  In the context of population modeling, the constant is called the carrying capacity of the environment.     Before solving the logistic differential equation, we can use the equation itself to obtain information about the behavior of its solutions.  Consider the sign of for different nonnegative values of .   Population Size and Rate of Change    Population Size  Sign of  Population Behavior     Zero  Constant solution     Positive  Increasing     Zero  Constant solution     Negative  Decreasing     Thus, the logistic differential equation describes a population which increases when its size is positive and below carrying capacity and decreases when its size is above carrying capacity.  Further, both and are constant solutions to the differential equation.    Solving the Logistic Differential Equation   Consider the logistic differential equation We have already identified the constant solutions and .  For solutions avoiding these values, we can separate the variables:   Using partial fraction decomposition, we obtain Consequently,   Exponentiating both sides and absorbing the sign into a nonzero constant gives Taking reciprocals and redefining the arbitrary constant gives Solving for , we obtain   Allowing incorporates the constant solution . However, the constant solution must be included separately.  Thus, the solutions are described by on intervals where the denominator is nonzero, together with the additional constant solution .     Initial Conditions and Logistic Growth   Suppose that the initial population is given by , where .  Substituting the initial condition into the family of solutions gives Consequently, Multiplying the numerator and denominator by gives the equivalent expression   Notice that this second expression also incorporates the constant solution when .   Solutions to the logistic differential equation for different initial populations and growth parameters.    In , vary the initial population while keeping the growth parameter fixed.  Notice that when the initial population is positive and below carrying capacity, the population increases toward carrying capacity. When the initial population is above carrying capacity, the population decreases toward carrying capacity.  When the initial population is exactly zero or exactly equal to carrying capacity, the population remains constant.  Now keep the initial population fixed and vary the growth parameter. What changes about the behavior of the population? What remains the same?     We can use our explicit solution to understand the long-term behavior of a population satisfying the logistic differential equation.  Since , we know that Consequently, for , Thus, every positive initial population approaches carrying capacity as time increases.  However, the population remains identically zero when the initial population is zero.  In FO5, we will develop techniques for determining this kind of long-term behavior directly from a differential equation, without first determining an explicit solution.    Comparing Exponential and Logistic Growth   Suppose that a population initially consists of 100 individuals. Consider the exponential model and the logistic model   The exponential model gives the solution The logistic model gives the solution   The following table compares the populations predicted by the two models.   Comparison of Population Models    Time  Exponential Model  Logistic Model    0  100  100    5  272  232    10  739  451    15  2009  691    20  5460  858     Initially, the two models exhibit somewhat similar behavior because the population is small relative to carrying capacity.  As the population increases, however, the environmental constraints incorporated into the logistic model become increasingly significant.  Consequently, although the two differential equations describe similar relationships for small populations, their solutions exhibit substantially different long-term behaviors.     Maximum Population Growth Rate   Consider again the logistic differential equation At what population size is the rate of population growth greatest?  Notice that the rate of change of the population can itself be considered a function of the population: This is a quadratic function with a negative leading coefficient.  Differentiating with respect to gives Setting this derivative equal to zero gives Further, Consequently, the rate of population growth is greatest when the population is equal to half of carrying capacity.  The maximum growth rate is   This result illustrates an important distinction between population size and population growth rate. The population is not growing most rapidly when it is largest.     Newton's Law of Cooling   Suppose that an object is placed in an environment having a constant ambient temperature.  If the object is warmer than its surroundings, we expect its temperature to decrease. If the object is cooler than its surroundings, we expect its temperature to increase.  Further, we might expect the temperature of the object to change more rapidly when there is a greater difference between the temperature of the object and the ambient temperature.  Let represent the temperature of the object at time , and let represent the constant ambient temperature.  We can express these assumptions mathematically by writing where is a constant of proportionality.  Notice that the differential equation exhibits the behavior we would expect:   If , then and the object cools.    If , then and the object warms.    If , then .        Newton's Law of Cooling  Newton's law of cooling    Newton's law of cooling states that the rate of change of the temperature of an object is proportional to the difference between the ambient temperature and the temperature of the object.  Mathematically, where and is the ambient temperature.     Solving Newton's Law of Cooling   Assuming that the ambient temperature is constant, the differential equation is separable.  First, notice that is a constant solution.  For solutions satisfying , separating the variables and integrating gives Exponentiating and absorbing the sign into an arbitrary constant gives Solving for and redefining the arbitrary constant gives   Notice that allowing incorporates the constant solution .  If the initial temperature is given by , then Consequently, the solution to the initial value problem is    Solutions to Newton's law of cooling for different initial temperatures and proportionality constants.    In , vary the initial temperature of the object while keeping the proportionality constant fixed.  Notice that objects initially warmer than the environment cool, while objects initially cooler than the environment warm.  In either case, the temperature of the object approaches the ambient temperature.  Now vary the constant of proportionality while keeping the initial temperature fixed. Notice that this changes how rapidly the temperature approaches the ambient temperature, but it does not change the limiting temperature.     There is an important relationship between Newton's law of cooling and the exponential decay model.  Let represent the signed difference between the temperature of the object and the ambient temperature: Since is constant, Consequently, Thus, the temperature difference satisfies an exponential decay equation.  Solving this differential equation gives Since , we obtain Rearranging gives which is precisely the solution that we obtained using separation of variables.  Consequently, Newton's law of cooling does not describe exponential decay of the temperature itself. Rather, it describes exponential decay of the difference between the temperature of the object and the ambient temperature.    Determining a Cooling Constant   Suppose that an object initially has a temperature of and is placed in an environment having an ambient temperature of .  After ten minutes, the temperature of the object is . Assuming that the object satisfies Newton's law of cooling, determine a function describing its temperature at time .  Our mathematical model is Consequently,   We use the additional temperature measurement to determine the constant of proportionality: Thus,   We can equivalently write the solution as Notice that the difference between the temperature of the object and the ambient temperature is halved every ten minutes.     Interpreting a Cooling Model   How long will it take the object in the preceding example to reach a temperature of ?  We are interested in determining the value of for which . Consequently, Thus, the object reaches a temperature of after approximately 28.1 minutes.  According to this mathematical model, how long will it take the object to reach a temperature of exactly ?  Notice that for every finite value of . Consequently, the temperature approaches the ambient temperature but never reaches it exactly in finite time according to this model.  This illustrates a distinction between the behavior predicted by a mathematical model and the precision with which we can observe a physical quantity.      Suppose that a cup of tea is initially at a temperature of and is placed in a room having an ambient temperature of .  After five minutes, the temperature of the tea is . Assume that the tea satisfies Newton's law of cooling.   Construct a differential equation describing the temperature of the tea.    Determine the constant of proportionality.    Determine a function describing the temperature of the tea at time .    How long will it take the tea to reach a temperature of ?    According to the model, will the temperature of the tea ever be less than the ambient temperature? Explain.        Notice that in the exponential growth, logistic growth, and Newton's law of cooling models, the rate of change of the dependent variable depends only on the value of the dependent variable.  Each of these equations has the form Such differential equations are necessarily separable because we can write   Differential equations having this particular structure will be the focus of our investigations in FO5.    Comparing Mathematical Models  The three mathematical models developed in this section illustrate how different assumptions about rates of change lead to different differential equations and different solution behaviors.   Comparison of Separable Models    Model  Differential Equation  Constant Solutions    Exponential   if    Logistic        Newton's Cooling       Although separation of variables provides a common technique for solving these differential equations, the mathematical meanings of the equations are different.  Understanding the relationship described by a differential equation is just as important as being able to determine its solutions.     Consider the following differential equations: Suppose that the initial condition for each differential equation is .  Before solving the differential equations:   Determine the initial rate of change of each solution.    Identify all constant solutions to each differential equation.    Predict the long-term behavior of each solution.     Now use separation of variables to determine the solution to each initial value problem.  Compare the resulting solutions with your predictions. Explain how the mathematical structure of each differential equation accounts for the behavior of its solution.     Understanding Separation of Variables  Throughout this section, we have developed separation of variables as a technique for recovering a function from information about its rate of change.  The following ideas are particularly important:   Separation of variables depends on the multiplicative structure of a differential equation.    The technique is justified by the chain rule and the relationship between differentiation and integration.    Dividing by expressions involving the dependent variable may exclude solutions.    Solutions may be described implicitly or explicitly.    Initial conditions can influence both the particular solution and its interval of validity.    Different relationships between quantities and their rates of change lead to different solution behaviors.      Separation of variables provides a powerful technique for solving certain first-order differential equations. However, recall that not every first-order differential equation is separable.  In the next section, we will investigate a different approach to solving differential equations. Rather than rearranging a differential equation to make use of familiar antiderivatives, we will transform the differential equation into an algebraic equation.   "
 },
 {
   "id": "fo2-2",
@@ -226,76 +613,436 @@ var ptx_lunr_docs = [
   "body": "   I can determine when to use separation of variables to solve a first-order differential equation and appropriately apply the technique to find a solution.    "
 },
 {
+  "id": "fo2-3-7",
+  "level": "2",
+  "url": "fo2.html#fo2-3-7",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "separation of variables "
+},
+{
   "id": "def-separable-ode",
   "level": "2",
   "url": "fo2.html#def-separable-ode",
   "type": "Definition",
   "number": "1.2.1",
   "title": "Separable Differential Equation.",
-  "body": " Separable Differential Equation  separable differential equation  differential equation (separable)   A differential equation is said to be separable if it can be written in the form   Alternately, one can write a separable equation as where .   "
+  "body": " Separable Differential Equation  separable differential equation  differential equation (separable)   A first-order differential equation is said to be separable if it can be written in the form where is a function of the independent variable and is a function of the dependent variable.  Wherever , we can equivalently write the differential equation in the form or, using differential notation,    "
 },
 {
   "id": "sec-separation-of-variables-intro-3",
   "level": "2",
   "url": "fo2.html#sec-separation-of-variables-intro-3",
-  "type": "Example",
+  "type": "Remark",
   "number": "1.2.2",
   "title": "",
-  "body": "  The equation is separable because we can write it as To solve it, we integrate both sides:    "
+  "body": " Notice that the definition of a separable differential equation describes a particular mathematical relationship between the independent and dependent variables.  In particular, the derivative of the dependent variable must be expressible as a product of a function of the independent variable and a function of the dependent variable.  This multiplicative structure is what allows us to rearrange the equation so that expressions involving the dependent variable appear on one side of the equation and expressions involving the independent variable appear on the other.  "
 },
 {
   "id": "sec-separation-of-variables-intro-4",
   "level": "2",
   "url": "fo2.html#sec-separation-of-variables-intro-4",
-  "type": "Checkpoint",
+  "type": "Example",
   "number": "1.2.3",
+  "title": "Recognizing Separable Differential Equations.",
+  "body": " Recognizing Separable Differential Equations   Consider the differential equation This differential equation is separable because we can identify the functions   Similarly, the differential equation is separable because we can write   In both equations, the expression describing the derivative can be written as a product of two functions, each depending on only one of the two variables.   "
+},
+{
+  "id": "sec-separation-of-variables-intro-5",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-5",
+  "type": "Example",
+  "number": "1.2.4",
   "title": "",
-  "body": "  For the following ODEs, determine if it is separable. If it is, find the general solution. If it isn't, explain why.         with                 "
+  "body": "  Consider the differential equation Although the right-hand side of the differential equation is initially written as a sum, we can factor the expression to obtain Consequently, the differential equation is separable.  Notice that determining whether a differential equation is separable may require some algebraic manipulation of the equation.   "
+},
+{
+  "id": "sec-separation-of-variables-intro-6",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-6",
+  "type": "Example",
+  "number": "1.2.5",
+  "title": "",
+  "body": "  Consider instead the differential equation Unlike the preceding examples, the expression cannot be written as a product of a function of and a function of on an open rectangle.  To understand why, suppose that Setting gives while setting gives Wherever these expressions are nonzero, dividing the second equation by the first gives   The expression on the right-hand side is constant with respect to , while the expression on the left-hand side varies with . Consequently, these expressions cannot be equal throughout an interval.  The same argument can be made using any two distinct values of . Thus, the differential equation is not separable.   "
+},
+{
+  "id": "sec-separation-of-variables-intro-7",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-7",
+  "type": "Remark",
+  "number": "1.2.6",
+  "title": "",
+  "body": " Recall that in the preceding section we classified differential equations as linear or nonlinear. Separability provides another way of describing the mathematical structure of a differential equation.  Consider the following examples.   Linearity and Separability    Differential Equation  Linear?  Separable?     Yes  Yes     Yes  No     No  Yes     No  No     Notice that linearity and separability are distinct properties. A differential equation may have both properties, one of the properties, or neither of the properties.  As we develop additional techniques for solving differential equations, we will find that different techniques depend on different mathematical properties of the equations.  "
+},
+{
+  "id": "sec-separation-of-variables-intro-8",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-8",
+  "type": "Example",
+  "number": "1.2.8",
+  "title": "",
+  "body": "  The differential equation is separable because we can write In this case, and .  Similarly, the differential equation is separable because we can write   Thus, a differential equation need not explicitly contain both variables in the expression describing its derivative in order to be separable.   "
+},
+{
+  "id": "sec-separation-of-variables-intro-10",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-10",
+  "type": "Example",
+  "number": "1.2.9",
+  "title": "Motivating Separation of Variables.",
+  "body": " Motivating Separation of Variables   Consider the differential equation Suppose for the moment that we are interested in solutions which are nonzero throughout an interval.  Dividing both sides of the differential equation by gives Recall from our study of differential calculus that This follows from the chain rule.  Consequently, our differential equation can be written as We can now make use of antiderivatives: Exponentiating both sides gives   Since is continuous and nonzero throughout the interval, it must be either positive throughout the interval or negative throughout the interval. Thus, Defining , we obtain the family   However, recall that we initially assumed that was nonzero. We must return to the original differential equation to determine whether the zero function is also a solution.  If , then Thus, the zero function is also a solution. We can incorporate this solution into our family by allowing .  Consequently, the general solution is    "
+},
+{
+  "id": "sec-separation-of-variables-intro-11",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-11",
+  "type": "Remark",
+  "number": "1.2.10",
+  "title": "",
+  "body": " There are two important ideas illustrated by the preceding example.   We were able to use the chain rule to recognize an expression involving the unknown function and its derivative as the derivative of a composite function.    Dividing by an expression involving the dependent variable required us to exclude certain possible solutions during the process of integration. We subsequently needed to determine whether those excluded functions were solutions to the original differential equation.     Both ideas will be important when we solve other separable differential equations.  "
+},
+{
+  "id": "sec-separation-of-variables-intro-13",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-13",
+  "type": "Remark",
+  "number": "1.2.11",
+  "title": "",
+  "body": " When integrating both sides of a differential equation, we could initially introduce an arbitrary constant on each side: Rearranging gives Since the difference of two arbitrary constants is itself an arbitrary constant, we can write Consequently, it is sufficient to introduce a single arbitrary constant when integrating both sides of the equation.  "
+},
+{
+  "id": "sec-separation-of-variables-intro-14",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-14",
+  "type": "Example",
+  "number": "1.2.12",
+  "title": "",
+  "body": "  Solve the differential equation First, notice that is a constant solution to the differential equation.  For nonzero solutions, we can separate the variables and integrate: Exponentiating both sides gives Absorbing the sign and the positive constant into a new arbitrary constant gives Allowing incorporates the constant solution that we identified before dividing by .  We can verify the resulting family by differentiating: Thus, every member of the family satisfies the original differential equation.   "
+},
+{
+  "id": "sec-separation-of-variables-intro-15",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-15",
+  "type": "Example",
+  "number": "1.2.13",
+  "title": "Solving an Initial Value Problem.",
+  "body": " Solving an Initial Value Problem   Solve the initial value problem Since the initial condition is specified at , we will work on an interval contained in .  Dividing by and factoring gives Thus, the differential equation is separable.  The zero function is a solution to the differential equation, but it does not satisfy the initial condition.  Separating the variables and integrating gives Exponentiating and absorbing constants gives   We now make use of the initial condition: Consequently, the solution on is   Although this expression is defined for all real values of , our process involved dividing by . We must return to the original differential equation if we wish to determine whether the solution extends through .  In this particular example, direct substitution shows that the resulting function satisfies the original equation on all of .   "
+},
+{
+  "id": "def-implicit-explicit-solution",
+  "level": "2",
+  "url": "fo2.html#def-implicit-explicit-solution",
+  "type": "Definition",
+  "number": "1.2.14",
+  "title": "Implicit and Explicit Solutions.",
+  "body": " Implicit and Explicit Solutions  differential equation (implicit solution)  differential equation (explicit solution)   An explicit solution to a differential equation expresses the dependent variable directly as a function of the independent variable.  An implicit solution describes a relationship between the dependent and independent variables which implicitly determines a solution function on an appropriate interval.   "
+},
+{
+  "id": "sec-separation-of-variables-intro-17",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-17",
+  "type": "Example",
+  "number": "1.2.15",
+  "title": "Implicit Solutions.",
+  "body": " Implicit Solutions   Solve the differential equation Separating the variables and integrating gives   Although we have obtained a relationship between and , it is not particularly convenient to solve this equation explicitly for .  However, notice that the function is strictly increasing because Further, its range is all of . Consequently, for each value of and , the implicit relationship determines exactly one value of .  We can verify that this relationship defines a solution by differentiating implicitly with respect to : Thus, the implicit relationship describes a family of solutions to the original differential equation.   "
+},
+{
+  "id": "sec-separation-of-variables-intro-18",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-18",
+  "type": "Example",
+  "number": "1.2.16",
+  "title": "",
+  "body": "  Suppose that we additionally require the solution to the preceding differential equation to satisfy the initial condition .  Substituting the initial condition into our implicit solution gives Consequently, the solution to the initial value problem is implicitly described by   Notice that we were able to make use of the initial condition without first solving explicitly for the dependent variable.   "
+},
+{
+  "id": "sec-separation-of-variables-intro-19",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-19",
+  "type": "Note",
+  "number": "1.2.17",
+  "title": "",
+  "body": " It is not always possible or convenient to express the solutions to a differential equation explicitly.  Obtaining an implicit relationship which determines a solution is a legitimate way of solving a differential equation.  However, we must be careful to identify which portions of an implicit relationship actually define differentiable functions satisfying the original differential equation.  "
+},
+{
+  "id": "sec-separation-of-variables-intro-20",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-20",
+  "type": "Example",
+  "number": "1.2.18",
+  "title": "Constant Solutions.",
+  "body": " Constant Solutions   Consider the differential equation Before dividing by an expression involving , we should determine when that expression is equal to zero.  Solving gives and .  Notice that the constant functions both satisfy the differential equation. In each case, the derivative of the function and the expression on the right-hand side are both equal to zero.  For solutions which avoid these values, we can separate the variables: Using partial fraction decomposition, we obtain Consequently,   Exponentiating and absorbing the sign into an arbitrary constant gives Solving for , we obtain   Notice that allowing in this expression recovers the constant solution .  However, there is no value of for which the resulting expression is identically zero. Consequently, the solutions are described by on intervals where the denominator is nonzero, together with the additional constant solution    "
+},
+{
+  "id": "sec-separation-of-variables-intro-21",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-21",
+  "type": "Remark",
+  "number": "1.2.19",
+  "title": "",
+  "body": " In the preceding example, dividing by initially excluded two constant solutions.  Although one of those solutions could subsequently be incorporated into our resulting family, the other could not.  Consequently, we cannot assume that every solution excluded during separation of variables will automatically be recovered by assigning a particular value to an arbitrary constant.  In FO5, we will investigate the mathematical significance of constant solutions and their relationships to the behavior of other solutions.  "
+},
+{
+  "id": "sec-separation-of-variables-intro-22",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-22",
+  "type": "Example",
+  "number": "1.2.20",
+  "title": "Intervals of Validity.",
+  "body": " Intervals of Validity   Consider the differential equation First, notice that is a constant solution.  For nonzero solutions, separation of variables gives Solving for and redefining the arbitrary constant gives   Notice that the resulting expression is undefined when . Consequently, for any particular value of , the expression describes solutions on the intervals    Changing the arbitrary constant changes the intervals of validity of solutions to .    In , vary the arbitrary constant . Notice that changing changes the location of the vertical asymptote.  Unlike the families of exponential functions that we previously encountered, different members of this family have different maximal intervals of validity.   "
+},
+{
+  "id": "sec-separation-of-variables-intro-23",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-23",
+  "type": "Example",
+  "number": "1.2.22",
+  "title": "Initial Conditions and Intervals of Validity.",
+  "body": " Initial Conditions and Intervals of Validity   Solve the initial value problem From the preceding example, the nonzero solutions are given by Substituting the initial condition gives Consequently,   The resulting expression is undefined when . Consequently, the maximal intervals on which this expression describes solutions are   However, the initial condition is specified at . Thus, the maximal interval of validity for the solution to the initial value problem is   Notice that as approaches from the left, the solution increases without bound.  This behavior is sometimes referred to as finite-time blow-up . Although the differential equation is defined for every real value of , the particular solution cannot be extended beyond a finite value of the independent variable.   "
+},
+{
+  "id": "sec-separation-of-variables-intro-24",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-24",
+  "type": "Remark",
+  "number": "1.2.23",
+  "title": "",
+  "body": " More generally, consider the initial value problem If , substituting the initial condition into the family of solutions gives Consequently, This expression also incorporates the zero solution when .  The maximal interval of validity depends on the initial condition:   If , the maximal interval is .    If , the maximal interval is .    If , the solution is defined on all of .     Thus, the initial condition influences not only the particular solution but also the interval on which that solution exists.  "
+},
+{
+  "id": "sec-separation-of-variables-intro-26",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-26",
+  "type": "Checkpoint",
+  "number": "1.2.24",
+  "title": "",
+  "body": "  For each of the following differential equations, determine whether the equation is separable. Justify your conclusions.                            For each separable differential equation, identify the functions and .  Although the fourth equation is not separable according to our definition, can you use techniques from integral calculus to determine its general solution?   "
+},
+{
+  "id": "sec-separation-of-variables-intro-27",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-27",
+  "type": "Checkpoint",
+  "number": "1.2.25",
+  "title": "",
+  "body": "  Solve each of the following differential equations using separation of variables. Be sure to account for any constant solutions.                      "
+},
+{
+  "id": "sec-separation-of-variables-intro-28",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-intro-28",
+  "type": "Checkpoint",
+  "number": "1.2.26",
+  "title": "",
+  "body": "  Solve each of the following initial value problems. Determine the maximal interval of validity of each solution.    ,      ,      ,      ,      ,       "
 },
 {
   "id": "exponential-growth-proof",
   "level": "2",
   "url": "fo2.html#exponential-growth-proof",
   "type": "Example",
-  "number": "1.2.4",
+  "number": "1.2.27",
   "title": "Exponential Growth\/Decay.",
-  "body": " Exponential Growth\/Decay   Exponential growth, introduced in , is derived from a separable equation. We assume that growth of a population (bacteria, rabbits, etc.) is proportional to its population at time . Because growth describes a rate of change, we have Separation of variables shows that or If , we say that the population is experiencing growth; if , the population experiences decay.   "
+  "body": " Exponential Growth\/Decay   Recall the exponential growth model introduced in .  Suppose that the rate of change of a population is proportional to its current size. If represents the population at time , then this relationship can be expressed as where is a constant of proportionality.  When , we can equivalently write this relationship as The expression on the left-hand side represents the rate of change of the population relative to its current size. It is often referred to as the per-capita growth rate .  Thus, the assumption underlying exponential growth is that the per-capita growth rate remains constant.  Separating the variables and integrating gives Consequently, The constant solution is incorporated by allowing .  If the initial population is given by , then Thus, the solution to the initial value problem is   For a positive initial population, the sign of determines the behavior of the solution:   If , the population increases.    If , the population decreases.    If , the population remains constant.      "
 },
 {
-  "id": "sec-separation-of-variables-applications-3",
+  "id": "sec-separation-of-variables-applications-6",
   "level": "2",
-  "url": "fo2.html#sec-separation-of-variables-applications-3",
-  "type": "Checkpoint",
-  "number": "1.2.5",
+  "url": "fo2.html#sec-separation-of-variables-applications-6",
+  "type": "Remark",
+  "number": "1.2.28",
   "title": "",
-  "body": "  The mean half-life of a prescription drug is 12.5 hours. Find the constant of proportionality for the drug.   "
+  "body": " The constant in the exponential growth model has units of reciprocal time.  For example, if population is measured in individuals and time is measured in years, then has units of individuals per year. Since the units of are inverse years.  This is also consistent with the solution , since the exponent must be dimensionless.  "
+},
+{
+  "id": "sec-separation-of-variables-applications-7",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-7",
+  "type": "Example",
+  "number": "1.2.29",
+  "title": "Determining a Proportionality Constant.",
+  "body": " Determining a Proportionality Constant   Suppose that a population initially consists of 200 individuals. After five years, the population consists of 300 individuals. Assuming that the population exhibits exponential growth, determine a function describing the population at time .  Our mathematical model is Consequently, We can use the additional information to determine the constant of proportionality: Thus,   Using properties of exponential functions, we can equivalently write This form of the solution makes it particularly clear that the population is multiplied by a factor of every five years.   "
+},
+{
+  "id": "sec-separation-of-variables-applications-8",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-8",
+  "type": "Example",
+  "number": "1.2.30",
+  "title": "Doubling Time and Half-Life.",
+  "body": " Doubling Time and Half-Life   Suppose that a positive quantity exhibits exponential growth according to Let represent the amount of time required for the quantity to double.  Then Thus, the doubling time depends only on the constant of proportionality and not on the initial quantity.  Similarly, if a positive quantity exhibits exponential decay according to then the half-life satisfies   Notice that both doubling time and half-life describe the time required for a quantity to change by a particular multiplicative factor.   "
+},
+{
+  "id": "sec-separation-of-variables-applications-9",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-9",
+  "type": "Checkpoint",
+  "number": "1.2.31",
+  "title": "",
+  "body": "  Suppose that the amount of a prescription drug in the body is modeled by exponential decay and has a half-life of 12.5 hours.  Determine the constant of proportionality in the differential equation   What proportion of the initial amount remains after 25 hours? After 37.5 hours?   "
 },
 {
   "id": "logistic-growth",
   "level": "2",
   "url": "fo2.html#logistic-growth",
   "type": "Example",
-  "number": "1.2.6",
+  "number": "1.2.32",
   "title": "Logistic Growth\/Decay.",
-  "body": " Logistic Growth\/Decay   Exponential growth is not realistic for most population situations. Environmental constraints such as access to food, shelter, etc. will naturally limit the rate of population growth.  Let's make the assumption that the rate of change of population is positive until a certain value is reached; call that number . After the population reaches , the growth rate becomes negative (note: not the population , its growth rate). Based on these assumptions, we modify the exponential growth equation by multiplying by a function : What does look like? When is smaller than , we want to be close to 1; when , we want . After some experimentation, we might settle on . In particular, this tells us that when , there is zero population growth, which makes sense based on our assumptions.  Now we have which is a separable equation. You should check (this requires partial fraction decomposition, some log rules, and algebra) that the solution is given by here is called the carrying capacity of the population\/system.   "
+  "body": " Logistic Growth\/Decay   Although exponential growth provides a useful mathematical model for certain populations, it is not realistic for most populations over long periods of time.  Environmental constraints such as access to food, water, shelter, and other resources influence the ability of a population to continue growing.  Recall that the exponential growth model assumes that That is, the per-capita growth rate is independent of the size of the population.  We will modify this assumption by allowing the per-capita growth rate to depend on the current size of the population: Equivalently,   Suppose that there is a population size which the environment can sustain over long periods of time. We would like our function to have the following properties:   When is small relative to , should be close to one.    When , should be positive.    When , should be zero.    When , should be negative.     One of the simplest functions satisfying these properties is Consequently, our modified mathematical model is where .   "
+},
+{
+  "id": "def-logistic-equation",
+  "level": "2",
+  "url": "fo2.html#def-logistic-equation",
+  "type": "Definition",
+  "number": "1.2.33",
+  "title": "Logistic Differential Equation.",
+  "body": " Logistic Differential Equation  logistic differential equation  carrying capacity   A differential equation of the form where and , is called a logistic differential equation .  In the context of population modeling, the constant is called the carrying capacity of the environment.   "
+},
+{
+  "id": "sec-separation-of-variables-applications-12",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-12",
+  "type": "Remark",
+  "number": "1.2.34",
+  "title": "",
+  "body": " Before solving the logistic differential equation, we can use the equation itself to obtain information about the behavior of its solutions.  Consider the sign of for different nonnegative values of .   Population Size and Rate of Change    Population Size  Sign of  Population Behavior     Zero  Constant solution     Positive  Increasing     Zero  Constant solution     Negative  Decreasing     Thus, the logistic differential equation describes a population which increases when its size is positive and below carrying capacity and decreases when its size is above carrying capacity.  Further, both and are constant solutions to the differential equation.  "
+},
+{
+  "id": "sec-separation-of-variables-applications-13",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-13",
+  "type": "Example",
+  "number": "1.2.36",
+  "title": "Solving the Logistic Differential Equation.",
+  "body": " Solving the Logistic Differential Equation   Consider the logistic differential equation We have already identified the constant solutions and .  For solutions avoiding these values, we can separate the variables:   Using partial fraction decomposition, we obtain Consequently,   Exponentiating both sides and absorbing the sign into a nonzero constant gives Taking reciprocals and redefining the arbitrary constant gives Solving for , we obtain   Allowing incorporates the constant solution . However, the constant solution must be included separately.  Thus, the solutions are described by on intervals where the denominator is nonzero, together with the additional constant solution .   "
+},
+{
+  "id": "sec-separation-of-variables-applications-14",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-14",
+  "type": "Example",
+  "number": "1.2.37",
+  "title": "Initial Conditions and Logistic Growth.",
+  "body": " Initial Conditions and Logistic Growth   Suppose that the initial population is given by , where .  Substituting the initial condition into the family of solutions gives Consequently, Multiplying the numerator and denominator by gives the equivalent expression   Notice that this second expression also incorporates the constant solution when .   Solutions to the logistic differential equation for different initial populations and growth parameters.    In , vary the initial population while keeping the growth parameter fixed.  Notice that when the initial population is positive and below carrying capacity, the population increases toward carrying capacity. When the initial population is above carrying capacity, the population decreases toward carrying capacity.  When the initial population is exactly zero or exactly equal to carrying capacity, the population remains constant.  Now keep the initial population fixed and vary the growth parameter. What changes about the behavior of the population? What remains the same?   "
+},
+{
+  "id": "sec-separation-of-variables-applications-15",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-15",
+  "type": "Remark",
+  "number": "1.2.39",
+  "title": "",
+  "body": " We can use our explicit solution to understand the long-term behavior of a population satisfying the logistic differential equation.  Since , we know that Consequently, for , Thus, every positive initial population approaches carrying capacity as time increases.  However, the population remains identically zero when the initial population is zero.  In FO5, we will develop techniques for determining this kind of long-term behavior directly from a differential equation, without first determining an explicit solution.  "
+},
+{
+  "id": "sec-separation-of-variables-applications-16",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-16",
+  "type": "Example",
+  "number": "1.2.40",
+  "title": "Comparing Exponential and Logistic Growth.",
+  "body": " Comparing Exponential and Logistic Growth   Suppose that a population initially consists of 100 individuals. Consider the exponential model and the logistic model   The exponential model gives the solution The logistic model gives the solution   The following table compares the populations predicted by the two models.   Comparison of Population Models    Time  Exponential Model  Logistic Model    0  100  100    5  272  232    10  739  451    15  2009  691    20  5460  858     Initially, the two models exhibit somewhat similar behavior because the population is small relative to carrying capacity.  As the population increases, however, the environmental constraints incorporated into the logistic model become increasingly significant.  Consequently, although the two differential equations describe similar relationships for small populations, their solutions exhibit substantially different long-term behaviors.   "
+},
+{
+  "id": "sec-separation-of-variables-applications-17",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-17",
+  "type": "Example",
+  "number": "1.2.42",
+  "title": "Maximum Population Growth Rate.",
+  "body": " Maximum Population Growth Rate   Consider again the logistic differential equation At what population size is the rate of population growth greatest?  Notice that the rate of change of the population can itself be considered a function of the population: This is a quadratic function with a negative leading coefficient.  Differentiating with respect to gives Setting this derivative equal to zero gives Further, Consequently, the rate of population growth is greatest when the population is equal to half of carrying capacity.  The maximum growth rate is   This result illustrates an important distinction between population size and population growth rate. The population is not growing most rapidly when it is largest.   "
 },
 {
   "id": "newtons-law-cooling",
   "level": "2",
   "url": "fo2.html#newtons-law-cooling",
   "type": "Example",
-  "number": "1.2.7",
+  "number": "1.2.43",
   "title": "Newton’s Law of Cooling.",
-  "body": " Newton's Law of Cooling   Consider an object taken from a hotter environment and placed in a cooler one. We might assume that it cools in a way that is proportional the difference of its temperature and the temperature of the cooler environment. This results in the following differential equation: where is the temperature of the object, is a proportionality constant, and is the ambient temperature. This is a separable equation and results in the solution    "
+  "body": " Newton's Law of Cooling   Suppose that an object is placed in an environment having a constant ambient temperature.  If the object is warmer than its surroundings, we expect its temperature to decrease. If the object is cooler than its surroundings, we expect its temperature to increase.  Further, we might expect the temperature of the object to change more rapidly when there is a greater difference between the temperature of the object and the ambient temperature.  Let represent the temperature of the object at time , and let represent the constant ambient temperature.  We can express these assumptions mathematically by writing where is a constant of proportionality.  Notice that the differential equation exhibits the behavior we would expect:   If , then and the object cools.    If , then and the object warms.    If , then .      "
 },
 {
-  "id": "sec-separation-of-variables-applications-6",
+  "id": "def-newtons-law-cooling",
   "level": "2",
-  "url": "fo2.html#sec-separation-of-variables-applications-6",
-  "type": "Checkpoint",
-  "number": "1.2.8",
+  "url": "fo2.html#def-newtons-law-cooling",
+  "type": "Definition",
+  "number": "1.2.44",
+  "title": "Newton’s Law of Cooling.",
+  "body": " Newton's Law of Cooling  Newton's law of cooling    Newton's law of cooling states that the rate of change of the temperature of an object is proportional to the difference between the ambient temperature and the temperature of the object.  Mathematically, where and is the ambient temperature.   "
+},
+{
+  "id": "sec-separation-of-variables-applications-20",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-20",
+  "type": "Example",
+  "number": "1.2.45",
+  "title": "Solving Newton’s Law of Cooling.",
+  "body": " Solving Newton's Law of Cooling   Assuming that the ambient temperature is constant, the differential equation is separable.  First, notice that is a constant solution.  For solutions satisfying , separating the variables and integrating gives Exponentiating and absorbing the sign into an arbitrary constant gives Solving for and redefining the arbitrary constant gives   Notice that allowing incorporates the constant solution .  If the initial temperature is given by , then Consequently, the solution to the initial value problem is    Solutions to Newton's law of cooling for different initial temperatures and proportionality constants.    In , vary the initial temperature of the object while keeping the proportionality constant fixed.  Notice that objects initially warmer than the environment cool, while objects initially cooler than the environment warm.  In either case, the temperature of the object approaches the ambient temperature.  Now vary the constant of proportionality while keeping the initial temperature fixed. Notice that this changes how rapidly the temperature approaches the ambient temperature, but it does not change the limiting temperature.   "
+},
+{
+  "id": "sec-separation-of-variables-applications-21",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-21",
+  "type": "Remark",
+  "number": "1.2.47",
   "title": "",
-  "body": "  Starbucks' tea is poured from a machine which dispenses water at approximately . You really don't want to drink basically boiling water, so you wait until it cools down to about . How long should you wait to drink the tea if the ambient temperature is ?   "
+  "body": " There is an important relationship between Newton's law of cooling and the exponential decay model.  Let represent the signed difference between the temperature of the object and the ambient temperature: Since is constant, Consequently, Thus, the temperature difference satisfies an exponential decay equation.  Solving this differential equation gives Since , we obtain Rearranging gives which is precisely the solution that we obtained using separation of variables.  Consequently, Newton's law of cooling does not describe exponential decay of the temperature itself. Rather, it describes exponential decay of the difference between the temperature of the object and the ambient temperature.  "
+},
+{
+  "id": "sec-separation-of-variables-applications-22",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-22",
+  "type": "Example",
+  "number": "1.2.48",
+  "title": "Determining a Cooling Constant.",
+  "body": " Determining a Cooling Constant   Suppose that an object initially has a temperature of and is placed in an environment having an ambient temperature of .  After ten minutes, the temperature of the object is . Assuming that the object satisfies Newton's law of cooling, determine a function describing its temperature at time .  Our mathematical model is Consequently,   We use the additional temperature measurement to determine the constant of proportionality: Thus,   We can equivalently write the solution as Notice that the difference between the temperature of the object and the ambient temperature is halved every ten minutes.   "
+},
+{
+  "id": "sec-separation-of-variables-applications-23",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-23",
+  "type": "Example",
+  "number": "1.2.49",
+  "title": "Interpreting a Cooling Model.",
+  "body": " Interpreting a Cooling Model   How long will it take the object in the preceding example to reach a temperature of ?  We are interested in determining the value of for which . Consequently, Thus, the object reaches a temperature of after approximately 28.1 minutes.  According to this mathematical model, how long will it take the object to reach a temperature of exactly ?  Notice that for every finite value of . Consequently, the temperature approaches the ambient temperature but never reaches it exactly in finite time according to this model.  This illustrates a distinction between the behavior predicted by a mathematical model and the precision with which we can observe a physical quantity.   "
+},
+{
+  "id": "sec-separation-of-variables-applications-24",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-24",
+  "type": "Checkpoint",
+  "number": "1.2.50",
+  "title": "",
+  "body": "  Suppose that a cup of tea is initially at a temperature of and is placed in a room having an ambient temperature of .  After five minutes, the temperature of the tea is . Assume that the tea satisfies Newton's law of cooling.   Construct a differential equation describing the temperature of the tea.    Determine the constant of proportionality.    Determine a function describing the temperature of the tea at time .    How long will it take the tea to reach a temperature of ?    According to the model, will the temperature of the tea ever be less than the ambient temperature? Explain.      "
+},
+{
+  "id": "sec-separation-of-variables-applications-25",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-25",
+  "type": "Remark",
+  "number": "1.2.51",
+  "title": "",
+  "body": " Notice that in the exponential growth, logistic growth, and Newton's law of cooling models, the rate of change of the dependent variable depends only on the value of the dependent variable.  Each of these equations has the form Such differential equations are necessarily separable because we can write   Differential equations having this particular structure will be the focus of our investigations in FO5.  "
+},
+{
+  "id": "sec-separation-of-variables-applications-26-3",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-26-3",
+  "type": "Table",
+  "number": "1.2.52",
+  "title": "Comparison of Separable Models",
+  "body": " Comparison of Separable Models    Model  Differential Equation  Constant Solutions    Exponential   if    Logistic        Newton's Cooling      "
+},
+{
+  "id": "sec-separation-of-variables-applications-27",
+  "level": "2",
+  "url": "fo2.html#sec-separation-of-variables-applications-27",
+  "type": "Checkpoint",
+  "number": "1.2.53",
+  "title": "",
+  "body": "  Consider the following differential equations: Suppose that the initial condition for each differential equation is .  Before solving the differential equations:   Determine the initial rate of change of each solution.    Identify all constant solutions to each differential equation.    Predict the long-term behavior of each solution.     Now use separation of variables to determine the solution to each initial value problem.  Compare the resulting solutions with your predictions. Explain how the mathematical structure of each differential equation accounts for the behavior of its solution.   "
 },
 {
   "id": "fo3",
@@ -304,7 +1051,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "1.3",
   "title": "FO3: The Laplace Transform (First-Order Equations)",
-  "body": " FO3: The Laplace Transform (First-Order Equations)     I can use the Laplace transform to solve first-order, linear differential equations with or without forcing terms.      The Laplace Transform   The Laplace Transform  Laplace transform   For a function which satisfies the condition for some constants . Then, we define the Laplace transform of to be      Inverse Laplace Transform  Laplace transform (inverse)   The inverse Laplace transform of a function is the function whose Laplace transform is , i.e the inverse Laplace transform undoes the Laplace transform.      The Laplace transform of a constant function is computed below: So       The inverse Laplace transform of the function is .      Show that for , . You will need to use integration by parts:       Show that for (where is constant), What condition(s) on must be considered in order for the Laplace transform to exist?     Table of Laplace Transforms (First)       1 ,    ,    , ,    ,    ,    ,    ,    ,    ,    ,    , ,        Properties of the Laplace Transform   The Laplace Transform Is Linear   Let be two functions with Laplace transforms and , respectively. Let be constants. Then,       Convince yourself why this is true- think about the definition of the transform.      Solving First Order Equations with the Laplace Transform    We can compute the Laplace transform of a derivative. Consider a function and its derivative, . We can use integration by parts to find : So, taking the Laplace transform of a derivative requires the knowledge of the initial value of the function .      Let and ; to find , we know that But we also know that from , so we have or so that Using to find the inverse transform, we get which is what we would have gotten if we solved the initial value problem using the techniques we already know.     Solving First-Order ODEs with the Laplace Transform  To solve a differential equation of the form ,   Compute the transform of the left hand side    Find the transform of the right hand side    Solve for     Use algebra to rewrite the right hand side so that you can apply the inverse transform from .        Suppose we wish to solve the initial value problem using the Laplace transform.  Begin by taking the transform of both sides. and So all together, the transformed equation is   Rearranging to solve for , we have The first term requires partial fraction decomposition. Write it as Now, from which we get the system and the solutions of , and . This gives   To use the inverse transform, we need to write each term on the right hand side in a way which is consistent with . First, Now applying the inverse transform to each term gives us   We could have used the integrating factor instead of the Laplace transform; this would be a good place to practice that technique.      Show that the solution to the IVP is given by      "
+  "body": " FO3: The Laplace Transform (First-Order Equations)     I can use the Laplace transform to solve first-order, linear differential equations with or without forcing terms.      In the preceding section, we developed separation of variables as a technique for determining solutions to certain first-order differential equations. The technique allowed us to rearrange a differential equation in a way that made use of familiar integration techniques.  However, recall that not every first-order differential equation is separable. For example, consider the differential equation Rearranging gives This differential equation is separable because the expression on the right-hand side depends only on the dependent variable.  Consider instead the differential equation Rearranging gives Although this differential equation is linear, it is not separable. Consequently, we cannot use separation of variables to determine its solution.  Rather than attempting to develop another technique for rearranging differential equations, we will investigate a fundamentally different approach.  Throughout mathematics, we frequently change the representation of a mathematical object in order to simplify a problem involving that object. For example, recall that the logarithm allows us to transform multiplication into addition: for positive values of and .  The logarithm does not change the relationship between the quantities. Rather, it provides another way of representing that relationship in which a different mathematical operation can be used.  In this section, we will develop a transformation which allows us to represent functions in a different mathematical domain. In this new representation, differentiation becomes an algebraic operation.  Consequently, we will be able to transform certain differential equations into algebraic equations, solve the resulting algebraic equations, and transform our solutions back into functions of the original independent variable.    The Laplace Transform  We begin by considering what it means to transform a function.  Recall that a function assigns an output to each input in its domain. For example, the function assigns to each value of the square of that value.  A transformation of functions can be understood in a similar way. However, rather than assigning a number to another number, the transformation assigns a function to another function.  We will investigate a transformation called the Laplace transform , which assigns to a function a new function .   The Laplace Transform  Laplace transform   Let be a function defined for . The Laplace transform of is the function for those values of for which the improper integral converges.     Notice that the Laplace transform involves two independent variables, and .  For a fixed value of , the integral produces a number, provided that the integral converges.  By allowing to vary, we obtain a function whose inputs are values of and whose outputs are the corresponding values of the integral.  Thus, the Laplace transform takes a function of and produces a function of .  When the original independent variable represents time, we often refer to the original representation as the time domain and the transformed representation as the transform domain .  Throughout our initial study of the Laplace transform, we will consider real values of . More generally, the Laplace transform can be defined using complex values of .    Understanding the Exponential Weight   Consider the function Recall that the improper integral diverges.  However, the Laplace transform of this function involves the improper integral When , the expression approaches zero as increases.  Consequently, multiplying the original function by can produce an integrable function even when the original function is not integrable over the interval .  We can think of the expression as a weighting factor which, for positive values of , reduces the contributions of the original function at larger values of .  Larger positive values of produce more rapidly decreasing weights. Smaller positive values of produce more slowly decreasing weights.     Competing Rates of Growth and Decay   Consider the function Its Laplace transform involves the improper integral   The original function exhibits exponential growth. The weighting factor exhibits exponential decay when .  Whether the resulting improper integral converges depends on the relationship between these two exponential functions.   Investigating how the exponential weighting factor influences the convergence of the Laplace transform.    In , vary the value of and observe the behavior of the weighted function .  Notice that there are three distinct cases:   If , then and the weighted function exhibits exponential growth. The improper integral diverges.    If , then the weighted function is identically one. The improper integral diverges.    If , then and the weighted function exhibits exponential decay. The improper integral converges.     Thus, the Laplace transform of is defined for .     Exponential Order  exponential order   A function is said to be of exponential order if there exist constants , , and such that for all .     Informally, a function is of exponential order if its magnitude eventually grows no faster than some exponential function.  Many of the functions that we will encounter throughout this course are of exponential order, including polynomial, exponential, and trigonometric functions.  However, not every function is of exponential order. For example, the function eventually grows more rapidly than for every choice of and .    Existence of the Laplace Transform   Suppose that is piecewise continuous on every finite interval and is of exponential order, satisfying for all sufficiently large values of .  Then the Laplace transform of exists for .    Since is of exponential order, there exists some such that for all .  Consequently,   When , the improper integral converges. Consequently, by the comparison test for improper integrals, converges.  Further, since is piecewise continuous on , the integral exists.  Thus, converges absolutely whenever .     The conditions in are sufficient conditions for the existence of the Laplace transform. They are not necessary conditions.  In other words, there may be functions which do not satisfy these conditions but nevertheless have Laplace transforms.  Further, the theorem guarantees convergence for , but it does not imply that the transform necessarily diverges for every value of .    The Laplace Transform of a Constant Function   Determine the Laplace transform of the constant function Using the definition of the Laplace transform gives   When , we have Consequently,   In particular,      The Laplace Transform of an Exponential Function   Determine the Laplace transform of where is a constant.  Using the definition gives   When , the exponent approaches negative infinity as increases. Consequently,   Notice that the parameter describing the rate of exponential growth or decay in the time domain appears as a shift in the denominator of the transformed function.     The Laplace Transform of a Linear Function   Determine the Laplace transform of Using the definition gives   Recall the integration by parts formula Let Then Consequently,   When , exponential decay dominates linear growth, and Consequently,   Thus,      The preceding example illustrates how we can use integration by parts to relate the Laplace transform of one function to the Laplace transform of another function.  More generally, for a positive integer , integration by parts gives Repeatedly applying this relationship gives   Thus, the Laplace transform of a power function is a rational function of .    Inverse Laplace Transform  Laplace transform (inverse)   Suppose that the Laplace transform of a continuous function is given by The inverse Laplace transform of recovers the original function:      The Laplace transform of a continuous function of exponential order uniquely determines that function.  For piecewise continuous functions, changing the value of a function at an isolated point does not change its Laplace transform. Consequently, uniqueness in this more general setting is understood with an appropriate qualification at discontinuities.  For the continuous functions that we will primarily encounter in this section, we can interpret the inverse Laplace transform as a transformation which recovers the original function.    Interpreting the Inverse Transform   We previously established that Consequently,   For example, while   Notice that the sign appearing in the denominator of the transformed function allows us to distinguish between exponential growth and exponential decay in the original function.    Although we can compute Laplace transforms using the definition, repeatedly evaluating improper integrals would be inefficient.  Instead, we will make use of a table of commonly encountered Laplace transforms. The table can be read in either direction: from a function to its Laplace transform or from a transformed function to its inverse Laplace transform.   Table of Laplace Transforms (First)      Convergence                                                                  In , and are real constants, is a nonnegative integer, and . For the exponential shifting formula, we assume that exists for .  The convergence conditions in the table describe sufficient ranges of convergence. In special cases, such as when a function is identically zero, the transform may exist on a larger domain.    Determine the inverse Laplace transform of Using , we recognize that Since , we obtain       Use the definition of the Laplace transform to establish that Determine the values of for which the improper integral converges.      Use integration by parts and the fact that to establish that       Use to determine each of the following Laplace transforms.                            Determine each of the following inverse Laplace transforms.                                 Properties of the Laplace Transform  We have now established what the Laplace transform is and how we can compute the transforms of several commonly encountered functions.  However, the usefulness of the Laplace transform for solving differential equations depends on how it interacts with mathematical operations.  In particular, we are interested in how the Laplace transform interacts with linear combinations and differentiation.   The Laplace Transform Is Linear   Let and be functions having Laplace transforms and If , then wherever both transforms exist.    Using the definition of the Laplace transform and the linearity of integration gives      Recall that in we established what it means to form a linear combination of functions.  The preceding theorem establishes that the Laplace transform preserves linear combinations.  In other words, transforming a linear combination of functions produces the same result as transforming each function individually and then forming the corresponding linear combination.  This property will be particularly useful when transforming linear differential equations because such equations are constructed from linear combinations of an unknown function and its derivatives.     Determine the Laplace transform of Using the linearity of the Laplace transform gives      The Inverse Laplace Transform Is Linear   Suppose that and are Laplace transforms of the functions and , respectively. If , then     By the linearity of the Laplace transform, Consequently, taking the inverse Laplace transform gives       Determine the inverse Laplace transform of Using the linearity of the inverse Laplace transform, we obtain      Although the Laplace transform preserves linear combinations, it does not generally preserve products.  For example, consider We know that However, Consequently, in general.  In , we will investigate an operation involving two functions whose Laplace transform is the product of the transforms of the individual functions.    Exponential Shifting Property   Suppose that exists for . Then     Using the definition of the Laplace transform gives The integral converges whenever , or equivalently, whenever .      Determine the Laplace transform of Recall that Multiplication by corresponds to replacing by . Consequently,   Notice that multiplying a function by an exponential function in the time domain corresponds to a translation in the transform domain.      Determine the inverse Laplace transform of Since the exponential shifting property gives     We now turn our attention to the property of the Laplace transform which makes it especially useful for solving differential equations.  Suppose that we do not know a function , but we know something about its derivative. How is the Laplace transform of the derivative related to the Laplace transform of the original function?   The Laplace Transform of a Derivative   Suppose that is continuous on , that is piecewise continuous on every finite interval, and that both functions are of exponential order.  If then, for sufficiently large values of ,     Using the definition of the Laplace transform gives We can use integration by parts with Then Consequently,   Since is of exponential order, for sufficiently large values of , Consequently,      There are two particularly important ideas illustrated by .   Differentiation in the time domain corresponds to multiplication by in the transform domain, together with a correction involving the initial value.    The initial value of the function is incorporated directly into the transformed representation of its derivative.     Consequently, if we transform a differential equation, the derivatives appearing in the equation can be replaced by algebraic expressions involving the transformed function and its initial values.    Verifying the Derivative Property   Consider the function We know that Consequently, we can compute the Laplace transform of the derivative directly:   Alternatively, we know that Using the derivative property gives   Both approaches produce the same transformed function.     The Role of the Initial Value   Consider the two functions Notice that Consequently, the Laplace transforms of their derivatives must be equal.  However, the Laplace transforms of the original functions are different: and   Applying the derivative property to the first function gives Applying the derivative property to the second function gives   Notice that the correction involving the initial value accounts for the constant difference between the two functions.  Without this correction, multiplying the transformed functions by would incorrectly produce different transforms for their identical derivatives.      Suppose that Determine the Laplace transform of in two ways:   Differentiate the function and then take the Laplace transform.    Use the derivative property of the Laplace transform.     Verify that both approaches produce the same result.      Determine the Laplace transform of each of the following functions.                        Suppose that and Determine the Laplace transform of without first determining the function .  Then use the inverse Laplace transform to determine both and .      Solving First-Order Equations with the Laplace Transform  We have established that the Laplace transform is linear and that it transforms differentiation into an algebraic operation involving the transformed function and its initial value.  We will now use these properties to develop a technique for solving first-order, linear differential equations having constant coefficients.   Recovering a Function from Its Derivative   Consider the initial value problem From our study of integral calculus, we already know that the solution is We will now recover this same solution using the Laplace transform.  Taking the Laplace transform of both sides of the differential equation gives Using the derivative property and the table of Laplace transforms gives   Notice that the resulting equation no longer contains a derivative of an unknown function. Instead, it is an algebraic equation involving the transformed function .  Solving for gives Taking the inverse Laplace transform gives   Thus, we recover the same solution that we previously obtained using integration.     In the preceding example, we did not introduce an arbitrary constant and then determine its value using the initial condition.  Instead, the initial condition appeared immediately when we transformed the derivative of the unknown function.  Consequently, the transformed equation already incorporated the information provided by the initial condition.    Forcing Function  forcing function  forcing term   Consider a first-order, linear differential equation of the form where and are constants and .  The function is called the forcing function or forcing term .  When for every value of , the differential equation is homogeneous. Otherwise, the differential equation is nonhomogeneous.     In mathematical models, a forcing function often describes an external influence on the quantity represented by the dependent variable.  For example, consider the differential equation where represents the amount of a substance present at time .  The expression describes a rate of removal proportional to the current amount of the substance. The expression might describe the rate at which the substance is being introduced from an external source.  When the forcing function is zero, the behavior of the quantity is determined entirely by the removal process and the initial amount. When the forcing function is nonzero, the external source also contributes to the behavior of the quantity.    Solving a Homogeneous Differential Equation   Solve the initial value problem Taking the Laplace transform of both sides gives Using linearity and the derivative property gives Solving for the transformed function gives Taking the inverse Laplace transform gives   Recall that this initial value problem could also be solved using separation of variables. Both techniques produce the same solution.     Solving a Differential Equation with Constant Forcing   Solve the initial value problem Taking the Laplace transform gives Consequently,   Although we have determined the transformed function, it is not immediately clear how to determine its inverse Laplace transform.  We need to express the transformed function as a linear combination of expressions that we recognize from our table of Laplace transforms.  Using partial fraction decomposition, write Multiplying both sides by gives Setting gives so . Setting gives so .  Consequently, Taking the inverse Laplace transform gives   Notice that and The exponential term accounts for the difference between the initial value and the constant solution .     The preceding example illustrates the importance of algebra when using the Laplace transform to solve differential equations.  After transforming the differential equation, the principal mathematical challenge is often not solving the resulting equation for the transformed function.  Rather, the challenge is rewriting the transformed function in a form which allows us to recognize its inverse Laplace transform.  Consequently, techniques such as factoring, completing the square, and partial fraction decomposition will play an important role in our use of the Laplace transform.    Solving a Differential Equation with Exponential Forcing   Solve the initial value problem Taking the Laplace transform gives Consequently,   Using partial fraction decomposition, write Consequently, Setting gives so . Setting gives so .  Thus, Taking the inverse Laplace transform gives   Notice that the solution involves two exponential functions. The exponent is associated with the homogeneous differential equation while the exponent is associated with the forcing function.     Repeated Factors in the Transformed Equation   Consider the initial value problem This differential equation differs from the preceding example only in the exponential function appearing in the forcing term.  Taking the Laplace transform gives Consequently,   Unlike the preceding example, the denominator of the second term contains a repeated factor.  Recall that Consequently, taking the inverse Laplace transform gives   Notice that when the exponential function appearing in the forcing term is also a solution to the corresponding homogeneous equation, the resulting solution involves a product of a polynomial and an exponential function.  We will encounter this mathematical phenomenon again when investigating higher-order differential equations in Module SO.     Solving a Differential Equation with Polynomial Forcing   Solve the initial value problem Taking the Laplace transform gives Consequently,   Using partial fraction decomposition, write Multiplying by the common denominator gives Setting gives , while setting gives . Comparing coefficients of gives .  Consequently, Taking the inverse Laplace transform gives   Notice that the solution contains a polynomial component and an exponential component. The exponential component approaches zero as increases, while the polynomial component determines the long-term behavior of the solution.     Solving a Differential Equation with Sinusoidal Forcing   Suppose that we wish to solve the initial value problem Begin by taking the Laplace transform of the left-hand side: The transform of the right-hand side is given by Consequently, the transformed equation is   Solving for gives   The first term requires partial fraction decomposition. Since the denominator contains an irreducible quadratic factor, write Multiplying by the common denominator gives Expanding and collecting like terms gives Comparing coefficients gives the system Solving this system gives   Consequently,   We must now rewrite the transformed function so that each term corresponds to an expression appearing in our table of Laplace transforms.  In particular, notice that Consequently, Taking the inverse Laplace transform gives   Notice that the solution contains both an oscillatory component and an exponentially growing component. The oscillatory component is associated with the forcing function, while the exponential component is associated with the homogeneous differential equation.  Although the forcing function remains bounded, the solution itself does not remain bounded.    Having investigated several examples, we now consider the general structure of the transformed equation associated with a first-order, linear initial value problem.   Transforming a First-Order Initial Value Problem   Consider the initial value problem where and are constants and .  Suppose that the forcing function is continuous and of exponential order. If and then the transformed solution is given by     Taking the Laplace transform of both sides of the differential equation gives Using the derivative property gives Collecting the terms involving gives Consequently,      Solving a first-order initial value problem by changing its mathematical representation.         Initial Value Problem   ay'+by=f(t)    y(0)=y_0   Transformed Equation   (as+b)Y(s)    =F(s)+ay_0   Transformed Solution   Y(s)=\\frac{F(s)+ay_0}{as+b}   Solution   y(t)=\\mathcal{L}^{-1}\\{Y(s)\\}     \\mathcal{L}    Solve using  algebra    \\mathcal{L}^{-1}                 The preceding theorem provides a general relationship between a first-order initial value problem and its transformed solution.  As illustrated in , solving a differential equation using the Laplace transform involves moving between two mathematical representations.  In the time domain, the unknown function satisfies a differential equation. In the transform domain, the transformed function satisfies an algebraic equation.  After determining the transformed function using algebra, we recover the solution to the original differential equation using the inverse Laplace transform.    Solving First-Order ODEs with the Laplace Transform  To solve an initial value problem of the form where and are constants and :   Take the Laplace transform of both sides of the differential equation.    Use the linearity and derivative properties to express the transformed equation in terms of .    Incorporate the initial value using     Solve the resulting algebraic equation for .    Use algebra to rewrite as a linear combination of recognizable Laplace transforms.    Take the inverse Laplace transform to determine .    Verify that the resulting function satisfies both the differential equation and the initial condition.       The general transformed solution can be rewritten as   Notice that the first term depends on the initial condition but not on the forcing function. The second term depends on the forcing function but not on the initial condition.  Taking the inverse Laplace transform and using linearity gives   Thus, the solution can be understood as the sum of two contributions:   A contribution associated with the initial condition in the absence of forcing.    A contribution associated with the forcing function when the initial value is zero.     These contributions are sometimes referred to as the zero-input response and the zero-state response , respectively.    Initial Conditions and Forcing Contributions   Consider the family of initial value problems where is a constant.  Taking the Laplace transform gives Consequently, Using partial fraction decomposition, we obtain Taking the inverse Laplace transform gives   We can identify two distinct contributions to the solution: and The complete solution is given by    Investigating the contributions of the initial condition and the forcing function to the complete solution.    In , vary the initial value while keeping the forcing constant fixed.  Notice that changing the initial value changes the initial-condition contribution but does not change the forcing contribution.  Now vary the forcing constant while keeping the initial value fixed. Notice that changing the forcing constant changes the forcing contribution but does not change the initial-condition contribution.  Further, notice that Consequently,   Although the forcing function influences the subsequent behavior of the solution, the initial value is determined entirely by the initial condition.     We can also use the preceding example to investigate the long-term behavior of the solution.  Since we have and Consequently,   For this differential equation, the influence of the initial condition decreases over time, while the forcing function determines the limiting value of the solution.  However, this behavior is not exhibited by every linear differential equation. Recall the earlier example whose solution contained an exponentially growing component.  The distinction between the contributions of initial conditions and forcing functions will become increasingly important in our study of higher-order differential equations.    Comparing Solution Techniques   Consider the initial value problem We previously used the Laplace transform to determine the solution   However, the differential equation is also separable. Rearranging gives The constant solution does not satisfy the initial condition. For solutions avoiding this value, separation of variables gives Applying the initial condition gives so . Consequently,   Both techniques produce the same solution, but the mathematical processes are different.  Separation of variables involves rearranging the differential equation and integrating. The Laplace transform involves changing the representation of the differential equation and solving an algebraic equation.  Further, when using separation of variables, the initial condition is typically applied after determining a family of solutions. When using the Laplace transform, the initial condition is incorporated directly into the transformed equation.     Although the Laplace transform is a powerful technique, it is not necessarily the most efficient technique for every differential equation.  For a simple separable differential equation, separation of variables may require substantially less computation.  Further, although we have developed a technique for solving first-order, linear differential equations having constant coefficients, the same algebraic procedure does not immediately extend to equations having variable coefficients or nonlinear terms.  For example, transforming requires us to understand how the Laplace transform interacts with multiplication by the independent variable.  Similarly, transforming does not allow us to replace the transform of with the square of .  Consequently, choosing an appropriate solution technique requires understanding the mathematical structure of the differential equation.     Show that the solution to the initial value problem is given by Use the Laplace transform to determine the solution.      Use the Laplace transform to solve each of the following initial value problems.    ,      ,      ,      ,      ,      ,      ,      ,      ,      ,          Suppose that the Laplace transform of the solution to an initial value problem is given by Further, suppose that the differential equation has the form    Determine the function using the inverse Laplace transform.    Determine the initial value .    Determine the forcing function .    Verify that the resulting initial value problem has the given transformed solution.         Consider the two initial value problems and    Use the Laplace transform to determine both solutions.    Determine the function .    Show that satisfies the homogeneous differential equation     Explain why the forcing function does not appear in the differential equation satisfied by the difference of the two solutions.         Consider the initial value problem    Determine the transformed solution in terms of and .    Determine the contribution to the solution associated with the initial condition.    Determine the contribution to the solution associated with the forcing function.    Determine the limiting value of the solution as .    Determine the relationship between and for which the solution is constant.        Understanding the Laplace Transform  Throughout this section, we have developed the Laplace transform as a technique for changing the mathematical representation of a differential equation.  The following ideas are particularly important:   The Laplace transform assigns to a function of a new function of .    The exponential weighting factor influences whether the integral defining the transform converges.    The Laplace transform and inverse Laplace transform preserve linear combinations.    Differentiation in the time domain corresponds to an algebraic operation in the transform domain.    Initial conditions are incorporated directly into transformed differential equations.    Solutions to linear initial value problems can be understood in terms of contributions associated with initial conditions and forcing functions.    Algebraic techniques allow us to recover solution functions from their transformed representations.      We have now developed two distinct techniques for determining solutions to first-order differential equations. Separation of variables allows us to make use of integration, while the Laplace transform allows us to make use of algebra.  However, determining an explicit or implicit expression for a solution is not always possible or convenient. Further, in many situations, we may be more interested in the behavior of solutions than in their exact expressions.  In the next section, we will investigate how we can use the relationship described by a differential equation to understand the behavior of its solutions without explicitly determining those solutions.   "
 },
 {
   "id": "fo3-2",
@@ -316,121 +1063,562 @@ var ptx_lunr_docs = [
   "body": "   I can use the Laplace transform to solve first-order, linear differential equations with or without forcing terms.    "
 },
 {
+  "id": "sec-laplace-transform-intro-5",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-5",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Laplace transform "
+},
+{
   "id": "def-laplace-transform",
   "level": "2",
   "url": "fo3.html#def-laplace-transform",
   "type": "Definition",
   "number": "1.3.1",
   "title": "The Laplace Transform.",
-  "body": " The Laplace Transform  Laplace transform   For a function which satisfies the condition for some constants . Then, we define the Laplace transform of to be    "
+  "body": " The Laplace Transform  Laplace transform   Let be a function defined for . The Laplace transform of is the function for those values of for which the improper integral converges.   "
+},
+{
+  "id": "sec-laplace-transform-intro-7",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-7",
+  "type": "Remark",
+  "number": "1.3.2",
+  "title": "",
+  "body": " Notice that the Laplace transform involves two independent variables, and .  For a fixed value of , the integral produces a number, provided that the integral converges.  By allowing to vary, we obtain a function whose inputs are values of and whose outputs are the corresponding values of the integral.  Thus, the Laplace transform takes a function of and produces a function of .  When the original independent variable represents time, we often refer to the original representation as the time domain and the transformed representation as the transform domain .  Throughout our initial study of the Laplace transform, we will consider real values of . More generally, the Laplace transform can be defined using complex values of .  "
+},
+{
+  "id": "sec-laplace-transform-intro-8",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-8",
+  "type": "Example",
+  "number": "1.3.3",
+  "title": "Understanding the Exponential Weight.",
+  "body": " Understanding the Exponential Weight   Consider the function Recall that the improper integral diverges.  However, the Laplace transform of this function involves the improper integral When , the expression approaches zero as increases.  Consequently, multiplying the original function by can produce an integrable function even when the original function is not integrable over the interval .  We can think of the expression as a weighting factor which, for positive values of , reduces the contributions of the original function at larger values of .  Larger positive values of produce more rapidly decreasing weights. Smaller positive values of produce more slowly decreasing weights.   "
+},
+{
+  "id": "sec-laplace-transform-intro-9",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-9",
+  "type": "Example",
+  "number": "1.3.4",
+  "title": "Competing Rates of Growth and Decay.",
+  "body": " Competing Rates of Growth and Decay   Consider the function Its Laplace transform involves the improper integral   The original function exhibits exponential growth. The weighting factor exhibits exponential decay when .  Whether the resulting improper integral converges depends on the relationship between these two exponential functions.   Investigating how the exponential weighting factor influences the convergence of the Laplace transform.    In , vary the value of and observe the behavior of the weighted function .  Notice that there are three distinct cases:   If , then and the weighted function exhibits exponential growth. The improper integral diverges.    If , then the weighted function is identically one. The improper integral diverges.    If , then and the weighted function exhibits exponential decay. The improper integral converges.     Thus, the Laplace transform of is defined for .   "
+},
+{
+  "id": "def-exponential-order",
+  "level": "2",
+  "url": "fo3.html#def-exponential-order",
+  "type": "Definition",
+  "number": "1.3.6",
+  "title": "Exponential Order.",
+  "body": " Exponential Order  exponential order   A function is said to be of exponential order if there exist constants , , and such that for all .   "
+},
+{
+  "id": "sec-laplace-transform-intro-11",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-11",
+  "type": "Remark",
+  "number": "1.3.7",
+  "title": "",
+  "body": " Informally, a function is of exponential order if its magnitude eventually grows no faster than some exponential function.  Many of the functions that we will encounter throughout this course are of exponential order, including polynomial, exponential, and trigonometric functions.  However, not every function is of exponential order. For example, the function eventually grows more rapidly than for every choice of and .  "
+},
+{
+  "id": "thm-laplace-transform-existence",
+  "level": "2",
+  "url": "fo3.html#thm-laplace-transform-existence",
+  "type": "Theorem",
+  "number": "1.3.8",
+  "title": "Existence of the Laplace Transform.",
+  "body": " Existence of the Laplace Transform   Suppose that is piecewise continuous on every finite interval and is of exponential order, satisfying for all sufficiently large values of .  Then the Laplace transform of exists for .    Since is of exponential order, there exists some such that for all .  Consequently,   When , the improper integral converges. Consequently, by the comparison test for improper integrals, converges.  Further, since is piecewise continuous on , the integral exists.  Thus, converges absolutely whenever .   "
+},
+{
+  "id": "sec-laplace-transform-intro-13",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-13",
+  "type": "Remark",
+  "number": "1.3.9",
+  "title": "",
+  "body": " The conditions in are sufficient conditions for the existence of the Laplace transform. They are not necessary conditions.  In other words, there may be functions which do not satisfy these conditions but nevertheless have Laplace transforms.  Further, the theorem guarantees convergence for , but it does not imply that the transform necessarily diverges for every value of .  "
+},
+{
+  "id": "sec-laplace-transform-intro-14",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-14",
+  "type": "Example",
+  "number": "1.3.10",
+  "title": "The Laplace Transform of a Constant Function.",
+  "body": " The Laplace Transform of a Constant Function   Determine the Laplace transform of the constant function Using the definition of the Laplace transform gives   When , we have Consequently,   In particular,    "
+},
+{
+  "id": "sec-laplace-transform-intro-15",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-15",
+  "type": "Example",
+  "number": "1.3.11",
+  "title": "The Laplace Transform of an Exponential Function.",
+  "body": " The Laplace Transform of an Exponential Function   Determine the Laplace transform of where is a constant.  Using the definition gives   When , the exponent approaches negative infinity as increases. Consequently,   Notice that the parameter describing the rate of exponential growth or decay in the time domain appears as a shift in the denominator of the transformed function.   "
+},
+{
+  "id": "sec-laplace-transform-intro-16",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-16",
+  "type": "Example",
+  "number": "1.3.12",
+  "title": "The Laplace Transform of a Linear Function.",
+  "body": " The Laplace Transform of a Linear Function   Determine the Laplace transform of Using the definition gives   Recall the integration by parts formula Let Then Consequently,   When , exponential decay dominates linear growth, and Consequently,   Thus,    "
+},
+{
+  "id": "sec-laplace-transform-intro-17",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-17",
+  "type": "Remark",
+  "number": "1.3.13",
+  "title": "",
+  "body": " The preceding example illustrates how we can use integration by parts to relate the Laplace transform of one function to the Laplace transform of another function.  More generally, for a positive integer , integration by parts gives Repeatedly applying this relationship gives   Thus, the Laplace transform of a power function is a rational function of .  "
 },
 {
   "id": "def-inverse-laplace-transform",
   "level": "2",
   "url": "fo3.html#def-inverse-laplace-transform",
   "type": "Definition",
-  "number": "1.3.2",
+  "number": "1.3.14",
   "title": "Inverse Laplace Transform.",
-  "body": " Inverse Laplace Transform  Laplace transform (inverse)   The inverse Laplace transform of a function is the function whose Laplace transform is , i.e the inverse Laplace transform undoes the Laplace transform.   "
+  "body": " Inverse Laplace Transform  Laplace transform (inverse)   Suppose that the Laplace transform of a continuous function is given by The inverse Laplace transform of recovers the original function:    "
 },
 {
-  "id": "sec-laplace-transform-intro-4",
+  "id": "sec-laplace-transform-intro-19",
   "level": "2",
-  "url": "fo3.html#sec-laplace-transform-intro-4",
+  "url": "fo3.html#sec-laplace-transform-intro-19",
+  "type": "Remark",
+  "number": "1.3.15",
+  "title": "",
+  "body": " The Laplace transform of a continuous function of exponential order uniquely determines that function.  For piecewise continuous functions, changing the value of a function at an isolated point does not change its Laplace transform. Consequently, uniqueness in this more general setting is understood with an appropriate qualification at discontinuities.  For the continuous functions that we will primarily encounter in this section, we can interpret the inverse Laplace transform as a transformation which recovers the original function.  "
+},
+{
+  "id": "sec-laplace-transform-intro-20",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-20",
   "type": "Example",
-  "number": "1.3.3",
-  "title": "",
-  "body": "  The Laplace transform of a constant function is computed below: So    "
-},
-{
-  "id": "sec-laplace-transform-intro-5",
-  "level": "2",
-  "url": "fo3.html#sec-laplace-transform-intro-5",
-  "type": "Example",
-  "number": "1.3.4",
-  "title": "",
-  "body": "  The inverse Laplace transform of the function is .   "
-},
-{
-  "id": "sec-laplace-transform-intro-6",
-  "level": "2",
-  "url": "fo3.html#sec-laplace-transform-intro-6",
-  "type": "Checkpoint",
-  "number": "1.3.5",
-  "title": "",
-  "body": "  Show that for , . You will need to use integration by parts:    "
-},
-{
-  "id": "sec-laplace-transform-intro-7",
-  "level": "2",
-  "url": "fo3.html#sec-laplace-transform-intro-7",
-  "type": "Checkpoint",
-  "number": "1.3.6",
-  "title": "",
-  "body": "  Show that for (where is constant), What condition(s) on must be considered in order for the Laplace transform to exist?   "
+  "number": "1.3.16",
+  "title": "Interpreting the Inverse Transform.",
+  "body": " Interpreting the Inverse Transform   We previously established that Consequently,   For example, while   Notice that the sign appearing in the denominator of the transformed function allows us to distinguish between exponential growth and exponential decay in the original function.   "
 },
 {
   "id": "table-laplace-transforms-first",
   "level": "2",
   "url": "fo3.html#table-laplace-transforms-first",
   "type": "Table",
-  "number": "1.3.7",
+  "number": "1.3.17",
   "title": "Table of Laplace Transforms (First)",
-  "body": " Table of Laplace Transforms (First)       1 ,    ,    , ,    ,    ,    ,    ,    ,    ,    ,    , ,     "
+  "body": " Table of Laplace Transforms (First)      Convergence                                                                 "
+},
+{
+  "id": "sec-laplace-transform-intro-26",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-26",
+  "type": "Example",
+  "number": "1.3.18",
+  "title": "",
+  "body": "  Determine the inverse Laplace transform of Using , we recognize that Since , we obtain    "
+},
+{
+  "id": "sec-laplace-transform-intro-27",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-27",
+  "type": "Checkpoint",
+  "number": "1.3.19",
+  "title": "",
+  "body": "  Use the definition of the Laplace transform to establish that Determine the values of for which the improper integral converges.   "
+},
+{
+  "id": "sec-laplace-transform-intro-28",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-28",
+  "type": "Checkpoint",
+  "number": "1.3.20",
+  "title": "",
+  "body": "  Use integration by parts and the fact that to establish that    "
+},
+{
+  "id": "sec-laplace-transform-intro-29",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-29",
+  "type": "Checkpoint",
+  "number": "1.3.21",
+  "title": "",
+  "body": "  Use to determine each of the following Laplace transforms.                         "
+},
+{
+  "id": "sec-laplace-transform-intro-30",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-intro-30",
+  "type": "Checkpoint",
+  "number": "1.3.22",
+  "title": "",
+  "body": "  Determine each of the following inverse Laplace transforms.                              "
 },
 {
   "id": "thm-laplace-transform-linear",
   "level": "2",
   "url": "fo3.html#thm-laplace-transform-linear",
   "type": "Theorem",
-  "number": "1.3.8",
+  "number": "1.3.23",
   "title": "The Laplace Transform Is Linear.",
-  "body": " The Laplace Transform Is Linear   Let be two functions with Laplace transforms and , respectively. Let be constants. Then,    "
+  "body": " The Laplace Transform Is Linear   Let and be functions having Laplace transforms and If , then wherever both transforms exist.    Using the definition of the Laplace transform and the linearity of integration gives    "
 },
 {
-  "id": "sec-laplace-transform-properties-3",
+  "id": "sec-laplace-transform-properties-6",
   "level": "2",
-  "url": "fo3.html#sec-laplace-transform-properties-3",
+  "url": "fo3.html#sec-laplace-transform-properties-6",
+  "type": "Remark",
+  "number": "1.3.24",
+  "title": "",
+  "body": " Recall that in we established what it means to form a linear combination of functions.  The preceding theorem establishes that the Laplace transform preserves linear combinations.  In other words, transforming a linear combination of functions produces the same result as transforming each function individually and then forming the corresponding linear combination.  This property will be particularly useful when transforming linear differential equations because such equations are constructed from linear combinations of an unknown function and its derivatives.  "
+},
+{
+  "id": "sec-laplace-transform-properties-7",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-properties-7",
+  "type": "Example",
+  "number": "1.3.25",
+  "title": "",
+  "body": "  Determine the Laplace transform of Using the linearity of the Laplace transform gives    "
+},
+{
+  "id": "thm-inverse-laplace-transform-linear",
+  "level": "2",
+  "url": "fo3.html#thm-inverse-laplace-transform-linear",
+  "type": "Theorem",
+  "number": "1.3.26",
+  "title": "The Inverse Laplace Transform Is Linear.",
+  "body": " The Inverse Laplace Transform Is Linear   Suppose that and are Laplace transforms of the functions and , respectively. If , then     By the linearity of the Laplace transform, Consequently, taking the inverse Laplace transform gives    "
+},
+{
+  "id": "sec-laplace-transform-properties-9",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-properties-9",
+  "type": "Example",
+  "number": "1.3.27",
+  "title": "",
+  "body": "  Determine the inverse Laplace transform of Using the linearity of the inverse Laplace transform, we obtain    "
+},
+{
+  "id": "sec-laplace-transform-properties-10",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-properties-10",
+  "type": "Remark",
+  "number": "1.3.28",
+  "title": "",
+  "body": " Although the Laplace transform preserves linear combinations, it does not generally preserve products.  For example, consider We know that However, Consequently, in general.  In , we will investigate an operation involving two functions whose Laplace transform is the product of the transforms of the individual functions.  "
+},
+{
+  "id": "thm-laplace-transform-exponential-shift",
+  "level": "2",
+  "url": "fo3.html#thm-laplace-transform-exponential-shift",
+  "type": "Theorem",
+  "number": "1.3.29",
+  "title": "Exponential Shifting Property.",
+  "body": " Exponential Shifting Property   Suppose that exists for . Then     Using the definition of the Laplace transform gives The integral converges whenever , or equivalently, whenever .   "
+},
+{
+  "id": "sec-laplace-transform-properties-12",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-properties-12",
+  "type": "Example",
+  "number": "1.3.30",
+  "title": "",
+  "body": "  Determine the Laplace transform of Recall that Multiplication by corresponds to replacing by . Consequently,   Notice that multiplying a function by an exponential function in the time domain corresponds to a translation in the transform domain.   "
+},
+{
+  "id": "sec-laplace-transform-properties-13",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-properties-13",
+  "type": "Example",
+  "number": "1.3.31",
+  "title": "",
+  "body": "  Determine the inverse Laplace transform of Since the exponential shifting property gives    "
+},
+{
+  "id": "thm-laplace-transform-first-derivative",
+  "level": "2",
+  "url": "fo3.html#thm-laplace-transform-first-derivative",
+  "type": "Theorem",
+  "number": "1.3.32",
+  "title": "The Laplace Transform of a Derivative.",
+  "body": " The Laplace Transform of a Derivative   Suppose that is continuous on , that is piecewise continuous on every finite interval, and that both functions are of exponential order.  If then, for sufficiently large values of ,     Using the definition of the Laplace transform gives We can use integration by parts with Then Consequently,   Since is of exponential order, for sufficiently large values of , Consequently,    "
+},
+{
+  "id": "sec-laplace-transform-properties-17",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-properties-17",
+  "type": "Remark",
+  "number": "1.3.33",
+  "title": "",
+  "body": " There are two particularly important ideas illustrated by .   Differentiation in the time domain corresponds to multiplication by in the transform domain, together with a correction involving the initial value.    The initial value of the function is incorporated directly into the transformed representation of its derivative.     Consequently, if we transform a differential equation, the derivatives appearing in the equation can be replaced by algebraic expressions involving the transformed function and its initial values.  "
+},
+{
+  "id": "sec-laplace-transform-properties-18",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-properties-18",
+  "type": "Example",
+  "number": "1.3.34",
+  "title": "Verifying the Derivative Property.",
+  "body": " Verifying the Derivative Property   Consider the function We know that Consequently, we can compute the Laplace transform of the derivative directly:   Alternatively, we know that Using the derivative property gives   Both approaches produce the same transformed function.   "
+},
+{
+  "id": "sec-laplace-transform-properties-19",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-properties-19",
+  "type": "Example",
+  "number": "1.3.35",
+  "title": "The Role of the Initial Value.",
+  "body": " The Role of the Initial Value   Consider the two functions Notice that Consequently, the Laplace transforms of their derivatives must be equal.  However, the Laplace transforms of the original functions are different: and   Applying the derivative property to the first function gives Applying the derivative property to the second function gives   Notice that the correction involving the initial value accounts for the constant difference between the two functions.  Without this correction, multiplying the transformed functions by would incorrectly produce different transforms for their identical derivatives.   "
+},
+{
+  "id": "sec-laplace-transform-properties-20",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-properties-20",
   "type": "Checkpoint",
-  "number": "1.3.9",
+  "number": "1.3.36",
   "title": "",
-  "body": "  Convince yourself why this is true- think about the definition of the transform.   "
+  "body": "  Suppose that Determine the Laplace transform of in two ways:   Differentiate the function and then take the Laplace transform.    Use the derivative property of the Laplace transform.     Verify that both approaches produce the same result.   "
 },
 {
-  "id": "sec-laplace-transform-solving-first-order-2",
+  "id": "sec-laplace-transform-properties-21",
   "level": "2",
-  "url": "fo3.html#sec-laplace-transform-solving-first-order-2",
-  "type": "Example",
-  "number": "1.3.10",
+  "url": "fo3.html#sec-laplace-transform-properties-21",
+  "type": "Checkpoint",
+  "number": "1.3.37",
   "title": "",
-  "body": "  We can compute the Laplace transform of a derivative. Consider a function and its derivative, . We can use integration by parts to find : So, taking the Laplace transform of a derivative requires the knowledge of the initial value of the function .   "
+  "body": "  Determine the Laplace transform of each of the following functions.                     "
 },
 {
-  "id": "sec-laplace-transform-solving-first-order-3",
+  "id": "sec-laplace-transform-properties-22",
   "level": "2",
-  "url": "fo3.html#sec-laplace-transform-solving-first-order-3",
-  "type": "Example",
-  "number": "1.3.11",
+  "url": "fo3.html#sec-laplace-transform-properties-22",
+  "type": "Checkpoint",
+  "number": "1.3.38",
   "title": "",
-  "body": "  Let and ; to find , we know that But we also know that from , so we have or so that Using to find the inverse transform, we get which is what we would have gotten if we solved the initial value problem using the techniques we already know.   "
+  "body": "  Suppose that and Determine the Laplace transform of without first determining the function .  Then use the inverse Laplace transform to determine both and .   "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-4",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-4",
+  "type": "Example",
+  "number": "1.3.39",
+  "title": "Recovering a Function from Its Derivative.",
+  "body": " Recovering a Function from Its Derivative   Consider the initial value problem From our study of integral calculus, we already know that the solution is We will now recover this same solution using the Laplace transform.  Taking the Laplace transform of both sides of the differential equation gives Using the derivative property and the table of Laplace transforms gives   Notice that the resulting equation no longer contains a derivative of an unknown function. Instead, it is an algebraic equation involving the transformed function .  Solving for gives Taking the inverse Laplace transform gives   Thus, we recover the same solution that we previously obtained using integration.   "
 },
 {
   "id": "sec-laplace-transform-solving-first-order-5",
   "level": "2",
   "url": "fo3.html#sec-laplace-transform-solving-first-order-5",
-  "type": "Example",
-  "number": "1.3.12",
+  "type": "Remark",
+  "number": "1.3.40",
   "title": "",
-  "body": "  Suppose we wish to solve the initial value problem using the Laplace transform.  Begin by taking the transform of both sides. and So all together, the transformed equation is   Rearranging to solve for , we have The first term requires partial fraction decomposition. Write it as Now, from which we get the system and the solutions of , and . This gives   To use the inverse transform, we need to write each term on the right hand side in a way which is consistent with . First, Now applying the inverse transform to each term gives us   We could have used the integrating factor instead of the Laplace transform; this would be a good place to practice that technique.   "
+  "body": " In the preceding example, we did not introduce an arbitrary constant and then determine its value using the initial condition.  Instead, the initial condition appeared immediately when we transformed the derivative of the unknown function.  Consequently, the transformed equation already incorporated the information provided by the initial condition.  "
 },
 {
-  "id": "sec-laplace-transform-solving-first-order-6",
+  "id": "def-forcing-function",
   "level": "2",
-  "url": "fo3.html#sec-laplace-transform-solving-first-order-6",
-  "type": "Checkpoint",
-  "number": "1.3.13",
+  "url": "fo3.html#def-forcing-function",
+  "type": "Definition",
+  "number": "1.3.41",
+  "title": "Forcing Function.",
+  "body": " Forcing Function  forcing function  forcing term   Consider a first-order, linear differential equation of the form where and are constants and .  The function is called the forcing function or forcing term .  When for every value of , the differential equation is homogeneous. Otherwise, the differential equation is nonhomogeneous.   "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-7",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-7",
+  "type": "Remark",
+  "number": "1.3.42",
   "title": "",
-  "body": "  Show that the solution to the IVP is given by    "
+  "body": " In mathematical models, a forcing function often describes an external influence on the quantity represented by the dependent variable.  For example, consider the differential equation where represents the amount of a substance present at time .  The expression describes a rate of removal proportional to the current amount of the substance. The expression might describe the rate at which the substance is being introduced from an external source.  When the forcing function is zero, the behavior of the quantity is determined entirely by the removal process and the initial amount. When the forcing function is nonzero, the external source also contributes to the behavior of the quantity.  "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-8",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-8",
+  "type": "Example",
+  "number": "1.3.43",
+  "title": "Solving a Homogeneous Differential Equation.",
+  "body": " Solving a Homogeneous Differential Equation   Solve the initial value problem Taking the Laplace transform of both sides gives Using linearity and the derivative property gives Solving for the transformed function gives Taking the inverse Laplace transform gives   Recall that this initial value problem could also be solved using separation of variables. Both techniques produce the same solution.   "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-9",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-9",
+  "type": "Example",
+  "number": "1.3.44",
+  "title": "Solving a Differential Equation with Constant Forcing.",
+  "body": " Solving a Differential Equation with Constant Forcing   Solve the initial value problem Taking the Laplace transform gives Consequently,   Although we have determined the transformed function, it is not immediately clear how to determine its inverse Laplace transform.  We need to express the transformed function as a linear combination of expressions that we recognize from our table of Laplace transforms.  Using partial fraction decomposition, write Multiplying both sides by gives Setting gives so . Setting gives so .  Consequently, Taking the inverse Laplace transform gives   Notice that and The exponential term accounts for the difference between the initial value and the constant solution .   "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-10",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-10",
+  "type": "Remark",
+  "number": "1.3.45",
+  "title": "",
+  "body": " The preceding example illustrates the importance of algebra when using the Laplace transform to solve differential equations.  After transforming the differential equation, the principal mathematical challenge is often not solving the resulting equation for the transformed function.  Rather, the challenge is rewriting the transformed function in a form which allows us to recognize its inverse Laplace transform.  Consequently, techniques such as factoring, completing the square, and partial fraction decomposition will play an important role in our use of the Laplace transform.  "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-11",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-11",
+  "type": "Example",
+  "number": "1.3.46",
+  "title": "Solving a Differential Equation with Exponential Forcing.",
+  "body": " Solving a Differential Equation with Exponential Forcing   Solve the initial value problem Taking the Laplace transform gives Consequently,   Using partial fraction decomposition, write Consequently, Setting gives so . Setting gives so .  Thus, Taking the inverse Laplace transform gives   Notice that the solution involves two exponential functions. The exponent is associated with the homogeneous differential equation while the exponent is associated with the forcing function.   "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-12",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-12",
+  "type": "Example",
+  "number": "1.3.47",
+  "title": "Repeated Factors in the Transformed Equation.",
+  "body": " Repeated Factors in the Transformed Equation   Consider the initial value problem This differential equation differs from the preceding example only in the exponential function appearing in the forcing term.  Taking the Laplace transform gives Consequently,   Unlike the preceding example, the denominator of the second term contains a repeated factor.  Recall that Consequently, taking the inverse Laplace transform gives   Notice that when the exponential function appearing in the forcing term is also a solution to the corresponding homogeneous equation, the resulting solution involves a product of a polynomial and an exponential function.  We will encounter this mathematical phenomenon again when investigating higher-order differential equations in Module SO.   "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-13",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-13",
+  "type": "Example",
+  "number": "1.3.48",
+  "title": "Solving a Differential Equation with Polynomial Forcing.",
+  "body": " Solving a Differential Equation with Polynomial Forcing   Solve the initial value problem Taking the Laplace transform gives Consequently,   Using partial fraction decomposition, write Multiplying by the common denominator gives Setting gives , while setting gives . Comparing coefficients of gives .  Consequently, Taking the inverse Laplace transform gives   Notice that the solution contains a polynomial component and an exponential component. The exponential component approaches zero as increases, while the polynomial component determines the long-term behavior of the solution.   "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-14",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-14",
+  "type": "Example",
+  "number": "1.3.49",
+  "title": "Solving a Differential Equation with Sinusoidal Forcing.",
+  "body": " Solving a Differential Equation with Sinusoidal Forcing   Suppose that we wish to solve the initial value problem Begin by taking the Laplace transform of the left-hand side: The transform of the right-hand side is given by Consequently, the transformed equation is   Solving for gives   The first term requires partial fraction decomposition. Since the denominator contains an irreducible quadratic factor, write Multiplying by the common denominator gives Expanding and collecting like terms gives Comparing coefficients gives the system Solving this system gives   Consequently,   We must now rewrite the transformed function so that each term corresponds to an expression appearing in our table of Laplace transforms.  In particular, notice that Consequently, Taking the inverse Laplace transform gives   Notice that the solution contains both an oscillatory component and an exponentially growing component. The oscillatory component is associated with the forcing function, while the exponential component is associated with the homogeneous differential equation.  Although the forcing function remains bounded, the solution itself does not remain bounded.   "
+},
+{
+  "id": "thm-laplace-transform-first-order-ivp",
+  "level": "2",
+  "url": "fo3.html#thm-laplace-transform-first-order-ivp",
+  "type": "Theorem",
+  "number": "1.3.50",
+  "title": "Transforming a First-Order Initial Value Problem.",
+  "body": " Transforming a First-Order Initial Value Problem   Consider the initial value problem where and are constants and .  Suppose that the forcing function is continuous and of exponential order. If and then the transformed solution is given by     Taking the Laplace transform of both sides of the differential equation gives Using the derivative property gives Collecting the terms involving gives Consequently,    "
+},
+{
+  "id": "fig-fo3-transform-process",
+  "level": "2",
+  "url": "fo3.html#fig-fo3-transform-process",
+  "type": "Figure",
+  "number": "1.3.51",
+  "title": "",
+  "body": " Solving a first-order initial value problem by changing its mathematical representation.         Initial Value Problem   ay'+by=f(t)    y(0)=y_0   Transformed Equation   (as+b)Y(s)    =F(s)+ay_0   Transformed Solution   Y(s)=\\frac{F(s)+ay_0}{as+b}   Solution   y(t)=\\mathcal{L}^{-1}\\{Y(s)\\}     \\mathcal{L}    Solve using  algebra    \\mathcal{L}^{-1}               "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-18",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-18",
+  "type": "Remark",
+  "number": "1.3.52",
+  "title": "",
+  "body": " The preceding theorem provides a general relationship between a first-order initial value problem and its transformed solution.  As illustrated in , solving a differential equation using the Laplace transform involves moving between two mathematical representations.  In the time domain, the unknown function satisfies a differential equation. In the transform domain, the transformed function satisfies an algebraic equation.  After determining the transformed function using algebra, we recover the solution to the original differential equation using the inverse Laplace transform.  "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-20",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-20",
+  "type": "Remark",
+  "number": "1.3.53",
+  "title": "",
+  "body": " The general transformed solution can be rewritten as   Notice that the first term depends on the initial condition but not on the forcing function. The second term depends on the forcing function but not on the initial condition.  Taking the inverse Laplace transform and using linearity gives   Thus, the solution can be understood as the sum of two contributions:   A contribution associated with the initial condition in the absence of forcing.    A contribution associated with the forcing function when the initial value is zero.     These contributions are sometimes referred to as the zero-input response and the zero-state response , respectively.  "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-21",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-21",
+  "type": "Example",
+  "number": "1.3.54",
+  "title": "Initial Conditions and Forcing Contributions.",
+  "body": " Initial Conditions and Forcing Contributions   Consider the family of initial value problems where is a constant.  Taking the Laplace transform gives Consequently, Using partial fraction decomposition, we obtain Taking the inverse Laplace transform gives   We can identify two distinct contributions to the solution: and The complete solution is given by    Investigating the contributions of the initial condition and the forcing function to the complete solution.    In , vary the initial value while keeping the forcing constant fixed.  Notice that changing the initial value changes the initial-condition contribution but does not change the forcing contribution.  Now vary the forcing constant while keeping the initial value fixed. Notice that changing the forcing constant changes the forcing contribution but does not change the initial-condition contribution.  Further, notice that Consequently,   Although the forcing function influences the subsequent behavior of the solution, the initial value is determined entirely by the initial condition.   "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-22",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-22",
+  "type": "Remark",
+  "number": "1.3.56",
+  "title": "",
+  "body": " We can also use the preceding example to investigate the long-term behavior of the solution.  Since we have and Consequently,   For this differential equation, the influence of the initial condition decreases over time, while the forcing function determines the limiting value of the solution.  However, this behavior is not exhibited by every linear differential equation. Recall the earlier example whose solution contained an exponentially growing component.  The distinction between the contributions of initial conditions and forcing functions will become increasingly important in our study of higher-order differential equations.  "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-23",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-23",
+  "type": "Example",
+  "number": "1.3.57",
+  "title": "Comparing Solution Techniques.",
+  "body": " Comparing Solution Techniques   Consider the initial value problem We previously used the Laplace transform to determine the solution   However, the differential equation is also separable. Rearranging gives The constant solution does not satisfy the initial condition. For solutions avoiding this value, separation of variables gives Applying the initial condition gives so . Consequently,   Both techniques produce the same solution, but the mathematical processes are different.  Separation of variables involves rearranging the differential equation and integrating. The Laplace transform involves changing the representation of the differential equation and solving an algebraic equation.  Further, when using separation of variables, the initial condition is typically applied after determining a family of solutions. When using the Laplace transform, the initial condition is incorporated directly into the transformed equation.   "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-24",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-24",
+  "type": "Remark",
+  "number": "1.3.58",
+  "title": "",
+  "body": " Although the Laplace transform is a powerful technique, it is not necessarily the most efficient technique for every differential equation.  For a simple separable differential equation, separation of variables may require substantially less computation.  Further, although we have developed a technique for solving first-order, linear differential equations having constant coefficients, the same algebraic procedure does not immediately extend to equations having variable coefficients or nonlinear terms.  For example, transforming requires us to understand how the Laplace transform interacts with multiplication by the independent variable.  Similarly, transforming does not allow us to replace the transform of with the square of .  Consequently, choosing an appropriate solution technique requires understanding the mathematical structure of the differential equation.  "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-25",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-25",
+  "type": "Checkpoint",
+  "number": "1.3.59",
+  "title": "",
+  "body": "  Show that the solution to the initial value problem is given by Use the Laplace transform to determine the solution.   "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-26",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-26",
+  "type": "Checkpoint",
+  "number": "1.3.60",
+  "title": "",
+  "body": "  Use the Laplace transform to solve each of the following initial value problems.    ,      ,      ,      ,      ,      ,      ,      ,      ,      ,       "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-27",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-27",
+  "type": "Checkpoint",
+  "number": "1.3.61",
+  "title": "",
+  "body": "  Suppose that the Laplace transform of the solution to an initial value problem is given by Further, suppose that the differential equation has the form    Determine the function using the inverse Laplace transform.    Determine the initial value .    Determine the forcing function .    Verify that the resulting initial value problem has the given transformed solution.      "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-28",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-28",
+  "type": "Checkpoint",
+  "number": "1.3.62",
+  "title": "",
+  "body": "  Consider the two initial value problems and    Use the Laplace transform to determine both solutions.    Determine the function .    Show that satisfies the homogeneous differential equation     Explain why the forcing function does not appear in the differential equation satisfied by the difference of the two solutions.      "
+},
+{
+  "id": "sec-laplace-transform-solving-first-order-29",
+  "level": "2",
+  "url": "fo3.html#sec-laplace-transform-solving-first-order-29",
+  "type": "Checkpoint",
+  "number": "1.3.63",
+  "title": "",
+  "body": "  Consider the initial value problem    Determine the transformed solution in terms of and .    Determine the contribution to the solution associated with the initial condition.    Determine the contribution to the solution associated with the forcing function.    Determine the limiting value of the solution as .    Determine the relationship between and for which the solution is constant.      "
 },
 {
   "id": "fo4",
@@ -439,7 +1627,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "1.4",
   "title": "FO4: Slope Fields",
-  "body": " FO4: Slope Fields     I can use a slope field to analyze the behaviors of solutions to a differential equation.      Slope Field  slope field   For a differential equation of the form , its slope field is the collection of lines of slopes to solution curves at various points in the plane.      The slope field for the differential equation is given below, along with three solution curves.      f(x,y) = 3*x^2 -5        x    y(x)   gap = 1          The slope field of , along with three solutions   This is separable, and we get the family of solutions , which aligns well with the images in the graph above. The different curves drawn correspond to different initial values of the function.      Slope fields can be used to analyze the qualitative behavior of solutions to functions. Take for example the differential equation This is neither linear nor separable, so we can't solve it using any known techniques. The slope field can help us determine the long-term behavior of the ODE.      f(t,y) = t - y^2        t    y(t)   gap = 1          The slope field of       Below is the slope field for the differential equation .      f(t,y) = t - 2*t*y        t    x(t)   gap = 1          The slope field of .      Describe the behavior of the solution when .    The equation is separable. Determine the solution and compare the behaviors.       "
+  "body": " FO4: Slope Fields     I can use a slope field to analyze the behaviors of solutions to a differential equation.      In the preceding sections, we developed two techniques for determining solutions to first-order differential equations: separation of variables and the Laplace transform.  However, not every differential equation can be solved using these techniques. Further, even when we can determine an expression for a solution, that expression may not provide an immediately recognizable description of the behavior of the solution.  Consider, for example, the differential equation This differential equation is neither linear nor separable. Consequently, neither of the solution techniques that we have developed thus far is directly applicable.  Nevertheless, the differential equation provides us with information about the behavior of its solutions.  Recall from our study of differential calculus that the derivative of a function at a particular input describes the slope of the line tangent to the graph of the function at that input.  Consequently, although we may not know an expression for a solution to a differential equation, we may still know something about the slopes of the lines tangent to its graph.  In this section, we will investigate how we can use this information to develop a graphical representation of a differential equation and use that representation to analyze the behavior of its solutions.    Constructing Slope Fields  Consider a first-order differential equation of the form If is a solution to the differential equation, then   Suppose that the graph of a solution passes through a point . In other words, suppose that Then the differential equation requires that   Thus, the differential equation determines the slope of the line tangent to any solution curve passing through the point .  Notice that we can determine this slope without knowing an expression for the solution itself.   Determining Slopes from a Differential Equation   Consider the differential equation Suppose that a solution to the differential equation satisfies Then the graph of the solution passes through the point .  Using the differential equation, we obtain Consequently, the slope of the line tangent to the solution curve at is one.  Similarly, if a solution passes through the point , then Consequently, the slope of the line tangent to that solution curve at is negative two.  Finally, if a solution passes through the point , then Consequently, the solution curve has a horizontal tangent line at that point.   The differential equation determines the slope associated with each point in the plane.           (2,1)    m=1      (1,3)    m=-2      (2,2)    m=0             In , a short line segment has been drawn at each of the three points. Each line segment has the slope prescribed by the differential equation at that point.  These line segments are not necessarily portions of solution curves. Rather, they indicate the directions that solution curves must follow as they pass through the corresponding points.    We can repeat the process illustrated in the preceding example at many different points in the plane.  For the differential equation some of the resulting slopes are given in the following table.   Slopes Associated with the Differential Equation                                                     Drawing a short line segment having the appropriate slope at each of these points produces a graphical representation of the differential equation.   Slope Field  slope field  direction field   Consider a first-order differential equation of the form A slope field , also called a direction field , is a graphical representation of the differential equation consisting of short line segments drawn at various points in the plane.  The line segment drawn at a point has slope provided that is defined.     A slope field for the differential equation .     f(x,y) = x-y               A differential equation of the form can be interpreted as a function assigning a slope to each point in its domain.  A slope field provides a graphical representation of this assignment.  Notice that the differential equation determines slopes at every point where is defined, even though we draw line segments at only finitely many points.  Consequently, the displayed slope field provides a sample of the information contained in the differential equation.    Constructing a Slope Field  To construct a slope field for a differential equation of the form we can use the following process.   Select a collection of points in the plane.    At each point , evaluate to determine the slope prescribed by the differential equation.    Draw a short line segment centered at each point having the corresponding slope.    Examine the resulting collection of line segments for patterns.       Recognizing Patterns in a Slope Field   Consider again the differential equation Notice that the slope prescribed at a point depends on the difference between its horizontal and vertical coordinates.  For example, the points all satisfy . Consequently, the line segments associated with these points are horizontal.  Similarly, the points all satisfy . Consequently, the line segments associated with these points all have slope one.  Thus, the differential equation prescribes the same slope at every point satisfying where is a constant.     Isocline  isocline   Consider a differential equation of the form An isocline is a curve along which the differential equation prescribes a constant slope.  More specifically, an isocline associated with the slope is a curve satisfying      For the differential equation the isoclines are given by These are parallel lines.  Notice that an isocline is not necessarily a solution curve. The isocline describes a collection of points at which the differential equation prescribes the same slope. Its own slope need not agree with the prescribed slope.     Consider the differential equation    Determine the slope prescribed at each of the points , , , and .    Determine the isocline associated with slope zero.    Determine the isocline associated with slope two.    Construct a slope field using a collection of points of your choice.         Solution Curves and Initial Conditions  A slope field represents a differential equation rather than an individual solution to that differential equation.  However, because the differential equation describes the derivative of a solution, the slope field provides information about the shape of its graph.   Solution Curve  solution curve   If is a solution to a differential equation on an interval , then the graph of over that interval is called a solution curve .    If is a solution to the differential equation then at every point on its graph, the slope of the tangent line agrees with the slope prescribed by the differential equation.  Informally, we can think of a solution curve as a curve that follows the directions indicated by the slope field.   Relating a Slope Field to a Family of Solutions   Consider the differential equation Notice that the expression on the right-hand side depends only on the independent variable.  Consequently, every point having the same horizontal coordinate is assigned the same slope, regardless of its vertical coordinate.  Since the differential equation is separable, we can determine its family of solutions:   Different values of produce different solution curves. However, all of these solution curves must follow the directions prescribed by the same slope field.   The slope field of together with three members of its family of solutions.     f(x,y) = 3*x^2-5  g(x) = x^3-5*x-4  h(x) = x^3-5*x  j(x) = x^3-5*x+4                    Notice that the solution curves in have the same shape but different vertical positions.  This occurs because changing the constant changes the value of the function without changing its derivative.     Recall from FO1 that an initial condition provides information about a particular solution to a differential equation.  Geometrically, an initial condition of the form specifies a point through which the corresponding solution curve must pass.  The differential equation then prescribes the slopes that the solution curve must exhibit as it passes through points in the plane.    Investigating Initial Conditions   Consider the initial value problem Using the family of solutions determined in the preceding example, we obtain Applying the initial condition gives Consequently, the solution is    Changing the initial condition selects a different solution curve within the same slope field.    In , vary the initial value .  Notice that changing the initial condition changes the solution curve but does not change the slope field.  Further, notice that the locations of the horizontal tangencies do not change as the initial value changes.  This occurs because the derivative of every member of the family is given by Consequently, every member of the family has horizontal tangencies when     Although the preceding differential equation produces solution curves that are vertical translations of one another, this is not a property of every differential equation.   When Slopes Depend on the Dependent Variable   Consider the differential equation Unlike the preceding example, the slope prescribed by this differential equation depends only on the dependent variable.  Consequently, points having the same vertical coordinate are assigned the same slope.  Recall from FO2 that the family of solutions is given by    The slope field of and several solution curves.     f(x,y) = y  g(x) = exp(x)  h(x) = 2*exp(x)  j(x) = -exp(x)  k(x) = -2*exp(x)            y=0                Notice that changing the constant does not simply translate the solution curve vertically.  Instead, changing changes the vertical scale of the curve and may change whether the solution is increasing, decreasing, or constant.  These differences are reflected in the slope field.     The preceding examples illustrate three possible structures for a first-order differential equation:   If , then the slopes depend only on the independent variable. The slope field exhibits a pattern of identical slopes along vertical lines.    If , then the slopes depend only on the dependent variable. The slope field exhibits a pattern of identical slopes along horizontal lines.    If , then the slopes may depend on both the independent and dependent variables.     Differential equations whose right-hand sides depend only on the dependent variable will be of particular interest in FO5.    Local Existence and Uniqueness   Consider the initial value problem Suppose that and are continuous on an open rectangle containing the point .  Then there exists a unique solution to the initial value problem on some open interval containing .     The preceding theorem provides a mathematical justification for interpreting an initial condition as selecting a particular solution curve.  Under the conditions of the theorem, there is exactly one local solution passing through the point specified by the initial condition.  Consequently, two distinct solution curves cannot intersect at a point in a region where the conditions of the theorem hold.  If two solution curves intersected, then there would be two different solutions satisfying the same initial condition. This would contradict uniqueness.  Notice that the theorem guarantees the existence of a solution on some interval containing the initial input. It does not guarantee that the solution exists for every real value of the independent variable.    When Uniqueness Is Not Guaranteed   Consider the initial value problem Notice that the function satisfies both the differential equation and the initial condition.  However, the function also satisfies both conditions, since    Two distinct solution curves passing through the origin for the differential equation .     f(x,y) = 3*abs(y)^(2\/3)  g(x) = x^3          y=x^3    y=0              Consequently, the initial value problem has more than one solution.  This does not contradict . Although is continuous everywhere, the partial derivative is not defined when .  Consequently, the conditions of the theorem are not satisfied at the point .      Analyzing the Qualitative Behavior of Solutions  Thus far, we have used slope fields primarily to investigate the relationship between differential equations and known solution curves.  However, one of the principal advantages of a slope field is that it can provide information about solutions whose expressions are unknown.  In particular, we can use a slope field to investigate the intervals on which solutions increase or decrease, the locations of possible extrema, and the ways in which solutions behave as the independent variable changes.   Increasing and Decreasing Behavior  Recall from differential calculus that the sign of the derivative provides information about whether a function is increasing or decreasing.  For a solution to the differential equation the sign of the derivative is determined by the sign of along the solution curve.   Interpreting the Sign of the Slope  Suppose that is a solution to the differential equation    On intervals where , the solution is increasing.    On intervals where , the solution is decreasing.    At points where , the solution curve has a horizontal tangent line.       Identifying Regions of Increasing and Decreasing Behavior   Consider the differential equation Notice that precisely when Consequently, solution curves are increasing while they lie below the line .  Similarly, solution curves are decreasing while they lie above the line .  At points along the line , the differential equation prescribes a slope of zero.   The line separates regions of positive and negative slopes for the differential equation .     f(x,y) = x-y  g(x) = x         y'<0   Decreasing    y'>0   Increasing   y=x            Notice that the behavior of a solution may change as the solution moves from one region to another.  A solution that initially lies above the line is initially decreasing. If the solution later crosses the line into the region below it, the solution begins increasing.      Horizontal Tangencies and Constant Solutions  Points at which the differential equation prescribes a slope of zero are particularly useful when investigating qualitative behavior.   Zero Isocline  zero isocline   For a differential equation of the form a zero isocline is a curve along which   Consequently, any solution curve passing through a point on a zero isocline has a horizontal tangent line at that point.     A zero isocline is not necessarily a solution curve.  For example, the zero isocline associated with the differential equation is the line .  However, the function is not a solution to the differential equation, since while   The zero isocline describes where solution curves have horizontal tangencies. It does not necessarily describe a curve that solutions follow.    Identifying Constant Solutions   Consider the differential equation The differential equation prescribes a slope of zero whenever Consequently, the zero isoclines are given by   Unlike the zero isocline in the preceding example, both of these curves are solution curves.  Indeed, the constant functions have derivatives equal to zero and satisfy the differential equation for every value of .   The slope field of contains two constant solution curves.     f(x,y) = y*(2-y)  g(x) = 2\/(1+7*exp(-2*x))  h(x) = 2\/(1+exp(-2*x))  j(x) = 2\/(1-(3\/7)*exp(-2*x))            y=0    y=2                Notice that the constant solution curves separate the plane into three regions.   When , the differential equation prescribes negative slopes.    When , the differential equation prescribes positive slopes.    When , the differential equation prescribes negative slopes.     Consequently, solutions beginning between zero and two increase, while solutions beginning above two decrease.  Further, since the conditions of hold everywhere for this differential equation, nonconstant solution curves cannot cross either constant solution curve.  Thus, a solution beginning between zero and two remains between zero and two throughout its interval of existence.     Constant solutions can provide important information about the behavior of nearby nonconstant solutions.  In FO5, we will investigate constant solutions in greater detail and develop terminology for describing how nearby solutions behave.     Investigating a Nonlinear Differential Equation   Analyzing Solutions without Determining Their Expressions   Consider the differential equation This differential equation is neither linear nor separable.  Although we cannot directly apply the solution techniques developed in FO2 and FO3, we can investigate the behavior of solutions using the information provided by the differential equation.  First, notice that the differential equation prescribes a slope of zero whenever Consequently, the zero isocline is given by   Equivalently, for , we can describe the zero isocline using the two branches   Neither branch is itself a solution to the differential equation. Instead, the branches describe points at which solution curves have horizontal tangencies.   The slope field of together with its zero isocline and several solution curves.     f(t,y) = t-y^2  g(t) = sqrt(t)  h(t) = -sqrt(t)            y=\\sqrt{t}    y=-\\sqrt{t}                For , we have for every real value of . Consequently, all solutions are decreasing while .  For , the sign of the derivative depends on the position of the solution curve relative to the zero isocline.  In particular,   If , then .    If , then .    If , then .     Consequently, we can identify regions of increasing and decreasing behavior without determining an expression for any individual solution.  Further, we can use the slope field to approximate the shapes of solution curves corresponding to different initial conditions.     A slope field can suggest information about the long-term behavior of a solution.  However, a displayed slope field represents only a finite portion of the plane. Consequently, we should distinguish between behavior suggested by a graphical representation and behavior established through a mathematical argument.  For example, a solution curve that appears to approach another curve within the displayed region need not continue doing so indefinitely.  Similarly, a solution curve leaving the displayed region does not, by itself, establish that the solution becomes unbounded.     Concavity of Solution Curves  Recall from differential calculus that the second derivative of a function provides information about the concavity of its graph.  Although a first-order differential equation describes the first derivative of a solution, we may also be able to use it to determine information about the second derivative.  Suppose that Along a solution curve, the dependent variable is itself a function of . Consequently, Assuming that the relevant partial derivatives exist and are continuous, differentiating with respect to gives   Thus, the differential equation can provide information about the concavity of solution curves without requiring an explicit expression for the solutions.    Consider the differential equation Differentiating both sides with respect to gives Substituting the original differential equation into this expression gives   Consequently, solution curves are concave up in regions where and concave down in regions where   Notice that the curve separating regions of different concavities is not the same as the curve separating regions of increasing and decreasing behavior.     When examining a slope field, we should distinguish between the sign of the slopes and how the slopes change along a solution curve.  The sign of the slopes provides information about increasing and decreasing behavior.  Changes in the slopes along a solution curve provide information about concavity.      Comparing Graphical and Algebraic Representations  When a differential equation can be solved using one of our previously developed techniques, we can compare the information obtained from a slope field with the information obtained from an explicit solution.   Predicting and Verifying the Behavior of a Solution   Consider the initial value problem Rearranging the differential equation gives    The slope field associated with the differential equation .     f(t,x) = (1-2*t)*x        (0,5)            Before determining an expression for the solution, let us use the differential equation and its slope field to predict its behavior.  Since the initial value is positive, the solution curve begins above the horizontal axis.  Notice that the function is a constant solution to the differential equation. By uniqueness, the solution satisfying cannot cross this constant solution curve.  Consequently, the solution remains positive throughout its interval of existence.  Since , the sign of the derivative is determined by the sign of .  Thus, we predict that the solution exhibits the following behavior:   The solution is increasing when .    The solution curve has a horizontal tangent line when .    The solution is decreasing when .     Consequently, the solution should attain a maximum value when .  We can verify these predictions by solving the differential equation using separation of variables.  Since the solution is positive, separating variables gives Applying the initial condition gives Consequently, the solution is   Differentiating the solution gives Since the exponential expression is positive, the sign of the derivative is determined by , just as we predicted.  Further, we can now determine the exact maximum value of the solution:   Since as , we also obtain    Investigating how different initial values influence solutions to .    In , vary the initial value.  Investigate how changing the initial value influences the increasing and decreasing behavior of the solution.  In particular, compare the behavior of solutions having positive initial values with the behavior of solutions having negative initial values.     The preceding example illustrates the complementary roles of graphical and algebraic representations.  Using the differential equation and its slope field, we were able to predict the increasing and decreasing behavior of the solution and the location of its maximum.  Using the explicit expression for the solution, we were able to determine the exact maximum value and establish its limiting behavior.  Neither representation is inherently more useful than the other in every situation. Their usefulness depends on the information that we wish to obtain.     Consider the differential equation    Describe the pattern that you expect to observe in its slope field.    Determine where solutions are increasing and decreasing.    Determine where solution curves have horizontal tangencies.    Determine the family of solutions and verify your predictions.         Consider the differential equation    Determine all constant solutions.    Identify regions of positive and negative slopes.    Construct a slope field.    Sketch solution curves corresponding to the initial conditions , , and .    Describe the qualitative behavior of each solution.         Consider the differential equation    Determine the zero isocline.    Identify regions of increasing and decreasing behavior.    Determine whether the zero isocline is itself a solution curve.    Determine an expression for in terms of and .    Determine the regions in which solution curves are concave up or concave down.         Construct examples of differential equations whose slope fields exhibit each of the following characteristics.   Identical slopes along every vertical line.    Identical slopes along every horizontal line.    Horizontal tangencies along the line .    Horizontal tangencies along the parabola .    Exactly two constant solutions.        Understanding Slope Fields  A first-order differential equation describes a relationship between a function and its derivative. A slope field provides a graphical representation of that relationship.  The following ideas are particularly important:   A differential equation of the form assigns a slope to each point in its domain.    A slope field represents these slopes using short line segments.    Solution curves follow the directions prescribed by the differential equation.    An initial condition specifies a point through which a solution curve must pass.    Under appropriate conditions, distinct solution curves cannot intersect.    The signs of the slopes provide information about increasing and decreasing behavior.    Zero isoclines identify points at which solution curves have horizontal tangencies.    Constant solutions can help us understand the behavior of nearby solutions.    Qualitative information about solutions can often be obtained without determining explicit expressions for those solutions.      Throughout this section, we have investigated slope fields associated with differential equations whose right-hand sides may depend on both the independent and dependent variables.  However, we have observed that differential equations of the form produce slope fields having a particularly useful structure.  Since the slopes depend only on the dependent variable, much of the qualitative information contained in the slope field can be represented using a simpler graphical representation.  In the next section, we will investigate these differential equations, identify their constant solutions, and develop a technique for representing their qualitative behavior using a phase line.   "
 },
 {
   "id": "fo4-2",
@@ -451,40 +1639,301 @@ var ptx_lunr_docs = [
   "body": "   I can use a slope field to analyze the behaviors of solutions to a differential equation.    "
 },
 {
+  "id": "sec-slope-fields-construction-6",
+  "level": "2",
+  "url": "fo4.html#sec-slope-fields-construction-6",
+  "type": "Example",
+  "number": "1.4.1",
+  "title": "Determining Slopes from a Differential Equation.",
+  "body": " Determining Slopes from a Differential Equation   Consider the differential equation Suppose that a solution to the differential equation satisfies Then the graph of the solution passes through the point .  Using the differential equation, we obtain Consequently, the slope of the line tangent to the solution curve at is one.  Similarly, if a solution passes through the point , then Consequently, the slope of the line tangent to that solution curve at is negative two.  Finally, if a solution passes through the point , then Consequently, the solution curve has a horizontal tangent line at that point.   The differential equation determines the slope associated with each point in the plane.           (2,1)    m=1      (1,3)    m=-2      (2,2)    m=0             In , a short line segment has been drawn at each of the three points. Each line segment has the slope prescribed by the differential equation at that point.  These line segments are not necessarily portions of solution curves. Rather, they indicate the directions that solution curves must follow as they pass through the corresponding points.   "
+},
+{
+  "id": "table-fo4-slopes",
+  "level": "2",
+  "url": "fo4.html#table-fo4-slopes",
+  "type": "Table",
+  "number": "1.4.3",
+  "title": "Slopes Associated with the Differential Equation <span class=\"process-math\">\\(y'=x-y\\)<\/span>",
+  "body": " Slopes Associated with the Differential Equation                                                    "
+},
+{
   "id": "def-slope-field",
   "level": "2",
   "url": "fo4.html#def-slope-field",
   "type": "Definition",
-  "number": "1.4.1",
-  "title": "Slope Field.",
-  "body": " Slope Field  slope field   For a differential equation of the form , its slope field is the collection of lines of slopes to solution curves at various points in the plane.   "
-},
-{
-  "id": "fo4-4",
-  "level": "2",
-  "url": "fo4.html#fo4-4",
-  "type": "Example",
-  "number": "1.4.2",
-  "title": "",
-  "body": "  The slope field for the differential equation is given below, along with three solution curves.      f(x,y) = 3*x^2 -5        x    y(x)   gap = 1          The slope field of , along with three solutions   This is separable, and we get the family of solutions , which aligns well with the images in the graph above. The different curves drawn correspond to different initial values of the function.   "
-},
-{
-  "id": "fo4-5",
-  "level": "2",
-  "url": "fo4.html#fo4-5",
-  "type": "Example",
   "number": "1.4.4",
-  "title": "",
-  "body": "  Slope fields can be used to analyze the qualitative behavior of solutions to functions. Take for example the differential equation This is neither linear nor separable, so we can't solve it using any known techniques. The slope field can help us determine the long-term behavior of the ODE.      f(t,y) = t - y^2        t    y(t)   gap = 1          The slope field of    "
+  "title": "Slope Field.",
+  "body": " Slope Field  slope field  direction field   Consider a first-order differential equation of the form A slope field , also called a direction field , is a graphical representation of the differential equation consisting of short line segments drawn at various points in the plane.  The line segment drawn at a point has slope provided that is defined.   "
 },
 {
-  "id": "fo4-6",
+  "id": "fig-fo4-basic-slope-field",
   "level": "2",
-  "url": "fo4.html#fo4-6",
-  "type": "Checkpoint",
+  "url": "fo4.html#fig-fo4-basic-slope-field",
+  "type": "Figure",
+  "number": "1.4.5",
+  "title": "",
+  "body": " A slope field for the differential equation .     f(x,y) = x-y             "
+},
+{
+  "id": "sec-slope-fields-construction-13",
+  "level": "2",
+  "url": "fo4.html#sec-slope-fields-construction-13",
+  "type": "Remark",
   "number": "1.4.6",
   "title": "",
-  "body": "  Below is the slope field for the differential equation .      f(t,y) = t - 2*t*y        t    x(t)   gap = 1          The slope field of .      Describe the behavior of the solution when .    The equation is separable. Determine the solution and compare the behaviors.      "
+  "body": " A differential equation of the form can be interpreted as a function assigning a slope to each point in its domain.  A slope field provides a graphical representation of this assignment.  Notice that the differential equation determines slopes at every point where is defined, even though we draw line segments at only finitely many points.  Consequently, the displayed slope field provides a sample of the information contained in the differential equation.  "
+},
+{
+  "id": "sec-slope-fields-construction-15",
+  "level": "2",
+  "url": "fo4.html#sec-slope-fields-construction-15",
+  "type": "Example",
+  "number": "1.4.7",
+  "title": "Recognizing Patterns in a Slope Field.",
+  "body": " Recognizing Patterns in a Slope Field   Consider again the differential equation Notice that the slope prescribed at a point depends on the difference between its horizontal and vertical coordinates.  For example, the points all satisfy . Consequently, the line segments associated with these points are horizontal.  Similarly, the points all satisfy . Consequently, the line segments associated with these points all have slope one.  Thus, the differential equation prescribes the same slope at every point satisfying where is a constant.   "
+},
+{
+  "id": "def-isocline",
+  "level": "2",
+  "url": "fo4.html#def-isocline",
+  "type": "Definition",
+  "number": "1.4.8",
+  "title": "Isocline.",
+  "body": " Isocline  isocline   Consider a differential equation of the form An isocline is a curve along which the differential equation prescribes a constant slope.  More specifically, an isocline associated with the slope is a curve satisfying    "
+},
+{
+  "id": "sec-slope-fields-construction-17",
+  "level": "2",
+  "url": "fo4.html#sec-slope-fields-construction-17",
+  "type": "Remark",
+  "number": "1.4.9",
+  "title": "",
+  "body": " For the differential equation the isoclines are given by These are parallel lines.  Notice that an isocline is not necessarily a solution curve. The isocline describes a collection of points at which the differential equation prescribes the same slope. Its own slope need not agree with the prescribed slope.  "
+},
+{
+  "id": "sec-slope-fields-construction-18",
+  "level": "2",
+  "url": "fo4.html#sec-slope-fields-construction-18",
+  "type": "Checkpoint",
+  "number": "1.4.10",
+  "title": "",
+  "body": "  Consider the differential equation    Determine the slope prescribed at each of the points , , , and .    Determine the isocline associated with slope zero.    Determine the isocline associated with slope two.    Construct a slope field using a collection of points of your choice.      "
+},
+{
+  "id": "def-solution-curve",
+  "level": "2",
+  "url": "fo4.html#def-solution-curve",
+  "type": "Definition",
+  "number": "1.4.11",
+  "title": "Solution Curve.",
+  "body": " Solution Curve  solution curve   If is a solution to a differential equation on an interval , then the graph of over that interval is called a solution curve .   "
+},
+{
+  "id": "sec-slope-fields-solution-curves-7",
+  "level": "2",
+  "url": "fo4.html#sec-slope-fields-solution-curves-7",
+  "type": "Example",
+  "number": "1.4.12",
+  "title": "Relating a Slope Field to a Family of Solutions.",
+  "body": " Relating a Slope Field to a Family of Solutions   Consider the differential equation Notice that the expression on the right-hand side depends only on the independent variable.  Consequently, every point having the same horizontal coordinate is assigned the same slope, regardless of its vertical coordinate.  Since the differential equation is separable, we can determine its family of solutions:   Different values of produce different solution curves. However, all of these solution curves must follow the directions prescribed by the same slope field.   The slope field of together with three members of its family of solutions.     f(x,y) = 3*x^2-5  g(x) = x^3-5*x-4  h(x) = x^3-5*x  j(x) = x^3-5*x+4                    Notice that the solution curves in have the same shape but different vertical positions.  This occurs because changing the constant changes the value of the function without changing its derivative.   "
+},
+{
+  "id": "sec-slope-fields-solution-curves-8",
+  "level": "2",
+  "url": "fo4.html#sec-slope-fields-solution-curves-8",
+  "type": "Remark",
+  "number": "1.4.14",
+  "title": "",
+  "body": " Recall from FO1 that an initial condition provides information about a particular solution to a differential equation.  Geometrically, an initial condition of the form specifies a point through which the corresponding solution curve must pass.  The differential equation then prescribes the slopes that the solution curve must exhibit as it passes through points in the plane.  "
+},
+{
+  "id": "sec-slope-fields-solution-curves-9",
+  "level": "2",
+  "url": "fo4.html#sec-slope-fields-solution-curves-9",
+  "type": "Example",
+  "number": "1.4.15",
+  "title": "Investigating Initial Conditions.",
+  "body": " Investigating Initial Conditions   Consider the initial value problem Using the family of solutions determined in the preceding example, we obtain Applying the initial condition gives Consequently, the solution is    Changing the initial condition selects a different solution curve within the same slope field.    In , vary the initial value .  Notice that changing the initial condition changes the solution curve but does not change the slope field.  Further, notice that the locations of the horizontal tangencies do not change as the initial value changes.  This occurs because the derivative of every member of the family is given by Consequently, every member of the family has horizontal tangencies when    "
+},
+{
+  "id": "sec-slope-fields-solution-curves-11",
+  "level": "2",
+  "url": "fo4.html#sec-slope-fields-solution-curves-11",
+  "type": "Example",
+  "number": "1.4.17",
+  "title": "When Slopes Depend on the Dependent Variable.",
+  "body": " When Slopes Depend on the Dependent Variable   Consider the differential equation Unlike the preceding example, the slope prescribed by this differential equation depends only on the dependent variable.  Consequently, points having the same vertical coordinate are assigned the same slope.  Recall from FO2 that the family of solutions is given by    The slope field of and several solution curves.     f(x,y) = y  g(x) = exp(x)  h(x) = 2*exp(x)  j(x) = -exp(x)  k(x) = -2*exp(x)            y=0                Notice that changing the constant does not simply translate the solution curve vertically.  Instead, changing changes the vertical scale of the curve and may change whether the solution is increasing, decreasing, or constant.  These differences are reflected in the slope field.   "
+},
+{
+  "id": "sec-slope-fields-solution-curves-12",
+  "level": "2",
+  "url": "fo4.html#sec-slope-fields-solution-curves-12",
+  "type": "Remark",
+  "number": "1.4.19",
+  "title": "",
+  "body": " The preceding examples illustrate three possible structures for a first-order differential equation:   If , then the slopes depend only on the independent variable. The slope field exhibits a pattern of identical slopes along vertical lines.    If , then the slopes depend only on the dependent variable. The slope field exhibits a pattern of identical slopes along horizontal lines.    If , then the slopes may depend on both the independent and dependent variables.     Differential equations whose right-hand sides depend only on the dependent variable will be of particular interest in FO5.  "
+},
+{
+  "id": "thm-fo4-existence-uniqueness",
+  "level": "2",
+  "url": "fo4.html#thm-fo4-existence-uniqueness",
+  "type": "Theorem",
+  "number": "1.4.20",
+  "title": "Local Existence and Uniqueness.",
+  "body": " Local Existence and Uniqueness   Consider the initial value problem Suppose that and are continuous on an open rectangle containing the point .  Then there exists a unique solution to the initial value problem on some open interval containing .   "
+},
+{
+  "id": "sec-slope-fields-solution-curves-14",
+  "level": "2",
+  "url": "fo4.html#sec-slope-fields-solution-curves-14",
+  "type": "Remark",
+  "number": "1.4.21",
+  "title": "",
+  "body": " The preceding theorem provides a mathematical justification for interpreting an initial condition as selecting a particular solution curve.  Under the conditions of the theorem, there is exactly one local solution passing through the point specified by the initial condition.  Consequently, two distinct solution curves cannot intersect at a point in a region where the conditions of the theorem hold.  If two solution curves intersected, then there would be two different solutions satisfying the same initial condition. This would contradict uniqueness.  Notice that the theorem guarantees the existence of a solution on some interval containing the initial input. It does not guarantee that the solution exists for every real value of the independent variable.  "
+},
+{
+  "id": "sec-slope-fields-solution-curves-15",
+  "level": "2",
+  "url": "fo4.html#sec-slope-fields-solution-curves-15",
+  "type": "Example",
+  "number": "1.4.22",
+  "title": "When Uniqueness Is Not Guaranteed.",
+  "body": " When Uniqueness Is Not Guaranteed   Consider the initial value problem Notice that the function satisfies both the differential equation and the initial condition.  However, the function also satisfies both conditions, since    Two distinct solution curves passing through the origin for the differential equation .     f(x,y) = 3*abs(y)^(2\/3)  g(x) = x^3          y=x^3    y=0              Consequently, the initial value problem has more than one solution.  This does not contradict . Although is continuous everywhere, the partial derivative is not defined when .  Consequently, the conditions of the theorem are not satisfied at the point .   "
+},
+{
+  "id": "sec-fo4-increasing-decreasing-5",
+  "level": "2",
+  "url": "fo4.html#sec-fo4-increasing-decreasing-5",
+  "type": "Example",
+  "number": "1.4.24",
+  "title": "Identifying Regions of Increasing and Decreasing Behavior.",
+  "body": " Identifying Regions of Increasing and Decreasing Behavior   Consider the differential equation Notice that precisely when Consequently, solution curves are increasing while they lie below the line .  Similarly, solution curves are decreasing while they lie above the line .  At points along the line , the differential equation prescribes a slope of zero.   The line separates regions of positive and negative slopes for the differential equation .     f(x,y) = x-y  g(x) = x         y'<0   Decreasing    y'>0   Increasing   y=x            Notice that the behavior of a solution may change as the solution moves from one region to another.  A solution that initially lies above the line is initially decreasing. If the solution later crosses the line into the region below it, the solution begins increasing.   "
+},
+{
+  "id": "def-zero-isocline",
+  "level": "2",
+  "url": "fo4.html#def-zero-isocline",
+  "type": "Definition",
+  "number": "1.4.26",
+  "title": "Zero Isocline.",
+  "body": " Zero Isocline  zero isocline   For a differential equation of the form a zero isocline is a curve along which   Consequently, any solution curve passing through a point on a zero isocline has a horizontal tangent line at that point.   "
+},
+{
+  "id": "sec-fo4-horizontal-tangencies-4",
+  "level": "2",
+  "url": "fo4.html#sec-fo4-horizontal-tangencies-4",
+  "type": "Remark",
+  "number": "1.4.27",
+  "title": "",
+  "body": " A zero isocline is not necessarily a solution curve.  For example, the zero isocline associated with the differential equation is the line .  However, the function is not a solution to the differential equation, since while   The zero isocline describes where solution curves have horizontal tangencies. It does not necessarily describe a curve that solutions follow.  "
+},
+{
+  "id": "sec-fo4-horizontal-tangencies-5",
+  "level": "2",
+  "url": "fo4.html#sec-fo4-horizontal-tangencies-5",
+  "type": "Example",
+  "number": "1.4.28",
+  "title": "Identifying Constant Solutions.",
+  "body": " Identifying Constant Solutions   Consider the differential equation The differential equation prescribes a slope of zero whenever Consequently, the zero isoclines are given by   Unlike the zero isocline in the preceding example, both of these curves are solution curves.  Indeed, the constant functions have derivatives equal to zero and satisfy the differential equation for every value of .   The slope field of contains two constant solution curves.     f(x,y) = y*(2-y)  g(x) = 2\/(1+7*exp(-2*x))  h(x) = 2\/(1+exp(-2*x))  j(x) = 2\/(1-(3\/7)*exp(-2*x))            y=0    y=2                Notice that the constant solution curves separate the plane into three regions.   When , the differential equation prescribes negative slopes.    When , the differential equation prescribes positive slopes.    When , the differential equation prescribes negative slopes.     Consequently, solutions beginning between zero and two increase, while solutions beginning above two decrease.  Further, since the conditions of hold everywhere for this differential equation, nonconstant solution curves cannot cross either constant solution curve.  Thus, a solution beginning between zero and two remains between zero and two throughout its interval of existence.   "
+},
+{
+  "id": "sec-fo4-horizontal-tangencies-6",
+  "level": "2",
+  "url": "fo4.html#sec-fo4-horizontal-tangencies-6",
+  "type": "Remark",
+  "number": "1.4.30",
+  "title": "",
+  "body": " Constant solutions can provide important information about the behavior of nearby nonconstant solutions.  In FO5, we will investigate constant solutions in greater detail and develop terminology for describing how nearby solutions behave.  "
+},
+{
+  "id": "sec-fo4-qualitative-nonlinear-2",
+  "level": "2",
+  "url": "fo4.html#sec-fo4-qualitative-nonlinear-2",
+  "type": "Example",
+  "number": "1.4.31",
+  "title": "Analyzing Solutions without Determining Their Expressions.",
+  "body": " Analyzing Solutions without Determining Their Expressions   Consider the differential equation This differential equation is neither linear nor separable.  Although we cannot directly apply the solution techniques developed in FO2 and FO3, we can investigate the behavior of solutions using the information provided by the differential equation.  First, notice that the differential equation prescribes a slope of zero whenever Consequently, the zero isocline is given by   Equivalently, for , we can describe the zero isocline using the two branches   Neither branch is itself a solution to the differential equation. Instead, the branches describe points at which solution curves have horizontal tangencies.   The slope field of together with its zero isocline and several solution curves.     f(t,y) = t-y^2  g(t) = sqrt(t)  h(t) = -sqrt(t)            y=\\sqrt{t}    y=-\\sqrt{t}                For , we have for every real value of . Consequently, all solutions are decreasing while .  For , the sign of the derivative depends on the position of the solution curve relative to the zero isocline.  In particular,   If , then .    If , then .    If , then .     Consequently, we can identify regions of increasing and decreasing behavior without determining an expression for any individual solution.  Further, we can use the slope field to approximate the shapes of solution curves corresponding to different initial conditions.   "
+},
+{
+  "id": "sec-fo4-qualitative-nonlinear-3",
+  "level": "2",
+  "url": "fo4.html#sec-fo4-qualitative-nonlinear-3",
+  "type": "Remark",
+  "number": "1.4.33",
+  "title": "",
+  "body": " A slope field can suggest information about the long-term behavior of a solution.  However, a displayed slope field represents only a finite portion of the plane. Consequently, we should distinguish between behavior suggested by a graphical representation and behavior established through a mathematical argument.  For example, a solution curve that appears to approach another curve within the displayed region need not continue doing so indefinitely.  Similarly, a solution curve leaving the displayed region does not, by itself, establish that the solution becomes unbounded.  "
+},
+{
+  "id": "sec-fo4-concavity-6",
+  "level": "2",
+  "url": "fo4.html#sec-fo4-concavity-6",
+  "type": "Example",
+  "number": "1.4.34",
+  "title": "",
+  "body": "  Consider the differential equation Differentiating both sides with respect to gives Substituting the original differential equation into this expression gives   Consequently, solution curves are concave up in regions where and concave down in regions where   Notice that the curve separating regions of different concavities is not the same as the curve separating regions of increasing and decreasing behavior.   "
+},
+{
+  "id": "sec-fo4-concavity-7",
+  "level": "2",
+  "url": "fo4.html#sec-fo4-concavity-7",
+  "type": "Remark",
+  "number": "1.4.35",
+  "title": "",
+  "body": " When examining a slope field, we should distinguish between the sign of the slopes and how the slopes change along a solution curve.  The sign of the slopes provides information about increasing and decreasing behavior.  Changes in the slopes along a solution curve provide information about concavity.  "
+},
+{
+  "id": "sec-fo4-comparing-representations-3",
+  "level": "2",
+  "url": "fo4.html#sec-fo4-comparing-representations-3",
+  "type": "Example",
+  "number": "1.4.36",
+  "title": "Predicting and Verifying the Behavior of a Solution.",
+  "body": " Predicting and Verifying the Behavior of a Solution   Consider the initial value problem Rearranging the differential equation gives    The slope field associated with the differential equation .     f(t,x) = (1-2*t)*x        (0,5)            Before determining an expression for the solution, let us use the differential equation and its slope field to predict its behavior.  Since the initial value is positive, the solution curve begins above the horizontal axis.  Notice that the function is a constant solution to the differential equation. By uniqueness, the solution satisfying cannot cross this constant solution curve.  Consequently, the solution remains positive throughout its interval of existence.  Since , the sign of the derivative is determined by the sign of .  Thus, we predict that the solution exhibits the following behavior:   The solution is increasing when .    The solution curve has a horizontal tangent line when .    The solution is decreasing when .     Consequently, the solution should attain a maximum value when .  We can verify these predictions by solving the differential equation using separation of variables.  Since the solution is positive, separating variables gives Applying the initial condition gives Consequently, the solution is   Differentiating the solution gives Since the exponential expression is positive, the sign of the derivative is determined by , just as we predicted.  Further, we can now determine the exact maximum value of the solution:   Since as , we also obtain    Investigating how different initial values influence solutions to .    In , vary the initial value.  Investigate how changing the initial value influences the increasing and decreasing behavior of the solution.  In particular, compare the behavior of solutions having positive initial values with the behavior of solutions having negative initial values.   "
+},
+{
+  "id": "sec-fo4-comparing-representations-4",
+  "level": "2",
+  "url": "fo4.html#sec-fo4-comparing-representations-4",
+  "type": "Remark",
+  "number": "1.4.39",
+  "title": "",
+  "body": " The preceding example illustrates the complementary roles of graphical and algebraic representations.  Using the differential equation and its slope field, we were able to predict the increasing and decreasing behavior of the solution and the location of its maximum.  Using the explicit expression for the solution, we were able to determine the exact maximum value and establish its limiting behavior.  Neither representation is inherently more useful than the other in every situation. Their usefulness depends on the information that we wish to obtain.  "
+},
+{
+  "id": "sec-fo4-comparing-representations-5",
+  "level": "2",
+  "url": "fo4.html#sec-fo4-comparing-representations-5",
+  "type": "Checkpoint",
+  "number": "1.4.40",
+  "title": "",
+  "body": "  Consider the differential equation    Describe the pattern that you expect to observe in its slope field.    Determine where solutions are increasing and decreasing.    Determine where solution curves have horizontal tangencies.    Determine the family of solutions and verify your predictions.      "
+},
+{
+  "id": "sec-fo4-comparing-representations-6",
+  "level": "2",
+  "url": "fo4.html#sec-fo4-comparing-representations-6",
+  "type": "Checkpoint",
+  "number": "1.4.41",
+  "title": "",
+  "body": "  Consider the differential equation    Determine all constant solutions.    Identify regions of positive and negative slopes.    Construct a slope field.    Sketch solution curves corresponding to the initial conditions , , and .    Describe the qualitative behavior of each solution.      "
+},
+{
+  "id": "sec-fo4-comparing-representations-7",
+  "level": "2",
+  "url": "fo4.html#sec-fo4-comparing-representations-7",
+  "type": "Checkpoint",
+  "number": "1.4.42",
+  "title": "",
+  "body": "  Consider the differential equation    Determine the zero isocline.    Identify regions of increasing and decreasing behavior.    Determine whether the zero isocline is itself a solution curve.    Determine an expression for in terms of and .    Determine the regions in which solution curves are concave up or concave down.      "
+},
+{
+  "id": "sec-fo4-comparing-representations-8",
+  "level": "2",
+  "url": "fo4.html#sec-fo4-comparing-representations-8",
+  "type": "Checkpoint",
+  "number": "1.4.43",
+  "title": "",
+  "body": "  Construct examples of differential equations whose slope fields exhibit each of the following characteristics.   Identical slopes along every vertical line.    Identical slopes along every horizontal line.    Horizontal tangencies along the line .    Horizontal tangencies along the parabola .    Exactly two constant solutions.      "
 },
 {
   "id": "fo5",
@@ -1501,7 +2950,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "3.5",
   "title": "SO5: The Laplace Transform (Convolutions)",
-  "body": " SO5: The Laplace Transform (Convolutions)     I can use the Laplace transform to compute the convolution of two functions.      Convolutions   Convolution  convolution   Given two functions and , we define the convolution of and to be the integral for      A few words about the convolution:   The convolution of two functions (of ) is again a function of .    The convolution of two functions intuitively tells us how one function changes the shape of another.    The Laplace transform of a convolution is the product of Laplace transforms, which is an unusual (but helpful!) property to have.        The convolution of the functions and (for constant ) is given by       Find the convolution of and .      Convolutions & The Laplace Transform   Laplace Transform of a Convolution  For piecewise continuous functions and ,   This directly implies another characterization of the convolution, namely that      We can compute by using the above statement.   and , so After partial fraction decomposition, we get so that which is given by      "
+  "body": " SO5: The Laplace Transform (Convolutions)     I can use the Laplace transform to compute the convolution of two functions.      Convolutions   Convolution  convolution   Given two functions and , we define the convolution of and to be the integral for      A few words about the convolution:   The convolution of two functions (of ) is again a function of .    The convolution of two functions intuitively tells us how one function changes the shape of another.    The Laplace transform of a convolution is the product of Laplace transforms, which is an unusual (but helpful!) property to have.        The convolution of the functions and (for constant ) is given by       Find the convolution of and .      Convolutions & The Laplace Transform   Laplace Transform of a Convolution  For piecewise continuous functions and ,   This directly implies another characterization of the convolution, namely that provided that are of exponential order.     We can compute by using the above statement.   and , so After partial fraction decomposition, we get so that which is given by      "
 },
 {
   "id": "so5-2",
@@ -1564,7 +3013,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "3.6",
   "title": "SO6: Applications of Second-Order Differential Equations",
-  "body": " SO6: Applications of Second-Order Differential Equations     I can solve applied problems resulting from second-order differential equations.      Harmonic Motion    In this example, we will develop the equation for free damped motion in a mass-spring-damper system.  Suppose that we have a mass attached to a spring (with sprint constant ) which moves in a straight line. Further suppose that the mass is connected to some sort of shock absorber, called a damper, which has coefficient .  Newton's second law of motion tells us that If we consider a position function , then we can recast Newton's second law as In the spring system, we also must consider Hooke's law: Since the spring force opposes the direction of motion, we have If we further assume that the damping constant is nonzero, and that damping is proportional to velocity, we have that or   The equation can be rewritten as where and .  The equation represents free motion because we assume no forcing term; forced harmonic motion occurs when we have a forcing term on the right hand side (generally in terms of cosine).     Overdamped\/Critically Damped\/Underdamped Systems  overdamped system  critically damped system  underdamped system   Consider a mass-spring-damper system with mass , damping coefficient , and spring constant , modeled by the equation with and .  The system is said to be overdamped if , critically damped if , and underdamped if .     To be overdamped means that the damping coefficient is large compared to the spring constant, which results           Circuits      "
+  "body": " SO6: Applications of Second-Order Differential Equations     I can solve applied problems resulting from second-order differential equations.      Harmonic Motion    In this example, we will develop the equation for free damped motion in a mass-spring-damper system.  Suppose that we have a mass attached to a spring (with sprint constant ) which moves in a straight line. Further suppose that the mass is connected to some sort of shock absorber, called a damper, which has coefficient .  Newton's second law of motion tells us that If we consider a position function , then we can recast Newton's second law as In the spring system, we also must consider Hooke's law: Since the spring force opposes the displacement from equilibrium, we have If we further assume that the damping constant is nonzero, and that damping is proportional to velocity, we have that or   The equation can be rewritten as where and .  The equation represents free motion because we assume no forcing term; forced harmonic motion occurs when we have a forcing term on the right hand side (generally in terms of cosine).     Overdamped\/Critically Damped\/Underdamped Systems  overdamped system  critically damped system  underdamped system   Consider a mass-spring-damper system with mass , damping coefficient , and spring constant , modeled by the equation with and .  The system is said to be overdamped if , critically damped if , and underdamped if .     To understand the distinction between overdamped, critically damped, and underdamped systems, consider the characteristic equation associated with the differential equation : By the quadratic formula, the roots of the characteristic equation are given by Notice that our classification of the system depends on the nature of the roots of the characteristic equation.  Assuming that the damping coefficient is positive, we have the following:   If the system is overdamped, then the characteristic equation has two distinct negative real roots. The mass returns to its equilibrium position without oscillating about that position.    If the system is critically damped, then the characteristic equation has a repeated negative real root. Critical damping represents the boundary between oscillatory and nonoscillatory motion.    If the system is underdamped, then the characteristic equation has two complex conjugate roots with negative real parts. The mass oscillates about its equilibrium position, but the amplitude of the oscillations decreases as time increases.   In each of these cases, the position of the mass approaches its equilibrium position as . The distinction between the three cases lies in the manner in which the mass approaches that position.     Suppose that we have a mass-spring-damper system with a mass of 1 kilogram and a spring constant of 4 newtons per meter. The mass is initially displaced 1 meter from its equilibrium position and is released from rest. Further suppose that there is no external force acting on the system.  We will investigate how changing the damping coefficient affects the motion of the mass. Since and , our initial value problem is given by Notice that and . Thus, the classification of the system depends on whether is greater than, equal to, or less than 4.  First, suppose that the damping coefficient is given by . Our differential equation is given by Since , the system is underdamped. The characteristic equation is given by which has roots . As a result, the general solution to the differential equation is given by Applying our initial conditions gives Thus, the position of the mass at time is given by Notice that the solution consists of a periodic function multiplied by a decreasing exponential function. As a result, the mass oscillates about its equilibrium position with decreasing amplitude.  Now suppose that the damping coefficient is given by . Our differential equation is given by Since , the system is critically damped. The characteristic equation is given by which has a repeated root of . As a result, the general solution to the differential equation is given by Applying our initial conditions gives Thus, the position of the mass at time is given by In contrast to the previous case, the mass approaches its equilibrium position without oscillating about that position.  Finally, suppose that the damping coefficient is given by . Our differential equation is given by Since , the system is overdamped. The characteristic equation is given by which has roots and . As a result, the general solution to the differential equation is given by Applying our initial conditions gives Solving the system of equations gives and . Thus, the position of the mass at time is given by As in the critically damped case, the mass approaches its equilibrium position without oscillating about that position.  Comparing the three solutions, notice that increasing the damping coefficient does not necessarily cause the mass to return to its equilibrium position more quickly. In this example, the critically damped system approaches its equilibrium position more quickly than the overdamped system, despite having a smaller damping coefficient.      Circuits    In this example, we will develop the differential equation which models the behavior of an electrical circuit containing a resistor, an inductor, and a capacitor connected in series. Such a circuit is referred to as an RLC circuit .  Let denote the charge on the capacitor at time , measured in coulombs. The current in the circuit, , is given by the rate of change of charge with respect to time, so that Current is measured in amperes (coulombs per second).  Suppose that our circuit consists of the following:   A resistor with resistance , measured in ohms ( ).    An inductor with inductance , measured in henries (H).    A capacitor with capacitance , measured in farads (F).    A voltage source which supplies a voltage , measured in volts (V).   Each of the three components of the circuit contributes a voltage drop. By Ohm's law, the voltage drop across the resistor is proportional to the current in the circuit, so that The voltage drop across the inductor is proportional to the rate of change of current with respect to time, so that Finally, the voltage drop across the capacitor is proportional to the charge on the capacitor, so that   Since the components of our circuit are connected in series, the same current passes through each of the components. Kirchhoff's voltage law tells us that the sum of the voltage drops across the components is equal to the voltage supplied to the circuit. That is, Substituting our expressions for the voltage drops gives Since and , we have      RLC Circuit  RLC circuit   Consider a series circuit with inductance , resistance , capacitance , and applied voltage . The charge on the capacitor is modeled by the second-order differential equation The current in the circuit is given by .  The initial conditions associated with the differential equation are the initial charge on the capacitor, , and the initial current in the circuit, .     Notice the similarity between the differential equation which models an RLC circuit and the differential equation which models a mass-spring-damper system: The inductance plays a role similar to that of the mass, the resistance plays a role similar to that of the damping coefficient, and the reciprocal of the capacitance plays a role similar to that of the spring constant.  If we assume that there is no applied voltage, then the equation for the charge on the capacitor can be rewritten as where and . As a result, we can classify the behavior of an RLC circuit in much the same way as we classify the behavior of a mass-spring-damper system ( ).  In particular, for a circuit with positive resistance,   If , the circuit is overdamped.    If , the circuit is critically damped.    If , the circuit is underdamped.   Just as the damper in a mass-spring-damper system dissipates mechanical energy, the resistor in an RLC circuit dissipates electrical energy.     Suppose that we have a circuit with an inductance of 1 henry, a resistance of 2 ohms, and a capacitance of farads. The initial charge on the capacitor is 2 coulombs, and the initial current in the circuit is 0 amperes. If there is no applied voltage, determine the charge on the capacitor and the current in the circuit at time .  Since , , , and , our initial value problem is given by The characteristic equation is given by which has roots . As a result, the general solution to the differential equation is given by   To determine the values of and , we need to consider our initial conditions. Since , we have that . Differentiating our general solution gives Since , we have that so that . Thus, the charge on the capacitor is given by and the current in the circuit is given by   Notice that both the charge on the capacitor and the current in the circuit oscillate, but the amplitudes of the oscillations decrease as time increases. This is an example of an underdamped circuit. In the absence of an applied voltage, both the charge and the current approach zero as .      Suppose that we have a circuit with an inductance of 1 henry, a resistance of 3 ohms, and a capacitance of farads. A constant voltage of 6 volts is applied to the circuit. If the initial charge on the capacitor and the initial current in the circuit are both zero, determine the charge on the capacitor and the current in the circuit at time .  Our initial value problem is given by The characteristic equation associated with the homogeneous equation is given by which has roots and . Thus, the complementary solution is given by Since our forcing term is constant, we will suppose that our particular solution is given by . Plugging into the differential equation gives so that . As a result, the general solution is given by   Differentiating our general solution gives From our initial conditions, we have the system Solving the system gives and . Thus, the charge on the capacitor is given by and the current in the circuit is given by   What happens to the charge on the capacitor and the current in the circuit as ? Notice that That is, the charge on the capacitor approaches 3 coulombs, while the current in the circuit approaches zero, despite the fact that a constant voltage is being applied to the circuit.  We could have anticipated this behavior by considering the differential equation itself. If the charge on the capacitor is constant, then , so that Thus, the equilibrium charge on the capacitor is given by . In this example, that charge is coulombs.     In the preceding example, the solution can be separated into two components: The transient solution is the portion of the solution which approaches zero as . The steady-state solution describes the behavior of the circuit after the effects of the transient solution have become negligible.  If the applied voltage is periodic rather than constant, the steady-state solution may also be periodic. For example, an applied voltage of the form results in the differential equation which can be solved using the techniques developed for nonhomogeneous differential equations in or using the Laplace transform in .    "
 },
 {
   "id": "so6-2",
@@ -1582,7 +3031,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "3.6.1",
   "title": "",
-  "body": "  In this example, we will develop the equation for free damped motion in a mass-spring-damper system.  Suppose that we have a mass attached to a spring (with sprint constant ) which moves in a straight line. Further suppose that the mass is connected to some sort of shock absorber, called a damper, which has coefficient .  Newton's second law of motion tells us that If we consider a position function , then we can recast Newton's second law as In the spring system, we also must consider Hooke's law: Since the spring force opposes the direction of motion, we have If we further assume that the damping constant is nonzero, and that damping is proportional to velocity, we have that or   The equation can be rewritten as where and .  The equation represents free motion because we assume no forcing term; forced harmonic motion occurs when we have a forcing term on the right hand side (generally in terms of cosine).   "
+  "body": "  In this example, we will develop the equation for free damped motion in a mass-spring-damper system.  Suppose that we have a mass attached to a spring (with sprint constant ) which moves in a straight line. Further suppose that the mass is connected to some sort of shock absorber, called a damper, which has coefficient .  Newton's second law of motion tells us that If we consider a position function , then we can recast Newton's second law as In the spring system, we also must consider Hooke's law: Since the spring force opposes the displacement from equilibrium, we have If we further assume that the damping constant is nonzero, and that damping is proportional to velocity, we have that or   The equation can be rewritten as where and .  The equation represents free motion because we assume no forcing term; forced harmonic motion occurs when we have a forcing term on the right hand side (generally in terms of cosine).   "
 },
 {
   "id": "def-over-critical-under-damped",
@@ -1600,7 +3049,7 @@ var ptx_lunr_docs = [
   "type": "Remark",
   "number": "3.6.3",
   "title": "",
-  "body": " To be overdamped means that the damping coefficient is large compared to the spring constant, which results  "
+  "body": " To understand the distinction between overdamped, critically damped, and underdamped systems, consider the characteristic equation associated with the differential equation : By the quadratic formula, the roots of the characteristic equation are given by Notice that our classification of the system depends on the nature of the roots of the characteristic equation.  Assuming that the damping coefficient is positive, we have the following:   If the system is overdamped, then the characteristic equation has two distinct negative real roots. The mass returns to its equilibrium position without oscillating about that position.    If the system is critically damped, then the characteristic equation has a repeated negative real root. Critical damping represents the boundary between oscillatory and nonoscillatory motion.    If the system is underdamped, then the characteristic equation has two complex conjugate roots with negative real parts. The mass oscillates about its equilibrium position, but the amplitude of the oscillations decreases as time increases.   In each of these cases, the position of the mass approaches its equilibrium position as . The distinction between the three cases lies in the manner in which the mass approaches that position.  "
 },
 {
   "id": "sec-second-order-apps-harmonic-5",
@@ -1609,7 +3058,61 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "3.6.4",
   "title": "",
-  "body": "     "
+  "body": "  Suppose that we have a mass-spring-damper system with a mass of 1 kilogram and a spring constant of 4 newtons per meter. The mass is initially displaced 1 meter from its equilibrium position and is released from rest. Further suppose that there is no external force acting on the system.  We will investigate how changing the damping coefficient affects the motion of the mass. Since and , our initial value problem is given by Notice that and . Thus, the classification of the system depends on whether is greater than, equal to, or less than 4.  First, suppose that the damping coefficient is given by . Our differential equation is given by Since , the system is underdamped. The characteristic equation is given by which has roots . As a result, the general solution to the differential equation is given by Applying our initial conditions gives Thus, the position of the mass at time is given by Notice that the solution consists of a periodic function multiplied by a decreasing exponential function. As a result, the mass oscillates about its equilibrium position with decreasing amplitude.  Now suppose that the damping coefficient is given by . Our differential equation is given by Since , the system is critically damped. The characteristic equation is given by which has a repeated root of . As a result, the general solution to the differential equation is given by Applying our initial conditions gives Thus, the position of the mass at time is given by In contrast to the previous case, the mass approaches its equilibrium position without oscillating about that position.  Finally, suppose that the damping coefficient is given by . Our differential equation is given by Since , the system is overdamped. The characteristic equation is given by which has roots and . As a result, the general solution to the differential equation is given by Applying our initial conditions gives Solving the system of equations gives and . Thus, the position of the mass at time is given by As in the critically damped case, the mass approaches its equilibrium position without oscillating about that position.  Comparing the three solutions, notice that increasing the damping coefficient does not necessarily cause the mass to return to its equilibrium position more quickly. In this example, the critically damped system approaches its equilibrium position more quickly than the overdamped system, despite having a smaller damping coefficient.   "
+},
+{
+  "id": "sec-second-order-apps-circuits-2",
+  "level": "2",
+  "url": "so6.html#sec-second-order-apps-circuits-2",
+  "type": "Example",
+  "number": "3.6.5",
+  "title": "",
+  "body": "  In this example, we will develop the differential equation which models the behavior of an electrical circuit containing a resistor, an inductor, and a capacitor connected in series. Such a circuit is referred to as an RLC circuit .  Let denote the charge on the capacitor at time , measured in coulombs. The current in the circuit, , is given by the rate of change of charge with respect to time, so that Current is measured in amperes (coulombs per second).  Suppose that our circuit consists of the following:   A resistor with resistance , measured in ohms ( ).    An inductor with inductance , measured in henries (H).    A capacitor with capacitance , measured in farads (F).    A voltage source which supplies a voltage , measured in volts (V).   Each of the three components of the circuit contributes a voltage drop. By Ohm's law, the voltage drop across the resistor is proportional to the current in the circuit, so that The voltage drop across the inductor is proportional to the rate of change of current with respect to time, so that Finally, the voltage drop across the capacitor is proportional to the charge on the capacitor, so that   Since the components of our circuit are connected in series, the same current passes through each of the components. Kirchhoff's voltage law tells us that the sum of the voltage drops across the components is equal to the voltage supplied to the circuit. That is, Substituting our expressions for the voltage drops gives Since and , we have    "
+},
+{
+  "id": "def-rlc-circuit",
+  "level": "2",
+  "url": "so6.html#def-rlc-circuit",
+  "type": "Definition",
+  "number": "3.6.6",
+  "title": "RLC Circuit.",
+  "body": " RLC Circuit  RLC circuit   Consider a series circuit with inductance , resistance , capacitance , and applied voltage . The charge on the capacitor is modeled by the second-order differential equation The current in the circuit is given by .  The initial conditions associated with the differential equation are the initial charge on the capacitor, , and the initial current in the circuit, .   "
+},
+{
+  "id": "sec-second-order-apps-circuits-4",
+  "level": "2",
+  "url": "so6.html#sec-second-order-apps-circuits-4",
+  "type": "Remark",
+  "number": "3.6.7",
+  "title": "",
+  "body": " Notice the similarity between the differential equation which models an RLC circuit and the differential equation which models a mass-spring-damper system: The inductance plays a role similar to that of the mass, the resistance plays a role similar to that of the damping coefficient, and the reciprocal of the capacitance plays a role similar to that of the spring constant.  If we assume that there is no applied voltage, then the equation for the charge on the capacitor can be rewritten as where and . As a result, we can classify the behavior of an RLC circuit in much the same way as we classify the behavior of a mass-spring-damper system ( ).  In particular, for a circuit with positive resistance,   If , the circuit is overdamped.    If , the circuit is critically damped.    If , the circuit is underdamped.   Just as the damper in a mass-spring-damper system dissipates mechanical energy, the resistor in an RLC circuit dissipates electrical energy.  "
+},
+{
+  "id": "sec-second-order-apps-circuits-5",
+  "level": "2",
+  "url": "so6.html#sec-second-order-apps-circuits-5",
+  "type": "Example",
+  "number": "3.6.8",
+  "title": "",
+  "body": "  Suppose that we have a circuit with an inductance of 1 henry, a resistance of 2 ohms, and a capacitance of farads. The initial charge on the capacitor is 2 coulombs, and the initial current in the circuit is 0 amperes. If there is no applied voltage, determine the charge on the capacitor and the current in the circuit at time .  Since , , , and , our initial value problem is given by The characteristic equation is given by which has roots . As a result, the general solution to the differential equation is given by   To determine the values of and , we need to consider our initial conditions. Since , we have that . Differentiating our general solution gives Since , we have that so that . Thus, the charge on the capacitor is given by and the current in the circuit is given by   Notice that both the charge on the capacitor and the current in the circuit oscillate, but the amplitudes of the oscillations decrease as time increases. This is an example of an underdamped circuit. In the absence of an applied voltage, both the charge and the current approach zero as .   "
+},
+{
+  "id": "sec-second-order-apps-circuits-6",
+  "level": "2",
+  "url": "so6.html#sec-second-order-apps-circuits-6",
+  "type": "Example",
+  "number": "3.6.9",
+  "title": "",
+  "body": "  Suppose that we have a circuit with an inductance of 1 henry, a resistance of 3 ohms, and a capacitance of farads. A constant voltage of 6 volts is applied to the circuit. If the initial charge on the capacitor and the initial current in the circuit are both zero, determine the charge on the capacitor and the current in the circuit at time .  Our initial value problem is given by The characteristic equation associated with the homogeneous equation is given by which has roots and . Thus, the complementary solution is given by Since our forcing term is constant, we will suppose that our particular solution is given by . Plugging into the differential equation gives so that . As a result, the general solution is given by   Differentiating our general solution gives From our initial conditions, we have the system Solving the system gives and . Thus, the charge on the capacitor is given by and the current in the circuit is given by   What happens to the charge on the capacitor and the current in the circuit as ? Notice that That is, the charge on the capacitor approaches 3 coulombs, while the current in the circuit approaches zero, despite the fact that a constant voltage is being applied to the circuit.  We could have anticipated this behavior by considering the differential equation itself. If the charge on the capacitor is constant, then , so that Thus, the equilibrium charge on the capacitor is given by . In this example, that charge is coulombs.   "
+},
+{
+  "id": "sec-second-order-apps-circuits-7",
+  "level": "2",
+  "url": "so6.html#sec-second-order-apps-circuits-7",
+  "type": "Remark",
+  "number": "3.6.10",
+  "title": "",
+  "body": " In the preceding example, the solution can be separated into two components: The transient solution is the portion of the solution which approaches zero as . The steady-state solution describes the behavior of the circuit after the effects of the transient solution have become negligible.  If the applied voltage is periodic rather than constant, the steady-state solution may also be periodic. For example, an applied voltage of the form results in the differential equation which can be solved using the techniques developed for nonhomogeneous differential equations in or using the Laplace transform in .  "
 },
 {
   "id": "worksheet-SO1",
@@ -2554,7 +4057,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "5.1",
   "title": "SD1: Matrix Essentials",
-  "body": " SD1: Matrix Essentials     I can use matrix algebra to compute linear combinations, products of matrices, and determinants of matrices, as well as determine when these are not possible.      Matrices   Matrix  matrix (definition)  matrix (square)   A matrix is an array of the form where represents the number of rows in the matrix and represents the number of columns in the matrix.  If , i.e. the number of rows and columns are the same, then we say matrix is a square matrix .      An example of a matrix is given by       A special, particularly useful matrix is called the identity matrix . The identity matrix, denoted , is the matrix with 1s along the diagonal and 0s everywhere else:   We will most frequently use , the identity matrix; we will drop the subscript when referring to and simply refer to it as :       Matrix Algebra   Adding\/Subtracting Matrices  Let and be two matrices. We define their sum\/difference to be    Note : In order to add\/subtract matrices, they must have the row dimension and the same column dimension.     If and then while      Scalar Multiplication of Matrices  Any matrix can be multiplied by a scalar value by multiplying each entry by the scalar:      For matrix and scalar , we have      Multiplication of Two Matrices  Let be an matrix and be an matrix. We define their product to be the matrix given by     A few notes about the matrix product:   It is, in general, not commutative. That is, .    The matrix product is essentially the dot product between rows of and columns of . This is why the columns of have to match the rows of .        If (which is a matrix) and (which is a matrix), then their product is the matrix while the product does not exist because the columns of are not the same dimension as the rows of .      Let and Then Since is a matrix and is a matrix, we can compute as well:       Determinants   Determinant  determinant   The determinant of a matrix is a measurement of how the matrix transforms area\/volume in space. The determinant is only possible with (square) matrices.  The determinant of a matrix is given by   The determinant of a matrix is given by       Let and .  Then, and      "
+  "body": " SD1: Matrix Essentials     I can use matrix algebra to compute linear combinations, products of matrices, and determinants of matrices, as well as determine when these are not possible.      In the previous two modules, we have primarily concerned ourselves with differential equations involving a single dependent variable. However, there are many situations in which we are interested in the behavior of several quantities whose rates of change depend on one another. To describe the behavior of such quantities, we will need to consider systems of differential equations.  In fact, the differential equations that we considered in Module SO can themselves be expressed as systems of first-order differential equations. For example, consider the second-order differential equation Suppose that we introduce two new dependent variables, and . Notice that As a result, our second-order differential equation can be expressed as the system of first-order differential equations We can organize the coefficients of the dependent variables into an array of numbers: This array is an example of a matrix. As we will see throughout this module, matrices provide us with a convenient way of representing systems of differential equations and a means of determining their solutions.  Before we begin our study of systems of differential equations, we will develop some of the mathematical tools necessary to work with matrices.    Matrices   Matrix  matrix (definition)  matrix (square)   A matrix is a rectangular array of entries of the form where represents the number of rows in the matrix and represents the number of columns in the matrix. We refer to such a matrix as an matrix.  The entry represents the entry located in the th row and the th column of the matrix.  If , i.e. the number of rows and columns are the same, then we say that the matrix is a square matrix .      An example of a matrix is given by Notice that , since is located in the second row and third column of the matrix. Similarly, and .     Column Vector  vector (column)   An matrix, i.e. a matrix consisting of a single column, is called a column vector . We will typically denote such a vector by If the entries of are real numbers, then we say that .  Similarly, a matrix is called a row vector .     Throughout this module, we will frequently use column vectors to organize the dependent variables in a system of differential equations. For example, if we are interested in the behavior of two quantities, and , then we can represent these quantities by the vector Rather than considering each quantity separately, we can consider the behavior of the vector .    Zero Matrix  matrix (zero)   An matrix whose entries are all zero is called a zero matrix . We will denote the zero matrix by when its dimensions are understood.  Similarly, a column vector whose entries are all zero is called the zero vector and is denoted by .     Identity Matrix  matrix (identity)   A special, particularly useful matrix is called the identity matrix . The identity matrix, denoted , is the matrix with 1s along the main diagonal and 0s everywhere else:   We will most frequently use , the identity matrix: We will often drop the subscript and simply refer to the identity matrix as when its dimensions are understood.      Matrix Algebra  Much like we can perform arithmetic operations on numbers, we can perform arithmetic operations on matrices. However, unlike arithmetic operations on real numbers, the dimensions of the matrices involved will determine whether certain operations are possible.   Adding\/Subtracting Matrices  Let and be two matrices. We define their sum\/difference to be That is, we add or subtract the corresponding entries of the two matrices.  Two matrices can be added or subtracted only if they have the same dimensions. The resulting matrix has the same dimensions as the original two matrices.     Let and Since both matrices are matrices, we can compute their sum: Similarly, their difference is given by       Suppose that and Notice that both matrices contain six entries. However, since is a matrix and is a matrix, neither nor is defined.     Scalar Multiplication of Matrices  Any matrix can be multiplied by a scalar value by multiplying each entry by the scalar: Notice that scalar multiplication does not change the dimensions of the matrix.     For matrix and scalar , we have      Linear Combination  linear combination   Let be matrices of the same dimensions and let be scalars. An expression of the form is called a linear combination of the matrices .      Suppose that To compute the linear combination , we first perform the scalar multiplications and then subtract the resulting matrices:       Since column vectors are matrices, we can also form linear combinations of vectors. For example, let Then      Recall that when solving linear homogeneous differential equations in Module SO, we expressed the general solution as a linear combination of solutions to the differential equation: When we begin solving systems of linear homogeneous differential equations, we will similarly express our general solutions as linear combinations of vector-valued solutions: Thus, the notion of a linear combination will continue to play an important role in our study of differential equations.     Matrix Multiplication  Unlike addition and subtraction of matrices, multiplication of matrices is not performed by multiplying corresponding entries. To understand how we multiply two matrices, we will first consider how we multiply a matrix and a column vector.   Multiplication of a Matrix and a Vector  Let be an matrix and let be an column vector. We define their product to be the column vector That is, each entry of the resulting vector is obtained by taking the dot product of a row of and the vector .  The number of columns of must be equal to the number of entries in for the product to be defined.     Let Then       Let Since is a matrix and is a matrix, their product is a matrix: Notice that the product of a matrix and a vector does not necessarily result in a vector with the same number of entries as the original vector.     There is another way in which we can interpret the product of a matrix and a column vector. Suppose that Then That is, the product can be interpreted as a linear combination of the columns of , where the coefficients of the linear combination are the entries of .     Suppose that Consider the vectors Multiplying each of these vectors by gives and Notice that is the first column of and is the second column of .  Now consider an arbitrary vector Then Thus, if we know how acts on the vectors and , then we know how acts on any vector in .     Geometrically, we can think of a matrix as transforming a vector into another vector. Such a transformation may change the magnitude of a vector, the direction of a vector, or both. It may also transform a nonzero vector into the zero vector.   The geometric interpretation of matrix-vector multiplication.       \\vec{v}    A\\vec{v}            As we will see in the next section, we will be particularly interested in nonzero vectors whose images under multiplication by a matrix are scalar multiples of the original vectors.    Multiplication of Two Matrices  Let be an matrix and be an matrix. We define their product to be the matrix given by In particular, the entry in the th row and th column of is given by That is, the entry is obtained by taking the dot product of the th row of and the th column of .  Notice that the number of columns of must be equal to the number of rows of . The resulting matrix has the same number of rows as and the same number of columns as :     We can also think of the product of two matrices in terms of matrix-vector multiplication. Suppose that the columns of are given by the vectors . Then and Thus, multiplying by on the left is equivalent to multiplying each of the columns of by .     If (which is a matrix) and (which is a matrix), then their product is the matrix   Since the number of columns of is equal to the number of rows of , we can also compute the product . However, the resulting matrix will be a matrix: Notice that not only are the products and different matrices, but they also have different dimensions.      Let and Then Since and are both matrices, we can compute as well: Notice that even though and have the same dimensions, .      Let Since is a matrix and is a matrix, the product is defined: However, the product is not defined, since the number of columns of is not equal to the number of rows of .     Matrix multiplication is, in general, not commutative. That is, even when both and are defined, they need not be equal.  When considering the products and , there are several possibilities:   Neither product is defined.    One product is defined while the other is not.    Both products are defined but have different dimensions.    Both products are defined and have the same dimensions but are not equal.    Both products are defined and are equal.       Properties of Matrix Multiplication  Although matrix multiplication is not, in general, commutative, it does satisfy several familiar properties of multiplication. Assuming that the matrices involved have appropriate dimensions, we have the following:   Matrix multiplication is associative:     Matrix multiplication distributes over matrix addition:     If is a scalar, then     If is an matrix, then         To understand why the identity matrix is referred to as the identity matrix, consider an arbitrary matrix Then Similarly, Thus, the identity matrix plays a role in matrix multiplication similar to that of the number 1 in multiplication of real numbers.     The associative property of matrix multiplication also has a geometric interpretation. Suppose that we first transform a vector by multiplying it by and then transform the resulting vector by multiplying it by . The resulting vector is given by Thus, the product represents the transformation obtained by first applying and then applying .  From this perspective, it is perhaps less surprising that matrix multiplication is not, in general, commutative. Performing two transformations in a different order may result in a different transformation.     Let us return to the system of differential equations that we considered at the beginning of this section: If we let then we can represent the rates of change of the two dependent variables by the vector Notice that If we let then our system of differential equations can be expressed as   Notice that the matrix transforms the vector of dependent variables into the vector of their rates of change. For example, suppose that at some time we have Then That is, at this particular time, is increasing at a rate of 2 units per unit of time, while is decreasing at a rate of 8 units per unit of time.  Much like a first-order differential equation provides us with information about the rate of change of a single dependent variable, a system of first-order differential equations provides us with information about the rates of change of several dependent variables.      Determinants  In the previous subsection, we saw that we can interpret multiplication by a matrix as a transformation of vectors. In addition to transforming individual vectors, a square matrix can transform regions in space. We will now introduce a quantity which describes how a matrix transforms such regions.   Determinant  determinant   The determinant of a square matrix , denoted by , is a scalar value associated with the transformation described by .  Geometrically, the absolute value of the determinant of a real matrix describes the factor by which the matrix scales area, volume, or their higher-dimensional analogues. If the determinant is nonzero, its sign indicates whether the transformation preserves or reverses orientation.  The determinant is only defined for (square) matrices.  The determinant of a matrix is given by   The determinant of a matrix is given by       Let Then and   Geometrically, scales area by a factor of 26 and preserves orientation, while scales volume by a factor of 4 and reverses orientation.      Suppose that Since is a matrix, it is not a square matrix. Thus, is not defined.      To understand the geometric interpretation of the determinant, consider the matrix Suppose that we consider the unit square in whose vertices are given by Multiplying each of these vectors by gives the vectors respectively.  Thus, multiplication by transforms the unit square into a parallelogram. The determinant of is given by Since the area of the original square is 1, the area of the resulting parallelogram is 3.   Multiplication by transforms the unit square into a parallelogram whose area is three times the area of the original square.               A            Area = 1  Area = 3              Further, any region in having area is transformed by into a region having area .      Now consider the matrix Multiplying the vectors corresponding to the vertices of the unit square by gives respectively.  Notice that all four of the resulting vectors lie along the same line. Rather than transforming the unit square into a parallelogram, the matrix transforms the unit square into a line segment.  The determinant of is given by This is consistent with our geometric interpretation of the determinant, since the resulting line segment has zero area.   Multiplication by transforms the unit square into a line segment. The resulting region has zero area.               B            Area = 1  Area = 0                  In fact, consider what happens when we multiply an arbitrary vector by : Regardless of the values of and , the resulting vector lies along the line whose equation is . Thus, multiplication by collapses the entire plane onto a line.     Singular and Nonsingular Matrices  matrix (singular)  matrix (nonsingular)   A square matrix is said to be singular if If , then the matrix is said to be nonsingular .     In the preceding examples, we saw that multiplication by a singular matrix may transform a two-dimensional region into a one-dimensional region. In particular, distinct vectors may be transformed into the same vector.  Consider again the singular matrix Notice that That is, multiplication by transforms a nonzero vector into the zero vector.  This is not a coincidence. The existence of a nonzero vector which is transformed into the zero vector is closely related to whether or not a matrix is singular.    Determinants and Nonzero Solutions   Let be an matrix. The following statements are equivalent:    .     is singular.    There exists a nonzero vector such that .     Equivalently, if , then the only solution to is .      Consider the matrices We would like to determine whether there are nonzero vectors which are transformed into the zero vector by either of these matrices.  For the matrix , we have Since , we know by that the only solution to is .  To see this algebraically, notice that gives us the system of equations Solving this system gives .  For the matrix , we have Thus, we know that there is at least one nonzero vector such that . To determine such a vector, we consider This gives us the system of equations Notice that the first equation is simply twice the second equation. Thus, we only need to satisfy the equation If we let , then the solutions are given by Thus, there are infinitely many vectors which are transformed into the zero vector by , including infinitely many nonzero vectors.     Although we can interpret the determinant geometrically, its primary use throughout the remainder of this module will be algebraic. In particular, we will frequently use the determinant to determine whether there are nonzero solutions to equations involving matrices and vectors.  The relationship described in will be particularly important when we begin our discussion of eigenvalues and eigenvectors in the next section.    "
 },
 {
   "id": "sd1-2",
@@ -2572,7 +4075,7 @@ var ptx_lunr_docs = [
   "type": "Definition",
   "number": "5.1.1",
   "title": "Matrix.",
-  "body": " Matrix  matrix (definition)  matrix (square)   A matrix is an array of the form where represents the number of rows in the matrix and represents the number of columns in the matrix.  If , i.e. the number of rows and columns are the same, then we say matrix is a square matrix .   "
+  "body": " Matrix  matrix (definition)  matrix (square)   A matrix is a rectangular array of entries of the form where represents the number of rows in the matrix and represents the number of columns in the matrix. We refer to such a matrix as an matrix.  The entry represents the entry located in the th row and the th column of the matrix.  If , i.e. the number of rows and columns are the same, then we say that the matrix is a square matrix .   "
 },
 {
   "id": "sec-matrices-3",
@@ -2581,79 +4084,313 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "5.1.2",
   "title": "",
-  "body": "  An example of a matrix is given by    "
+  "body": "  An example of a matrix is given by Notice that , since is located in the second row and third column of the matrix. Similarly, and .   "
 },
 {
-  "id": "sec-matrices-4",
+  "id": "def-column-vector",
   "level": "2",
-  "url": "sd1.html#sec-matrices-4",
-  "type": "Example",
+  "url": "sd1.html#def-column-vector",
+  "type": "Definition",
   "number": "5.1.3",
-  "title": "",
-  "body": "  A special, particularly useful matrix is called the identity matrix . The identity matrix, denoted , is the matrix with 1s along the diagonal and 0s everywhere else:   We will most frequently use , the identity matrix; we will drop the subscript when referring to and simply refer to it as :    "
+  "title": "Column Vector.",
+  "body": " Column Vector  vector (column)   An matrix, i.e. a matrix consisting of a single column, is called a column vector . We will typically denote such a vector by If the entries of are real numbers, then we say that .  Similarly, a matrix is called a row vector .   "
 },
 {
-  "id": "sec-matrix-algebra-3",
+  "id": "sec-matrices-5",
   "level": "2",
-  "url": "sd1.html#sec-matrix-algebra-3",
-  "type": "Example",
+  "url": "sd1.html#sec-matrices-5",
+  "type": "Remark",
   "number": "5.1.4",
   "title": "",
-  "body": "  If and then while    "
+  "body": " Throughout this module, we will frequently use column vectors to organize the dependent variables in a system of differential equations. For example, if we are interested in the behavior of two quantities, and , then we can represent these quantities by the vector Rather than considering each quantity separately, we can consider the behavior of the vector .  "
+},
+{
+  "id": "def-zero-matrix",
+  "level": "2",
+  "url": "sd1.html#def-zero-matrix",
+  "type": "Definition",
+  "number": "5.1.5",
+  "title": "Zero Matrix.",
+  "body": " Zero Matrix  matrix (zero)   An matrix whose entries are all zero is called a zero matrix . We will denote the zero matrix by when its dimensions are understood.  Similarly, a column vector whose entries are all zero is called the zero vector and is denoted by .   "
+},
+{
+  "id": "def-identity-matrix",
+  "level": "2",
+  "url": "sd1.html#def-identity-matrix",
+  "type": "Definition",
+  "number": "5.1.6",
+  "title": "Identity Matrix.",
+  "body": " Identity Matrix  matrix (identity)   A special, particularly useful matrix is called the identity matrix . The identity matrix, denoted , is the matrix with 1s along the main diagonal and 0s everywhere else:   We will most frequently use , the identity matrix: We will often drop the subscript and simply refer to the identity matrix as when its dimensions are understood.   "
+},
+{
+  "id": "sec-matrix-algebra-4",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-algebra-4",
+  "type": "Example",
+  "number": "5.1.7",
+  "title": "",
+  "body": "  Let and Since both matrices are matrices, we can compute their sum: Similarly, their difference is given by    "
 },
 {
   "id": "sec-matrix-algebra-5",
   "level": "2",
   "url": "sd1.html#sec-matrix-algebra-5",
   "type": "Example",
-  "number": "5.1.5",
+  "number": "5.1.8",
   "title": "",
-  "body": "  For matrix and scalar , we have    "
+  "body": "  Suppose that and Notice that both matrices contain six entries. However, since is a matrix and is a matrix, neither nor is defined.   "
 },
 {
   "id": "sec-matrix-algebra-7",
   "level": "2",
   "url": "sd1.html#sec-matrix-algebra-7",
-  "type": "Note",
-  "number": "5.1.6",
+  "type": "Example",
+  "number": "5.1.9",
   "title": "",
-  "body": " A few notes about the matrix product:   It is, in general, not commutative. That is, .    The matrix product is essentially the dot product between rows of and columns of . This is why the columns of have to match the rows of .     "
+  "body": "  For matrix and scalar , we have    "
 },
 {
-  "id": "sec-matrix-algebra-8",
+  "id": "def-matrix-linear-combination",
   "level": "2",
-  "url": "sd1.html#sec-matrix-algebra-8",
-  "type": "Example",
-  "number": "5.1.7",
-  "title": "",
-  "body": "  If (which is a matrix) and (which is a matrix), then their product is the matrix while the product does not exist because the columns of are not the same dimension as the rows of .   "
+  "url": "sd1.html#def-matrix-linear-combination",
+  "type": "Definition",
+  "number": "5.1.10",
+  "title": "Linear Combination.",
+  "body": " Linear Combination  linear combination   Let be matrices of the same dimensions and let be scalars. An expression of the form is called a linear combination of the matrices .   "
 },
 {
   "id": "sec-matrix-algebra-9",
   "level": "2",
   "url": "sd1.html#sec-matrix-algebra-9",
   "type": "Example",
-  "number": "5.1.8",
+  "number": "5.1.11",
   "title": "",
-  "body": "  Let and Then Since is a matrix and is a matrix, we can compute as well:    "
+  "body": "  Suppose that To compute the linear combination , we first perform the scalar multiplications and then subtract the resulting matrices:    "
+},
+{
+  "id": "sec-matrix-algebra-10",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-algebra-10",
+  "type": "Example",
+  "number": "5.1.12",
+  "title": "",
+  "body": "  Since column vectors are matrices, we can also form linear combinations of vectors. For example, let Then    "
+},
+{
+  "id": "sec-matrix-algebra-11",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-algebra-11",
+  "type": "Remark",
+  "number": "5.1.13",
+  "title": "",
+  "body": " Recall that when solving linear homogeneous differential equations in Module SO, we expressed the general solution as a linear combination of solutions to the differential equation: When we begin solving systems of linear homogeneous differential equations, we will similarly express our general solutions as linear combinations of vector-valued solutions: Thus, the notion of a linear combination will continue to play an important role in our study of differential equations.  "
+},
+{
+  "id": "sec-matrix-multiplication-4",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-multiplication-4",
+  "type": "Example",
+  "number": "5.1.14",
+  "title": "",
+  "body": "  Let Then    "
+},
+{
+  "id": "sec-matrix-multiplication-5",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-multiplication-5",
+  "type": "Example",
+  "number": "5.1.15",
+  "title": "",
+  "body": "  Let Since is a matrix and is a matrix, their product is a matrix: Notice that the product of a matrix and a vector does not necessarily result in a vector with the same number of entries as the original vector.   "
+},
+{
+  "id": "sec-matrix-multiplication-6",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-multiplication-6",
+  "type": "Remark",
+  "number": "5.1.16",
+  "title": "",
+  "body": " There is another way in which we can interpret the product of a matrix and a column vector. Suppose that Then That is, the product can be interpreted as a linear combination of the columns of , where the coefficients of the linear combination are the entries of .  "
+},
+{
+  "id": "sec-matrix-multiplication-7",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-multiplication-7",
+  "type": "Example",
+  "number": "5.1.17",
+  "title": "",
+  "body": "  Suppose that Consider the vectors Multiplying each of these vectors by gives and Notice that is the first column of and is the second column of .  Now consider an arbitrary vector Then Thus, if we know how acts on the vectors and , then we know how acts on any vector in .   "
+},
+{
+  "id": "sec-matrix-multiplication-8",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-multiplication-8",
+  "type": "Remark",
+  "number": "5.1.18",
+  "title": "",
+  "body": " Geometrically, we can think of a matrix as transforming a vector into another vector. Such a transformation may change the magnitude of a vector, the direction of a vector, or both. It may also transform a nonzero vector into the zero vector.   The geometric interpretation of matrix-vector multiplication.       \\vec{v}    A\\vec{v}            As we will see in the next section, we will be particularly interested in nonzero vectors whose images under multiplication by a matrix are scalar multiples of the original vectors.  "
+},
+{
+  "id": "sec-matrix-multiplication-10",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-multiplication-10",
+  "type": "Remark",
+  "number": "5.1.20",
+  "title": "",
+  "body": " We can also think of the product of two matrices in terms of matrix-vector multiplication. Suppose that the columns of are given by the vectors . Then and Thus, multiplying by on the left is equivalent to multiplying each of the columns of by .  "
+},
+{
+  "id": "sec-matrix-multiplication-11",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-multiplication-11",
+  "type": "Example",
+  "number": "5.1.21",
+  "title": "",
+  "body": "  If (which is a matrix) and (which is a matrix), then their product is the matrix   Since the number of columns of is equal to the number of rows of , we can also compute the product . However, the resulting matrix will be a matrix: Notice that not only are the products and different matrices, but they also have different dimensions.   "
+},
+{
+  "id": "sec-matrix-multiplication-12",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-multiplication-12",
+  "type": "Example",
+  "number": "5.1.22",
+  "title": "",
+  "body": "  Let and Then Since and are both matrices, we can compute as well: Notice that even though and have the same dimensions, .   "
+},
+{
+  "id": "sec-matrix-multiplication-13",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-multiplication-13",
+  "type": "Example",
+  "number": "5.1.23",
+  "title": "",
+  "body": "  Let Since is a matrix and is a matrix, the product is defined: However, the product is not defined, since the number of columns of is not equal to the number of rows of .   "
+},
+{
+  "id": "sec-matrix-multiplication-14",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-multiplication-14",
+  "type": "Note",
+  "number": "5.1.24",
+  "title": "",
+  "body": " Matrix multiplication is, in general, not commutative. That is, even when both and are defined, they need not be equal.  When considering the products and , there are several possibilities:   Neither product is defined.    One product is defined while the other is not.    Both products are defined but have different dimensions.    Both products are defined and have the same dimensions but are not equal.    Both products are defined and are equal.     "
+},
+{
+  "id": "sec-matrix-multiplication-16",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-multiplication-16",
+  "type": "Example",
+  "number": "5.1.25",
+  "title": "",
+  "body": "  To understand why the identity matrix is referred to as the identity matrix, consider an arbitrary matrix Then Similarly, Thus, the identity matrix plays a role in matrix multiplication similar to that of the number 1 in multiplication of real numbers.   "
+},
+{
+  "id": "sec-matrix-multiplication-17",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-multiplication-17",
+  "type": "Remark",
+  "number": "5.1.26",
+  "title": "",
+  "body": " The associative property of matrix multiplication also has a geometric interpretation. Suppose that we first transform a vector by multiplying it by and then transform the resulting vector by multiplying it by . The resulting vector is given by Thus, the product represents the transformation obtained by first applying and then applying .  From this perspective, it is perhaps less surprising that matrix multiplication is not, in general, commutative. Performing two transformations in a different order may result in a different transformation.  "
+},
+{
+  "id": "sec-matrix-multiplication-18",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-multiplication-18",
+  "type": "Example",
+  "number": "5.1.27",
+  "title": "",
+  "body": "  Let us return to the system of differential equations that we considered at the beginning of this section: If we let then we can represent the rates of change of the two dependent variables by the vector Notice that If we let then our system of differential equations can be expressed as   Notice that the matrix transforms the vector of dependent variables into the vector of their rates of change. For example, suppose that at some time we have Then That is, at this particular time, is increasing at a rate of 2 units per unit of time, while is decreasing at a rate of 8 units per unit of time.  Much like a first-order differential equation provides us with information about the rate of change of a single dependent variable, a system of first-order differential equations provides us with information about the rates of change of several dependent variables.   "
 },
 {
   "id": "def-determinant",
   "level": "2",
   "url": "sd1.html#def-determinant",
   "type": "Definition",
-  "number": "5.1.9",
+  "number": "5.1.28",
   "title": "Determinant.",
-  "body": " Determinant  determinant   The determinant of a matrix is a measurement of how the matrix transforms area\/volume in space. The determinant is only possible with (square) matrices.  The determinant of a matrix is given by   The determinant of a matrix is given by    "
+  "body": " Determinant  determinant   The determinant of a square matrix , denoted by , is a scalar value associated with the transformation described by .  Geometrically, the absolute value of the determinant of a real matrix describes the factor by which the matrix scales area, volume, or their higher-dimensional analogues. If the determinant is nonzero, its sign indicates whether the transformation preserves or reverses orientation.  The determinant is only defined for (square) matrices.  The determinant of a matrix is given by   The determinant of a matrix is given by    "
 },
 {
-  "id": "sec-matrix-determinants-3",
+  "id": "sec-matrix-determinants-4",
   "level": "2",
-  "url": "sd1.html#sec-matrix-determinants-3",
+  "url": "sd1.html#sec-matrix-determinants-4",
   "type": "Example",
-  "number": "5.1.10",
+  "number": "5.1.29",
   "title": "",
-  "body": "  Let and .  Then, and    "
+  "body": "  Let Then and   Geometrically, scales area by a factor of 26 and preserves orientation, while scales volume by a factor of 4 and reverses orientation.   "
+},
+{
+  "id": "sec-matrix-determinants-5",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-determinants-5",
+  "type": "Example",
+  "number": "5.1.30",
+  "title": "",
+  "body": "  Suppose that Since is a matrix, it is not a square matrix. Thus, is not defined.   "
+},
+{
+  "id": "sec-matrix-determinants-6",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-determinants-6",
+  "type": "Example",
+  "number": "5.1.31",
+  "title": "",
+  "body": "  To understand the geometric interpretation of the determinant, consider the matrix Suppose that we consider the unit square in whose vertices are given by Multiplying each of these vectors by gives the vectors respectively.  Thus, multiplication by transforms the unit square into a parallelogram. The determinant of is given by Since the area of the original square is 1, the area of the resulting parallelogram is 3.   Multiplication by transforms the unit square into a parallelogram whose area is three times the area of the original square.               A            Area = 1  Area = 3              Further, any region in having area is transformed by into a region having area .   "
+},
+{
+  "id": "sec-matrix-determinants-7",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-determinants-7",
+  "type": "Example",
+  "number": "5.1.33",
+  "title": "",
+  "body": "  Now consider the matrix Multiplying the vectors corresponding to the vertices of the unit square by gives respectively.  Notice that all four of the resulting vectors lie along the same line. Rather than transforming the unit square into a parallelogram, the matrix transforms the unit square into a line segment.  The determinant of is given by This is consistent with our geometric interpretation of the determinant, since the resulting line segment has zero area.   Multiplication by transforms the unit square into a line segment. The resulting region has zero area.               B            Area = 1  Area = 0                  In fact, consider what happens when we multiply an arbitrary vector by : Regardless of the values of and , the resulting vector lies along the line whose equation is . Thus, multiplication by collapses the entire plane onto a line.   "
+},
+{
+  "id": "def-singular-matrix",
+  "level": "2",
+  "url": "sd1.html#def-singular-matrix",
+  "type": "Definition",
+  "number": "5.1.35",
+  "title": "Singular and Nonsingular Matrices.",
+  "body": " Singular and Nonsingular Matrices  matrix (singular)  matrix (nonsingular)   A square matrix is said to be singular if If , then the matrix is said to be nonsingular .   "
+},
+{
+  "id": "sec-matrix-determinants-9",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-determinants-9",
+  "type": "Remark",
+  "number": "5.1.36",
+  "title": "",
+  "body": " In the preceding examples, we saw that multiplication by a singular matrix may transform a two-dimensional region into a one-dimensional region. In particular, distinct vectors may be transformed into the same vector.  Consider again the singular matrix Notice that That is, multiplication by transforms a nonzero vector into the zero vector.  This is not a coincidence. The existence of a nonzero vector which is transformed into the zero vector is closely related to whether or not a matrix is singular.  "
+},
+{
+  "id": "thm-determinant-zero-vector",
+  "level": "2",
+  "url": "sd1.html#thm-determinant-zero-vector",
+  "type": "Theorem",
+  "number": "5.1.37",
+  "title": "Determinants and Nonzero Solutions.",
+  "body": " Determinants and Nonzero Solutions   Let be an matrix. The following statements are equivalent:    .     is singular.    There exists a nonzero vector such that .     Equivalently, if , then the only solution to is .   "
+},
+{
+  "id": "sec-matrix-determinants-11",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-determinants-11",
+  "type": "Example",
+  "number": "5.1.38",
+  "title": "",
+  "body": "  Consider the matrices We would like to determine whether there are nonzero vectors which are transformed into the zero vector by either of these matrices.  For the matrix , we have Since , we know by that the only solution to is .  To see this algebraically, notice that gives us the system of equations Solving this system gives .  For the matrix , we have Thus, we know that there is at least one nonzero vector such that . To determine such a vector, we consider This gives us the system of equations Notice that the first equation is simply twice the second equation. Thus, we only need to satisfy the equation If we let , then the solutions are given by Thus, there are infinitely many vectors which are transformed into the zero vector by , including infinitely many nonzero vectors.   "
+},
+{
+  "id": "sec-matrix-determinants-12",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-determinants-12",
+  "type": "Remark",
+  "number": "5.1.39",
+  "title": "",
+  "body": " Although we can interpret the determinant geometrically, its primary use throughout the remainder of this module will be algebraic. In particular, we will frequently use the determinant to determine whether there are nonzero solutions to equations involving matrices and vectors.  The relationship described in will be particularly important when we begin our discussion of eigenvalues and eigenvectors in the next section.  "
 },
 {
   "id": "sd2",

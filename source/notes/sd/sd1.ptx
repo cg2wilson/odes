@@ -2,37 +2,108 @@
 
 <section xml:id="sd1" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>SD1: Matrix Essentials</title>
+
     <objectives>
         <ul>
             <li>
                 <p>
-                    I can use matrix algebra to compute linear combinations, products of matrices, and determinants of matrices, as well as determine when these are not possible.
+                    I can use matrix algebra to compute linear combinations,
+                    products of matrices, and determinants of matrices, as well
+                    as determine when these are not possible.
                 </p>
             </li>
         </ul>
     </objectives>
+
+    <introduction>
+        <p>
+            In the previous two modules, we have primarily concerned ourselves
+            with differential equations involving a single dependent variable.
+            However, there are many situations in which we are interested in the
+            behavior of several quantities whose rates of change depend on one
+            another.
+            To describe the behavior of such quantities, we will need to
+            consider systems of differential equations.
+        </p>
+
+        <p>
+            In fact, the differential equations that we considered in Module SO
+            can themselves be expressed as systems of first-order differential
+            equations.
+            For example, consider the second-order differential equation
+            <md>
+                y'' + 3y' + 2y = 0.
+            </md>
+            Suppose that we introduce two new dependent variables,
+            <m>x_1 = y</m> and <m>x_2 = y'</m>.
+            Notice that
+            <md>
+                <mrow>x_1' \amp = y' = x_2</mrow>
+                <mrow>x_2' \amp = y'' = -2x_1 - 3x_2.</mrow>
+            </md>
+            As a result, our second-order differential equation can be expressed
+            as the system of first-order differential equations
+            <md>
+                <mrow>x_1' \amp = x_2</mrow>
+                <mrow>x_2' \amp = -2x_1 - 3x_2.</mrow>
+            </md>
+            We can organize the coefficients of the dependent variables into an
+            array of numbers:
+            <md>
+                \begin{pmatrix}
+                    0 \amp 1 \\
+                    -2 \amp -3
+                \end{pmatrix}.
+            </md>
+            This array is an example of a matrix.
+            As we will see throughout this module, matrices provide us with a
+            convenient way of representing systems of differential equations and
+            a means of determining their solutions.
+        </p>
+
+        <p>
+            Before we begin our study of systems of differential equations, we
+            will develop some of the mathematical tools necessary to work with
+            matrices.
+        </p>
+    </introduction>
+
     <subsection xml:id="sec-matrices">
         <title>Matrices</title>
-        
+
         <definition xml:id="def-matrix">
             <title>Matrix</title>
+
             <idx><h>matrix (definition)</h></idx>
             <idx><h>matrix (square)</h></idx>
             <statement>
                 <p>
-                    A <term>matrix</term> is an array of the form 
+                    A <term>matrix</term> is a rectangular array of entries of
+                    the form
                     <md>
+                        A =
                         \begin{pmatrix}
                             a_{11} \amp a_{12} \amp \cdots \amp a_{1n} \\
                             a_{21} \amp a_{22} \amp \cdots \amp a_{2n} \\
-                            \vdots \amp \vdots \amp \ddots \amp \cdots \\
-                            a_{m1} \amp a_{m2} \amp \cdots \amp a_{mn} \\
+                            \vdots \amp \vdots \amp \ddots \amp \vdots \\
+                            a_{m1} \amp a_{m2} \amp \cdots \amp a_{mn}
                         \end{pmatrix}
                     </md>
-                    where <m>m</m> represents the number of <em>rows</em> in the matrix and <m>n</m> represents the number of <em>columns</em> in the matrix. 
+                    where <m>m</m> represents the number of <em>rows</em> in the
+                    matrix and <m>n</m> represents the number of
+                    <em>columns</em> in the matrix.
+                    We refer to such a matrix as an <m>m\times n</m> matrix.
                 </p>
+
                 <p>
-                    If <m>m = n</m>, i.e. the number of rows and columns are the same, then we say matrix is a <term>square matrix</term>. 
+                    The entry <m>a_{ij}</m> represents the entry located in the
+                    <m>i</m>th row and the <m>j</m>th column of the matrix.
+                </p>
+
+                <p>
+                    If <m>m = n</m>, i.e.
+                    the number of rows and columns are the same, then we say
+                    that the matrix is a <term>square matrix</term>.
                 </p>
             </statement>
         </definition>
@@ -40,244 +111,589 @@
         <example>
             <statement>
                 <p>
-                    An example of a <m>3\times 4</m> matrix is given by <m>\begin{pmatrix} 2 \amp 1 \amp -1 \amp 0 \\ 7 \amp \dfrac{1}{7} \amp e \amp \pi \\ 0 \amp 0 \amp 1 \amp 0\end{pmatrix}</m>
+                    An example of a <m>3\times 4</m> matrix is given by
+                    <md>
+                        A =
+                        \begin{pmatrix}
+                            2 \amp 1 \amp -1 \amp 0 \\
+                            7 \amp \dfrac{1}{7} \amp e \amp \pi \\
+                            0 \amp 0 \amp 1 \amp 0
+                        \end{pmatrix}.
+                    </md>
+                    Notice that <m>a_{23} = e</m>, since <m>e</m> is located in
+                    the second row and third column of the matrix.
+                    Similarly, <m>a_{31} = 0</m> and <m>a_{24} = \pi</m>.
                 </p>
             </statement>
         </example>
 
-        <example>
+        <definition xml:id="def-column-vector">
+            <title>Column Vector</title>
+
+            <idx><h>vector (column)</h></idx>
             <statement>
                 <p>
-                    A special, particularly useful <m>n\times n</m> matrix is called the <term>identity matrix</term>. The identity matrix, denoted <m>I_n</m>, is the matrix with 1s along the diagonal and 0s everywhere else:
+                    An <m>n\times 1</m> matrix, i.e.
+                    a matrix consisting of a single column, is called a
+                    <term>column vector</term>.
+                    We will typically denote such a vector by
                     <md>
-                        I_n = \begin{pmatrix} 1 \amp 0 \amp \cdots \amp 0 \\ 0 \amp 1 \amp \cdots \amp 0 \\ \vdots \amp \cdots \amp \ddots \amp \vdots \\ 0 \amp 0 \amp \cdots \amp 1
+                        \vec{v} =
+                        \begin{pmatrix}
+                            v_1 \\
+                            v_2 \\
+                            \vdots \\
+                            v_n
+                        \end{pmatrix}.
                     </md>
+                    If the entries of <m>\vec{v}</m> are real numbers, then we
+                    say that <m>\vec{v}\in\R^n</m>.
                 </p>
+
                 <p>
-                    We will most frequently use <m>I_2</m>, the <m>2\times 2</m> identity matrix; we will drop the subscript when referring to <m>I_2</m> and simply refer to it as <m>I</m>:
-                    <md>
-                        I_2 = I = \begin{pmatrix} 1 \amp 0 \\ 0 \amp 1 \end{pmatrix}
-                    </md>
-                    
+                    Similarly, a <m>1\times n</m> matrix is called a
+                    <term>row vector</term>.
                 </p>
             </statement>
-        </example>
+        </definition>
+
+        <remark>
+            <p>
+                Throughout this module, we will frequently use column vectors to
+                organize the dependent variables in a system of differential
+                equations.
+                For example, if we are interested in the behavior of two
+                quantities, <m>x_1(t)</m> and <m>x_2(t)</m>, then we can
+                represent these quantities by the vector
+                <md>
+                    \vec{x}(t) =
+                    \begin{pmatrix}
+                        x_1(t) \\
+                        x_2(t)
+                    \end{pmatrix}.
+                </md>
+                Rather than considering each quantity separately, we can
+                consider the behavior of the vector <m>\vec{x}(t)</m>.
+            </p>
+        </remark>
+
+        <definition xml:id="def-zero-matrix">
+            <title>Zero Matrix</title>
+
+            <idx><h>matrix (zero)</h></idx>
+            <statement>
+                <p>
+                    An <m>m\times n</m> matrix whose entries are all zero is
+                    called a <term>zero matrix</term>.
+                    We will denote the zero matrix by <m>O</m> when its
+                    dimensions are understood.
+                </p>
+
+                <p>
+                    Similarly, a column vector whose entries are all zero is
+                    called the <term>zero vector</term> and is denoted by
+                    <m>\vec{0}</m>.
+                </p>
+            </statement>
+        </definition>
+
+        <definition xml:id="def-identity-matrix">
+            <title>Identity Matrix</title>
+
+            <idx><h>matrix (identity)</h></idx>
+            <statement>
+                <p>
+                    A special, particularly useful <m>n\times n</m> matrix is
+                    called the <term>identity matrix</term>.
+                    The identity matrix, denoted <m>I_n</m>, is the matrix with
+                    1s along the main diagonal and 0s everywhere else:
+                    <md>
+                        I_n =
+                        \begin{pmatrix}
+                            1 \amp 0 \amp \cdots \amp 0 \\
+                            0 \amp 1 \amp \cdots \amp 0 \\
+                            \vdots \amp \vdots \amp \ddots \amp \vdots \\
+                            0 \amp 0 \amp \cdots \amp 1
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    We will most frequently use <m>I_2</m>, the <m>2\times 2</m>
+                    identity matrix:
+                    <md>
+                        I_2 =
+                        \begin{pmatrix}
+                            1 \amp 0 \\
+                            0 \amp 1
+                        \end{pmatrix}.
+                    </md>
+                    We will often drop the subscript and simply refer to the
+                    identity matrix as <m>I</m> when its dimensions are
+                    understood.
+                </p>
+            </statement>
+        </definition>
     </subsection>
 
     <subsection xml:id="sec-matrix-algebra">
         <title>Matrix Algebra</title>
-        
+
+        <p>
+            Much like we can perform arithmetic operations on numbers, we can
+            perform arithmetic operations on matrices.
+            However, unlike arithmetic operations on real numbers, the
+            dimensions of the matrices involved will determine whether certain
+            operations are possible.
+        </p>
+
         <assemblage>
             <title>Adding/Subtracting Matrices</title>
+
             <p>
                 Let
                 <md>
-                        A = 
-                        \begin{pmatrix} 
-                            a_{11} \amp a_{12} \amp \cdots \amp a_{1n} \\
-                            a_{21} \amp a_{22} \amp \cdots \amp a_{2n} \\
-                            \vdots \amp \cdots \amp \ddots \amp \vdots \\
-                            a_{m1} \amp a_{m2} \amp \cdots \amp a_{mn}\\
-                        \end{pmatrix}
-                </md>
-                and 
-                <md>
-                        B = 
-                        \begin{pmatrix} 
-                            b_{11} \amp b_{12} \amp \cdots \amp b_{1n} \\
-                            b_{21} \amp b_{22} \amp \cdots \amp b_{2n} \\
-                            \vdots \amp \cdots \amp \ddots \amp \vdots \\
-                            b_{m1} \amp b_{m2} \amp \cdots \amp b_{mn}\\
-                        \end{pmatrix}
-                </md>
-                be two <m>m\times n</m> matrices. We define their sum/difference to be
-                <md>
-                    A \pm B = 
+                    A =
                     \begin{pmatrix}
-                        a_{11} \pm b_{11} \amp a_{12}\pm b_{12} \amp \cdots \amp a_{1n}\pm b_{1n}\\
-                        a_{21} \pm b_{21} \amp a_{22}\pm b_{22} \amp \cdots \amp a_{2n}\pm b_{2n}\\
-                        \vdots \amp \cdots \amp \ddots \amp \vdots \\
-                        a_{m1} \pm b_{m1} \amp a_{m2} \mp b_{m2} \amp \cdots \amp a_{mn} \pm b_{mn}\\
+                        a_{11} \amp a_{12} \amp \cdots \amp a_{1n} \\
+                        a_{21} \amp a_{22} \amp \cdots \amp a_{2n} \\
+                        \vdots \amp \vdots \amp \ddots \amp \vdots \\
+                        a_{m1} \amp a_{m2} \amp \cdots \amp a_{mn}
                     \end{pmatrix}
                 </md>
+                and
+                <md>
+                    B =
+                    \begin{pmatrix}
+                        b_{11} \amp b_{12} \amp \cdots \amp b_{1n} \\
+                        b_{21} \amp b_{22} \amp \cdots \amp b_{2n} \\
+                        \vdots \amp \vdots \amp \ddots \amp \vdots \\
+                        b_{m1} \amp b_{m2} \amp \cdots \amp b_{mn}
+                    \end{pmatrix}
+                </md>
+                be two <m>m\times n</m> matrices.
+                We define their sum/difference to be
+                <md>
+                    A \pm B =
+                    \begin{pmatrix}
+                        a_{11}\pm b_{11} \amp a_{12}\pm b_{12}
+                            \amp \cdots \amp a_{1n}\pm b_{1n} \\
+                        a_{21}\pm b_{21} \amp a_{22}\pm b_{22}
+                            \amp \cdots \amp a_{2n}\pm b_{2n} \\
+                        \vdots \amp \vdots \amp \ddots \amp \vdots \\
+                        a_{m1}\pm b_{m1} \amp a_{m2}\pm b_{m2}
+                            \amp \cdots \amp a_{mn}\pm b_{mn}
+                    \end{pmatrix}.
+                </md>
+                That is, we add or subtract the corresponding entries of the two
+                matrices.
             </p>
+
             <p>
-                <alert>Note</alert>: In order to add/subtract matrices, they must have the row dimension and the same column dimension.
+                Two matrices can be added or subtracted only if they have the
+                same dimensions.
+                The resulting matrix has the same dimensions as the original two
+                matrices.
             </p>
         </assemblage>
 
         <example>
             <statement>
                 <p>
-                    If 
+                    Let
                     <md>
-                        A = \begin{pmatrix}
+                        A =
+                        \begin{pmatrix}
                             2 \amp 3 \amp -1 \\
                             0 \amp -1 \amp 1 \\
-                            -8 \amp 0 \amp 0 \\ 
+                            -8 \amp 0 \amp 0
                         \end{pmatrix}
                     </md>
                     and
                     <md>
-                        B = \begin{pmatrix}
+                        B =
+                        \begin{pmatrix}
                             6 \amp 0 \amp 1 \\
                             0 \amp 5 \amp 3 \\
-                            13 \amp 7 \amp 9\\
-                        \end{pmatrix}
+                            13 \amp 7 \amp 9
+                        \end{pmatrix}.
                     </md>
-                    then
+                    Since both matrices are <m>3\times 3</m> matrices, we can
+                    compute their sum:
                     <md>
-                        A + B =
+                        A+B =
                         \begin{pmatrix}
-                            2 + 6 \amp 3 + 0 \amp -1 + 1 \\
-                            0 + 0 \amp -1 + 5 \amp 1 + 3 \\
-                            -8 + 13 \amp 0 + 7 \amp 0 + 9\\
+                            2+6 \amp 3+0 \amp -1+1 \\
+                            0+0 \amp -1+5 \amp 1+3 \\
+                            -8+13 \amp 0+7 \amp 0+9
                         \end{pmatrix}
-                        = 
+                        =
                         \begin{pmatrix}
                             8 \amp 3 \amp 0 \\
                             0 \amp 4 \amp 4 \\
                             5 \amp 7 \amp 9
-                        \end{pmatrix}
+                        \end{pmatrix}.
                     </md>
-                    while
+                    Similarly, their difference is given by
                     <md>
-                        A - B =
+                        A-B =
                         \begin{pmatrix}
-                            2 - 6 \amp 3 - 0 \amp -1 - 1 \\
-                            0 - 0 \amp -1 - 5 \amp 1 - 3 \\
-                            -8 - 13 \amp 0 - 7 \amp 0 - 9\\
+                            2-6 \amp 3-0 \amp -1-1 \\
+                            0-0 \amp -1-5 \amp 1-3 \\
+                            -8-13 \amp 0-7 \amp 0-9
                         \end{pmatrix}
-                        = 
+                        =
                         \begin{pmatrix}
                             -4 \amp 3 \amp -2 \\
                             0 \amp -6 \amp -2 \\
-                            -21 \amp -7 \amp -9 \\
+                            -21 \amp -7 \amp -9
+                        \end{pmatrix}.
+                    </md>
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Suppose that
+                    <md>
+                        A =
+                        \begin{pmatrix}
+                            1 \amp 2 \amp 3 \\
+                            4 \amp 5 \amp 6
                         \end{pmatrix}
                     </md>
+                    and
+                    <md>
+                        B =
+                        \begin{pmatrix}
+                            1 \amp 2 \\
+                            3 \amp 4 \\
+                            5 \amp 6
+                        \end{pmatrix}.
+                    </md>
+                    Notice that both matrices contain six entries.
+                    However, since <m>A</m> is a <m>2\times 3</m> matrix and
+                    <m>B</m> is a <m>3\times 2</m> matrix, neither <m>A+B</m>
+                    nor <m>A-B</m> is defined.
                 </p>
             </statement>
         </example>
 
         <assemblage>
             <title>Scalar Multiplication of Matrices</title>
+
             <p>
-                Any <m>m\times n</m> matrix <m>A</m> can be multiplied by a scalar value <m>\lambda</m> by multiplying each entry by the scalar:
+                Any <m>m\times n</m> matrix <m>A</m> can be multiplied by a
+                scalar value <m>\lambda</m> by multiplying each entry by the
+                scalar:
                 <md>
-                    \lambda\cdot
+                    \lambda A =
+                    \lambda
                     \begin{pmatrix}
                         a_{11} \amp a_{12} \amp \cdots \amp a_{1n} \\
                         a_{21} \amp a_{22} \amp \cdots \amp a_{2n} \\
-                        \vdots \amp \cdots \amp \ddots \amp \vdots \\
-                        a_{m1} \amp a_{m2} \amp \cdots \amp a_{mn} \\ 
+                        \vdots \amp \vdots \amp \ddots \amp \vdots \\
+                        a_{m1} \amp a_{m2} \amp \cdots \amp a_{mn}
                     \end{pmatrix}
-                    = 
+                    =
                     \begin{pmatrix}
-                        \lambda a_{11} \amp \lambda a_{12} \amp \cdots \amp \lambda a_{1n} \\
-                        \lambda a_{21}  \amp \lambda a_{22} \amp \cdots  \amp \lambda a_{2n} \\
-                        \vdots \amp \cdots \amp \ddots \amp \vdots \\
-                        \lambda a_{m1} \amp \lambda a_{m2} \amp \cdots  \amp \lambda a_{mn} \\ 
-                    \end{pmatrix}
+                        \lambda a_{11} \amp \lambda a_{12}
+                            \amp \cdots \amp \lambda a_{1n} \\
+                        \lambda a_{21} \amp \lambda a_{22}
+                            \amp \cdots \amp \lambda a_{2n} \\
+                        \vdots \amp \vdots \amp \ddots \amp \vdots \\
+                        \lambda a_{m1} \amp \lambda a_{m2}
+                            \amp \cdots \amp \lambda a_{mn}
+                    \end{pmatrix}.
                 </md>
+                Notice that scalar multiplication does not change the dimensions
+                of the matrix.
             </p>
         </assemblage>
 
         <example>
             <statement>
                 <p>
-                    For matrix <m>A = \begin{pmatrix} 2 \amp -1 \\ 1 \amp 3\end{pmatrix}</m> and scalar <m>\lambda = -5</m>, we have
+                    For matrix
+                    <m>A = \begin{pmatrix}
+                        2 \amp -1 \\
+                        1 \amp 3
+                    \end{pmatrix}</m>
+                    and scalar <m>\lambda = -5</m>, we have
                     <md>
-                        -5A = -5\cdot \begin{pmatrix} 2 \amp -1 \\ 1 \amp 3\end{pmatrix} = \begin{pmatrix} 10 \amp -5 \\ 5 \amp 15\end{pmatrix}
+                        -5A =
+                        -5
+                        \begin{pmatrix}
+                            2 \amp -1 \\
+                            1 \amp 3
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            -10 \amp 5 \\
+                            -5 \amp -15
+                        \end{pmatrix}.
                     </md>
-                    
                 </p>
             </statement>
         </example>
 
-        <assemblage>
-            <title>Multiplication of Two Matrices</title>
-            <p>
-                Let
-                <md>
-                    A = \begin{pmatrix}
-                        a_{11} \amp a_{21} \amp \cdots \amp a_{1n} \\
-                        a_{21} \amp a_{22} \amp \cdots \amp a_{2n} \\
-                        \vdots \amp \cdots \amp \ddots \amp \vdots \\
-                        a_{m1} \amp a_{m2} \amp \cdots \amp a_{mn}
-                    \end{pmatrix}
-                </md>
-                be an <m>m\times n</m> matrix and 
-                <md>
-                    B = \begin{pmatrix}
-                        b_{11} \amp b_{21} \amp \cdots \amp b_{1k} \\
-                        b_{21} \amp b_{22} \amp \cdots \amp b_{2k} \\
-                        \vdots \amp \cdots \amp \ddots \amp \vdots \\
-                        b_{n1} \amp b_{k2} \amp \cdots \amp b_{nk}
-                    \end{pmatrix}
-                </md>
-                be an <m>n\times k</m> matrix. We define their product to be the <m>m\times k</m> matrix given by
-                <md>
-                    AB = 
-                    \begin{pmatrix}
-                        \sum_{j=1}^n a_{1j}b_{j1} \amp \sum_{j=1}^n a_{1j}b_{j2} \amp \cdots \amp \sum_{j=1}^n a_{1j}b_{jk} \\
-                        \sum_{j=1}^n a_{2j}b_{j1} \amp \sum_{j=1}^n a_{2j}b_{j2} \amp \cdots \amp \sum_{j=1}^n a_{2j}b_{jk} \\
-                        \vdots \amp \cdots \amp \ddots \amp \vdots \\
-                        \sum_{j=1}^n a_{mj}b_{j1} \amp \sum_{j=1}^n a_{mj}b_{j2} \amp \cdots \amp \sum_{j=1}^n a_{mj}b_{jk}
-                    \end{pmatrix}
-                </md>
-            </p>
-        </assemblage>
+        <definition xml:id="def-matrix-linear-combination">
+            <title>Linear Combination</title>
 
-        <note>
-            <p>
-                A few notes about the matrix product:
-                <ul>
-                    <li>
-                        <p>
-                            It is, in general, not commutative. That is, <m>AB \neq BA</m>.
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            The matrix product is essentially the dot product between rows of <m>A</m> and columns of <m>B</m>. This is why the columns of <m>A</m> have to match the rows of <m>B</m>.
-                        </p>
-                    </li>
-                </ul>
-            </p>
-        </note>
+            <idx><h>linear combination</h></idx>
+            <statement>
+                <p>
+                    Let <m>A_1,A_2,\ldots,A_k</m> be matrices of the same
+                    dimensions and let <m>c_1,c_2,\ldots,c_k</m> be scalars.
+                    An expression of the form
+                    <md>
+                        c_1A_1+c_2A_2+\cdots+c_kA_k
+                    </md>
+                    is called a <term>linear combination</term> of the matrices
+                    <m>A_1,A_2,\ldots,A_k</m>.
+                </p>
+            </statement>
+        </definition>
 
         <example>
             <statement>
                 <p>
-                    If 
+                    Suppose that
                     <md>
-                        A = 
+                        A =
                         \begin{pmatrix}
                             1 \amp 2 \\
-                            3 \amp 4 \\
-                            0 \amp -1 \\
-                            10 \amp 0
+                            -1 \amp 3
                         \end{pmatrix}
-                    </md>
-                    (which is a <m>4\times 2</m> matrix) and
-                    <md>
-                        B = 
+                        \qquad\text{and}\qquad
+                        B =
                         \begin{pmatrix}
-                            0 \amp 1 \amp 2 \amp 3 \\
-                            9 \amp -1 \amp 0 \amp -2
-                        \end{pmatrix}
+                            2 \amp -1 \\
+                            4 \amp 0
+                        \end{pmatrix}.
                     </md>
-                    (which is a <m>2\times 4</m> matrix), then their product is the <m>4\times 4</m> matrix
+                    To compute the linear combination <m>3A-2B</m>, we first
+                    perform the scalar multiplications and then subtract the
+                    resulting matrices:
                     <md>
-                        AB = 
-                        \begin{pmatrix}
-                            18 \amp -1 \amp 2 \amp -1 \\
-                            36 \amp -1 \amp 6 \amp 1 \\
-                            -9 \amp 1 \amp 0 \amp 2 \\
-                            0 \amp 10 \amp 20 \amp 30 \\
-                        \end{pmatrix}
+                        <mrow>
+                            3A-2B \amp =
+                            3\begin{pmatrix}
+                                1 \amp 2 \\
+                                -1 \amp 3
+                            \end{pmatrix}
+                            -
+                            2\begin{pmatrix}
+                                2 \amp -1 \\
+                                4 \amp 0
+                            \end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \begin{pmatrix}
+                                3 \amp 6 \\
+                                -3 \amp 9
+                            \end{pmatrix}
+                            -
+                            \begin{pmatrix}
+                                4 \amp -2 \\
+                                8 \amp 0
+                            \end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \begin{pmatrix}
+                                -1 \amp 8 \\
+                                -11 \amp 9
+                            \end{pmatrix}.
+                        </mrow>
                     </md>
-                    while the product <m>BA</m> does not exist because the columns of <m>B</m> are not the same dimension as the rows of <m>A</m>. 
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Since column vectors are matrices, we can also form linear
+                    combinations of vectors.
+                    For example, let
+                    <md>
+                        \vec{v}_1 =
+                        \begin{pmatrix}
+                            1 \\
+                            2
+                        \end{pmatrix}
+                        \qquad\text{and}\qquad
+                        \vec{v}_2 =
+                        \begin{pmatrix}
+                            -1 \\
+                            3
+                        \end{pmatrix}.
+                    </md>
+                    Then
+                    <md>
+                        <mrow>
+                            2\vec{v}_1+3\vec{v}_2 \amp =
+                            2\begin{pmatrix}
+                                1 \\
+                                2
+                            \end{pmatrix}
+                            +
+                            3\begin{pmatrix}
+                                -1 \\
+                                3
+                            \end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \begin{pmatrix}
+                                2 \\
+                                4
+                            \end{pmatrix}
+                            +
+                            \begin{pmatrix}
+                                -3 \\
+                                9
+                            \end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \begin{pmatrix}
+                                -1 \\
+                                13
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                Recall that when solving linear homogeneous differential
+                equations in Module SO, we expressed the general solution as a
+                linear combination of solutions to the differential equation:
+                <md>
+                    y = c_1y_1+c_2y_2+\cdots+c_ky_k.
+                </md>
+                When we begin solving systems of linear homogeneous differential
+                equations, we will similarly express our general solutions as
+                linear combinations of vector-valued solutions:
+                <md>
+                    \vec{x} =
+                    c_1\vec{x}_1+c_2\vec{x}_2+\cdots+c_k\vec{x}_k.
+                </md>
+                Thus, the notion of a linear combination will continue to play
+                an important role in our study of differential equations.
+            </p>
+        </remark>
+    </subsection>
+
+    <subsection xml:id="sec-matrix-multiplication">
+        <title>Matrix Multiplication</title>
+
+        <p>
+            Unlike addition and subtraction of matrices, multiplication of
+            matrices is not performed by multiplying corresponding entries.
+            To understand how we multiply two matrices, we will first consider
+            how we multiply a matrix and a column vector.
+        </p>
+
+        <assemblage>
+            <title>Multiplication of a Matrix and a Vector</title>
+
+            <p>
+                Let
+                <md>
+                    A =
+                    \begin{pmatrix}
+                        a_{11} \amp a_{12} \amp \cdots \amp a_{1n} \\
+                        a_{21} \amp a_{22} \amp \cdots \amp a_{2n} \\
+                        \vdots \amp \vdots \amp \ddots \amp \vdots \\
+                        a_{m1} \amp a_{m2} \amp \cdots \amp a_{mn}
+                    \end{pmatrix}
+                </md>
+                be an <m>m\times n</m> matrix and let
+                <md>
+                    \vec{v} =
+                    \begin{pmatrix}
+                        v_1 \\
+                        v_2 \\
+                        \vdots \\
+                        v_n
+                    \end{pmatrix}
+                </md>
+                be an <m>n\times 1</m> column vector.
+                We define their product to be the <m>m\times 1</m> column vector
+                <md>
+                    A\vec{v} =
+                    \begin{pmatrix}
+                        a_{11}v_1+a_{12}v_2+\cdots+a_{1n}v_n \\
+                        a_{21}v_1+a_{22}v_2+\cdots+a_{2n}v_n \\
+                        \vdots \\
+                        a_{m1}v_1+a_{m2}v_2+\cdots+a_{mn}v_n
+                    \end{pmatrix}.
+                </md>
+                That is, each entry of the resulting vector is obtained by
+                taking the dot product of a row of <m>A</m> and the vector
+                <m>\vec{v}</m>.
+            </p>
+
+            <p>
+                The number of columns of <m>A</m> must be equal to the number of
+                entries in <m>\vec{v}</m> for the product <m>A\vec{v}</m> to be
+                defined.
+            </p>
+        </assemblage>
+
+        <example>
+            <statement>
+                <p>
+                    Let
+                    <md>
+                        A =
+                        \begin{pmatrix}
+                            2 \amp 1 \\
+                            1 \amp 2
+                        \end{pmatrix}
+                        \qquad\text{and}\qquad
+                        \vec{v} =
+                        \begin{pmatrix}
+                            3 \\
+                            -1
+                        \end{pmatrix}.
+                    </md>
+                    Then
+                    <md>
+                        <mrow>
+                            A\vec{v} \amp =
+                            \begin{pmatrix}
+                                2 \amp 1 \\
+                                1 \amp 2
+                            \end{pmatrix}
+                            \begin{pmatrix}
+                                3 \\
+                                -1
+                            \end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \begin{pmatrix}
+                                2(3)+1(-1) \\
+                                1(3)+2(-1)
+                            \end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \begin{pmatrix}
+                                5 \\
+                                1
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
                 </p>
             </statement>
         </example>
@@ -287,7 +703,356 @@
                 <p>
                     Let
                     <md>
-                        A = 
+                        A =
+                        \begin{pmatrix}
+                            1 \amp 2 \amp 0 \\
+                            -1 \amp 3 \amp 4
+                        \end{pmatrix}
+                        \qquad\text{and}\qquad
+                        \vec{v} =
+                        \begin{pmatrix}
+                            2 \\
+                            1 \\
+                            -1
+                        \end{pmatrix}.
+                    </md>
+                    Since <m>A</m> is a <m>2\times 3</m> matrix and
+                    <m>\vec{v}</m> is a <m>3\times 1</m> matrix, their product
+                    is a <m>2\times 1</m> matrix:
+                    <md>
+                        A\vec{v} =
+                        \begin{pmatrix}
+                            1(2)+2(1)+0(-1) \\
+                            -1(2)+3(1)+4(-1)
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            4 \\
+                            -3
+                        \end{pmatrix}.
+                    </md>
+                    Notice that the product of a matrix and a vector does not
+                    necessarily result in a vector with the same number of
+                    entries as the original vector.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                There is another way in which we can interpret the product of a
+                matrix and a column vector.
+                Suppose that
+                <md>
+                    A =
+                    \begin{pmatrix}
+                        a \amp b \\
+                        c \amp d
+                    \end{pmatrix}
+                    \qquad\text{and}\qquad
+                    \vec{v} =
+                    \begin{pmatrix}
+                        x \\
+                        y
+                    \end{pmatrix}.
+                </md>
+                Then
+                <md>
+                    <mrow>
+                        A\vec{v} \amp =
+                        \begin{pmatrix}
+                            ax+by \\
+                            cx+dy
+                        \end{pmatrix}
+                    </mrow>
+                    <mrow>
+                        \amp =
+                        x\begin{pmatrix}
+                            a \\
+                            c
+                        \end{pmatrix}
+                        +
+                        y\begin{pmatrix}
+                            b \\
+                            d
+                        \end{pmatrix}.
+                    </mrow>
+                </md>
+                That is, the product <m>A\vec{v}</m> can be interpreted as a
+                linear combination of the columns of <m>A</m>, where the
+                coefficients of the linear combination are the entries of
+                <m>\vec{v}</m>.
+            </p>
+        </remark>
+
+        <example>
+            <statement>
+                <p>
+                    Suppose that
+                    <md>
+                        A =
+                        \begin{pmatrix}
+                            2 \amp 1 \\
+                            1 \amp 2
+                        \end{pmatrix}.
+                    </md>
+                    Consider the vectors
+                    <md>
+                        \vec{e}_1 =
+                        \begin{pmatrix}
+                            1 \\
+                            0
+                        \end{pmatrix}
+                        \qquad\text{and}\qquad
+                        \vec{e}_2 =
+                        \begin{pmatrix}
+                            0 \\
+                            1
+                        \end{pmatrix}.
+                    </md>
+                    Multiplying each of these vectors by <m>A</m> gives
+                    <md>
+                        A\vec{e}_1 =
+                        \begin{pmatrix}
+                            2 \amp 1 \\
+                            1 \amp 2
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            1 \\
+                            0
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            2 \\
+                            1
+                        \end{pmatrix}
+                    </md>
+                    and
+                    <md>
+                        A\vec{e}_2 =
+                        \begin{pmatrix}
+                            2 \amp 1 \\
+                            1 \amp 2
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            0 \\
+                            1
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            1 \\
+                            2
+                        \end{pmatrix}.
+                    </md>
+                    Notice that <m>A\vec{e}_1</m> is the first column of
+                    <m>A</m> and <m>A\vec{e}_2</m> is the second column of
+                    <m>A</m>.
+                </p>
+
+                <p>
+                    Now consider an arbitrary vector
+                    <md>
+                        \vec{v} =
+                        \begin{pmatrix}
+                            x \\
+                            y
+                        \end{pmatrix}
+                        = x\vec{e}_1+y\vec{e}_2.
+                    </md>
+                    Then
+                    <md>
+                        A\vec{v} =
+                        xA\vec{e}_1+yA\vec{e}_2.
+                    </md>
+                    Thus, if we know how <m>A</m> acts on the vectors
+                    <m>\vec{e}_1</m> and <m>\vec{e}_2</m>, then we know how
+                    <m>A</m> acts on any vector in <m>\R^2</m>.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                Geometrically, we can think of a matrix as transforming a vector
+                into another vector.
+                Such a transformation may change the magnitude of a vector, the
+                direction of a vector, or both.
+                It may also transform a nonzero vector into the zero vector.
+            </p>
+
+            <figure xml:id="fig-sd1-matrix-vector">
+                <caption>
+                    The geometric interpretation of matrix-vector
+                    multiplication.
+                </caption>
+
+                <image width="55%"><xi:include href="img/sd1-matrix-vector.xml"/></image>
+            </figure>
+
+            <p>
+                As we will see in the next section, we will be particularly
+                interested in nonzero vectors whose images under multiplication
+                by a matrix are scalar multiples of the original vectors.
+            </p>
+        </remark>
+
+        <assemblage>
+            <title>Multiplication of Two Matrices</title>
+
+            <p>
+                Let
+                <md>
+                    A =
+                    \begin{pmatrix}
+                        a_{11} \amp a_{12} \amp \cdots \amp a_{1n} \\
+                        a_{21} \amp a_{22} \amp \cdots \amp a_{2n} \\
+                        \vdots \amp \vdots \amp \ddots \amp \vdots \\
+                        a_{m1} \amp a_{m2} \amp \cdots \amp a_{mn}
+                    \end{pmatrix}
+                </md>
+                be an <m>m\times n</m> matrix and
+                <md>
+                    B =
+                    \begin{pmatrix}
+                        b_{11} \amp b_{12} \amp \cdots \amp b_{1k} \\
+                        b_{21} \amp b_{22} \amp \cdots \amp b_{2k} \\
+                        \vdots \amp \vdots \amp \ddots \amp \vdots \\
+                        b_{n1} \amp b_{n2} \amp \cdots \amp b_{nk}
+                    \end{pmatrix}
+                </md>
+                be an <m>n\times k</m> matrix.
+                We define their product to be the <m>m\times k</m> matrix given
+                by
+                <md>
+                    AB =
+                    \begin{pmatrix}
+                        \sum_{j=1}^n a_{1j}b_{j1}
+                            \amp \sum_{j=1}^n a_{1j}b_{j2}
+                            \amp \cdots
+                            \amp \sum_{j=1}^n a_{1j}b_{jk} \\
+                        \sum_{j=1}^n a_{2j}b_{j1}
+                            \amp \sum_{j=1}^n a_{2j}b_{j2}
+                            \amp \cdots
+                            \amp \sum_{j=1}^n a_{2j}b_{jk} \\
+                        \vdots \amp \vdots \amp \ddots \amp \vdots \\
+                        \sum_{j=1}^n a_{mj}b_{j1}
+                            \amp \sum_{j=1}^n a_{mj}b_{j2}
+                            \amp \cdots
+                            \amp \sum_{j=1}^n a_{mj}b_{jk}
+                    \end{pmatrix}.
+                </md>
+                In particular, the entry in the <m>i</m>th row and <m>\ell</m>th
+                column of <m>AB</m> is given by
+                <md>
+                    (AB)_{i\ell} =
+                    \sum_{j=1}^n a_{ij}b_{j\ell}.
+                </md>
+                That is, the entry is obtained by taking the dot product of the
+                <m>i</m>th row of <m>A</m> and the <m>\ell</m>th column of
+                <m>B</m>.
+            </p>
+
+            <p>
+                Notice that the number of columns of <m>A</m> must be equal to
+                the number of rows of <m>B</m>.
+                The resulting matrix has the same number of rows as <m>A</m> and
+                the same number of columns as <m>B</m>:
+                <md>
+                    \underbrace{A}_{m\times n}
+                    \underbrace{B}_{n\times k}
+                    =
+                    \underbrace{AB}_{m\times k}.
+                </md>
+            </p>
+        </assemblage>
+
+        <remark>
+            <p>
+                We can also think of the product of two matrices in terms of
+                matrix-vector multiplication.
+                Suppose that the columns of <m>B</m> are given by the vectors
+                <m>\vec{b}_1,\vec{b}_2,\ldots,\vec{b}_k</m>.
+                Then
+                <md>
+                    B =
+                    \begin{pmatrix}
+                        \vec{b}_1 \amp \vec{b}_2
+                        \amp \cdots \amp \vec{b}_k
+                    \end{pmatrix}
+                </md>
+                and
+                <md>
+                    AB =
+                    \begin{pmatrix}
+                        A\vec{b}_1 \amp A\vec{b}_2
+                        \amp \cdots \amp A\vec{b}_k
+                    \end{pmatrix}.
+                </md>
+                Thus, multiplying <m>B</m> by <m>A</m> on the left is equivalent
+                to multiplying each of the columns of <m>B</m> by <m>A</m>.
+            </p>
+        </remark>
+
+        <example>
+            <statement>
+                <p>
+                    If
+                    <md>
+                        A =
+                        \begin{pmatrix}
+                            1 \amp 2 \\
+                            3 \amp 4 \\
+                            0 \amp -1 \\
+                            10 \amp 0
+                        \end{pmatrix}
+                    </md>
+                    (which is a <m>4\times 2</m> matrix) and
+                    <md>
+                        B =
+                        \begin{pmatrix}
+                            0 \amp 1 \amp 2 \amp 3 \\
+                            9 \amp -1 \amp 0 \amp -2
+                        \end{pmatrix}
+                    </md>
+                    (which is a <m>2\times 4</m> matrix), then their product is
+                    the <m>4\times 4</m> matrix
+                    <md>
+                        AB =
+                        \begin{pmatrix}
+                            18 \amp -1 \amp 2 \amp -1 \\
+                            36 \amp -1 \amp 6 \amp 1 \\
+                            -9 \amp 1 \amp 0 \amp 2 \\
+                            0 \amp 10 \amp 20 \amp 30
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Since the number of columns of <m>B</m> is equal to the
+                    number of rows of <m>A</m>, we can also compute the product
+                    <m>BA</m>.
+                    However, the resulting matrix will be a <m>2\times 2</m>
+                    matrix:
+                    <md>
+                        BA =
+                        \begin{pmatrix}
+                            33 \amp 2 \\
+                            -14 \amp 14
+                        \end{pmatrix}.
+                    </md>
+                    Notice that not only are the products <m>AB</m> and
+                    <m>BA</m> different matrices, but they also have different
+                    dimensions.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Let
+                    <md>
+                        A =
                         \begin{pmatrix}
                             7 \amp 1 \\
                             -2 \amp 2
@@ -299,24 +1064,346 @@
                         \begin{pmatrix}
                             0 \amp 1 \\
                             -1 \amp 1
-                        \end{pmatrix}
+                        \end{pmatrix}.
                     </md>
                     Then
                     <md>
-                        AB = 
+                        AB =
                         \begin{pmatrix}
                             -1 \amp 8 \\
                             -2 \amp 0
-                        \end{pmatrix}
+                        \end{pmatrix}.
                     </md>
-                    Since <m>A</m> is a <m>2\times 2</m> matrix and <m>B</m> is a <m>2\times 2</m> matrix, we can compute <m>BA</m> as well:
+                    Since <m>A</m> and <m>B</m> are both <m>2\times 2</m>
+                    matrices, we can compute <m>BA</m> as well:
                     <md>
-                        BA = 
+                        BA =
                         \begin{pmatrix}
                             -2 \amp 2 \\
                             -9 \amp 1
-                        \end{pmatrix}
+                        \end{pmatrix}.
                     </md>
+                    Notice that even though <m>AB</m> and <m>BA</m> have the
+                    same dimensions, <m>AB\neq BA</m>.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Let
+                    <md>
+                        A =
+                        \begin{pmatrix}
+                            1 \amp 2 \amp 3 \\
+                            4 \amp 5 \amp 6
+                        \end{pmatrix}
+                        \qquad\text{and}\qquad
+                        B =
+                        \begin{pmatrix}
+                            1 \\
+                            0 \\
+                            -1
+                        \end{pmatrix}.
+                    </md>
+                    Since <m>A</m> is a <m>2\times 3</m> matrix and <m>B</m> is
+                    a <m>3\times 1</m> matrix, the product <m>AB</m> is defined:
+                    <md>
+                        AB =
+                        \begin{pmatrix}
+                            -2 \\
+                            -2
+                        \end{pmatrix}.
+                    </md>
+                    However, the product <m>BA</m> is not defined, since the
+                    number of columns of <m>B</m> is not equal to the number of
+                    rows of <m>A</m>.
+                </p>
+            </statement>
+        </example>
+
+        <note>
+            <p>
+                Matrix multiplication is, in general, not commutative.
+                That is, even when both <m>AB</m> and <m>BA</m> are defined,
+                they need not be equal.
+            </p>
+
+            <p>
+                When considering the products <m>AB</m> and <m>BA</m>, there are
+                several possibilities:
+                <ul>
+                    <li>
+                        <p>
+                            Neither product is defined.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            One product is defined while the other is not.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            Both products are defined but have different
+                            dimensions.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            Both products are defined and have the same
+                            dimensions but are not equal.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            Both products are defined and are equal.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+        </note>
+
+        <assemblage>
+            <title>Properties of Matrix Multiplication</title>
+
+            <p>
+                Although matrix multiplication is not, in general, commutative,
+                it does satisfy several familiar properties of multiplication.
+                Assuming that the matrices involved have appropriate dimensions,
+                we have the following:
+                <ul>
+                    <li>
+                        <p>
+                            Matrix multiplication is associative:
+                            <md>
+                                (AB)C=A(BC).
+                            </md>
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            Matrix multiplication distributes over matrix
+                            addition:
+                            <md>
+                                <mrow>
+                                    A(B+C) \amp = AB+AC
+                                </mrow>
+                                <mrow>
+                                    (A+B)C \amp = AC+BC.
+                                </mrow>
+                            </md>
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            If <m>\lambda</m> is a scalar, then
+                            <md>
+                                \lambda(AB)=(\lambda A)B=A(\lambda B).
+                            </md>
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            If <m>A</m> is an <m>m\times n</m> matrix, then
+                            <md>
+                                I_mA=AI_n=A.
+                            </md>
+                        </p>
+                    </li>
+                </ul>
+            </p>
+        </assemblage>
+
+        <example>
+            <statement>
+                <p>
+                    To understand why the identity matrix is referred to as the
+                    identity matrix, consider an arbitrary <m>2\times 2</m>
+                    matrix
+                    <md>
+                        A =
+                        \begin{pmatrix}
+                            a \amp b \\
+                            c \amp d
+                        \end{pmatrix}.
+                    </md>
+                    Then
+                    <md>
+                        IA =
+                        \begin{pmatrix}
+                            1 \amp 0 \\
+                            0 \amp 1
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            a \amp b \\
+                            c \amp d
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            a \amp b \\
+                            c \amp d
+                        \end{pmatrix}
+                        = A.
+                    </md>
+                    Similarly,
+                    <md>
+                        AI =
+                        \begin{pmatrix}
+                            a \amp b \\
+                            c \amp d
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            1 \amp 0 \\
+                            0 \amp 1
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            a \amp b \\
+                            c \amp d
+                        \end{pmatrix}
+                        = A.
+                    </md>
+                    Thus, the identity matrix plays a role in matrix
+                    multiplication similar to that of the number 1 in
+                    multiplication of real numbers.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                The associative property of matrix multiplication also has a
+                geometric interpretation.
+                Suppose that we first transform a vector <m>\vec{v}</m> by
+                multiplying it by <m>B</m> and then transform the resulting
+                vector by multiplying it by <m>A</m>.
+                The resulting vector is given by
+                <md>
+                    A(B\vec{v})=(AB)\vec{v}.
+                </md>
+                Thus, the product <m>AB</m> represents the transformation
+                obtained by first applying <m>B</m> and then applying <m>A</m>.
+            </p>
+
+            <p>
+                From this perspective, it is perhaps less surprising that matrix
+                multiplication is not, in general, commutative.
+                Performing two transformations in a different order may result
+                in a different transformation.
+            </p>
+        </remark>
+
+        <example>
+            <statement>
+                <p>
+                    Let us return to the system of differential equations that
+                    we considered at the beginning of this section:
+                    <md>
+                        <mrow>x_1' \amp = x_2</mrow>
+                        <mrow>x_2' \amp = -2x_1-3x_2.</mrow>
+                    </md>
+                    If we let
+                    <md>
+                        \vec{x}(t) =
+                        \begin{pmatrix}
+                            x_1(t) \\
+                            x_2(t)
+                        \end{pmatrix},
+                    </md>
+                    then we can represent the rates of change of the two
+                    dependent variables by the vector
+                    <md>
+                        \vec{x}'(t) =
+                        \begin{pmatrix}
+                            x_1'(t) \\
+                            x_2'(t)
+                        \end{pmatrix}.
+                    </md>
+                    Notice that
+                    <md>
+                        <mrow>
+                            \vec{x}' \amp =
+                            \begin{pmatrix}
+                                x_2 \\
+                                -2x_1-3x_2
+                            \end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \begin{pmatrix}
+                                0 \amp 1 \\
+                                -2 \amp -3
+                            \end{pmatrix}
+                            \begin{pmatrix}
+                                x_1 \\
+                                x_2
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                    If we let
+                    <md>
+                        A =
+                        \begin{pmatrix}
+                            0 \amp 1 \\
+                            -2 \amp -3
+                        \end{pmatrix},
+                    </md>
+                    then our system of differential equations can be expressed
+                    as
+                    <md>
+                        \vec{x}'=A\vec{x}.
+                    </md>
+                </p>
+
+                <p>
+                    Notice that the matrix <m>A</m> transforms the vector of
+                    dependent variables into the vector of their rates of
+                    change.
+                    For example, suppose that at some time <m>t</m> we have
+                    <md>
+                        \vec{x}(t) =
+                        \begin{pmatrix}
+                            1 \\
+                            2
+                        \end{pmatrix}.
+                    </md>
+                    Then
+                    <md>
+                        \vec{x}'(t) =
+                        \begin{pmatrix}
+                            0 \amp 1 \\
+                            -2 \amp -3
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            1 \\
+                            2
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            2 \\
+                            -8
+                        \end{pmatrix}.
+                    </md>
+                    That is, at this particular time, <m>x_1</m> is increasing
+                    at a rate of 2 units per unit of time, while <m>x_2</m> is
+                    decreasing at a rate of 8 units per unit of time.
+                </p>
+
+                <p>
+                    Much like a first-order differential equation provides us
+                    with information about the rate of change of a single
+                    dependent variable, a system of first-order differential
+                    equations provides us with information about the rates of
+                    change of several dependent variables.
                 </p>
             </statement>
         </example>
@@ -324,24 +1411,78 @@
 
     <subsection xml:id="sec-matrix-determinants">
         <title>Determinants</title>
-        
+
+        <p>
+            In the previous subsection, we saw that we can interpret
+            multiplication by a matrix as a transformation of vectors.
+            In addition to transforming individual vectors, a square matrix can
+            transform regions in space.
+            We will now introduce a quantity which describes how a matrix
+            transforms such regions.
+        </p>
+
         <definition xml:id="def-determinant">
             <title>Determinant</title>
+
             <idx><h>determinant</h></idx>
             <statement>
                 <p>
-                    The <term>determinant</term> of a matrix is a measurement of how the matrix transforms area/volume in space. The determinant is only possible with <m>n\times n</m> (square) matrices.
+                    The <term>determinant</term> of a square matrix <m>A</m>,
+                    denoted by <m>\det(A)</m>, is a scalar value associated with
+                    the transformation described by <m>A</m>.
                 </p>
+
                 <p>
-                    The determinant of a <m>2\times 2</m> matrix <m>A = \begin{pmatrix}a \amp b \\ c \amp d \end{pmatrix}</m> is given by
+                    Geometrically, the absolute value of the determinant of a
+                    real matrix describes the factor by which the matrix scales
+                    area, volume, or their higher-dimensional analogues.
+                    If the determinant is nonzero, its sign indicates whether
+                    the transformation preserves or reverses orientation.
+                </p>
+
+                <p>
+                    The determinant is only defined for <m>n\times n</m>
+                    (square) matrices.
+                </p>
+
+                <p>
+                    The determinant of a <m>2\times 2</m> matrix
+                    <m>A=\begin{pmatrix}
+                        a \amp b \\
+                        c \amp d
+                    \end{pmatrix}</m>
+                    is given by
                     <md>
-                        \det(A) = \left|\begin{matrix}a \amp b \\ c \amp d \end{matrix} \right| = ad - bc
+                        \det(A) =
+                        \left|
+                            \begin{matrix}
+                                a \amp b \\
+                                c \amp d
+                            \end{matrix}
+                        \right|
+                        = ad-bc.
                     </md>
                 </p>
+
                 <p>
-                    The determinant of a <m>3\times 3</m> matrix <m>A = \begin{pmatrix}a \amp b \amp c \\ d \amp e \amp f \\ g \amp h \amp i \end{pmatrix}</m> is given by
+                    The determinant of a <m>3\times 3</m> matrix
+                    <m>A=\begin{pmatrix}
+                        a \amp b \amp c \\
+                        d \amp e \amp f \\
+                        g \amp h \amp i
+                    \end{pmatrix}</m>
+                    is given by
                     <md>
-                        \det(A) = \left|\begin{matrix}a \amp b \amp c \\ d \amp e \amp f \\ g \amp h \amp i \end{matrix}\right| = a(ei-fh) - b(di-gf) + c(dh-ge)
+                        \det(A) =
+                        \left|
+                            \begin{matrix}
+                                a \amp b \amp c \\
+                                d \amp e \amp f \\
+                                g \amp h \amp i
+                            \end{matrix}
+                        \right|
+                        =
+                        a(ei-fh)-b(di-fg)+c(dh-eg).
                     </md>
                 </p>
             </statement>
@@ -350,26 +1491,516 @@
         <example>
             <statement>
                 <p>
-                    Let <m>A = \begin{pmatrix} 4 \amp 1 \\ -2 \amp 6\end{pmatrix}</m> and <m>B = \begin{pmatrix} 1 \amp 0 \amp 1 \\ -2 \amp 1 \amp 3 \\ 0 \amp 1 \amp 1\end{pmatrix}</m>.
-                </p>
-                <p>
-                    Then,
+                    Let
                     <md>
-                        \det(A) = \left|\begin{matrix} 4 \amp 1 \\ -2 \amp 6\end{matrix}\right| = 24 - (-2) = 26
+                        A =
+                        \begin{pmatrix}
+                            4 \amp 1 \\
+                            -2 \amp 6
+                        \end{pmatrix}
+                        \qquad\text{and}\qquad
+                        B =
+                        \begin{pmatrix}
+                            1 \amp 0 \amp 1 \\
+                            -2 \amp 1 \amp 3 \\
+                            0 \amp 1 \amp 1
+                        \end{pmatrix}.
+                    </md>
+                    Then
+                    <md>
+                        <mrow>
+                            \det(A) \amp =
+                            \left|
+                                \begin{matrix}
+                                    4 \amp 1 \\
+                                    -2 \amp 6
+                                \end{matrix}
+                            \right|
+                        </mrow>
+                        <mrow>
+                            \amp = 24-(-2)
+                        </mrow>
+                        <mrow>
+                            \amp = 26
+                        </mrow>
                     </md>
                     and
                     <md>
-                        \det(B) = \left|
-                        \begin{matrix} 
-                            1 \amp 0 \amp 1 \\ 
-                            -2 \amp 1 \amp 3 \\ 
-                            0 \amp 1 \amp 1 \\
-                        \end{matrix}
-                        \right| 
-                        = 1(1-3) - 0(-2-0) + 1(-2-0) = -4
+                        <mrow>
+                            \det(B) \amp =
+                            \left|
+                                \begin{matrix}
+                                    1 \amp 0 \amp 1 \\
+                                    -2 \amp 1 \amp 3 \\
+                                    0 \amp 1 \amp 1
+                                \end{matrix}
+                            \right|
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            1(1-3)-0(-2-0)+1(-2-0)
+                        </mrow>
+                        <mrow>
+                            \amp = -4.
+                        </mrow>
                     </md>
+                </p>
+
+                <p>
+                    Geometrically, <m>A</m> scales area by a factor of 26 and
+                    preserves orientation, while <m>B</m> scales volume by a
+                    factor of 4 and reverses orientation.
                 </p>
             </statement>
         </example>
+
+        <example>
+            <statement>
+                <p>
+                    Suppose that
+                    <md>
+                        A =
+                        \begin{pmatrix}
+                            1 \amp 2 \amp 3 \\
+                            4 \amp 5 \amp 6
+                        \end{pmatrix}.
+                    </md>
+                    Since <m>A</m> is a <m>2\times 3</m> matrix, it is not a
+                    square matrix.
+                    Thus, <m>\det(A)</m> is not defined.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    To understand the geometric interpretation of the
+                    determinant, consider the matrix
+                    <md>
+                        A =
+                        \begin{pmatrix}
+                            2 \amp 1 \\
+                            1 \amp 2
+                        \end{pmatrix}.
+                    </md>
+                    Suppose that we consider the unit square in <m>\R^2</m>
+                    whose vertices are given by
+                    <md>
+                        \begin{pmatrix}
+                            0 \\
+                            0
+                        \end{pmatrix},
+                        \quad
+                        \begin{pmatrix}
+                            1 \\
+                            0
+                        \end{pmatrix},
+                        \quad
+                        \begin{pmatrix}
+                            1 \\
+                            1
+                        \end{pmatrix},
+                        \quad
+                        \begin{pmatrix}
+                            0 \\
+                            1
+                        \end{pmatrix}.
+                    </md>
+                    Multiplying each of these vectors by <m>A</m> gives the
+                    vectors
+                    <md>
+                        \begin{pmatrix}
+                            0 \\
+                            0
+                        \end{pmatrix},
+                        \quad
+                        \begin{pmatrix}
+                            2 \\
+                            1
+                        \end{pmatrix},
+                        \quad
+                        \begin{pmatrix}
+                            3 \\
+                            3
+                        \end{pmatrix},
+                        \quad
+                        \begin{pmatrix}
+                            1 \\
+                            2
+                        \end{pmatrix},
+                    </md>
+                    respectively.
+                </p>
+
+                <p>
+                    Thus, multiplication by <m>A</m> transforms the unit square
+                    into a parallelogram.
+                    The determinant of <m>A</m> is given by
+                    <md>
+                        \det(A) =
+                        \left|
+                            \begin{matrix}
+                                2 \amp 1 \\
+                                1 \amp 2
+                            \end{matrix}
+                        \right|
+                        = 4-1=3.
+                    </md>
+                    Since the area of the original square is 1, the area of the
+                    resulting parallelogram is 3.
+                </p>
+
+                <figure xml:id="fig-sd1-determinant-nonzero">
+                    <caption>
+                        Multiplication by <m>A</m> transforms the unit square
+                        into a parallelogram whose area is three times the area
+                        of the original square.
+                    </caption>
+
+                    <image width="95%"><xi:include href="img/sd1-determinant-nonzero.xml"/></image>
+                </figure>
+
+                <p>
+                    Further, any region in <m>\R^2</m> having area <m>S</m> is
+                    transformed by <m>A</m> into a region having area <m>3S</m>.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Now consider the matrix
+                    <md>
+                        B =
+                        \begin{pmatrix}
+                            1 \amp 2 \\
+                            1 \amp 2
+                        \end{pmatrix}.
+                    </md>
+                    Multiplying the vectors corresponding to the vertices of the
+                    unit square by <m>B</m> gives
+                    <md>
+                        \begin{pmatrix}
+                            0 \\
+                            0
+                        \end{pmatrix},
+                        \quad
+                        \begin{pmatrix}
+                            1 \\
+                            1
+                        \end{pmatrix},
+                        \quad
+                        \begin{pmatrix}
+                            3 \\
+                            3
+                        \end{pmatrix},
+                        \quad
+                        \begin{pmatrix}
+                            2 \\
+                            2
+                        \end{pmatrix},
+                    </md>
+                    respectively.
+                </p>
+
+                <p>
+                    Notice that all four of the resulting vectors lie along the
+                    same line.
+                    Rather than transforming the unit square into a
+                    parallelogram, the matrix <m>B</m> transforms the unit
+                    square into a line segment.
+                </p>
+
+                <p>
+                    The determinant of <m>B</m> is given by
+                    <md>
+                        \det(B) =
+                        \left|
+                            \begin{matrix}
+                                1 \amp 2 \\
+                                1 \amp 2
+                            \end{matrix}
+                        \right|
+                        = 2-2=0.
+                    </md>
+                    This is consistent with our geometric interpretation of the
+                    determinant, since the resulting line segment has zero area.
+                </p>
+
+                <figure xml:id="fig-sd1-determinant-zero">
+                    <caption>
+                        Multiplication by <m>B</m> transforms the unit square
+                        into a line segment.
+                        The resulting region has zero area.
+                    </caption>
+
+                    <image width="95%"><xi:include href="img/sd1-determinant-zero.xml"/></image>
+                </figure>
+
+                <p>
+                    In fact, consider what happens when we multiply an arbitrary
+                    vector <m>\vec{v}\in\R^2</m> by <m>B</m>:
+                    <md>
+                        B\vec{v} =
+                        \begin{pmatrix}
+                            1 \amp 2 \\
+                            1 \amp 2
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            x \\
+                            y
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            x+2y \\
+                            x+2y
+                        \end{pmatrix}.
+                    </md>
+                    Regardless of the values of <m>x</m> and <m>y</m>, the
+                    resulting vector lies along the line whose equation is
+                    <m>y=x</m>.
+                    Thus, multiplication by <m>B</m> collapses the entire plane
+                    onto a line.
+                </p>
+            </statement>
+        </example>
+
+        <definition xml:id="def-singular-matrix">
+            <title>Singular and Nonsingular Matrices</title>
+
+            <idx><h>matrix (singular)</h></idx>
+            <idx><h>matrix (nonsingular)</h></idx>
+            <statement>
+                <p>
+                    A square matrix <m>A</m> is said to be <term>singular</term>
+                    if
+                    <md>
+                        \det(A)=0.
+                    </md>
+                    If <m>\det(A)\neq 0</m>, then the matrix is said to be
+                    <term>nonsingular</term>.
+                </p>
+            </statement>
+        </definition>
+
+        <remark>
+            <p>
+                In the preceding examples, we saw that multiplication by a
+                singular matrix may transform a two-dimensional region into a
+                one-dimensional region.
+                In particular, distinct vectors may be transformed into the same
+                vector.
+            </p>
+
+            <p>
+                Consider again the singular matrix
+                <md>
+                    B =
+                    \begin{pmatrix}
+                        1 \amp 2 \\
+                        1 \amp 2
+                    \end{pmatrix}.
+                </md>
+                Notice that
+                <md>
+                    B\begin{pmatrix}
+                        2 \\
+                        -1
+                    \end{pmatrix}
+                    =
+                    \begin{pmatrix}
+                        1 \amp 2 \\
+                        1 \amp 2
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        2 \\
+                        -1
+                    \end{pmatrix}
+                    =
+                    \begin{pmatrix}
+                        0 \\
+                        0
+                    \end{pmatrix}.
+                </md>
+                That is, multiplication by <m>B</m> transforms a nonzero vector
+                into the zero vector.
+            </p>
+
+            <p>
+                This is not a coincidence.
+                The existence of a nonzero vector which is transformed into the
+                zero vector is closely related to whether or not a matrix is
+                singular.
+            </p>
+        </remark>
+
+        <theorem xml:id="thm-determinant-zero-vector">
+            <title>Determinants and Nonzero Solutions</title>
+
+            <statement>
+                <p>
+                    Let <m>A</m> be an <m>n\times n</m> matrix.
+                    The following statements are equivalent:
+                    <ol>
+                        <li>
+                            <p>
+                                <m>\det(A)=0</m>.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                <m>A</m> is singular.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                There exists a nonzero vector <m>\vec{v}</m>
+                                such that <m>A\vec{v}=\vec{0}</m>.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+
+                <p>
+                    Equivalently, if <m>\det(A)\neq 0</m>, then the only
+                    solution to <m>A\vec{v}=\vec{0}</m> is
+                    <m>\vec{v}=\vec{0}</m>.
+                </p>
+            </statement>
+        </theorem>
+
+        <example>
+            <statement>
+                <p>
+                    Consider the matrices
+                    <md>
+                        A =
+                        \begin{pmatrix}
+                            2 \amp 1 \\
+                            1 \amp 2
+                        \end{pmatrix}
+                        \qquad\text{and}\qquad
+                        B =
+                        \begin{pmatrix}
+                            2 \amp 4 \\
+                            1 \amp 2
+                        \end{pmatrix}.
+                    </md>
+                    We would like to determine whether there are nonzero vectors
+                    which are transformed into the zero vector by either of
+                    these matrices.
+                </p>
+
+                <p>
+                    For the matrix <m>A</m>, we have
+                    <md>
+                        \det(A)=4-1=3.
+                    </md>
+                    Since <m>\det(A)\neq 0</m>, we know by
+                    <xref ref="thm-determinant-zero-vector"/> that the only
+                    solution to <m>A\vec{v}=\vec{0}</m> is
+                    <m>\vec{v}=\vec{0}</m>.
+                </p>
+
+                <p>
+                    To see this algebraically, notice that
+                    <md>
+                        \begin{pmatrix}
+                            2 \amp 1 \\
+                            1 \amp 2
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            x \\
+                            y
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            0 \\
+                            0
+                        \end{pmatrix}
+                    </md>
+                    gives us the system of equations
+                    <md>
+                        <mrow>2x+y \amp = 0</mrow>
+                        <mrow>x+2y \amp = 0.</mrow>
+                    </md>
+                    Solving this system gives <m>x=y=0</m>.
+                </p>
+
+                <p>
+                    For the matrix <m>B</m>, we have
+                    <md>
+                        \det(B)=4-4=0.
+                    </md>
+                    Thus, we know that there is at least one nonzero vector
+                    <m>\vec{v}</m> such that <m>B\vec{v}=\vec{0}</m>.
+                    To determine such a vector, we consider
+                    <md>
+                        \begin{pmatrix}
+                            2 \amp 4 \\
+                            1 \amp 2
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            x \\
+                            y
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            0 \\
+                            0
+                        \end{pmatrix}.
+                    </md>
+                    This gives us the system of equations
+                    <md>
+                        <mrow>2x+4y \amp = 0</mrow>
+                        <mrow>x+2y \amp = 0.</mrow>
+                    </md>
+                    Notice that the first equation is simply twice the second
+                    equation.
+                    Thus, we only need to satisfy the equation
+                    <md>
+                        x=-2y.
+                    </md>
+                    If we let <m>y=t</m>, then the solutions are given by
+                    <md>
+                        \vec{v} =
+                        \begin{pmatrix}
+                            -2t \\
+                            t
+                        \end{pmatrix}
+                        =
+                        t\begin{pmatrix}
+                            -2 \\
+                            1
+                        \end{pmatrix}.
+                    </md>
+                    Thus, there are infinitely many vectors which are
+                    transformed into the zero vector by <m>B</m>, including
+                    infinitely many nonzero vectors.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                Although we can interpret the determinant geometrically, its
+                primary use throughout the remainder of this module will be
+                algebraic.
+                In particular, we will frequently use the determinant to
+                determine whether there are nonzero solutions to equations
+                involving matrices and vectors.
+            </p>
+
+            <p>
+                The relationship described in
+                <xref ref="thm-determinant-zero-vector"/> will be particularly
+                important when we begin our discussion of eigenvalues and
+                eigenvectors in the next section.
+            </p>
+        </remark>
     </subsection>
 </section>

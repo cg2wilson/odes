@@ -1,0 +1,138 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo3-transform-process">
+
+    <diagram dimensions="(600,420)" margins="10">
+
+        <polygon at="initial-value-problem"
+                 points="((10,260),(245,260),(245,400),(10,400))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <polygon at="transformed-equation"
+                 points="((355,260),(590,260),(590,400),(355,400))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <polygon at="transformed-solution"
+                 points="((355,20),(590,20),(590,160),(355,160))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <polygon at="solution"
+                 points="((10,20),(245,20),(245,160),(10,160))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(127.5,375)" color="black">
+            Initial Value Problem
+        </label>
+
+        <label anchor="(127.5,330)" color="black">
+            <m>ay'+by=f(t)</m>
+        </label>
+
+        <label anchor="(127.5,290)" color="black">
+            <m>y(0)=y_0</m>
+        </label>
+
+        <label anchor="(472.5,375)" color="black">
+            Transformed Equation
+        </label>
+
+        <label anchor="(472.5,335)" color="black">
+            <m>(as+b)Y(s)</m>
+        </label>
+
+        <label anchor="(472.5,300)" color="black">
+            <m>=F(s)+ay_0</m>
+        </label>
+
+        <label anchor="(472.5,135)" color="black">
+            Transformed Solution
+        </label>
+
+        <label anchor="(472.5,75)" color="black">
+            <m>Y(s)=\frac{F(s)+ay_0}{as+b}</m>
+        </label>
+
+        <label anchor="(127.5,135)" color="black">
+            Solution
+        </label>
+
+        <label anchor="(127.5,75)" color="black">
+            <m>y(t)=\mathcal{L}^{-1}\{Y(s)\}</m>
+        </label>
+
+        <line at="laplace-transform"
+              p1="(255,330)"
+              p2="(345,330)"
+              stroke="darkblue"
+              arrows="1"
+              thickness="3"/>
+
+        <label anchor="(300,355)" color="black">
+            <m>\mathcal{L}</m>
+        </label>
+
+        <line at="algebraic-solution"
+              p1="(472.5,250)"
+              p2="(472.5,170)"
+              stroke="darkblue"
+              arrows="1"
+              thickness="3"/>
+
+        <label anchor="(400,225)" color="black">
+            Solve using
+        </label>
+
+        <label anchor="(400,200)" color="black">
+            algebra
+        </label>
+
+        <line at="inverse-transform"
+              p1="(345,90)"
+              p2="(255,90)"
+              stroke="darkblue"
+              arrows="1"
+              thickness="3"/>
+
+        <label anchor="(300,115)" color="black">
+            <m>\mathcal{L}^{-1}</m>
+        </label>
+
+        <annotations text="A diagram illustrating the process of solving a first-order initial value problem using the Laplace transform.">
+
+            <annotation ref="initial-value-problem"
+                        text="The original initial value problem is a y prime plus b y equals f of t, with initial value y of zero equal to y zero."/>
+
+            <annotation ref="laplace-transform"
+                        text="Apply the Laplace transform to move from the time domain to the transform domain."/>
+
+            <annotation ref="transformed-equation"
+                        text="The transformed equation is the quantity a s plus b times Y of s equals F of s plus a times y zero."/>
+
+            <annotation ref="algebraic-solution"
+                        text="Solve the transformed equation using algebra."/>
+
+            <annotation ref="transformed-solution"
+                        text="The transformed solution Y of s equals F of s plus a y zero, divided by a s plus b."/>
+
+            <annotation ref="inverse-transform"
+                        text="Apply the inverse Laplace transform to return to the time domain."/>
+
+            <annotation ref="solution"
+                        text="The solution to the original initial value problem is y of t, the inverse Laplace transform of Y of s."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

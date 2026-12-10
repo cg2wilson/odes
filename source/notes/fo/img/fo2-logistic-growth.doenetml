@@ -1,0 +1,81 @@
+<p>
+    Consider the logistic differential equation
+    <m>P'=kP(1-P/1000)</m>.
+</p>
+
+<slider name="p0"
+        from="0"
+        to="1500"
+        step="100"
+        initialValue="100"
+        showValue="true">
+    <label>Initial population</label>
+</slider>
+
+<slider name="k"
+        from="0.1"
+        to="0.5"
+        step="0.1"
+        initialValue="0.3"
+        showValue="true">
+    <label>Growth parameter k</label>
+</slider>
+
+<graph xmin="0"
+       xmax="25"
+       ymin="-100"
+       ymax="1600">
+
+    <xLabel>t</xLabel>
+    <yLabel>P</yLabel>
+
+    <function styleNumber="2">
+        1000
+    </function>
+
+    <function styleNumber="2">
+        0
+    </function>
+
+    <function styleNumber="1">
+        1000*$p0/($p0+(1000-$p0)*e^(-$k*x))
+    </function>
+
+    <point styleNumber="1"
+           fixed="true">
+        (0,$p0)
+    </point>
+
+</graph>
+
+<p>
+    Carrying capacity: 1000.
+</p>
+
+<p>
+    Initial population:
+    <math>$p0</math>.
+</p>
+
+<p>
+    Initial rate of population change:
+    <math simplify="full">
+        $k*$p0*(1-$p0/1000)
+    </math>.
+</p>
+
+<p>
+    Investigate initial populations below,
+    equal to, and above carrying capacity.
+</p>
+
+<p>
+    What happens when the initial population
+    is zero?
+</p>
+
+<p>
+    Keep the initial population fixed and
+    vary k. Does changing k change the
+    limiting population?
+</p>

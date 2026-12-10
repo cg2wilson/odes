@@ -2,6 +2,7 @@
 
 <section xml:id="fo2" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>FO2: Separation of Variables</title>
+
     <objectives>
         <ul>
             <li>
@@ -11,110 +12,1654 @@
             </li>
         </ul>
     </objectives>
-    
+
+    <introduction>
+        <p>
+            In the preceding section, we established what it means
+            for a function to be a solution to a differential
+            equation. Although we developed a process for testing
+            proposed solutions, we have not yet developed a
+            systematic process for determining those solutions.
+        </p>
+        <p>
+            Consider again the differential equation
+            <md>
+                \dfrac{dy}{dx}=2x.
+            </md>
+            From our study of integral calculus, we know that
+            we can recover the function <m>y</m> by determining
+            an antiderivative of <m>2x</m>. Consequently,
+            <md>
+                <mrow>
+                    y(x) \amp = \int 2x\,dx
+                </mrow>
+                <mrow>
+                    \amp = x^2+C.
+                </mrow>
+            </md>
+        </p>
+        <p>
+            However, many of the differential equations that
+            we will encounter describe relationships in which
+            the rate of change of a quantity depends on the
+            quantity itself.
+        </p>
+        <p>
+            For example, consider the differential equation
+            <md>
+                \dfrac{dy}{dx}=2xy.
+            </md>
+            Unlike our previous differential equation, the
+            expression on the right-hand side involves both
+            the independent variable and the unknown function.
+        </p>
+        <p>
+            We cannot immediately determine an antiderivative
+            of <m>2xy</m> with respect to <m>x</m> because
+            we do not yet know how <m>y</m> depends on
+            <m>x</m>.
+        </p>
+        <p>
+            Can we rearrange the differential equation in a
+            way that allows us to make use of the integration
+            techniques that we already know?
+        </p>
+        <p>
+            In this section, we will develop a technique called
+            <term>separation of variables</term> which allows
+            us to do precisely that for certain first-order
+            differential equations.
+        </p>
+    </introduction>
 
     <subsection xml:id="sec-separation-of-variables-intro">
         <title>Separation of Variables</title>
-        
+
         <definition xml:id="def-separable-ode">
             <title>Separable Differential Equation</title>
+
             <idx><h>separable differential equation</h></idx>
             <idx><h>differential equation (separable)</h></idx>
+
             <statement>
                 <p>
-                    A differential equation is said to be <term>separable</term> if it can be written in the form
+                    A first-order differential equation is said
+                    to be <term>separable</term> if it can be
+                    written in the form
                     <md>
-                        \dfrac{dy}{dx} = f(x)g(y)
-                    </md>      
+                        \dfrac{dy}{dx}=f(x)g(y),
+                    </md>
+                    where <m>f</m> is a function of the
+                    independent variable and <m>g</m> is a
+                    function of the dependent variable.
                 </p>
                 <p>
-                    Alternately, one can write a separable equation as
+                    Wherever <m>g(y)\neq 0</m>, we can
+                    equivalently write the differential equation
+                    in the form
                     <md>
-                        G(y)\,dy - f(x)\,dx = 0
+                        \dfrac{1}{g(y)}\dfrac{dy}{dx}=f(x)
                     </md>
-                    where <m>G(y) = \dfrac{1}{g(y)}</m>.
+                    or, using differential notation,
+                    <md>
+                        \dfrac{1}{g(y)}\,dy=f(x)\,dx.
+                    </md>
                 </p>
             </statement>
         </definition>
 
+        <remark>
+            <p>
+                Notice that the definition of a separable
+                differential equation describes a particular
+                mathematical relationship between the independent
+                and dependent variables.
+            </p>
+            <p>
+                In particular, the derivative of the dependent
+                variable must be expressible as a product of
+                a function of the independent variable and a
+                function of the dependent variable.
+            </p>
+            <p>
+                This multiplicative structure is what allows
+                us to rearrange the equation so that expressions
+                involving the dependent variable appear on one
+                side of the equation and expressions involving
+                the independent variable appear on the other.
+            </p>
+        </remark>
+
+        <example>
+            <title>Recognizing Separable Differential Equations</title>
+
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y'=x^2y.
+                    </md>
+                    This differential equation is separable
+                    because we can identify the functions
+                    <md>
+                        f(x)=x^2
+                        \qquad\text{and}\qquad
+                        g(y)=y.
+                    </md>
+                </p>
+                <p>
+                    Similarly, the differential equation
+                    <md>
+                        y'=\dfrac{\sin(x)}{1+y^2}
+                    </md>
+                    is separable because we can write
+                    <md>
+                        y'=\sin(x)\cdot\dfrac{1}{1+y^2}.
+                    </md>
+                </p>
+                <p>
+                    In both equations, the expression describing
+                    the derivative can be written as a product
+                    of two functions, each depending on only
+                    one of the two variables.
+                </p>
+            </statement>
+        </example>
+
         <example>
             <statement>
                 <p>
-                    The equation
+                    Consider the differential equation
                     <md>
-                        \dfrac{dy}{dx} = ye^x
+                        y'=xy+2x^2y.
                     </md>
-                    is separable because we can write it as
+                    Although the right-hand side of the
+                    differential equation is initially written
+                    as a sum, we can factor the expression
+                    to obtain
                     <md>
-                        \dfrac{dy}{y} = e^x\, dx
+                        <mrow>
+                            y' \amp = xy+2x^2y
+                        </mrow>
+                        <mrow>
+                            \amp = (x+2x^2)y.
+                        </mrow>
                     </md>
-                    To solve it, we integrate both sides:
+                    Consequently, the differential equation
+                    is separable.
+                </p>
+                <p>
+                    Notice that determining whether a differential
+                    equation is separable may require some
+                    algebraic manipulation of the equation.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Consider instead the differential equation
+                    <md>
+                        y'=x+y.
+                    </md>
+                    Unlike the preceding examples, the expression
+                    <m>x+y</m> cannot be written as a product
+                    of a function of <m>x</m> and a function
+                    of <m>y</m> on an open rectangle.
+                </p>
+                <p>
+                    To understand why, suppose that
+                    <md>
+                        x+y=f(x)g(y).
+                    </md>
+                    Setting <m>x=1</m> gives
+                    <md>
+                        1+y=f(1)g(y),
+                    </md>
+                    while setting <m>x=2</m> gives
+                    <md>
+                        2+y=f(2)g(y).
+                    </md>
+                    Wherever these expressions are nonzero,
+                    dividing the second equation by the first
+                    gives
+                    <md>
+                        \dfrac{2+y}{1+y}
+                        =
+                        \dfrac{f(2)}{f(1)}.
+                    </md>
+                </p>
+                <p>
+                    The expression on the right-hand side is
+                    constant with respect to <m>y</m>, while
+                    the expression on the left-hand side varies
+                    with <m>y</m>. Consequently, these expressions
+                    cannot be equal throughout an interval.
+                </p>
+                <p>
+                    The same argument can be made using any two
+                    distinct values of <m>x</m>. Thus, the
+                    differential equation is not separable.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                Recall that in the preceding section we classified
+                differential equations as linear or nonlinear.
+                Separability provides another way of describing
+                the mathematical structure of a differential
+                equation.
+            </p>
+            <p>
+                Consider the following examples.
+            </p>
+
+            <table>
+                <title>Linearity and Separability</title>
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Differential Equation</cell>
+                        <cell>Linear?</cell>
+                        <cell>Separable?</cell>
+                    </row>
+                    <row>
+                        <cell><m>y'=xy</m></cell>
+                        <cell>Yes</cell>
+                        <cell>Yes</cell>
+                    </row>
+                    <row>
+                        <cell><m>y'=x+y</m></cell>
+                        <cell>Yes</cell>
+                        <cell>No</cell>
+                    </row>
+                    <row>
+                        <cell><m>y'=xy^2</m></cell>
+                        <cell>No</cell>
+                        <cell>Yes</cell>
+                    </row>
+                    <row>
+                        <cell><m>y'=x+y^2</m></cell>
+                        <cell>No</cell>
+                        <cell>No</cell>
+                    </row>
+                </tabular>
+            </table>
+
+            <p>
+                Notice that linearity and separability are
+                distinct properties. A differential equation
+                may have both properties, one of the properties,
+                or neither of the properties.
+            </p>
+            <p>
+                As we develop additional techniques for solving
+                differential equations, we will find that
+                different techniques depend on different
+                mathematical properties of the equations.
+            </p>
+        </remark>
+
+        <example>
+            <statement>
+                <p>
+                    The differential equation
+                    <md>
+                        y'=2x
+                    </md>
+                    is separable because we can write
+                    <md>
+                        y'=2x\cdot 1.
+                    </md>
+                    In this case, <m>f(x)=2x</m> and
+                    <m>g(y)=1</m>.
+                </p>
+                <p>
+                    Similarly, the differential equation
+                    <md>
+                        y'=y^2
+                    </md>
+                    is separable because we can write
+                    <md>
+                        y'=1\cdot y^2.
+                    </md>
+                </p>
+                <p>
+                    Thus, a differential equation need not
+                    explicitly contain both variables in the
+                    expression describing its derivative in
+                    order to be separable.
+                </p>
+            </statement>
+        </example>
+
+        <p>
+            Now that we have established what it means for
+            a differential equation to be separable, we turn
+            our attention to determining solutions to these
+            equations.
+        </p>
+
+        <example>
+            <title>Motivating Separation of Variables</title>
+
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        \dfrac{dy}{dx}=2xy.
+                    </md>
+                    Suppose for the moment that we are interested
+                    in solutions which are nonzero throughout
+                    an interval.
+                </p>
+                <p>
+                    Dividing both sides of the differential
+                    equation by <m>y</m> gives
+                    <md>
+                        \dfrac{1}{y}\dfrac{dy}{dx}=2x.
+                    </md>
+                    Recall from our study of differential
+                    calculus that
+                    <md>
+                        \dfrac{d}{dx}\ln|y(x)|
+                        =
+                        \dfrac{1}{y(x)}y'(x).
+                    </md>
+                    This follows from the chain rule.
+                </p>
+                <p>
+                    Consequently, our differential equation
+                    can be written as
+                    <md>
+                        \dfrac{d}{dx}\ln|y(x)|=2x.
+                    </md>
+                    We can now make use of antiderivatives:
                     <md>
                         <mrow>
-                            \int\dfrac{dy}{y} \amp = \int e^x\, dx
+                            \ln|y(x)| \amp = \int 2x\,dx
                         </mrow>
                         <mrow>
-                            \ln|y| \amp = e^x + C 
+                            \amp = x^2+C_1.
+                        </mrow>
+                    </md>
+                    Exponentiating both sides gives
+                    <md>
+                        <mrow>
+                            |y(x)| \amp = e^{x^2+C_1}
                         </mrow>
                         <mrow>
-                            y \amp = Ce^{e^x} 
+                            \amp = e^{C_1}e^{x^2}.
                         </mrow>
+                    </md>
+                </p>
+                <p>
+                    Since <m>y</m> is continuous and nonzero
+                    throughout the interval, it must be either
+                    positive throughout the interval or negative
+                    throughout the interval. Thus,
+                    <md>
+                        y(x)=\pm e^{C_1}e^{x^2}.
+                    </md>
+                    Defining <m>C=\pm e^{C_1}</m>, we obtain
+                    the family
+                    <md>
+                        y(x)=Ce^{x^2},
+                        \qquad C\neq 0.
+                    </md>
+                </p>
+                <p>
+                    However, recall that we initially assumed
+                    that <m>y</m> was nonzero. We must return
+                    to the original differential equation to
+                    determine whether the zero function is
+                    also a solution.
+                </p>
+                <p>
+                    If <m>y(x)=0</m>, then
+                    <md>
+                        y'(x)=0=2x(0).
+                    </md>
+                    Thus, the zero function is also a solution.
+                    We can incorporate this solution into our
+                    family by allowing <m>C=0</m>.
+                </p>
+                <p>
+                    Consequently, the general solution is
+                    <md>
+                        y(x)=Ce^{x^2},
+                        \qquad C\in\R.
                     </md>
                 </p>
             </statement>
         </example>
 
+        <remark>
+            <p>
+                There are two important ideas illustrated
+                by the preceding example.
+                <ul>
+                    <li>
+                        <p>
+                            We were able to use the chain rule
+                            to recognize an expression involving
+                            the unknown function and its derivative
+                            as the derivative of a composite
+                            function.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Dividing by an expression involving
+                            the dependent variable required us
+                            to exclude certain possible solutions
+                            during the process of integration.
+                            We subsequently needed to determine
+                            whether those excluded functions
+                            were solutions to the original
+                            differential equation.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+            <p>
+                Both ideas will be important when we solve
+                other separable differential equations.
+            </p>
+        </remark>
+
+        <assemblage>
+            <title>Why Separation of Variables Works</title>
+
+            <p>
+                Suppose that we have a separable differential
+                equation of the form
+                <md>
+                    \dfrac{dy}{dx}=f(x)g(y).
+                </md>
+                On an interval where <m>g(y)\neq 0</m>,
+                we can write
+                <md>
+                    \dfrac{1}{g(y)}\dfrac{dy}{dx}=f(x).
+                </md>
+            </p>
+            <p>
+                Let <m>G</m> be an antiderivative of
+                <m>1/g</m>. That is,
+                <md>
+                    G'(y)=\dfrac{1}{g(y)}.
+                </md>
+                By the chain rule,
+                <md>
+                    <mrow>
+                        \dfrac{d}{dx}G(y(x))
+                        \amp = G'(y(x))y'(x)
+                    </mrow>
+                    <mrow>
+                        \amp = \dfrac{1}{g(y(x))}y'(x).
+                    </mrow>
+                </md>
+                Consequently, the differential equation
+                can be written as
+                <md>
+                    \dfrac{d}{dx}G(y(x))=f(x).
+                </md>
+            </p>
+            <p>
+                Integrating with respect to <m>x</m> gives
+                <md>
+                    G(y(x))=F(x)+C,
+                </md>
+                where <m>F</m> is an antiderivative of
+                <m>f</m>.
+            </p>
+            <p>
+                Using differential notation, we can express
+                this same process more compactly as
+                <md>
+                    <mrow>
+                        \dfrac{1}{g(y)}\,dy
+                        \amp = f(x)\,dx
+                    </mrow>
+                    <mrow>
+                        \int\dfrac{1}{g(y)}\,dy
+                        \amp = \int f(x)\,dx
+                    </mrow>
+                    <mrow>
+                        G(y) \amp = F(x)+C.
+                    </mrow>
+                </md>
+            </p>
+            <p>
+                Thus, separation of variables is fundamentally
+                an application of the chain rule and the
+                relationship between differentiation and
+                integration.
+            </p>
+        </assemblage>
+
+        <remark>
+            <p>
+                When integrating both sides of a differential
+                equation, we could initially introduce an
+                arbitrary constant on each side:
+                <md>
+                    G(y)+C_1=F(x)+C_2.
+                </md>
+                Rearranging gives
+                <md>
+                    G(y)=F(x)+C_2-C_1.
+                </md>
+                Since the difference of two arbitrary constants
+                is itself an arbitrary constant, we can write
+                <md>
+                    G(y)=F(x)+C.
+                </md>
+                Consequently, it is sufficient to introduce
+                a single arbitrary constant when integrating
+                both sides of the equation.
+            </p>
+        </remark>
+
+        <example>
+            <statement>
+                <p>
+                    Solve the differential equation
+                    <md>
+                        \dfrac{dy}{dx}=ye^x.
+                    </md>
+                    First, notice that <m>y=0</m> is a
+                    constant solution to the differential
+                    equation.
+                </p>
+                <p>
+                    For nonzero solutions, we can separate
+                    the variables and integrate:
+                    <md>
+                        <mrow>
+                            \dfrac{dy}{y}
+                            \amp = e^x\,dx
+                        </mrow>
+                        <mrow>
+                            \int\dfrac{dy}{y}
+                            \amp = \int e^x\,dx
+                        </mrow>
+                        <mrow>
+                            \ln|y|
+                            \amp = e^x+C_1.
+                        </mrow>
+                    </md>
+                    Exponentiating both sides gives
+                    <md>
+                        |y|=e^{C_1}e^{e^x}.
+                    </md>
+                    Absorbing the sign and the positive
+                    constant <m>e^{C_1}</m> into a new
+                    arbitrary constant gives
+                    <md>
+                        y=Ce^{e^x}.
+                    </md>
+                    Allowing <m>C=0</m> incorporates the
+                    constant solution that we identified
+                    before dividing by <m>y</m>.
+                </p>
+                <p>
+                    We can verify the resulting family by
+                    differentiating:
+                    <md>
+                        <mrow>
+                            y' \amp = Ce^{e^x}e^x
+                        </mrow>
+                        <mrow>
+                            \amp = ye^x.
+                        </mrow>
+                    </md>
+                    Thus, every member of the family satisfies
+                    the original differential equation.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>Solving an Initial Value Problem</title>
+
+            <statement>
+                <p>
+                    Solve the initial value problem
+                    <md>
+                        xy'=y+2x^2y,
+                        \qquad y(1)=1.
+                    </md>
+                    Since the initial condition is specified
+                    at <m>x=1</m>, we will work on an
+                    interval contained in <m>(0,\infty)</m>.
+                </p>
+                <p>
+                    Dividing by <m>x</m> and factoring
+                    gives
+                    <md>
+                        y'=\lrpar{\dfrac{1}{x}+2x}y.
+                    </md>
+                    Thus, the differential equation is
+                    separable.
+                </p>
+                <p>
+                    The zero function is a solution to
+                    the differential equation, but it does
+                    not satisfy the initial condition.
+                </p>
+                <p>
+                    Separating the variables and integrating
+                    gives
+                    <md>
+                        <mrow>
+                            \dfrac{dy}{y}
+                            \amp =
+                            \lrpar{\dfrac{1}{x}+2x}\,dx
+                        </mrow>
+                        <mrow>
+                            \int\dfrac{dy}{y}
+                            \amp =
+                            \int\lrpar{\dfrac{1}{x}+2x}\,dx
+                        </mrow>
+                        <mrow>
+                            \ln|y|
+                            \amp = \ln(x)+x^2+C_1.
+                        </mrow>
+                    </md>
+                    Exponentiating and absorbing constants
+                    gives
+                    <md>
+                        y=Cxe^{x^2}.
+                    </md>
+                </p>
+                <p>
+                    We now make use of the initial condition:
+                    <md>
+                        <mrow>
+                            y(1) \amp = Ce
+                        </mrow>
+                        <mrow>
+                            1 \amp = Ce
+                        </mrow>
+                        <mrow>
+                            C \amp = e^{-1}.
+                        </mrow>
+                    </md>
+                    Consequently, the solution on
+                    <m>(0,\infty)</m> is
+                    <md>
+                        y(x)=xe^{x^2-1}.
+                    </md>
+                </p>
+                <p>
+                    Although this expression is defined for
+                    all real values of <m>x</m>, our process
+                    involved dividing by <m>x</m>. We must
+                    return to the original differential
+                    equation if we wish to determine whether
+                    the solution extends through <m>x=0</m>.
+                </p>
+                <p>
+                    In this particular example, direct
+                    substitution shows that the resulting
+                    function satisfies the original equation
+                    on all of <m>\R</m>.
+                </p>
+            </statement>
+        </example>
+
+        <definition xml:id="def-implicit-explicit-solution">
+            <title>Implicit and Explicit Solutions</title>
+
+            <idx><h>differential equation (implicit solution)</h></idx>
+            <idx><h>differential equation (explicit solution)</h></idx>
+
+            <statement>
+                <p>
+                    An <term>explicit solution</term> to a
+                    differential equation expresses the
+                    dependent variable directly as a function
+                    of the independent variable.
+                </p>
+                <p>
+                    An <term>implicit solution</term> describes
+                    a relationship between the dependent and
+                    independent variables which implicitly
+                    determines a solution function on an
+                    appropriate interval.
+                </p>
+            </statement>
+        </definition>
+
+        <example>
+            <title>Implicit Solutions</title>
+
+            <statement>
+                <p>
+                    Solve the differential equation
+                    <md>
+                        y'=\dfrac{x}{1+y^2}.
+                    </md>
+                    Separating the variables and integrating
+                    gives
+                    <md>
+                        <mrow>
+                            (1+y^2)\,dy \amp = x\,dx
+                        </mrow>
+                        <mrow>
+                            \int(1+y^2)\,dy
+                            \amp = \int x\,dx
+                        </mrow>
+                        <mrow>
+                            y+\dfrac{y^3}{3}
+                            \amp = \dfrac{x^2}{2}+C.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    Although we have obtained a relationship
+                    between <m>x</m> and <m>y</m>, it is
+                    not particularly convenient to solve
+                    this equation explicitly for <m>y</m>.
+                </p>
+                <p>
+                    However, notice that the function
+                    <md>
+                        H(y)=y+\dfrac{y^3}{3}
+                    </md>
+                    is strictly increasing because
+                    <md>
+                        H'(y)=1+y^2\gt 0.
+                    </md>
+                    Further, its range is all of <m>\R</m>.
+                    Consequently, for each value of <m>x</m>
+                    and <m>C</m>, the implicit relationship
+                    determines exactly one value of <m>y</m>.
+                </p>
+                <p>
+                    We can verify that this relationship
+                    defines a solution by differentiating
+                    implicitly with respect to <m>x</m>:
+                    <md>
+                        <mrow>
+                            y'+y^2y' \amp = x
+                        </mrow>
+                        <mrow>
+                            (1+y^2)y' \amp = x
+                        </mrow>
+                        <mrow>
+                            y' \amp = \dfrac{x}{1+y^2}.
+                        </mrow>
+                    </md>
+                    Thus, the implicit relationship describes
+                    a family of solutions to the original
+                    differential equation.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Suppose that we additionally require
+                    the solution to the preceding differential
+                    equation to satisfy the initial condition
+                    <m>y(0)=2</m>.
+                </p>
+                <p>
+                    Substituting the initial condition into
+                    our implicit solution gives
+                    <md>
+                        <mrow>
+                            2+\dfrac{2^3}{3}
+                            \amp = \dfrac{0^2}{2}+C
+                        </mrow>
+                        <mrow>
+                            C \amp = \dfrac{14}{3}.
+                        </mrow>
+                    </md>
+                    Consequently, the solution to the initial
+                    value problem is implicitly described by
+                    <md>
+                        y+\dfrac{y^3}{3}
+                        =
+                        \dfrac{x^2}{2}+\dfrac{14}{3}.
+                    </md>
+                </p>
+                <p>
+                    Notice that we were able to make use of
+                    the initial condition without first solving
+                    explicitly for the dependent variable.
+                </p>
+            </statement>
+        </example>
+
+        <note>
+            <p>
+                It is not always possible or convenient to
+                express the solutions to a differential
+                equation explicitly.
+            </p>
+            <p>
+                Obtaining an implicit relationship which
+                determines a solution is a legitimate way
+                of solving a differential equation.
+            </p>
+            <p>
+                However, we must be careful to identify
+                which portions of an implicit relationship
+                actually define differentiable functions
+                satisfying the original differential equation.
+            </p>
+        </note>
+
+        <example>
+            <title>Constant Solutions</title>
+
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y'=y(y-2).
+                    </md>
+                    Before dividing by an expression involving
+                    <m>y</m>, we should determine when that
+                    expression is equal to zero.
+                </p>
+                <p>
+                    Solving
+                    <md>
+                        y(y-2)=0
+                    </md>
+                    gives <m>y=0</m> and <m>y=2</m>.
+                </p>
+                <p>
+                    Notice that the constant functions
+                    <md>
+                        y_1(x)=0
+                        \qquad\text{and}\qquad
+                        y_2(x)=2
+                    </md>
+                    both satisfy the differential equation.
+                    In each case, the derivative of the
+                    function and the expression on the
+                    right-hand side are both equal to zero.
+                </p>
+                <p>
+                    For solutions which avoid these values,
+                    we can separate the variables:
+                    <md>
+                        \dfrac{dy}{y(y-2)}=dx.
+                    </md>
+                    Using partial fraction decomposition,
+                    we obtain
+                    <md>
+                        \dfrac{1}{y(y-2)}
+                        =
+                        -\dfrac{1}{2y}
+                        +\dfrac{1}{2(y-2)}.
+                    </md>
+                    Consequently,
+                    <md>
+                        <mrow>
+                            \int\lrpar{
+                                -\dfrac{1}{2y}
+                                +\dfrac{1}{2(y-2)}
+                            }\,dy
+                            \amp = \int dx
+                        </mrow>
+                        <mrow>
+                            -\dfrac{1}{2}\ln|y|
+                            +\dfrac{1}{2}\ln|y-2|
+                            \amp = x+C_1
+                        </mrow>
+                        <mrow>
+                            \ln\left|\dfrac{y-2}{y}\right|
+                            \amp = 2x+C_2.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    Exponentiating and absorbing the sign
+                    into an arbitrary constant gives
+                    <md>
+                        \dfrac{y-2}{y}=Ce^{2x}.
+                    </md>
+                    Solving for <m>y</m>, we obtain
+                    <md>
+                        <mrow>
+                            y-2 \amp = Cye^{2x}
+                        </mrow>
+                        <mrow>
+                            y(1-Ce^{2x}) \amp = 2
+                        </mrow>
+                        <mrow>
+                            y \amp = \dfrac{2}{1-Ce^{2x}}.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    Notice that allowing <m>C=0</m> in
+                    this expression recovers the constant
+                    solution <m>y=2</m>.
+                </p>
+                <p>
+                    However, there is no value of <m>C</m>
+                    for which the resulting expression is
+                    identically zero. Consequently, the
+                    solutions are described by
+                    <md>
+                        y(x)=\dfrac{2}{1-Ce^{2x}}
+                    </md>
+                    on intervals where the denominator is
+                    nonzero, together with the additional
+                    constant solution
+                    <md>
+                        y(x)=0.
+                    </md>
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                In the preceding example, dividing by
+                <m>y(y-2)</m> initially excluded two
+                constant solutions.
+            </p>
+            <p>
+                Although one of those solutions could
+                subsequently be incorporated into our
+                resulting family, the other could not.
+            </p>
+            <p>
+                Consequently, we cannot assume that every
+                solution excluded during separation of
+                variables will automatically be recovered
+                by assigning a particular value to an
+                arbitrary constant.
+            </p>
+            <p>
+                In FO5, we will investigate the mathematical
+                significance of constant solutions and their
+                relationships to the behavior of other
+                solutions.
+            </p>
+        </remark>
+
+        <example>
+            <title>Intervals of Validity</title>
+
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y'=y^2.
+                    </md>
+                    First, notice that <m>y=0</m> is a
+                    constant solution.
+                </p>
+                <p>
+                    For nonzero solutions, separation of
+                    variables gives
+                    <md>
+                        <mrow>
+                            \dfrac{dy}{y^2}
+                            \amp = dx
+                        </mrow>
+                        <mrow>
+                            \int y^{-2}\,dy
+                            \amp = \int dx
+                        </mrow>
+                        <mrow>
+                            -\dfrac{1}{y}
+                            \amp = x+C_1.
+                        </mrow>
+                    </md>
+                    Solving for <m>y</m> and redefining
+                    the arbitrary constant gives
+                    <md>
+                        y(x)=\dfrac{1}{C-x}.
+                    </md>
+                </p>
+                <p>
+                    Notice that the resulting expression
+                    is undefined when <m>x=C</m>.
+                    Consequently, for any particular value
+                    of <m>C</m>, the expression describes
+                    solutions on the intervals
+                    <md>
+                        (-\infty,C)
+                        \qquad\text{and}\qquad
+                        (C,\infty).
+                    </md>
+                </p>
+
+                <figure xml:id="fig-fo2-intervals">
+                    <caption>
+                        Changing the arbitrary constant changes
+                        the intervals of validity of solutions
+                        to <m>y'=y^2</m>.
+                    </caption>
+                    <interactive label="fo2-intervals"
+                        platform="doenetml"
+                        width="90%" aspect="4:3">
+                        <slate surface="doenetml">
+                            <xi:include
+                                href="img/fo2-intervals.doenetml"
+                                parse="text"/>
+                        </slate>
+                    </interactive>
+                </figure>
+
+                <p>
+                    In <xref ref="fig-fo2-intervals"/>,
+                    vary the arbitrary constant <m>C</m>.
+                    Notice that changing <m>C</m> changes
+                    the location of the vertical asymptote.
+                </p>
+                <p>
+                    Unlike the families of exponential
+                    functions that we previously encountered,
+                    different members of this family have
+                    different maximal intervals of validity.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>Initial Conditions and Intervals of Validity</title>
+
+            <statement>
+                <p>
+                    Solve the initial value problem
+                    <md>
+                        y'=y^2,
+                        \qquad y(0)=2.
+                    </md>
+                    From the preceding example, the nonzero
+                    solutions are given by
+                    <md>
+                        y(x)=\dfrac{1}{C-x}.
+                    </md>
+                    Substituting the initial condition gives
+                    <md>
+                        <mrow>
+                            2 \amp = \dfrac{1}{C}
+                        </mrow>
+                        <mrow>
+                            C \amp = \dfrac{1}{2}.
+                        </mrow>
+                    </md>
+                    Consequently,
+                    <md>
+                        y(x)=\dfrac{1}{\dfrac{1}{2}-x}
+                        =
+                        \dfrac{2}{1-2x}.
+                    </md>
+                </p>
+                <p>
+                    The resulting expression is undefined
+                    when <m>x=1/2</m>. Consequently, the
+                    maximal intervals on which this expression
+                    describes solutions are
+                    <md>
+                        \lrpar{-\infty,\dfrac{1}{2}}
+                        \qquad\text{and}\qquad
+                        \lrpar{\dfrac{1}{2},\infty}.
+                    </md>
+                </p>
+                <p>
+                    However, the initial condition is specified
+                    at <m>x=0</m>. Thus, the maximal interval
+                    of validity for the solution to the initial
+                    value problem is
+                    <md>
+                        \lrpar{-\infty,\dfrac{1}{2}}.
+                    </md>
+                </p>
+                <p>
+                    Notice that as <m>x</m> approaches
+                    <m>1/2</m> from the left, the solution
+                    increases without bound.
+                </p>
+                <p>
+                    This behavior is sometimes referred to
+                    as <term>finite-time blow-up</term>.
+                    Although the differential equation is
+                    defined for every real value of <m>y</m>,
+                    the particular solution cannot be
+                    extended beyond a finite value of
+                    the independent variable.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                More generally, consider the initial value
+                problem
+                <md>
+                    y'=y^2,
+                    \qquad y(0)=y_0.
+                </md>
+                If <m>y_0\neq 0</m>, substituting the
+                initial condition into the family of
+                solutions gives
+                <md>
+                    C=\dfrac{1}{y_0}.
+                </md>
+                Consequently,
+                <md>
+                    y(x)=\dfrac{y_0}{1-y_0x}.
+                </md>
+                This expression also incorporates the
+                zero solution when <m>y_0=0</m>.
+            </p>
+            <p>
+                The maximal interval of validity depends
+                on the initial condition:
+                <ul>
+                    <li>
+                        <p>
+                            If <m>y_0\gt 0</m>, the maximal
+                            interval is
+                            <m>(-\infty,1/y_0)</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            If <m>y_0\lt 0</m>, the maximal
+                            interval is
+                            <m>(1/y_0,\infty)</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            If <m>y_0=0</m>, the solution
+                            is defined on all of <m>\R</m>.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+            <p>
+                Thus, the initial condition influences not
+                only the particular solution but also the
+                interval on which that solution exists.
+            </p>
+        </remark>
+
+        <assemblage>
+            <title>Solving a Separable Differential Equation</title>
+
+            <p>
+                To solve a separable differential equation:
+                <ol>
+                    <li>
+                        <p>
+                            Rearrange the differential equation
+                            into the form
+                            <m>y'=f(x)g(y)</m>, if possible.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Determine the values of <m>y</m>
+                            for which <m>g(y)=0</m> and
+                            identify any corresponding constant
+                            solutions.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            For solutions avoiding these values,
+                            separate the variables:
+                            <md>
+                                \dfrac{1}{g(y)}\,dy
+                                =
+                                f(x)\,dx.
+                            </md>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Integrate both sides of the equation
+                            to obtain an implicit relationship
+                            between the dependent and independent
+                            variables.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            When possible and appropriate,
+                            solve explicitly for the dependent
+                            variable.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Account for any constant solutions
+                            excluded during separation of
+                            variables.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            If an initial condition is provided,
+                            use it to determine the appropriate
+                            particular solution.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Determine an appropriate interval
+                            of validity and verify the solution
+                            when necessary.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+        </assemblage>
+
         <exercise>
             <statement>
                 <p>
-                    For the following ODEs, determine if it is separable. If it is, find the general solution. If it isn't, explain why.
+                    For each of the following differential
+                    equations, determine whether the equation
+                    is separable. Justify your conclusions.
+                    <ol marker="a.">
+                        <li>
+                            <p><m>y'=x^2y</m></p>
+                        </li>
+                        <li>
+                            <p><m>xy'=y+2x^2y</m></p>
+                        </li>
+                        <li>
+                            <p><m>y''+y=0</m></p>
+                        </li>
+                        <li>
+                            <p><m>y''+x=0</m></p>
+                        </li>
+                        <li>
+                            <p><m>y'=x(1+y^2)</m></p>
+                        </li>
+                        <li>
+                            <p><m>y'=x^2+y</m></p>
+                        </li>
+                        <li>
+                            <p><m>y'=xy+x</m></p>
+                        </li>
+                        <li>
+                            <p><m>y'=\dfrac{e^x}{y}</m></p>
+                        </li>
+                    </ol>
+                </p>
+                <p>
+                    For each separable differential equation,
+                    identify the functions <m>f(x)</m> and
+                    <m>g(y)</m>.
+                </p>
+                <p>
+                    Although the fourth equation is not
+                    separable according to our definition,
+                    can you use techniques from integral
+                    calculus to determine its general
+                    solution?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Solve each of the following differential
+                    equations using separation of variables.
+                    Be sure to account for any constant
+                    solutions.
+                    <ol marker="a.">
+                        <li>
+                            <p><m>y'=x^2y</m></p>
+                        </li>
+                        <li>
+                            <p><m>y'=x(y+1)</m></p>
+                        </li>
+                        <li>
+                            <p><m>y'=xy^2</m></p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>y'=\dfrac{\cos(x)}{1+y^2}</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p><m>y'=y(3-y)</m></p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Solve each of the following initial value
+                    problems. Determine the maximal interval
+                    of validity of each solution.
                     <ol marker="a.">
                         <li>
                             <p>
-                                <m>y' = x^2y</m>
+                                <m>y'=3xy</m>,
+                                <m>y(0)=2</m>
                             </p>
                         </li>
                         <li>
                             <p>
-                                <m>xy' = y + 2x^2y</m> with <m>y(1) = 1</m>
+                                <m>y'=y^2</m>,
+                                <m>y(0)=-1</m>
                             </p>
                         </li>
                         <li>
                             <p>
-                                <m>y'' + y = 0</m>
+                                <m>y'=y^2</m>,
+                                <m>y(2)=1</m>
                             </p>
                         </li>
                         <li>
                             <p>
-                                <m>y'' + x = 0</m>
+                                <m>y'=\dfrac{x}{y}</m>,
+                                <m>y(0)=2</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>y'=-\dfrac{x}{y}</m>,
+                                <m>y(0)=2</m>
                             </p>
                         </li>
                     </ol>
                 </p>
             </statement>
         </exercise>
+
     </subsection>
 
     <subsection xml:id="sec-separation-of-variables-applications">
         <title>Applications of Separation of Variables</title>
-        
+
+        <p>
+            We have now developed a technique for determining
+            solutions to separable differential equations.
+            We turn our attention to several situations
+            in which these equations arise naturally.
+        </p>
+        <p>
+            In each of the following examples, we will begin
+            by considering a relationship between a quantity
+            and its rate of change. We will then express
+            that relationship as a differential equation
+            and use separation of variables to determine
+            its solutions.
+        </p>
+        <p>
+            Our goal is not simply to obtain a formula.
+            Rather, we are interested in understanding how
+            the assumptions used to construct a differential
+            equation influence the behavior of its solutions.
+        </p>
+
         <example xml:id="exponential-growth-proof">
             <title>Exponential Growth/Decay</title>
+
             <statement>
                 <p>
-                    Exponential growth, introduced in <xref ref="exponential-growth-intro"/>, is derived from a separable equation. We assume that growth of a population (bacteria, rabbits, etc.) is proportional to its population at time <m>t</m>. Because growth describes a rate of change, we have
+                    Recall the exponential growth model
+                    introduced in
+                    <xref ref="exponential-growth-intro"/>.
+                </p>
+                <p>
+                    Suppose that the rate of change of a
+                    population is proportional to its
+                    current size. If <m>P(t)</m> represents
+                    the population at time <m>t</m>, then
+                    this relationship can be expressed as
                     <md>
-                        \dfrac{dP}{dt} = kP
+                        \dfrac{dP}{dt}=kP,
                     </md>
-                    Separation of variables shows that
+                    where <m>k</m> is a constant of
+                    proportionality.
+                </p>
+                <p>
+                    When <m>P\neq 0</m>, we can equivalently
+                    write this relationship as
                     <md>
-                        \ln|P| = kt + C
+                        \dfrac{1}{P}\dfrac{dP}{dt}=k.
                     </md>
-                    or
+                    The expression on the left-hand side
+                    represents the rate of change of the
+                    population relative to its current size.
+                    It is often referred to as the
+                    <term>per-capita growth rate</term>.
+                </p>
+                <p>
+                    Thus, the assumption underlying exponential
+                    growth is that the per-capita growth rate
+                    remains constant.
+                </p>
+                <p>
+                    Separating the variables and integrating
+                    gives
                     <md>
-                        P = Ce^{kt}
+                        <mrow>
+                            \dfrac{dP}{P}
+                            \amp = k\,dt
+                        </mrow>
+                        <mrow>
+                            \int\dfrac{dP}{P}
+                            \amp = \int k\,dt
+                        </mrow>
+                        <mrow>
+                            \ln|P|
+                            \amp = kt+C_1.
+                        </mrow>
                     </md>
-                    If <m>k \gt 0</m>, we say that the population is experiencing growth; if <m>k\lt 0</m>, the population experiences decay.
+                    Consequently,
+                    <md>
+                        P(t)=Ce^{kt}.
+                    </md>
+                    The constant solution <m>P=0</m> is
+                    incorporated by allowing <m>C=0</m>.
+                </p>
+                <p>
+                    If the initial population is given by
+                    <m>P(0)=P_0</m>, then
+                    <md>
+                        P_0=Ce^{k(0)}=C.
+                    </md>
+                    Thus, the solution to the initial
+                    value problem is
+                    <md>
+                        P(t)=P_0e^{kt}.
+                    </md>
+                </p>
+                <p>
+                    For a positive initial population,
+                    the sign of <m>k</m> determines the
+                    behavior of the solution:
+                    <ul>
+                        <li>
+                            <p>
+                                If <m>k\gt 0</m>, the
+                                population increases.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                If <m>k\lt 0</m>, the
+                                population decreases.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                If <m>k=0</m>, the
+                                population remains constant.
+                            </p>
+                        </li>
+                    </ul>
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                The constant <m>k</m> in the exponential
+                growth model has units of reciprocal time.
+            </p>
+            <p>
+                For example, if population is measured in
+                individuals and time is measured in years,
+                then <m>dP/dt</m> has units of individuals
+                per year. Since
+                <md>
+                    k=\dfrac{1}{P}\dfrac{dP}{dt},
+                </md>
+                the units of <m>k</m> are inverse years.
+            </p>
+            <p>
+                This is also consistent with the solution
+                <m>P(t)=P_0e^{kt}</m>, since the exponent
+                <m>kt</m> must be dimensionless.
+            </p>
+        </remark>
+
+        <example>
+            <title>Determining a Proportionality Constant</title>
+
+            <statement>
+                <p>
+                    Suppose that a population initially consists
+                    of 200 individuals. After five years,
+                    the population consists of 300 individuals.
+                    Assuming that the population exhibits
+                    exponential growth, determine a function
+                    describing the population at time <m>t</m>.
+                </p>
+                <p>
+                    Our mathematical model is
+                    <md>
+                        P'=kP,
+                        \qquad P(0)=200.
+                    </md>
+                    Consequently,
+                    <md>
+                        P(t)=200e^{kt}.
+                    </md>
+                    We can use the additional information
+                    <m>P(5)=300</m> to determine the
+                    constant of proportionality:
+                    <md>
+                        <mrow>
+                            300 \amp = 200e^{5k}
+                        </mrow>
+                        <mrow>
+                            \dfrac{3}{2} \amp = e^{5k}
+                        </mrow>
+                        <mrow>
+                            \ln\lrpar{\dfrac{3}{2}}
+                            \amp = 5k
+                        </mrow>
+                        <mrow>
+                            k \amp =
+                            \dfrac{1}{5}
+                            \ln\lrpar{\dfrac{3}{2}}.
+                        </mrow>
+                    </md>
+                    Thus,
+                    <md>
+                        P(t)=200e^{
+                            \frac{t}{5}\ln(3/2)
+                        }.
+                    </md>
+                </p>
+                <p>
+                    Using properties of exponential functions,
+                    we can equivalently write
+                    <md>
+                        P(t)=200\lrpar{\dfrac{3}{2}}^{t/5}.
+                    </md>
+                    This form of the solution makes it
+                    particularly clear that the population
+                    is multiplied by a factor of <m>3/2</m>
+                    every five years.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>Doubling Time and Half-Life</title>
+
+            <statement>
+                <p>
+                    Suppose that a positive quantity exhibits
+                    exponential growth according to
+                    <md>
+                        P(t)=P_0e^{kt},
+                        \qquad k\gt 0.
+                    </md>
+                    Let <m>D</m> represent the amount of
+                    time required for the quantity to double.
+                </p>
+                <p>
+                    Then
+                    <md>
+                        <mrow>
+                            2P_0 \amp = P_0e^{kD}
+                        </mrow>
+                        <mrow>
+                            2 \amp = e^{kD}
+                        </mrow>
+                        <mrow>
+                            \ln(2) \amp = kD
+                        </mrow>
+                        <mrow>
+                            D \amp = \dfrac{\ln(2)}{k}.
+                        </mrow>
+                    </md>
+                    Thus, the doubling time depends only
+                    on the constant of proportionality and
+                    not on the initial quantity.
+                </p>
+                <p>
+                    Similarly, if a positive quantity exhibits
+                    exponential decay according to
+                    <md>
+                        P(t)=P_0e^{kt},
+                        \qquad k\lt 0,
+                    </md>
+                    then the half-life <m>H</m> satisfies
+                    <md>
+                        <mrow>
+                            \dfrac{P_0}{2}
+                            \amp = P_0e^{kH}
+                        </mrow>
+                        <mrow>
+                            \dfrac{1}{2} \amp = e^{kH}
+                        </mrow>
+                        <mrow>
+                            -\ln(2) \amp = kH
+                        </mrow>
+                        <mrow>
+                            H \amp = -\dfrac{\ln(2)}{k}.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    Notice that both doubling time and
+                    half-life describe the time required
+                    for a quantity to change by a particular
+                    multiplicative factor.
                 </p>
             </statement>
         </example>
@@ -122,51 +1667,1000 @@
         <exercise>
             <statement>
                 <p>
-                    The mean half-life of a prescription drug is 12.5 hours. Find the constant of proportionality for the drug.
+                    Suppose that the amount of a prescription
+                    drug in the body is modeled by exponential
+                    decay and has a half-life of 12.5 hours.
+                </p>
+                <p>
+                    Determine the constant of proportionality
+                    in the differential equation
+                    <md>
+                        \dfrac{dP}{dt}=kP.
+                    </md>
+                </p>
+                <p>
+                    What proportion of the initial amount
+                    remains after 25 hours? After 37.5 hours?
                 </p>
             </statement>
         </exercise>
-        
+
         <example xml:id="logistic-growth">
             <title>Logistic Growth/Decay</title>
+
             <statement>
                 <p>
-                    Exponential growth is not realistic for most population situations. Environmental constraints such as access to food, shelter, etc. will naturally limit the rate of population growth.
+                    Although exponential growth provides a
+                    useful mathematical model for certain
+                    populations, it is not realistic for
+                    most populations over long periods of
+                    time.
                 </p>
                 <p>
-                    Let's make the assumption that the rate of change of population is positive until a certain value is reached; call that number <m>N</m>. After the population reaches <m>N</m>, the growth rate becomes negative (note: not the <em>population</em>, its growth rate). Based on these assumptions, we modify the exponential growth equation by multiplying by a function <m>f(P)</m>:
-                    <md>
-                        \dfrac{dP}{dt} = kP\cdot f(P)
-                    </md>
-                    What does <m>f(P)</m> look like? When <m>P</m> is smaller than <m>N</m>, we want <m>f(P)</m> to be close to 1; when <m>P \gt N</m>, we want <m>f(P)\lt 0</m>. After some experimentation, we might settle on <m>f(P) = 1 - \dfrac{P}{N}</m>. In particular, this tells us that when <m>P = N</m>, there is zero population growth, which makes sense based on our assumptions.
+                    Environmental constraints such as access
+                    to food, water, shelter, and other
+                    resources influence the ability of a
+                    population to continue growing.
                 </p>
                 <p>
-                    Now we have
+                    Recall that the exponential growth model
+                    assumes that
                     <md>
-                        \dfrac{dP}{dt} = kP\lrpar{1-\dfrac{P}{N}}
+                        \dfrac{1}{P}\dfrac{dP}{dt}=k.
                     </md>
-                    which is a separable equation. You should check (this requires partial fraction decomposition, some log rules, and algebra) that the solution is given by
+                    That is, the per-capita growth rate is
+                    independent of the size of the population.
+                </p>
+                <p>
+                    We will modify this assumption by allowing
+                    the per-capita growth rate to depend on
+                    the current size of the population:
                     <md>
-                        P = \dfrac{N}{1+Ce^{-kt}}
+                        \dfrac{1}{P}\dfrac{dP}{dt}
+                        =
+                        kf(P).
                     </md>
-                    here <m>N</m> is called the <term>carrying capacity</term> of the population/system.                     
+                    Equivalently,
+                    <md>
+                        \dfrac{dP}{dt}=kPf(P).
+                    </md>
+                </p>
+                <p>
+                    Suppose that there is a population size
+                    <m>N\gt 0</m> which the environment
+                    can sustain over long periods of time.
+                    We would like our function <m>f(P)</m>
+                    to have the following properties:
+                    <ul>
+                        <li>
+                            <p>
+                                When <m>P</m> is small
+                                relative to <m>N</m>,
+                                <m>f(P)</m> should be close
+                                to one.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                When <m>0\lt P\lt N</m>,
+                                <m>f(P)</m> should be positive.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                When <m>P=N</m>,
+                                <m>f(P)</m> should be zero.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                When <m>P\gt N</m>,
+                                <m>f(P)</m> should be negative.
+                            </p>
+                        </li>
+                    </ul>
+                </p>
+                <p>
+                    One of the simplest functions satisfying
+                    these properties is
+                    <md>
+                        f(P)=1-\dfrac{P}{N}.
+                    </md>
+                    Consequently, our modified mathematical
+                    model is
+                    <md>
+                        \dfrac{dP}{dt}
+                        =
+                        kP\lrpar{1-\dfrac{P}{N}},
+                    </md>
+                    where <m>k\gt 0</m>.
+                </p>
+            </statement>
+        </example>
+
+        <definition xml:id="def-logistic-equation">
+            <title>Logistic Differential Equation</title>
+
+            <idx><h>logistic differential equation</h></idx>
+            <idx><h>carrying capacity</h></idx>
+
+            <statement>
+                <p>
+                    A differential equation of the form
+                    <md>
+                        \dfrac{dP}{dt}
+                        =
+                        kP\lrpar{1-\dfrac{P}{N}},
+                    </md>
+                    where <m>k\gt 0</m> and <m>N\gt 0</m>,
+                    is called a
+                    <term>logistic differential equation</term>.
+                </p>
+                <p>
+                    In the context of population modeling,
+                    the constant <m>N</m> is called the
+                    <term>carrying capacity</term> of the
+                    environment.
+                </p>
+            </statement>
+        </definition>
+
+        <remark>
+            <p>
+                Before solving the logistic differential
+                equation, we can use the equation itself
+                to obtain information about the behavior
+                of its solutions.
+            </p>
+            <p>
+                Consider the sign of
+                <md>
+                    P'=kP\lrpar{1-\dfrac{P}{N}}
+                </md>
+                for different nonnegative values of <m>P</m>.
+            </p>
+
+            <table>
+                <title>Population Size and Rate of Change</title>
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Population Size</cell>
+                        <cell>Sign of <m>P'</m></cell>
+                        <cell>Population Behavior</cell>
+                    </row>
+                    <row>
+                        <cell><m>P=0</m></cell>
+                        <cell>Zero</cell>
+                        <cell>Constant solution</cell>
+                    </row>
+                    <row>
+                        <cell><m>0\lt P\lt N</m></cell>
+                        <cell>Positive</cell>
+                        <cell>Increasing</cell>
+                    </row>
+                    <row>
+                        <cell><m>P=N</m></cell>
+                        <cell>Zero</cell>
+                        <cell>Constant solution</cell>
+                    </row>
+                    <row>
+                        <cell><m>P\gt N</m></cell>
+                        <cell>Negative</cell>
+                        <cell>Decreasing</cell>
+                    </row>
+                </tabular>
+            </table>
+
+            <p>
+                Thus, the logistic differential equation
+                describes a population which increases when
+                its size is positive and below carrying
+                capacity and decreases when its size is
+                above carrying capacity.
+            </p>
+            <p>
+                Further, both <m>P=0</m> and <m>P=N</m>
+                are constant solutions to the differential
+                equation.
+            </p>
+        </remark>
+
+        <example>
+            <title>Solving the Logistic Differential Equation</title>
+
+            <statement>
+                <p>
+                    Consider the logistic differential equation
+                    <md>
+                        \dfrac{dP}{dt}
+                        =
+                        kP\lrpar{1-\dfrac{P}{N}}.
+                    </md>
+                    We have already identified the constant
+                    solutions <m>P=0</m> and <m>P=N</m>.
+                </p>
+                <p>
+                    For solutions avoiding these values,
+                    we can separate the variables:
+                    <md>
+                        <mrow>
+                            \dfrac{dP}{P(1-P/N)}
+                            \amp = k\,dt
+                        </mrow>
+                        <mrow>
+                            \dfrac{N}{P(N-P)}\,dP
+                            \amp = k\,dt.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    Using partial fraction decomposition,
+                    we obtain
+                    <md>
+                        \dfrac{N}{P(N-P)}
+                        =
+                        \dfrac{1}{P}
+                        +
+                        \dfrac{1}{N-P}.
+                    </md>
+                    Consequently,
+                    <md>
+                        <mrow>
+                            \int\lrpar{
+                                \dfrac{1}{P}
+                                +\dfrac{1}{N-P}
+                            }\,dP
+                            \amp = \int k\,dt
+                        </mrow>
+                        <mrow>
+                            \ln|P|-\ln|N-P|
+                            \amp = kt+C_1
+                        </mrow>
+                        <mrow>
+                            \ln\left|\dfrac{P}{N-P}\right|
+                            \amp = kt+C_1.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    Exponentiating both sides and absorbing
+                    the sign into a nonzero constant gives
+                    <md>
+                        \dfrac{P}{N-P}=C_2e^{kt}.
+                    </md>
+                    Taking reciprocals and redefining the
+                    arbitrary constant gives
+                    <md>
+                        \dfrac{N-P}{P}=Ce^{-kt}.
+                    </md>
+                    Solving for <m>P</m>, we obtain
+                    <md>
+                        <mrow>
+                            \dfrac{N}{P}-1
+                            \amp = Ce^{-kt}
+                        </mrow>
+                        <mrow>
+                            \dfrac{N}{P}
+                            \amp = 1+Ce^{-kt}
+                        </mrow>
+                        <mrow>
+                            P
+                            \amp = \dfrac{N}{1+Ce^{-kt}}.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    Allowing <m>C=0</m> incorporates the
+                    constant solution <m>P=N</m>. However,
+                    the constant solution <m>P=0</m> must
+                    be included separately.
+                </p>
+                <p>
+                    Thus, the solutions are described by
+                    <md>
+                        P(t)=\dfrac{N}{1+Ce^{-kt}}
+                    </md>
+                    on intervals where the denominator is
+                    nonzero, together with the additional
+                    constant solution <m>P(t)=0</m>.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>Initial Conditions and Logistic Growth</title>
+
+            <statement>
+                <p>
+                    Suppose that the initial population is
+                    given by <m>P(0)=P_0</m>, where
+                    <m>P_0\gt 0</m>.
+                </p>
+                <p>
+                    Substituting the initial condition into
+                    the family of solutions gives
+                    <md>
+                        <mrow>
+                            P_0 \amp = \dfrac{N}{1+C}
+                        </mrow>
+                        <mrow>
+                            P_0(1+C) \amp = N
+                        </mrow>
+                        <mrow>
+                            C \amp = \dfrac{N-P_0}{P_0}.
+                        </mrow>
+                    </md>
+                    Consequently,
+                    <md>
+                        P(t)
+                        =
+                        \dfrac{N}{
+                            1+\lrpar{\dfrac{N-P_0}{P_0}}e^{-kt}
+                        }.
+                    </md>
+                    Multiplying the numerator and denominator
+                    by <m>P_0</m> gives the equivalent
+                    expression
+                    <md>
+                        P(t)
+                        =
+                        \dfrac{NP_0}{
+                            P_0+(N-P_0)e^{-kt}
+                        }.
+                    </md>
+                </p>
+                <p>
+                    Notice that this second expression also
+                    incorporates the constant solution
+                    <m>P=0</m> when <m>P_0=0</m>.
+                </p>
+
+                <figure xml:id="fig-fo2-logistic-growth">
+                    <caption>
+                        Solutions to the logistic differential
+                        equation for different initial
+                        populations and growth parameters.
+                    </caption>
+                    <interactive label="fo2-logistic-growth"
+                        platform="doenetml"
+                        width="90%" aspect="4:3">
+                        <slate surface="doenetml">
+                            <xi:include
+                                href="img/fo2-logistic-growth.doenetml"
+                                parse="text"/>
+                        </slate>
+                    </interactive>
+                </figure>
+
+                <p>
+                    In <xref ref="fig-fo2-logistic-growth"/>,
+                    vary the initial population while keeping
+                    the growth parameter fixed.
+                </p>
+                <p>
+                    Notice that when the initial population
+                    is positive and below carrying capacity,
+                    the population increases toward carrying
+                    capacity. When the initial population
+                    is above carrying capacity, the population
+                    decreases toward carrying capacity.
+                </p>
+                <p>
+                    When the initial population is exactly
+                    zero or exactly equal to carrying capacity,
+                    the population remains constant.
+                </p>
+                <p>
+                    Now keep the initial population fixed
+                    and vary the growth parameter. What
+                    changes about the behavior of the
+                    population? What remains the same?
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                We can use our explicit solution to understand
+                the long-term behavior of a population
+                satisfying the logistic differential equation.
+            </p>
+            <p>
+                Since <m>k\gt 0</m>, we know that
+                <md>
+                    \lim_{t\to\infty}e^{-kt}=0.
+                </md>
+                Consequently, for <m>P_0\gt 0</m>,
+                <md>
+                    <mrow>
+                        \lim_{t\to\infty}P(t)
+                        \amp =
+                        \lim_{t\to\infty}
+                        \dfrac{NP_0}{
+                            P_0+(N-P_0)e^{-kt}
+                        }
+                    </mrow>
+                    <mrow>
+                        \amp = \dfrac{NP_0}{P_0}
+                    </mrow>
+                    <mrow>
+                        \amp = N.
+                    </mrow>
+                </md>
+                Thus, every positive initial population
+                approaches carrying capacity as time
+                increases.
+            </p>
+            <p>
+                However, the population remains identically
+                zero when the initial population is zero.
+            </p>
+            <p>
+                In FO5, we will develop techniques for
+                determining this kind of long-term behavior
+                directly from a differential equation,
+                without first determining an explicit
+                solution.
+            </p>
+        </remark>
+
+        <example>
+            <title>Comparing Exponential and Logistic Growth</title>
+
+            <statement>
+                <p>
+                    Suppose that a population initially
+                    consists of 100 individuals. Consider
+                    the exponential model
+                    <md>
+                        P'=0.2P
+                    </md>
+                    and the logistic model
+                    <md>
+                        P'=0.2P\lrpar{1-\dfrac{P}{1000}}.
+                    </md>
+                </p>
+                <p>
+                    The exponential model gives the solution
+                    <md>
+                        P_E(t)=100e^{0.2t}.
+                    </md>
+                    The logistic model gives the solution
+                    <md>
+                        P_L(t)=\dfrac{1000}{1+9e^{-0.2t}}.
+                    </md>
+                </p>
+                <p>
+                    The following table compares the
+                    populations predicted by the two models.
+                </p>
+
+                <table>
+                    <title>Comparison of Population Models</title>
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Time</cell>
+                            <cell>Exponential Model</cell>
+                            <cell>Logistic Model</cell>
+                        </row>
+                        <row>
+                            <cell>0</cell>
+                            <cell>100</cell>
+                            <cell>100</cell>
+                        </row>
+                        <row>
+                            <cell>5</cell>
+                            <cell>272</cell>
+                            <cell>232</cell>
+                        </row>
+                        <row>
+                            <cell>10</cell>
+                            <cell>739</cell>
+                            <cell>451</cell>
+                        </row>
+                        <row>
+                            <cell>15</cell>
+                            <cell>2009</cell>
+                            <cell>691</cell>
+                        </row>
+                        <row>
+                            <cell>20</cell>
+                            <cell>5460</cell>
+                            <cell>858</cell>
+                        </row>
+                    </tabular>
+                </table>
+
+                <p>
+                    Initially, the two models exhibit
+                    somewhat similar behavior because
+                    the population is small relative
+                    to carrying capacity.
+                </p>
+                <p>
+                    As the population increases, however,
+                    the environmental constraints incorporated
+                    into the logistic model become increasingly
+                    significant.
+                </p>
+                <p>
+                    Consequently, although the two differential
+                    equations describe similar relationships
+                    for small populations, their solutions
+                    exhibit substantially different long-term
+                    behaviors.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>Maximum Population Growth Rate</title>
+
+            <statement>
+                <p>
+                    Consider again the logistic differential
+                    equation
+                    <md>
+                        P'=kP\lrpar{1-\dfrac{P}{N}}.
+                    </md>
+                    At what population size is the rate
+                    of population growth greatest?
+                </p>
+                <p>
+                    Notice that the rate of change of
+                    the population can itself be considered
+                    a function of the population:
+                    <md>
+                        R(P)=kP-\dfrac{k}{N}P^2.
+                    </md>
+                    This is a quadratic function with a
+                    negative leading coefficient.
+                </p>
+                <p>
+                    Differentiating with respect to <m>P</m>
+                    gives
+                    <md>
+                        R'(P)=k-\dfrac{2k}{N}P.
+                    </md>
+                    Setting this derivative equal to zero
+                    gives
+                    <md>
+                        <mrow>
+                            k-\dfrac{2k}{N}P
+                            \amp = 0
+                        </mrow>
+                        <mrow>
+                            P \amp = \dfrac{N}{2}.
+                        </mrow>
+                    </md>
+                    Further,
+                    <md>
+                        R''(P)=-\dfrac{2k}{N}\lt 0.
+                    </md>
+                    Consequently, the rate of population
+                    growth is greatest when the population
+                    is equal to half of carrying capacity.
+                </p>
+                <p>
+                    The maximum growth rate is
+                    <md>
+                        <mrow>
+                            R\lrpar{\dfrac{N}{2}}
+                            \amp =
+                            k\dfrac{N}{2}
+                            \lrpar{1-\dfrac{1}{2}}
+                        </mrow>
+                        <mrow>
+                            \amp = \dfrac{kN}{4}.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    This result illustrates an important
+                    distinction between population size
+                    and population growth rate. The
+                    population is not growing most rapidly
+                    when it is largest.
                 </p>
             </statement>
         </example>
 
         <example xml:id="newtons-law-cooling">
             <title>Newton's Law of Cooling</title>
+
             <statement>
                 <p>
-                    Consider an object taken from a hotter environment and placed in a cooler one. We might assume that it cools in a way that is proportional the difference of its temperature and the temperature of the cooler environment. This results in the following differential equation:
+                    Suppose that an object is placed in
+                    an environment having a constant
+                    ambient temperature.
+                </p>
+                <p>
+                    If the object is warmer than its
+                    surroundings, we expect its temperature
+                    to decrease. If the object is cooler
+                    than its surroundings, we expect its
+                    temperature to increase.
+                </p>
+                <p>
+                    Further, we might expect the temperature
+                    of the object to change more rapidly
+                    when there is a greater difference
+                    between the temperature of the object
+                    and the ambient temperature.
+                </p>
+                <p>
+                    Let <m>T(t)</m> represent the temperature
+                    of the object at time <m>t</m>, and let
+                    <m>A</m> represent the constant ambient
+                    temperature.
+                </p>
+                <p>
+                    We can express these assumptions
+                    mathematically by writing
                     <md>
-                        \dfrac{dT}{dt} = k(A-T)
+                        \dfrac{dT}{dt}=k(A-T),
                     </md>
-                    where <m>T</m> is the temperature of the object, <m>k\gt 0</m> is a proportionality constant, and <m>A</m> is the ambient temperature. This is a separable equation and results in the solution
+                    where <m>k\gt 0</m> is a constant of
+                    proportionality.
+                </p>
+                <p>
+                    Notice that the differential equation
+                    exhibits the behavior we would expect:
+                    <ul>
+                        <li>
+                            <p>
+                                If <m>T\gt A</m>, then
+                                <m>T'\lt 0</m> and the
+                                object cools.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                If <m>T\lt A</m>, then
+                                <m>T'\gt 0</m> and the
+                                object warms.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                If <m>T=A</m>, then
+                                <m>T'=0</m>.
+                            </p>
+                        </li>
+                    </ul>
+                </p>
+            </statement>
+        </example>
+
+        <definition xml:id="def-newtons-law-cooling">
+            <title>Newton's Law of Cooling</title>
+
+            <idx><h>Newton's law of cooling</h></idx>
+
+            <statement>
+                <p>
+                    <term>Newton's law of cooling</term>
+                    states that the rate of change of the
+                    temperature of an object is proportional
+                    to the difference between the ambient
+                    temperature and the temperature of
+                    the object.
+                </p>
+                <p>
+                    Mathematically,
                     <md>
-                        T = A + Ce^{-kt}
+                        \dfrac{dT}{dt}=k(A-T),
                     </md>
-                     
+                    where <m>k\gt 0</m> and <m>A</m>
+                    is the ambient temperature.
+                </p>
+            </statement>
+        </definition>
+
+        <example>
+            <title>Solving Newton's Law of Cooling</title>
+
+            <statement>
+                <p>
+                    Assuming that the ambient temperature
+                    <m>A</m> is constant, the differential
+                    equation
+                    <md>
+                        \dfrac{dT}{dt}=k(A-T)
+                    </md>
+                    is separable.
+                </p>
+                <p>
+                    First, notice that <m>T=A</m> is a
+                    constant solution.
+                </p>
+                <p>
+                    For solutions satisfying <m>T\neq A</m>,
+                    separating the variables and integrating
+                    gives
+                    <md>
+                        <mrow>
+                            \dfrac{dT}{A-T}
+                            \amp = k\,dt
+                        </mrow>
+                        <mrow>
+                            \int\dfrac{dT}{A-T}
+                            \amp = \int k\,dt
+                        </mrow>
+                        <mrow>
+                            -\ln|A-T|
+                            \amp = kt+C_1
+                        </mrow>
+                        <mrow>
+                            \ln|A-T|
+                            \amp = -kt+C_2.
+                        </mrow>
+                    </md>
+                    Exponentiating and absorbing the sign
+                    into an arbitrary constant gives
+                    <md>
+                        A-T=C_3e^{-kt}.
+                    </md>
+                    Solving for <m>T</m> and redefining
+                    the arbitrary constant gives
+                    <md>
+                        T(t)=A+Ce^{-kt}.
+                    </md>
+                </p>
+                <p>
+                    Notice that allowing <m>C=0</m>
+                    incorporates the constant solution
+                    <m>T=A</m>.
+                </p>
+                <p>
+                    If the initial temperature is given
+                    by <m>T(0)=T_0</m>, then
+                    <md>
+                        <mrow>
+                            T_0 \amp = A+C
+                        </mrow>
+                        <mrow>
+                            C \amp = T_0-A.
+                        </mrow>
+                    </md>
+                    Consequently, the solution to the
+                    initial value problem is
+                    <md>
+                        T(t)=A+(T_0-A)e^{-kt}.
+                    </md>
+                </p>
+
+                <figure xml:id="fig-fo2-newtons-cooling">
+                    <caption>
+                        Solutions to Newton's law of cooling
+                        for different initial temperatures
+                        and proportionality constants.
+                    </caption>
+                    <interactive label="fo2-newtons-cooling"
+                        platform="doenetml"
+                        width="90%" aspect="4:3">
+                        <slate surface="doenetml">
+                            <xi:include
+                                href="img/fo2-newtons-cooling.doenetml"
+                                parse="text"/>
+                        </slate>
+                    </interactive>
+                </figure>
+
+                <p>
+                    In <xref ref="fig-fo2-newtons-cooling"/>,
+                    vary the initial temperature of the
+                    object while keeping the proportionality
+                    constant fixed.
+                </p>
+                <p>
+                    Notice that objects initially warmer
+                    than the environment cool, while objects
+                    initially cooler than the environment
+                    warm.
+                </p>
+                <p>
+                    In either case, the temperature of the
+                    object approaches the ambient temperature.
+                </p>
+                <p>
+                    Now vary the constant of proportionality
+                    while keeping the initial temperature
+                    fixed. Notice that this changes how
+                    rapidly the temperature approaches the
+                    ambient temperature, but it does not
+                    change the limiting temperature.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                There is an important relationship between
+                Newton's law of cooling and the exponential
+                decay model.
+            </p>
+            <p>
+                Let <m>D(t)</m> represent the signed
+                difference between the temperature of the
+                object and the ambient temperature:
+                <md>
+                    D(t)=T(t)-A.
+                </md>
+                Since <m>A</m> is constant,
+                <md>
+                    D'(t)=T'(t).
+                </md>
+                Consequently,
+                <md>
+                    <mrow>
+                        D'(t) \amp = k(A-T)
+                    </mrow>
+                    <mrow>
+                        \amp = -k(T-A)
+                    </mrow>
+                    <mrow>
+                        \amp = -kD.
+                    </mrow>
+                </md>
+                Thus, the temperature difference satisfies
+                an exponential decay equation.
+            </p>
+            <p>
+                Solving this differential equation gives
+                <md>
+                    D(t)=D(0)e^{-kt}.
+                </md>
+                Since <m>D(0)=T_0-A</m>, we obtain
+                <md>
+                    T(t)-A=(T_0-A)e^{-kt}.
+                </md>
+                Rearranging gives
+                <md>
+                    T(t)=A+(T_0-A)e^{-kt},
+                </md>
+                which is precisely the solution that we
+                obtained using separation of variables.
+            </p>
+            <p>
+                Consequently, Newton's law of cooling
+                does not describe exponential decay of
+                the temperature itself. Rather, it
+                describes exponential decay of the
+                difference between the temperature of
+                the object and the ambient temperature.
+            </p>
+        </remark>
+
+        <example>
+            <title>Determining a Cooling Constant</title>
+
+            <statement>
+                <p>
+                    Suppose that an object initially has
+                    a temperature of <m>90^\circ C</m>
+                    and is placed in an environment having
+                    an ambient temperature of
+                    <m>20^\circ C</m>.
+                </p>
+                <p>
+                    After ten minutes, the temperature of
+                    the object is <m>55^\circ C</m>.
+                    Assuming that the object satisfies
+                    Newton's law of cooling, determine
+                    a function describing its temperature
+                    at time <m>t</m>.
+                </p>
+                <p>
+                    Our mathematical model is
+                    <md>
+                        T'=k(20-T),
+                        \qquad T(0)=90.
+                    </md>
+                    Consequently,
+                    <md>
+                        T(t)=20+70e^{-kt}.
+                    </md>
+                </p>
+                <p>
+                    We use the additional temperature
+                    measurement to determine the constant
+                    of proportionality:
+                    <md>
+                        <mrow>
+                            55 \amp = 20+70e^{-10k}
+                        </mrow>
+                        <mrow>
+                            35 \amp = 70e^{-10k}
+                        </mrow>
+                        <mrow>
+                            \dfrac{1}{2}
+                            \amp = e^{-10k}
+                        </mrow>
+                        <mrow>
+                            -\ln(2) \amp = -10k
+                        </mrow>
+                        <mrow>
+                            k \amp = \dfrac{\ln(2)}{10}.
+                        </mrow>
+                    </md>
+                    Thus,
+                    <md>
+                        T(t)=20+70e^{-\frac{\ln(2)}{10}t}.
+                    </md>
+                </p>
+                <p>
+                    We can equivalently write the solution as
+                    <md>
+                        T(t)=20+70\lrpar{\dfrac{1}{2}}^{t/10}.
+                    </md>
+                    Notice that the difference between the
+                    temperature of the object and the
+                    ambient temperature is halved every
+                    ten minutes.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>Interpreting a Cooling Model</title>
+
+            <statement>
+                <p>
+                    How long will it take the object in
+                    the preceding example to reach a
+                    temperature of <m>30^\circ C</m>?
+                </p>
+                <p>
+                    We are interested in determining the
+                    value of <m>t</m> for which
+                    <m>T(t)=30</m>. Consequently,
+                    <md>
+                        <mrow>
+                            30
+                            \amp =
+                            20+70e^{-\frac{\ln(2)}{10}t}
+                        </mrow>
+                        <mrow>
+                            \dfrac{1}{7}
+                            \amp =
+                            e^{-\frac{\ln(2)}{10}t}
+                        </mrow>
+                        <mrow>
+                            -\ln(7)
+                            \amp = -\dfrac{\ln(2)}{10}t
+                        </mrow>
+                        <mrow>
+                            t
+                            \amp = \dfrac{10\ln(7)}{\ln(2)}.
+                        </mrow>
+                    </md>
+                    Thus, the object reaches a temperature
+                    of <m>30^\circ C</m> after approximately
+                    28.1 minutes.
+                </p>
+                <p>
+                    According to this mathematical model,
+                    how long will it take the object to
+                    reach a temperature of exactly
+                    <m>20^\circ C</m>?
+                </p>
+                <p>
+                    Notice that
+                    <md>
+                        T(t)=20+70e^{-kt}\gt 20
+                    </md>
+                    for every finite value of <m>t</m>.
+                    Consequently, the temperature approaches
+                    the ambient temperature but never
+                    reaches it exactly in finite time
+                    according to this model.
+                </p>
+                <p>
+                    This illustrates a distinction between
+                    the behavior predicted by a mathematical
+                    model and the precision with which we
+                    can observe a physical quantity.
                 </p>
             </statement>
         </example>
@@ -174,10 +2668,274 @@
         <exercise>
             <statement>
                 <p>
-                    Starbucks' tea is poured from a machine which dispenses water at approximately <m>190^\circ F</m>. You really don't want to drink basically boiling water, so you wait until it cools down to about <m>100^\circ F</m>. How long should you wait to drink the tea if the ambient temperature is <m>71^\circ F</m>?
+                    Suppose that a cup of tea is initially
+                    at a temperature of <m>190^\circ F</m>
+                    and is placed in a room having an
+                    ambient temperature of <m>71^\circ F</m>.
+                </p>
+                <p>
+                    After five minutes, the temperature
+                    of the tea is <m>150^\circ F</m>.
+                    Assume that the tea satisfies Newton's
+                    law of cooling.
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                Construct a differential
+                                equation describing the
+                                temperature of the tea.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the constant of
+                                proportionality.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine a function
+                                describing the temperature
+                                of the tea at time <m>t</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                How long will it take the
+                                tea to reach a temperature
+                                of <m>100^\circ F</m>?
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                According to the model,
+                                will the temperature of the
+                                tea ever be less than the
+                                ambient temperature?
+                                Explain.
+                            </p>
+                        </li>
+                    </ol>
                 </p>
             </statement>
         </exercise>
+
+        <remark>
+            <p>
+                Notice that in the exponential growth,
+                logistic growth, and Newton's law of
+                cooling models, the rate of change of
+                the dependent variable depends only on
+                the value of the dependent variable.
+            </p>
+            <p>
+                Each of these equations has the form
+                <md>
+                    \dfrac{dy}{dt}=g(y).
+                </md>
+                Such differential equations are necessarily
+                separable because we can write
+                <md>
+                    \dfrac{dy}{dt}=1\cdot g(y).
+                </md>
+            </p>
+            <p>
+                Differential equations having this particular
+                structure will be the focus of our
+                investigations in FO5.
+            </p>
+        </remark>
+
+        <assemblage>
+            <title>Comparing Mathematical Models</title>
+
+            <p>
+                The three mathematical models developed
+                in this section illustrate how different
+                assumptions about rates of change lead
+                to different differential equations and
+                different solution behaviors.
+            </p>
+
+            <table>
+                <title>Comparison of Separable Models</title>
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Model</cell>
+                        <cell>Differential Equation</cell>
+                        <cell>Constant Solutions</cell>
+                    </row>
+                    <row>
+                        <cell>Exponential</cell>
+                        <cell><m>P'=kP</m></cell>
+                        <cell><m>P=0</m> if <m>k\neq 0</m></cell>
+                    </row>
+                    <row>
+                        <cell>Logistic</cell>
+                        <cell>
+                            <m>P'=kP(1-P/N)</m>
+                        </cell>
+                        <cell><m>P=0,N</m></cell>
+                    </row>
+                    <row>
+                        <cell>Newton's Cooling</cell>
+                        <cell><m>T'=k(A-T)</m></cell>
+                        <cell><m>T=A</m></cell>
+                    </row>
+                </tabular>
+            </table>
+
+            <p>
+                Although separation of variables provides
+                a common technique for solving these
+                differential equations, the mathematical
+                meanings of the equations are different.
+            </p>
+            <p>
+                Understanding the relationship described
+                by a differential equation is just as
+                important as being able to determine
+                its solutions.
+            </p>
+        </assemblage>
+
+        <exercise>
+            <statement>
+                <p>
+                    Consider the following differential
+                    equations:
+                    <md>
+                        <mrow>
+                            \dfrac{dy}{dt}
+                            \amp = 0.3y
+                        </mrow>
+                        <mrow>
+                            \dfrac{dy}{dt}
+                            \amp = 0.3y\lrpar{1-\dfrac{y}{50}}
+                        </mrow>
+                        <mrow>
+                            \dfrac{dy}{dt}
+                            \amp = 0.3(50-y).
+                        </mrow>
+                    </md>
+                    Suppose that the initial condition for
+                    each differential equation is
+                    <m>y(0)=10</m>.
+                </p>
+                <p>
+                    Before solving the differential equations:
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                Determine the initial rate
+                                of change of each solution.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Identify all constant solutions
+                                to each differential equation.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Predict the long-term behavior
+                                of each solution.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+                <p>
+                    Now use separation of variables to
+                    determine the solution to each initial
+                    value problem.
+                </p>
+                <p>
+                    Compare the resulting solutions with
+                    your predictions. Explain how the
+                    mathematical structure of each
+                    differential equation accounts for
+                    the behavior of its solution.
+                </p>
+            </statement>
+        </exercise>
+
+        <assemblage>
+            <title>Understanding Separation of Variables</title>
+
+            <p>
+                Throughout this section, we have developed
+                separation of variables as a technique
+                for recovering a function from information
+                about its rate of change.
+            </p>
+            <p>
+                The following ideas are particularly
+                important:
+                <ul>
+                    <li>
+                        <p>
+                            Separation of variables depends
+                            on the multiplicative structure
+                            of a differential equation.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The technique is justified by
+                            the chain rule and the relationship
+                            between differentiation and
+                            integration.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Dividing by expressions involving
+                            the dependent variable may exclude
+                            solutions.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Solutions may be described
+                            implicitly or explicitly.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Initial conditions can influence
+                            both the particular solution
+                            and its interval of validity.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Different relationships between
+                            quantities and their rates of
+                            change lead to different solution
+                            behaviors.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+        </assemblage>
+
+        <p>
+            Separation of variables provides a powerful
+            technique for solving certain first-order
+            differential equations. However, recall that
+            not every first-order differential equation
+            is separable.
+        </p>
+        <p>
+            In the next section, we will investigate a
+            different approach to solving differential
+            equations. Rather than rearranging a differential
+            equation to make use of familiar antiderivatives,
+            we will transform the differential equation
+            into an algebraic equation.
+        </p>
+
     </subsection>
 
 </section>

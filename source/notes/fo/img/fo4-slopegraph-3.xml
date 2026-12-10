@@ -1,35 +1,44 @@
-<prefigure xmlns="https://prefigure.org" label="slopefield-3">
-    <diagram dimensions ="(300,300)" margins="(60,5,20,25)">
+<prefigure xmlns="https://prefigure.org"
+           label="fo4-slopegraph-3">
+
+    <diagram dimensions="(450,400)" margins="25">
+
         <definition>
-            f(t,y) = t - 2*t*y
+            f(t,x) = (1-2*t)*x
         </definition>
-        <coordinates bbox="[-2,-10,3,10.5]"> 
-            <!--
-                bbox="[left,bottom,right,top]"
-            -->
-            <grid-axes/>
 
-            <axes decorations="yes"/>
-                <!--
-                    vlabels="(specific outputs for vertical axis)"
-                -->
-            <label anchor="(bbox[2],0)" alignment="e" offset="(8,0)">
-                <m>t</m>
+        <coordinates bbox="(-2,-8,4,8)">
+
+            <grid/>
+            <axes xlabel="t" ylabel="x"/>
+
+            <slope-field at="slope-field"
+                         function="f"
+                         stroke="black"
+                         spacings="((-2,0.5,4),(-7,1,7))"
+                         thickness="1"
+                         arrows="no"/>
+
+            <point at="initial-point"
+                   p="(0,5)"
+                   fill="darkred"/>
+
+            <label anchor="(0.65,5.6)" color="black">
+                <m>(0,5)</m>
             </label>
-            <label anchor="(0,bbox[3])" offset="(0,8)">
-                <m>x(t)</m>
-            </label>
 
-            <definition>
-                gap = 1
-            </definition>
-
-            <slope-field function="f" stroke="black" spacings="((-2,gap/2,5),(-10,gap,10))" arrows="yes" thickness="1"/>
-
-            <plot-de-solution function="f" t0="-2" y0=".033" t1="3" stroke="blue"/>
-            <plot-de-solution function="f" t0="-2" y0=".75" t1="3" stroke="red"/>
-            <plot-de-solution function="f" t0="-1.75" y0=".6" t1="3" stroke="green"/>
         </coordinates>
+
+        <annotations text="The slope field of x prime equals the quantity one minus two t times x.">
+
+            <annotation ref="slope-field"
+                        text="Slopes are zero along the horizontal axis and along the vertical line t equals one half. Above the horizontal axis, slopes are positive to the left of t equals one half and negative to its right. Below the horizontal axis, these signs are reversed."/>
+
+            <annotation ref="initial-point"
+                        text="The initial condition x of zero equals five specifies the point zero comma five. The solution curve has intentionally not been drawn."/>
+
+        </annotations>
+
     </diagram>
 
 </prefigure>

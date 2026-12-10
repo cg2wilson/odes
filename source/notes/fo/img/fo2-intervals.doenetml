@@ -1,0 +1,55 @@
+<p>
+    Consider the family of solutions
+    <m>y(x)=\frac{1}{C-x}</m>
+    to the differential equation
+    <m>y'=y^2</m>.
+</p>
+
+<slider name="c"
+        from="-3"
+        to="3"
+        step="0.5"
+        initialValue="1"
+        showValue="true">
+    <label>Constant C</label>
+</slider>
+
+<graph xmin="-4"
+       xmax="4"
+       ymin="-4"
+       ymax="4">
+
+    <xLabel>x</xLabel>
+    <yLabel>y</yLabel>
+
+    <function styleNumber="1">
+        1/($c-x)
+    </function>
+
+    <line styleNumber="2">
+        x=$c
+    </line>
+
+</graph>
+
+<p>
+    The function is undefined when
+    <m>x=</m><math>$c</math>.
+</p>
+
+<p>
+    Changing C changes the location of
+    the vertical asymptote.
+</p>
+
+<p>
+    The expression describes solutions
+    on two separate intervals, one to
+    the left of the vertical asymptote
+    and one to the right.
+</p>
+
+<p>
+    Does changing C change the differential
+    equation or only the solution?
+</p>

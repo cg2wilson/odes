@@ -2,6 +2,7 @@
 
 <section xml:id="fo3" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>FO3: The Laplace Transform (First-Order Equations)</title>
+
     <objectives>
         <ul>
             <li>
@@ -11,308 +12,3488 @@
             </li>
         </ul>
     </objectives>
-    
+
+    <introduction>
+        <p>
+            In the preceding section, we developed separation
+            of variables as a technique for determining solutions
+            to certain first-order differential equations.
+            The technique allowed us to rearrange a differential
+            equation in a way that made use of familiar
+            integration techniques.
+        </p>
+        <p>
+            However, recall that not every first-order
+            differential equation is separable.
+            For example, consider the differential equation
+            <md>
+                y'+2y=3.
+            </md>
+            Rearranging gives
+            <md>
+                y'=3-2y.
+            </md>
+            This differential equation is separable because
+            the expression on the right-hand side depends
+            only on the dependent variable.
+        </p>
+        <p>
+            Consider instead the differential equation
+            <md>
+                y'+2y=t.
+            </md>
+            Rearranging gives
+            <md>
+                y'=t-2y.
+            </md>
+            Although this differential equation is linear,
+            it is not separable.
+            Consequently, we cannot use separation of
+            variables to determine its solution.
+        </p>
+        <p>
+            Rather than attempting to develop another
+            technique for rearranging differential equations,
+            we will investigate a fundamentally different
+            approach.
+        </p>
+        <p>
+            Throughout mathematics, we frequently change the
+            representation of a mathematical object in order
+            to simplify a problem involving that object.
+            For example, recall that the logarithm allows us
+            to transform multiplication into addition:
+            <md>
+                \ln(ab)=\ln(a)+\ln(b),
+            </md>
+            for positive values of <m>a</m> and <m>b</m>.
+        </p>
+        <p>
+            The logarithm does not change the relationship
+            between the quantities. Rather, it provides
+            another way of representing that relationship
+            in which a different mathematical operation
+            can be used.
+        </p>
+        <p>
+            In this section, we will develop a transformation
+            which allows us to represent functions in a
+            different mathematical domain.
+            In this new representation, differentiation
+            becomes an algebraic operation.
+        </p>
+        <p>
+            Consequently, we will be able to transform certain
+            differential equations into algebraic equations,
+            solve the resulting algebraic equations, and
+            transform our solutions back into functions of
+            the original independent variable.
+        </p>
+    </introduction>
+
     <subsection xml:id="sec-laplace-transform-intro">
         <title>The Laplace Transform</title>
-        
+
+        <p>
+            We begin by considering what it means to transform
+            a function.
+        </p>
+        <p>
+            Recall that a function assigns an output to each
+            input in its domain.
+            For example, the function
+            <md>
+                f(t)=t^2
+            </md>
+            assigns to each value of <m>t</m> the square
+            of that value.
+        </p>
+        <p>
+            A transformation of functions can be understood
+            in a similar way. However, rather than assigning
+            a number to another number, the transformation
+            assigns a function to another function.
+        </p>
+        <p>
+            We will investigate a transformation called the
+            <term>Laplace transform</term>, which assigns
+            to a function <m>f(t)</m> a new function
+            <m>F(s)</m>.
+        </p>
+
         <definition xml:id="def-laplace-transform">
             <title>The Laplace Transform</title>
+
             <idx><h>Laplace transform</h></idx>
+
             <statement>
                 <p>
-                    For a function <m>f(t)</m> which satisfies the condition <m>|f(t)| \leq Me^{ct}</m> for some constants <m>M,c</m>. Then, we define the <term>Laplace transform</term> of <m>f(t)</m> to be
+                    Let <m>f(t)</m> be a function defined
+                    for <m>t\geq 0</m>.
+                    The <term>Laplace transform</term> of
+                    <m>f(t)</m> is the function
                     <md>
-                        \mathcal{L}\lrbrace{f(t)} = F(s) = \int_0^\infty f(t)e^{-st}\, dt
+                        \mathcal{L}\lrbrace{f(t)}
+                        =
+                        F(s)
+                        =
+                        \int_0^\infty f(t)e^{-st}\,dt,
                     </md>
+                    for those values of <m>s</m> for which
+                    the improper integral converges.
                 </p>
             </statement>
         </definition>
+
+        <remark>
+            <p>
+                Notice that the Laplace transform involves
+                two independent variables, <m>t</m> and
+                <m>s</m>.
+            </p>
+            <p>
+                For a fixed value of <m>s</m>, the integral
+                <md>
+                    \int_0^\infty f(t)e^{-st}\,dt
+                </md>
+                produces a number, provided that the integral
+                converges.
+            </p>
+            <p>
+                By allowing <m>s</m> to vary, we obtain
+                a function whose inputs are values of
+                <m>s</m> and whose outputs are the
+                corresponding values of the integral.
+            </p>
+            <p>
+                Thus, the Laplace transform takes a function
+                of <m>t</m> and produces a function of
+                <m>s</m>.
+            </p>
+            <p>
+                When the original independent variable
+                represents time, we often refer to the
+                original representation as the
+                <term>time domain</term> and the transformed
+                representation as the
+                <term>transform domain</term>.
+            </p>
+            <p>
+                Throughout our initial study of the Laplace
+                transform, we will consider real values of
+                <m>s</m>. More generally, the Laplace transform
+                can be defined using complex values of
+                <m>s</m>.
+            </p>
+        </remark>
+
+        <example>
+            <title>Understanding the Exponential Weight</title>
+
+            <statement>
+                <p>
+                    Consider the function
+                    <md>
+                        f(t)=1.
+                    </md>
+                    Recall that the improper integral
+                    <md>
+                        \int_0^\infty 1\,dt
+                    </md>
+                    diverges.
+                </p>
+                <p>
+                    However, the Laplace transform of this
+                    function involves the improper integral
+                    <md>
+                        \int_0^\infty e^{-st}\,dt.
+                    </md>
+                    When <m>s\gt 0</m>, the expression
+                    <m>e^{-st}</m> approaches zero as
+                    <m>t</m> increases.
+                </p>
+                <p>
+                    Consequently, multiplying the original
+                    function by <m>e^{-st}</m> can produce
+                    an integrable function even when the
+                    original function is not integrable
+                    over the interval <m>[0,\infty)</m>.
+                </p>
+                <p>
+                    We can think of the expression
+                    <m>e^{-st}</m> as a weighting factor
+                    which, for positive values of <m>s</m>,
+                    reduces the contributions of the original
+                    function at larger values of <m>t</m>.
+                </p>
+                <p>
+                    Larger positive values of <m>s</m>
+                    produce more rapidly decreasing weights.
+                    Smaller positive values of <m>s</m>
+                    produce more slowly decreasing weights.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>Competing Rates of Growth and Decay</title>
+
+            <statement>
+                <p>
+                    Consider the function
+                    <md>
+                        f(t)=e^t.
+                    </md>
+                    Its Laplace transform involves the
+                    improper integral
+                    <md>
+                        <mrow>
+                            \mathcal{L}\lrbrace{e^t}
+                            \amp =
+                            \int_0^\infty e^te^{-st}\,dt
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \int_0^\infty e^{(1-s)t}\,dt.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    The original function exhibits exponential
+                    growth. The weighting factor exhibits
+                    exponential decay when <m>s\gt 0</m>.
+                </p>
+                <p>
+                    Whether the resulting improper integral
+                    converges depends on the relationship
+                    between these two exponential functions.
+                </p>
+
+                <figure xml:id="fig-fo3-exponential-weight">
+                    <caption>
+                        Investigating how the exponential
+                        weighting factor influences the
+                        convergence of the Laplace transform.
+                    </caption>
+                    <interactive label="fo3-exponential-weight"
+                        platform="doenetml"
+                        width="90%" aspect="4:3">
+                        <slate surface="doenetml">
+                            <xi:include
+                                href="img/fo3-exponential-weight.doenetml"
+                                parse="text"/>
+                        </slate>
+                    </interactive>
+                </figure>
+
+                <p>
+                    In <xref ref="fig-fo3-exponential-weight"/>,
+                    vary the value of <m>s</m> and observe
+                    the behavior of the weighted function
+                    <m>e^{(1-s)t}</m>.
+                </p>
+                <p>
+                    Notice that there are three distinct cases:
+                    <ul>
+                        <li>
+                            <p>
+                                If <m>s\lt 1</m>, then
+                                <m>1-s\gt 0</m> and the
+                                weighted function exhibits
+                                exponential growth.
+                                The improper integral diverges.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                If <m>s=1</m>, then the
+                                weighted function is identically
+                                one.
+                                The improper integral diverges.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                If <m>s\gt 1</m>, then
+                                <m>1-s\lt 0</m> and the
+                                weighted function exhibits
+                                exponential decay.
+                                The improper integral converges.
+                            </p>
+                        </li>
+                    </ul>
+                </p>
+                <p>
+                    Thus, the Laplace transform of
+                    <m>e^t</m> is defined for
+                    <m>s\gt 1</m>.
+                </p>
+            </statement>
+        </example>
+
+        <definition xml:id="def-exponential-order">
+            <title>Exponential Order</title>
+
+            <idx><h>exponential order</h></idx>
+
+            <statement>
+                <p>
+                    A function <m>f(t)</m> is said to be
+                    of <term>exponential order</term> if
+                    there exist constants <m>M\gt 0</m>,
+                    <m>c\in\R</m>, and <m>T\geq 0</m>
+                    such that
+                    <md>
+                        |f(t)|\leq Me^{ct}
+                    </md>
+                    for all <m>t\geq T</m>.
+                </p>
+            </statement>
+        </definition>
+
+        <remark>
+            <p>
+                Informally, a function is of exponential
+                order if its magnitude eventually grows
+                no faster than some exponential function.
+            </p>
+            <p>
+                Many of the functions that we will encounter
+                throughout this course are of exponential
+                order, including polynomial, exponential,
+                and trigonometric functions.
+            </p>
+            <p>
+                However, not every function is of exponential
+                order.
+                For example, the function
+                <md>
+                    f(t)=e^{t^2}
+                </md>
+                eventually grows more rapidly than
+                <m>Me^{ct}</m> for every choice of
+                <m>M</m> and <m>c</m>.
+            </p>
+        </remark>
+
+        <theorem xml:id="thm-laplace-transform-existence">
+            <title>Existence of the Laplace Transform</title>
+
+            <statement>
+                <p>
+                    Suppose that <m>f(t)</m> is piecewise
+                    continuous on every finite interval
+                    <m>[0,b]</m> and is of exponential
+                    order, satisfying
+                    <md>
+                        |f(t)|\leq Me^{ct}
+                    </md>
+                    for all sufficiently large values of
+                    <m>t</m>.
+                </p>
+                <p>
+                    Then the Laplace transform of
+                    <m>f(t)</m> exists for <m>s\gt c</m>.
+                </p>
+            </statement>
+
+            <proof>
+                <p>
+                    Since <m>f(t)</m> is of exponential
+                    order, there exists some <m>T\geq 0</m>
+                    such that
+                    <md>
+                        |f(t)|\leq Me^{ct}
+                    </md>
+                    for all <m>t\geq T</m>.
+                </p>
+                <p>
+                    Consequently,
+                    <md>
+                        <mrow>
+                            |f(t)e^{-st}|
+                            \amp =
+                            |f(t)|e^{-st}
+                        </mrow>
+                        <mrow>
+                            \amp \leq Me^{ct}e^{-st}
+                        </mrow>
+                        <mrow>
+                            \amp = Me^{-(s-c)t}.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    When <m>s\gt c</m>, the improper
+                    integral
+                    <md>
+                        \int_T^\infty Me^{-(s-c)t}\,dt
+                    </md>
+                    converges.
+                    Consequently, by the comparison test
+                    for improper integrals,
+                    <md>
+                        \int_T^\infty |f(t)e^{-st}|\,dt
+                    </md>
+                    converges.
+                </p>
+                <p>
+                    Further, since <m>f(t)</m> is piecewise
+                    continuous on <m>[0,T]</m>, the integral
+                    <md>
+                        \int_0^T f(t)e^{-st}\,dt
+                    </md>
+                    exists.
+                </p>
+                <p>
+                    Thus,
+                    <md>
+                        \int_0^\infty f(t)e^{-st}\,dt
+                    </md>
+                    converges absolutely whenever
+                    <m>s\gt c</m>.
+                </p>
+            </proof>
+        </theorem>
+
+        <remark>
+            <p>
+                The conditions in
+                <xref ref="thm-laplace-transform-existence"/>
+                are sufficient conditions for the existence
+                of the Laplace transform.
+                They are not necessary conditions.
+            </p>
+            <p>
+                In other words, there may be functions
+                which do not satisfy these conditions but
+                nevertheless have Laplace transforms.
+            </p>
+            <p>
+                Further, the theorem guarantees convergence
+                for <m>s\gt c</m>, but it does not imply
+                that the transform necessarily diverges
+                for every value of <m>s\leq c</m>.
+            </p>
+        </remark>
+
+        <example>
+            <title>The Laplace Transform of a Constant Function</title>
+
+            <statement>
+                <p>
+                    Determine the Laplace transform of the
+                    constant function
+                    <md>
+                        f(t)=k.
+                    </md>
+                    Using the definition of the Laplace
+                    transform gives
+                    <md>
+                        <mrow>
+                            \mathcal{L}\lrbrace{k}
+                            \amp =
+                            \int_0^\infty ke^{-st}\,dt
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            k\lim_{N\to\infty}
+                            \int_0^N e^{-st}\,dt
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            k\lim_{N\to\infty}
+                            \left[
+                                -\dfrac{1}{s}e^{-st}
+                            \right]_0^N
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            k\lim_{N\to\infty}
+                            \lrpar{
+                                -\dfrac{e^{-sN}}{s}
+                                +\dfrac{1}{s}
+                            }.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    When <m>s\gt 0</m>, we have
+                    <md>
+                        \lim_{N\to\infty}e^{-sN}=0.
+                    </md>
+                    Consequently,
+                    <md>
+                        \mathcal{L}\lrbrace{k}
+                        =
+                        \dfrac{k}{s},
+                        \qquad s\gt 0.
+                    </md>
+                </p>
+                <p>
+                    In particular,
+                    <md>
+                        \mathcal{L}\lrbrace{1}
+                        =
+                        \dfrac{1}{s},
+                        \qquad s\gt 0.
+                    </md>
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>The Laplace Transform of an Exponential Function</title>
+
+            <statement>
+                <p>
+                    Determine the Laplace transform of
+                    <md>
+                        f(t)=e^{at},
+                    </md>
+                    where <m>a</m> is a constant.
+                </p>
+                <p>
+                    Using the definition gives
+                    <md>
+                        <mrow>
+                            \mathcal{L}\lrbrace{e^{at}}
+                            \amp =
+                            \int_0^\infty e^{at}e^{-st}\,dt
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \int_0^\infty e^{-(s-a)t}\,dt
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \lim_{N\to\infty}
+                            \left[
+                                -\dfrac{e^{-(s-a)t}}{s-a}
+                            \right]_0^N
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \lim_{N\to\infty}
+                            \lrpar{
+                                -\dfrac{e^{-(s-a)N}}{s-a}
+                                +\dfrac{1}{s-a}
+                            }.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    When <m>s\gt a</m>, the exponent
+                    <m>-(s-a)N</m> approaches negative
+                    infinity as <m>N</m> increases.
+                    Consequently,
+                    <md>
+                        \mathcal{L}\lrbrace{e^{at}}
+                        =
+                        \dfrac{1}{s-a},
+                        \qquad s\gt a.
+                    </md>
+                </p>
+                <p>
+                    Notice that the parameter <m>a</m>
+                    describing the rate of exponential
+                    growth or decay in the time domain
+                    appears as a shift in the denominator
+                    of the transformed function.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>The Laplace Transform of a Linear Function</title>
+
+            <statement>
+                <p>
+                    Determine the Laplace transform of
+                    <md>
+                        f(t)=t.
+                    </md>
+                    Using the definition gives
+                    <md>
+                        \mathcal{L}\lrbrace{t}
+                        =
+                        \lim_{N\to\infty}
+                        \int_0^N te^{-st}\,dt.
+                    </md>
+                </p>
+                <p>
+                    Recall the integration by parts formula
+                    <md>
+                        \int u\,dv=uv-\int v\,du.
+                    </md>
+                    Let
+                    <md>
+                        u=t,
+                        \qquad dv=e^{-st}\,dt.
+                    </md>
+                    Then
+                    <md>
+                        du=dt,
+                        \qquad v=-\dfrac{1}{s}e^{-st}.
+                    </md>
+                    Consequently,
+                    <md>
+                        <mrow>
+                            \mathcal{L}\lrbrace{t}
+                            \amp =
+                            \lim_{N\to\infty}
+                            \left[
+                                -\dfrac{t}{s}e^{-st}
+                            \right]_0^N
+                        </mrow>
+                        <mrow>
+                            \amp \qquad
+                            +\dfrac{1}{s}
+                            \lim_{N\to\infty}
+                            \int_0^N e^{-st}\,dt.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    When <m>s\gt 0</m>, exponential decay
+                    dominates linear growth, and
+                    <md>
+                        \lim_{N\to\infty}Ne^{-sN}=0.
+                    </md>
+                    Consequently,
+                    <md>
+                        <mrow>
+                            \mathcal{L}\lrbrace{t}
+                            \amp =
+                            0+\dfrac{1}{s}
+                            \mathcal{L}\lrbrace{1}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \dfrac{1}{s^2}.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    Thus,
+                    <md>
+                        \mathcal{L}\lrbrace{t}
+                        =
+                        \dfrac{1}{s^2},
+                        \qquad s\gt 0.
+                    </md>
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                The preceding example illustrates how we can
+                use integration by parts to relate the
+                Laplace transform of one function to the
+                Laplace transform of another function.
+            </p>
+            <p>
+                More generally, for a positive integer
+                <m>n</m>, integration by parts gives
+                <md>
+                    \mathcal{L}\lrbrace{t^n}
+                    =
+                    \dfrac{n}{s}
+                    \mathcal{L}\lrbrace{t^{n-1}},
+                    \qquad s\gt 0.
+                </md>
+                Repeatedly applying this relationship gives
+                <md>
+                    <mrow>
+                        \mathcal{L}\lrbrace{t^n}
+                        \amp =
+                        \dfrac{n}{s}
+                        \dfrac{n-1}{s}
+                        \cdots
+                        \dfrac{1}{s}
+                        \mathcal{L}\lrbrace{1}
+                    </mrow>
+                    <mrow>
+                        \amp =
+                        \dfrac{n!}{s^{n+1}}.
+                    </mrow>
+                </md>
+            </p>
+            <p>
+                Thus, the Laplace transform of a power
+                function is a rational function of
+                <m>s</m>.
+            </p>
+        </remark>
 
         <definition xml:id="def-inverse-laplace-transform">
             <title>Inverse Laplace Transform</title>
+
             <idx><h>Laplace transform (inverse)</h></idx>
+
             <statement>
                 <p>
-                    The <term>inverse Laplace transform</term> of a function <m>F(s)</m> is the function <m>\inv{\mathcal{L}}\lrbrace{F(s)} = f(t)</m> whose Laplace transform is <m>F(s)</m>, i.e the inverse Laplace transform <q>undoes</q> the Laplace transform.                    
+                    Suppose that the Laplace transform of
+                    a continuous function <m>f(t)</m> is
+                    given by
+                    <md>
+                        \mathcal{L}\lrbrace{f(t)}=F(s).
+                    </md>
+                    The <term>inverse Laplace transform</term>
+                    of <m>F(s)</m> recovers the original
+                    function:
+                    <md>
+                        \inv{\mathcal{L}}\lrbrace{F(s)}
+                        =
+                        f(t).
+                    </md>
                 </p>
             </statement>
         </definition>
 
+        <remark>
+            <p>
+                The Laplace transform of a continuous
+                function of exponential order uniquely
+                determines that function.
+            </p>
+            <p>
+                For piecewise continuous functions, changing
+                the value of a function at an isolated
+                point does not change its Laplace transform.
+                Consequently, uniqueness in this more general
+                setting is understood with an appropriate
+                qualification at discontinuities.
+            </p>
+            <p>
+                For the continuous functions that we will
+                primarily encounter in this section, we can
+                interpret the inverse Laplace transform
+                as a transformation which recovers the
+                original function.
+            </p>
+        </remark>
+
         <example>
+            <title>Interpreting the Inverse Transform</title>
+
             <statement>
                 <p>
-                    The Laplace transform of a constant function <m>f(x) = k</m> is computed below:
+                    We previously established that
                     <md>
-                        <mrow> \mathcal{L}\lrbrace{k} \amp = \int_0^\infty ke^{-st}\, dt </mrow>
-                        <mrow> \amp = k\cdot\lim_{N\to\infty} \int_0^N e^{-st}\, dt </mrow>
-                        <mrow> \amp = k\cdot\lim_{N\to\infty} -\dfrac{1}{s}e^{-st}\bigg\rvert_0^N</mrow>
-                        <mrow> \amp = k\cdot\lim_{N\to\infty} \lrpar{-\dfrac{1}{s}e^{-sN} + \dfrac{1}{s}e^{-s\cdot 0}}</mrow>
-                        <mrow> \amp = k\cdot \dfrac{1}{s} </mrow>
+                        \mathcal{L}\lrbrace{e^{at}}
+                        =
+                        \dfrac{1}{s-a}.
                     </md>
-                    So <m>\mathcal{L}\lrbrace{k} = \dfrac{k}{s}</m>
+                    Consequently,
+                    <md>
+                        \inv{\mathcal{L}}\lrbrace{
+                            \dfrac{1}{s-a}
+                        }
+                        =
+                        e^{at}.
+                    </md>
+                </p>
+                <p>
+                    For example,
+                    <md>
+                        \inv{\mathcal{L}}\lrbrace{
+                            \dfrac{1}{s-3}
+                        }
+                        =
+                        e^{3t},
+                    </md>
+                    while
+                    <md>
+                        \inv{\mathcal{L}}\lrbrace{
+                            \dfrac{1}{s+3}
+                        }
+                        =
+                        e^{-3t}.
+                    </md>
+                </p>
+                <p>
+                    Notice that the sign appearing in the
+                    denominator of the transformed function
+                    allows us to distinguish between
+                    exponential growth and exponential
+                    decay in the original function.
                 </p>
             </statement>
         </example>
 
-        <example>
-            <statement>
-                <p>
-                    The inverse Laplace transform of the function <m>F(s) = \dfrac{10}{s^2 + 100}</m> is <m>f(t) = \sin (10t)</m>.
-                </p>
-            </statement>
-        </example>
-
-        <exercise>
-            <statement>
-                <p>
-                    Show that for <m>f(t) = t</m>, <m>\mathcal{L}\lrbrace{t} = \dfrac{1}{s^2}</m>. You will need to use integration by parts:
-                    <md>
-                        \int a\, db = ab - \int b\, da
-                    </md>
-                </p>
-            </statement>
-        </exercise>
-
-        <exercise>
-            <statement>
-                <p>
-                    Show that for <m>f(t) = e^{at}</m> (where <m>a</m> is constant), 
-                    <md>
-                        \mathcal{L}\lrbrace{e^{at}} = \dfrac{1}{s-a}
-                    </md>
-                    What condition(s) on <m>s</m> must be considered in order for the Laplace transform to exist?
-                </p>
-            </statement>
-        </exercise>
+        <p>
+            Although we can compute Laplace transforms using
+            the definition, repeatedly evaluating improper
+            integrals would be inefficient.
+        </p>
+        <p>
+            Instead, we will make use of a table of commonly
+            encountered Laplace transforms.
+            The table can be read in either direction:
+            from a function to its Laplace transform or
+            from a transformed function to its inverse
+            Laplace transform.
+        </p>
 
         <table xml:id="table-laplace-transforms-first">
             <title>Table of Laplace Transforms (First)</title>
+
             <tabular halign="center" top="medium">
+                <row header="yes" bottom="medium">
+                    <cell><m>f(t)</m></cell>
+                    <cell><m>F(s)=\mathcal{L}\lrbrace{f(t)}</m></cell>
+                    <cell>Convergence</cell>
+                </row>
+                <row>
+                    <cell><m>1</m></cell>
+                    <cell><m>\dfrac{1}{s}</m></cell>
+                    <cell><m>s\gt 0</m></cell>
+                </row>
+                <row>
+                    <cell><m>e^{at}</m></cell>
+                    <cell><m>\dfrac{1}{s-a}</m></cell>
+                    <cell><m>s\gt a</m></cell>
+                </row>
+                <row>
+                    <cell><m>t^n</m></cell>
+                    <cell><m>\dfrac{n!}{s^{n+1}}</m></cell>
+                    <cell><m>s\gt 0</m></cell>
+                </row>
+                <row>
+                    <cell><m>\sin(at)</m></cell>
+                    <cell><m>\dfrac{a}{s^2+a^2}</m></cell>
+                    <cell><m>s\gt 0</m></cell>
+                </row>
+                <row>
+                    <cell><m>\cos(at)</m></cell>
+                    <cell><m>\dfrac{s}{s^2+a^2}</m></cell>
+                    <cell><m>s\gt 0</m></cell>
+                </row>
+                <row>
+                    <cell><m>\sinh(at)</m></cell>
+                    <cell><m>\dfrac{a}{s^2-a^2}</m></cell>
+                    <cell><m>s\gt |a|</m></cell>
+                </row>
+                <row>
+                    <cell><m>\cosh(at)</m></cell>
+                    <cell><m>\dfrac{s}{s^2-a^2}</m></cell>
+                    <cell><m>s\gt |a|</m></cell>
+                </row>
+                <row>
+                    <cell><m>e^{at}\sin(bt)</m></cell>
+                    <cell>
+                        <m>\dfrac{b}{(s-a)^2+b^2}</m>
+                    </cell>
+                    <cell><m>s\gt a</m></cell>
+                </row>
+                <row>
+                    <cell><m>e^{at}\cos(bt)</m></cell>
+                    <cell>
+                        <m>\dfrac{s-a}{(s-a)^2+b^2}</m>
+                    </cell>
+                    <cell><m>s\gt a</m></cell>
+                </row>
+                <row>
+                    <cell><m>e^{at}f(t)</m></cell>
+                    <cell><m>F(s-a)</m></cell>
+                    <cell><m>s\gt c+a</m></cell>
+                </row>
                 <row bottom="medium">
-                    <cell><m>f(t) = {\mathcal L}^{-1}(F(s))</m></cell><cell><m>F(s) = {\mathcal L}(f(t))</m></cell>
+                    <cell><m>t^ne^{at}</m></cell>
+                    <cell>
+                        <m>\dfrac{n!}{(s-a)^{n+1}}</m>
+                    </cell>
+                    <cell><m>s\gt a</m></cell>
                 </row>
-                <row>
-                    <cell>1</cell><cell><m>1/s</m>, <m>s \gt 0</m></cell>
-                </row>
-                <row>
-                    <cell><m>e^{at}</m></cell><cell><m>1/(s - a)</m>, <m>s \gt a</m></cell>
-                </row>
-                <row>
-                    <cell><m>t^n</m>, <m>n \in {\mathbb N}</m></cell><cell><m>n!/s^{n+1}</m>, <m>s \gt 0</m></cell>
-                </row>
-                <row>
-                    <cell><m>\sin at</m></cell><cell><m>a/(s^2 + a^2)</m>, <m>s \gt 0</m></cell>
-                </row>
-                <row>
-                    <cell><m>\cos at</m></cell><cell><m>s/(s^2 + a^2)</m>, <m>s \gt 0</m></cell>
-                </row>
-                <row>
-                    <cell><m>\sinh at</m></cell><cell><m>a/(s^2 - a^2)</m>, <m>s \gt |a|</m></cell>
-                </row>
-                <row>
-                    <cell><m>\cosh at</m></cell><cell><m>s/(s^2 - a^2)</m>, <m>s \gt |a|</m></cell>
-                </row>
-                <row>
-                    <cell><m>e^{at} \sin bt</m></cell><cell><m>b/[(s-a)^2 + b^2]</m>, <m>s \gt a</m></cell>
-                </row>
-                <row>
-                    <cell><m>e^{at} \cos bt</m></cell><cell><m>(s-a)/[(s-a)^2 + b^2]</m>, <m>s \gt a</m></cell>
-                </row>
-                <row>
-                    <cell><m>e^{at} f(t)</m></cell><cell><m>F(s-a)</m>, <m>s \gt a</m></cell>
-                </row>
-                <row bottom="medium">
-                    <cell><m>t^n e^{at}</m>, <m>n \in {\mathbb N}</m></cell><cell><m>n!/(s - a)^{n + 1}</m>, <m>s \gt a</m> </cell>
-                </row>
-                
             </tabular>
         </table>
+
+        <p>
+            In <xref ref="table-laplace-transforms-first"/>,
+            <m>a</m> and <m>b</m> are real constants,
+            <m>n</m> is a nonnegative integer, and
+            <m>F(s)=\mathcal{L}\lrbrace{f(t)}</m>.
+            For the exponential shifting formula, we assume
+            that <m>F(s)</m> exists for <m>s\gt c</m>.
+        </p>
+        <p>
+            The convergence conditions in the table describe
+            sufficient ranges of convergence.
+            In special cases, such as when a function is
+            identically zero, the transform may exist on
+            a larger domain.
+        </p>
+
+        <example>
+            <statement>
+                <p>
+                    Determine the inverse Laplace transform of
+                    <md>
+                        F(s)=\dfrac{10}{s^2+100}.
+                    </md>
+                    Using
+                    <xref ref="table-laplace-transforms-first"/>,
+                    we recognize that
+                    <md>
+                        \mathcal{L}\lrbrace{\sin(at)}
+                        =
+                        \dfrac{a}{s^2+a^2}.
+                    </md>
+                    Since <m>a=10</m>, we obtain
+                    <md>
+                        \inv{\mathcal{L}}\lrbrace{
+                            \dfrac{10}{s^2+100}
+                        }
+                        =
+                        \sin(10t).
+                    </md>
+                </p>
+            </statement>
+        </example>
+
+        <exercise>
+            <statement>
+                <p>
+                    Use the definition of the Laplace
+                    transform to establish that
+                    <md>
+                        \mathcal{L}\lrbrace{e^{-2t}}
+                        =
+                        \dfrac{1}{s+2}.
+                    </md>
+                    Determine the values of <m>s</m> for
+                    which the improper integral converges.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Use integration by parts and the fact that
+                    <md>
+                        \mathcal{L}\lrbrace{t}
+                        =
+                        \dfrac{1}{s^2}
+                    </md>
+                    to establish that
+                    <md>
+                        \mathcal{L}\lrbrace{t^2}
+                        =
+                        \dfrac{2}{s^3}.
+                    </md>
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Use
+                    <xref ref="table-laplace-transforms-first"/>
+                    to determine each of the following
+                    Laplace transforms.
+                    <ol marker="a.">
+                        <li>
+                            <p><m>\mathcal{L}\lrbrace{e^{4t}}</m></p>
+                        </li>
+                        <li>
+                            <p><m>\mathcal{L}\lrbrace{t^4}</m></p>
+                        </li>
+                        <li>
+                            <p><m>\mathcal{L}\lrbrace{\cos(3t)}</m></p>
+                        </li>
+                        <li>
+                            <p><m>\mathcal{L}\lrbrace{\sinh(2t)}</m></p>
+                        </li>
+                        <li>
+                            <p><m>\mathcal{L}\lrbrace{te^{-3t}}</m></p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>\mathcal{L}\lrbrace{
+                                    e^{2t}\sin(5t)
+                                }</m>
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Determine each of the following inverse
+                    Laplace transforms.
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                <m>\inv{\mathcal{L}}\lrbrace{
+                                    \dfrac{1}{s+4}
+                                }</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>\inv{\mathcal{L}}\lrbrace{
+                                    \dfrac{6}{s^4}
+                                }</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>\inv{\mathcal{L}}\lrbrace{
+                                    \dfrac{5}{s^2+25}
+                                }</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>\inv{\mathcal{L}}\lrbrace{
+                                    \dfrac{s}{s^2+16}
+                                }</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>\inv{\mathcal{L}}\lrbrace{
+                                    \dfrac{1}{(s-2)^2}
+                                }</m>
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
     </subsection>
 
     <subsection xml:id="sec-laplace-transform-properties">
         <title>Properties of the Laplace Transform</title>
-        
+
+        <p>
+            We have now established what the Laplace
+            transform is and how we can compute the
+            transforms of several commonly encountered
+            functions.
+        </p>
+        <p>
+            However, the usefulness of the Laplace transform
+            for solving differential equations depends on
+            how it interacts with mathematical operations.
+        </p>
+        <p>
+            In particular, we are interested in how the
+            Laplace transform interacts with linear
+            combinations and differentiation.
+        </p>
+
         <theorem xml:id="thm-laplace-transform-linear">
             <title>The Laplace Transform Is Linear</title>
+
             <statement>
                 <p>
-                    Let <m>f,g</m> be two functions with Laplace transforms <m>\mathcal{L}\lrbrace{f(t)} = F(s)</m> and <m>\mathcal{L}\lrbrace{g(t)} = G(s)</m>, respectively. Let <m>\alpha,\beta\in\R</m> be constants. Then,
+                    Let <m>f</m> and <m>g</m> be functions
+                    having Laplace transforms
                     <md>
-                        \mathcal{L}\lrbrace{\alpha f(t) + \beta g(t)} = \alpha \mathcal{L}\lrbrace{f(t)} + \beta\mathcal{L}\lrbrace{g(t)} = \alpha F(s) + \beta G(s)
+                        \mathcal{L}\lrbrace{f(t)}=F(s)
+                    </md>
+                    and
+                    <md>
+                        \mathcal{L}\lrbrace{g(t)}=G(s).
+                    </md>
+                    If <m>\alpha,\beta\in\R</m>, then
+                    <md>
+                        <mrow>
+                            \mathcal{L}\lrbrace{
+                                \alpha f(t)+\beta g(t)
+                            }
+                            \amp =
+                            \alpha\mathcal{L}\lrbrace{f(t)}
+                            +
+                            \beta\mathcal{L}\lrbrace{g(t)}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \alpha F(s)+\beta G(s),
+                        </mrow>
+                    </md>
+                    wherever both transforms exist.
+                </p>
+            </statement>
+
+            <proof>
+                <p>
+                    Using the definition of the Laplace
+                    transform and the linearity of
+                    integration gives
+                    <md>
+                        <mrow>
+                            \mathcal{L}\lrbrace{
+                                \alpha f(t)+\beta g(t)
+                            }
+                            \amp =
+                            \int_0^\infty
+                            [\alpha f(t)+\beta g(t)]
+                            e^{-st}\,dt
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \alpha\int_0^\infty
+                            f(t)e^{-st}\,dt
+                            +
+                            \beta\int_0^\infty
+                            g(t)e^{-st}\,dt
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \alpha F(s)+\beta G(s).
+                        </mrow>
+                    </md>
+                </p>
+            </proof>
+        </theorem>
+
+        <remark>
+            <p>
+                Recall that in <xref ref="fo1"/> we established what it
+                means to form a linear combination of
+                functions.
+            </p>
+            <p>
+                The preceding theorem establishes that
+                the Laplace transform preserves linear
+                combinations.
+            </p>
+            <p>
+                In other words, transforming a linear
+                combination of functions produces the
+                same result as transforming each function
+                individually and then forming the
+                corresponding linear combination.
+            </p>
+            <p>
+                This property will be particularly useful
+                when transforming linear differential
+                equations because such equations are
+                constructed from linear combinations of
+                an unknown function and its derivatives.
+            </p>
+        </remark>
+
+        <example>
+            <statement>
+                <p>
+                    Determine the Laplace transform of
+                    <md>
+                        f(t)=3t^2-4e^{-2t}+5.
+                    </md>
+                    Using the linearity of the Laplace
+                    transform gives
+                    <md>
+                        <mrow>
+                            \mathcal{L}\lrbrace{f(t)}
+                            \amp =
+                            3\mathcal{L}\lrbrace{t^2}
+                            -
+                            4\mathcal{L}\lrbrace{e^{-2t}}
+                            +
+                            5\mathcal{L}\lrbrace{1}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \dfrac{6}{s^3}
+                            -
+                            \dfrac{4}{s+2}
+                            +
+                            \dfrac{5}{s}.
+                        </mrow>
                     </md>
                 </p>
             </statement>
+        </example>
+
+        <theorem xml:id="thm-inverse-laplace-transform-linear">
+            <title>The Inverse Laplace Transform Is Linear</title>
+
+            <statement>
+                <p>
+                    Suppose that <m>F(s)</m> and
+                    <m>G(s)</m> are Laplace transforms
+                    of the functions <m>f(t)</m> and
+                    <m>g(t)</m>, respectively.
+                    If <m>\alpha,\beta\in\R</m>, then
+                    <md>
+                        \inv{\mathcal{L}}\lrbrace{
+                            \alpha F(s)+\beta G(s)
+                        }
+                        =
+                        \alpha f(t)+\beta g(t).
+                    </md>
+                </p>
+            </statement>
+
+            <proof>
+                <p>
+                    By the linearity of the Laplace transform,
+                    <md>
+                        \mathcal{L}\lrbrace{
+                            \alpha f(t)+\beta g(t)
+                        }
+                        =
+                        \alpha F(s)+\beta G(s).
+                    </md>
+                    Consequently, taking the inverse Laplace
+                    transform gives
+                    <md>
+                        \inv{\mathcal{L}}\lrbrace{
+                            \alpha F(s)+\beta G(s)
+                        }
+                        =
+                        \alpha f(t)+\beta g(t).
+                    </md>
+                </p>
+            </proof>
         </theorem>
-        
+
+        <example>
+            <statement>
+                <p>
+                    Determine the inverse Laplace transform of
+                    <md>
+                        F(s)=
+                        \dfrac{4}{s^3}
+                        +
+                        \dfrac{3}{s-2}
+                        -
+                        \dfrac{5s}{s^2+9}.
+                    </md>
+                    Using the linearity of the inverse
+                    Laplace transform, we obtain
+                    <md>
+                        <mrow>
+                            \inv{\mathcal{L}}\lrbrace{F(s)}
+                            \amp =
+                            2\inv{\mathcal{L}}\lrbrace{
+                                \dfrac{2}{s^3}
+                            }
+                        </mrow>
+                        <mrow>
+                            \amp \qquad
+                            +3\inv{\mathcal{L}}\lrbrace{
+                                \dfrac{1}{s-2}
+                            }
+                        </mrow>
+                        <mrow>
+                            \amp \qquad
+                            -5\inv{\mathcal{L}}\lrbrace{
+                                \dfrac{s}{s^2+9}
+                            }
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            2t^2+3e^{2t}-5\cos(3t).
+                        </mrow>
+                    </md>
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                Although the Laplace transform preserves
+                linear combinations, it does not generally
+                preserve products.
+            </p>
+            <p>
+                For example, consider
+                <md>
+                    f(t)=t
+                    \qquad\text{and}\qquad
+                    g(t)=t.
+                </md>
+                We know that
+                <md>
+                    \mathcal{L}\lrbrace{f(t)g(t)}
+                    =
+                    \mathcal{L}\lrbrace{t^2}
+                    =
+                    \dfrac{2}{s^3}.
+                </md>
+                However,
+                <md>
+                    \mathcal{L}\lrbrace{f(t)}
+                    \mathcal{L}\lrbrace{g(t)}
+                    =
+                    \dfrac{1}{s^2}\dfrac{1}{s^2}
+                    =
+                    \dfrac{1}{s^4}.
+                </md>
+                Consequently,
+                <md>
+                    \mathcal{L}\lrbrace{f(t)g(t)}
+                    \neq
+                    \mathcal{L}\lrbrace{f(t)}
+                    \mathcal{L}\lrbrace{g(t)}
+                </md>
+                in general.
+            </p>
+            <p>
+                In <xref ref="so5"/>, we will investigate an operation
+                involving two functions whose Laplace
+                transform is the product of the transforms
+                of the individual functions.
+            </p>
+        </remark>
+
+        <theorem xml:id="thm-laplace-transform-exponential-shift">
+            <title>Exponential Shifting Property</title>
+
+            <statement>
+                <p>
+                    Suppose that
+                    <md>
+                        \mathcal{L}\lrbrace{f(t)}=F(s)
+                    </md>
+                    exists for <m>s\gt c</m>.
+                    Then
+                    <md>
+                        \mathcal{L}\lrbrace{e^{at}f(t)}
+                        =
+                        F(s-a),
+                        \qquad s\gt c+a.
+                    </md>
+                </p>
+            </statement>
+
+            <proof>
+                <p>
+                    Using the definition of the Laplace
+                    transform gives
+                    <md>
+                        <mrow>
+                            \mathcal{L}\lrbrace{e^{at}f(t)}
+                            \amp =
+                            \int_0^\infty
+                            e^{at}f(t)e^{-st}\,dt
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \int_0^\infty
+                            f(t)e^{-(s-a)t}\,dt
+                        </mrow>
+                        <mrow>
+                            \amp = F(s-a).
+                        </mrow>
+                    </md>
+                    The integral converges whenever
+                    <m>s-a\gt c</m>, or equivalently,
+                    whenever <m>s\gt c+a</m>.
+                </p>
+            </proof>
+        </theorem>
+
+        <example>
+            <statement>
+                <p>
+                    Determine the Laplace transform of
+                    <md>
+                        f(t)=te^{-3t}.
+                    </md>
+                    Recall that
+                    <md>
+                        \mathcal{L}\lrbrace{t}
+                        =
+                        \dfrac{1}{s^2}.
+                    </md>
+                    Multiplication by <m>e^{-3t}</m>
+                    corresponds to replacing <m>s</m>
+                    by <m>s+3</m>.
+                    Consequently,
+                    <md>
+                        \mathcal{L}\lrbrace{te^{-3t}}
+                        =
+                        \dfrac{1}{(s+3)^2}.
+                    </md>
+                </p>
+                <p>
+                    Notice that multiplying a function
+                    by an exponential function in the
+                    time domain corresponds to a
+                    translation in the transform domain.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Determine the inverse Laplace transform of
+                    <md>
+                        F(s)=\dfrac{3}{(s-2)^2+9}.
+                    </md>
+                    Since
+                    <md>
+                        \mathcal{L}\lrbrace{\sin(3t)}
+                        =
+                        \dfrac{3}{s^2+9},
+                    </md>
+                    the exponential shifting property gives
+                    <md>
+                        \inv{\mathcal{L}}\lrbrace{
+                            \dfrac{3}{(s-2)^2+9}
+                        }
+                        =
+                        e^{2t}\sin(3t).
+                    </md>
+                </p>
+            </statement>
+        </example>
+
+        <p>
+            We now turn our attention to the property of
+            the Laplace transform which makes it especially
+            useful for solving differential equations.
+        </p>
+        <p>
+            Suppose that we do not know a function
+            <m>f(t)</m>, but we know something about
+            its derivative.
+            How is the Laplace transform of the derivative
+            related to the Laplace transform of the
+            original function?
+        </p>
+
+        <theorem xml:id="thm-laplace-transform-first-derivative">
+            <title>The Laplace Transform of a Derivative</title>
+
+            <statement>
+                <p>
+                    Suppose that <m>f(t)</m> is continuous
+                    on <m>[0,\infty)</m>, that <m>f'(t)</m>
+                    is piecewise continuous on every finite
+                    interval, and that both functions are
+                    of exponential order.
+                </p>
+                <p>
+                    If
+                    <md>
+                        \mathcal{L}\lrbrace{f(t)}=F(s),
+                    </md>
+                    then, for sufficiently large values
+                    of <m>s</m>,
+                    <md>
+                        \mathcal{L}\lrbrace{f'(t)}
+                        =
+                        sF(s)-f(0).
+                    </md>
+                </p>
+            </statement>
+
+            <proof>
+                <p>
+                    Using the definition of the Laplace
+                    transform gives
+                    <md>
+                        \mathcal{L}\lrbrace{f'(t)}
+                        =
+                        \lim_{N\to\infty}
+                        \int_0^N f'(t)e^{-st}\,dt.
+                    </md>
+                    We can use integration by parts with
+                    <md>
+                        u=e^{-st},
+                        \qquad dv=f'(t)\,dt.
+                    </md>
+                    Then
+                    <md>
+                        du=-se^{-st}\,dt,
+                        \qquad v=f(t).
+                    </md>
+                    Consequently,
+                    <md>
+                        <mrow>
+                            \mathcal{L}\lrbrace{f'(t)}
+                            \amp =
+                            \lim_{N\to\infty}
+                            \left[f(t)e^{-st}\right]_0^N
+                        </mrow>
+                        <mrow>
+                            \amp \qquad
+                            +s\lim_{N\to\infty}
+                            \int_0^N f(t)e^{-st}\,dt
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \lim_{N\to\infty}
+                            f(N)e^{-sN}
+                            -f(0)
+                        </mrow>
+                        <mrow>
+                            \amp \qquad
+                            +s\mathcal{L}\lrbrace{f(t)}.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    Since <m>f(t)</m> is of exponential
+                    order, for sufficiently large values
+                    of <m>s</m>,
+                    <md>
+                        \lim_{N\to\infty}f(N)e^{-sN}=0.
+                    </md>
+                    Consequently,
+                    <md>
+                        <mrow>
+                            \mathcal{L}\lrbrace{f'(t)}
+                            \amp =
+                            s\mathcal{L}\lrbrace{f(t)}
+                            -f(0)
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            sF(s)-f(0).
+                        </mrow>
+                    </md>
+                </p>
+            </proof>
+        </theorem>
+
+        <remark>
+            <p>
+                There are two particularly important ideas
+                illustrated by
+                <xref ref="thm-laplace-transform-first-derivative"/>.
+                <ul>
+                    <li>
+                        <p>
+                            Differentiation in the time
+                            domain corresponds to multiplication
+                            by <m>s</m> in the transform
+                            domain, together with a correction
+                            involving the initial value.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The initial value of the function
+                            is incorporated directly into
+                            the transformed representation
+                            of its derivative.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+            <p>
+                Consequently, if we transform a differential
+                equation, the derivatives appearing in the
+                equation can be replaced by algebraic
+                expressions involving the transformed
+                function and its initial values.
+            </p>
+        </remark>
+
+        <example>
+            <title>Verifying the Derivative Property</title>
+
+            <statement>
+                <p>
+                    Consider the function
+                    <md>
+                        f(t)=e^{3t}.
+                    </md>
+                    We know that
+                    <md>
+                        f'(t)=3e^{3t}.
+                    </md>
+                    Consequently, we can compute the
+                    Laplace transform of the derivative
+                    directly:
+                    <md>
+                        \mathcal{L}\lrbrace{f'(t)}
+                        =
+                        \dfrac{3}{s-3}.
+                    </md>
+                </p>
+                <p>
+                    Alternatively, we know that
+                    <md>
+                        F(s)=\dfrac{1}{s-3}
+                        \qquad\text{and}\qquad
+                        f(0)=1.
+                    </md>
+                    Using the derivative property gives
+                    <md>
+                        <mrow>
+                            \mathcal{L}\lrbrace{f'(t)}
+                            \amp =
+                            sF(s)-f(0)
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \dfrac{s}{s-3}-1
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \dfrac{s-(s-3)}{s-3}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \dfrac{3}{s-3}.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    Both approaches produce the same
+                    transformed function.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>The Role of the Initial Value</title>
+
+            <statement>
+                <p>
+                    Consider the two functions
+                    <md>
+                        f(t)=t^2
+                        \qquad\text{and}\qquad
+                        g(t)=t^2+5.
+                    </md>
+                    Notice that
+                    <md>
+                        f'(t)=g'(t)=2t.
+                    </md>
+                    Consequently, the Laplace transforms
+                    of their derivatives must be equal.
+                </p>
+                <p>
+                    However, the Laplace transforms of
+                    the original functions are different:
+                    <md>
+                        F(s)=\dfrac{2}{s^3}
+                    </md>
+                    and
+                    <md>
+                        G(s)=\dfrac{2}{s^3}+\dfrac{5}{s}.
+                    </md>
+                </p>
+                <p>
+                    Applying the derivative property to
+                    the first function gives
+                    <md>
+                        <mrow>
+                            sF(s)-f(0)
+                            \amp =
+                            s\dfrac{2}{s^3}-0
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \dfrac{2}{s^2}.
+                        </mrow>
+                    </md>
+                    Applying the derivative property to
+                    the second function gives
+                    <md>
+                        <mrow>
+                            sG(s)-g(0)
+                            \amp =
+                            s\lrpar{
+                                \dfrac{2}{s^3}
+                                +\dfrac{5}{s}
+                            }-5
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \dfrac{2}{s^2}+5-5
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \dfrac{2}{s^2}.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    Notice that the correction involving
+                    the initial value accounts for the
+                    constant difference between the two
+                    functions.
+                </p>
+                <p>
+                    Without this correction, multiplying
+                    the transformed functions by
+                    <m>s</m> would incorrectly produce
+                    different transforms for their
+                    identical derivatives.
+                </p>
+            </statement>
+        </example>
+
         <exercise>
             <statement>
                 <p>
-                    Convince yourself why this is true- think about the definition of the transform.
+                    Suppose that
+                    <md>
+                        f(t)=\sin(4t).
+                    </md>
+                    Determine the Laplace transform of
+                    <m>f'(t)</m> in two ways:
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                Differentiate the function
+                                and then take the Laplace
+                                transform.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Use the derivative property
+                                of the Laplace transform.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+                <p>
+                    Verify that both approaches produce
+                    the same result.
                 </p>
             </statement>
         </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Determine the Laplace transform of
+                    each of the following functions.
+                    <ol marker="a.">
+                        <li>
+                            <p><m>f(t)=4t^3-2t+7</m></p>
+                        </li>
+                        <li>
+                            <p><m>f(t)=3e^{-2t}+5e^{4t}</m></p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>f(t)=2\cos(3t)-4\sin(3t)</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>f(t)=e^{-t}(t^2+3t)</m>
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Suppose that <m>f(0)=3</m> and
+                    <md>
+                        F(s)=\dfrac{3}{s+2}.
+                    </md>
+                    Determine the Laplace transform of
+                    <m>f'(t)</m> without first determining
+                    the function <m>f(t)</m>.
+                </p>
+                <p>
+                    Then use the inverse Laplace transform
+                    to determine both <m>f(t)</m> and
+                    <m>f'(t)</m>.
+                </p>
+            </statement>
+        </exercise>
+
     </subsection>
 
     <subsection xml:id="sec-laplace-transform-solving-first-order">
-        <title>Solving First Order Equations with the Laplace Transform</title>
-        
+        <title>Solving First-Order Equations with the Laplace Transform</title>
+
+        <p>
+            We have established that the Laplace transform
+            is linear and that it transforms differentiation
+            into an algebraic operation involving the
+            transformed function and its initial value.
+        </p>
+        <p>
+            We will now use these properties to develop a
+            technique for solving first-order, linear
+            differential equations having constant
+            coefficients.
+        </p>
+
         <example>
+            <title>Recovering a Function from Its Derivative</title>
+
             <statement>
                 <p>
-                    We can compute the Laplace transform of a derivative. Consider a function <m>f(t)</m> and its derivative, <m>f'(t)</m>. We can use integration by parts to find <m>\mathcal{L}\lrbrace{f'(t)}</m>:
+                    Consider the initial value problem
                     <md>
-                        <mrow>\mathcal{L}\lrbrace{f'(t)} \amp = \lim_{N\to\infty} \int_0^N f'(t)e^{-st}\, dt </mrow>
-                        <mrow> \amp = \lim_{N\to\infty}\left[f(t)e^{-st}\bigg\rvert_0^N - \int_0^N -s\cdot f(t)e^{-st}\right]</mrow>
-                        <mrow> \amp = -f(0) + s\mathcal{L}\lrbrace{f(t)}</mrow>
-                        <mrow> \amp = sF(s) - f(0)</mrow>
+                        f'(t)=2t,
+                        \qquad f(0)=5.
                     </md>
-                    So, taking the Laplace transform of a derivative requires the knowledge of the initial value of the function <m>f(t)</m>.
+                    From our study of integral calculus,
+                    we already know that the solution is
+                    <md>
+                        f(t)=t^2+5.
+                    </md>
+                    We will now recover this same solution
+                    using the Laplace transform.
+                </p>
+                <p>
+                    Taking the Laplace transform of both
+                    sides of the differential equation gives
+                    <md>
+                        \mathcal{L}\lrbrace{f'(t)}
+                        =
+                        \mathcal{L}\lrbrace{2t}.
+                    </md>
+                    Using the derivative property and
+                    the table of Laplace transforms gives
+                    <md>
+                        sF(s)-5=\dfrac{2}{s^2}.
+                    </md>
+                </p>
+                <p>
+                    Notice that the resulting equation
+                    no longer contains a derivative of
+                    an unknown function.
+                    Instead, it is an algebraic equation
+                    involving the transformed function
+                    <m>F(s)</m>.
+                </p>
+                <p>
+                    Solving for <m>F(s)</m> gives
+                    <md>
+                        <mrow>
+                            sF(s)
+                            \amp =
+                            \dfrac{2}{s^2}+5
+                        </mrow>
+                        <mrow>
+                            F(s)
+                            \amp =
+                            \dfrac{2}{s^3}
+                            +
+                            \dfrac{5}{s}.
+                        </mrow>
+                    </md>
+                    Taking the inverse Laplace transform
+                    gives
+                    <md>
+                        <mrow>
+                            f(t)
+                            \amp =
+                            \inv{\mathcal{L}}\lrbrace{
+                                \dfrac{2}{s^3}
+                                +\dfrac{5}{s}
+                            }
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            t^2+5.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    Thus, we recover the same solution
+                    that we previously obtained using
+                    integration.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                In the preceding example, we did not
+                introduce an arbitrary constant and then
+                determine its value using the initial
+                condition.
+            </p>
+            <p>
+                Instead, the initial condition appeared
+                immediately when we transformed the
+                derivative of the unknown function.
+            </p>
+            <p>
+                Consequently, the transformed equation
+                already incorporated the information
+                provided by the initial condition.
+            </p>
+        </remark>
+
+        <definition xml:id="def-forcing-function">
+            <title>Forcing Function</title>
+
+            <idx><h>forcing function</h></idx>
+            <idx><h>forcing term</h></idx>
+
+            <statement>
+                <p>
+                    Consider a first-order, linear
+                    differential equation of the form
+                    <md>
+                        ay'(t)+by(t)=f(t),
+                    </md>
+                    where <m>a</m> and <m>b</m> are
+                    constants and <m>a\neq 0</m>.
+                </p>
+                <p>
+                    The function <m>f(t)</m> is called
+                    the <term>forcing function</term>
+                    or <term>forcing term</term>.
+                </p>
+                <p>
+                    When <m>f(t)=0</m> for every value
+                    of <m>t</m>, the differential equation
+                    is homogeneous.
+                    Otherwise, the differential equation
+                    is nonhomogeneous.
+                </p>
+            </statement>
+        </definition>
+
+        <remark>
+            <p>
+                In mathematical models, a forcing function
+                often describes an external influence on
+                the quantity represented by the dependent
+                variable.
+            </p>
+            <p>
+                For example, consider the differential
+                equation
+                <md>
+                    P'=-kP+f(t),
+                </md>
+                where <m>P(t)</m> represents the amount
+                of a substance present at time <m>t</m>.
+            </p>
+            <p>
+                The expression <m>-kP</m> describes a
+                rate of removal proportional to the
+                current amount of the substance.
+                The expression <m>f(t)</m> might describe
+                the rate at which the substance is being
+                introduced from an external source.
+            </p>
+            <p>
+                When the forcing function is zero, the
+                behavior of the quantity is determined
+                entirely by the removal process and the
+                initial amount.
+                When the forcing function is nonzero,
+                the external source also contributes
+                to the behavior of the quantity.
+            </p>
+        </remark>
+
+        <example>
+            <title>Solving a Homogeneous Differential Equation</title>
+
+            <statement>
+                <p>
+                    Solve the initial value problem
+                    <md>
+                        y'+3y=0,
+                        \qquad y(0)=4.
+                    </md>
+                    Taking the Laplace transform of both
+                    sides gives
+                    <md>
+                        \mathcal{L}\lrbrace{y'+3y}=0.
+                    </md>
+                    Using linearity and the derivative
+                    property gives
+                    <md>
+                        <mrow>
+                            sY(s)-4+3Y(s)
+                            \amp =0
+                        </mrow>
+                        <mrow>
+                            (s+3)Y(s)
+                            \amp =4.
+                        </mrow>
+                    </md>
+                    Solving for the transformed function
+                    gives
+                    <md>
+                        Y(s)=\dfrac{4}{s+3}.
+                    </md>
+                    Taking the inverse Laplace transform
+                    gives
+                    <md>
+                        y(t)=4e^{-3t}.
+                    </md>
+                </p>
+                <p>
+                    Recall that this initial value problem
+                    could also be solved using separation
+                    of variables.
+                    Both techniques produce the same
+                    solution.
                 </p>
             </statement>
         </example>
 
         <example>
+            <title>Solving a Differential Equation with Constant Forcing</title>
+
             <statement>
                 <p>
-                    Let <m>f'(t) = 2t</m> and <m>f(0) = 5</m>; to find <m>\mathcal{L}\lrbrace{f'(t)}</m>, we know that
+                    Solve the initial value problem
                     <md>
-                        <mrow>\mathcal{L}\lrbrace{f'(t)} \amp = sF(s) - f(0)</mrow>
-                        <mrow> \amp = sF(s) - 5 </mrow>
+                        y'+2y=6,
+                        \qquad y(0)=1.
                     </md>
-                    But we also know that <m>\mathcal{L}\lrbrace{2t} = \dfrac{2}{s^2}</m> from <xref ref="table-laplace-transforms-first"/>, so we have
+                    Taking the Laplace transform gives
                     <md>
-                        \dfrac{2}{s^2} = sF(s) - 5
+                        <mrow>
+                            sY(s)-1+2Y(s)
+                            \amp =
+                            \dfrac{6}{s}
+                        </mrow>
+                        <mrow>
+                            (s+2)Y(s)
+                            \amp =
+                            1+\dfrac{6}{s}.
+                        </mrow>
                     </md>
-                    or 
+                    Consequently,
                     <md>
-                        \dfrac{2}{s^2} + 5 = sF(s)
+                        <mrow>
+                            Y(s)
+                            \amp =
+                            \dfrac{1}{s+2}
+                            +
+                            \dfrac{6}{s(s+2)}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \dfrac{s+6}{s(s+2)}.
+                        </mrow>
                     </md>
-                    so that
+                </p>
+                <p>
+                    Although we have determined the
+                    transformed function, it is not
+                    immediately clear how to determine
+                    its inverse Laplace transform.
+                </p>
+                <p>
+                    We need to express the transformed
+                    function as a linear combination of
+                    expressions that we recognize from
+                    our table of Laplace transforms.
+                </p>
+                <p>
+                    Using partial fraction decomposition,
+                    write
                     <md>
-                        F(s) = \dfrac{2}{s^3} + \dfrac{5}{s}
+                        \dfrac{s+6}{s(s+2)}
+                        =
+                        \dfrac{A}{s}
+                        +
+                        \dfrac{B}{s+2}.
                     </md>
-                    Using <xref ref="table-laplace-transforms-first"/> to find the inverse transform, we get 
+                    Multiplying both sides by
+                    <m>s(s+2)</m> gives
                     <md>
-                        f(t) = t^2 + 5
+                        s+6=A(s+2)+Bs.
                     </md>
-                    which is what we would have gotten if we solved the initial value problem using the techniques we already know.      
+                    Setting <m>s=0</m> gives
+                    <md>
+                        6=2A,
+                    </md>
+                    so <m>A=3</m>.
+                    Setting <m>s=-2</m> gives
+                    <md>
+                        4=-2B,
+                    </md>
+                    so <m>B=-2</m>.
+                </p>
+                <p>
+                    Consequently,
+                    <md>
+                        Y(s)=\dfrac{3}{s}
+                        -
+                        \dfrac{2}{s+2}.
+                    </md>
+                    Taking the inverse Laplace transform
+                    gives
+                    <md>
+                        y(t)=3-2e^{-2t}.
+                    </md>
+                </p>
+                <p>
+                    Notice that
+                    <md>
+                        y(0)=3-2=1,
+                    </md>
+                    and
+                    <md>
+                        \lim_{t\to\infty}y(t)=3.
+                    </md>
+                    The exponential term accounts for
+                    the difference between the initial
+                    value and the constant solution
+                    <m>y=3</m>.
                 </p>
             </statement>
         </example>
+
+        <remark>
+            <p>
+                The preceding example illustrates the
+                importance of algebra when using the
+                Laplace transform to solve differential
+                equations.
+            </p>
+            <p>
+                After transforming the differential
+                equation, the principal mathematical
+                challenge is often not solving the
+                resulting equation for the transformed
+                function.
+            </p>
+            <p>
+                Rather, the challenge is rewriting the
+                transformed function in a form which
+                allows us to recognize its inverse
+                Laplace transform.
+            </p>
+            <p>
+                Consequently, techniques such as factoring,
+                completing the square, and partial fraction
+                decomposition will play an important role
+                in our use of the Laplace transform.
+            </p>
+        </remark>
+
+        <example>
+            <title>Solving a Differential Equation with Exponential Forcing</title>
+
+            <statement>
+                <p>
+                    Solve the initial value problem
+                    <md>
+                        y'+3y=4e^{-t},
+                        \qquad y(0)=1.
+                    </md>
+                    Taking the Laplace transform gives
+                    <md>
+                        <mrow>
+                            sY(s)-1+3Y(s)
+                            \amp =
+                            \dfrac{4}{s+1}
+                        </mrow>
+                        <mrow>
+                            (s+3)Y(s)
+                            \amp =
+                            1+\dfrac{4}{s+1}.
+                        </mrow>
+                    </md>
+                    Consequently,
+                    <md>
+                        <mrow>
+                            Y(s)
+                            \amp =
+                            \dfrac{1}{s+3}
+                            +
+                            \dfrac{4}{(s+1)(s+3)}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            \dfrac{s+5}{(s+1)(s+3)}.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    Using partial fraction decomposition,
+                    write
+                    <md>
+                        \dfrac{s+5}{(s+1)(s+3)}
+                        =
+                        \dfrac{A}{s+1}
+                        +
+                        \dfrac{B}{s+3}.
+                    </md>
+                    Consequently,
+                    <md>
+                        s+5=A(s+3)+B(s+1).
+                    </md>
+                    Setting <m>s=-1</m> gives
+                    <md>
+                        4=2A,
+                    </md>
+                    so <m>A=2</m>.
+                    Setting <m>s=-3</m> gives
+                    <md>
+                        2=-2B,
+                    </md>
+                    so <m>B=-1</m>.
+                </p>
+                <p>
+                    Thus,
+                    <md>
+                        Y(s)=\dfrac{2}{s+1}
+                        -
+                        \dfrac{1}{s+3}.
+                    </md>
+                    Taking the inverse Laplace transform
+                    gives
+                    <md>
+                        y(t)=2e^{-t}-e^{-3t}.
+                    </md>
+                </p>
+                <p>
+                    Notice that the solution involves
+                    two exponential functions.
+                    The exponent <m>-3</m> is associated
+                    with the homogeneous differential
+                    equation
+                    <md>
+                        y'+3y=0,
+                    </md>
+                    while the exponent <m>-1</m> is
+                    associated with the forcing function.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>Repeated Factors in the Transformed Equation</title>
+
+            <statement>
+                <p>
+                    Consider the initial value problem
+                    <md>
+                        y'+3y=4e^{-3t},
+                        \qquad y(0)=1.
+                    </md>
+                    This differential equation differs
+                    from the preceding example only in
+                    the exponential function appearing
+                    in the forcing term.
+                </p>
+                <p>
+                    Taking the Laplace transform gives
+                    <md>
+                        <mrow>
+                            sY(s)-1+3Y(s)
+                            \amp =
+                            \dfrac{4}{s+3}
+                        </mrow>
+                        <mrow>
+                            (s+3)Y(s)
+                            \amp =
+                            1+\dfrac{4}{s+3}.
+                        </mrow>
+                    </md>
+                    Consequently,
+                    <md>
+                        Y(s)=\dfrac{1}{s+3}
+                        +
+                        \dfrac{4}{(s+3)^2}.
+                    </md>
+                </p>
+                <p>
+                    Unlike the preceding example, the
+                    denominator of the second term
+                    contains a repeated factor.
+                </p>
+                <p>
+                    Recall that
+                    <md>
+                        \mathcal{L}\lrbrace{te^{-3t}}
+                        =
+                        \dfrac{1}{(s+3)^2}.
+                    </md>
+                    Consequently, taking the inverse
+                    Laplace transform gives
+                    <md>
+                        y(t)=e^{-3t}+4te^{-3t}.
+                    </md>
+                </p>
+                <p>
+                    Notice that when the exponential
+                    function appearing in the forcing
+                    term is also a solution to the
+                    corresponding homogeneous equation,
+                    the resulting solution involves
+                    a product of a polynomial and an
+                    exponential function.
+                </p>
+                <p>
+                    We will encounter this mathematical
+                    phenomenon again when investigating
+                    higher-order differential equations
+                    in Module SO.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>Solving a Differential Equation with Polynomial Forcing</title>
+
+            <statement>
+                <p>
+                    Solve the initial value problem
+                    <md>
+                        y'+2y=4t,
+                        \qquad y(0)=1.
+                    </md>
+                    Taking the Laplace transform gives
+                    <md>
+                        <mrow>
+                            sY(s)-1+2Y(s)
+                            \amp =
+                            \dfrac{4}{s^2}
+                        </mrow>
+                        <mrow>
+                            (s+2)Y(s)
+                            \amp =
+                            1+\dfrac{4}{s^2}.
+                        </mrow>
+                    </md>
+                    Consequently,
+                    <md>
+                        Y(s)=\dfrac{1}{s+2}
+                        +
+                        \dfrac{4}{s^2(s+2)}.
+                    </md>
+                </p>
+                <p>
+                    Using partial fraction decomposition,
+                    write
+                    <md>
+                        \dfrac{4}{s^2(s+2)}
+                        =
+                        \dfrac{A}{s}
+                        +
+                        \dfrac{B}{s^2}
+                        +
+                        \dfrac{C}{s+2}.
+                    </md>
+                    Multiplying by the common denominator
+                    gives
+                    <md>
+                        4=As(s+2)+B(s+2)+Cs^2.
+                    </md>
+                    Setting <m>s=0</m> gives
+                    <m>B=2</m>, while setting
+                    <m>s=-2</m> gives <m>C=1</m>.
+                    Comparing coefficients of <m>s^2</m>
+                    gives <m>A=-1</m>.
+                </p>
+                <p>
+                    Consequently,
+                    <md>
+                        <mrow>
+                            Y(s)
+                            \amp =
+                            \dfrac{1}{s+2}
+                            -
+                            \dfrac{1}{s}
+                            +
+                            \dfrac{2}{s^2}
+                            +
+                            \dfrac{1}{s+2}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            -\dfrac{1}{s}
+                            +
+                            \dfrac{2}{s^2}
+                            +
+                            \dfrac{2}{s+2}.
+                        </mrow>
+                    </md>
+                    Taking the inverse Laplace transform
+                    gives
+                    <md>
+                        y(t)=-1+2t+2e^{-2t}.
+                    </md>
+                </p>
+                <p>
+                    Notice that the solution contains
+                    a polynomial component and an
+                    exponential component.
+                    The exponential component approaches
+                    zero as <m>t</m> increases, while
+                    the polynomial component determines
+                    the long-term behavior of the
+                    solution.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>Solving a Differential Equation with Sinusoidal Forcing</title>
+
+            <statement>
+                <p>
+                    Suppose that we wish to solve the
+                    initial value problem
+                    <md>
+                        2y'-y=\cos(2t),
+                        \qquad y(0)=-1.
+                    </md>
+                    Begin by taking the Laplace transform
+                    of the left-hand side:
+                    <md>
+                        <mrow>
+                            \mathcal{L}\lrbrace{2y'-y}
+                            \amp =
+                            2\mathcal{L}\lrbrace{y'}
+                            -
+                            \mathcal{L}\lrbrace{y}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            2(sY(s)-y(0))-Y(s)
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            2sY(s)+2-Y(s)
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            (2s-1)Y(s)+2.
+                        </mrow>
+                    </md>
+                    The transform of the right-hand side
+                    is given by
+                    <md>
+                        \mathcal{L}\lrbrace{\cos(2t)}
+                        =
+                        \dfrac{s}{s^2+4}.
+                    </md>
+                    Consequently, the transformed equation
+                    is
+                    <md>
+                        (2s-1)Y(s)+2
+                        =
+                        \dfrac{s}{s^2+4}.
+                    </md>
+                </p>
+                <p>
+                    Solving for <m>Y(s)</m> gives
+                    <md>
+                        Y(s)=
+                        \dfrac{s}{(s^2+4)(2s-1)}
+                        -
+                        \dfrac{2}{2s-1}.
+                    </md>
+                </p>
+                <p>
+                    The first term requires partial
+                    fraction decomposition.
+                    Since the denominator contains an
+                    irreducible quadratic factor, write
+                    <md>
+                        \dfrac{s}{(s^2+4)(2s-1)}
+                        =
+                        \dfrac{As+B}{s^2+4}
+                        +
+                        \dfrac{C}{2s-1}.
+                    </md>
+                    Multiplying by the common denominator
+                    gives
+                    <md>
+                        s=(As+B)(2s-1)+C(s^2+4).
+                    </md>
+                    Expanding and collecting like terms
+                    gives
+                    <md>
+                        s=(2A+C)s^2+(2B-A)s+(4C-B).
+                    </md>
+                    Comparing coefficients gives the
+                    system
+                    <md>
+                        \begin{cases}
+                            2A+C \amp =0\\
+                            2B-A \amp =1\\
+                            4C-B \amp =0.
+                        \end{cases}
+                    </md>
+                    Solving this system gives
+                    <md>
+                        A=-\dfrac{1}{17},
+                        \qquad
+                        B=\dfrac{8}{17},
+                        \qquad
+                        C=\dfrac{2}{17}.
+                    </md>
+                </p>
+                <p>
+                    Consequently,
+                    <md>
+                        <mrow>
+                            Y(s)
+                            \amp =
+                            \dfrac{(-1/17)s+8/17}{s^2+4}
+                            +
+                            \dfrac{2/17}{2s-1}
+                            -
+                            \dfrac{2}{2s-1}
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            -\dfrac{1}{17}
+                            \dfrac{s}{s^2+4}
+                            +
+                            \dfrac{8}{17}
+                            \dfrac{1}{s^2+4}
+                            -
+                            \dfrac{32}{17}
+                            \dfrac{1}{2s-1}.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    We must now rewrite the transformed
+                    function so that each term corresponds
+                    to an expression appearing in our
+                    table of Laplace transforms.
+                </p>
+                <p>
+                    In particular, notice that
+                    <md>
+                        \dfrac{1}{2s-1}
+                        =
+                        \dfrac{1}{2}
+                        \dfrac{1}{s-1/2}.
+                    </md>
+                    Consequently,
+                    <md>
+                        <mrow>
+                            Y(s)
+                            \amp =
+                            -\dfrac{1}{17}
+                            \lrpar{\dfrac{s}{s^2+4}}
+                        </mrow>
+                        <mrow>
+                            \amp \qquad
+                            +\dfrac{4}{17}
+                            \lrpar{\dfrac{2}{s^2+4}}
+                        </mrow>
+                        <mrow>
+                            \amp \qquad
+                            -\dfrac{16}{17}
+                            \lrpar{\dfrac{1}{s-1/2}}.
+                        </mrow>
+                    </md>
+                    Taking the inverse Laplace transform
+                    gives
+                    <md>
+                        y(t)=
+                        -\dfrac{1}{17}\cos(2t)
+                        +
+                        \dfrac{4}{17}\sin(2t)
+                        -
+                        \dfrac{16}{17}e^{t/2}.
+                    </md>
+                </p>
+                <p>
+                    Notice that the solution contains
+                    both an oscillatory component and
+                    an exponentially growing component.
+                    The oscillatory component is associated
+                    with the forcing function, while the
+                    exponential component is associated
+                    with the homogeneous differential
+                    equation.
+                </p>
+                <p>
+                    Although the forcing function remains
+                    bounded, the solution itself does
+                    not remain bounded.
+                </p>
+            </statement>
+        </example>
+
+        <p>
+            Having investigated several examples, we now
+            consider the general structure of the
+            transformed equation associated with a
+            first-order, linear initial value problem.
+        </p>
+
+        <theorem xml:id="thm-laplace-transform-first-order-ivp">
+            <title>Transforming a First-Order Initial Value Problem</title>
+
+            <statement>
+                <p>
+                    Consider the initial value problem
+                    <md>
+                        ay'(t)+by(t)=f(t),
+                        \qquad y(0)=y_0,
+                    </md>
+                    where <m>a</m> and <m>b</m> are
+                    constants and <m>a\neq 0</m>.
+                </p>
+                <p>
+                    Suppose that the forcing function
+                    <m>f(t)</m> is continuous and of
+                    exponential order.
+                    If
+                    <md>
+                        F(s)=\mathcal{L}\lrbrace{f(t)}
+                    </md>
+                    and
+                    <md>
+                        Y(s)=\mathcal{L}\lrbrace{y(t)},
+                    </md>
+                    then the transformed solution is
+                    given by
+                    <md>
+                        Y(s)=\dfrac{F(s)+ay_0}{as+b}.
+                    </md>
+                </p>
+            </statement>
+
+            <proof>
+                <p>
+                    Taking the Laplace transform of both
+                    sides of the differential equation
+                    gives
+                    <md>
+                        a\mathcal{L}\lrbrace{y'}
+                        +
+                        b\mathcal{L}\lrbrace{y}
+                        =
+                        F(s).
+                    </md>
+                    Using the derivative property gives
+                    <md>
+                        a(sY(s)-y_0)+bY(s)=F(s).
+                    </md>
+                    Collecting the terms involving
+                    <m>Y(s)</m> gives
+                    <md>
+                        (as+b)Y(s)=F(s)+ay_0.
+                    </md>
+                    Consequently,
+                    <md>
+                        Y(s)=\dfrac{F(s)+ay_0}{as+b}.
+                    </md>
+                </p>
+            </proof>
+        </theorem>
+
+        <figure xml:id="fig-fo3-transform-process">
+            <caption>
+                Solving a first-order initial value problem
+                by changing its mathematical representation.
+            </caption>
+            <image width="95%">
+                <xi:include href="img/fo3-transform-process.xml"/>
+            </image>
+        </figure>
+
+        <remark>
+            <p>
+                The preceding theorem provides a general
+                relationship between a first-order initial
+                value problem and its transformed solution.
+            </p>
+            <p>
+                As illustrated in
+                <xref ref="fig-fo3-transform-process"/>,
+                solving a differential equation using the
+                Laplace transform involves moving between
+                two mathematical representations.
+            </p>
+            <p>
+                In the time domain, the unknown function
+                satisfies a differential equation.
+                In the transform domain, the transformed
+                function satisfies an algebraic equation.
+            </p>
+            <p>
+                After determining the transformed function
+                using algebra, we recover the solution
+                to the original differential equation
+                using the inverse Laplace transform.
+            </p>
+        </remark>
 
         <assemblage>
             <title>Solving First-Order ODEs with the Laplace Transform</title>
+
             <p>
-                To solve a differential equation of the form <m>ay'(t) + by(t) = f(t)</m>,
+                To solve an initial value problem of the form
+                <md>
+                    ay'(t)+by(t)=f(t),
+                    \qquad y(0)=y_0,
+                </md>
+                where <m>a</m> and <m>b</m> are constants
+                and <m>a\neq 0</m>:
                 <ol>
                     <li>
                         <p>
-                            Compute the transform of the left hand side
+                            Take the Laplace transform of
+                            both sides of the differential
+                            equation.
                         </p>
                     </li>
                     <li>
                         <p>
-                            Find the transform of the right hand side
+                            Use the linearity and derivative
+                            properties to express the
+                            transformed equation in terms
+                            of <m>Y(s)</m>.
                         </p>
                     </li>
                     <li>
                         <p>
-                            Solve for <m>F(s)</m>
+                            Incorporate the initial value
+                            using
+                            <md>
+                                \mathcal{L}\lrbrace{y'}
+                                =
+                                sY(s)-y_0.
+                            </md>
                         </p>
                     </li>
                     <li>
                         <p>
-                            Use algebra to rewrite the right hand side so that you can apply the inverse transform from <xref ref="table-laplace-transforms-first"/>.
+                            Solve the resulting algebraic
+                            equation for <m>Y(s)</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Use algebra to rewrite
+                            <m>Y(s)</m> as a linear
+                            combination of recognizable
+                            Laplace transforms.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Take the inverse Laplace
+                            transform to determine
+                            <m>y(t)</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Verify that the resulting
+                            function satisfies both the
+                            differential equation and
+                            the initial condition.
                         </p>
                     </li>
                 </ol>
             </p>
         </assemblage>
 
+        <remark>
+            <p>
+                The general transformed solution
+                <md>
+                    Y(s)=\dfrac{F(s)+ay_0}{as+b}
+                </md>
+                can be rewritten as
+                <md>
+                    Y(s)=
+                    \dfrac{ay_0}{as+b}
+                    +
+                    \dfrac{F(s)}{as+b}.
+                </md>
+            </p>
+            <p>
+                Notice that the first term depends on the
+                initial condition but not on the forcing
+                function.
+                The second term depends on the forcing
+                function but not on the initial condition.
+            </p>
+            <p>
+                Taking the inverse Laplace transform and
+                using linearity gives
+                <md>
+                    y(t)=
+                    y_0e^{-(b/a)t}
+                    +
+                    \inv{\mathcal{L}}\lrbrace{
+                        \dfrac{F(s)}{as+b}
+                    }.
+                </md>
+            </p>
+            <p>
+                Thus, the solution can be understood as
+                the sum of two contributions:
+                <ul>
+                    <li>
+                        <p>
+                            A contribution associated with
+                            the initial condition in the
+                            absence of forcing.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            A contribution associated with
+                            the forcing function when the
+                            initial value is zero.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+            <p>
+                These contributions are sometimes referred
+                to as the <term>zero-input response</term>
+                and the <term>zero-state response</term>,
+                respectively.
+            </p>
+        </remark>
+
         <example>
+            <title>Initial Conditions and Forcing Contributions</title>
+
             <statement>
                 <p>
-                    Suppose we wish to solve the initial value problem
+                    Consider the family of initial value
+                    problems
                     <md>
-                        2y' - y = \cos(2x),\quad y(0) = -1
+                        y'+2y=k,
+                        \qquad y(0)=y_0,
                     </md>
-                    using the Laplace transform.
+                    where <m>k</m> is a constant.
                 </p>
                 <p>
-                    Begin by taking the transform of both sides. 
+                    Taking the Laplace transform gives
                     <md>
-                        <mrow>\mathcal{L}\lrbrace{2y' - y} \amp = 2\mathcal{L}\lrbrace{y'} - \mathcal{L}\lrbrace{y} </mrow>
-                        <mrow> \amp = 2(sY(s) - y(0)) - Y(s) </mrow>
-                        <mrow> \amp = 2sY(s) + 2 - Y(s) </mrow>
-                        <mrow> \amp = (2s-1)Y(s) + 2</mrow>
+                        (s+2)Y(s)=y_0+\dfrac{k}{s}.
+                    </md>
+                    Consequently,
+                    <md>
+                        Y(s)=
+                        \dfrac{y_0}{s+2}
+                        +
+                        \dfrac{k}{s(s+2)}.
+                    </md>
+                    Using partial fraction decomposition,
+                    we obtain
+                    <md>
+                        Y(s)=
+                        \dfrac{y_0}{s+2}
+                        +
+                        \dfrac{k}{2}
+                        \lrpar{
+                            \dfrac{1}{s}
+                            -
+                            \dfrac{1}{s+2}
+                        }.
+                    </md>
+                    Taking the inverse Laplace transform
+                    gives
+                    <md>
+                        y(t)=
+                        y_0e^{-2t}
+                        +
+                        \dfrac{k}{2}(1-e^{-2t}).
+                    </md>
+                </p>
+                <p>
+                    We can identify two distinct
+                    contributions to the solution:
+                    <md>
+                        y_I(t)=y_0e^{-2t}
                     </md>
                     and
                     <md>
-                        \mathcal{L}\lrbrace{\cos(2x)} = \dfrac{s}{s^2 + 4}
+                        y_F(t)=\dfrac{k}{2}(1-e^{-2t}).
                     </md>
-                    So all together, the transformed equation is
+                    The complete solution is given by
                     <md>
-                        (2s-1)Y(s) + 2 = \dfrac{s}{s^2 + 4}
+                        y(t)=y_I(t)+y_F(t).
+                    </md>
+                </p>
+
+                <figure xml:id="fig-fo3-solution-contributions">
+                    <caption>
+                        Investigating the contributions of
+                        the initial condition and the forcing
+                        function to the complete solution.
+                    </caption>
+                    <interactive label="fo3-solution-contributions"
+                        platform="doenetml"
+                        width="90%" aspect="4:3">
+                        <slate surface="doenetml">
+                            <xi:include
+                                href="img/fo3-solution-contributions.doenetml"
+                                parse="text"/>
+                        </slate>
+                    </interactive>
+                </figure>
+
+                <p>
+                    In <xref ref="fig-fo3-solution-contributions"/>,
+                    vary the initial value <m>y_0</m>
+                    while keeping the forcing constant
+                    <m>k</m> fixed.
+                </p>
+                <p>
+                    Notice that changing the initial
+                    value changes the initial-condition
+                    contribution but does not change
+                    the forcing contribution.
+                </p>
+                <p>
+                    Now vary the forcing constant while
+                    keeping the initial value fixed.
+                    Notice that changing the forcing
+                    constant changes the forcing
+                    contribution but does not change
+                    the initial-condition contribution.
+                </p>
+                <p>
+                    Further, notice that
+                    <md>
+                        y_I(0)=y_0
+                        \qquad\text{and}\qquad
+                        y_F(0)=0.
+                    </md>
+                    Consequently,
+                    <md>
+                        y(0)=y_I(0)+y_F(0)=y_0.
                     </md>
                 </p>
                 <p>
-                    Rearranging to solve for <m>Y(s)</m>, we have
-                    <md>
-                        Y(s) = \dfrac{s}{(s^2+4)(2s-1)} - \dfrac{2}{2s-1}
-                    </md>
-                    The first term requires partial fraction decomposition. Write it as
-                    <md>
-                        \dfrac{s}{(s^2+4)(2s-1)} = \dfrac{As+B}{s^2+4} + \dfrac{C}{2s-1}
-                    </md>
-                    Now, 
-                    <md>
-                        s = (As+B)(2s-1) + C(s^2+4)
-                    </md>
-                    from which we get the system
-                    <md>
-                        \begin{cases}
-                            2A + C \amp = 0 \\
-                            2B - A \amp = 1 \\
-                            4C - B \amp = 0
-                        \end{cases}
-                    </md>
-                    and the solutions of <m>A = -\dfrac{1}{17}</m>, <m>B = \dfrac{8}{17}</m> and <m>C = \dfrac{2}{17}</m>. This gives 
-                    <md>
-                        Y(s) = \dfrac{(-1/17)s + (8/17)}{s^2 + 4} + \dfrac{2/17}{2s-1} - \dfrac{2}{2s-1} = \dfrac{(-1/17)s+(8/17)}{s^2+4} + \dfrac{-32/17}{2s-1}
-                    </md>
-                </p>
-                <p>
-                    To use the inverse transform, we need to write each term on the right hand side in a way which is consistent with <xref ref="table-laplace-transforms-first"/>. First, 
-                    <md>
-                        <mrow> \dfrac{(-1/17)s+(8/17)}{s^2+4} - \dfrac{32/17}{2s-1}\amp = \dfrac{(-1/17)s}{s^2+4} + \dfrac{8/17}{s^2+4} - \dfrac{32/17}{2s-1}</mrow>
-                        <mrow> \amp = -\dfrac{1}{17}\lrpar{\dfrac{s}{s^2+4}} + \dfrac{4}{17}\lrpar{\dfrac{2}{s^2+4}} - \dfrac{16}{17}\lrpar{\dfrac{1}{s-1/2}} </mrow>
-                    </md>
-                    Now applying the inverse transform to each term gives us
-                    <md>
-                        y(x) = -\dfrac{1}{17}\cos(2x) + \dfrac{4}{17}\sin(2x) - \dfrac{16}{17}e^{1/2x}
-                    </md>
-                    
-                </p>
-                <p>
-                    We could have used the integrating factor instead of the Laplace transform; this would be a good place to practice that technique.
+                    Although the forcing function
+                    influences the subsequent behavior
+                    of the solution, the initial value
+                    is determined entirely by the
+                    initial condition.
                 </p>
             </statement>
         </example>
 
+        <remark>
+            <p>
+                We can also use the preceding example
+                to investigate the long-term behavior
+                of the solution.
+            </p>
+            <p>
+                Since
+                <md>
+                    \lim_{t\to\infty}e^{-2t}=0,
+                </md>
+                we have
+                <md>
+                    \lim_{t\to\infty}y_I(t)=0
+                </md>
+                and
+                <md>
+                    \lim_{t\to\infty}y_F(t)=\dfrac{k}{2}.
+                </md>
+                Consequently,
+                <md>
+                    \lim_{t\to\infty}y(t)=\dfrac{k}{2}.
+                </md>
+            </p>
+            <p>
+                For this differential equation, the
+                influence of the initial condition
+                decreases over time, while the forcing
+                function determines the limiting value
+                of the solution.
+            </p>
+            <p>
+                However, this behavior is not exhibited
+                by every linear differential equation.
+                Recall the earlier example
+                <md>
+                    2y'-y=\cos(2t),
+                </md>
+                whose solution contained an exponentially
+                growing component.
+            </p>
+            <p>
+                The distinction between the contributions
+                of initial conditions and forcing functions
+                will become increasingly important in our
+                study of higher-order differential
+                equations.
+            </p>
+        </remark>
+
+        <example>
+            <title>Comparing Solution Techniques</title>
+
+            <statement>
+                <p>
+                    Consider the initial value problem
+                    <md>
+                        y'+2y=6,
+                        \qquad y(0)=1.
+                    </md>
+                    We previously used the Laplace
+                    transform to determine the solution
+                    <md>
+                        y(t)=3-2e^{-2t}.
+                    </md>
+                </p>
+                <p>
+                    However, the differential equation
+                    is also separable.
+                    Rearranging gives
+                    <md>
+                        y'=2(3-y).
+                    </md>
+                    The constant solution <m>y=3</m>
+                    does not satisfy the initial condition.
+                    For solutions avoiding this value,
+                    separation of variables gives
+                    <md>
+                        <mrow>
+                            \dfrac{dy}{3-y}
+                            \amp =2\,dt
+                        </mrow>
+                        <mrow>
+                            -\ln|3-y|
+                            \amp =2t+C_1
+                        </mrow>
+                        <mrow>
+                            y
+                            \amp =3+Ce^{-2t}.
+                        </mrow>
+                    </md>
+                    Applying the initial condition gives
+                    <md>
+                        1=3+C,
+                    </md>
+                    so <m>C=-2</m>.
+                    Consequently,
+                    <md>
+                        y(t)=3-2e^{-2t}.
+                    </md>
+                </p>
+                <p>
+                    Both techniques produce the same
+                    solution, but the mathematical
+                    processes are different.
+                </p>
+                <p>
+                    Separation of variables involves
+                    rearranging the differential equation
+                    and integrating.
+                    The Laplace transform involves
+                    changing the representation of the
+                    differential equation and solving
+                    an algebraic equation.
+                </p>
+                <p>
+                    Further, when using separation of
+                    variables, the initial condition is
+                    typically applied after determining
+                    a family of solutions.
+                    When using the Laplace transform,
+                    the initial condition is incorporated
+                    directly into the transformed
+                    equation.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                Although the Laplace transform is a
+                powerful technique, it is not necessarily
+                the most efficient technique for every
+                differential equation.
+            </p>
+            <p>
+                For a simple separable differential
+                equation, separation of variables may
+                require substantially less computation.
+            </p>
+            <p>
+                Further, although we have developed a
+                technique for solving first-order, linear
+                differential equations having constant
+                coefficients, the same algebraic procedure
+                does not immediately extend to equations
+                having variable coefficients or nonlinear
+                terms.
+            </p>
+            <p>
+                For example, transforming
+                <md>
+                    y'+ty=0
+                </md>
+                requires us to understand how the
+                Laplace transform interacts with
+                multiplication by the independent
+                variable.
+            </p>
+            <p>
+                Similarly, transforming
+                <md>
+                    y'=y^2
+                </md>
+                does not allow us to replace the
+                transform of <m>y^2</m> with the
+                square of <m>Y(s)</m>.
+            </p>
+            <p>
+                Consequently, choosing an appropriate
+                solution technique requires understanding
+                the mathematical structure of the
+                differential equation.
+            </p>
+        </remark>
+
         <exercise>
             <statement>
                 <p>
-                    Show that the solution to the IVP
+                    Show that the solution to the initial
+                    value problem
                     <md>
-                        y' + 6y = e^{-t},\quad y(0) = 6
+                        y'+6y=e^{-t},
+                        \qquad y(0)=6,
                     </md>
                     is given by
                     <md>
-                        y(t) = \dfrac{1}{5}e^{-t} + \dfrac{29}{5}e^{-6t}
+                        y(t)=
+                        \dfrac{1}{5}e^{-t}
+                        +
+                        \dfrac{29}{5}e^{-6t}.
                     </md>
-                    
+                    Use the Laplace transform to determine
+                    the solution.
                 </p>
             </statement>
         </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Use the Laplace transform to solve
+                    each of the following initial value
+                    problems.
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                <m>y'+4y=0</m>,
+                                <m>y(0)=3</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>2y'+6y=0</m>,
+                                <m>y(0)=-2</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>y'+2y=8</m>,
+                                <m>y(0)=1</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>3y'+6y=12</m>,
+                                <m>y(0)=5</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>y'+5y=6e^{-2t}</m>,
+                                <m>y(0)=1</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>y'+2y=3e^{-2t}</m>,
+                                <m>y(0)=4</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>y'+y=2t</m>,
+                                <m>y(0)=0</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>y'+3y=9t^2</m>,
+                                <m>y(0)=2</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>y'+2y=\sin(t)</m>,
+                                <m>y(0)=0</m>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>2y'+4y=5\cos(t)</m>,
+                                <m>y(0)=1</m>
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Suppose that the Laplace transform of
+                    the solution to an initial value
+                    problem is given by
+                    <md>
+                        Y(s)=\dfrac{s+5}{(s+1)(s+3)}.
+                    </md>
+                    Further, suppose that the differential
+                    equation has the form
+                    <md>
+                        y'+3y=f(t).
+                    </md>
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                Determine the function
+                                <m>y(t)</m> using the
+                                inverse Laplace transform.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the initial
+                                value <m>y(0)</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the forcing
+                                function <m>f(t)</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Verify that the resulting
+                                initial value problem has
+                                the given transformed
+                                solution.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Consider the two initial value problems
+                    <md>
+                        y_1'+2y_1=6,
+                        \qquad y_1(0)=1,
+                    </md>
+                    and
+                    <md>
+                        y_2'+2y_2=6,
+                        \qquad y_2(0)=5.
+                    </md>
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                Use the Laplace transform
+                                to determine both solutions.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the function
+                                <m>z(t)=y_2(t)-y_1(t)</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Show that <m>z(t)</m>
+                                satisfies the homogeneous
+                                differential equation
+                                <md>
+                                    z'+2z=0.
+                                </md>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Explain why the forcing
+                                function does not appear
+                                in the differential equation
+                                satisfied by the difference
+                                of the two solutions.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Consider the initial value problem
+                    <md>
+                        y'+3y=k,
+                        \qquad y(0)=y_0.
+                    </md>
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                Determine the transformed
+                                solution in terms of
+                                <m>k</m> and <m>y_0</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the contribution
+                                to the solution associated
+                                with the initial condition.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the contribution
+                                to the solution associated
+                                with the forcing function.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the limiting
+                                value of the solution as
+                                <m>t\to\infty</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the relationship
+                                between <m>k</m> and
+                                <m>y_0</m> for which
+                                the solution is constant.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <assemblage>
+            <title>Understanding the Laplace Transform</title>
+
+            <p>
+                Throughout this section, we have developed
+                the Laplace transform as a technique for
+                changing the mathematical representation
+                of a differential equation.
+            </p>
+            <p>
+                The following ideas are particularly
+                important:
+                <ul>
+                    <li>
+                        <p>
+                            The Laplace transform assigns
+                            to a function of <m>t</m>
+                            a new function of <m>s</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The exponential weighting
+                            factor influences whether
+                            the integral defining the
+                            transform converges.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The Laplace transform and
+                            inverse Laplace transform
+                            preserve linear combinations.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Differentiation in the time
+                            domain corresponds to an
+                            algebraic operation in the
+                            transform domain.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Initial conditions are
+                            incorporated directly into
+                            transformed differential
+                            equations.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Solutions to linear initial
+                            value problems can be
+                            understood in terms of
+                            contributions associated
+                            with initial conditions and
+                            forcing functions.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Algebraic techniques allow
+                            us to recover solution
+                            functions from their
+                            transformed representations.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+        </assemblage>
+
+        <p>
+            We have now developed two distinct techniques
+            for determining solutions to first-order
+            differential equations.
+            Separation of variables allows us to make
+            use of integration, while the Laplace
+            transform allows us to make use of algebra.
+        </p>
+        <p>
+            However, determining an explicit or implicit
+            expression for a solution is not always
+            possible or convenient.
+            Further, in many situations, we may be more
+            interested in the behavior of solutions than
+            in their exact expressions.
+        </p>
+        <p>
+            In the next section, we will investigate how
+            we can use the relationship described by a
+            differential equation to understand the
+            behavior of its solutions without explicitly
+            determining those solutions.
+        </p>
+
     </subsection>
+
 </section>

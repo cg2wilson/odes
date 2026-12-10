@@ -1,0 +1,70 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo4-nonunique-solutions">
+
+    <diagram dimensions="(400,400)" margins="25">
+
+        <definition>
+            f(x,y) = 3*abs(y)^(2/3)
+        </definition>
+
+        <definition>
+            g(x) = x^3
+        </definition>
+
+        <coordinates bbox="(-3,-6.5,3,6.5)">
+
+            <grid/>
+            <axes xlabel="x" ylabel="y"/>
+
+            <slope-field at="slope-field"
+                         function="f"
+                         stroke="black"
+                         spacings="((-2.5,0.5,2.5),(-6,1,6))"
+                         thickness="1"
+                         arrows="no"/>
+
+            <graph at="cubic-solution"
+                   function="g"
+                   stroke="darkblue"
+                   thickness="3"/>
+
+            <line at="constant-solution"
+                  p1="(-3,0)"
+                  p2="(3,0)"
+                  stroke="darkred"
+                  thickness="3"
+                  dash="6 4"/>
+
+            <point at="initial-point"
+                   p="(0,0)"
+                   fill="black"/>
+
+            <label anchor="(2.1,4.5)" color="black">
+                <m>y=x^3</m>
+            </label>
+
+            <label anchor="(2,0.7)" color="black">
+                <m>y=0</m>
+            </label>
+
+        </coordinates>
+
+        <annotations text="Two distinct solutions to the same initial value problem.">
+
+            <annotation ref="slope-field"
+                        text="The differential equation y prime equals three times the two-thirds power of y prescribes nonnegative slopes everywhere."/>
+
+            <annotation ref="cubic-solution"
+                        text="The cubic solution y equals x cubed passes through the origin."/>
+
+            <annotation ref="constant-solution"
+                        text="The constant solution y equals zero also passes through the origin."/>
+
+            <annotation ref="initial-point"
+                        text="Both solutions satisfy the initial condition y of zero equals zero. Uniqueness fails at this point."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

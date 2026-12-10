@@ -2,6 +2,7 @@
 
 <section xml:id="fo4" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>FO4: Slope Fields</title>
+
     <objectives>
         <ul>
             <li>
@@ -11,78 +12,2270 @@
             </li>
         </ul>
     </objectives>
-    
-    <definition xml:id="def-slope-field">
-        <title>Slope Field</title>
-        <idx><h>slope field</h></idx>
-        <statement>
-            <p>
-                For a differential equation of the form <m>y' = f(x,y)</m>, its <term>slope field</term> is the collection of lines of slopes to solution curves at various points in the plane.
-            </p>
-        </statement>
-    </definition>
 
-    <example>
-        <statement>
-            <p>
-                The slope field for the differential equation <m>\dfrac{dy}{dx} = 3x^2-5</m> is given below, along with three solution curves.
-            </p>
-            <figure xml:id="fo6-slopegraph-1">
-                <image width="60%">
-                    <xi:include href="img/fo4-slopegraph-1.xml"/>
-                </image>
-                <caption>The slope field of <m>y' = 3x^2-5</m>, along with three solutions</caption>
-            </figure>
-            <p>
-                This is separable, and we get the family of solutions <m>y = x^3 -5x + C</m>, which aligns well with the images in the graph above. The different curves drawn correspond to different initial values of the function. 
-            </p>
-        </statement>
-    </example>
+    <introduction>
+        <p>
+            In the preceding sections, we developed two
+            techniques for determining solutions to
+            first-order differential equations:
+            separation of variables and the Laplace transform.
+        </p>
+        <p>
+            However, not every differential equation can
+            be solved using these techniques.
+            Further, even when we can determine an
+            expression for a solution, that expression
+            may not provide an immediately recognizable
+            description of the behavior of the solution.
+        </p>
+        <p>
+            Consider, for example, the differential equation
+            <md>
+                y'=x-y^2.
+            </md>
+            This differential equation is neither linear
+            nor separable. Consequently, neither of the
+            solution techniques that we have developed
+            thus far is directly applicable.
+        </p>
+        <p>
+            Nevertheless, the differential equation
+            provides us with information about the
+            behavior of its solutions.
+        </p>
+        <p>
+            Recall from our study of differential calculus
+            that the derivative of a function at a
+            particular input describes the slope of the
+            line tangent to the graph of the function
+            at that input.
+        </p>
+        <p>
+            Consequently, although we may not know an
+            expression for a solution to a differential
+            equation, we may still know something about
+            the slopes of the lines tangent to its graph.
+        </p>
+        <p>
+            In this section, we will investigate how we
+            can use this information to develop a
+            graphical representation of a differential
+            equation and use that representation to
+            analyze the behavior of its solutions.
+        </p>
+    </introduction>
 
-    <example>
-        <statement>
+    <subsection xml:id="sec-slope-fields-construction">
+        <title>Constructing Slope Fields</title>
+
+        <p>
+            Consider a first-order differential equation
+            of the form
+            <md>
+                \dfrac{dy}{dx}=f(x,y).
+            </md>
+            If <m>y(x)</m> is a solution to the
+            differential equation, then
+            <md>
+                y'(x)=f(x,y(x)).
+            </md>
+        </p>
+        <p>
+            Suppose that the graph of a solution passes
+            through a point <m>(a,b)</m>.
+            In other words, suppose that
+            <md>
+                y(a)=b.
+            </md>
+            Then the differential equation requires that
+            <md>
+                y'(a)=f(a,b).
+            </md>
+        </p>
+        <p>
+            Thus, the differential equation determines
+            the slope of the line tangent to any
+            solution curve passing through the point
+            <m>(a,b)</m>.
+        </p>
+        <p>
+            Notice that we can determine this slope
+            without knowing an expression for the
+            solution itself.
+        </p>
+
+        <example>
+            <title>Determining Slopes from a Differential Equation</title>
+
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y'=x-y.
+                    </md>
+                    Suppose that a solution to the
+                    differential equation satisfies
+                    <md>
+                        y(2)=1.
+                    </md>
+                    Then the graph of the solution
+                    passes through the point
+                    <m>(2,1)</m>.
+                </p>
+                <p>
+                    Using the differential equation,
+                    we obtain
+                    <md>
+                        y'(2)=2-1=1.
+                    </md>
+                    Consequently, the slope of the
+                    line tangent to the solution
+                    curve at <m>(2,1)</m> is one.
+                </p>
+                <p>
+                    Similarly, if a solution passes
+                    through the point <m>(1,3)</m>,
+                    then
+                    <md>
+                        y'(1)=1-3=-2.
+                    </md>
+                    Consequently, the slope of the
+                    line tangent to that solution
+                    curve at <m>(1,3)</m> is
+                    negative two.
+                </p>
+                <p>
+                    Finally, if a solution passes
+                    through the point <m>(2,2)</m>,
+                    then
+                    <md>
+                        y'(2)=2-2=0.
+                    </md>
+                    Consequently, the solution curve
+                    has a horizontal tangent line
+                    at that point.
+                </p>
+
+                <figure xml:id="fig-fo4-individual-slopes">
+                    <caption>
+                        The differential equation
+                        <m>y'=x-y</m> determines
+                        the slope associated with
+                        each point in the plane.
+                    </caption>
+                    <image width="65%">
+                        <xi:include href="img/fo4-individual-slopes.xml"/>
+                    </image>
+                </figure>
+
+                <p>
+                    In
+                    <xref ref="fig-fo4-individual-slopes"/>,
+                    a short line segment has been drawn
+                    at each of the three points.
+                    Each line segment has the slope
+                    prescribed by the differential
+                    equation at that point.
+                </p>
+                <p>
+                    These line segments are not
+                    necessarily portions of solution
+                    curves. Rather, they indicate the
+                    directions that solution curves
+                    must follow as they pass through
+                    the corresponding points.
+                </p>
+            </statement>
+        </example>
+
+        <p>
+            We can repeat the process illustrated in
+            the preceding example at many different
+            points in the plane.
+        </p>
+        <p>
+            For the differential equation
+            <md>
+                y'=x-y,
+            </md>
+            some of the resulting slopes are given
+            in the following table.
+        </p>
+
+        <table xml:id="table-fo4-slopes">
+            <title>Slopes Associated with the Differential Equation <m>y'=x-y</m></title>
+
+            <tabular halign="center" top="medium">
+                <row header="yes" bottom="medium">
+                    <cell><m>y\backslash x</m></cell>
+                    <cell><m>-2</m></cell>
+                    <cell><m>-1</m></cell>
+                    <cell><m>0</m></cell>
+                    <cell><m>1</m></cell>
+                    <cell><m>2</m></cell>
+                </row>
+                <row>
+                    <cell><m>2</m></cell>
+                    <cell><m>-4</m></cell>
+                    <cell><m>-3</m></cell>
+                    <cell><m>-2</m></cell>
+                    <cell><m>-1</m></cell>
+                    <cell><m>0</m></cell>
+                </row>
+                <row>
+                    <cell><m>1</m></cell>
+                    <cell><m>-3</m></cell>
+                    <cell><m>-2</m></cell>
+                    <cell><m>-1</m></cell>
+                    <cell><m>0</m></cell>
+                    <cell><m>1</m></cell>
+                </row>
+                <row>
+                    <cell><m>0</m></cell>
+                    <cell><m>-2</m></cell>
+                    <cell><m>-1</m></cell>
+                    <cell><m>0</m></cell>
+                    <cell><m>1</m></cell>
+                    <cell><m>2</m></cell>
+                </row>
+                <row>
+                    <cell><m>-1</m></cell>
+                    <cell><m>-1</m></cell>
+                    <cell><m>0</m></cell>
+                    <cell><m>1</m></cell>
+                    <cell><m>2</m></cell>
+                    <cell><m>3</m></cell>
+                </row>
+                <row bottom="medium">
+                    <cell><m>-2</m></cell>
+                    <cell><m>0</m></cell>
+                    <cell><m>1</m></cell>
+                    <cell><m>2</m></cell>
+                    <cell><m>3</m></cell>
+                    <cell><m>4</m></cell>
+                </row>
+            </tabular>
+        </table>
+
+        <p>
+            Drawing a short line segment having the
+            appropriate slope at each of these points
+            produces a graphical representation of
+            the differential equation.
+        </p>
+
+        <definition xml:id="def-slope-field">
+            <title>Slope Field</title>
+
+            <idx><h>slope field</h></idx>
+            <idx><h>direction field</h></idx>
+
+            <statement>
+                <p>
+                    Consider a first-order differential
+                    equation of the form
+                    <md>
+                        y'=f(x,y).
+                    </md>
+                    A <term>slope field</term>, also
+                    called a <term>direction field</term>,
+                    is a graphical representation of
+                    the differential equation consisting
+                    of short line segments drawn at
+                    various points in the plane.
+                </p>
+                <p>
+                    The line segment drawn at a point
+                    <m>(a,b)</m> has slope
+                    <md>
+                        m=f(a,b),
+                    </md>
+                    provided that <m>f(a,b)</m> is
+                    defined.
+                </p>
+            </statement>
+        </definition>
+
+        <figure xml:id="fig-fo4-basic-slope-field">
+            <caption>
+                A slope field for the differential
+                equation <m>y'=x-y</m>.
+            </caption>
+            <image width="70%">
+                <xi:include href="img/fo4-basic-slope-field.xml"/>
+            </image>
+        </figure>
+
+        <remark>
             <p>
-                Slope fields can be used to analyze the qualitative behavior of solutions to functions. Take for example the differential equation
+                A differential equation of the form
+                <m>y'=f(x,y)</m> can be interpreted
+                as a function assigning a slope to
+                each point in its domain.
+            </p>
+            <p>
+                A slope field provides a graphical
+                representation of this assignment.
+            </p>
+            <p>
+                Notice that the differential equation
+                determines slopes at every point
+                where <m>f</m> is defined, even though
+                we draw line segments at only finitely
+                many points.
+            </p>
+            <p>
+                Consequently, the displayed slope
+                field provides a sample of the
+                information contained in the
+                differential equation.
+            </p>
+        </remark>
+
+        <assemblage>
+            <title>Constructing a Slope Field</title>
+
+            <p>
+                To construct a slope field for a
+                differential equation of the form
                 <md>
-                    \dfrac{dy}{dt} = t - y^2 
+                    y'=f(x,y),
                 </md>
-                This is neither linear nor separable, so we can't solve it using any known techniques. The slope field can help us determine the long-term behavior of the ODE.
-            </p>
-            <figure xml:id="fo6-slopegraph-2">
-                <image width="60%">
-                    <xi:include href="img/fo4-slopegraph-2.xml"/>
-                </image>
-                <caption>The slope field of <m>y' = t-y^2</m></caption>
-            </figure>
-        </statement>
-    </example>
-
-    <exercise>
-        <statement>
-            <p>
-                Below is the slope field for the differential equation <m>x' + 2tx = x</m>. 
-            </p>
-            <figure xml:id="fo6-slopegraph-3">
-                <image width="60%">
-                    <xi:include href="img/fo4-slopegraph-3.xml"/>
-                </image>
-                <caption>The slope field of <m>x' + 2tx = x</m>.</caption>
-            </figure>
-            <p>
-                <ol marker="a.">
+                we can use the following process.
+                <ol>
                     <li>
                         <p>
-                            Describe the behavior of the solution when <m>x(0) = 5</m>.
+                            Select a collection of
+                            points in the plane.
                         </p>
                     </li>
                     <li>
                         <p>
-                            The equation is separable. Determine the solution and compare the behaviors.
+                            At each point <m>(a,b)</m>,
+                            evaluate <m>f(a,b)</m>
+                            to determine the slope
+                            prescribed by the
+                            differential equation.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Draw a short line segment
+                            centered at each point
+                            having the corresponding
+                            slope.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Examine the resulting
+                            collection of line segments
+                            for patterns.
                         </p>
                     </li>
                 </ol>
             </p>
-        </statement>
-    </exercise>
+        </assemblage>
+
+        <example>
+            <title>Recognizing Patterns in a Slope Field</title>
+
+            <statement>
+                <p>
+                    Consider again the differential
+                    equation
+                    <md>
+                        y'=x-y.
+                    </md>
+                    Notice that the slope prescribed
+                    at a point depends on the
+                    difference between its horizontal
+                    and vertical coordinates.
+                </p>
+                <p>
+                    For example, the points
+                    <md>
+                        (-1,-1),\quad
+                        (0,0),\quad
+                        (1,1),\quad
+                        (2,2)
+                    </md>
+                    all satisfy <m>x-y=0</m>.
+                    Consequently, the line segments
+                    associated with these points
+                    are horizontal.
+                </p>
+                <p>
+                    Similarly, the points
+                    <md>
+                        (0,-1),\quad
+                        (1,0),\quad
+                        (2,1)
+                    </md>
+                    all satisfy <m>x-y=1</m>.
+                    Consequently, the line segments
+                    associated with these points
+                    all have slope one.
+                </p>
+                <p>
+                    Thus, the differential equation
+                    prescribes the same slope at
+                    every point satisfying
+                    <md>
+                        x-y=c,
+                    </md>
+                    where <m>c</m> is a constant.
+                </p>
+            </statement>
+        </example>
+
+        <definition xml:id="def-isocline">
+            <title>Isocline</title>
+
+            <idx><h>isocline</h></idx>
+
+            <statement>
+                <p>
+                    Consider a differential equation
+                    of the form
+                    <md>
+                        y'=f(x,y).
+                    </md>
+                    An <term>isocline</term> is a
+                    curve along which the differential
+                    equation prescribes a constant
+                    slope.
+                </p>
+                <p>
+                    More specifically, an isocline
+                    associated with the slope <m>c</m>
+                    is a curve satisfying
+                    <md>
+                        f(x,y)=c.
+                    </md>
+                </p>
+            </statement>
+        </definition>
+
+        <remark>
+            <p>
+                For the differential equation
+                <md>
+                    y'=x-y,
+                </md>
+                the isoclines are given by
+                <md>
+                    y=x-c.
+                </md>
+                These are parallel lines.
+            </p>
+            <p>
+                Notice that an isocline is not
+                necessarily a solution curve.
+                The isocline describes a collection
+                of points at which the differential
+                equation prescribes the same slope.
+                Its own slope need not agree with
+                the prescribed slope.
+            </p>
+        </remark>
+
+        <exercise>
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y'=x+y.
+                    </md>
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                Determine the slope
+                                prescribed at each
+                                of the points
+                                <m>(0,0)</m>,
+                                <m>(1,2)</m>,
+                                <m>(-2,1)</m>,
+                                and <m>(2,-2)</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the isocline
+                                associated with slope
+                                zero.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the isocline
+                                associated with slope
+                                two.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Construct a slope
+                                field using a collection
+                                of points of your choice.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+    </subsection>
+
+    <subsection xml:id="sec-slope-fields-solution-curves">
+        <title>Solution Curves and Initial Conditions</title>
+
+        <p>
+            A slope field represents a differential
+            equation rather than an individual
+            solution to that differential equation.
+        </p>
+        <p>
+            However, because the differential equation
+            describes the derivative of a solution,
+            the slope field provides information
+            about the shape of its graph.
+        </p>
+
+        <definition xml:id="def-solution-curve">
+            <title>Solution Curve</title>
+
+            <idx><h>solution curve</h></idx>
+
+            <statement>
+                <p>
+                    If <m>y(x)</m> is a solution to
+                    a differential equation on an
+                    interval <m>I</m>, then the graph
+                    of <m>y(x)</m> over that interval
+                    is called a <term>solution curve</term>.
+                </p>
+            </statement>
+        </definition>
+
+        <p>
+            If <m>y(x)</m> is a solution to the
+            differential equation
+            <md>
+                y'=f(x,y),
+            </md>
+            then at every point on its graph,
+            the slope of the tangent line agrees
+            with the slope prescribed by the
+            differential equation.
+        </p>
+        <p>
+            Informally, we can think of a solution
+            curve as a curve that follows the
+            directions indicated by the slope field.
+        </p>
+
+        <example>
+            <title>Relating a Slope Field to a Family of Solutions</title>
+
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        \dfrac{dy}{dx}=3x^2-5.
+                    </md>
+                    Notice that the expression on the
+                    right-hand side depends only on
+                    the independent variable.
+                </p>
+                <p>
+                    Consequently, every point having
+                    the same horizontal coordinate
+                    is assigned the same slope,
+                    regardless of its vertical
+                    coordinate.
+                </p>
+                <p>
+                    Since the differential equation
+                    is separable, we can determine
+                    its family of solutions:
+                    <md>
+                        <mrow>
+                            dy
+                            \amp =(3x^2-5)\,dx
+                        </mrow>
+                        <mrow>
+                            y
+                            \amp =x^3-5x+C.
+                        </mrow>
+                    </md>
+                </p>
+                <p>
+                    Different values of <m>C</m>
+                    produce different solution curves.
+                    However, all of these solution
+                    curves must follow the directions
+                    prescribed by the same slope field.
+                </p>
+
+                <figure xml:id="fo6-slopegraph-1">
+                    <caption>
+                        The slope field of
+                        <m>y'=3x^2-5</m> together
+                        with three members of its
+                        family of solutions.
+                    </caption>
+                    <image width="75%">
+                        <xi:include href="img/fo4-slopegraph-1.xml"/>
+                    </image>
+                </figure>
+
+                <p>
+                    Notice that the solution curves
+                    in
+                    <xref ref="fo6-slopegraph-1"/>
+                    have the same shape but different
+                    vertical positions.
+                </p>
+                <p>
+                    This occurs because changing
+                    the constant <m>C</m> changes
+                    the value of the function without
+                    changing its derivative.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                Recall from FO1 that an initial
+                condition provides information about
+                a particular solution to a differential
+                equation.
+            </p>
+            <p>
+                Geometrically, an initial condition
+                of the form
+                <md>
+                    y(x_0)=y_0
+                </md>
+                specifies a point
+                <m>(x_0,y_0)</m> through which the
+                corresponding solution curve must pass.
+            </p>
+            <p>
+                The differential equation then
+                prescribes the slopes that the
+                solution curve must exhibit as it
+                passes through points in the plane.
+            </p>
+        </remark>
+
+        <example>
+            <title>Investigating Initial Conditions</title>
+
+            <statement>
+                <p>
+                    Consider the initial value problem
+                    <md>
+                        y'=3x^2-5,
+                        \qquad y(0)=b.
+                    </md>
+                    Using the family of solutions
+                    determined in the preceding
+                    example, we obtain
+                    <md>
+                        y(x)=x^3-5x+C.
+                    </md>
+                    Applying the initial condition
+                    gives
+                    <md>
+                        b=C.
+                    </md>
+                    Consequently, the solution is
+                    <md>
+                        y(x)=x^3-5x+b.
+                    </md>
+                </p>
+
+                <figure xml:id="fig-fo4-initial-conditions">
+                    <caption>
+                        Changing the initial condition
+                        selects a different solution
+                        curve within the same slope field.
+                    </caption>
+                    <interactive label="fo4-initial-conditions"
+                        platform="doenetml"
+                        width="90%" aspect="4:3">
+                        <slate surface="doenetml">
+                            <xi:include
+                                href="img/fo4-initial-conditions.doenetml"
+                                parse="text"/>
+                        </slate>
+                    </interactive>
+                </figure>
+
+                <p>
+                    In
+                    <xref ref="fig-fo4-initial-conditions"/>,
+                    vary the initial value <m>b</m>.
+                </p>
+                <p>
+                    Notice that changing the initial
+                    condition changes the solution
+                    curve but does not change the
+                    slope field.
+                </p>
+                <p>
+                    Further, notice that the locations
+                    of the horizontal tangencies do
+                    not change as the initial value
+                    changes.
+                </p>
+                <p>
+                    This occurs because the derivative
+                    of every member of the family
+                    is given by
+                    <md>
+                        y'=3x^2-5.
+                    </md>
+                    Consequently, every member of
+                    the family has horizontal
+                    tangencies when
+                    <md>
+                        x=\pm\sqrt{\dfrac{5}{3}}.
+                    </md>
+                </p>
+            </statement>
+        </example>
+
+        <p>
+            Although the preceding differential equation
+            produces solution curves that are vertical
+            translations of one another, this is not
+            a property of every differential equation.
+        </p>
+
+        <example>
+            <title>When Slopes Depend on the Dependent Variable</title>
+
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y'=y.
+                    </md>
+                    Unlike the preceding example,
+                    the slope prescribed by this
+                    differential equation depends
+                    only on the dependent variable.
+                </p>
+                <p>
+                    Consequently, points having the
+                    same vertical coordinate are
+                    assigned the same slope.
+                </p>
+                <p>
+                    Recall from FO2 that the family
+                    of solutions is given by
+                    <md>
+                        y(x)=Ce^x.
+                    </md>
+                </p>
+
+                <figure xml:id="fig-fo4-exponential-solutions">
+                    <caption>
+                        The slope field of <m>y'=y</m>
+                        and several solution curves.
+                    </caption>
+                    <image width="70%">
+                        <xi:include href="img/fo4-exponential-solutions.xml"/>
+                    </image>
+                </figure>
+
+                <p>
+                    Notice that changing the constant
+                    <m>C</m> does not simply translate
+                    the solution curve vertically.
+                </p>
+                <p>
+                    Instead, changing <m>C</m> changes
+                    the vertical scale of the curve
+                    and may change whether the
+                    solution is increasing,
+                    decreasing, or constant.
+                </p>
+                <p>
+                    These differences are reflected
+                    in the slope field.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                The preceding examples illustrate
+                three possible structures for a
+                first-order differential equation:
+                <ul>
+                    <li>
+                        <p>
+                            If
+                            <m>y'=f(x)</m>,
+                            then the slopes depend
+                            only on the independent
+                            variable. The slope
+                            field exhibits a pattern
+                            of identical slopes
+                            along vertical lines.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            If
+                            <m>y'=f(y)</m>,
+                            then the slopes depend
+                            only on the dependent
+                            variable. The slope
+                            field exhibits a pattern
+                            of identical slopes
+                            along horizontal lines.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            If
+                            <m>y'=f(x,y)</m>,
+                            then the slopes may
+                            depend on both the
+                            independent and dependent
+                            variables.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+            <p>
+                Differential equations whose
+                right-hand sides depend only on
+                the dependent variable will be
+                of particular interest in FO5.
+            </p>
+        </remark>
+
+        <theorem xml:id="thm-fo4-existence-uniqueness">
+            <title>Local Existence and Uniqueness</title>
+
+            <statement>
+                <p>
+                    Consider the initial value problem
+                    <md>
+                        y'=f(x,y),
+                        \qquad y(x_0)=y_0.
+                    </md>
+                    Suppose that <m>f</m> and
+                    <m>\dfrac{\partial f}{\partial y}</m>
+                    are continuous on an open
+                    rectangle containing the point
+                    <m>(x_0,y_0)</m>.
+                </p>
+                <p>
+                    Then there exists a unique
+                    solution to the initial value
+                    problem on some open interval
+                    containing <m>x_0</m>.
+                </p>
+            </statement>
+        </theorem>
+
+        <remark>
+            <p>
+                The preceding theorem provides a
+                mathematical justification for
+                interpreting an initial condition
+                as selecting a particular solution
+                curve.
+            </p>
+            <p>
+                Under the conditions of the theorem,
+                there is exactly one local solution
+                passing through the point specified
+                by the initial condition.
+            </p>
+            <p>
+                Consequently, two distinct solution
+                curves cannot intersect at a point
+                in a region where the conditions
+                of the theorem hold.
+            </p>
+            <p>
+                If two solution curves intersected,
+                then there would be two different
+                solutions satisfying the same
+                initial condition.
+                This would contradict uniqueness.
+            </p>
+            <p>
+                Notice that the theorem guarantees
+                the existence of a solution on
+                some interval containing the
+                initial input.
+                It does not guarantee that the
+                solution exists for every real
+                value of the independent variable.
+            </p>
+        </remark>
+
+        <example>
+            <title>When Uniqueness Is Not Guaranteed</title>
+
+            <statement>
+                <p>
+                    Consider the initial value problem
+                    <md>
+                        y'=3y^{2/3},
+                        \qquad y(0)=0.
+                    </md>
+                    Notice that the function
+                    <md>
+                        y_1(x)=0
+                    </md>
+                    satisfies both the differential
+                    equation and the initial
+                    condition.
+                </p>
+                <p>
+                    However, the function
+                    <md>
+                        y_2(x)=x^3
+                    </md>
+                    also satisfies both conditions,
+                    since
+                    <md>
+                        <mrow>
+                            y_2'(x)
+                            \amp =3x^2
+                        </mrow>
+                        <mrow>
+                            \amp =3(x^3)^{2/3}
+                        </mrow>
+                        <mrow>
+                            \amp =3[y_2(x)]^{2/3}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <figure xml:id="fig-fo4-nonunique-solutions">
+                    <caption>
+                        Two distinct solution curves
+                        passing through the origin
+                        for the differential equation
+                        <m>y'=3y^{2/3}</m>.
+                    </caption>
+                    <image width="70%">
+                        <xi:include href="img/fo4-nonunique-solutions.xml"/>
+                    </image>
+                </figure>
+
+                <p>
+                    Consequently, the initial value
+                    problem has more than one
+                    solution.
+                </p>
+                <p>
+                    This does not contradict
+                    <xref ref="thm-fo4-existence-uniqueness"/>.
+                    Although
+                    <md>
+                        f(x,y)=3y^{2/3}
+                    </md>
+                    is continuous everywhere, the
+                    partial derivative
+                    <md>
+                        \dfrac{\partial f}{\partial y}
+                        =
+                        2y^{-1/3}
+                    </md>
+                    is not defined when <m>y=0</m>.
+                </p>
+                <p>
+                    Consequently, the conditions
+                    of the theorem are not satisfied
+                    at the point <m>(0,0)</m>.
+                </p>
+            </statement>
+        </example>
+
+    </subsection>
+
+    <subsection xml:id="sec-slope-fields-qualitative-analysis">
+        <title>Analyzing the Qualitative Behavior of Solutions</title>
+
+        <p>
+            Thus far, we have used slope fields
+            primarily to investigate the relationship
+            between differential equations and
+            known solution curves.
+        </p>
+        <p>
+            However, one of the principal advantages
+            of a slope field is that it can provide
+            information about solutions whose
+            expressions are unknown.
+        </p>
+        <p>
+            In particular, we can use a slope field
+            to investigate the intervals on which
+            solutions increase or decrease, the
+            locations of possible extrema, and
+            the ways in which solutions behave
+            as the independent variable changes.
+        </p>
+
+        <subsubsection xml:id="sec-fo4-increasing-decreasing">
+            <title>Increasing and Decreasing Behavior</title>
+
+            <p>
+                Recall from differential calculus
+                that the sign of the derivative
+                provides information about whether
+                a function is increasing or decreasing.
+            </p>
+            <p>
+                For a solution to the differential
+                equation
+                <md>
+                    y'=f(x,y),
+                </md>
+                the sign of the derivative is
+                determined by the sign of
+                <m>f(x,y)</m> along the solution
+                curve.
+            </p>
+
+            <assemblage>
+                <title>Interpreting the Sign of the Slope</title>
+
+                <p>
+                    Suppose that <m>y(x)</m> is a
+                    solution to the differential
+                    equation
+                    <md>
+                        y'=f(x,y).
+                    </md>
+                    <ul>
+                        <li>
+                            <p>
+                                On intervals where
+                                <m>f(x,y(x))\gt 0</m>,
+                                the solution is
+                                increasing.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                On intervals where
+                                <m>f(x,y(x))\lt 0</m>,
+                                the solution is
+                                decreasing.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                At points where
+                                <m>f(x,y(x))=0</m>,
+                                the solution curve
+                                has a horizontal
+                                tangent line.
+                            </p>
+                        </li>
+                    </ul>
+                </p>
+            </assemblage>
+
+            <example>
+                <title>Identifying Regions of Increasing and Decreasing Behavior</title>
+
+                <statement>
+                    <p>
+                        Consider the differential
+                        equation
+                        <md>
+                            y'=x-y.
+                        </md>
+                        Notice that
+                        <md>
+                            x-y\gt 0
+                        </md>
+                        precisely when
+                        <md>
+                            y\lt x.
+                        </md>
+                        Consequently, solution
+                        curves are increasing
+                        while they lie below the
+                        line <m>y=x</m>.
+                    </p>
+                    <p>
+                        Similarly, solution curves
+                        are decreasing while they
+                        lie above the line
+                        <m>y=x</m>.
+                    </p>
+                    <p>
+                        At points along the line
+                        <m>y=x</m>, the differential
+                        equation prescribes a
+                        slope of zero.
+                    </p>
+
+                    <figure xml:id="fig-fo4-sign-regions">
+                        <caption>
+                            The line <m>y=x</m>
+                            separates regions of
+                            positive and negative
+                            slopes for the differential
+                            equation <m>y'=x-y</m>.
+                        </caption>
+                        <image width="75%">
+                            <xi:include href="img/fo4-sign-regions.xml"/>
+                        </image>
+                    </figure>
+
+                    <p>
+                        Notice that the behavior
+                        of a solution may change
+                        as the solution moves
+                        from one region to another.
+                    </p>
+                    <p>
+                        A solution that initially
+                        lies above the line
+                        <m>y=x</m> is initially
+                        decreasing.
+                        If the solution later
+                        crosses the line into
+                        the region below it,
+                        the solution begins
+                        increasing.
+                    </p>
+                </statement>
+            </example>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-fo4-horizontal-tangencies">
+            <title>Horizontal Tangencies and Constant Solutions</title>
+
+            <p>
+                Points at which the differential
+                equation prescribes a slope of
+                zero are particularly useful
+                when investigating qualitative
+                behavior.
+            </p>
+
+            <definition xml:id="def-zero-isocline">
+                <title>Zero Isocline</title>
+
+                <idx><h>zero isocline</h></idx>
+
+                <statement>
+                    <p>
+                        For a differential equation
+                        of the form
+                        <md>
+                            y'=f(x,y),
+                        </md>
+                        a <term>zero isocline</term>
+                        is a curve along which
+                        <md>
+                            f(x,y)=0.
+                        </md>
+                    </p>
+                    <p>
+                        Consequently, any solution
+                        curve passing through a
+                        point on a zero isocline
+                        has a horizontal tangent
+                        line at that point.
+                    </p>
+                </statement>
+            </definition>
+
+            <remark>
+                <p>
+                    A zero isocline is not
+                    necessarily a solution curve.
+                </p>
+                <p>
+                    For example, the zero
+                    isocline associated with
+                    the differential equation
+                    <md>
+                        y'=x-y
+                    </md>
+                    is the line <m>y=x</m>.
+                </p>
+                <p>
+                    However, the function
+                    <m>y(x)=x</m> is not a
+                    solution to the differential
+                    equation, since
+                    <md>
+                        y'(x)=1
+                    </md>
+                    while
+                    <md>
+                        x-y(x)=0.
+                    </md>
+                </p>
+                <p>
+                    The zero isocline describes
+                    where solution curves have
+                    horizontal tangencies.
+                    It does not necessarily
+                    describe a curve that
+                    solutions follow.
+                </p>
+            </remark>
+
+            <example>
+                <title>Identifying Constant Solutions</title>
+
+                <statement>
+                    <p>
+                        Consider the differential
+                        equation
+                        <md>
+                            y'=y(2-y).
+                        </md>
+                        The differential equation
+                        prescribes a slope of
+                        zero whenever
+                        <md>
+                            y(2-y)=0.
+                        </md>
+                        Consequently, the zero
+                        isoclines are given by
+                        <md>
+                            y=0
+                            \qquad\text{and}\qquad
+                            y=2.
+                        </md>
+                    </p>
+                    <p>
+                        Unlike the zero isocline
+                        in the preceding example,
+                        both of these curves
+                        are solution curves.
+                    </p>
+                    <p>
+                        Indeed, the constant
+                        functions
+                        <md>
+                            y_1(x)=0
+                            \qquad\text{and}\qquad
+                            y_2(x)=2
+                        </md>
+                        have derivatives equal
+                        to zero and satisfy the
+                        differential equation
+                        for every value of
+                        <m>x</m>.
+                    </p>
+
+                    <figure xml:id="fig-fo4-constant-solutions">
+                        <caption>
+                            The slope field of
+                            <m>y'=y(2-y)</m>
+                            contains two constant
+                            solution curves.
+                        </caption>
+                        <image width="75%">
+                            <xi:include href="img/fo4-constant-solutions.xml"/>
+                        </image>
+                    </figure>
+
+                    <p>
+                        Notice that the constant
+                        solution curves separate
+                        the plane into three
+                        regions.
+                        <ul>
+                            <li>
+                                <p>
+                                    When <m>y\lt 0</m>,
+                                    the differential
+                                    equation prescribes
+                                    negative slopes.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    When
+                                    <m>0\lt y\lt 2</m>,
+                                    the differential
+                                    equation prescribes
+                                    positive slopes.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    When <m>y\gt 2</m>,
+                                    the differential
+                                    equation prescribes
+                                    negative slopes.
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+                    <p>
+                        Consequently, solutions
+                        beginning between zero
+                        and two increase, while
+                        solutions beginning above
+                        two decrease.
+                    </p>
+                    <p>
+                        Further, since the
+                        conditions of
+                        <xref ref="thm-fo4-existence-uniqueness"/>
+                        hold everywhere for
+                        this differential equation,
+                        nonconstant solution
+                        curves cannot cross
+                        either constant solution
+                        curve.
+                    </p>
+                    <p>
+                        Thus, a solution beginning
+                        between zero and two
+                        remains between zero
+                        and two throughout its
+                        interval of existence.
+                    </p>
+                </statement>
+            </example>
+
+            <remark>
+                <p>
+                    Constant solutions can provide
+                    important information about
+                    the behavior of nearby
+                    nonconstant solutions.
+                </p>
+                <p>
+                    In FO5, we will investigate
+                    constant solutions in greater
+                    detail and develop terminology
+                    for describing how nearby
+                    solutions behave.
+                </p>
+            </remark>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-fo4-qualitative-nonlinear">
+            <title>Investigating a Nonlinear Differential Equation</title>
+
+            <example>
+                <title>Analyzing Solutions without Determining Their Expressions</title>
+
+                <statement>
+                    <p>
+                        Consider the differential
+                        equation
+                        <md>
+                            \dfrac{dy}{dt}=t-y^2.
+                        </md>
+                        This differential equation
+                        is neither linear nor
+                        separable.
+                    </p>
+                    <p>
+                        Although we cannot directly
+                        apply the solution techniques
+                        developed in FO2 and FO3,
+                        we can investigate the
+                        behavior of solutions using
+                        the information provided
+                        by the differential equation.
+                    </p>
+                    <p>
+                        First, notice that the
+                        differential equation
+                        prescribes a slope of
+                        zero whenever
+                        <md>
+                            t-y^2=0.
+                        </md>
+                        Consequently, the zero
+                        isocline is given by
+                        <md>
+                            t=y^2.
+                        </md>
+                    </p>
+                    <p>
+                        Equivalently, for
+                        <m>t\geq 0</m>, we can
+                        describe the zero
+                        isocline using the two
+                        branches
+                        <md>
+                            y=\sqrt{t}
+                            \qquad\text{and}\qquad
+                            y=-\sqrt{t}.
+                        </md>
+                    </p>
+                    <p>
+                        Neither branch is itself
+                        a solution to the
+                        differential equation.
+                        Instead, the branches
+                        describe points at which
+                        solution curves have
+                        horizontal tangencies.
+                    </p>
+
+                    <figure xml:id="fo6-slopegraph-2">
+                        <caption>
+                            The slope field of
+                            <m>y'=t-y^2</m>
+                            together with its
+                            zero isocline and
+                            several solution curves.
+                        </caption>
+                        <image width="80%">
+                            <xi:include href="img/fo4-slopegraph-2.xml"/>
+                        </image>
+                    </figure>
+
+                    <p>
+                        For <m>t\lt 0</m>, we
+                        have
+                        <md>
+                            t-y^2\lt 0
+                        </md>
+                        for every real value of
+                        <m>y</m>.
+                        Consequently, all
+                        solutions are decreasing
+                        while <m>t\lt 0</m>.
+                    </p>
+                    <p>
+                        For <m>t\gt 0</m>, the
+                        sign of the derivative
+                        depends on the position
+                        of the solution curve
+                        relative to the zero
+                        isocline.
+                    </p>
+                    <p>
+                        In particular,
+                        <ul>
+                            <li>
+                                <p>
+                                    If
+                                    <m>-\sqrt{t}\lt y\lt\sqrt{t}</m>,
+                                    then <m>y'\gt 0</m>.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    If
+                                    <m>y\gt\sqrt{t}</m>,
+                                    then <m>y'\lt 0</m>.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    If
+                                    <m>y\lt-\sqrt{t}</m>,
+                                    then <m>y'\lt 0</m>.
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+                    <p>
+                        Consequently, we can
+                        identify regions of
+                        increasing and decreasing
+                        behavior without determining
+                        an expression for any
+                        individual solution.
+                    </p>
+                    <p>
+                        Further, we can use the
+                        slope field to approximate
+                        the shapes of solution
+                        curves corresponding to
+                        different initial
+                        conditions.
+                    </p>
+                </statement>
+            </example>
+
+            <remark>
+                <p>
+                    A slope field can suggest
+                    information about the
+                    long-term behavior of a
+                    solution.
+                </p>
+                <p>
+                    However, a displayed slope
+                    field represents only a
+                    finite portion of the
+                    plane.
+                    Consequently, we should
+                    distinguish between behavior
+                    suggested by a graphical
+                    representation and behavior
+                    established through a
+                    mathematical argument.
+                </p>
+                <p>
+                    For example, a solution
+                    curve that appears to
+                    approach another curve
+                    within the displayed
+                    region need not continue
+                    doing so indefinitely.
+                </p>
+                <p>
+                    Similarly, a solution
+                    curve leaving the displayed
+                    region does not, by itself,
+                    establish that the solution
+                    becomes unbounded.
+                </p>
+            </remark>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-fo4-concavity">
+            <title>Concavity of Solution Curves</title>
+
+            <p>
+                Recall from differential calculus
+                that the second derivative of
+                a function provides information
+                about the concavity of its graph.
+            </p>
+            <p>
+                Although a first-order differential
+                equation describes the first
+                derivative of a solution, we
+                may also be able to use it to
+                determine information about the
+                second derivative.
+            </p>
+            <p>
+                Suppose that
+                <md>
+                    y'=f(x,y).
+                </md>
+                Along a solution curve, the
+                dependent variable <m>y</m>
+                is itself a function of <m>x</m>.
+                Consequently,
+                <md>
+                    y'=f(x,y(x)).
+                </md>
+                Assuming that the relevant
+                partial derivatives exist and
+                are continuous, differentiating
+                with respect to <m>x</m>
+                gives
+                <md>
+                    <mrow>
+                        y''
+                        \amp =
+                        \dfrac{\partial f}{\partial x}
+                        +
+                        \dfrac{\partial f}{\partial y}
+                        \dfrac{dy}{dx}
+                    </mrow>
+                    <mrow>
+                        \amp =
+                        \dfrac{\partial f}{\partial x}
+                        +
+                        \dfrac{\partial f}{\partial y}
+                        f(x,y).
+                    </mrow>
+                </md>
+            </p>
+            <p>
+                Thus, the differential equation
+                can provide information about
+                the concavity of solution curves
+                without requiring an explicit
+                expression for the solutions.
+            </p>
+
+            <example>
+                <statement>
+                    <p>
+                        Consider the differential
+                        equation
+                        <md>
+                            y'=x-y.
+                        </md>
+                        Differentiating both
+                        sides with respect to
+                        <m>x</m> gives
+                        <md>
+                            y''=1-y'.
+                        </md>
+                        Substituting the original
+                        differential equation
+                        into this expression
+                        gives
+                        <md>
+                            <mrow>
+                                y''
+                                \amp =1-(x-y)
+                            </mrow>
+                            <mrow>
+                                \amp =1-x+y.
+                            </mrow>
+                        </md>
+                    </p>
+                    <p>
+                        Consequently, solution
+                        curves are concave up
+                        in regions where
+                        <md>
+                            y\gt x-1,
+                        </md>
+                        and concave down in
+                        regions where
+                        <md>
+                            y\lt x-1.
+                        </md>
+                    </p>
+                    <p>
+                        Notice that the curve
+                        separating regions of
+                        different concavities
+                        is not the same as
+                        the curve separating
+                        regions of increasing
+                        and decreasing behavior.
+                    </p>
+                </statement>
+            </example>
+
+            <remark>
+                <p>
+                    When examining a slope field,
+                    we should distinguish between
+                    the sign of the slopes and
+                    how the slopes change along
+                    a solution curve.
+                </p>
+                <p>
+                    The sign of the slopes
+                    provides information about
+                    increasing and decreasing
+                    behavior.
+                </p>
+                <p>
+                    Changes in the slopes along
+                    a solution curve provide
+                    information about concavity.
+                </p>
+            </remark>
+
+        </subsubsection>
+
+    </subsection>
+
+    <subsection xml:id="sec-fo4-comparing-representations">
+        <title>Comparing Graphical and Algebraic Representations</title>
+
+        <p>
+            When a differential equation can be
+            solved using one of our previously
+            developed techniques, we can compare
+            the information obtained from a slope
+            field with the information obtained
+            from an explicit solution.
+        </p>
+
+        <example>
+            <title>Predicting and Verifying the Behavior of a Solution</title>
+
+            <statement>
+                <p>
+                    Consider the initial value
+                    problem
+                    <md>
+                        x'+2tx=x,
+                        \qquad x(0)=5.
+                    </md>
+                    Rearranging the differential
+                    equation gives
+                    <md>
+                        x'=(1-2t)x.
+                    </md>
+                </p>
+
+                <figure xml:id="fo6-slopegraph-3">
+                    <caption>
+                        The slope field associated
+                        with the differential
+                        equation <m>x'+2tx=x</m>.
+                    </caption>
+                    <image width="75%">
+                        <xi:include href="img/fo4-slopegraph-3.xml"/>
+                    </image>
+                </figure>
+
+                <p>
+                    Before determining an expression
+                    for the solution, let us use
+                    the differential equation
+                    and its slope field to
+                    predict its behavior.
+                </p>
+                <p>
+                    Since the initial value is
+                    positive, the solution curve
+                    begins above the horizontal
+                    axis.
+                </p>
+                <p>
+                    Notice that the function
+                    <m>x(t)=0</m> is a constant
+                    solution to the differential
+                    equation.
+                    By uniqueness, the solution
+                    satisfying <m>x(0)=5</m>
+                    cannot cross this constant
+                    solution curve.
+                </p>
+                <p>
+                    Consequently, the solution
+                    remains positive throughout
+                    its interval of existence.
+                </p>
+                <p>
+                    Since <m>x\gt 0</m>, the
+                    sign of the derivative is
+                    determined by the sign of
+                    <m>1-2t</m>.
+                </p>
+                <p>
+                    Thus, we predict that the
+                    solution exhibits the
+                    following behavior:
+                    <ul>
+                        <li>
+                            <p>
+                                The solution is
+                                increasing when
+                                <m>t\lt 1/2</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                The solution curve
+                                has a horizontal
+                                tangent line when
+                                <m>t=1/2</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                The solution is
+                                decreasing when
+                                <m>t\gt 1/2</m>.
+                            </p>
+                        </li>
+                    </ul>
+                </p>
+                <p>
+                    Consequently, the solution
+                    should attain a maximum
+                    value when <m>t=1/2</m>.
+                </p>
+                <p>
+                    We can verify these
+                    predictions by solving
+                    the differential equation
+                    using separation of
+                    variables.
+                </p>
+                <p>
+                    Since the solution is
+                    positive, separating
+                    variables gives
+                    <md>
+                        <mrow>
+                            \dfrac{dx}{x}
+                            \amp =(1-2t)\,dt
+                        </mrow>
+                        <mrow>
+                            \ln(x)
+                            \amp =t-t^2+C_1
+                        </mrow>
+                        <mrow>
+                            x(t)
+                            \amp =Ce^{t-t^2}.
+                        </mrow>
+                    </md>
+                    Applying the initial
+                    condition gives
+                    <md>
+                        5=Ce^0=C.
+                    </md>
+                    Consequently, the solution
+                    is
+                    <md>
+                        x(t)=5e^{t-t^2}.
+                    </md>
+                </p>
+                <p>
+                    Differentiating the solution
+                    gives
+                    <md>
+                        x'(t)=5(1-2t)e^{t-t^2}.
+                    </md>
+                    Since the exponential
+                    expression is positive,
+                    the sign of the derivative
+                    is determined by
+                    <m>1-2t</m>, just as we
+                    predicted.
+                </p>
+                <p>
+                    Further, we can now
+                    determine the exact
+                    maximum value of the
+                    solution:
+                    <md>
+                        x(1/2)=5e^{1/4}.
+                    </md>
+                </p>
+                <p>
+                    Since
+                    <md>
+                        t-t^2\to-\infty
+                    </md>
+                    as <m>t\to\infty</m>,
+                    we also obtain
+                    <md>
+                        \lim_{t\to\infty}x(t)=0.
+                    </md>
+                </p>
+
+                <figure xml:id="fig-fo4-prediction-verification">
+                    <caption>
+                        Investigating how different
+                        initial values influence
+                        solutions to
+                        <m>x'=(1-2t)x</m>.
+                    </caption>
+                    <interactive label="fo4-prediction-verification"
+                        platform="doenetml"
+                        width="90%" aspect="4:3">
+                        <slate surface="doenetml">
+                            <xi:include
+                                href="img/fo4-prediction-verification.doenetml"
+                                parse="text"/>
+                        </slate>
+                    </interactive>
+                </figure>
+
+                <p>
+                    In
+                    <xref ref="fig-fo4-prediction-verification"/>,
+                    vary the initial value.
+                </p>
+                <p>
+                    Investigate how changing
+                    the initial value influences
+                    the increasing and decreasing
+                    behavior of the solution.
+                </p>
+                <p>
+                    In particular, compare
+                    the behavior of solutions
+                    having positive initial
+                    values with the behavior
+                    of solutions having
+                    negative initial values.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                The preceding example illustrates
+                the complementary roles of
+                graphical and algebraic
+                representations.
+            </p>
+            <p>
+                Using the differential equation
+                and its slope field, we were
+                able to predict the increasing
+                and decreasing behavior of
+                the solution and the location
+                of its maximum.
+            </p>
+            <p>
+                Using the explicit expression
+                for the solution, we were
+                able to determine the exact
+                maximum value and establish
+                its limiting behavior.
+            </p>
+            <p>
+                Neither representation is
+                inherently more useful than
+                the other in every situation.
+                Their usefulness depends on
+                the information that we wish
+                to obtain.
+            </p>
+        </remark>
+
+        <exercise>
+            <statement>
+                <p>
+                    Consider the differential
+                    equation
+                    <md>
+                        y'=2x.
+                    </md>
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                Describe the pattern
+                                that you expect to
+                                observe in its
+                                slope field.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine where
+                                solutions are
+                                increasing and
+                                decreasing.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine where
+                                solution curves
+                                have horizontal
+                                tangencies.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the
+                                family of solutions
+                                and verify your
+                                predictions.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Consider the differential
+                    equation
+                    <md>
+                        y'=4-y^2.
+                    </md>
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                Determine all
+                                constant solutions.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Identify regions
+                                of positive and
+                                negative slopes.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Construct a
+                                slope field.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Sketch solution
+                                curves corresponding
+                                to the initial
+                                conditions
+                                <m>y(0)=-3</m>,
+                                <m>y(0)=0</m>,
+                                and <m>y(0)=3</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Describe the
+                                qualitative behavior
+                                of each solution.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Consider the differential
+                    equation
+                    <md>
+                        y'=x^2-y.
+                    </md>
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                Determine the
+                                zero isocline.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Identify regions
+                                of increasing
+                                and decreasing
+                                behavior.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine whether
+                                the zero isocline
+                                is itself a
+                                solution curve.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine an
+                                expression for
+                                <m>y''</m> in
+                                terms of <m>x</m>
+                                and <m>y</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Determine the
+                                regions in which
+                                solution curves
+                                are concave up
+                                or concave down.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Construct examples of
+                    differential equations
+                    whose slope fields exhibit
+                    each of the following
+                    characteristics.
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                Identical slopes
+                                along every
+                                vertical line.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Identical slopes
+                                along every
+                                horizontal line.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Horizontal
+                                tangencies along
+                                the line
+                                <m>y=3</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Horizontal
+                                tangencies along
+                                the parabola
+                                <m>y=x^2</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Exactly two
+                                constant solutions.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <assemblage>
+            <title>Understanding Slope Fields</title>
+
+            <p>
+                A first-order differential
+                equation describes a relationship
+                between a function and its
+                derivative.
+                A slope field provides a
+                graphical representation of
+                that relationship.
+            </p>
+            <p>
+                The following ideas are
+                particularly important:
+                <ul>
+                    <li>
+                        <p>
+                            A differential
+                            equation of the
+                            form <m>y'=f(x,y)</m>
+                            assigns a slope
+                            to each point in
+                            its domain.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            A slope field
+                            represents these
+                            slopes using short
+                            line segments.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Solution curves
+                            follow the directions
+                            prescribed by the
+                            differential equation.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            An initial condition
+                            specifies a point
+                            through which a
+                            solution curve
+                            must pass.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Under appropriate
+                            conditions, distinct
+                            solution curves
+                            cannot intersect.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The signs of the
+                            slopes provide
+                            information about
+                            increasing and
+                            decreasing behavior.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Zero isoclines
+                            identify points
+                            at which solution
+                            curves have horizontal
+                            tangencies.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Constant solutions
+                            can help us understand
+                            the behavior of
+                            nearby solutions.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Qualitative information
+                            about solutions can
+                            often be obtained
+                            without determining
+                            explicit expressions
+                            for those solutions.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+        </assemblage>
+
+        <p>
+            Throughout this section, we have
+            investigated slope fields associated
+            with differential equations whose
+            right-hand sides may depend on both
+            the independent and dependent
+            variables.
+        </p>
+        <p>
+            However, we have observed that
+            differential equations of the form
+            <md>
+                y'=f(y)
+            </md>
+            produce slope fields having a
+            particularly useful structure.
+        </p>
+        <p>
+            Since the slopes depend only on
+            the dependent variable, much of
+            the qualitative information contained
+            in the slope field can be represented
+            using a simpler graphical
+            representation.
+        </p>
+        <p>
+            In the next section, we will
+            investigate these differential
+            equations, identify their constant
+            solutions, and develop a technique
+            for representing their qualitative
+            behavior using a phase line.
+        </p>
+
+    </subsection>
 
 </section>

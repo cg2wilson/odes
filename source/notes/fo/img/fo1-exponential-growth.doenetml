@@ -1,0 +1,76 @@
+<p>
+    Consider the differential equation
+    <m>x'=kx</m> and its family of solutions
+    <m>x(t)=Ce^{kt}</m>.
+</p>
+
+<slider name="c"
+        from="0"
+        to="3"
+        step="0.25"
+        initialValue="2"
+        showValue="true">
+    <label>Initial value C</label>
+</slider>
+
+<slider name="k"
+        from="-0.5"
+        to="0.3"
+        step="0.1"
+        initialValue="0.3"
+        showValue="true">
+    <label>Proportionality constant k</label>
+</slider>
+
+<graph xmin="0"
+       xmax="5"
+       ymin="-1"
+       ymax="15">
+
+    <xLabel>t</xLabel>
+    <yLabel>x</yLabel>
+
+    <function styleNumber="2">
+        e^($k*x)
+    </function>
+
+    <function styleNumber="3">
+        3*e^($k*x)
+    </function>
+
+    <function styleNumber="1">
+        $c*e^($k*x)
+    </function>
+
+    <point fixed="true"
+           styleNumber="1">
+        (0,$c)
+    </point>
+
+</graph>
+
+<p>
+    The reference curves correspond to
+    <m>C=1</m> and <m>C=3</m>.
+</p>
+
+<p>
+    Initial value:
+    <math simplify="full">$c</math>.
+</p>
+
+<p>
+    Initial rate of change:
+    <math simplify="full">$c*$k</math>.
+</p>
+
+<p>
+    Keep k fixed and vary C.
+    What changes about the solution?
+    What remains the same?
+</p>
+
+<p>
+    Keep C fixed and vary k.
+    How does the behavior of the solution change?
+</p>

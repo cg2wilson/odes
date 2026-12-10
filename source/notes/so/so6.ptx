@@ -2,32 +2,43 @@
 
 <section xml:id="so6" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>SO6: Applications of Second-Order Differential Equations</title>
+
     <objectives>
         <ul>
             <li>
                 <p>
-                    I can solve applied problems resulting from second-order differential equations.
+                    I can solve applied problems resulting from second-order
+                    differential equations.
                 </p>
             </li>
         </ul>
     </objectives>
+
     <subsection xml:id="sec-second-order-apps-harmonic">
         <title>Harmonic Motion</title>
-        
+
         <example>
             <statement>
                 <p>
-                    In this example, we will develop the equation for free damped motion in a mass-spring-damper system.
+                    In this example, we will develop the equation for free
+                    damped motion in a mass-spring-damper system.
                 </p>
+
                 <p>
-                    Suppose that we have a mass attached to a spring (with sprint constant <m>k</m>) which moves in a straight line. Further suppose that the mass is connected to some sort of shock absorber, called a damper, which has coefficient <m>c</m>.
+                    Suppose that we have a mass attached to a spring (with
+                    sprint constant <m>k</m>) which moves in a straight line.
+                    Further suppose that the mass is connected to some sort of
+                    shock absorber, called a damper, which has coefficient
+                    <m>c</m>.
                 </p>
+
                 <p>
-                    Newton's second law of motion tells us that 
+                    Newton's second law of motion tells us that
                     <md>
                         F = ma
                     </md>
-                    If we consider a position function <m>y(x)</m>, then we can recast Newton's second law as
+                    If we consider a position function <m>y(x)</m>, then we can
+                    recast Newton's second law as
                     <md>
                         F = my''
                     </md>
@@ -35,11 +46,13 @@
                     <md>
                         F = ky
                     </md>
-                    Since the spring force opposes the direction of motion, we have
+                    Since the spring force opposes the displacement from equilibrium, we
+                    have
                     <md>
                         my'' = -ky
                     </md>
-                    If we further assume that the damping constant is nonzero, and that damping is proportional to velocity, we have that
+                    If we further assume that the damping constant is nonzero,
+                    and that damping is proportional to velocity, we have that
                     <md>
                         my'' = -ky - cy'
                     </md>
@@ -48,60 +61,641 @@
                         my'' + cy' + ky = 0
                     </md>
                 </p>
+
                 <p>
                     The equation <m>my'' + cy' + ky = 0</m> can be rewritten as
                     <md>
                         y'' + 2\lambda y' + \omega^2 y = 0
                     </md>
-                    where <m>\lambda = \dfrac{c}{2m}</m> and <m>\omega = \sqrt{k/m}</m>. 
+                    where <m>\lambda = \dfrac{c}{2m}</m> and
+                    <m>\omega = \sqrt{k/m}</m>.
                 </p>
+
                 <p>
-                    The equation represents <em>free</em> motion because we assume no forcing term; <term>forced harmonic motion</term> occurs when we have a forcing term on the right hand side (generally in terms of cosine).
+                    The equation represents <em>free</em> motion because we
+                    assume no forcing term; <term>forced harmonic motion</term>
+                    occurs when we have a forcing term on the right hand side
+                    (generally in terms of cosine).
                 </p>
             </statement>
         </example>
 
         <definition xml:id="def-over-critical-under-damped">
             <title>Overdamped/Critically Damped/Underdamped Systems</title>
+
             <idx><h>overdamped system</h></idx>
             <idx><h>critically damped system</h></idx>
             <idx><h>underdamped system</h></idx>
             <statement>
                 <p>
-                    Consider a mass-spring-damper system with mass <m>m</m>, damping coefficient <m>c</m>, and spring constant <m>k</m>, modeled by the equation
+                    Consider a mass-spring-damper system with mass <m>m</m>,
+                    damping coefficient <m>c</m>, and spring constant <m>k</m>,
+                    modeled by the equation
                     <md>
                         y'' + 2\lambda y' +\omega^2 y = 0
                     </md>
-                    with <m>\lambda = \dfrac{c}{2m}</m> and <m>\omega = \sqrt{k/m}</m>. 
+                    with <m>\lambda = \dfrac{c}{2m}</m> and
+                    <m>\omega = \sqrt{k/m}</m>.
                 </p>
+
                 <p>
-                    The system is said to be <term>overdamped</term> if <m>\lamba^2 \gt \omega^2</m>, <term>critically damped</term> if <m>\lambda^2 = \omega^2</m>, and <term>underdamped</term> if <m>\lambda^2 \lt \omega^2</m>.
+                    The system is said to be <term>overdamped</term> if
+                    <m>\lambda^2 \gt \omega^2</m>,
+                    <term>critically damped</term> if
+                    <m>\lambda^2 = \omega^2</m>, and <term>underdamped</term> if
+                    <m>\lambda^2 \lt \omega^2</m>.
                 </p>
             </statement>
         </definition>
 
         <remark>
             <p>
-                To be overdamped means that the damping coefficient is large compared to the spring constant, which results 
+                To understand the distinction between overdamped, critically
+                damped, and underdamped systems, consider the characteristic
+                equation associated with the differential equation
+                <m>y'' + 2\lambda y' + \omega^2y = 0</m>:
+                <md>
+                    r^2 + 2\lambda r + \omega^2 = 0.
+                </md>
+                By the quadratic formula, the roots of the characteristic
+                equation are given by
+                <md>
+                    r = -\lambda \pm \sqrt{\lambda^2 - \omega^2}.
+                </md>
+                Notice that our classification of the system depends on the
+                nature of the roots of the characteristic equation.
+            </p>
+
+            <p>
+                Assuming that the damping coefficient is positive, we have the
+                following:
+                <ul>
+                    <li>
+                        <p>
+                            If the system is overdamped, then the characteristic
+                            equation has two distinct negative real roots.
+                            The mass returns to its equilibrium position without
+                            oscillating about that position.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            If the system is critically damped, then the
+                            characteristic equation has a repeated negative real
+                            root.
+                            Critical damping represents the boundary between
+                            oscillatory and nonoscillatory motion.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            If the system is underdamped, then the
+                            characteristic equation has two complex conjugate
+                            roots with negative real parts.
+                            The mass oscillates about its equilibrium position,
+                            but the amplitude of the oscillations decreases as
+                            time increases.
+                        </p>
+                    </li>
+                </ul>
+                In each of these cases, the position of the mass approaches its
+                equilibrium position as <m>t\to\infty</m>.
+                The distinction between the three cases lies in the manner in
+                which the mass approaches that position.
             </p>
         </remark>
+
         <example>
             <statement>
                 <p>
-                    
+                    Suppose that we have a mass-spring-damper system with a mass
+                    of 1 kilogram and a spring constant of 4 newtons per meter.
+                    The mass is initially displaced 1 meter from its equilibrium
+                    position and is released from rest.
+                    Further suppose that there is no external force acting on
+                    the system.
+                </p>
+
+                <p>
+                    We will investigate how changing the damping coefficient
+                    affects the motion of the mass.
+                    Since <m>m = 1</m> and <m>k = 4</m>, our initial value
+                    problem is given by
+                    <md>
+                        <mrow>y'' + cy' + 4y \amp = 0</mrow>
+                        <mrow>y(0) \amp = 1</mrow>
+                        <mrow>y'(0) \amp = 0.</mrow>
+                    </md>
+                    Notice that <m>\lambda = c/2</m> and <m>\omega = 2</m>.
+                    Thus, the classification of the system depends on whether
+                    <m>c^2/4</m> is greater than, equal to, or less than 4.
+                </p>
+
+                <p>
+                    First, suppose that the damping coefficient is given by
+                    <m>c = 2</m>.
+                    Our differential equation is given by
+                    <md>
+                        y'' + 2y' + 4y = 0.
+                    </md>
+                    Since <m>\lambda^2 = 1 \lt 4 = \omega^2</m>, the system is
+                    underdamped.
+                    The characteristic equation is given by
+                    <md>
+                        r^2 + 2r + 4 = 0
+                    </md>
+                    which has roots <m>r = -1 \pm \sqrt{3}i</m>.
+                    As a result, the general solution to the differential
+                    equation is given by
+                    <md>
+                        y(t) = e^{-t}\left(c_1\cos(\sqrt{3}t)
+                + c_2\sin(\sqrt{3}t)\right).
+                    </md>
+                    Applying our initial conditions gives
+                    <md>
+                        <mrow>c_1 \amp = 1</mrow>
+                        <mrow>-c_1 + \sqrt{3}c_2 \amp = 0.</mrow>
+                    </md>
+                    Thus, the position of the mass at time <m>t</m> is given by
+                    <md>
+                        y(t) = e^{-t}\left(\cos(\sqrt{3}t)
+                + \dfrac{1}{\sqrt{3}}\sin(\sqrt{3}t)\right).
+                    </md>
+                    Notice that the solution consists of a periodic function
+                    multiplied by a decreasing exponential function.
+                    As a result, the mass oscillates about its equilibrium
+                    position with decreasing amplitude.
+                </p>
+
+                <p>
+                    Now suppose that the damping coefficient is given by
+                    <m>c = 4</m>.
+                    Our differential equation is given by
+                    <md>
+                        y'' + 4y' + 4y = 0.
+                    </md>
+                    Since <m>\lambda^2 = 4 = \omega^2</m>, the system is
+                    critically damped.
+                    The characteristic equation is given by
+                    <md>
+                        r^2 + 4r + 4 = (r+2)^2 = 0
+                    </md>
+                    which has a repeated root of <m>r = -2</m>.
+                    As a result, the general solution to the differential
+                    equation is given by
+                    <md>
+                        y(t) = c_1e^{-2t} + c_2te^{-2t}.
+                    </md>
+                    Applying our initial conditions gives
+                    <md>
+                        <mrow>c_1 \amp = 1</mrow>
+                        <mrow>-2c_1 + c_2 \amp = 0.</mrow>
+                    </md>
+                    Thus, the position of the mass at time <m>t</m> is given by
+                    <md>
+                        y(t) = (1+2t)e^{-2t}.
+                    </md>
+                    In contrast to the previous case, the mass approaches its
+                    equilibrium position without oscillating about that
+                    position.
+                </p>
+
+                <p>
+                    Finally, suppose that the damping coefficient is given by
+                    <m>c = 5</m>.
+                    Our differential equation is given by
+                    <md>
+                        y'' + 5y' + 4y = 0.
+                    </md>
+                    Since <m>\lambda^2 = 25/4 \gt 4 = \omega^2</m>, the system
+                    is overdamped.
+                    The characteristic equation is given by
+                    <md>
+                        r^2 + 5r + 4 = (r+1)(r+4) = 0
+                    </md>
+                    which has roots <m>r = -1</m> and <m>r = -4</m>.
+                    As a result, the general solution to the differential
+                    equation is given by
+                    <md>
+                        y(t) = c_1e^{-t} + c_2e^{-4t}.
+                    </md>
+                    Applying our initial conditions gives
+                    <md>
+                        <mrow>c_1 + c_2 \amp = 1</mrow>
+                        <mrow>-c_1 - 4c_2 \amp = 0.</mrow>
+                    </md>
+                    Solving the system of equations gives <m>c_1 = 4/3</m> and
+                    <m>c_2 = -1/3</m>.
+                    Thus, the position of the mass at time <m>t</m> is given by
+                    <md>
+                        y(t) = \dfrac{4}{3}e^{-t}
+                - \dfrac{1}{3}e^{-4t}.
+                    </md>
+                    As in the critically damped case, the mass approaches its
+                    equilibrium position without oscillating about that
+                    position.
+                </p>
+
+                <p>
+                    Comparing the three solutions, notice that increasing the
+                    damping coefficient does not necessarily cause the mass to
+                    return to its equilibrium position more quickly.
+                    In this example, the critically damped system approaches its
+                    equilibrium position more quickly than the overdamped
+                    system, despite having a smaller damping coefficient.
                 </p>
             </statement>
         </example>
-        
     </subsection>
 
     <subsection xml:id="sec-second-order-apps-circuits">
         <title>Circuits</title>
-        
-    </subsection>
 
-    <subsection xml:id="sec-second-order-apps-">
-        <title></title>
-        
+        <example>
+            <statement>
+                <p>
+                    In this example, we will develop the differential equation
+                    which models the behavior of an electrical circuit
+                    containing a resistor, an inductor, and a capacitor
+                    connected in series.
+                    Such a circuit is referred to as an
+                    <term>RLC circuit</term>.
+                </p>
+
+                <p>
+                    Let <m>q(t)</m> denote the charge on the capacitor at time
+                    <m>t</m>, measured in coulombs.
+                    The current in the circuit, <m>I(t)</m>, is given by the
+                    rate of change of charge with respect to time, so that
+                    <md>
+                        I(t) = \dfrac{dq}{dt} = q'(t).
+                    </md>
+                    Current is measured in amperes (coulombs per second).
+                </p>
+
+                <p>
+                    Suppose that our circuit consists of the following:
+                    <ul>
+                        <li>
+                            <p>
+                                A resistor with resistance <m>R</m>, measured in
+                                ohms (<m>\Omega</m>).
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                An inductor with inductance <m>L</m>, measured
+                                in henries (H).
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                A capacitor with capacitance <m>C</m>, measured
+                                in farads (F).
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                A voltage source which supplies a voltage
+                                <m>E(t)</m>, measured in volts (V).
+                            </p>
+                        </li>
+                    </ul>
+                    Each of the three components of the circuit contributes a
+                    voltage drop.
+                    By Ohm's law, the voltage drop across the resistor is
+                    proportional to the current in the circuit, so that
+                    <md>
+                        V_R = RI.
+                    </md>
+                    The voltage drop across the inductor is proportional to the
+                    rate of change of current with respect to time, so that
+                    <md>
+                        V_L = L\dfrac{dI}{dt}.
+                    </md>
+                    Finally, the voltage drop across the capacitor is
+                    proportional to the charge on the capacitor, so that
+                    <md>
+                        V_C = \dfrac{q}{C}.
+                    </md>
+                </p>
+
+                <p>
+                    Since the components of our circuit are connected in series,
+                    the same current passes through each of the components.
+                    Kirchhoff's voltage law tells us that the sum of the voltage
+                    drops across the components is equal to the voltage supplied
+                    to the circuit.
+                    That is,
+                    <md>
+                        V_L + V_R + V_C = E(t).
+                    </md>
+                    Substituting our expressions for the voltage drops gives
+                    <md>
+                        L\dfrac{dI}{dt} + RI + \dfrac{q}{C} = E(t).
+                    </md>
+                    Since <m>I = q'</m> and <m>I' = q''</m>, we have
+                    <md>
+                        Lq'' + Rq' + \dfrac{1}{C}q = E(t).
+                    </md>
+                </p>
+            </statement>
+        </example>
+
+        <definition xml:id="def-rlc-circuit">
+            <title>RLC Circuit</title>
+
+            <idx><h>RLC circuit</h></idx>
+            <statement>
+                <p>
+                    Consider a series circuit with inductance <m>L</m>,
+                    resistance <m>R</m>, capacitance <m>C</m>, and applied
+                    voltage <m>E(t)</m>.
+                    The charge on the capacitor is modeled by the second-order
+                    differential equation
+                    <md>
+                        Lq'' + Rq' + \dfrac{1}{C}q = E(t).
+                    </md>
+                    The current in the circuit is given by <m>I(t) = q'(t)</m>.
+                </p>
+
+                <p>
+                    The initial conditions associated with the differential
+                    equation are the initial charge on the capacitor,
+                    <m>q(0)</m>, and the initial current in the circuit,
+                    <m>q'(0) = I(0)</m>.
+                </p>
+            </statement>
+        </definition>
+
+        <remark>
+            <p>
+                Notice the similarity between the differential equation which
+                models an RLC circuit and the differential equation which models
+                a mass-spring-damper system:
+                <md>
+                    <mrow>
+                    Lq'' + Rq' + \dfrac{1}{C}q \amp = E(t)
+                </mrow>
+                    <mrow>
+                    my'' + cy' + ky \amp = F(t).
+                </mrow>
+                </md>
+                The inductance plays a role similar to that of the mass, the
+                resistance plays a role similar to that of the damping
+                coefficient, and the reciprocal of the capacitance plays a role
+                similar to that of the spring constant.
+            </p>
+
+            <p>
+                If we assume that there is no applied voltage, then the equation
+                for the charge on the capacitor can be rewritten as
+                <md>
+                    q'' + 2\lambda q' + \omega^2q = 0
+                </md>
+                where <m>\lambda = \dfrac{R}{2L}</m> and
+                <m>\omega = \dfrac{1}{\sqrt{LC}}</m>.
+                As a result, we can classify the behavior of an RLC circuit in
+                much the same way as we classify the behavior of a
+                mass-spring-damper system
+                (<xref ref="def-over-critical-under-damped"/>).
+            </p>
+
+            <p>
+                In particular, for a circuit with positive resistance,
+                <ul>
+                    <li>
+                        <p>
+                            If <m>R^2 \gt \dfrac{4L}{C}</m>, the circuit is
+                            overdamped.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            If <m>R^2 = \dfrac{4L}{C}</m>, the circuit is
+                            critically damped.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            If <m>R^2 \lt \dfrac{4L}{C}</m>, the circuit is
+                            underdamped.
+                        </p>
+                    </li>
+                </ul>
+                Just as the damper in a mass-spring-damper system dissipates
+                mechanical energy, the resistor in an RLC circuit dissipates
+                electrical energy.
+            </p>
+        </remark>
+
+        <example>
+            <statement>
+                <p>
+                    Suppose that we have a circuit with an inductance of 1
+                    henry, a resistance of 2 ohms, and a capacitance of
+                    <m>\dfrac{1}{5}</m> farads.
+                    The initial charge on the capacitor is 2 coulombs, and the
+                    initial current in the circuit is 0 amperes.
+                    If there is no applied voltage, determine the charge on the
+                    capacitor and the current in the circuit at time <m>t</m>.
+                </p>
+
+                <p>
+                    Since <m>L = 1</m>, <m>R = 2</m>, <m>C = \dfrac{1}{5}</m>,
+                    and <m>E(t) = 0</m>, our initial value problem is given by
+                    <md>
+                        <mrow>q'' + 2q' + 5q \amp = 0</mrow>
+                        <mrow>q(0) \amp = 2</mrow>
+                        <mrow>q'(0) \amp = 0.</mrow>
+                    </md>
+                    The characteristic equation is given by
+                    <md>
+                        r^2 + 2r + 5 = 0
+                    </md>
+                    which has roots <m>r = -1 \pm 2i</m>.
+                    As a result, the general solution to the differential
+                    equation is given by
+                    <md>
+                        q(t) = e^{-t}(c_1\cos(2t) + c_2\sin(2t)).
+                    </md>
+                </p>
+
+                <p>
+                    To determine the values of <m>c_1</m> and <m>c_2</m>, we
+                    need to consider our initial conditions.
+                    Since <m>q(0) = 2</m>, we have that <m>c_1 = 2</m>.
+                    Differentiating our general solution gives
+                    <md>
+                        <mrow>
+                        q'(t) \amp =
+                        -e^{-t}(c_1\cos(2t) + c_2\sin(2t))
+                    </mrow>
+                        <mrow>
+                        \amp \quad
+                        + e^{-t}(-2c_1\sin(2t) + 2c_2\cos(2t)).
+                    </mrow>
+                    </md>
+                    Since <m>q'(0) = 0</m>, we have that
+                    <md>
+                        -c_1 + 2c_2 = 0
+                    </md>
+                    so that <m>c_2 = 1</m>.
+                    Thus, the charge on the capacitor is given by
+                    <md>
+                        q(t) = e^{-t}(2\cos(2t) + \sin(2t))
+                    </md>
+                    and the current in the circuit is given by
+                    <md>
+                        I(t) = q'(t) = -5e^{-t}\sin(2t).
+                    </md>
+                </p>
+
+                <p>
+                    Notice that both the charge on the capacitor and the current
+                    in the circuit oscillate, but the amplitudes of the
+                    oscillations decrease as time increases.
+                    This is an example of an underdamped circuit.
+                    In the absence of an applied voltage, both the charge and
+                    the current approach zero as <m>t\to\infty</m>.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Suppose that we have a circuit with an inductance of 1
+                    henry, a resistance of 3 ohms, and a capacitance of
+                    <m>\dfrac{1}{2}</m> farads.
+                    A constant voltage of 6 volts is applied to the circuit.
+                    If the initial charge on the capacitor and the initial
+                    current in the circuit are both zero, determine the charge
+                    on the capacitor and the current in the circuit at time
+                    <m>t</m>.
+                </p>
+
+                <p>
+                    Our initial value problem is given by
+                    <md>
+                        <mrow>q'' + 3q' + 2q \amp = 6</mrow>
+                        <mrow>q(0) \amp = 0</mrow>
+                        <mrow>q'(0) \amp = 0.</mrow>
+                    </md>
+                    The characteristic equation associated with the homogeneous
+                    equation is given by
+                    <md>
+                        r^2 + 3r + 2 = 0
+                    </md>
+                    which has roots <m>r = -1</m> and <m>r = -2</m>.
+                    Thus, the complementary solution is given by
+                    <md>
+                        q_h = c_1e^{-t} + c_2e^{-2t}.
+                    </md>
+                    Since our forcing term is constant, we will suppose that our
+                    particular solution is given by <m>q_p = A</m>.
+                    Plugging into the differential equation gives
+                    <md>
+                        2A = 6
+                    </md>
+                    so that <m>A = 3</m>.
+                    As a result, the general solution is given by
+                    <md>
+                        q(t) = c_1e^{-t} + c_2e^{-2t} + 3.
+                    </md>
+                </p>
+
+                <p>
+                    Differentiating our general solution gives
+                    <md>
+                        q'(t) = -c_1e^{-t} - 2c_2e^{-2t}.
+                    </md>
+                    From our initial conditions, we have the system
+                    <md>
+                        <mrow>c_1 + c_2 + 3 \amp = 0</mrow>
+                        <mrow>-c_1 - 2c_2 \amp = 0.</mrow>
+                    </md>
+                    Solving the system gives <m>c_1 = -6</m> and <m>c_2 = 3</m>.
+                    Thus, the charge on the capacitor is given by
+                    <md>
+                        q(t) = 3 - 6e^{-t} + 3e^{-2t}
+                    </md>
+                    and the current in the circuit is given by
+                    <md>
+                        I(t) = 6e^{-t} - 6e^{-2t}.
+                    </md>
+                </p>
+
+                <p>
+                    What happens to the charge on the capacitor and the current
+                    in the circuit as <m>t\to\infty</m>?
+                    Notice that
+                    <md>
+                        <mrow>
+                        \lim_{t\to\infty}q(t) \amp = 3
+                    </mrow>
+                        <mrow>
+                        \lim_{t\to\infty}I(t) \amp = 0.
+                    </mrow>
+                    </md>
+                    That is, the charge on the capacitor approaches 3 coulombs,
+                    while the current in the circuit approaches zero, despite
+                    the fact that a constant voltage is being applied to the
+                    circuit.
+                </p>
+
+                <p>
+                    We could have anticipated this behavior by considering the
+                    differential equation itself.
+                    If the charge on the capacitor is constant, then
+                    <m>q' = q'' = 0</m>, so that
+                    <md>
+                        \dfrac{q}{C} = E.
+                    </md>
+                    Thus, the equilibrium charge on the capacitor is given by
+                    <m>q = CE</m>.
+                    In this example, that charge is
+                    <m>q = \dfrac{1}{2}(6) = 3</m> coulombs.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                In the preceding example, the solution can be separated into two
+                components:
+                <md>
+                    q(t) =
+                \underbrace{-6e^{-t} + 3e^{-2t}}_{\text{transient solution}}
+                + \underbrace{3}_{\text{steady-state solution}}.
+                </md>
+                The <term>transient solution</term> is the portion of the
+                solution which approaches zero as <m>t\to\infty</m>.
+                The <term>steady-state solution</term> describes the behavior of
+                the circuit after the effects of the transient solution have
+                become negligible.
+            </p>
+
+            <p>
+                If the applied voltage is periodic rather than constant, the
+                steady-state solution may also be periodic.
+                For example, an applied voltage of the form
+                <m>E(t) = E_0\cos(\alpha t)</m> results in the differential
+                equation
+                <md>
+                    Lq'' + Rq' + \dfrac{1}{C}q = E_0\cos(\alpha t)
+                </md>
+                which can be solved using the techniques developed for
+                nonhomogeneous differential equations in <xref ref="so2"/> or
+                using the Laplace transform in <xref ref="so3"/>.
+            </p>
+        </remark>
     </subsection>
 </section>

@@ -1,0 +1,85 @@
+<p>
+    Consider Newton's law of cooling with
+    an ambient temperature of 20 degrees Celsius.
+</p>
+
+<p>
+    <m>T'=k(20-T)</m>.
+</p>
+
+<slider name="t0"
+        from="0"
+        to="100"
+        step="5"
+        initialValue="90"
+        showValue="true">
+    <label>Initial temperature</label>
+</slider>
+
+<slider name="k"
+        from="0.02"
+        to="0.2"
+        step="0.02"
+        initialValue="0.1"
+        showValue="true">
+    <label>Proportionality constant k</label>
+</slider>
+
+<graph xmin="0"
+       xmax="60"
+       ymin="-5"
+       ymax="105">
+
+    <xLabel>t</xLabel>
+    <yLabel>T</yLabel>
+
+    <function styleNumber="2">
+        20
+    </function>
+
+    <function styleNumber="1">
+        20+($t0-20)*e^(-$k*x)
+    </function>
+
+    <point styleNumber="1"
+           fixed="true">
+        (0,$t0)
+    </point>
+
+</graph>
+
+<p>
+    Ambient temperature: 20 degrees Celsius.
+</p>
+
+<p>
+    Initial temperature:
+    <math>$t0</math>
+    degrees Celsius.
+</p>
+
+<p>
+    Initial rate of temperature change:
+    <math simplify="full">
+        $k*(20-$t0)
+    </math>
+    degrees Celsius per minute.
+</p>
+
+<p>
+    The signed difference between the
+    initial temperature and the ambient
+    temperature is
+    <math simplify="full">$t0-20</math>
+    degrees Celsius.
+</p>
+
+<p>
+    Investigate initial temperatures above,
+    below, and equal to the ambient temperature.
+</p>
+
+<p>
+    What changes when you vary k?
+    What remains the same?
+</p>

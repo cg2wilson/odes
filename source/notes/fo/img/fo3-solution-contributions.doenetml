@@ -1,0 +1,133 @@
+<p>
+    Consider the initial value problem
+    <m>y'+2y=k</m>,
+    <m>y(0)=y_0</m>.
+</p>
+
+<slider name="y0"
+        from="-4"
+        to="6"
+        step="0.5"
+        initialValue="5"
+        showValue="true">
+    <label>Initial value</label>
+</slider>
+
+<slider name="k"
+        from="-8"
+        to="12"
+        step="1"
+        initialValue="4"
+        showValue="true">
+    <label>Forcing constant</label>
+</slider>
+
+<graph xmin="0"
+       xmax="5"
+       ymin="-5"
+       ymax="7">
+
+    <xLabel>t</xLabel>
+    <yLabel>y</yLabel>
+
+    <function styleNumber="2">
+        $y0*e^(-2*x)
+    </function>
+
+    <function styleNumber="3">
+        ($k/2)*(1-e^(-2*x))
+    </function>
+
+    <function styleNumber="1">
+        $y0*e^(-2*x)+($k/2)*(1-e^(-2*x))
+    </function>
+
+    <point fixed="true"
+           styleNumber="1">
+        (0,$y0)
+    </point>
+
+</graph>
+
+<p>
+    The initial-condition contribution is
+    <m>y_I(t)=y_0e^{-2t}</m>.
+</p>
+
+<p>
+    The forcing contribution is
+    <m>y_F(t)=\frac{k}{2}(1-e^{-2t})</m>.
+</p>
+
+<p>
+    The complete solution is
+    <m>y(t)=y_I(t)+y_F(t)</m>.
+</p>
+
+<slider name="a"
+        from="0"
+        to="5"
+        step="0.25"
+        initialValue="1"
+        showValue="true">
+    <label>Time</label>
+</slider>
+
+<p>
+    At the selected time:
+</p>
+
+<p>
+    Initial-condition contribution:
+    <math simplify="full">
+        $y0*e^(-2*$a)
+    </math>.
+</p>
+
+<p>
+    Forcing contribution:
+    <math simplify="full">
+        ($k/2)*(1-e^(-2*$a))
+    </math>.
+</p>
+
+<p>
+    Complete solution:
+    <math simplify="full">
+        $y0*e^(-2*$a)+($k/2)*(1-e^(-2*$a))
+    </math>.
+</p>
+
+<p>
+    Limiting value of the complete solution:
+    <math simplify="full">$k/2</math>.
+</p>
+
+<p>
+    Keep the forcing constant fixed
+    and vary the initial value.
+    Which contribution changes?
+</p>
+
+<p>
+    Keep the initial value fixed
+    and vary the forcing constant.
+    Which contribution changes?
+</p>
+
+<p>
+    What happens when the initial
+    value is zero?
+</p>
+
+<p>
+    What happens when the forcing
+    constant is zero?
+</p>
+
+<p>
+    Can you select a nonzero initial
+    value and a nonzero forcing constant
+    so that the complete solution
+    is constant?
+</p>

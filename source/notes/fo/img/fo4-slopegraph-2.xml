@@ -1,35 +1,102 @@
-<prefigure xmlns="https://prefigure.org" label="slopefield-2">
-    <diagram dimensions ="(300,300)" margins="(60,5,20,25)">
+<prefigure xmlns="https://prefigure.org"
+           label="fo4-slopegraph-2">
+
+    <diagram dimensions="(500,400)" margins="25">
+
         <definition>
-            f(t,y) = t - y^2
+            f(t,y) = t-y^2
         </definition>
-        <coordinates bbox="[-2.5,-5,5,10.5]"> 
-            <!--
-                bbox="[left,bottom,right,top]"
-            -->
-            <grid-axes/>
 
-            <axes decorations="yes"/>
-                <!--
-                    vlabels="(specific outputs for vertical axis)"
-                -->
-            <label anchor="(bbox[2],0)" alignment="e" offset="(8,0)">
-                <m>t</m>
+        <definition>
+            g(t) = sqrt(t)
+        </definition>
+
+        <definition>
+            h(t) = -sqrt(t)
+        </definition>
+
+        <coordinates bbox="(-2,-3.5,5,3.5)">
+
+            <grid/>
+            <axes xlabel="t" ylabel="y"/>
+
+            <slope-field at="slope-field"
+                         function="f"
+                         stroke="black"
+                         spacings="((-2,0.5,5),(-3,0.5,3))"
+                         thickness="1"
+                         arrows="no"/>
+
+            <graph at="upper-zero-isocline"
+                   function="g"
+                   domain="(0,5)"
+                   stroke="darkred"
+                   thickness="3"
+                   dash="6 4"/>
+
+            <graph at="lower-zero-isocline"
+                   function="h"
+                   domain="(0,5)"
+                   stroke="darkred"
+                   thickness="3"
+                   dash="6 4"/>
+
+            <plot-de-solution at="solution-positive"
+                              function="f"
+                              t0="0"
+                              y0="2"
+                              t1="5"
+                              stroke="darkblue"
+                              thickness="3"/>
+
+            <plot-de-solution at="solution-zero"
+                              function="f"
+                              t0="0"
+                              y0="0"
+                              t1="5"
+                              stroke="darkblue"
+                              thickness="3"/>
+
+            <plot-de-solution at="solution-negative"
+                              function="f"
+                              t0="0"
+                              y0="-1.5"
+                              t1="0.6"
+                              stroke="darkblue"
+                              thickness="3"/>
+
+            <label anchor="(3.8,2.8)" color="black">
+                <m>y=\sqrt{t}</m>
             </label>
-            <label anchor="(0,bbox[3])" offset="(0,8)">
-                <m>y(t)</m>
+
+            <label anchor="(3.8,-2.8)" color="black">
+                <m>y=-\sqrt{t}</m>
             </label>
 
-            <definition>
-                gap = 1
-            </definition>
-
-            <slope-field function="f" stroke="black" spacings="((-2.5,gap/2,5),(-5,gap,10))" arrows="yes" thickness="1"/>
-
-            <plot-de-solution function="f" t0="-2.5" y0="3" t1="5" stroke="blue"/>
-            <plot-de-solution function="f" t0="-2" y0="10" t1="5" stroke="red"/>
-            <plot-de-solution function="f" t0="-1.75" y0="50" t1="5" stroke="green"/>
         </coordinates>
+
+        <annotations text="The slope field for the nonlinear differential equation y prime equals t minus y squared.">
+
+            <annotation ref="slope-field"
+                        text="All slopes are negative when t is negative. When t is positive, slopes are positive between the two branches of the zero isocline and negative outside those branches."/>
+
+            <annotation ref="upper-zero-isocline"
+                        text="The upper branch of the zero isocline is y equals the square root of t."/>
+
+            <annotation ref="lower-zero-isocline"
+                        text="The lower branch of the zero isocline is y equals negative square root of t."/>
+
+            <annotation ref="solution-positive"
+                        text="The solution beginning at y of zero equals two initially decreases and subsequently increases."/>
+
+            <annotation ref="solution-zero"
+                        text="The solution beginning at the origin increases for positive values of t."/>
+
+            <annotation ref="solution-negative"
+                        text="The solution beginning at y of zero equals negative one and one half decreases and leaves the displayed region."/>
+
+        </annotations>
+
     </diagram>
 
 </prefigure>

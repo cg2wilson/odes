@@ -7,11 +7,59 @@
         <ul>
             <li>
                 <p>
-                    I can determine if a function or family of functions is a solution to a given differential equation, classify a differential equation as linear or nonlinear, and identify its order.
+                    I can determine if a function or family of functions is a
+                    solution to a given differential equation, classify a
+                    differential equation as linear or nonlinear, and identify
+                    its order.
                 </p>
             </li>
         </ul>
     </objectives>
+
+    <introduction>
+        <p>
+            Throughout your previous mathematics courses, you have encountered
+            many situations in which you were asked to solve an equation.
+            For example, consider the algebraic equation
+            <md>
+                x^2-5x+6=0.
+            </md>
+            To solve this equation is to determine the values of <m>x</m> which
+            satisfy the relationship described by the equation.
+            In this case, the solutions are the numbers <m>x=2</m> and
+            <m>x=3</m>.
+        </p>
+
+        <p>
+            In this course, we will be interested in a different kind of
+            equation.
+            Rather than determining an unknown number, we will frequently be
+            interested in determining an unknown function.
+            Further, our equations will describe relationships between
+            quantities and their rates of change.
+        </p>
+
+        <p>
+            For example, suppose that we are interested in the behavior of a
+            population over time.
+            We may not know the size of the population at every moment in time,
+            but we may know something about how the population changes.
+            Perhaps the rate at which the population grows is proportional to
+            the current size of the population.
+        </p>
+
+        <p>
+            Can we use information about the rate of change of the population to
+            determine the size of the population at any moment in time?
+        </p>
+
+        <p>
+            Questions such as this motivate our study of differential equations.
+            Before developing techniques for solving differential equations,
+            however, we need to establish what a differential equation is and
+            what it means for a function to be a solution.
+        </p>
+    </introduction>
 
     <subsection xml:id="sec-ode-what-is">
         <title>What Is a Differential Equation?</title>
@@ -23,12 +71,39 @@
             <idx><h>differential equation (partial)</h></idx>
             <statement>
                 <p>
-                    A <term>differential equation</term> is an equation which
-                    relates a function to its derivatives.
-                    There are two kinds of differential equations: ordinary
-                    differential equations (ODEs) and partial differential
-                    equations (PDEs).
+                    A <term>differential equation</term> is an equation
+                    involving one or more derivatives of an unknown function.
+                    The equation may also involve the function itself and its
+                    independent variables.
                 </p>
+
+                <p>
+                    There are two kinds of differential equations that we will
+                    distinguish:
+                    <ul>
+                        <li>
+                            <p>
+                                An
+                                <term>ordinary differential
+                                equation</term>
+                                (ODE) involves derivatives of an unknown
+                                function with respect to a single independent
+                                variable.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                A
+                                <term>partial differential
+                                equation</term>
+                                (PDE) involves partial derivatives of an unknown
+                                function of multiple independent variables.
+                            </p>
+                        </li>
+                    </ul>
+                </p>
+
                 <p>
                     In this course, we will restrict our focus to ordinary
                     differential equations.
@@ -42,66 +117,314 @@
                     An example of an ordinary differential equation is the
                     familiar
                     <md>
-                        <mrow>
-                        \dfrac{dy}{dx} = 2x
-                        </mrow>
+                        \dfrac{dy}{dx}=2x.
                     </md>
-                    which asks the question: "What function y(x) has a
-                    derivative equal to 2x?" The solution to this differential
-                    equation is the family of functions
+                    This equation asks the question: What functions <m>y(x)</m>
+                    have a derivative equal to <m>2x</m>?
+                </p>
+
+                <p>
+                    From our study of antiderivatives, we know that the
+                    functions satisfying this condition are given by
                     <md>
-                        y(x) = x^2 + C
+                        y(x)=x^2+C,
                     </md>
-                    where C is an arbitrary constant.
-                    We can check that this is a solution by differentiating;
-                    <m>\dfrac{d}{dx}(x^2 + C) = 2x</m>, so we have have
-                    satisfied the condition stated by the differential equation.
+                    where <m>C</m> is an arbitrary constant.
+                    We can check that these functions satisfy the differential
+                    equation by differentiating:
+                    <md>
+                        \dfrac{d}{dx}\lrpar{x^2+C}=2x.
+                    </md>
+                    Thus, regardless of the value of <m>C</m>, the derivative of
+                    <m>y</m> is equal to <m>2x</m>.
+                </p>
+
+                <p>
+                    Notice that the differential equation does not determine a
+                    single function.
+                    Rather, it determines an entire family of functions which
+                    share a particular mathematical property.
+                </p>
+
+                <figure xml:id="fig-fo1-solution-family">
+                    <caption>
+                        A family of functions satisfying <m>y'=2x</m>.
+                    </caption>
+
+                    <interactive label="fo1-solution-family" platform="doenetml" width="90%" aspect="2:1">
+                        <slate surface="doenetml"><xi:include href="img/fo1-solution-family.doenetml" parse="text"/></slate>
+                    </interactive>
+                </figure>
+
+                <p>
+                    In <xref ref="fig-fo1-solution-family"/>, vary the value of
+                    <m>C</m> and observe how the graph of the function changes.
+                </p>
+
+                <p>
+                    Although changing <m>C</m> translates the graph vertically,
+                    it does not change the derivative of the function.
+                    In particular, at any fixed value of <m>x</m>, every member
+                    of the family has the same slope.
                 </p>
             </statement>
         </example>
+
+        <remark>
+            <p>
+                Although we may not know the function described by a
+                differential equation, the equation itself provides us with
+                information about the function.
+            </p>
+
+            <p>
+                For example, the differential equation
+                <md>
+                    \dfrac{dy}{dx}=2x
+                </md>
+                tells us that any solution must have a negative derivative when
+                <m>x</m> is negative, a derivative equal to zero when
+                <m>x=0</m>, and a positive derivative when <m>x</m> is positive.
+            </p>
+
+            <p>
+                Consequently, even without explicitly determining a solution, we
+                know that any solution defined on an open interval containing
+                zero must decrease to the left of zero and increase to the right
+                of zero.
+                Such a solution must have a local minimum at <m>x=0</m>.
+            </p>
+
+            <p>
+                Thus, there is a distinction between knowing an explicit formula
+                for a function and knowing something about the behavior of that
+                function.
+                This distinction will be important throughout our study of
+                differential equations.
+            </p>
+        </remark>
 
         <example>
             <statement>
                 <p>
                     Other examples of ordinary differential equations are
                     <md>
-                        \dfrac{dy}{dx} = ky
+                        \dfrac{dy}{dx}=ky,
                     </md>
                     <md>
-                        \sin(t) + x''(t) + x'(t) = t
+                        \sin(t)+x''(t)+x'(t)=t,
                     </md>
+                    and
                     <md>
-                        xe^x + \lrpar{\dfrac{dy}{dx}}^2 = 0
+                        xe^x+\lrpar{\dfrac{dy}{dx}}^2=0.
                     </md>
+                </p>
+
+                <p>
+                    In each of these equations, the unknown quantity is a
+                    function.
+                    In the first and third equations, the dependent variable is
+                    <m>y</m> and the independent variable is <m>x</m>.
+                    In the second equation, the dependent variable is <m>x</m>
+                    and the independent variable is <m>t</m>.
+                </p>
+
+                <p>
+                    The letters used to represent the dependent and independent
+                    variables do not determine the mathematical roles of those
+                    variables.
+                    We must identify those roles from the context of the
+                    equation.
                 </p>
             </statement>
         </example>
 
+        <remark>
+            <p>
+                We will use several different notations for derivatives
+                throughout this course.
+                For example, if <m>y</m> is a function of <m>x</m>, then
+                <md>
+                    y'(x)=y'=\dfrac{dy}{dx}
+                </md>
+                and
+                <md>
+                    y''(x)=y''=\dfrac{d^2y}{dx^2}.
+                </md>
+                Similarly, we will use
+                <md>
+                    y^{(n)}=\dfrac{d^ny}{dx^n}
+                </md>
+                to denote the <m>n</m>th derivative of <m>y</m> with respect to
+                <m>x</m>.
+            </p>
+
+            <p>
+                When the independent variable represents time, we may also
+                encounter the notation
+                <md>
+                    \dot{x}=\dfrac{dx}{dt}
+                    \qquad\text{and}\qquad
+                    \ddot{x}=\dfrac{d^2x}{dt^2}.
+                </md>
+                These notations represent the same mathematical operations, but
+                different notations may be more convenient in different
+                contexts.
+            </p>
+        </remark>
+
         <example>
             <statement>
                 <p>
-                    Below are examples of partial differential equations:
+                    Below are examples of partial differential equations.
                 </p>
 
                 <p>
                     The wave equation:
                     <md>
-                        \dfrac{\partial^2f}{\partial x^2} = \dfrac{\partial^2f}{\partial t^2}
+                        \dfrac{\partial^2f}{\partial x^2}
+                        =
+                        \dfrac{\partial^2f}{\partial t^2}.
                     </md>
                 </p>
 
                 <p>
                     The heat equation:
                     <md>
-                        c^2 \dfrac{\partial^2f}{\partial x^2} = \dfrac{\partial f}{\partial t}
+                        c^2\dfrac{\partial^2f}{\partial x^2}
+                        =
+                        \dfrac{\partial f}{\partial t}.
                     </md>
+                </p>
+
+                <p>
+                    In both equations, the unknown function <m>f(x,t)</m>
+                    depends on two independent variables.
+                    For example, in the heat equation, <m>f(x,t)</m> might
+                    represent the temperature at position <m>x</m> and time
+                    <m>t</m> along a thin metal rod.
+                </p>
+
+                <p>
+                    The partial derivatives appearing in the equation describe
+                    how the temperature changes with respect to position and
+                    time.
+                    The equation establishes a relationship between these
+                    different kinds of change.
                 </p>
             </statement>
         </example>
+
+        <example>
+            <title>Describing Change with a Differential Equation</title>
+
+            <statement>
+                <p>
+                    Suppose that <m>P(t)</m> represents the size of a population
+                    at time <m>t</m>, measured in years.
+                    Further, suppose that the population grows at a rate
+                    proportional to its current size.
+                </p>
+
+                <p>
+                    Since <m>P'(t)</m> represents the rate of change of the
+                    population, we can express this relationship mathematically
+                    as
+                    <md>
+                        P'(t)=kP(t),
+                    </md>
+                    where <m>k</m> is a positive constant of proportionality.
+                </p>
+
+                <p>
+                    If <m>k=0.2</m>, for example, then
+                    <md>
+                        P'(t)=0.2P(t).
+                    </md>
+                    If the population is currently 1000, then the population is
+                    increasing at a rate of
+                    <md>
+                        P'(t)=0.2(1000)=200
+                    </md>
+                    individuals per year.
+                </p>
+
+                <p>
+                    If the population is instead 2000, then the population is
+                    increasing at a rate of
+                    <md>
+                        P'(t)=0.2(2000)=400
+                    </md>
+                    individuals per year.
+                </p>
+
+                <p>
+                    Notice that the rate of change of the population is not
+                    constant.
+                    Rather, the rate of change depends on the current size of
+                    the population.
+                </p>
+
+                <p>
+                    The differential equation does not directly tell us the size
+                    of the population at any particular time.
+                    Instead, it establishes a relationship between the size of
+                    the population and the rate at which the population changes.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                Many of the differential equations that we encounter throughout
+                this course will arise from relationships between measurable
+                quantities.
+                For example,
+                <ul>
+                    <li>
+                        <p>
+                            The rate of change of a population may depend on the
+                            size of the population.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            The rate at which an object cools may depend on the
+                            difference between the temperature of the object and
+                            the temperature of its surroundings.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            The acceleration of an object attached to a spring
+                            may depend on the position and velocity of the
+                            object.
+                        </p>
+                    </li>
+                </ul>
+                In each of these situations, we can use information about how
+                quantities are related to their rates of change to construct a
+                differential equation.
+            </p>
+
+            <p>
+                Once we have constructed a differential equation, we can
+                investigate its solutions to learn about the behavior of the
+                quantities being modeled.
+            </p>
+        </remark>
     </subsection>
 
     <subsection xml:id="sec-ode-solutions-to">
         <title>Testing Solutions to ODEs</title>
+
+        <p>
+            Now that we have established what a differential equation is, we
+            turn our attention to what it means for a function to be a solution
+            to a differential equation.
+        </p>
 
         <definition xml:id="def-solution-to-de">
             <title>Solution to a Differential Equation</title>
@@ -109,195 +432,2368 @@
             <idx><h>differential equation (solution to)</h></idx>
             <statement>
                 <p>
-                    A <term>solution to a differential equation</term> is a function  which satisfies the rules imposed by the equation.
+                    A
+                    <term>solution to a differential
+                    equation</term>
+                    on an interval <m>I</m> is a function which has the required
+                    derivatives and satisfies the differential equation at every
+                    point in <m>I</m>.
+                </p>
+
+                <p>
+                    In particular, if a differential equation is given by
+                    <md>
+                        F(x,y,y',\ldots,y^{(n)})=0,
+                    </md>
+                    then a function <m>y=f(x)</m> is a solution on an interval
+                    <m>I</m> if
+                    <md>
+                        F(x,f(x),f'(x),\ldots,f^{(n)}(x))=0
+                    </md>
+                    for every <m>x\in I</m>, with all expressions in the
+                    equation defined.
                 </p>
             </statement>
         </definition>
 
+        <remark>
+            <p>
+                There is an important distinction between determining a solution
+                to a differential equation and determining whether a given
+                function is a solution to a differential equation.
+            </p>
+
+            <p>
+                To determine a solution, we must construct a function which
+                satisfies the conditions imposed by the equation.
+                To test a solution, however, we are already given a function and
+                simply need to determine whether that function satisfies the
+                equation.
+            </p>
+
+            <p>
+                Throughout this course, we will develop several techniques for
+                determining solutions to differential equations.
+                Regardless of the technique used to obtain a solution, however,
+                we can always return to the definition of a solution to verify
+                our result.
+            </p>
+        </remark>
+
+        <assemblage>
+            <title>Testing a Solution to a Differential Equation</title>
+
+            <p>
+                To determine whether a given function is a solution to a
+                differential equation:
+                <ol>
+                    <li>
+                        <p>
+                            Identify the dependent variable, independent
+                            variable, and derivatives appearing in the
+                            differential equation.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            Determine the required derivatives of the proposed
+                            solution.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            Substitute the proposed solution and its derivatives
+                            into the differential equation.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            Simplify the resulting expressions and determine
+                            whether the equation is satisfied throughout the
+                            interval under consideration.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+
+            <p>
+                If the proposed solution contains arbitrary constants, we must
+                also determine whether the equation is satisfied for every value
+                of those constants or only for particular values.
+            </p>
+        </assemblage>
+
         <example>
             <statement>
                 <p>
-                    The family of functions <m>y(x) = x^2 + C</m> are solutions to the differential equation
+                    Determine whether the functions
                     <md>
-                        \dfrac{dy}{dx} = 2x
+                        y_1(x)=e^{2x}
+                        \qquad\text{and}\qquad
+                        y_2(x)=2e^x
                     </md>
-                    because <m>y'(x) = \dfrac{dy}{dx} = 2x</m>
+                    are solutions to the differential equation
+                    <md>
+                        y'=2y.
+                    </md>
+                </p>
+
+                <p>
+                    For the first function, we have
+                    <md>
+                        y_1'(x)=2e^{2x}.
+                    </md>
+                    Substituting into the differential equation gives
+                    <md>
+                        2e^{2x}=2e^{2x}.
+                    </md>
+                    Since this equation is satisfied for every <m>x\in\R</m>, we
+                    conclude that <m>y_1(x)=e^{2x}</m> is a solution.
+                </p>
+
+                <p>
+                    For the second function, we have
+                    <md>
+                        y_2'(x)=2e^x.
+                    </md>
+                    Substituting into the differential equation gives
+                    <md>
+                        2e^x=4e^x.
+                    </md>
+                    This equation is not satisfied for any real value of
+                    <m>x</m>.
+                    Thus, <m>y_2(x)=2e^x</m> is not a solution to the
+                    differential equation.
                 </p>
             </statement>
         </example>
+
+        <example>
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y'=y^2.
+                    </md>
+                    Determine whether <m>y(x)=x^2</m> is a solution.
+                </p>
+
+                <p>
+                    Differentiating the proposed solution gives
+                    <md>
+                        y'(x)=2x.
+                    </md>
+                    Substituting into the differential equation gives
+                    <md>
+                        2x=x^4.
+                    </md>
+                    This equation is satisfied when <m>x=0</m> and when
+                    <m>x=\sqrt[3]{2}</m>.
+                    However, it is not satisfied throughout any interval of
+                    positive length.
+                </p>
+
+                <p>
+                    Consequently, <m>y(x)=x^2</m> is not a solution to the
+                    differential equation on any interval of positive length.
+                </p>
+            </statement>
+        </example>
+
+        <note>
+            <p>
+                A function is not necessarily a solution to a differential
+                equation simply because the equation is satisfied at one or more
+                particular values of the independent variable.
+                The equation must be satisfied at every point in the interval on
+                which the function is claimed to be a solution.
+            </p>
+        </note>
+
+        <example>
+            <title>Testing a Solution Involving Higher-Order Derivatives</title>
+
+            <statement>
+                <p>
+                    Determine whether <m>y(x)=\cos(3x)</m> is a solution to the
+                    differential equation
+                    <md>
+                        y''+9y=0.
+                    </md>
+                </p>
+
+                <p>
+                    Since the second derivative of the dependent variable
+                    appears in the differential equation, we must determine both
+                    the first and second derivatives of the proposed solution:
+                    <md>
+                        <mrow>
+                            y'(x) \amp = -3\sin(3x)
+                        </mrow>
+                        <mrow>
+                            y''(x) \amp = -9\cos(3x).
+                        </mrow>
+                    </md>
+                    Substituting into the differential equation gives
+                    <md>
+                        <mrow>
+                            y''+9y
+                            \amp =
+                            -9\cos(3x)+9\cos(3x)
+                        </mrow>
+                        <mrow>
+                            \amp = 0.
+                        </mrow>
+                    </md>
+                    Thus, <m>y(x)=\cos(3x)</m> is a solution on <m>\R</m>.
+                </p>
+
+                <p>
+                    Similarly, we can show that <m>y(x)=\sin(3x)</m> is also a
+                    solution to the differential equation.
+                    Notice that these two solutions are different functions, but
+                    both satisfy the same relationship between the function and
+                    its second derivative.
+                </p>
+            </statement>
+        </example>
+
+        <definition xml:id="def-family-of-solutions">
+            <title>Family of Solutions</title>
+
+            <idx><h>differential equation (family of solutions)</h></idx>
+            <statement>
+                <p>
+                    A <term>family of solutions</term> to a differential
+                    equation is a collection of functions, each of which is a
+                    solution to the differential equation.
+                </p>
+
+                <p>
+                    We will frequently describe such a collection of functions
+                    using one or more arbitrary constants.
+                    For example,
+                    <md>
+                        y(x)=f(x;C_1,C_2,\ldots,C_k)
+                    </md>
+                    represents a collection of functions obtained by assigning
+                    different values to the constants <m>C_1,C_2,\ldots,C_k</m>.
+                </p>
+
+                <p>
+                    If every function in the collection is a solution to the
+                    differential equation for the allowed values of the
+                    constants, then the collection is a family of solutions.
+                </p>
+            </statement>
+        </definition>
 
         <example xml:id="exponential-growth-intro">
             <title>Exponential Growth</title>
 
             <statement>
                 <p>
-                    The family <m>x(t) = Ce^{kt}</m> is a solution to the differential equation
+                    Consider the differential equation
                     <md>
-                        x'(t) = ax
+                        x'(t)=kx(t),
                     </md>
-                    for some constant <m>a\in \R</m> because <m>x'(t) = Cke^{kt}</m> and <m>x''(t) = Ck^2e^{kt}</m>. Setting <m>a = k^2</m>, we have <m>x''(t) = aCe^{kt} = ax(t)</m>.
+                    where <m>k\in\R</m> is a fixed constant.
                 </p>
 
                 <p>
-                    This differential equation models <em>exponential growth</em>. In reality, few things grow exponentially due to constraints in the environment. Despite its lack of realism, we can use the exponential  growth equation to help build other, more useful models.
+                    We claim that the family of functions
+                    <md>
+                        x(t)=Ce^{kt}
+                    </md>
+                    is a family of solutions to the differential equation.
+                </p>
+
+                <p>
+                    Differentiating, we obtain
+                    <md>
+                        <mrow>
+                            x'(t) \amp = Cke^{kt}
+                        </mrow>
+                        <mrow>
+                            \amp = k\lrpar{Ce^{kt}}
+                        </mrow>
+                        <mrow>
+                            \amp = kx(t).
+                        </mrow>
+                    </md>
+                    Since this relationship is satisfied regardless of the value
+                    of <m>C</m>, every member of the family is a solution to the
+                    differential equation.
+                </p>
+
+                <p>
+                    Notice that the constants <m>C</m> and <m>k</m> play
+                    different roles.
+                    The value of <m>k</m> is specified by the differential
+                    equation, while the value of <m>C</m> distinguishes
+                    different solutions to that differential equation.
+                </p>
+
+                <p>
+                    Further, since
+                    <md>
+                        x(0)=Ce^{k(0)}=C,
+                    </md>
+                    the constant <m>C</m> represents the value of the dependent
+                    variable when <m>t=0</m>.
+                </p>
+
+                <figure xml:id="fig-fo1-exponential-growth">
+                    <caption>
+                        The mathematical roles of the constants <m>C</m> and
+                        <m>k</m> in the family <m>x(t)=Ce^{kt}</m>.
+                    </caption>
+
+                    <interactive platform="doenetml" width="90%" aspect="4:3">
+                        <slate surface="doenetml"><xi:include href="img/fo1-exponential-growth.doenetml" parse="text"/></slate>
+                    </interactive>
+                </figure>
+
+                <p>
+                    In <xref ref="fig-fo1-exponential-growth"/>, first vary the
+                    value of <m>C</m> while keeping <m>k</m> fixed.
+                    Notice that changing <m>C</m> changes the initial value of
+                    the solution but does not change the differential equation.
+                </p>
+
+                <p>
+                    Next, keep <m>C</m> fixed and vary the value of <m>k</m>.
+                    Notice that changing <m>k</m> changes the relationship
+                    between the function and its derivative.
+                </p>
+
+                <p>
+                    When <m>C</m> is positive, the sign of <m>k</m> determines
+                    the behavior of the solution:
+                    <ul>
+                        <li>
+                            <p>
+                                If <m>k</m> is positive, then the function
+                                exhibits exponential growth.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                If <m>k</m> is negative, then the function
+                                exhibits exponential decay.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                If <m>k=0</m>, then the function is constant.
+                            </p>
+                        </li>
+                    </ul>
+                </p>
+
+                <p>
+                    What happens when <m>C=0</m>?
+                    Notice that the zero function is a solution regardless of
+                    the value of <m>k</m>.
+                </p>
+
+                <p>
+                    This differential equation is one of the simplest
+                    mathematical models of growth and decay.
+                    Although few populations can grow exponentially indefinitely
+                    due to constraints in their environments, this equation
+                    provides a foundation for constructing more realistic
+                    mathematical models.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                We must distinguish between a parameter appearing in a
+                differential equation and an arbitrary constant appearing in a
+                family of solutions.
+            </p>
+
+            <p>
+                Changing a parameter in a differential equation may change the
+                relationship that its solutions must satisfy.
+                Changing an arbitrary constant in a family of solutions selects
+                a different function satisfying the same relationship.
+            </p>
+        </remark>
+
+        <example>
+            <title>Determining Parameters in a Proposed Solution</title>
+
+            <statement>
+                <p>
+                    For which values of <m>r\in\R</m> is the function
+                    <md>
+                        y(x)=e^{rx}
+                    </md>
+                    a solution to the differential equation
+                    <md>
+                        y''-5y'+6y=0?
+                    </md>
+                </p>
+
+                <p>
+                    Differentiating the proposed solution gives
+                    <md>
+                        <mrow>
+                            y'(x) \amp = re^{rx}
+                        </mrow>
+                        <mrow>
+                            y''(x) \amp = r^2e^{rx}.
+                        </mrow>
+                    </md>
+                    Substituting into the differential equation, we obtain
+                    <md>
+                        <mrow>
+                            r^2e^{rx}-5re^{rx}+6e^{rx}
+                            \amp = 0
+                        </mrow>
+                        <mrow>
+                            e^{rx}(r^2-5r+6)
+                            \amp = 0.
+                        </mrow>
+                    </md>
+                    Since <m>e^{rx}\neq 0</m> for every real value of <m>x</m>,
+                    we must have
+                    <md>
+                        <mrow>
+                            r^2-5r+6 \amp = 0
+                        </mrow>
+                        <mrow>
+                            (r-2)(r-3) \amp = 0.
+                        </mrow>
+                    </md>
+                    Thus, <m>r=2</m> or <m>r=3</m>.
+                    Consequently, the functions
+                    <md>
+                        y_1(x)=e^{2x}
+                        \qquad\text{and}\qquad
+                        y_2(x)=e^{3x}
+                    </md>
+                    are both solutions to the differential equation.
+                </p>
+
+                <p>
+                    Notice that we were able to use an algebraic equation to
+                    determine which members of a proposed family of functions
+                    satisfy a differential equation.
+                </p>
+
+                <p>
+                    We will make use of this observation when we develop
+                    techniques for solving higher-order differential equations
+                    in Module SO.
                 </p>
             </statement>
         </example>
 
         <example>
+            <title>Intervals of Validity</title>
+
             <statement>
                 <p>
-                    The acceleration of an object in free-fall is given by <m>a(t) = \dfrac{d^2s}{dt^2} = -g</m> where <m>g</m> is the gravitational constant. Find its position function, knowing that <m>s(0) = 1000</m>m and <m>v(0) = -25</m>m/s.
+                    Consider the differential equation
+                    <md>
+                        y'=y^2
+                    </md>
+                    and the proposed solution
+                    <md>
+                        y(x)=-\dfrac{1}{x}.
+                    </md>
+                    Differentiating, we obtain
+                    <md>
+                        y'(x)=\dfrac{1}{x^2}.
+                    </md>
+                    Further,
+                    <md>
+                        y^2(x)
+                        =
+                        \lrpar{-\dfrac{1}{x}}^2
+                        =
+                        \dfrac{1}{x^2}.
+                    </md>
+                    Thus, the proposed solution satisfies the differential
+                    equation whenever <m>x\neq 0</m>.
                 </p>
+
                 <p>
-                    You likely would have encountered this kind of problem when learning integration/antiderivatives; the solution requires integrating acceleration to find velocity and then using velocity to find position. First, we have
-                    <md>
-                        v(t) = \dfrac{ds}{dt} = -gt + C
-                    </md>
-                    Since <m>v(0) = -25</m>, we have <m>C = -25</m> and <m>v(t) = -gt - 25</m>. Next, we integrate again to find position:
-                    <md>
-                        s(t) = \dfrac{-gt^2}{2} - 25t + C
-                    </md>
-                    Since <m>s(0) = 1000</m>, we have <m>C = 1000</m> and <m>s(t) = \dfrac{-gt^2}{2} - 25t + 1000</m>.
+                    However, the function and its derivative are both undefined
+                    at <m>x=0</m>.
+                    Consequently, we cannot say that <m>y(x)=-\dfrac{1}{x}</m>
+                    is a solution on <m>\R</m>.
+                </p>
+
+                <figure xml:id="fig-fo1-intervals">
+                    <caption>
+                        The expression <m>y=-1/x</m> describes solutions to
+                        <m>y'=y^2</m> on two separate intervals.
+                    </caption>
+
+                    <image width="80%"><xi:include href="img/fo1-intervals.xml"/></image>
+                </figure>
+
+                <p>
+                    As illustrated in <xref ref="fig-fo1-intervals"/>, the
+                    function has two separate branches.
+                    The branch to the left of zero is a solution on the interval
+                    <m>(-\infty,0)</m>, while the branch to the right of zero is
+                    a solution on the interval <m>(0,\infty)</m>.
+                </p>
+
+                <p>
+                    Notice that both branches are increasing.
+                    This is consistent with the differential equation, since
+                    <m>y'=y^2</m> is positive whenever <m>y\neq 0</m>.
                 </p>
             </statement>
         </example>
 
-        <exercise>
-            <statement>
-                <p>
-                    Show that the family
-                    <m>x(t) = C\cosh(kt) = \dfrac{1}{2}\lrpar{e^t+e^{-t}}</m> is
-                    is a solution to the differential equation
-                    <md>
-                        x''(t) = k^2x
-                    </md>
-                </p>
-            </statement>
-        </exercise>
+        <remark>
+            <p>
+                When describing a solution to a differential equation, we are
+                often interested not only in the function itself, but also in
+                the interval on which the function is a solution.
+            </p>
 
-        <exercise>
-            <statement>
-                <p>
-                    For the differential equation
-                    <md>
-                        y'' -6y' + 9y = 0
-                    </md>
-                    Show that the families <m>y_1(x) = C_1e^{3t}</m> and <m>y_2(x) = C_2xe^{3x}</m> are both solutions to the ODE. Is <m>y_3(x) = y_1(x) + y_2(x)</m> a solution as well?
-                </p>
-            </statement>
-        </exercise>
+            <p>
+                An expression may satisfy the algebraic relationship described
+                by a differential equation wherever it is defined, but this does
+                not imply that the expression is a solution on every interval.
+            </p>
 
-        <exercise>
-            <statement>
-                <p>
-                    Let <m>f_1(x) = c_1x</m>, <m>f_2(x) = c_2x^2</m>, and <m>f_3(x) = c_3x^{-1}</m>. Show that each of these functions is a solution to the differential equation
-                    <md>
-                        x^3f''' + x^2f'' - 2xf' + 2f = 0
-                    </md>
-                    What about <m>f_4(x) = f_1(x) + f_3(x)</m>?
-                </p>
-            </statement>
-        </exercise>
+            <p>
+                Further, the mathematical interval on which a solution is
+                defined may differ from the interval on which the solution is
+                meaningful in the context of an applied problem.
+            </p>
+        </remark>
 
-        <theorem xml:id="thm-linear-combinations-odes-solution">
-            <title>Principle of Superposition</title>
-            <idx><h>principle of superposition</h></idx>            
-            <statement>
-                <p>
-                    Linear combinations of solutions to a differential equation are also solutions to the same differential equation. 
-                </p>
-            </statement>
-        </theorem>
-    </subsection>
+        <definition xml:id="def-general-particular-solution">
+            <title>General and Particular Solutions</title>
 
-    <subsection xml:id="sec-ode-classifying">
-        <title>Classifying Differential Equations</title>
-            
-        <definition xml:id="def-linear-nonlinear-odes">
-            <title>Linear/Nonlinear Differential Equations</title>
-            <idx><h>differential equations (linear)</h></idx>
-            <idx><h>differential equations (nonlinear)</h></idx>
+            <idx><h>differential equation (general solution)</h></idx>
+            <idx><h>differential equation (particular solution)</h></idx>
             <statement>
                 <p>
-                    A differential equation is <term>linear</term> if it can be written in the form
-                    <md>
-                        a_n(x)y^{(n)} + a_{n-1}(x)y^{(n-1)} + \cdots + a_1(x)y' + a_0(x)y = g(x)
-                    </md>
-                    where the coefficients <m>a_i(x)</m> and <m>g(x)</m> depend only on the independent variable <m>x</m>. Otherwise, the differential equation is <term>nonlinear</term>.
+                    A <term>general solution</term> to a differential equation
+                    on an interval is a description of all solutions to the
+                    differential equation on that interval.
+                </p>
+
+                <p>
+                    A <term>particular solution</term> is an individual solution
+                    to the differential equation.
+                </p>
+
+                <p>
+                    When a general solution is expressed as a family of
+                    functions involving arbitrary constants, we can obtain
+                    particular solutions by assigning specific values to those
+                    constants.
                 </p>
             </statement>
         </definition>
 
-        <definition xml:id="def-order-ode">
-            <title>Order of a Differential Equation</title>
-            <idx><h>differential equation (order)</h></idx>
+        <example>
             <statement>
                 <p>
-                    The <term>order</term> of a differential equation is the order of the highest derivative in the equation.
+                    Consider again the differential equation
+                    <md>
+                        y'=2x.
+                    </md>
+                    We have already shown that the family
+                    <md>
+                        y(x)=x^2+C
+                    </md>
+                    is a family of solutions to the differential equation.
                 </p>
-            </statement>
-        </definition>
 
-        <definition xml:id="def-homogeneous-nonhomogeneous-ode">
-            <title>(Non)Homogeneous Differential Equation</title>
-            <idx><h>differential equation (homogeneous)</h></idx>
-            <idx><h>differential equation (nonhomogeneous)</h></idx>
-            <statement>
                 <p>
-                    A differential equation is <term>homogeneous</term> if all terms depend on the dependent variable, i.e. if no term is a function of the independent variable alone. Otherwise the equation is <term>nonhomogeneous</term>.
+                    In fact, we know from our study of antiderivatives that any
+                    two antiderivatives of <m>2x</m> on an interval must differ
+                    by a constant.
+                    Thus, every solution to the differential equation on an
+                    interval must be of the form
+                    <md>
+                        y(x)=x^2+C.
+                    </md>
+                    Consequently, this family is the general solution to the
+                    differential equation.
+                </p>
+
+                <p>
+                    The functions
+                    <md>
+                        y_1(x)=x^2-2,
+                    </md>
+                    <md>
+                        y_2(x)=x^2,
+                    </md>
+                    and
+                    <md>
+                        y_3(x)=x^2+2
+                    </md>
+                    are examples of particular solutions to the differential
+                    equation.
                 </p>
             </statement>
-        </definition>
+        </example>
 
         <note>
             <p>
-                A homogeneous, linear ODE can always be put into the form
-                <md>
-                    a_n(x)\dfrac{d^ny}{dx^n} + a_{n-1}(x)\dfrac{d^{n-1}y}{dx^{n-1}} + \cdots + a_1(x)\dfrac{dy}{dx} + a_0(x)y = 0
-                </md>
+                Showing that a family of functions consists entirely of
+                solutions to a differential equation does not, by itself,
+                establish that the family is the general solution.
+                To establish that a family is the general solution, we must also
+                establish that every solution to the differential equation on
+                the interval under consideration is represented by that family.
             </p>
         </note>
 
         <example>
             <statement>
                 <p>
-                    The equation
+                    Consider the differential equation
                     <md>
-                        y''' - x^2y' + y = 0
+                        y''+y=0.
                     </md>
-                    has order 3, is linear, and homogeneous. However,
+                    We claim that the family
                     <md>
-                        y''' - x^2y' + y = x
+                        y(x)=C\cos(x)
                     </md>
-                    is nonhomogeneous.
+                    is a family of solutions.
+                </p>
+
+                <p>
+                    Differentiating twice gives
+                    <md>
+                        <mrow>
+                            y'(x) \amp = -C\sin(x)
+                        </mrow>
+                        <mrow>
+                            y''(x) \amp = -C\cos(x).
+                        </mrow>
+                    </md>
+                    Substituting into the differential equation gives
+                    <md>
+                        y''+y=-C\cos(x)+C\cos(x)=0.
+                    </md>
+                    Thus, every member of the family is a solution to the
+                    differential equation.
+                </p>
+
+                <p>
+                    However, notice that the function <m>y(x)=\sin(x)</m> is
+                    also a solution to the differential equation, but there is
+                    no constant <m>C</m> for which
+                    <md>
+                        \sin(x)=C\cos(x)
+                    </md>
+                    for every <m>x\in\R</m>.
+                </p>
+
+                <p>
+                    Consequently, although <m>y(x)=C\cos(x)</m> is a family of
+                    solutions, it is not the general solution to the
+                    differential equation on <m>\R</m>.
                 </p>
             </statement>
         </example>
 
+        <definition xml:id="def-initial-value-problem">
+            <title>Initial Conditions and Initial Value Problems</title>
+
+            <idx><h>initial condition</h></idx>
+            <idx><h>initial value problem</h></idx>
+            <statement>
+                <p>
+                    An <term>initial condition</term> specifies the value of a
+                    solution or one of its derivatives at a particular value of
+                    the independent variable.
+                </p>
+
+                <p>
+                    A differential equation together with one or more initial
+                    conditions specified at the same value of the independent
+                    variable is called an <term>initial value problem</term>
+                    (IVP).
+                </p>
+
+                <p>
+                    A solution to an initial value problem must satisfy both the
+                    differential equation and all of the specified initial
+                    conditions.
+                </p>
+            </statement>
+        </definition>
+
+        <example>
+            <statement>
+                <p>
+                    Consider the initial value problem
+                    <md>
+                        y'=2x,
+                        \qquad
+                        y(1)=4.
+                    </md>
+                    The general solution to the differential equation is given
+                    by
+                    <md>
+                        y(x)=x^2+C.
+                    </md>
+                    To determine which member of the family satisfies the
+                    initial condition, we substitute <m>x=1</m> into the general
+                    solution:
+                    <md>
+                        <mrow>
+                            y(1) \amp = 1+C
+                        </mrow>
+                        <mrow>
+                            4 \amp = 1+C
+                        </mrow>
+                        <mrow>
+                            C \amp = 3.
+                        </mrow>
+                    </md>
+                    Thus, the solution to the initial value problem is
+                    <md>
+                        y(x)=x^2+3.
+                    </md>
+                </p>
+
+                <figure xml:id="fig-fo1-initial-condition">
+                    <caption>
+                        An initial condition selects a member of the family of
+                        solutions to <m>y'=2x</m>.
+                    </caption>
+
+                    <interactive platform="doenetml" width="90%" aspect="4:3">
+                        <slate surface="doenetml"><xi:include href="img/fo1-initial-condition.doenetml" parse="text"/></slate>
+                    </interactive>
+                </figure>
+
+                <p>
+                    In <xref ref="fig-fo1-initial-condition"/>, vary the
+                    coordinates of the point <m>(a,b)</m> representing the
+                    initial condition <m>y(a)=b</m>.
+                </p>
+
+                <p>
+                    Since the general solution is given by <m>y(x)=x^2+C</m>,
+                    the initial condition requires that
+                    <md>
+                        <mrow>
+                            b \amp = a^2+C
+                        </mrow>
+                        <mrow>
+                            C \amp = b-a^2.
+                        </mrow>
+                    </md>
+                    Consequently, the solution to the initial value problem
+                    <md>
+                        y'=2x,
+                        \qquad
+                        y(a)=b
+                    </md>
+                    is given by
+                    <md>
+                        y(x)=x^2+b-a^2.
+                    </md>
+                </p>
+
+                <p>
+                    Can you identify two different initial conditions which
+                    select the same particular solution?
+                </p>
+
+                <p>
+                    Notice that the differential equation describes a property
+                    shared by an entire family of functions.
+                    The initial condition provides additional information which
+                    allows us to distinguish a particular member of that family.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>Initial Conditions and Exponential Growth</title>
+
+            <statement>
+                <p>
+                    Suppose that a population satisfies the differential
+                    equation
+                    <md>
+                        P'(t)=0.2P(t).
+                    </md>
+                    From <xref ref="exponential-growth-intro"/>, we know that
+                    functions of the form
+                    <md>
+                        P(t)=Ce^{0.2t}
+                    </md>
+                    are solutions to this differential equation.
+                </p>
+
+                <p>
+                    Suppose that the initial size of the population is 500
+                    individuals.
+                    Then our initial condition is
+                    <md>
+                        P(0)=500.
+                    </md>
+                    Substituting into the family of solutions gives
+                    <md>
+                        <mrow>
+                            P(0) \amp = Ce^{0.2(0)}
+                        </mrow>
+                        <mrow>
+                            500 \amp = C.
+                        </mrow>
+                    </md>
+                    Thus, a solution to the initial value problem is
+                    <md>
+                        P(t)=500e^{0.2t}.
+                    </md>
+                </p>
+
+                <p>
+                    If the initial population were instead 1000 individuals,
+                    then the corresponding solution would be
+                    <md>
+                        P(t)=1000e^{0.2t}.
+                    </md>
+                </p>
+
+                <p>
+                    Although the two populations have different sizes at any
+                    given time, they satisfy the same relationship between
+                    population size and rate of change.
+                    That relationship is described by the differential equation.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <title>Motion of an Object in Free-Fall</title>
+
+            <statement>
+                <p>
+                    Suppose that an object is falling under the influence of
+                    gravity.
+                    Neglecting air resistance and taking the upward direction to
+                    be positive, the acceleration of the object is given by
+                    <md>
+                        a(t)=\dfrac{d^2s}{dt^2}=-g,
+                    </md>
+                    where <m>s(t)</m> represents the position of the object and
+                    <m>g</m> is the positive magnitude of the acceleration due
+                    to gravity.
+                </p>
+
+                <p>
+                    Determine the position function knowing that the initial
+                    position of the object is 1000 meters above the ground and
+                    its initial velocity is <m>-25</m> meters per second.
+                </p>
+
+                <p>
+                    Mathematically, we are interested in solving the initial
+                    value problem
+                    <md>
+                        s''(t)=-g,
+                        \qquad
+                        s(0)=1000,
+                        \qquad
+                        s'(0)=-25.
+                    </md>
+                </p>
+
+                <p>
+                    You likely would have encountered this kind of problem when
+                    learning about antiderivatives.
+                    To determine the position function, we first integrate
+                    acceleration to determine velocity:
+                    <md>
+                        v(t)=s'(t)=-gt+C_1.
+                    </md>
+                    Since <m>v(0)=-25</m>, we have
+                    <md>
+                        C_1=-25
+                    </md>
+                    and hence
+                    <md>
+                        v(t)=-gt-25.
+                    </md>
+                </p>
+
+                <p>
+                    Next, we integrate velocity to determine position:
+                    <md>
+                        s(t)=-\dfrac{gt^2}{2}-25t+C_2.
+                    </md>
+                    Since <m>s(0)=1000</m>, we have
+                    <md>
+                        C_2=1000.
+                    </md>
+                    Consequently, the solution to the initial value problem is
+                    <md>
+                        s(t)=-\dfrac{gt^2}{2}-25t+1000.
+                    </md>
+                </p>
+
+                <p>
+                    To verify our solution, notice that
+                    <md>
+                        <mrow>
+                            s'(t) \amp = -gt-25
+                        </mrow>
+                        <mrow>
+                            s''(t) \amp = -g.
+                        </mrow>
+                    </md>
+                    Further,
+                    <md>
+                        s(0)=1000
+                        \qquad\text{and}\qquad
+                        s'(0)=-25.
+                    </md>
+                    Thus, our solution satisfies both the differential equation
+                    and the two initial conditions.
+                </p>
+
+                <p>
+                    Although the position function is mathematically defined for
+                    every real value of <m>t</m>, our model is only physically
+                    meaningful for times between the beginning of the
+                    observation and the moment at which the object reaches the
+                    ground.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                In the preceding example, integrating the acceleration function
+                twice gives rise to two arbitrary constants:
+                <md>
+                    s(t)=-\dfrac{gt^2}{2}+C_1t+C_2.
+                </md>
+                Notice that
+                <md>
+                    s(0)=C_2
+                    \qquad\text{and}\qquad
+                    s'(0)=C_1.
+                </md>
+                Thus, the arbitrary constants correspond to the initial position
+                and initial velocity of the object.
+            </p>
+
+            <p>
+                Knowing the acceleration of the object does not uniquely
+                determine its motion.
+                Objects having the same acceleration may begin at different
+                positions or with different velocities.
+            </p>
+
+            <p>
+                In many of the problems we will encounter throughout this
+                course, a differential equation involving an <m>n</m>th
+                derivative will require <m>n</m> appropriate initial conditions
+                to determine a unique solution.
+            </p>
+
+            <p>
+                However, specifying initial conditions does not automatically
+                guarantee that a solution exists or that the solution is unique.
+            </p>
+        </remark>
+
         <exercise>
             <statement>
                 <p>
-                    Determine the order, linearity status, and homogeneity status of the following ODEs:
+                    Determine which of the following functions are solutions to
+                    the differential equation
+                    <md>
+                        y'=2xy.
+                    </md>
+                    For each proposed solution, justify your conclusion.
                     <ol marker="a.">
                         <li>
                             <p>
-                                <m>\sin(t)\dfrac{d^2x}{dt^2} + \cos(t) x = t^2</m>
+                                <m>y(x)=e^{x^2}</m>
                             </p>
                         </li>
+
                         <li>
                             <p>
-                                <m>y'' + 3y + 5x = 0</m>
+                                <m>y(x)=e^{2x}</m>
                             </p>
                         </li>
+
                         <li>
                             <p>
-                                <m>x'' + tx^2 = t</m>
+                                <m>y(x)=3e^{x^2}</m>
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                <m>y(x)=e^{x^2}+3</m>
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                <m>y(x)=0</m>
                             </p>
                         </li>
                     </ol>
                 </p>
+
+                <p>
+                    Use your results to propose a family of solutions to the
+                    differential equation.
+                </p>
             </statement>
         </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Show that the family of functions
+                    <md>
+                        x(t)=C\cosh(kt)
+                        =
+                        \dfrac{C}{2}
+                        \lrpar{e^{kt}+e^{-kt}}
+                    </md>
+                    is a family of solutions to the differential equation
+                    <md>
+                        x''(t)=k^2x(t),
+                    </md>
+                    where <m>k</m> is a fixed constant.
+                </p>
+
+                <p>
+                    What is the mathematical role of the constant <m>C</m>?
+                    What is the mathematical role of the constant <m>k</m>?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y''-6y'+9y=0.
+                    </md>
+                    Show that the families
+                    <md>
+                        y_1(x)=C_1e^{3x}
+                    </md>
+                    and
+                    <md>
+                        y_2(x)=C_2xe^{3x}
+                    </md>
+                    are both families of solutions to the differential equation.
+                </p>
+
+                <p>
+                    Now consider the family
+                    <md>
+                        y_3(x)=y_1(x)+y_2(x).
+                    </md>
+                    Is every member of this family also a solution to the
+                    differential equation?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Let
+                    <md>
+                        f_1(x)=c_1x,
+                    </md>
+                    <md>
+                        f_2(x)=c_2x^2,
+                    </md>
+                    and
+                    <md>
+                        f_3(x)=c_3x^{-1}.
+                    </md>
+                    Show that each of these functions is a solution to the
+                    differential equation
+                    <md>
+                        x^3f'''+x^2f''-2xf'+2f=0
+                    </md>
+                    on the interval <m>(0,\infty)</m>.
+                </p>
+
+                <p>
+                    What about the function
+                    <md>
+                        f_4(x)=f_1(x)+f_3(x)?
+                    </md>
+                </p>
+
+                <p>
+                    Can you identify another interval on which all four
+                    functions are solutions to the differential equation?
+                </p>
+            </statement>
+        </exercise>
+
+        <p>
+            In the preceding exercises, we have encountered situations in which
+            adding two solutions to a differential equation results in another
+            solution to the same differential equation.
+            We will now investigate whether this is a property of all
+            differential equations or only certain kinds of differential
+            equations.
+        </p>
+
+        <definition xml:id="def-linear-combination-functions">
+            <title>Linear Combination of Functions</title>
+
+            <idx><h>linear combination (functions)</h></idx>
+            <statement>
+                <p>
+                    Let <m>f_1,f_2,\ldots,f_k</m> be functions defined on a
+                    common interval and let <m>c_1,c_2,\ldots,c_k</m> be
+                    constants.
+                </p>
+
+                <p>
+                    A function of the form
+                    <md>
+                        f=c_1f_1+c_2f_2+\cdots+c_kf_k
+                    </md>
+                    is called a <term>linear combination</term> of the functions
+                    <m>f_1,f_2,\ldots,f_k</m>.
+                </p>
+            </statement>
+        </definition>
+
+        <example>
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y''+4y=0.
+                    </md>
+                    We can show that the functions
+                    <md>
+                        y_1(x)=\cos(2x)
+                        \qquad\text{and}\qquad
+                        y_2(x)=\sin(2x)
+                    </md>
+                    are both solutions to the differential equation.
+                </p>
+
+                <p>
+                    Now consider the linear combination
+                    <md>
+                        y(x)=C_1\cos(2x)+C_2\sin(2x).
+                    </md>
+                    Differentiating twice, we obtain
+                    <md>
+                        <mrow>
+                            y'(x) \amp =
+                            -2C_1\sin(2x)
+                            +2C_2\cos(2x)
+                        </mrow>
+                        <mrow>
+                            y''(x) \amp =
+                            -4C_1\cos(2x)
+                            -4C_2\sin(2x).
+                        </mrow>
+                    </md>
+                    Substituting into the differential equation gives
+                    <md>
+                        <mrow>
+                            y''+4y \amp =
+                            -4C_1\cos(2x)
+                            -4C_2\sin(2x)
+                        </mrow>
+                        <mrow>
+                            \amp \qquad
+                            +4\lrpar{
+                                C_1\cos(2x)+C_2\sin(2x)
+                            }
+                        </mrow>
+                        <mrow>
+                            \amp = 0.
+                        </mrow>
+                    </md>
+                    Thus, every linear combination of <m>y_1</m> and <m>y_2</m>
+                    is also a solution to the differential equation.
+                </p>
+
+                <p>
+                    Consequently, by identifying just two solutions to the
+                    differential equation, we have been able to construct an
+                    entire family of solutions.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Consider instead the differential equation
+                    <md>
+                        y'=y^2.
+                    </md>
+                    We have already shown that the function
+                    <md>
+                        y_1(x)=-\dfrac{1}{x}
+                    </md>
+                    is a solution on <m>(0,\infty)</m>.
+                </p>
+
+                <p>
+                    Is the function
+                    <md>
+                        y_2(x)=2y_1(x)
+                        =
+                        -\dfrac{2}{x}
+                    </md>
+                    also a solution?
+                </p>
+
+                <p>
+                    Differentiating gives
+                    <md>
+                        y_2'(x)=\dfrac{2}{x^2}.
+                    </md>
+                    However,
+                    <md>
+                        y_2^2(x)
+                        =
+                        \lrpar{-\dfrac{2}{x}}^2
+                        =
+                        \dfrac{4}{x^2}.
+                    </md>
+                    Since
+                    <md>
+                        \dfrac{2}{x^2}\neq\dfrac{4}{x^2}
+                    </md>
+                    on <m>(0,\infty)</m>, we conclude that <m>y_2</m> is not a
+                    solution to the differential equation.
+                </p>
+
+                <p>
+                    Thus, multiplying a solution to a differential equation by a
+                    constant does not necessarily result in another solution.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y'=2x.
+                    </md>
+                    The functions
+                    <md>
+                        y_1(x)=x^2+1
+                        \qquad\text{and}\qquad
+                        y_2(x)=x^2+3
+                    </md>
+                    are both solutions to the differential equation.
+                </p>
+
+                <p>
+                    However, their sum is given by
+                    <md>
+                        y_1(x)+y_2(x)=2x^2+4.
+                    </md>
+                    Differentiating gives
+                    <md>
+                        \dfrac{d}{dx}\lrpar{2x^2+4}=4x.
+                    </md>
+                    Thus, their sum is not a solution to the differential
+                    equation.
+                </p>
+
+                <p>
+                    Interestingly, their average is given by
+                    <md>
+                        \dfrac{1}{2}y_1(x)
+                        +
+                        \dfrac{1}{2}y_2(x)
+                        =
+                        x^2+2,
+                    </md>
+                    which is a solution to the differential equation.
+                </p>
+
+                <p>
+                    Thus, some linear combinations of solutions to this
+                    differential equation are themselves solutions, while others
+                    are not.
+                </p>
+            </statement>
+        </example>
+
+        <p>
+            The preceding examples illustrate that the ability to construct new
+            solutions from existing solutions depends on the mathematical
+            structure of the differential equation.
+            There is a particularly important class of differential equations,
+            called linear homogeneous differential equations, for which linear
+            combinations of solutions are guaranteed to be solutions.
+        </p>
+
+        <theorem xml:id="thm-linear-combinations-odes-solution">
+            <title>Principle of Superposition</title>
+
+            <idx><h>principle of superposition</h></idx>
+            <statement>
+                <p>
+                    Let <m>y_1,y_2,\ldots,y_k</m> be solutions to the same
+                    linear homogeneous differential equation on a common
+                    interval <m>I</m>.
+                    Then any linear combination
+                    <md>
+                        y=c_1y_1+c_2y_2+\cdots+c_ky_k
+                    </md>
+                    is also a solution to the differential equation on <m>I</m>,
+                    where <m>c_1,c_2,\ldots,c_k</m> are arbitrary constants.
+                </p>
+            </statement>
+        </theorem>
+
+        <remark>
+            <p>
+                The principle of superposition will be particularly useful when
+                we begin solving higher-order differential equations in Module
+                SO and systems of differential equations in Module SD.
+            </p>
+
+            <p>
+                Rather than attempting to determine an entire family of
+                solutions at once, we will frequently determine several
+                individual solutions and then construct a family of solutions by
+                taking linear combinations of those individual solutions.
+            </p>
+
+            <p>
+                To understand when we can make use of the principle of
+                superposition, we must first establish what it means for a
+                differential equation to be linear and homogeneous.
+            </p>
+        </remark>
+    </subsection>
+
+    <subsection xml:id="sec-ode-classifying">
+        <title>Classifying Differential Equations</title>
+
+        <p>
+            We have now encountered several different kinds of differential
+            equations.
+            Although all of these equations describe relationships involving
+            functions and their derivatives, the mathematical structures of the
+            equations may be quite different.
+        </p>
+
+        <p>
+            As we develop techniques for solving differential equations, we will
+            find that a technique which is appropriate for one differential
+            equation may not be appropriate for another.
+            Consequently, it is useful to develop terminology which allows us to
+            describe the mathematical structure of a differential equation.
+        </p>
+
+        <definition xml:id="def-linear-nonlinear-odes">
+            <title>Linear/Nonlinear Differential Equations</title>
+
+            <idx><h>differential equations (linear)</h></idx>
+            <idx><h>differential equations (nonlinear)</h></idx>
+            <statement>
+                <p>
+                    A differential equation is <term>linear</term> if it can be
+                    written in the form
+                    <md>
+                        <mrow>
+                            a_n(x)y^{(n)}
+                            +a_{n-1}(x)y^{(n-1)}
+                            +\cdots
+                        </mrow>
+                        <mrow>
+                            +a_1(x)y'
+                            +a_0(x)y
+                            \amp = g(x),
+                        </mrow>
+                    </md>
+                    where the coefficients <m>a_0(x),a_1(x),\ldots,a_n(x)</m>
+                    and the function <m>g(x)</m> depend only on the independent
+                    variable <m>x</m>, and <m>a_n(x)</m> is not identically
+                    zero.
+                </p>
+
+                <p>
+                    Otherwise, the differential equation is said to be
+                    <term>nonlinear</term>.
+                </p>
+            </statement>
+        </definition>
+
+        <remark>
+            <p>
+                When determining whether a differential equation is linear, we
+                are interested in how the dependent variable and its derivatives
+                appear in the equation.
+            </p>
+
+            <p>
+                In particular, a linear differential equation cannot contain
+                uncancelled terms involving
+                <ul>
+                    <li>
+                        <p>
+                            Nonlinear powers of the dependent variable or its
+                            derivatives, such as <m>y^2</m> or <m>(y')^3</m>.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            Products involving the dependent variable and its
+                            derivatives, such as <m>yy'</m> or <m>y'y''</m>.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            Nonlinear functions of the dependent variable or its
+                            derivatives, such as <m>\sin(y)</m> or
+                            <m>e^{y'}</m>.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+
+            <p>
+                However, the coefficients of the dependent variable and its
+                derivatives may themselves be nonlinear functions of the
+                independent variable.
+            </p>
+
+            <p>
+                Thus, the presence of an exponential, trigonometric, or
+                polynomial expression in a differential equation does not
+                necessarily imply that the differential equation is nonlinear.
+            </p>
+        </remark>
+
+        <example>
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y'+3y=e^x.
+                    </md>
+                    Although the function <m>e^x</m> is not a linear function of
+                    <m>x</m>, the differential equation is linear because the
+                    dependent variable <m>y</m> and its derivative appear
+                    linearly in the equation.
+                </p>
+
+                <p>
+                    In the notation of <xref ref="def-linear-nonlinear-odes"/>,
+                    we have
+                    <md>
+                        a_1(x)=1,
+                        \qquad
+                        a_0(x)=3,
+                        \qquad
+                        g(x)=e^x.
+                    </md>
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    The differential equation
+                    <md>
+                        x^2y''+\sin(x)y'+e^xy=x^3
+                    </md>
+                    is also linear.
+                </p>
+
+                <p>
+                    Although several of the coefficients are nonlinear functions
+                    of <m>x</m>, each coefficient depends only on the
+                    independent variable.
+                    In particular,
+                    <md>
+                        <mrow>
+                            a_2(x) \amp = x^2
+                        </mrow>
+                        <mrow>
+                            a_1(x) \amp = \sin(x)
+                        </mrow>
+                        <mrow>
+                            a_0(x) \amp = e^x
+                        </mrow>
+                        <mrow>
+                            g(x) \amp = x^3.
+                        </mrow>
+                    </md>
+                    Consequently, the differential equation has the form of a
+                    linear differential equation.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Consider the differential equations
+                    <md>
+                        y'+\sin(x)y=0
+                    </md>
+                    and
+                    <md>
+                        y'+\sin(y)=0.
+                    </md>
+                    Although the equations appear similar, they have different
+                    mathematical structures.
+                </p>
+
+                <p>
+                    The first equation is linear because <m>\sin(x)</m> is a
+                    function of the independent variable and serves as a
+                    coefficient of <m>y</m>.
+                </p>
+
+                <p>
+                    The second equation is nonlinear because the dependent
+                    variable appears as the input to the sine function.
+                </p>
+
+                <p>
+                    Thus, it is important to distinguish between nonlinear
+                    functions of the independent variable and nonlinear
+                    expressions involving the dependent variable.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    The differential equation
+                    <md>
+                        yy'+x=0
+                    </md>
+                    is nonlinear because it contains a product of the dependent
+                    variable and its derivative.
+                </p>
+
+                <p>
+                    On an interval on which <m>y</m> is nonzero, we can
+                    rearrange the differential equation to obtain
+                    <md>
+                        y'=-\dfrac{x}{y}.
+                    </md>
+                    However, this does not make the differential equation
+                    linear.
+                    The dependent variable still appears nonlinearly in the
+                    equation.
+                </p>
+            </statement>
+        </example>
+
+        <note>
+            <p>
+                A linear differential equation does not necessarily have linear
+                functions as its solutions.
+            </p>
+
+            <p>
+                For example, the differential equation
+                <md>
+                    y'=2y
+                </md>
+                is linear, but its nonzero solutions are exponential functions
+                of the form
+                <md>
+                    y(x)=Ce^{2x}.
+                </md>
+                The term linear describes the mathematical structure of the
+                differential equation, not the shape of the graphs of its
+                solutions.
+            </p>
+        </note>
+
+        <remark>
+            <p>
+                When classifying a differential equation, we may first need to
+                rearrange or simplify the equation.
+            </p>
+
+            <p>
+                For example, the equation
+                <md>
+                    y'+y^2=3x+y^2
+                </md>
+                appears to contain a nonlinear term.
+                However, subtracting <m>y^2</m> from both sides gives
+                <md>
+                    y'=3x,
+                </md>
+                which is a linear differential equation.
+            </p>
+
+            <p>
+                Consequently, we must consider the mathematical relationship
+                described by the equation rather than simply the appearance of
+                the equation.
+            </p>
+
+            <p>
+                We must also be careful that any algebraic operations used to
+                rearrange a differential equation preserve the solutions under
+                consideration.
+                For example, dividing by an expression involving the dependent
+                variable may require us to exclude certain values of that
+                variable.
+            </p>
+        </remark>
+
+        <definition xml:id="def-order-ode">
+            <title>Order of a Differential Equation</title>
+
+            <idx><h>differential equation (order)</h></idx>
+            <statement>
+                <p>
+                    The <term>order</term> of a differential equation is the
+                    order of the highest derivative of the dependent variable
+                    appearing in the equation after simplification.
+                </p>
+            </statement>
+        </definition>
+
+        <example>
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y'+y=0.
+                    </md>
+                    Since the highest derivative appearing in the equation is
+                    the first derivative of <m>y</m>, the equation is a
+                    first-order differential equation.
+                </p>
+
+                <p>
+                    Similarly, the equation
+                    <md>
+                        y''+3y'+2y=0
+                    </md>
+                    is a second-order differential equation, while the equation
+                    <md>
+                        y^{(4)}-y''+y=0
+                    </md>
+                    is a fourth-order differential equation.
+                </p>
+
+                <p>
+                    Notice that a differential equation need not contain every
+                    derivative up to its highest-order derivative.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        (y')^3+y^5=x^2.
+                    </md>
+                    Although the equation contains powers of the dependent
+                    variable and its derivative, the highest derivative
+                    appearing in the equation is the first derivative.
+                </p>
+
+                <p>
+                    Thus, the equation is a first-order, nonlinear differential
+                    equation.
+                </p>
+
+                <p>
+                    In contrast, the differential equation
+                    <md>
+                        y''+(y')^3=0
+                    </md>
+                    is a second-order, nonlinear differential equation.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                The order of a differential equation provides information about
+                the kinds of relationships described by the equation.
+            </p>
+
+            <p>
+                For example, a first-order differential equation may describe a
+                relationship between a quantity and its rate of change.
+                A second-order differential equation may additionally describe
+                how the rate of change of that quantity is itself changing.
+            </p>
+
+            <p>
+                Recall our example involving the motion of an object.
+                If <m>s(t)</m> represents the position of the object, then
+                <md>
+                    s'(t)=v(t)
+                </md>
+                represents its velocity, while
+                <md>
+                    s''(t)=a(t)
+                </md>
+                represents its acceleration.
+            </p>
+
+            <p>
+                Thus, a second-order differential equation involving position
+                can describe relationships involving the position, velocity, and
+                acceleration of an object.
+            </p>
+        </remark>
+
+        <definition xml:id="def-homogeneous-nonhomogeneous-ode">
+            <title>(Non)Homogeneous Differential Equation</title>
+
+            <idx><h>differential equation (homogeneous)</h></idx>
+            <idx><h>differential equation (nonhomogeneous)</h></idx>
+            <idx><h>forcing term</h></idx>
+            <statement>
+                <p>
+                    Consider a linear differential equation written in the form
+                    <md>
+                        <mrow>
+                            a_n(x)y^{(n)}
+                            +a_{n-1}(x)y^{(n-1)}
+                            +\cdots
+                        </mrow>
+                        <mrow>
+                            +a_1(x)y'
+                            +a_0(x)y
+                            \amp = g(x).
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    If <m>g(x)=0</m> for every <m>x</m> in the interval under
+                    consideration, then the differential equation is said to be
+                    <term>homogeneous</term>.
+                </p>
+
+                <p>
+                    Otherwise, the differential equation is said to be
+                    <term>nonhomogeneous</term>.
+                </p>
+
+                <p>
+                    The function <m>g(x)</m> appearing on the right-hand side of
+                    the differential equation is frequently referred to as the
+                    <term>forcing term</term>.
+                </p>
+            </statement>
+        </definition>
+
+        <note>
+            <p>
+                Throughout this course, we will use the terms homogeneous and
+                nonhomogeneous in the context of linear differential equations.
+            </p>
+
+            <p>
+                There are other uses of the term homogeneous in the study of
+                differential equations, but those uses are distinct from the
+                definition given here.
+            </p>
+        </note>
+
+        <example>
+            <statement>
+                <p>
+                    The differential equation
+                    <md>
+                        y'''-x^2y'+y=0
+                    </md>
+                    is a third-order, linear, homogeneous differential equation.
+                </p>
+
+                <p>
+                    However, the differential equation
+                    <md>
+                        y'''-x^2y'+y=x
+                    </md>
+                    is a third-order, linear, nonhomogeneous differential
+                    equation.
+                </p>
+
+                <p>
+                    Notice that the two differential equations have the same
+                    order and the same coefficients.
+                    The only difference is the presence of the forcing term in
+                    the second differential equation.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y'+3y+5x=0.
+                    </md>
+                    Although the right-hand side of the differential equation is
+                    zero, the equation is not homogeneous.
+                </p>
+
+                <p>
+                    Rearranging the equation into the form given in
+                    <xref ref="def-linear-nonlinear-odes"/>, we obtain
+                    <md>
+                        y'+3y=-5x.
+                    </md>
+                    Thus, the forcing term is given by <m>g(x)=-5x</m>, and the
+                    equation is a first-order, linear, nonhomogeneous
+                    differential equation.
+                </p>
+
+                <p>
+                    Consequently, we cannot determine whether a linear
+                    differential equation is homogeneous simply by checking
+                    whether one side of the equation is equal to zero.
+                </p>
+            </statement>
+        </example>
+
+        <example>
+            <statement>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y''+4y=0.
+                    </md>
+                    If we think of <m>y(t)</m> as the position of an object,
+                    then the equation can be written as
+                    <md>
+                        y''=-4y.
+                    </md>
+                    Thus, the acceleration of the object is determined entirely
+                    by its position.
+                </p>
+
+                <p>
+                    Now consider the differential equation
+                    <md>
+                        y''+4y=\sin(t).
+                    </md>
+                    Rearranging gives
+                    <md>
+                        y''=-4y+\sin(t).
+                    </md>
+                    In this case, the acceleration of the object is determined
+                    by both its position and an additional influence which
+                    varies with time.
+                </p>
+
+                <p>
+                    The first equation is linear and homogeneous, while the
+                    second is linear and nonhomogeneous.
+                </p>
+
+                <p>
+                    In Module SO, we will investigate how the presence of a
+                    forcing term influences the behavior of solutions to a
+                    differential equation.
+                </p>
+            </statement>
+        </example>
+
+        <assemblage>
+            <title>Classifying a Differential Equation</title>
+
+            <p>
+                When classifying a differential equation, we will generally be
+                interested in answering the following questions:
+                <ol>
+                    <li>
+                        <p>
+                            What are the dependent and independent variables?
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            What is the highest-order derivative of the
+                            dependent variable appearing in the equation?
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            Can the equation be written in the form of a linear
+                            differential equation?
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            If the equation is linear, is the forcing term
+                            identically zero?
+                        </p>
+                    </li>
+                </ol>
+            </p>
+
+            <p>
+                The answers to these questions allow us to determine the order
+                of the differential equation, whether the differential equation
+                is linear or nonlinear, and, when appropriate, whether the
+                differential equation is homogeneous or nonhomogeneous.
+            </p>
+        </assemblage>
+
+        <example>
+            <statement>
+                <p>
+                    The following table illustrates the classification of
+                    several differential equations that we have encountered.
+                </p>
+
+                <table>
+                    <title>Classification of Differential Equations</title>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Differential Equation</cell>
+                            <cell>Order</cell>
+                            <cell>Linearity</cell>
+                            <cell>Homogeneity</cell>
+                        </row>
+
+                        <row>
+                            <cell><m>y'=2x</m></cell>
+                            <cell>1</cell>
+                            <cell>Linear</cell>
+                            <cell>Nonhomogeneous</cell>
+                        </row>
+
+                        <row>
+                            <cell><m>y'=2y</m></cell>
+                            <cell>1</cell>
+                            <cell>Linear</cell>
+                            <cell>Homogeneous</cell>
+                        </row>
+
+                        <row>
+                            <cell><m>y'=y^2</m></cell>
+                            <cell>1</cell>
+                            <cell>Nonlinear</cell>
+                            <cell>Not applicable</cell>
+                        </row>
+
+                        <row>
+                            <cell><m>y''+y=0</m></cell>
+                            <cell>2</cell>
+                            <cell>Linear</cell>
+                            <cell>Homogeneous</cell>
+                        </row>
+
+                        <row>
+                            <cell><m>y''+y=x^2</m></cell>
+                            <cell>2</cell>
+                            <cell>Linear</cell>
+                            <cell>Nonhomogeneous</cell>
+                        </row>
+
+                        <row>
+                            <cell><m>y''+\sin(y)=0</m></cell>
+                            <cell>2</cell>
+                            <cell>Nonlinear</cell>
+                            <cell>Not applicable</cell>
+                        </row>
+
+                        <row>
+                            <cell><m>y'''-xy'=0</m></cell>
+                            <cell>3</cell>
+                            <cell>Linear</cell>
+                            <cell>Homogeneous</cell>
+                        </row>
+
+                        <row>
+                            <cell><m>y^{(4)}+(y')^2=x</m></cell>
+                            <cell>4</cell>
+                            <cell>Nonlinear</cell>
+                            <cell>Not applicable</cell>
+                        </row>
+                    </tabular>
+                </table>
+            </statement>
+        </example>
+
+        <p>
+            Now that we have established what it means for a differential
+            equation to be linear and homogeneous, we can return to the
+            principle of superposition.
+        </p>
+
+        <example>
+            <title>Understanding the Principle of Superposition</title>
+
+            <statement>
+                <p>
+                    Suppose that <m>y_1</m> and <m>y_2</m> are both solutions to
+                    the linear homogeneous differential equation
+                    <md>
+                        a_2(x)y''+a_1(x)y'+a_0(x)y=0
+                    </md>
+                    on a common interval.
+                </p>
+
+                <p>
+                    Since <m>y_1</m> and <m>y_2</m> are solutions, we know that
+                    <md>
+                        a_2(x)y_1''
+                        +a_1(x)y_1'
+                        +a_0(x)y_1=0
+                    </md>
+                    and
+                    <md>
+                        a_2(x)y_2''
+                        +a_1(x)y_2'
+                        +a_0(x)y_2=0.
+                    </md>
+                </p>
+
+                <p>
+                    Now consider the linear combination
+                    <md>
+                        y=c_1y_1+c_2y_2.
+                    </md>
+                    Since <m>c_1</m> and <m>c_2</m> are constants, we have
+                    <md>
+                        <mrow>
+                            y' \amp = c_1y_1'+c_2y_2'
+                        </mrow>
+                        <mrow>
+                            y'' \amp = c_1y_1''+c_2y_2''.
+                        </mrow>
+                    </md>
+                    Substituting into the differential equation gives
+                    <md>
+                        <mrow>
+                            a_2y''+a_1y'+a_0y
+                            \amp =
+                            a_2(c_1y_1''+c_2y_2'')
+                        </mrow>
+                        <mrow>
+                            \amp \qquad
+                            +a_1(c_1y_1'+c_2y_2')
+                        </mrow>
+                        <mrow>
+                            \amp \qquad
+                            +a_0(c_1y_1+c_2y_2)
+                        </mrow>
+                        <mrow>
+                            \amp =
+                            c_1(a_2y_1''+a_1y_1'+a_0y_1)
+                        </mrow>
+                        <mrow>
+                            \amp \qquad
+                            +c_2(a_2y_2''+a_1y_2'+a_0y_2)
+                        </mrow>
+                        <mrow>
+                            \amp = c_1(0)+c_2(0)
+                        </mrow>
+                        <mrow>
+                            \amp = 0.
+                        </mrow>
+                    </md>
+                    Thus, <m>y=c_1y_1+c_2y_2</m> is also a solution to the
+                    differential equation.
+                </p>
+
+                <p>
+                    Notice that this argument depends on two important
+                    properties of the differential equation.
+                    <ul>
+                        <li>
+                            <p>
+                                Since the differential equation is linear, we
+                                can separate the expression involving the linear
+                                combination into expressions involving the
+                                individual solutions.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                Since the differential equation is homogeneous,
+                                each of those expressions is equal to zero.
+                            </p>
+                        </li>
+                    </ul>
+                    Consequently, both linearity and homogeneity play important
+                    roles in the principle of superposition.
+                </p>
+            </statement>
+        </example>
+
+        <remark>
+            <p>
+                If the differential equation in the preceding example were
+                instead nonhomogeneous, then we would have
+                <md>
+                    a_2(x)y''+a_1(x)y'+a_0(x)y=g(x).
+                </md>
+                If <m>y_1</m> and <m>y_2</m> were both solutions to this
+                differential equation, then the same argument would give
+                <md>
+                    <mrow>
+                        a_2y''+a_1y'+a_0y
+                        \amp = c_1g(x)+c_2g(x)
+                    </mrow>
+                    <mrow>
+                        \amp = (c_1+c_2)g(x),
+                    </mrow>
+                </md>
+                where <m>y=c_1y_1+c_2y_2</m>.
+            </p>
+
+            <p>
+                Thus, since the forcing term is not identically zero, the linear
+                combination would satisfy the original nonhomogeneous
+                differential equation precisely when <m>c_1+c_2=1</m>.
+            </p>
+
+            <p>
+                This explains why, in one of our earlier examples, the average
+                of two solutions to the differential equation
+                <md>
+                    y'=2x
+                </md>
+                was also a solution, while the sum of the two solutions was not.
+            </p>
+
+            <p>
+                In Module SO, we will further investigate the relationship
+                between solutions to homogeneous and nonhomogeneous linear
+                differential equations.
+            </p>
+        </remark>
+
+        <exercise>
+            <statement>
+                <p>
+                    Determine the order and linearity status of each of the
+                    following differential equations.
+                    If the differential equation is linear, also determine
+                    whether it is homogeneous or nonhomogeneous.
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                <m>
+                                    \sin(t)\dfrac{d^2x}{dt^2}
+                                    +\cos(t)x=t^2
+                                </m>
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                <m>y''+3y+5x=0</m>
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                <m>x''+tx^2=t</m>
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                <m>y'+e^xy=0</m>
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                <m>y'+e^y=0</m>
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                <m>y'''+xy''-y=0</m>
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                <m>(y'')^2+y'=x</m>
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                <m>y''+y^2=4x+y^2</m>
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+
+                <p>
+                    For each differential equation, determine whether the
+                    principle of superposition guarantees that arbitrary linear
+                    combinations of solutions are also solutions.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise>
+            <statement>
+                <p>
+                    Construct an example of each of the following kinds of
+                    differential equations:
+                    <ol marker="a.">
+                        <li>
+                            <p>
+                                A first-order, linear, homogeneous differential
+                                equation.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                A first-order, linear, nonhomogeneous
+                                differential equation.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                A first-order, nonlinear differential equation.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                A second-order, linear, homogeneous differential
+                                equation with at least one nonconstant
+                                coefficient.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                A third-order, nonlinear differential equation.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+
+                <p>
+                    Explain how the mathematical structure of each equation
+                    satisfies the given description.
+                </p>
+            </statement>
+        </exercise>
+
+        <assemblage>
+            <title>Understanding Differential Equations</title>
+
+            <p>
+                Throughout this section, we have primarily been concerned with
+                understanding differential equations and their solutions rather
+                than developing techniques for determining those solutions.
+            </p>
+
+            <p>
+                The following ideas will provide a foundation for our subsequent
+                study of differential equations:
+                <ul>
+                    <li>
+                        <p>
+                            A differential equation describes a relationship
+                            involving a function and its derivatives.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            A solution is a function which satisfies that
+                            relationship throughout an interval.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            A differential equation may have an entire family of
+                            solutions rather than a single solution.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            Initial conditions provide additional information
+                            about the particular solution being sought.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            The mathematical structure of a differential
+                            equation influences the mathematical properties of
+                            its solutions.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+        </assemblage>
+
+        <p>
+            As we begin developing techniques for solving differential
+            equations, we will frequently use the structure of a differential
+            equation to determine which techniques are appropriate.
+        </p>
+
+        <p>
+            In the next section, we will begin investigating a technique for
+            determining solutions to certain first-order differential equations.
+            This technique will build upon familiar ideas from differential and
+            integral calculus.
+        </p>
     </subsection>
 </section>

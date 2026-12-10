@@ -1,0 +1,103 @@
+<p>
+    Consider the initial value problem
+    <m>y'=2x</m>, <m>y(a)=b</m>.
+</p>
+
+<slider name="a"
+        from="-2"
+        to="2"
+        step="0.5"
+        initialValue="1"
+        showValue="true">
+    <label>Initial input a</label>
+</slider>
+
+<slider name="b"
+        from="-2"
+        to="6"
+        step="0.5"
+        initialValue="4"
+        showValue="true">
+    <label>Initial output b</label>
+</slider>
+
+<graph xmin="-3"
+       xmax="3"
+       ymin="-6"
+       ymax="10">
+
+    <xLabel>x</xLabel>
+    <yLabel>y</yLabel>
+
+    <function styleNumber="3">
+        x^2-6
+    </function>
+
+    <function styleNumber="3">
+        x^2-4
+    </function>
+
+    <function styleNumber="3">
+        x^2-2
+    </function>
+
+    <function styleNumber="3">
+        x^2
+    </function>
+
+    <function styleNumber="3">
+        x^2+2
+    </function>
+
+    <function styleNumber="3">
+        x^2+4
+    </function>
+
+    <function styleNumber="3">
+        x^2+6
+    </function>
+
+    <function styleNumber="1">
+        x^2+$b-$a^2
+    </function>
+
+    <point styleNumber="2"
+           fixed="true">
+        ($a,$b)
+    </point>
+
+</graph>
+
+<p>
+    Initial point:
+    <math>($a,$b)</math>.
+</p>
+
+<p>
+    Recall that the general solution is
+    <m>y(x)=x^2+C</m>.
+</p>
+
+<p>
+    The initial condition requires that
+    <m>C=b-a^2</m>.
+</p>
+
+<p>
+    The resulting value of C is
+    <math simplify="full">$b-$a^2</math>.
+</p>
+
+<p>
+    The particular solution is
+    <m>y(x)=</m><math simplify="full">
+        x^2+$b-$a^2
+    </math>.
+</p>
+
+<p>
+    Vary the initial input and initial output.
+    Can you find two different initial
+    conditions that select the same
+    particular solution?
+</p>

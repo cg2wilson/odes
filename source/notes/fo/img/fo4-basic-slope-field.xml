@@ -1,0 +1,33 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo4-basic-slope-field">
+
+    <diagram dimensions="(400,400)" margins="25">
+
+        <definition>
+            f(x,y) = x-y
+        </definition>
+
+        <coordinates bbox="(-2.5,-2.5,2.5,2.5)">
+
+            <grid/>
+            <axes xlabel="x" ylabel="y"/>
+
+            <slope-field at="slope-field"
+                         function="f"
+                         stroke="black"
+                         spacings="((-2,0.5,2),(-2,0.5,2))"
+                         thickness="1"
+                         arrows="no"/>
+
+        </coordinates>
+
+        <annotations text="The slope field for the differential equation y prime equals x minus y.">
+
+            <annotation ref="slope-field"
+                        text="The slope field contains horizontal segments along the line y equals x. Segments below this line have positive slopes, while segments above the line have negative slopes. Parallel diagonal lines contain segments having identical slopes."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>
