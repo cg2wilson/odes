@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+</style>
+<script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
+startMathJax({
+hasWebworkReps: false,
+hasSage: false,
+isReact: false,
+htmlPresentation: false,
+lang: "en-US",
+});
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/style.css">
+<script onload="onLoad()" type="module" src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/doenet-standalone.js"></script><script>function onLoad() {window.renderDoenetViewerToContainer(document.querySelector(".doenetml-applet"))}</script>
+</head>
+<body class="ptx-content ignore-math">
+<div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lrbrace}[1]{\left\lbrace #1 \right\rbrace}
+\newcommand{\lrpar}[1]{\left( #1 \right)}
+\newcommand{\lrangle}[1]{\left\langle #1 \right\rangle}
+\newcommand{\inv}[1]{#1^{-1}}
+\newcommand{\ds}{\displaystyle}
+\renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div style="aspect-ratio: 1.333333333333333;"><div class="doenetml-applet" data-doenet-add-virtual-keyboard="false" data-doenet-send-resize-events="true">
+<div class="doenetml-loading" style="text-align:center">
+<p><img src="https://www.doenet.org/Doenet_Logo_Frontpage.png"></p>
+<p>Waiting on the page to load...</p>
+</div>
+<script type="text/doenetml">
+                            <p>
+    Consider the initial value problem
+    <m>x'=(1-2t)x</m>,
+    <m>x(0)=b</m>.
+</p>
+
+<slider name="b"
+        from="-5"
+        to="5"
+        step="0.5"
+        initialValue="5"
+        showValue="true">
+    <label>Initial value b</label>
+</slider>
+
+<booleanInput name="showSolution"
+              prefill="false">
+    <label>Show solution curve</label>
+</booleanInput>
+
+<graph xmin="-2"
+       xmax="4"
+       ymin="-8"
+       ymax="8">
+
+    <xLabel>t</xLabel>
+    <yLabel>x</yLabel>
+
+    <map>
+        <template>
+            <map>
+                <template>
+                    <lineSegment
+                        endpoints="
+                        ($u-0.14/sqrt(1+((1-2*$u)*$v)^2),
+                         $v-0.14*(1-2*$u)*$v/sqrt(1+((1-2*$u)*$v)^2))
+                        ($u+0.14/sqrt(1+((1-2*$u)*$v)^2),
+                         $v+0.14*(1-2*$u)*$v/sqrt(1+((1-2*$u)*$v)^2))
+                        "
+                        fixed="true"
+                        styleNumber="2"/>
+                </template>
+
+                <sources alias="v">
+                    <sequence from="-7"
+                              to="7"
+                              step="1"/>
+                </sources>
+            </map>
+        </template>
+
+        <sources alias="u">
+            <sequence from="-2"
+                      to="4"
+                      step="0.5"/>
+        </sources>
+    </map>
+
+    <lineSegment
+        endpoints="(0.5,-8) (0.5,8)"
+        fixed="true"
+        styleNumber="3"/>
+
+    <point fixed="true"
+           styleNumber="1">
+        (0,$b)
+    </point>
+
+    <function styleNumber="1"
+              hide="not $showSolution">
+        $b*e^(x-x^2)
+    </function>
+
+    <point fixed="true"
+           styleNumber="3"
+           hide="not $showSolution">
+        (0.5,$b*e^(0.25))
+    </point>
+
+</graph>
+
+<p>
+    Before revealing the solution curve,
+    use the slope field to predict
+    the behavior of the solution.
+</p>
+
+<p>
+    On which intervals do you expect
+    the solution to increase?
+</p>
+
+<p>
+    On which intervals do you expect
+    the solution to decrease?
+</p>
+
+<p>
+    Reveal the solution curve and
+    compare it with your predictions.
+</p>
+
+<p>
+    Now select a negative initial value.
+    How does the behavior of the
+    solution change?
+</p>
+
+<p>
+    Finally, investigate the initial
+    value zero.
+</p>
+                        </script>
+</div></div>
+</body>
+</html>

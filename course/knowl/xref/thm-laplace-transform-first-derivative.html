@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: denver                         *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="theorem theorem-like"><h2 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.32</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">The Laplace Transform of a Derivative.</span>
+</h2>
+<div class="para">Suppose that <span class="process-math">\(f(t)\)</span> is continuous on <span class="process-math">\([0,\infty)\text{,}\)</span> that <span class="process-math">\(f'(t)\)</span> is piecewise continuous on every finite interval, and that both functions are of exponential order.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#thm-laplace-transform-first-derivative-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical">
+<div class="para">If</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\mathcal{L}\lrbrace{f(t)}=F(s),
+\end{equation*}
+</div>
+<div class="para">then, for sufficiently large values of <span class="process-math">\(s\text{,}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\mathcal{L}\lrbrace{f'(t)}
+=
+sF(s)-f(0).
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#thm-laplace-transform-first-derivative-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Theorem 1.3.32: The Laplace Transform of a Derivative"><a tabindex="-1" href="#thm-laplace-transform-first-derivative" title="Copy heading and permalink for Theorem 1.3.32: The Laplace Transform of a Derivative" aria-label="Copy heading and permalink for Theorem 1.3.32: The Laplace Transform of a Derivative">🔗</a></div>
+</article>
+<details class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h2 class="heading"><span class="type">Proof<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h2></summary>
+<article class="hiddenproof knowl__content">
+<div class="para logical">
+<div class="para">Using the definition of the Laplace transform gives</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\mathcal{L}\lrbrace{f'(t)}
+=
+\lim_{N\to\infty}
+\int_0^N f'(t)e^{-st}\,dt.
+\end{equation*}
+</div>
+<div class="para">We can use integration by parts with</div>
+<div class="displaymath process-math">
+\begin{equation*}
+u=e^{-st},
+\qquad dv=f'(t)\,dt.
+\end{equation*}
+</div>
+<div class="para">Then</div>
+<div class="displaymath process-math">
+\begin{equation*}
+du=-se^{-st}\,dt,
+\qquad v=f(t).
+\end{equation*}
+</div>
+<div class="para">Consequently,</div>
+<div class="displaymath process-math">
+\begin{align*}
+\mathcal{L}\lrbrace{f'(t)}
+\amp =
+\lim_{N\to\infty}
+\left[f(t)e^{-st}\right]_0^N\\
+\amp \qquad
++s\lim_{N\to\infty}
+\int_0^N f(t)e^{-st}\,dt\\
+\amp =
+\lim_{N\to\infty}
+f(N)e^{-sN}
+-f(0)\\
+\amp \qquad
++s\mathcal{L}\lrbrace{f(t)}.
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#thm-laplace-transform-first-derivative-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Since <span class="process-math">\(f(t)\)</span> is of exponential order, for sufficiently large values of <span class="process-math">\(s\text{,}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\lim_{N\to\infty}f(N)e^{-sN}=0.
+\end{equation*}
+</div>
+<div class="para">Consequently,</div>
+<div class="displaymath process-math">
+\begin{align*}
+\mathcal{L}\lrbrace{f'(t)}
+\amp =
+s\mathcal{L}\lrbrace{f(t)}
+-f(0)\\
+\amp =
+sF(s)-f(0).
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#thm-laplace-transform-first-derivative-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Proof 1.3.32.1"><a tabindex="-1" href="#thm-laplace-transform-first-derivative-3" title="Copy heading and permalink for Proof 1.3.32.1" aria-label="Copy heading and permalink for Proof 1.3.32.1">🔗</a></div>
+</article></details><span class="incontext"><a class="internal" href="fo3.html#thm-laplace-transform-first-derivative">In Context</a></span>
+</body>
+</html>

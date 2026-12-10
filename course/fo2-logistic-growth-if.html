@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+</style>
+<script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
+startMathJax({
+hasWebworkReps: false,
+hasSage: false,
+isReact: false,
+htmlPresentation: false,
+lang: "en-US",
+});
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/style.css">
+<script onload="onLoad()" type="module" src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/doenet-standalone.js"></script><script>function onLoad() {window.renderDoenetViewerToContainer(document.querySelector(".doenetml-applet"))}</script>
+</head>
+<body class="ptx-content ignore-math">
+<div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lrbrace}[1]{\left\lbrace #1 \right\rbrace}
+\newcommand{\lrpar}[1]{\left( #1 \right)}
+\newcommand{\lrangle}[1]{\left\langle #1 \right\rangle}
+\newcommand{\inv}[1]{#1^{-1}}
+\newcommand{\ds}{\displaystyle}
+\renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div style="aspect-ratio: 1.333333333333333;"><div class="doenetml-applet" data-doenet-add-virtual-keyboard="false" data-doenet-send-resize-events="true">
+<div class="doenetml-loading" style="text-align:center">
+<p><img src="https://www.doenet.org/Doenet_Logo_Frontpage.png"></p>
+<p>Waiting on the page to load...</p>
+</div>
+<script type="text/doenetml">
+                            <p>
+    Consider the logistic differential equation
+    <m>P'=kP(1-P/1000)</m>.
+</p>
+
+<slider name="p0"
+        from="0"
+        to="1500"
+        step="100"
+        initialValue="100"
+        showValue="true">
+    <label>Initial population</label>
+</slider>
+
+<slider name="k"
+        from="0.1"
+        to="0.5"
+        step="0.1"
+        initialValue="0.3"
+        showValue="true">
+    <label>Growth parameter k</label>
+</slider>
+
+<graph xmin="0"
+       xmax="25"
+       ymin="-100"
+       ymax="1600">
+
+    <xLabel>t</xLabel>
+    <yLabel>P</yLabel>
+
+    <function styleNumber="2">
+        1000
+    </function>
+
+    <function styleNumber="2">
+        0
+    </function>
+
+    <function styleNumber="1">
+        1000*$p0/($p0+(1000-$p0)*e^(-$k*x))
+    </function>
+
+    <point styleNumber="1"
+           fixed="true">
+        (0,$p0)
+    </point>
+
+</graph>
+
+<p>
+    Carrying capacity: 1000.
+</p>
+
+<p>
+    Initial population:
+    <math>$p0</math>.
+</p>
+
+<p>
+    Initial rate of population change:
+    <math simplify="full">
+        $k*$p0*(1-$p0/1000)
+    </math>.
+</p>
+
+<p>
+    Investigate initial populations below,
+    equal to, and above carrying capacity.
+</p>
+
+<p>
+    What happens when the initial population
+    is zero?
+</p>
+
+<p>
+    Keep the initial population fixed and
+    vary k. Does changing k change the
+    limiting population?
+</p>
+                        </script>
+</div></div>
+</body>
+</html>
