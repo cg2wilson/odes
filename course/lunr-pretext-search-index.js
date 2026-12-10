@@ -1941,8 +1941,8 @@ var ptx_lunr_docs = [
   "url": "fo5.html",
   "type": "Section",
   "number": "1.5",
-  "title": "FO5: Equilibrium Points &amp; Autonomous Equations",
-  "body": " FO5: Equilibrium Points & Autonomous Equations     I can determine the equilibrium solutions of autonomous differential equations and use a phase line (and associated terminology) to describe their behavior.      Autonomous Equations   Autonomous Equation  autonomous equation   A differential equation is said to be autonomous if it can be written in the form That is, the differential equation does not depend on the independent variable.     Solving Autonomous Equations  All autonomous equations are separable, and so can be solved using that technique; not all will result in closed-form solutions.     Autonomous equations have particularly nice slope fields.  Consider the differential equation This is of the form given by , so we should expect solutions to look like logistic functions. Indeed, solving results in for some constant . The resulting slope field takes the form below.      f(x,y) = 0.1*y*(5-y)        x    y(x)   gap = 1                 The slope field for the equation .   The blue solution curves correspond to initial values for which the solution is bounded below by 0 and grows to the carrying capacity of the system; the red solution curves show initial values below zero, and the green solution curves show initial values above .  Note the horizontal lines which create asymptotes for the solution curves. We call these output values equilibrium solutions       Equilibrium Solutions & Phase Lines   Equilibrium Solution  equilibrium solution (autonomous equation)   An equilibrium solution for an autonomous ODE occurs when       In , we see from that there are two equilibrium solutions: and .  If we assume that the example describes the growth of a population, then the equilibrium solutions are communicating the carrying capacity of the population ( ) and the zero-population point ( ).  For initial values within the interval , we see population growth to the equilibrium point; for initial values outside of the equilibrium solutions, we see either a tendency away from (initial conditions below 0) or toward (initial conditions above 5) the equilibrium solutions. Physically, the first set of initial conditions don't make sense in a population context, but the second set of initial conditions demonstrate that when population is above the carrying capacity, it will always tend back toward the carrying capacity of the system.     When analyzing the qualitative behavior of autonomous differential equations, we can use a phase line or phase diagram to capture the entirety of the behavior without sketching the slope field.    Phase Line\/Phase Diagram  phase line  phase diagram   For an autonomous differential equation, the phase line or phase diagram for the differential equation is a diagram which captures the long-term behavior, drawn in the form of a line.      Again drawing on , from the slope field in , we note that initial conditions above the carrying capacity result in solutions tending down toward the carrying capacity, while those below the zero-point tend toward .  To draw the phase line, draw a line (traditionally vertical, but horizontal communicates the same idea) with the equilibrium points marked.  Then, use the information given to draw arrows in the segments created to indicate the direction of flow of the solutions.  The phase line for is shown below.          y(x) = 5  y(x) = 0      The phase line for the solutions to the equation      Source\/Sink\/Node  source  sink  node   An equilibrium solution is said to be a source if solution curves nearby tend away from the equilibrium solution.  An equilibrium solution is said to be a sink if solution curves nearby tend toward the equilibrium solution.  An equilibrium solution is said to be a node if it exhibits both source and sink behavior.      For and , the equilibrium solution is a sink because the solutions on either side tend toward 5; on the other hand, is a source because the solutions on either side tend away from 0.      For each differential equation below, draw the phase line and classify each equilibrium solution as a sink, source, or node.                             "
+  "title": "FO5: Equilibrium Solutions &amp; Autonomous Equations",
+  "body": " FO5: Equilibrium Solutions & Autonomous Equations     I can determine the equilibrium solutions of autonomous differential equations and use a phase line (and associated terminology) to describe their behavior.      In FO4, we investigated how a slope field can provide information about the behavior of solutions to a differential equation without requiring us to determine expressions for those solutions.  In particular, we observed that the differential equation prescribes a slope at each point in its domain. The slope field provides a graphical representation of this assignment of slopes.  However, suppose that the rate of change of a quantity depends only on the current value of that quantity.  For example, consider a population whose rate of growth depends only on the current size of the population. Two populations of the same size would experience the same rate of growth, regardless of when they attain that size.  A differential equation describing such a relationship might take the form Notice that the independent variable does not appear explicitly on the right-hand side of the differential equation.  In this section, we will investigate how this additional structure allows us to simplify the graphical representation of a differential equation and develop a more systematic approach to analyzing the behavior of its solutions.    Autonomous Equations   Autonomous Equation  autonomous equation   A first-order differential equation is said to be autonomous if it can be written in the form That is, the rate of change of the dependent variable depends only on the value of the dependent variable and not explicitly on the independent variable.     Identifying Autonomous Differential Equations   Consider the differential equations Each of these differential equations is autonomous because the expression on the right-hand side depends only on the dependent variable.  On the other hand, the differential equations are not autonomous because the expressions on the right-hand sides depend explicitly on the independent variable.     The classification of a differential equation as autonomous is distinct from its classification as linear or nonlinear.  For example, the differential equation is both linear and autonomous, whereas the differential equation is nonlinear and autonomous.  Consequently, determining whether a differential equation is autonomous provides information about its structure that is not captured by determining whether it is linear or nonlinear.   To understand why autonomous differential equations are particularly useful when investigating qualitative behavior, recall how we construct a slope field.  For a differential equation of the form the slope associated with the point is given by .  However, if the differential equation is autonomous, then the slope associated with the point is simply Consequently, every point having the same vertical coordinate is assigned the same slope.   Comparing the slope fields of the nonautonomous equation and the autonomous equation .      f(x,y)=x-y        y'=x-y            f(x,y)=2-y        y'=2-y           In , notice that the slope field of the autonomous differential equation exhibits a pattern of identical slopes along horizontal lines.  Consequently, if we know the slopes along one vertical line in the slope field, then we know the slopes along every other vertical line.  Much of the information contained in the slope field is therefore repeated. We will use this observation to develop a simpler graphical representation of an autonomous differential equation.   Solving Autonomous Equations  Every first-order autonomous differential equation of the form is separable.  On intervals where , separating variables gives Integrating both sides gives   However, it may not be possible to evaluate the integral using elementary functions or to solve the resulting equation explicitly for .  Further, dividing by may exclude constant solutions for which .  Consequently, qualitative analysis remains useful even though autonomous differential equations are separable.    Logistic Growth as an Autonomous Equation   Consider the differential equation This differential equation is of the form associated with logistic growth.  Since the differential equation is autonomous, the rate of change of depends only on the current value of .  Before determining an expression for a solution, let us investigate the rates of change prescribed by the differential equation.   Selected Rates of Change for       Behavior      Decreasing      Zero rate of change      Increasing      Increasing      Zero rate of change      Decreasing     Notice that the sign of the rate of change depends on the position of relative to zero and five.  Using separation of variables, we can determine the nonconstant solutions where is a nonzero constant and the solution is defined on an interval on which the denominator is nonzero.  The differential equation also admits the constant solutions    The slope field of together with several solution curves.     f(x,y)=0.1*y*(5-y)  sol(x,b)=5*b\/(b+(5-b)*exp(-0.5*x))  g1(x)=sol(x,0.5)  g2(x)=sol(x,1.5)  g3(x)=sol(x,3)  g4(x)=sol(x,6)  g5(x)=sol(x,7)  g6(x)=sol(x,-0.5)                             Notice in that the constant solution curves separate the plane into three regions.  Solutions beginning between zero and five increase toward five, whereas solutions beginning above five decrease toward five.  Solutions beginning below zero decrease away from zero.  If the differential equation describes the growth of a population, then the value represents the carrying capacity of the system. Negative values of , although mathematically meaningful, would not be meaningful in that population context.     Although the explicit solution allows us to verify the behavior observed in the slope field, much of this behavior can be determined directly from the differential equation.  In particular, the sign of tells us whether solutions increase or decrease.  Further, the values at which identify constant solutions that organize the behavior of the nonconstant solutions.     Equilibrium Solutions & Phase Lines   Equilibrium Solutions  In the preceding example, we observed that certain values of the dependent variable result in a rate of change equal to zero.  Since the differential equation is autonomous, the rate of change remains zero whenever the dependent variable remains at one of those values.  Consequently, these values give rise to constant solutions.   Equilibrium Solution  equilibrium solution  equilibrium point   Consider an autonomous differential equation of the form If a constant satisfies then the constant function is called an equilibrium solution to the differential equation.  The corresponding value is called an equilibrium point or an equilibrium value .    To understand why the condition produces an equilibrium solution, suppose that Since is constant, Substituting the constant function into the differential equation gives Thus, the constant function satisfies the differential equation precisely when .   We should distinguish between an equilibrium point and an equilibrium solution.  An equilibrium point is a value of the dependent variable, whereas an equilibrium solution is a constant function taking that value.  For example, for the differential equation the number five is an equilibrium point, while the constant function is an equilibrium solution.    Determining Equilibrium Solutions   Consider the differential equation To determine its equilibrium solutions, we solve The resulting equilibrium points are Consequently, the equilibrium solutions are the constant functions   Notice that we have determined three solutions to the differential equation without using separation of variables or the Laplace transform.     Equations without Equilibrium Solutions   Consider the autonomous differential equation An equilibrium point would satisfy Since this equation has no real solutions, the differential equation has no real equilibrium solutions.  Further, since for every real value of , every real solution is increasing throughout its interval of existence.     An autonomous differential equation need not have an equilibrium solution.  It may have no equilibrium solutions, finitely many equilibrium solutions, or infinitely many equilibrium solutions.  For example, the differential equation has an equilibrium solution corresponding to every integer multiple of .     From Slope Fields to Phase Lines  Recall that the slope field of an autonomous differential equation contains identical slopes along horizontal lines.  Consequently, we can determine whether a solution increases or decreases at a particular value of the dependent variable without knowing the value of the independent variable.  For example, consider again If , then Regardless of when a solution attains the value two, the solution is increasing at that point.  Similarly, if , then Regardless of when a solution attains the value six, the solution is decreasing at that point.  Thus, rather than drawing a slope field in a two-dimensional coordinate plane, we can represent the direction of change using arrows on a single axis representing the dependent variable.   Phase Line\/Phase Diagram  phase line  phase diagram   A phase line , also called a phase diagram in the context of a scalar autonomous differential equation, is a one-dimensional graphical representation of the direction of change of solutions to   Equilibrium points are marked on the line, and arrows indicate whether the dependent variable increases or decreases between equilibrium points.     The phase line associated with .        y    0    5         y'\\lt 0    y'\\gt 0    y'\\lt 0             The phase line in contains much of the qualitative information present in the slope field in .  In particular,   The equilibrium points are located at zero and five.    The downward arrow below zero indicates that solutions decrease when .    The upward arrow between zero and five indicates that solutions increase when .    The downward arrow above five indicates that solutions decrease when .      The arrows on a phase line describe the direction in which the dependent variable changes as the independent variable increases.  They do not describe the magnitude of the rate of change.  Consequently, a phase line is a simpler representation than a slope field, but it does not retain all of the information contained in the slope field.    A phase line can be drawn vertically or horizontally.  When drawn vertically, upward arrows indicate increasing behavior and downward arrows indicate decreasing behavior.  When drawn horizontally, rightward arrows indicate increasing behavior and leftward arrows indicate decreasing behavior.  In these notes, we will generally draw phase lines vertically so that their orientation agrees with the dependent-variable axis of a slope field.    Constructing a Phase Line  Suppose that is continuous on an interval and that we wish to construct a phase line for    Determine the equilibrium points by solving .    Draw a line representing the dependent variable and mark the equilibrium points.    Determine the sign of on each interval between consecutive equilibrium points and on the remaining intervals of the domain.    Draw an arrow in the direction of increasing values wherever .    Draw an arrow in the direction of decreasing values wherever .       Continuity is important in the preceding process.  If is continuous and has no zeros on an interval, then the Intermediate Value Theorem guarantees that cannot change signs on that interval.  Consequently, evaluating at one point in such an interval is sufficient to determine its sign throughout the interval.    Constructing a Phase Line Algebraically   Consider the differential equation We previously determined the equilibrium points These equilibrium points partition the real number line into four intervals.  Since the function is continuous, we can determine its sign on each interval by evaluating it at a representative value.   Sign Analysis for     Interval  Test Value   Direction       Decreasing       Increasing       Decreasing       Increasing      The graph of and the corresponding phase line for .      f(y)=(y+2)*(y-1)*(y-3)        -2    1    3                  y     -2    1    3                    Notice that we have constructed the phase line without constructing a slope field or determining expressions for the nonconstant solutions.  Further, notice the relationship between the graph of the rate function and the phase line.  Where the graph of lies above its horizontal axis, the phase line contains upward arrows. Where the graph of lies below its horizontal axis, the phase line contains downward arrows.     The graph of the rate function is not the graph of a solution to the differential equation.  The graph of describes the relationship between the value of the dependent variable and its rate of change.  A solution curve, on the other hand, describes how the dependent variable changes as a function of the independent variable.     Classifying Equilibrium Solutions  Equilibrium solutions provide more than examples of constant solutions to a differential equation.  They also provide a means of organizing the behavior of nearby nonconstant solutions.  For example, suppose that a system is initially at an equilibrium value and that a small disturbance changes the value of the dependent variable.  We might ask whether the system returns toward its original equilibrium value or moves farther away from it.  The phase line provides a graphical means of investigating this question.   Source\/Sink\/Node  source  sink  node  semistable equilibrium   Suppose that is an isolated equilibrium point of an autonomous differential equation.  The equilibrium solution is said to be a source if sufficiently nearby nonconstant solutions move away from the equilibrium value on both sides as the independent variable increases.  The equilibrium solution is said to be a sink if sufficiently nearby nonconstant solutions move toward the equilibrium value on both sides.  The equilibrium solution is said to be a node , or a semistable equilibrium , if sufficiently nearby nonconstant solutions move toward the equilibrium value on one side and away from it on the other.     The four possible local phase-line patterns associated with an isolated equilibrium point.         c     Source      c     Sink      c     Node      c     Node              Notice in that the classification of an equilibrium point depends on the directions of the arrows immediately above and below that point.  Consequently, we do not need to know the behavior of solutions far away from an equilibrium point in order to classify it.   The classifications of source, sink, and node are local classifications.  Under the usual continuity and uniqueness assumptions, a sink is an asymptotically stable equilibrium because sufficiently nearby solutions remain nearby and approach the equilibrium value.  A source is unstable because arbitrarily small disturbances can produce solutions that move away from the equilibrium value.  A semistable equilibrium attracts solutions from one side and repels solutions from the other. It is therefore not stable with respect to arbitrary sufficiently small disturbances from both sides.  The term node will have a different geometric meaning when we investigate systems of differential equations in Module SD.    Classifying the Logistic Equilibria   Consider again the differential equation From , we see that the arrows immediately above and below zero point away from zero.  Consequently, the equilibrium solution is a source.  On the other hand, the arrows immediately above and below five point toward five. Consequently, the equilibrium solution is a sink.   Investigating the behavior of logistic solutions corresponding to different initial values.    In , select different nonnegative initial values.  In particular, compare solutions beginning slightly above and slightly below five.  How does changing the initial value influence the behavior of the solution?  Next, compare the constant solution beginning at zero with solutions beginning at small positive values.  Although these initial values are close together, their corresponding solutions exhibit substantially different long-term behavior.     Investigating a Semistable Equilibrium   Consider the differential equation The only equilibrium point is zero.  Since whenever , solutions increase both above and below the equilibrium value.  Consequently, solutions beginning below zero move toward zero, whereas solutions beginning above zero move away from zero.   The slope field and phase line for . The equilibrium solution is semistable.      f(x,y)=y^2  g1(x)=-1\/(1+x)  g2(x)=-2\/(1+2*x)  g3(x)=0.5\/(1-0.5*x)  g4(x)=1\/(1-x)                               y    0                Thus, the equilibrium solution exhibits both source and sink behavior. It is a semistable equilibrium.      Classifying Equilibria Using the Rate Function  Thus far, we have classified equilibrium solutions by determining the signs of the rate function on either side of an equilibrium point.  However, recall from differential calculus that the derivative of a function provides information about its local behavior.  Suppose that is an equilibrium point of the differential equation Then .  If , then the graph of crosses its horizontal axis from below to above at .  Consequently, the rate function is negative immediately below and positive immediately above .  The corresponding arrows on the phase line point away from the equilibrium value.  Similarly, if , then the graph of crosses its horizontal axis from above to below, and the corresponding arrows point toward the equilibrium value.   Derivative Test for Equilibrium Solutions   Suppose that is continuously differentiable near an equilibrium point of the autonomous differential equation    If , then the equilibrium solution is a source.    If , then the equilibrium solution is a sink.    If , then the test is inconclusive.        Applying the Derivative Test   Consider the differential equation The equilibrium points are zero and five.  Letting we obtain Consequently, so the equilibrium solution is a source.  Similarly, so the equilibrium solution is a sink.     When the Derivative Test Is Inconclusive   Consider the three differential equations Each differential equation has an equilibrium point at zero.  Further, the derivative of each corresponding rate function is zero at that equilibrium point.  Consequently, the derivative test is inconclusive in all three cases.   Three rate functions having a horizontal tangent at their equilibrium point but producing different phase-line behavior.     f(y)=y^3  g(y)=-y^3  h(y)=y^2         f(y)=y^3   Source         f(y)=-y^3   Sink         f(y)=y^2   Semistable           Nevertheless, examining the signs of the rate functions shows that   For , the equilibrium solution is a source.    For , the equilibrium solution is a sink.    For , the equilibrium solution is semistable.        The derivative test provides sufficient conditions for identifying sources and sinks.  However, an equilibrium point at which may be a source, a sink, or a semistable equilibrium.  Consequently, the sign analysis used to construct a phase line remains the more general method for classifying isolated equilibrium points.     Predicting the Long-Term Behavior of Solutions  In FO4, we investigated the relationship between initial conditions and solution curves.  In particular, we observed that under appropriate conditions, two distinct solution curves cannot intersect.  For autonomous differential equations, this observation has an important consequence.   Equilibrium Solutions as Boundaries   Suppose that is continuously differentiable on an interval and that is an equilibrium point of A nonconstant solution cannot attain the equilibrium value at an input in its interval of existence.    To understand the preceding result, suppose that a nonconstant solution satisfies Since is an equilibrium point, the constant function also satisfies the differential equation and the initial condition .  This would produce two distinct solutions to the same initial value problem, contradicting uniqueness.  Consequently, a nonconstant solution cannot cross an equilibrium solution.   Equilibrium solutions therefore partition the possible values of the dependent variable into regions.  Under the assumptions of the preceding theorem, a solution beginning between two consecutive equilibrium values remains between those equilibrium values throughout its interval of existence.  If the rate function is continuously differentiable on an open interval containing both equilibrium values, then such a solution exists for all forward values of the independent variable.    Predicting Limits from a Phase Line   Consider again Its phase line is given in .  Suppose that a solution satisfies the initial condition Since zero lies between the equilibrium values negative two and one, the solution remains between those values.  Further, the phase line indicates that the solution is increasing.  Consequently, the solution is increasing and bounded above by one. It therefore approaches a finite limiting value.  That limiting value must be an equilibrium point. Since one is the only possible equilibrium value in the direction of change, we obtain   Similarly, a solution satisfying is decreasing and bounded below by one. Consequently,    Solution curves for . Solutions beginning between negative two and three approach the equilibrium value one.     f(x,y)=(y+2)*(y-1)*(y-3)                             Notice that the equilibrium solution is a sink.  In fact, every solution beginning in the interval approaches this equilibrium value as .     Basin of Attraction  basin of attraction   The basin of attraction of an equilibrium point is the collection of initial values for which the corresponding solutions exist for all forward values of the independent variable and approach as the independent variable tends to infinity.      For the differential equation the basin of attraction of the equilibrium point is   The endpoints of this interval are not included because solutions beginning at negative two or three remain at their respective equilibrium values.  For the logistic differential equation the basin of attraction of the equilibrium point is      Suppose that a solution to exists for all sufficiently large values of and satisfies If is continuous at , then   Indeed, if were nonzero, continuity would imply that the derivative eventually remained bounded away from zero. The solution could not then approach a finite limiting value.  Thus, finite limiting values of solutions to continuous autonomous differential equations must be equilibrium values, provided those limiting values lie in the domain of the rate function.    Unbounded Behavior and Finite-Time Blow-Up   Consider the initial value problem From the phase line in , we know that the solution increases away from the equilibrium value zero.  However, the phase line does not tell us how quickly the solution increases.  Using separation of variables, we obtain Applying the initial condition gives   The maximal interval of existence containing the initial input is Further,   Thus, the solution becomes unbounded as the independent variable approaches a finite value.  This phenomenon is called finite-time blow-up .     Consider the differential equations Both differential equations have the same phase line: zero is an equilibrium point, positive solutions increase, and negative solutions decrease.  However, their solutions exhibit different behavior with respect to their intervals of existence.   The solutions to and satisfying . The equations have identical phase lines but different intervals of existence.     f(x)=exp(x)  g(x)=1\/sqrt(1-2*x)          y=e^x    y=\\frac{1}{\\sqrt{1-2x}}    x=\\frac12              The solution to satisfying is which exists for all real values of .  The solution to satisfying is whose maximal interval of existence is   Consequently, a phase line provides information about the direction of change of solutions but does not, by itself, determine their intervals of existence.      Parameter-Dependent Autonomous Equations  In the preceding examples, the rate function associated with each differential equation was fixed.  However, when using differential equations to model phenomena, the rate function often depends on one or more parameters.  For example, consider the logistic differential equation where and are positive constants.  Changing the value of influences the magnitude of the rate of change without changing the equilibrium values or the directions of change between them.  Changing the value of , however, changes the location of one of the equilibrium points.  More generally, changing a parameter may change the number of equilibrium solutions or the classifications of those equilibrium solutions.   Investigating a Family of Autonomous Equations   Consider the family of differential equations where is a real parameter.  To determine the equilibrium solutions, we solve Notice that is an equilibrium point for every value of .  Additional equilibrium points must satisfy Consequently, the number of equilibrium points depends on the sign of .   Investigating how the parameter influences the rate function and its zeros.    In , vary the parameter .  Observe how the number of zeros of the rate function changes as passes through zero.  Further, observe how the rate function changes sign near the equilibrium point at zero.    We can analyze the family of differential equations by considering three cases.   Case 1: Negative Parameter Values   Suppose that . Since the equation has no real solutions, zero is the only equilibrium point.  Further, since for every real value of , the sign of is determined by the sign of .  Consequently, negative solutions decrease and positive solutions increase. The equilibrium solution is a source.     Case 2: The Parameter Value Zero   Suppose that . The differential equation becomes Again, zero is the only equilibrium point.  Negative solutions decrease and positive solutions increase. Consequently, the equilibrium solution remains a source.  Notice that although the equilibrium solution is not semistable.     Case 3: Positive Parameter Values   Suppose that . The equation now has three distinct real solutions:   We can classify these equilibrium points using the derivative test.  Since we obtain Evaluating at zero gives Consequently, zero is now a sink.  Evaluating at the remaining equilibrium points gives Consequently, both and are sources.     Phase lines for corresponding to five different parameter values.     a=sqrt(2)      \\mu=-2     0         \\mu=-1     0         \\mu=0     0         \\mu=1     -1    0    1           \\mu=2     -\\sqrt{2}    0    \\sqrt{2}                    Notice in that the qualitative structure of the differential equation changes as the parameter passes through zero.  For negative parameter values, the differential equation has one equilibrium solution, which is a source.  For positive parameter values, the differential equation has three equilibrium solutions: two sources and one sink.   Bifurcation  bifurcation   A bifurcation is a qualitative change in the behavior of a parameter-dependent differential equation as a parameter passes through a particular value.  Such a change may involve the creation or disappearance of equilibrium solutions or a change in their stability.  A parameter value at which such a change occurs is called a bifurcation value .    For the family of differential equations the bifurcation value is .  We can represent the equilibrium points associated with different parameter values in a coordinate plane whose horizontal axis represents the parameter and whose vertical axis represents the equilibrium value.   Bifurcation Diagram  bifurcation diagram   A bifurcation diagram is a graphical representation of the equilibrium values of a parameter-dependent autonomous differential equation as functions or relations of the parameter.  Different line styles may be used to distinguish attracting and repelling equilibrium branches.     The bifurcation diagram for . Solid curves represent sinks, and dashed curves represent sources.     f(x)=sqrt(x)  g(x)=-sqrt(x)                y=\\sqrt{\\mu}    y=-\\sqrt{\\mu}    y=0               Notice that the bifurcation diagram represents the equilibrium points determined by The horizontal branch corresponds to the equilibrium point , which exists for every parameter value.  The two remaining branches correspond to the equilibrium points which exist only when and are distinct from zero when .  The change in line style along the horizontal branch indicates the change in classification of the equilibrium solution .   A bifurcation diagram is not a graph of a solution to a differential equation.  Rather, it describes how the equilibrium points and their classifications depend on a parameter.  Consequently, it summarizes information associated with an entire family of autonomous differential equations.     Synthesizing Qualitative Information  Throughout this section, we have encountered several representations of autonomous differential equations.  Each representation provides information about the relationship between the dependent variable and its rate of change.   Representations of Autonomous Differential Equations    Representation  Information Communicated    Differential equation  The relationship between the dependent variable and its rate of change.    Rate function  The sign and magnitude of the rate of change at each value of the dependent variable.    Slope field  The slopes of solution curves at points in the coordinate plane.    Phase line  Equilibrium values and the directions of change of solutions.    Solution curve  The behavior of an individual solution as the independent variable changes.    Bifurcation diagram  Changes in equilibrium values and their stability as a parameter varies.       For each differential equation below, determine the equilibrium solutions, construct a phase line, and classify each equilibrium solution as a source, sink, or node.                              Consider the differential equation    Determine the equilibrium solutions.    Construct a phase line and classify the equilibrium solutions.    Determine the limiting behavior of solutions satisfying and .    Determine the basin of attraction of each sink.    Explain what can and cannot be concluded from the phase line about a solution satisfying .         Consider the family of differential equations    Determine the equilibrium points when .    Determine the equilibrium points when .    Determine the equilibrium points when .    Construct a phase line corresponding to each case.    Classify each equilibrium solution.    Identify the bifurcation value and sketch the bifurcation diagram.         Construct an autonomous differential equation exhibiting each of the following characteristics.   Exactly one equilibrium solution, which is a sink.    Exactly one equilibrium solution, which is a source.    Exactly one equilibrium solution, which is semistable.    Exactly three equilibrium solutions, two of which are sinks.    No equilibrium solutions, with every solution decreasing.        Understanding Autonomous Differential Equations  The following ideas are particularly important when investigating autonomous differential equations.   An autonomous differential equation describes a rate of change that depends only on the dependent variable.    Equilibrium solutions are constant functions corresponding to zeros of the rate function.    A phase line represents equilibrium points and the directions of change of solutions.    The directions of change near an equilibrium point determine whether it is a source, sink, or semistable equilibrium.    Under appropriate uniqueness assumptions, equilibrium solutions act as boundaries that nonconstant solutions cannot cross.    Phase lines can help us determine the limiting behavior of solutions, but do not independently determine their intervals of existence.    Changing a parameter may change the number, location, or stability of equilibrium solutions.      In this section, we have investigated how the structure of an autonomous differential equation determines the qualitative behavior of its solutions.  These ideas are particularly useful when differential equations are used to model physical, biological, and other phenomena.  Equilibrium solutions may represent steady temperatures, population capacities, chemical concentrations, or other states in which a quantity remains unchanged.  Further, the classification of equilibrium solutions can help us understand how a system responds to disturbances from those states.  In FO6, we will investigate how differential equations can be developed from descriptions of phenomena and how both quantitative and qualitative analysis can help us understand the resulting models.   "
 },
 {
   "id": "fo5-2",
@@ -1960,88 +1960,439 @@ var ptx_lunr_docs = [
   "type": "Definition",
   "number": "1.5.1",
   "title": "Autonomous Equation.",
-  "body": " Autonomous Equation  autonomous equation   A differential equation is said to be autonomous if it can be written in the form That is, the differential equation does not depend on the independent variable.   "
+  "body": " Autonomous Equation  autonomous equation   A first-order differential equation is said to be autonomous if it can be written in the form That is, the rate of change of the dependent variable depends only on the value of the dependent variable and not explicitly on the independent variable.   "
+},
+{
+  "id": "sec-autonomous-equations-3",
+  "level": "2",
+  "url": "fo5.html#sec-autonomous-equations-3",
+  "type": "Example",
+  "number": "1.5.2",
+  "title": "Identifying Autonomous Differential Equations.",
+  "body": " Identifying Autonomous Differential Equations   Consider the differential equations Each of these differential equations is autonomous because the expression on the right-hand side depends only on the dependent variable.  On the other hand, the differential equations are not autonomous because the expressions on the right-hand sides depend explicitly on the independent variable.   "
+},
+{
+  "id": "sec-autonomous-equations-4",
+  "level": "2",
+  "url": "fo5.html#sec-autonomous-equations-4",
+  "type": "Remark",
+  "number": "1.5.3",
+  "title": "",
+  "body": " The classification of a differential equation as autonomous is distinct from its classification as linear or nonlinear.  For example, the differential equation is both linear and autonomous, whereas the differential equation is nonlinear and autonomous.  Consequently, determining whether a differential equation is autonomous provides information about its structure that is not captured by determining whether it is linear or nonlinear.  "
+},
+{
+  "id": "fig-fo5-autonomous-comparison",
+  "level": "2",
+  "url": "fo5.html#fig-fo5-autonomous-comparison",
+  "type": "Figure",
+  "number": "1.5.4",
+  "title": "",
+  "body": " Comparing the slope fields of the nonautonomous equation and the autonomous equation .      f(x,y)=x-y        y'=x-y            f(x,y)=2-y        y'=2-y          "
 },
 {
   "id": "ex-autonomous-logistic",
   "level": "2",
   "url": "fo5.html#ex-autonomous-logistic",
   "type": "Example",
-  "number": "1.5.2",
+  "number": "1.5.5",
+  "title": "Logistic Growth as an Autonomous Equation.",
+  "body": " Logistic Growth as an Autonomous Equation   Consider the differential equation This differential equation is of the form associated with logistic growth.  Since the differential equation is autonomous, the rate of change of depends only on the current value of .  Before determining an expression for a solution, let us investigate the rates of change prescribed by the differential equation.   Selected Rates of Change for       Behavior      Decreasing      Zero rate of change      Increasing      Increasing      Zero rate of change      Decreasing     Notice that the sign of the rate of change depends on the position of relative to zero and five.  Using separation of variables, we can determine the nonconstant solutions where is a nonzero constant and the solution is defined on an interval on which the denominator is nonzero.  The differential equation also admits the constant solutions    The slope field of together with several solution curves.     f(x,y)=0.1*y*(5-y)  sol(x,b)=5*b\/(b+(5-b)*exp(-0.5*x))  g1(x)=sol(x,0.5)  g2(x)=sol(x,1.5)  g3(x)=sol(x,3)  g4(x)=sol(x,6)  g5(x)=sol(x,7)  g6(x)=sol(x,-0.5)                             Notice in that the constant solution curves separate the plane into three regions.  Solutions beginning between zero and five increase toward five, whereas solutions beginning above five decrease toward five.  Solutions beginning below zero decrease away from zero.  If the differential equation describes the growth of a population, then the value represents the carrying capacity of the system. Negative values of , although mathematically meaningful, would not be meaningful in that population context.   "
+},
+{
+  "id": "sec-autonomous-equations-14",
+  "level": "2",
+  "url": "fo5.html#sec-autonomous-equations-14",
+  "type": "Remark",
+  "number": "1.5.8",
   "title": "",
-  "body": "  Autonomous equations have particularly nice slope fields.  Consider the differential equation This is of the form given by , so we should expect solutions to look like logistic functions. Indeed, solving results in for some constant . The resulting slope field takes the form below.      f(x,y) = 0.1*y*(5-y)        x    y(x)   gap = 1                 The slope field for the equation .   The blue solution curves correspond to initial values for which the solution is bounded below by 0 and grows to the carrying capacity of the system; the red solution curves show initial values below zero, and the green solution curves show initial values above .  Note the horizontal lines which create asymptotes for the solution curves. We call these output values equilibrium solutions    "
+  "body": " Although the explicit solution allows us to verify the behavior observed in the slope field, much of this behavior can be determined directly from the differential equation.  In particular, the sign of tells us whether solutions increase or decrease.  Further, the values at which identify constant solutions that organize the behavior of the nonconstant solutions.  "
 },
 {
   "id": "def-equilibrium-solution",
   "level": "2",
   "url": "fo5.html#def-equilibrium-solution",
   "type": "Definition",
-  "number": "1.5.4",
+  "number": "1.5.9",
   "title": "Equilibrium Solution.",
-  "body": " Equilibrium Solution  equilibrium solution (autonomous equation)   An equilibrium solution for an autonomous ODE occurs when    "
+  "body": " Equilibrium Solution  equilibrium solution  equilibrium point   Consider an autonomous differential equation of the form If a constant satisfies then the constant function is called an equilibrium solution to the differential equation.  The corresponding value is called an equilibrium point or an equilibrium value .   "
 },
 {
-  "id": "sec-equilibrium-solutions-autonomous-3",
+  "id": "sec-fo5-equilibrium-solutions-7",
   "level": "2",
-  "url": "fo5.html#sec-equilibrium-solutions-autonomous-3",
+  "url": "fo5.html#sec-fo5-equilibrium-solutions-7",
+  "type": "Remark",
+  "number": "1.5.10",
+  "title": "",
+  "body": " We should distinguish between an equilibrium point and an equilibrium solution.  An equilibrium point is a value of the dependent variable, whereas an equilibrium solution is a constant function taking that value.  For example, for the differential equation the number five is an equilibrium point, while the constant function is an equilibrium solution.  "
+},
+{
+  "id": "sec-fo5-equilibrium-solutions-8",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-equilibrium-solutions-8",
   "type": "Example",
-  "number": "1.5.5",
-  "title": "",
-  "body": "  In , we see from that there are two equilibrium solutions: and .  If we assume that the example describes the growth of a population, then the equilibrium solutions are communicating the carrying capacity of the population ( ) and the zero-population point ( ).  For initial values within the interval , we see population growth to the equilibrium point; for initial values outside of the equilibrium solutions, we see either a tendency away from (initial conditions below 0) or toward (initial conditions above 5) the equilibrium solutions. Physically, the first set of initial conditions don't make sense in a population context, but the second set of initial conditions demonstrate that when population is above the carrying capacity, it will always tend back toward the carrying capacity of the system.   "
+  "number": "1.5.11",
+  "title": "Determining Equilibrium Solutions.",
+  "body": " Determining Equilibrium Solutions   Consider the differential equation To determine its equilibrium solutions, we solve The resulting equilibrium points are Consequently, the equilibrium solutions are the constant functions   Notice that we have determined three solutions to the differential equation without using separation of variables or the Laplace transform.   "
 },
 {
-  "id": "sec-equilibrium-solutions-autonomous-4",
+  "id": "sec-fo5-equilibrium-solutions-9",
   "level": "2",
-  "url": "fo5.html#sec-equilibrium-solutions-autonomous-4",
-  "type": "Note",
-  "number": "1.5.6",
+  "url": "fo5.html#sec-fo5-equilibrium-solutions-9",
+  "type": "Example",
+  "number": "1.5.12",
+  "title": "Equations without Equilibrium Solutions.",
+  "body": " Equations without Equilibrium Solutions   Consider the autonomous differential equation An equilibrium point would satisfy Since this equation has no real solutions, the differential equation has no real equilibrium solutions.  Further, since for every real value of , every real solution is increasing throughout its interval of existence.   "
+},
+{
+  "id": "sec-fo5-equilibrium-solutions-10",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-equilibrium-solutions-10",
+  "type": "Remark",
+  "number": "1.5.13",
   "title": "",
-  "body": " When analyzing the qualitative behavior of autonomous differential equations, we can use a phase line or phase diagram to capture the entirety of the behavior without sketching the slope field.  "
+  "body": " An autonomous differential equation need not have an equilibrium solution.  It may have no equilibrium solutions, finitely many equilibrium solutions, or infinitely many equilibrium solutions.  For example, the differential equation has an equilibrium solution corresponding to every integer multiple of .  "
 },
 {
   "id": "def-phase-line",
   "level": "2",
   "url": "fo5.html#def-phase-line",
   "type": "Definition",
-  "number": "1.5.7",
+  "number": "1.5.14",
   "title": "Phase Line\/Phase Diagram.",
-  "body": " Phase Line\/Phase Diagram  phase line  phase diagram   For an autonomous differential equation, the phase line or phase diagram for the differential equation is a diagram which captures the long-term behavior, drawn in the form of a line.   "
+  "body": " Phase Line\/Phase Diagram  phase line  phase diagram   A phase line , also called a phase diagram in the context of a scalar autonomous differential equation, is a one-dimensional graphical representation of the direction of change of solutions to   Equilibrium points are marked on the line, and arrows indicate whether the dependent variable increases or decreases between equilibrium points.   "
 },
 {
-  "id": "sec-equilibrium-solutions-autonomous-6",
+  "id": "fo7-phase-line",
   "level": "2",
-  "url": "fo5.html#sec-equilibrium-solutions-autonomous-6",
-  "type": "Example",
-  "number": "1.5.8",
+  "url": "fo5.html#fo7-phase-line",
+  "type": "Figure",
+  "number": "1.5.15",
   "title": "",
-  "body": "  Again drawing on , from the slope field in , we note that initial conditions above the carrying capacity result in solutions tending down toward the carrying capacity, while those below the zero-point tend toward .  To draw the phase line, draw a line (traditionally vertical, but horizontal communicates the same idea) with the equilibrium points marked.  Then, use the information given to draw arrows in the segments created to indicate the direction of flow of the solutions.  The phase line for is shown below.          y(x) = 5  y(x) = 0      The phase line for the solutions to the equation    "
+  "body": " The phase line associated with .        y    0    5         y'\\lt 0    y'\\gt 0    y'\\lt 0            "
+},
+{
+  "id": "sec-fo5-phase-lines-11",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-phase-lines-11",
+  "type": "Remark",
+  "number": "1.5.16",
+  "title": "",
+  "body": " The arrows on a phase line describe the direction in which the dependent variable changes as the independent variable increases.  They do not describe the magnitude of the rate of change.  Consequently, a phase line is a simpler representation than a slope field, but it does not retain all of the information contained in the slope field.  "
+},
+{
+  "id": "sec-fo5-phase-lines-12",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-phase-lines-12",
+  "type": "Remark",
+  "number": "1.5.17",
+  "title": "",
+  "body": " A phase line can be drawn vertically or horizontally.  When drawn vertically, upward arrows indicate increasing behavior and downward arrows indicate decreasing behavior.  When drawn horizontally, rightward arrows indicate increasing behavior and leftward arrows indicate decreasing behavior.  In these notes, we will generally draw phase lines vertically so that their orientation agrees with the dependent-variable axis of a slope field.  "
+},
+{
+  "id": "sec-fo5-phase-lines-14",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-phase-lines-14",
+  "type": "Remark",
+  "number": "1.5.18",
+  "title": "",
+  "body": " Continuity is important in the preceding process.  If is continuous and has no zeros on an interval, then the Intermediate Value Theorem guarantees that cannot change signs on that interval.  Consequently, evaluating at one point in such an interval is sufficient to determine its sign throughout the interval.  "
+},
+{
+  "id": "sec-fo5-phase-lines-15",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-phase-lines-15",
+  "type": "Example",
+  "number": "1.5.19",
+  "title": "Constructing a Phase Line Algebraically.",
+  "body": " Constructing a Phase Line Algebraically   Consider the differential equation We previously determined the equilibrium points These equilibrium points partition the real number line into four intervals.  Since the function is continuous, we can determine its sign on each interval by evaluating it at a representative value.   Sign Analysis for     Interval  Test Value   Direction       Decreasing       Increasing       Decreasing       Increasing      The graph of and the corresponding phase line for .      f(y)=(y+2)*(y-1)*(y-3)        -2    1    3                  y     -2    1    3                    Notice that we have constructed the phase line without constructing a slope field or determining expressions for the nonconstant solutions.  Further, notice the relationship between the graph of the rate function and the phase line.  Where the graph of lies above its horizontal axis, the phase line contains upward arrows. Where the graph of lies below its horizontal axis, the phase line contains downward arrows.   "
+},
+{
+  "id": "sec-fo5-phase-lines-16",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-phase-lines-16",
+  "type": "Remark",
+  "number": "1.5.22",
+  "title": "",
+  "body": " The graph of the rate function is not the graph of a solution to the differential equation.  The graph of describes the relationship between the value of the dependent variable and its rate of change.  A solution curve, on the other hand, describes how the dependent variable changes as a function of the independent variable.  "
 },
 {
   "id": "def-equilibrium-source-sink-node",
   "level": "2",
   "url": "fo5.html#def-equilibrium-source-sink-node",
   "type": "Definition",
-  "number": "1.5.10",
+  "number": "1.5.23",
   "title": "Source\/Sink\/Node.",
-  "body": " Source\/Sink\/Node  source  sink  node   An equilibrium solution is said to be a source if solution curves nearby tend away from the equilibrium solution.  An equilibrium solution is said to be a sink if solution curves nearby tend toward the equilibrium solution.  An equilibrium solution is said to be a node if it exhibits both source and sink behavior.   "
+  "body": " Source\/Sink\/Node  source  sink  node  semistable equilibrium   Suppose that is an isolated equilibrium point of an autonomous differential equation.  The equilibrium solution is said to be a source if sufficiently nearby nonconstant solutions move away from the equilibrium value on both sides as the independent variable increases.  The equilibrium solution is said to be a sink if sufficiently nearby nonconstant solutions move toward the equilibrium value on both sides.  The equilibrium solution is said to be a node , or a semistable equilibrium , if sufficiently nearby nonconstant solutions move toward the equilibrium value on one side and away from it on the other.   "
 },
 {
-  "id": "sec-equilibrium-solutions-autonomous-8",
+  "id": "fig-fo5-equilibrium-types",
   "level": "2",
-  "url": "fo5.html#sec-equilibrium-solutions-autonomous-8",
+  "url": "fo5.html#fig-fo5-equilibrium-types",
+  "type": "Figure",
+  "number": "1.5.24",
+  "title": "",
+  "body": " The four possible local phase-line patterns associated with an isolated equilibrium point.         c     Source      c     Sink      c     Node      c     Node             "
+},
+{
+  "id": "sec-fo5-classifying-equilibria-11",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-classifying-equilibria-11",
+  "type": "Remark",
+  "number": "1.5.25",
+  "title": "",
+  "body": " The classifications of source, sink, and node are local classifications.  Under the usual continuity and uniqueness assumptions, a sink is an asymptotically stable equilibrium because sufficiently nearby solutions remain nearby and approach the equilibrium value.  A source is unstable because arbitrarily small disturbances can produce solutions that move away from the equilibrium value.  A semistable equilibrium attracts solutions from one side and repels solutions from the other. It is therefore not stable with respect to arbitrary sufficiently small disturbances from both sides.  The term node will have a different geometric meaning when we investigate systems of differential equations in Module SD.  "
+},
+{
+  "id": "sec-fo5-classifying-equilibria-12",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-classifying-equilibria-12",
   "type": "Example",
-  "number": "1.5.11",
-  "title": "",
-  "body": "  For and , the equilibrium solution is a sink because the solutions on either side tend toward 5; on the other hand, is a source because the solutions on either side tend away from 0.   "
+  "number": "1.5.26",
+  "title": "Classifying the Logistic Equilibria.",
+  "body": " Classifying the Logistic Equilibria   Consider again the differential equation From , we see that the arrows immediately above and below zero point away from zero.  Consequently, the equilibrium solution is a source.  On the other hand, the arrows immediately above and below five point toward five. Consequently, the equilibrium solution is a sink.   Investigating the behavior of logistic solutions corresponding to different initial values.    In , select different nonnegative initial values.  In particular, compare solutions beginning slightly above and slightly below five.  How does changing the initial value influence the behavior of the solution?  Next, compare the constant solution beginning at zero with solutions beginning at small positive values.  Although these initial values are close together, their corresponding solutions exhibit substantially different long-term behavior.   "
 },
 {
-  "id": "sec-equilibrium-solutions-autonomous-9",
+  "id": "sec-fo5-classifying-equilibria-13",
   "level": "2",
-  "url": "fo5.html#sec-equilibrium-solutions-autonomous-9",
-  "type": "Checkpoint",
-  "number": "1.5.12",
+  "url": "fo5.html#sec-fo5-classifying-equilibria-13",
+  "type": "Example",
+  "number": "1.5.28",
+  "title": "Investigating a Semistable Equilibrium.",
+  "body": " Investigating a Semistable Equilibrium   Consider the differential equation The only equilibrium point is zero.  Since whenever , solutions increase both above and below the equilibrium value.  Consequently, solutions beginning below zero move toward zero, whereas solutions beginning above zero move away from zero.   The slope field and phase line for . The equilibrium solution is semistable.      f(x,y)=y^2  g1(x)=-1\/(1+x)  g2(x)=-2\/(1+2*x)  g3(x)=0.5\/(1-0.5*x)  g4(x)=1\/(1-x)                               y    0                Thus, the equilibrium solution exhibits both source and sink behavior. It is a semistable equilibrium.   "
+},
+{
+  "id": "thm-fo5-derivative-test",
+  "level": "2",
+  "url": "fo5.html#thm-fo5-derivative-test",
+  "type": "Theorem",
+  "number": "1.5.30",
+  "title": "Derivative Test for Equilibrium Solutions.",
+  "body": " Derivative Test for Equilibrium Solutions   Suppose that is continuously differentiable near an equilibrium point of the autonomous differential equation    If , then the equilibrium solution is a source.    If , then the equilibrium solution is a sink.    If , then the test is inconclusive.      "
+},
+{
+  "id": "sec-fo5-derivative-test-10",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-derivative-test-10",
+  "type": "Example",
+  "number": "1.5.31",
+  "title": "Applying the Derivative Test.",
+  "body": " Applying the Derivative Test   Consider the differential equation The equilibrium points are zero and five.  Letting we obtain Consequently, so the equilibrium solution is a source.  Similarly, so the equilibrium solution is a sink.   "
+},
+{
+  "id": "sec-fo5-derivative-test-11",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-derivative-test-11",
+  "type": "Example",
+  "number": "1.5.32",
+  "title": "When the Derivative Test Is Inconclusive.",
+  "body": " When the Derivative Test Is Inconclusive   Consider the three differential equations Each differential equation has an equilibrium point at zero.  Further, the derivative of each corresponding rate function is zero at that equilibrium point.  Consequently, the derivative test is inconclusive in all three cases.   Three rate functions having a horizontal tangent at their equilibrium point but producing different phase-line behavior.     f(y)=y^3  g(y)=-y^3  h(y)=y^2         f(y)=y^3   Source         f(y)=-y^3   Sink         f(y)=y^2   Semistable           Nevertheless, examining the signs of the rate functions shows that   For , the equilibrium solution is a source.    For , the equilibrium solution is a sink.    For , the equilibrium solution is semistable.      "
+},
+{
+  "id": "sec-fo5-derivative-test-12",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-derivative-test-12",
+  "type": "Remark",
+  "number": "1.5.34",
   "title": "",
-  "body": "  For each differential equation below, draw the phase line and classify each equilibrium solution as a sink, source, or node.                           "
+  "body": " The derivative test provides sufficient conditions for identifying sources and sinks.  However, an equilibrium point at which may be a source, a sink, or a semistable equilibrium.  Consequently, the sign analysis used to construct a phase line remains the more general method for classifying isolated equilibrium points.  "
+},
+{
+  "id": "thm-fo5-equilibrium-boundaries",
+  "level": "2",
+  "url": "fo5.html#thm-fo5-equilibrium-boundaries",
+  "type": "Theorem",
+  "number": "1.5.35",
+  "title": "Equilibrium Solutions as Boundaries.",
+  "body": " Equilibrium Solutions as Boundaries   Suppose that is continuously differentiable on an interval and that is an equilibrium point of A nonconstant solution cannot attain the equilibrium value at an input in its interval of existence.   "
+},
+{
+  "id": "sec-fo5-long-term-behavior-9",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-long-term-behavior-9",
+  "type": "Remark",
+  "number": "1.5.36",
+  "title": "",
+  "body": " Equilibrium solutions therefore partition the possible values of the dependent variable into regions.  Under the assumptions of the preceding theorem, a solution beginning between two consecutive equilibrium values remains between those equilibrium values throughout its interval of existence.  If the rate function is continuously differentiable on an open interval containing both equilibrium values, then such a solution exists for all forward values of the independent variable.  "
+},
+{
+  "id": "sec-fo5-long-term-behavior-10",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-long-term-behavior-10",
+  "type": "Example",
+  "number": "1.5.37",
+  "title": "Predicting Limits from a Phase Line.",
+  "body": " Predicting Limits from a Phase Line   Consider again Its phase line is given in .  Suppose that a solution satisfies the initial condition Since zero lies between the equilibrium values negative two and one, the solution remains between those values.  Further, the phase line indicates that the solution is increasing.  Consequently, the solution is increasing and bounded above by one. It therefore approaches a finite limiting value.  That limiting value must be an equilibrium point. Since one is the only possible equilibrium value in the direction of change, we obtain   Similarly, a solution satisfying is decreasing and bounded below by one. Consequently,    Solution curves for . Solutions beginning between negative two and three approach the equilibrium value one.     f(x,y)=(y+2)*(y-1)*(y-3)                             Notice that the equilibrium solution is a sink.  In fact, every solution beginning in the interval approaches this equilibrium value as .   "
+},
+{
+  "id": "def-fo5-basin-attraction",
+  "level": "2",
+  "url": "fo5.html#def-fo5-basin-attraction",
+  "type": "Definition",
+  "number": "1.5.39",
+  "title": "Basin of Attraction.",
+  "body": " Basin of Attraction  basin of attraction   The basin of attraction of an equilibrium point is the collection of initial values for which the corresponding solutions exist for all forward values of the independent variable and approach as the independent variable tends to infinity.   "
+},
+{
+  "id": "sec-fo5-long-term-behavior-12",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-long-term-behavior-12",
+  "type": "Example",
+  "number": "1.5.40",
+  "title": "",
+  "body": "  For the differential equation the basin of attraction of the equilibrium point is   The endpoints of this interval are not included because solutions beginning at negative two or three remain at their respective equilibrium values.  For the logistic differential equation the basin of attraction of the equilibrium point is    "
+},
+{
+  "id": "sec-fo5-long-term-behavior-13",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-long-term-behavior-13",
+  "type": "Remark",
+  "number": "1.5.41",
+  "title": "",
+  "body": " Suppose that a solution to exists for all sufficiently large values of and satisfies If is continuous at , then   Indeed, if were nonzero, continuity would imply that the derivative eventually remained bounded away from zero. The solution could not then approach a finite limiting value.  Thus, finite limiting values of solutions to continuous autonomous differential equations must be equilibrium values, provided those limiting values lie in the domain of the rate function.  "
+},
+{
+  "id": "sec-fo5-long-term-behavior-14",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-long-term-behavior-14",
+  "type": "Example",
+  "number": "1.5.42",
+  "title": "Unbounded Behavior and Finite-Time Blow-Up.",
+  "body": " Unbounded Behavior and Finite-Time Blow-Up   Consider the initial value problem From the phase line in , we know that the solution increases away from the equilibrium value zero.  However, the phase line does not tell us how quickly the solution increases.  Using separation of variables, we obtain Applying the initial condition gives   The maximal interval of existence containing the initial input is Further,   Thus, the solution becomes unbounded as the independent variable approaches a finite value.  This phenomenon is called finite-time blow-up .   "
+},
+{
+  "id": "sec-fo5-long-term-behavior-15",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-long-term-behavior-15",
+  "type": "Remark",
+  "number": "1.5.43",
+  "title": "",
+  "body": " Consider the differential equations Both differential equations have the same phase line: zero is an equilibrium point, positive solutions increase, and negative solutions decrease.  However, their solutions exhibit different behavior with respect to their intervals of existence.   The solutions to and satisfying . The equations have identical phase lines but different intervals of existence.     f(x)=exp(x)  g(x)=1\/sqrt(1-2*x)          y=e^x    y=\\frac{1}{\\sqrt{1-2x}}    x=\\frac12              The solution to satisfying is which exists for all real values of .  The solution to satisfying is whose maximal interval of existence is   Consequently, a phase line provides information about the direction of change of solutions but does not, by itself, determine their intervals of existence.  "
+},
+{
+  "id": "sec-fo5-parameter-dependent-equations-8",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-parameter-dependent-equations-8",
+  "type": "Example",
+  "number": "1.5.45",
+  "title": "Investigating a Family of Autonomous Equations.",
+  "body": " Investigating a Family of Autonomous Equations   Consider the family of differential equations where is a real parameter.  To determine the equilibrium solutions, we solve Notice that is an equilibrium point for every value of .  Additional equilibrium points must satisfy Consequently, the number of equilibrium points depends on the sign of .   Investigating how the parameter influences the rate function and its zeros.    In , vary the parameter .  Observe how the number of zeros of the rate function changes as passes through zero.  Further, observe how the rate function changes sign near the equilibrium point at zero.   "
+},
+{
+  "id": "sec-fo5-parameter-dependent-equations-10",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-parameter-dependent-equations-10",
+  "type": "Example",
+  "number": "1.5.47",
+  "title": "Case 1: Negative Parameter Values.",
+  "body": " Case 1: Negative Parameter Values   Suppose that . Since the equation has no real solutions, zero is the only equilibrium point.  Further, since for every real value of , the sign of is determined by the sign of .  Consequently, negative solutions decrease and positive solutions increase. The equilibrium solution is a source.   "
+},
+{
+  "id": "sec-fo5-parameter-dependent-equations-11",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-parameter-dependent-equations-11",
+  "type": "Example",
+  "number": "1.5.48",
+  "title": "Case 2: The Parameter Value Zero.",
+  "body": " Case 2: The Parameter Value Zero   Suppose that . The differential equation becomes Again, zero is the only equilibrium point.  Negative solutions decrease and positive solutions increase. Consequently, the equilibrium solution remains a source.  Notice that although the equilibrium solution is not semistable.   "
+},
+{
+  "id": "sec-fo5-parameter-dependent-equations-12",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-parameter-dependent-equations-12",
+  "type": "Example",
+  "number": "1.5.49",
+  "title": "Case 3: Positive Parameter Values.",
+  "body": " Case 3: Positive Parameter Values   Suppose that . The equation now has three distinct real solutions:   We can classify these equilibrium points using the derivative test.  Since we obtain Evaluating at zero gives Consequently, zero is now a sink.  Evaluating at the remaining equilibrium points gives Consequently, both and are sources.   "
+},
+{
+  "id": "fig-fo5-parameter-phase-lines",
+  "level": "2",
+  "url": "fo5.html#fig-fo5-parameter-phase-lines",
+  "type": "Figure",
+  "number": "1.5.50",
+  "title": "",
+  "body": " Phase lines for corresponding to five different parameter values.     a=sqrt(2)      \\mu=-2     0         \\mu=-1     0         \\mu=0     0         \\mu=1     -1    0    1           \\mu=2     -\\sqrt{2}    0    \\sqrt{2}                   "
+},
+{
+  "id": "def-fo5-bifurcation",
+  "level": "2",
+  "url": "fo5.html#def-fo5-bifurcation",
+  "type": "Definition",
+  "number": "1.5.51",
+  "title": "Bifurcation.",
+  "body": " Bifurcation  bifurcation   A bifurcation is a qualitative change in the behavior of a parameter-dependent differential equation as a parameter passes through a particular value.  Such a change may involve the creation or disappearance of equilibrium solutions or a change in their stability.  A parameter value at which such a change occurs is called a bifurcation value .   "
+},
+{
+  "id": "def-fo5-bifurcation-diagram",
+  "level": "2",
+  "url": "fo5.html#def-fo5-bifurcation-diagram",
+  "type": "Definition",
+  "number": "1.5.52",
+  "title": "Bifurcation Diagram.",
+  "body": " Bifurcation Diagram  bifurcation diagram   A bifurcation diagram is a graphical representation of the equilibrium values of a parameter-dependent autonomous differential equation as functions or relations of the parameter.  Different line styles may be used to distinguish attracting and repelling equilibrium branches.   "
+},
+{
+  "id": "fig-fo5-bifurcation-diagram",
+  "level": "2",
+  "url": "fo5.html#fig-fo5-bifurcation-diagram",
+  "type": "Figure",
+  "number": "1.5.53",
+  "title": "",
+  "body": " The bifurcation diagram for . Solid curves represent sinks, and dashed curves represent sources.     f(x)=sqrt(x)  g(x)=-sqrt(x)                y=\\sqrt{\\mu}    y=-\\sqrt{\\mu}    y=0              "
+},
+{
+  "id": "sec-fo5-parameter-dependent-equations-25",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-parameter-dependent-equations-25",
+  "type": "Remark",
+  "number": "1.5.54",
+  "title": "",
+  "body": " A bifurcation diagram is not a graph of a solution to a differential equation.  Rather, it describes how the equilibrium points and their classifications depend on a parameter.  Consequently, it summarizes information associated with an entire family of autonomous differential equations.  "
+},
+{
+  "id": "sec-fo5-synthesis-4",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-synthesis-4",
+  "type": "Table",
+  "number": "1.5.55",
+  "title": "Representations of Autonomous Differential Equations",
+  "body": " Representations of Autonomous Differential Equations    Representation  Information Communicated    Differential equation  The relationship between the dependent variable and its rate of change.    Rate function  The sign and magnitude of the rate of change at each value of the dependent variable.    Slope field  The slopes of solution curves at points in the coordinate plane.    Phase line  Equilibrium values and the directions of change of solutions.    Solution curve  The behavior of an individual solution as the independent variable changes.    Bifurcation diagram  Changes in equilibrium values and their stability as a parameter varies.    "
+},
+{
+  "id": "sec-fo5-synthesis-5",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-synthesis-5",
+  "type": "Checkpoint",
+  "number": "1.5.56",
+  "title": "",
+  "body": "  For each differential equation below, determine the equilibrium solutions, construct a phase line, and classify each equilibrium solution as a source, sink, or node.                           "
+},
+{
+  "id": "sec-fo5-synthesis-6",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-synthesis-6",
+  "type": "Checkpoint",
+  "number": "1.5.57",
+  "title": "",
+  "body": "  Consider the differential equation    Determine the equilibrium solutions.    Construct a phase line and classify the equilibrium solutions.    Determine the limiting behavior of solutions satisfying and .    Determine the basin of attraction of each sink.    Explain what can and cannot be concluded from the phase line about a solution satisfying .      "
+},
+{
+  "id": "sec-fo5-synthesis-7",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-synthesis-7",
+  "type": "Checkpoint",
+  "number": "1.5.58",
+  "title": "",
+  "body": "  Consider the family of differential equations    Determine the equilibrium points when .    Determine the equilibrium points when .    Determine the equilibrium points when .    Construct a phase line corresponding to each case.    Classify each equilibrium solution.    Identify the bifurcation value and sketch the bifurcation diagram.      "
+},
+{
+  "id": "sec-fo5-synthesis-8",
+  "level": "2",
+  "url": "fo5.html#sec-fo5-synthesis-8",
+  "type": "Checkpoint",
+  "number": "1.5.59",
+  "title": "",
+  "body": "  Construct an autonomous differential equation exhibiting each of the following characteristics.   Exactly one equilibrium solution, which is a sink.    Exactly one equilibrium solution, which is a source.    Exactly one equilibrium solution, which is semistable.    Exactly three equilibrium solutions, two of which are sinks.    No equilibrium solutions, with every solution decreasing.      "
 },
 {
   "id": "fo6",
@@ -2050,7 +2401,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "1.6",
   "title": "FO6: Applications of First-Order Differential Equations",
-  "body": " FO6: Applications of First-Order Differential Equations     I can solve applied problems resulting from first-order differential equations.      Mixing Problems   A 100-liter tank contains 10 kilograms of salt dissolved in 60 liters of water. A solution of water and salt (brine) with a concentration of 0.1 kilograms per liter is flowing in at the rate of 5 liters a minute. The solution in the tank is well stirred and flows out at a rate of 3 liters a minute. How much salt is in the tank when the tank is full?  We need to find the differential equation which results from this setup. Let be the number of kilograms of salt in the tank, and let denote the time in minutes. Let denote the inflow rate of brine, denote the outflow rate from the tank, denote the brine concentration for the inflow, and denote the brine outflow concentration.  For some small change in time, , the change in ( ) is approximately given by Dividing through by and taking the limit as , we get So for this example, we have                   , where , so that    This gives our differential equation   We can solve using the integrating factor or the Laplace transform; no matter the method of solution, we end with To find the amount of salt, note that the net inflow rate is 2 liters per minute; this means that the tank is full when , or . So,      Financial Applications   Suppose a sum of money is deposited in a savings account that pays interest compounded continuously at a constant rate of per unit of money per unit time. If is the size of the deposit at time , then the approximate increment in is given by which resolves to the equality This is a separable equation, so we get the solution     Suppose is the amount of an outstanding loan at time , and let be the constant rate at which the money has been borrowed. Let be the repayment per unit time. For a short period of time, we have which resolves to which is a linear equation. Solving gives for the initial loan amount of .     Physics\/Engineering Applications   We will derive the formula for free fall in gravity. Let be the constant mass of an object falling in a gravitational field and let be the position, velocity, and acceleration (respectively) for the object at time . Let be the acceleration due to gravity, and let be a coefficient which characterizes the resistance of the ambient medium to the motion of the object.  Newton's Second Law of motion indicates that . To build the model, we make the assumption that the resistance in the falling body is proportional to the object's velocity. This means that the force experienced by the body is given by Since , we can rewrite which is a linear equation. Rearranging, we have Whether by the techniques of or (and noting that ), we have Since , using the initial condition , we can solve for :     "
+  "body": " FO6: Applications of First-Order Differential Equations     I can solve applied problems resulting from first-order differential equations.      Throughout this module, we have investigated differential equations as mathematical descriptions of relationships between quantities and their rates of change.  We have developed techniques for determining solutions to differential equations, as well as techniques for investigating the behavior of solutions without explicitly determining them.  In many applications, however, we are not initially presented with a differential equation. Instead, we are presented with a situation involving quantities that change.  Our task is to identify the relevant quantities, describe the relationships between them, and express those relationships mathematically.  The resulting differential equation provides a mathematical model through which we can investigate the original situation.    Mathematical Modeling  Suppose we wish to investigate the amount of a substance contained within a particular region.  We might be interested in the amount of water in a reservoir, the amount of medication in a person's bloodstream, or the amount of money in a bank account.  Although these situations involve different quantities, they share a common mathematical structure: the amount of something changes as a consequence of processes that increase or decrease that amount.    A mathematical model is a mathematical representation of a situation constructed using assumptions about the quantities and relationships involved in that situation.    Constructing a mathematical model requires us to decide which characteristics of a situation are important to our investigation and which characteristics can reasonably be neglected.  Consequently, two mathematical models of the same situation may differ because they are constructed using different assumptions.   The mathematical modeling process.          Physical Situation  Identify relevant quantities  Mathematical Assumptions  Describe relationships  Differential Equation  Express relationships between rates  Mathematical Analysis  Solve or investigate qualitatively  Interpretation  Evaluate conclusions in context                       When constructing and investigating a model involving a differential equation, we will generally consider the following questions.     What quantities are involved, and which quantities change?    What assumptions are we making about the relationships between those quantities?    How can we express those relationships using a differential equation?    What additional information, such as an initial condition, is available?    What can we determine about the solutions to the differential equation?    What do our mathematical conclusions tell us about the original situation?     The final question is particularly important. A function may satisfy a differential equation without providing a physically meaningful description of the situation for every value of its independent variable.   The Balance Principle  Let represent the amount of some quantity at time .  Suppose the quantity is increasing through some process at a rate and decreasing through another process at a rate .  Over a sufficiently short time interval of length , the change in the quantity is approximately   Dividing by and taking the limit as , we obtain     The balance principle expresses the rate of change of a quantity as the difference between the total rate at which the quantity is added and the total rate at which the quantity is removed:     The rates appearing in a balance equation may be constants, functions of time, functions of the quantity itself, or combinations of these.  Determining appropriate expressions for these rates is often the most important step in constructing a differential equation.   Identifying Rates of Change  Water enters a reservoir at a rate of 12 liters per minute and leaves at a rate of 8 liters per minute.  Let represent the volume of water in the reservoir, measured in liters.  Applying the balance principle gives   If the reservoir initially contains 100 liters, then the corresponding initial value problem is   Integrating and applying the initial condition gives   If the reservoir has a capacity of 200 liters, the model predicts that the reservoir becomes full when   Although the function is defined for every real number, the model constructed here is only appropriate for , assuming that no additional process has been introduced to account for overflowing water.    The units of the quantities appearing in a differential equation provide an important means of checking the consistency of a model.  If is measured in kilograms and is measured in minutes, then every term in an equation describing must have units of kilograms per minute.  Consistent units do not guarantee that a model is correct, but inconsistent units indicate that something in the construction of the model needs to be reconsidered.      Mixing Problems  Suppose a tank contains a solution consisting of a substance dissolved in a liquid.  Additional solution enters the tank while some of the solution already in the tank leaves.  We wish to determine how the amount of the dissolved substance changes over time.   A mixing tank with an inflow and an outflow.               Inflow   r_{in},C_{in}      Outflow   r_{out}          V(t)    x(t)    C_{out}=\\frac{x(t)}{V(t)}              We will make the following assumptions.     The solution in the tank is well stirred, so its concentration is uniform throughout the tank.    The dissolved substance is neither created nor destroyed within the tank.    The rates of inflow and outflow are constant.    The concentration of the incoming solution is constant.     Introduce the following quantities.   Quantities in a Mixing Model    Symbol  Meaning  Example Units     Amount of dissolved substance  kg     Volume of solution  L     Volumetric inflow rate  L\/min     Volumetric outflow rate  L\/min     Inflow concentration  kg\/L     Outflow concentration  kg\/L     Notice that the rate at which liquid enters the tank is not the same as the rate at which the dissolved substance enters the tank.  Multiplying the volumetric inflow rate by the concentration of the incoming solution gives   Similarly,   Applying the balance principle to the dissolved substance gives   Because the solution is well stirred, the concentration of the outgoing solution is the same as the concentration within the tank:   Applying the balance principle to the volume of solution gives   If the initial volume is , then     Under the assumptions described above, the amount of dissolved substance in a mixing tank satisfies   The model applies while the volume of solution is positive and does not exceed the capacity of the tank.     Mixing with Constant Volume  Suppose solution enters and leaves the tank at the same volumetric rate .  The volume of solution remains constant, so .  Our mixing equation becomes   This differential equation is both separable and linear. It is also autonomous.  Before determining its solutions, we can use the techniques of to investigate their behavior.  The equilibrium solution is   When , we have . When , we have .  Thus, the equilibrium solution is a sink. Regardless of the initial amount of dissolved substance, the concentration tends toward the concentration of the incoming solution.   A Constant-Volume Mixing Tank  A tank contains 100 liters of solution in which 5 kilograms of salt are dissolved. Brine containing 0.2 kilograms of salt per liter enters the tank at a rate of 4 liters per minute.  The well-stirred solution leaves the tank at the same rate.  Determine the amount of salt in the tank at time .  Let denote the amount of salt in kilograms after minutes.  Salt enters the tank at a rate of kilograms per minute.  Salt leaves the tank at a rate of kilograms per minute.  Consequently, the initial value problem is   Notice that the equilibrium amount of salt is 20 kilograms.  Because the initial amount is less than 20 kilograms, we expect the amount of salt to increase toward 20 kilograms.  To determine the solution, we can use separation of variables.  Rewrite the equation as   For nonconstant solutions, separating variables and integrating gives   Allowing also recovers the equilibrium solution.  Applying the initial condition gives   Therefore,   As expected,   The concentration of salt in the tank consequently approaches kilograms per liter, the concentration of the incoming brine.    Investigating how the initial amount of salt influences a constant-volume mixing model.    Use the interactive above to investigate what happens when the initial amount of salt is greater than, less than, or equal to 20 kilograms.  Although changing the initial amount changes the particular solution, it does not change the equilibrium solution.   We could also solve the preceding initial value problem using the Laplace transform.  Applying the transform gives   Applying the inverse Laplace transform recovers   The two techniques provide different mathematical routes to the same solution.     Mixing with Variable Volume  When the rates of inflow and outflow differ, the volume of solution in the tank changes.  Consequently, the coefficient of in the mixing equation depends on time.  The resulting equation remains linear, but it is generally neither autonomous nor separable in its original form.  We can sometimes simplify the problem by reconsidering which quantity we wish to investigate.  Rather than directly investigating the amount of dissolved substance, suppose we investigate its concentration.  Let denote the concentration of the solution in the tank.  Equivalently,   Differentiating with respect to time using the product rule gives   Recall that and   Substituting these expressions gives     Under the assumptions of the mixing model, the concentration satisfies   This differential equation is separable wherever the volume is positive.    The change from amount to concentration has transformed a variable-coefficient linear equation into a separable equation.  This illustrates another instance in which changing the mathematical representation of a problem can make it easier to solve.   A Tank with Increasing Volume  A 100-liter tank contains 10 kilograms of salt dissolved in 60 liters of solution. Brine containing 0.1 kilograms of salt per liter enters at a rate of 5 liters per minute.  The well-stirred solution leaves at a rate of 3 liters per minute.  How much salt is in the tank when the tank becomes full?  The volume of solution satisfies   Thus, the tank becomes full when   Applying the mixing model directly to the amount of salt gives   Instead of solving this equation directly, consider the concentration   By , the concentration satisfies   The initial concentration is   Separating variables and integrating gives   Applying the initial condition gives   Therefore, the concentration is   Recovering the amount of salt gives   Evaluating at gives   There are approximately 11.86 kilograms of salt in the tank when the tank becomes full.    The volume, amount of salt, and concentration in the variable-volume mixing example.     V(t)=60+2*t  S(t)=(60+2*t)\/10+240*sqrt(60)\/(60+2*t)^(3\/2)  C(t)=0.1+240*sqrt(60)\/(60+2*t)^(5\/2)         Volume (L)         Salt (kg)         Concentration (kg\/L)           The preceding example illustrates an important distinction between amount and concentration.  The amount of salt increases from 10 kilograms to approximately 11.86 kilograms, while the concentration decreases from approximately 0.167 kilograms per liter to approximately 0.119 kilograms per liter.  These observations are not contradictory. The volume of solution is increasing sufficiently quickly that the amount of salt per unit volume decreases even though the total amount of salt increases.   Although the concentration function is mathematically defined for all , the tank becomes full after 20 minutes.  Predicting the behavior of the system after that time would require us to reconsider the assumptions of the model.       A tank contains 200 liters of solution in which 8 kilograms of salt are dissolved. Brine containing 0.1 kilograms of salt per liter enters at a rate of 5 liters per minute. The well-stirred solution leaves at the same rate.     Construct an initial value problem describing the amount of salt in the tank.    Determine and classify the equilibrium solution.    Solve the initial value problem.    Determine the amount of salt after 30 minutes.    Interpret the limiting concentration.         A tank with a capacity of 150 liters initially contains 100 liters of solution and 20 kilograms of salt. Pure water enters at a rate of 6 liters per minute, and the well-stirred solution leaves at a rate of 4 liters per minute.     Determine the volume of solution at time .    Construct a differential equation describing the concentration of salt.    Determine the concentration as a function of time.    Determine the amount of salt when the tank becomes full.         Explain why the assumption that the solution is well stirred is necessary in constructing our mixing model.  Which expression in the model would need to be reconsidered if this assumption were not appropriate?       Financial Applications  Financial situations provide another setting in which the balance principle can be used to construct differential equations.  In these models, the quantity of interest is generally an amount of money, and its rate of change depends on interest, deposits, withdrawals, or repayments.   Continuously Compounded Interest  Suppose an amount of money is deposited in an account that pays interest continuously at a constant proportional rate .  Let represent the balance of the account at time .  Over a short interval of time, the increase in the account balance is approximately   Dividing by and taking the limit gives   Notice that this is the same mathematical model as the exponential growth model developed in .  The interpretation of the quantities has changed, but the mathematical relationship between the quantity and its rate of change has not.  If the initial account balance is , then    Continuous Compounding  Suppose 2000 dollars is deposited into an account earning interest continuously at an annual rate of 4 percent.  Determine the account balance after 10 years and determine how long it takes for the balance to double.  The corresponding initial value problem is   Its solution is   After 10 years,   To determine the doubling time, solve   Under the assumptions of the model, the account balance doubles after approximately 17.33 years.     Continuous Deposits and Withdrawals  Suppose that, in addition to earning interest, money is deposited into an account at a constant rate .  The rate of change of the account balance now has two contributions:   The term represents the rate at which interest is earned, while represents the rate at which money is deposited.  If , the solution satisfying is   Equivalently, we can express the solution as   The first term represents the contribution of the initial deposit, while the second represents the accumulated contribution of subsequent deposits and the interest earned on those deposits.  This is another example of the decomposition of a solution into contributions from its initial condition and its forcing term, as discussed in .   Accumulating Savings  Suppose an account initially contains 1000 dollars, earns interest continuously at an annual rate of 5 percent, and receives additional deposits at a continuous rate of 1200 dollars per year.  The corresponding initial value problem is   Using the preceding solution formula,   After 10 years, the balance is     Continuous deposits provide an idealized model of regularly depositing money into an account.  Actual deposits generally occur at discrete times. The appropriateness of a continuous model depends on the purpose of the investigation.     Loan Repayment  Suppose represents the outstanding balance of a loan at time .  Assume that interest accrues continuously at a constant proportional rate and that repayments are made continuously at a constant rate .  Interest increases the outstanding balance, while repayments decrease it.  Applying the balance principle gives   If the initial loan amount is , the corresponding initial value problem is   Before solving this equation, let us investigate the behavior of its solutions.  The equilibrium solution satisfies   Consequently,   When the outstanding balance is greater than , interest accrues more quickly than the borrower makes repayments. The balance therefore increases.  When the outstanding balance is less than , repayments exceed the rate at which interest accrues. The balance therefore decreases.  Thus, the equilibrium solution is a source.   The phase line for the continuous loan repayment model.        A    \\frac{p}{r}     Balance increases  Balance decreases  Source            Solving the differential equation gives   The relationship between the initial balance and the equilibrium amount determines the behavior of the solution.   Behavior of the Loan Repayment Model    Initial Condition  Behavior  Interpretation     Decreasing  Loan is eventually repaid.     Constant  Repayments cover only interest.     Increasing  Outstanding balance grows.     Equivalently, for a positive initial loan balance, the loan is eventually repaid precisely when    Determining a Repayment Time  Suppose a loan has an initial balance of 10000 dollars and accrues interest continuously at an annual rate of 6 percent.  Repayments are made continuously at a rate of 1200 dollars per year.  Determine when the loan will be repaid.  The corresponding initial value problem is   The equilibrium balance is   Since the initial balance is less than the equilibrium balance, the outstanding balance decreases.  The solution is   The loan is repaid when .  Solving gives   Under the assumptions of the model, the loan is repaid after approximately 11.55 years.    Investigating the effect of the repayment rate on the outstanding balance of a loan.    Use the interactive to investigate how changing the repayment rate influences the outstanding balance.  In particular, determine the repayment rate for which the outstanding balance remains constant.   The mathematical solution to the loan repayment equation may eventually become negative.  A negative value does not represent an outstanding loan balance in the model we constructed.  Once the balance reaches zero, the assumptions concerning interest and repayments must be reconsidered.       An account initially contains 5000 dollars and earns interest continuously at an annual rate of 3 percent.  Construct and solve an initial value problem describing the account balance. Determine when the balance reaches 8000 dollars.      An account initially contains 2000 dollars, earns interest continuously at an annual rate of 4 percent, and receives deposits at a continuous rate of 600 dollars per year.  Determine the account balance after five years.      A loan of 15000 dollars accrues interest continuously at an annual rate of 5 percent.     Determine the repayment rate for which the outstanding balance remains constant.    Describe the behavior of the balance when the repayment rate is 600 dollars per year.    Determine the repayment time when the repayment rate is 1500 dollars per year.          Physics\/Engineering Applications  In many physical situations, differential equations arise from laws describing relationships between measurable quantities.  Rather than constructing a balance equation solely by considering quantities entering and leaving a region, we may use an established physical law to describe how a quantity changes.   Falling Bodies with Resistance  Consider an object falling through a medium, such as air or water.  We wish to investigate the velocity of the object as a function of time.  Let denote the constant mass of the object, and let denote the magnitude of the acceleration due to gravity.  Choose the downward direction to be positive. Let denote the position of the object measured in this direction.  Its velocity and acceleration are given by   Newton's Second Law states that the net force acting on an object is the product of its mass and acceleration:   We will assume that the only forces acting on the object are gravity and a resistive force proportional to its velocity.  Since downward is positive, the gravitational force is .  The resistive force acts in the direction opposite the velocity. We model this force as where is a constant describing the resistance of the medium.   Forces acting on an object moving downward through a resistive medium.       m     mg     \\gamma v     v     +y              Applying Newton's Second Law gives   If the initial velocity is , then the initial value problem is   Notice that the equation is first-order, linear, separable, and autonomous.    Terminal Velocity  Before solving the differential equation, consider how the velocity of the object influences its acceleration.  When the velocity is small and positive, the gravitational force exceeds the resistive force, so the object accelerates downward.  As the downward velocity increases, the resistive force increases in magnitude.  There is a particular velocity at which the gravitational and resistive forces balance.  At this velocity, the net force is zero and the acceleration is zero.  Setting gives     The terminal velocity of a falling object is the limiting velocity approached as the gravitational and resistive forces balance.  In the linear resistance model, the terminal velocity is     The velocity equation can now be written as   This form makes the qualitative behavior of its solutions particularly apparent.     If , then .    If , then .    If , then .     Therefore, the terminal velocity is an equilibrium solution and is a sink.   The terminal velocity is an attracting equilibrium of the velocity equation.        v    v_T     Velocity decreases  Velocity increases  Sink            We can consequently predict that the velocity approaches the terminal velocity without explicitly determining the solution.  Notice that an equilibrium velocity does not mean that the object is stationary. Instead, it means that the velocity of the object is no longer changing.    Determining Velocity and Position  The differential equation can be solved using separation of variables or the Laplace transform.  Using separation of variables, we obtain   Applying the initial condition and including the equilibrium solution gives   Substituting the expression for the terminal velocity gives   Since , we have as predicted by the phase line.  To determine the position of the object, recall that   If , then the Fundamental Theorem of Calculus gives   We have thus recovered the position of the object by first determining its velocity and then integrating.   An Object Released from Rest  An object with a mass of 2 kilograms is released from rest.  Assume that meters per second squared and that the linear resistance coefficient is kilogram per second.  Determine the velocity of the object, its terminal velocity, and the distance it falls during the first five seconds.  The initial value problem is   The terminal velocity is meters per second.  The velocity is therefore   Taking the initial position to be zero, the downward displacement is   After five seconds,   Assuming the object has not encountered an obstruction, it falls approximately 62.02 meters during the first five seconds.    Investigating how mass, resistance, and initial velocity influence the velocity of a falling object.    Use the interactive to investigate the following questions.     How does increasing the mass influence the terminal velocity when the resistance coefficient remains fixed?    How does increasing the resistance coefficient influence the terminal velocity?    Does changing the initial velocity change the terminal velocity?    What happens when the initial velocity exceeds the terminal velocity?       Comparing Mathematical Models  Suppose we reconsider the assumption that the resistive force is proportional to velocity.  One possible alternative is to neglect resistance entirely.  In this case, Newton's Second Law gives   If the object is released from rest, then   Unlike the linear resistance model, this model predicts that the velocity increases without bound.  A second possible alternative is to assume that the magnitude of the resistive force is proportional to the square of the speed.  A signed expression for this resistive force is where .  When the object is moving downward, , so the velocity equation becomes   This equation is nonlinear but separable and autonomous.  For downward motion, its equilibrium velocity is   The linear and quadratic resistance models therefore both predict a terminal velocity, but they describe different relationships between velocity and acceleration.   Comparing falling-body models with no resistance, linear resistance, and quadratic resistance. The two resistance coefficients are chosen so that the models have the same terminal velocity.     f(t)=10*t  g(t)=20*(1-exp(-t\/2))  h(t)=20*(exp(t)-1)\/(exp(t)+1)         No resistance  Quadratic resistance  Linear resistance              The appropriateness of each model depends on the physical characteristics of the object and the medium through which it moves.  Mathematical analysis allows us to determine the consequences of each set of assumptions. Determining which model most appropriately describes an actual object requires additional physical information or experimental observations.      An object of mass 5 kilograms is released from rest. Assume that meters per second squared and that the linear resistance coefficient is kilograms per second.     Construct an initial value problem describing the velocity.    Determine the terminal velocity.    Solve the initial value problem.    Determine when the velocity reaches 90 percent of the terminal velocity.         An object satisfies the velocity equation   Without explicitly solving the differential equation, describe the behavior of the solutions satisfying each of the following initial conditions.                      Consider the quadratic resistance model   Determine the terminal velocity and use a phase line to describe the behavior of nonnegative solutions.       Recognizing Common Mathematical Structures  Although the applications considered throughout this module describe different situations, many of their differential equations share common mathematical structures.  For example, consider the following equations.   Common Structures in First-Order Models    Application  Differential Equation    Exponential population growth     Continuous compounding     Newton's Law of Cooling     Constant-volume mixing       Linear resistance       Loan repayment      In particular, the cooling, constant-volume mixing, and linear resistance models all have the form   The quantity represents an equilibrium value, and the rate of change of is proportional to the difference between its current value and its equilibrium value.  The solution satisfying is   Consequently, the difference between the quantity and its equilibrium value satisfies   Thus, the difference between the current value and the equilibrium value decays exponentially.   The common mathematical structure of models describing exponential approach toward an equilibrium value.    Recognizing this mathematical structure allows us to transfer conclusions from one application to another.  For example, the same mathematical reasoning explains why the temperature of an object approaches its surrounding temperature, why the concentration in a constant-volume mixing tank approaches the incoming concentration, and why the velocity of a falling object approaches its terminal velocity.  In each case, the quantity changes toward an attracting equilibrium, and the magnitude of its rate of change decreases as the quantity approaches that equilibrium.  The loan repayment model provides an instructive contrast.  Its differential equation has the form   The corresponding solution is   Rather than decaying, the difference between the current value and the equilibrium value grows exponentially.   Exponential approach toward an attracting equilibrium compared with exponential departure from a repelling equilibrium.     f(t,b)=5+(b-5)*exp(-0.5*t)  g(t,b)=5+(b-5)*exp(0.5*t)  f1(t)=f(t,1)  f2(t)=f(t,3)  f3(t)=f(t,4)  f4(t)=f(t,6)  f5(t)=f(t,7)  f6(t)=f(t,9)  g1(t)=g(t,1)  g2(t)=g(t,3)  g3(t)=g(t,4)  g4(t)=g(t,6)  g5(t)=g(t,7)  g6(t)=g(t,9)                Q'=0.5(5-Q)   Attracting equilibrium                Q'=0.5(Q-5)   Repelling equilibrium            A relatively small change in the mathematical relationship between a quantity and its rate of change produces a substantial change in the behavior of its solutions.  This observation illustrates why the qualitative analysis of differential equations is valuable in mathematical modeling.  We are interested not only in determining formulas for solutions, but also in understanding how the structure of a differential equation influences the behavior of the quantities represented by those solutions.    Looking Back and Looking Forward  Throughout this module, we have investigated mathematical relationships involving quantities and their rates of change.  We began by considering what it means for a function to satisfy a differential equation. We then developed techniques for recovering functions from information about their rates of change.  We investigated how changing the representation of a differential equation can make it easier to solve, and how graphical and algebraic information can allow us to understand solutions without explicitly determining them.  Finally, we have used these ideas to construct and investigate mathematical models.  In the falling-body model, we considered the relationship   Because velocity is the derivative of position, we could equivalently express this relationship as   The resulting equation is a second-order differential equation describing the position of the object.  In this particular situation, we were able to investigate velocity independently of position. Consequently, we could solve a first-order equation for velocity and then integrate to recover position.  However, suppose that an additional force depends on the position of the object.  For example, an object attached to a spring may satisfy an equation of the form   Here, the acceleration depends on both the velocity and the position of the object.  We can no longer investigate the velocity independently of the position using the same approach.  In the next module, we will develop techniques for investigating second-order differential equations and examine how relationships involving higher-order derivatives influence the structure and behavior of their solutions.   "
 },
 {
   "id": "fo6-2",
@@ -2062,40 +2413,373 @@ var ptx_lunr_docs = [
   "body": "   I can solve applied problems resulting from first-order differential equations.    "
 },
 {
-  "id": "sec-first-order-applications-mixing-first-order-2",
+  "id": "def-mathematical-model",
   "level": "2",
-  "url": "fo6.html#sec-first-order-applications-mixing-first-order-2",
-  "type": "Example",
+  "url": "fo6.html#def-mathematical-model",
+  "type": "Definition",
   "number": "1.6.1",
   "title": "",
-  "body": " A 100-liter tank contains 10 kilograms of salt dissolved in 60 liters of water. A solution of water and salt (brine) with a concentration of 0.1 kilograms per liter is flowing in at the rate of 5 liters a minute. The solution in the tank is well stirred and flows out at a rate of 3 liters a minute. How much salt is in the tank when the tank is full?  We need to find the differential equation which results from this setup. Let be the number of kilograms of salt in the tank, and let denote the time in minutes. Let denote the inflow rate of brine, denote the outflow rate from the tank, denote the brine concentration for the inflow, and denote the brine outflow concentration.  For some small change in time, , the change in ( ) is approximately given by Dividing through by and taking the limit as , we get So for this example, we have                   , where , so that    This gives our differential equation   We can solve using the integrating factor or the Laplace transform; no matter the method of solution, we end with To find the amount of salt, note that the net inflow rate is 2 liters per minute; this means that the tank is full when , or . So,   "
+  "body": "  A mathematical model is a mathematical representation of a situation constructed using assumptions about the quantities and relationships involved in that situation.   "
 },
 {
-  "id": "sec-first-order-applications-finance-2",
+  "id": "fig-fo6-modeling-process",
   "level": "2",
-  "url": "fo6.html#sec-first-order-applications-finance-2",
-  "type": "Example",
+  "url": "fo6.html#fig-fo6-modeling-process",
+  "type": "Figure",
   "number": "1.6.2",
   "title": "",
-  "body": " Suppose a sum of money is deposited in a savings account that pays interest compounded continuously at a constant rate of per unit of money per unit time. If is the size of the deposit at time , then the approximate increment in is given by which resolves to the equality This is a separable equation, so we get the solution   "
+  "body": " The mathematical modeling process.          Physical Situation  Identify relevant quantities  Mathematical Assumptions  Describe relationships  Differential Equation  Express relationships between rates  Mathematical Analysis  Solve or investigate qualitatively  Interpretation  Evaluate conclusions in context                      "
 },
 {
-  "id": "sec-first-order-applications-finance-3",
+  "id": "def-balance-principle",
   "level": "2",
-  "url": "fo6.html#sec-first-order-applications-finance-3",
-  "type": "Example",
+  "url": "fo6.html#def-balance-principle",
+  "type": "Definition",
   "number": "1.6.3",
   "title": "",
-  "body": " Suppose is the amount of an outstanding loan at time , and let be the constant rate at which the money has been borrowed. Let be the repayment per unit time. For a short period of time, we have which resolves to which is a linear equation. Solving gives for the initial loan amount of .  "
+  "body": "  The balance principle expresses the rate of change of a quantity as the difference between the total rate at which the quantity is added and the total rate at which the quantity is removed:    "
 },
 {
-  "id": "sec-first-order-applications-physics-engineering-2",
+  "id": "sec-first-order-balance-principle-9",
   "level": "2",
-  "url": "fo6.html#sec-first-order-applications-physics-engineering-2",
+  "url": "fo6.html#sec-first-order-balance-principle-9",
   "type": "Example",
   "number": "1.6.4",
+  "title": "Identifying Rates of Change.",
+  "body": " Identifying Rates of Change  Water enters a reservoir at a rate of 12 liters per minute and leaves at a rate of 8 liters per minute.  Let represent the volume of water in the reservoir, measured in liters.  Applying the balance principle gives   If the reservoir initially contains 100 liters, then the corresponding initial value problem is   Integrating and applying the initial condition gives   If the reservoir has a capacity of 200 liters, the model predicts that the reservoir becomes full when   Although the function is defined for every real number, the model constructed here is only appropriate for , assuming that no additional process has been introduced to account for overflowing water.  "
+},
+{
+  "id": "sec-first-order-balance-principle-10",
+  "level": "2",
+  "url": "fo6.html#sec-first-order-balance-principle-10",
+  "type": "Remark",
+  "number": "1.6.5",
   "title": "",
-  "body": " We will derive the formula for free fall in gravity. Let be the constant mass of an object falling in a gravitational field and let be the position, velocity, and acceleration (respectively) for the object at time . Let be the acceleration due to gravity, and let be a coefficient which characterizes the resistance of the ambient medium to the motion of the object.  Newton's Second Law of motion indicates that . To build the model, we make the assumption that the resistance in the falling body is proportional to the object's velocity. This means that the force experienced by the body is given by Since , we can rewrite which is a linear equation. Rearranging, we have Whether by the techniques of or (and noting that ), we have Since , using the initial condition , we can solve for :   "
+  "body": " The units of the quantities appearing in a differential equation provide an important means of checking the consistency of a model.  If is measured in kilograms and is measured in minutes, then every term in an equation describing must have units of kilograms per minute.  Consistent units do not guarantee that a model is correct, but inconsistent units indicate that something in the construction of the model needs to be reconsidered.  "
+},
+{
+  "id": "fig-fo6-mixing-tank",
+  "level": "2",
+  "url": "fo6.html#fig-fo6-mixing-tank",
+  "type": "Figure",
+  "number": "1.6.6",
+  "title": "",
+  "body": " A mixing tank with an inflow and an outflow.               Inflow   r_{in},C_{in}      Outflow   r_{out}          V(t)    x(t)    C_{out}=\\frac{x(t)}{V(t)}             "
+},
+{
+  "id": "sec-first-order-applications-mixing-first-order-9",
+  "level": "2",
+  "url": "fo6.html#sec-first-order-applications-mixing-first-order-9",
+  "type": "Table",
+  "number": "1.6.7",
+  "title": "Quantities in a Mixing Model",
+  "body": " Quantities in a Mixing Model    Symbol  Meaning  Example Units     Amount of dissolved substance  kg     Volume of solution  L     Volumetric inflow rate  L\/min     Volumetric outflow rate  L\/min     Inflow concentration  kg\/L     Outflow concentration  kg\/L    "
+},
+{
+  "id": "thm-first-order-mixing-model",
+  "level": "2",
+  "url": "fo6.html#thm-first-order-mixing-model",
+  "type": "Theorem",
+  "number": "1.6.8",
+  "title": "",
+  "body": "  Under the assumptions described above, the amount of dissolved substance in a mixing tank satisfies   The model applies while the volume of solution is positive and does not exceed the capacity of the tank.   "
+},
+{
+  "id": "ex-fo6-constant-volume-mixing",
+  "level": "2",
+  "url": "fo6.html#ex-fo6-constant-volume-mixing",
+  "type": "Example",
+  "number": "1.6.9",
+  "title": "A Constant-Volume Mixing Tank.",
+  "body": " A Constant-Volume Mixing Tank  A tank contains 100 liters of solution in which 5 kilograms of salt are dissolved. Brine containing 0.2 kilograms of salt per liter enters the tank at a rate of 4 liters per minute.  The well-stirred solution leaves the tank at the same rate.  Determine the amount of salt in the tank at time .  Let denote the amount of salt in kilograms after minutes.  Salt enters the tank at a rate of kilograms per minute.  Salt leaves the tank at a rate of kilograms per minute.  Consequently, the initial value problem is   Notice that the equilibrium amount of salt is 20 kilograms.  Because the initial amount is less than 20 kilograms, we expect the amount of salt to increase toward 20 kilograms.  To determine the solution, we can use separation of variables.  Rewrite the equation as   For nonconstant solutions, separating variables and integrating gives   Allowing also recovers the equilibrium solution.  Applying the initial condition gives   Therefore,   As expected,   The concentration of salt in the tank consequently approaches kilograms per liter, the concentration of the incoming brine.  "
+},
+{
+  "id": "fig-fo6-constant-volume",
+  "level": "2",
+  "url": "fo6.html#fig-fo6-constant-volume",
+  "type": "Figure",
+  "number": "1.6.10",
+  "title": "",
+  "body": " Investigating how the initial amount of salt influences a constant-volume mixing model.   "
+},
+{
+  "id": "sec-mixing-constant-volume-14",
+  "level": "2",
+  "url": "fo6.html#sec-mixing-constant-volume-14",
+  "type": "Remark",
+  "number": "1.6.11",
+  "title": "",
+  "body": " We could also solve the preceding initial value problem using the Laplace transform.  Applying the transform gives   Applying the inverse Laplace transform recovers   The two techniques provide different mathematical routes to the same solution.  "
+},
+{
+  "id": "thm-mixing-concentration-model",
+  "level": "2",
+  "url": "fo6.html#thm-mixing-concentration-model",
+  "type": "Theorem",
+  "number": "1.6.12",
+  "title": "",
+  "body": "  Under the assumptions of the mixing model, the concentration satisfies   This differential equation is separable wherever the volume is positive.   "
+},
+{
+  "id": "ex-fo6-variable-volume-mixing",
+  "level": "2",
+  "url": "fo6.html#ex-fo6-variable-volume-mixing",
+  "type": "Example",
+  "number": "1.6.13",
+  "title": "A Tank with Increasing Volume.",
+  "body": " A Tank with Increasing Volume  A 100-liter tank contains 10 kilograms of salt dissolved in 60 liters of solution. Brine containing 0.1 kilograms of salt per liter enters at a rate of 5 liters per minute.  The well-stirred solution leaves at a rate of 3 liters per minute.  How much salt is in the tank when the tank becomes full?  The volume of solution satisfies   Thus, the tank becomes full when   Applying the mixing model directly to the amount of salt gives   Instead of solving this equation directly, consider the concentration   By , the concentration satisfies   The initial concentration is   Separating variables and integrating gives   Applying the initial condition gives   Therefore, the concentration is   Recovering the amount of salt gives   Evaluating at gives   There are approximately 11.86 kilograms of salt in the tank when the tank becomes full.  "
+},
+{
+  "id": "fig-fo6-variable-volume",
+  "level": "2",
+  "url": "fo6.html#fig-fo6-variable-volume",
+  "type": "Figure",
+  "number": "1.6.14",
+  "title": "",
+  "body": " The volume, amount of salt, and concentration in the variable-volume mixing example.     V(t)=60+2*t  S(t)=(60+2*t)\/10+240*sqrt(60)\/(60+2*t)^(3\/2)  C(t)=0.1+240*sqrt(60)\/(60+2*t)^(5\/2)         Volume (L)         Salt (kg)         Concentration (kg\/L)          "
+},
+{
+  "id": "sec-mixing-variable-volume-20",
+  "level": "2",
+  "url": "fo6.html#sec-mixing-variable-volume-20",
+  "type": "Remark",
+  "number": "1.6.15",
+  "title": "",
+  "body": " Although the concentration function is mathematically defined for all , the tank becomes full after 20 minutes.  Predicting the behavior of the system after that time would require us to reconsider the assumptions of the model.  "
+},
+{
+  "id": "sec-first-order-applications-mixing-first-order-20-1",
+  "level": "2",
+  "url": "fo6.html#sec-first-order-applications-mixing-first-order-20-1",
+  "type": "Exercise",
+  "number": "1",
+  "title": "",
+  "body": "  A tank contains 200 liters of solution in which 8 kilograms of salt are dissolved. Brine containing 0.1 kilograms of salt per liter enters at a rate of 5 liters per minute. The well-stirred solution leaves at the same rate.     Construct an initial value problem describing the amount of salt in the tank.    Determine and classify the equilibrium solution.    Solve the initial value problem.    Determine the amount of salt after 30 minutes.    Interpret the limiting concentration.      "
+},
+{
+  "id": "sec-first-order-applications-mixing-first-order-20-2",
+  "level": "2",
+  "url": "fo6.html#sec-first-order-applications-mixing-first-order-20-2",
+  "type": "Exercise",
+  "number": "2",
+  "title": "",
+  "body": "  A tank with a capacity of 150 liters initially contains 100 liters of solution and 20 kilograms of salt. Pure water enters at a rate of 6 liters per minute, and the well-stirred solution leaves at a rate of 4 liters per minute.     Determine the volume of solution at time .    Construct a differential equation describing the concentration of salt.    Determine the concentration as a function of time.    Determine the amount of salt when the tank becomes full.      "
+},
+{
+  "id": "sec-first-order-applications-mixing-first-order-20-3",
+  "level": "2",
+  "url": "fo6.html#sec-first-order-applications-mixing-first-order-20-3",
+  "type": "Exercise",
+  "number": "3",
+  "title": "",
+  "body": "  Explain why the assumption that the solution is well stirred is necessary in constructing our mixing model.  Which expression in the model would need to be reconsidered if this assumption were not appropriate?   "
+},
+{
+  "id": "sec-continuous-compounding-9",
+  "level": "2",
+  "url": "fo6.html#sec-continuous-compounding-9",
+  "type": "Example",
+  "number": "1.6.16",
+  "title": "Continuous Compounding.",
+  "body": " Continuous Compounding  Suppose 2000 dollars is deposited into an account earning interest continuously at an annual rate of 4 percent.  Determine the account balance after 10 years and determine how long it takes for the balance to double.  The corresponding initial value problem is   Its solution is   After 10 years,   To determine the doubling time, solve   Under the assumptions of the model, the account balance doubles after approximately 17.33 years.  "
+},
+{
+  "id": "sec-continuous-deposits-9",
+  "level": "2",
+  "url": "fo6.html#sec-continuous-deposits-9",
+  "type": "Example",
+  "number": "1.6.17",
+  "title": "Accumulating Savings.",
+  "body": " Accumulating Savings  Suppose an account initially contains 1000 dollars, earns interest continuously at an annual rate of 5 percent, and receives additional deposits at a continuous rate of 1200 dollars per year.  The corresponding initial value problem is   Using the preceding solution formula,   After 10 years, the balance is   "
+},
+{
+  "id": "sec-continuous-deposits-10",
+  "level": "2",
+  "url": "fo6.html#sec-continuous-deposits-10",
+  "type": "Remark",
+  "number": "1.6.18",
+  "title": "",
+  "body": " Continuous deposits provide an idealized model of regularly depositing money into an account.  Actual deposits generally occur at discrete times. The appropriateness of a continuous model depends on the purpose of the investigation.  "
+},
+{
+  "id": "fig-fo6-loan-phaseline",
+  "level": "2",
+  "url": "fo6.html#fig-fo6-loan-phaseline",
+  "type": "Figure",
+  "number": "1.6.19",
+  "title": "",
+  "body": " The phase line for the continuous loan repayment model.        A    \\frac{p}{r}     Balance increases  Balance decreases  Source           "
+},
+{
+  "id": "sec-continuous-loan-repayment-16",
+  "level": "2",
+  "url": "fo6.html#sec-continuous-loan-repayment-16",
+  "type": "Table",
+  "number": "1.6.20",
+  "title": "Behavior of the Loan Repayment Model",
+  "body": " Behavior of the Loan Repayment Model    Initial Condition  Behavior  Interpretation     Decreasing  Loan is eventually repaid.     Constant  Repayments cover only interest.     Increasing  Outstanding balance grows.    "
+},
+{
+  "id": "ex-fo6-loan-repayment",
+  "level": "2",
+  "url": "fo6.html#ex-fo6-loan-repayment",
+  "type": "Example",
+  "number": "1.6.21",
+  "title": "Determining a Repayment Time.",
+  "body": " Determining a Repayment Time  Suppose a loan has an initial balance of 10000 dollars and accrues interest continuously at an annual rate of 6 percent.  Repayments are made continuously at a rate of 1200 dollars per year.  Determine when the loan will be repaid.  The corresponding initial value problem is   The equilibrium balance is   Since the initial balance is less than the equilibrium balance, the outstanding balance decreases.  The solution is   The loan is repaid when .  Solving gives   Under the assumptions of the model, the loan is repaid after approximately 11.55 years.  "
+},
+{
+  "id": "fig-fo6-loan-repayment",
+  "level": "2",
+  "url": "fo6.html#fig-fo6-loan-repayment",
+  "type": "Figure",
+  "number": "1.6.22",
+  "title": "",
+  "body": " Investigating the effect of the repayment rate on the outstanding balance of a loan.   "
+},
+{
+  "id": "sec-continuous-loan-repayment-22",
+  "level": "2",
+  "url": "fo6.html#sec-continuous-loan-repayment-22",
+  "type": "Remark",
+  "number": "1.6.23",
+  "title": "",
+  "body": " The mathematical solution to the loan repayment equation may eventually become negative.  A negative value does not represent an outstanding loan balance in the model we constructed.  Once the balance reaches zero, the assumptions concerning interest and repayments must be reconsidered.  "
+},
+{
+  "id": "sec-first-order-applications-finance-7-1",
+  "level": "2",
+  "url": "fo6.html#sec-first-order-applications-finance-7-1",
+  "type": "Exercise",
+  "number": "1",
+  "title": "",
+  "body": "  An account initially contains 5000 dollars and earns interest continuously at an annual rate of 3 percent.  Construct and solve an initial value problem describing the account balance. Determine when the balance reaches 8000 dollars.   "
+},
+{
+  "id": "sec-first-order-applications-finance-7-2",
+  "level": "2",
+  "url": "fo6.html#sec-first-order-applications-finance-7-2",
+  "type": "Exercise",
+  "number": "2",
+  "title": "",
+  "body": "  An account initially contains 2000 dollars, earns interest continuously at an annual rate of 4 percent, and receives deposits at a continuous rate of 600 dollars per year.  Determine the account balance after five years.   "
+},
+{
+  "id": "sec-first-order-applications-finance-7-3",
+  "level": "2",
+  "url": "fo6.html#sec-first-order-applications-finance-7-3",
+  "type": "Exercise",
+  "number": "3",
+  "title": "",
+  "body": "  A loan of 15000 dollars accrues interest continuously at an annual rate of 5 percent.     Determine the repayment rate for which the outstanding balance remains constant.    Describe the behavior of the balance when the repayment rate is 600 dollars per year.    Determine the repayment time when the repayment rate is 1500 dollars per year.      "
+},
+{
+  "id": "fig-fo6-falling-body",
+  "level": "2",
+  "url": "fo6.html#fig-fo6-falling-body",
+  "type": "Figure",
+  "number": "1.6.24",
+  "title": "",
+  "body": " Forces acting on an object moving downward through a resistive medium.       m     mg     \\gamma v     v     +y             "
+},
+{
+  "id": "def-terminal-velocity",
+  "level": "2",
+  "url": "fo6.html#def-terminal-velocity",
+  "type": "Definition",
+  "number": "1.6.25",
+  "title": "",
+  "body": "  The terminal velocity of a falling object is the limiting velocity approached as the gravitational and resistive forces balance.  In the linear resistance model, the terminal velocity is    "
+},
+{
+  "id": "fig-fo6-terminal-velocity-phaseline",
+  "level": "2",
+  "url": "fo6.html#fig-fo6-terminal-velocity-phaseline",
+  "type": "Figure",
+  "number": "1.6.26",
+  "title": "",
+  "body": " The terminal velocity is an attracting equilibrium of the velocity equation.        v    v_T     Velocity decreases  Velocity increases  Sink           "
+},
+{
+  "id": "ex-fo6-falling-body",
+  "level": "2",
+  "url": "fo6.html#ex-fo6-falling-body",
+  "type": "Example",
+  "number": "1.6.27",
+  "title": "An Object Released from Rest.",
+  "body": " An Object Released from Rest  An object with a mass of 2 kilograms is released from rest.  Assume that meters per second squared and that the linear resistance coefficient is kilogram per second.  Determine the velocity of the object, its terminal velocity, and the distance it falls during the first five seconds.  The initial value problem is   The terminal velocity is meters per second.  The velocity is therefore   Taking the initial position to be zero, the downward displacement is   After five seconds,   Assuming the object has not encountered an obstruction, it falls approximately 62.02 meters during the first five seconds.  "
+},
+{
+  "id": "fig-fo6-terminal-velocity",
+  "level": "2",
+  "url": "fo6.html#fig-fo6-terminal-velocity",
+  "type": "Figure",
+  "number": "1.6.28",
+  "title": "",
+  "body": " Investigating how mass, resistance, and initial velocity influence the velocity of a falling object.   "
+},
+{
+  "id": "fig-fo6-resistance-comparison",
+  "level": "2",
+  "url": "fo6.html#fig-fo6-resistance-comparison",
+  "type": "Figure",
+  "number": "1.6.29",
+  "title": "",
+  "body": " Comparing falling-body models with no resistance, linear resistance, and quadratic resistance. The two resistance coefficients are chosen so that the models have the same terminal velocity.     f(t)=10*t  g(t)=20*(1-exp(-t\/2))  h(t)=20*(exp(t)-1)\/(exp(t)+1)         No resistance  Quadratic resistance  Linear resistance             "
+},
+{
+  "id": "sec-first-order-applications-physics-engineering-8-1",
+  "level": "2",
+  "url": "fo6.html#sec-first-order-applications-physics-engineering-8-1",
+  "type": "Exercise",
+  "number": "1",
+  "title": "",
+  "body": "  An object of mass 5 kilograms is released from rest. Assume that meters per second squared and that the linear resistance coefficient is kilograms per second.     Construct an initial value problem describing the velocity.    Determine the terminal velocity.    Solve the initial value problem.    Determine when the velocity reaches 90 percent of the terminal velocity.      "
+},
+{
+  "id": "sec-first-order-applications-physics-engineering-8-2",
+  "level": "2",
+  "url": "fo6.html#sec-first-order-applications-physics-engineering-8-2",
+  "type": "Exercise",
+  "number": "2",
+  "title": "",
+  "body": "  An object satisfies the velocity equation   Without explicitly solving the differential equation, describe the behavior of the solutions satisfying each of the following initial conditions.                   "
+},
+{
+  "id": "sec-first-order-applications-physics-engineering-8-3",
+  "level": "2",
+  "url": "fo6.html#sec-first-order-applications-physics-engineering-8-3",
+  "type": "Exercise",
+  "number": "3",
+  "title": "",
+  "body": "  Consider the quadratic resistance model   Determine the terminal velocity and use a phase line to describe the behavior of nonnegative solutions.   "
+},
+{
+  "id": "sec-first-order-applications-synthesis-4",
+  "level": "2",
+  "url": "fo6.html#sec-first-order-applications-synthesis-4",
+  "type": "Table",
+  "number": "1.6.30",
+  "title": "Common Structures in First-Order Models",
+  "body": " Common Structures in First-Order Models    Application  Differential Equation    Exponential population growth     Continuous compounding     Newton's Law of Cooling     Constant-volume mixing       Linear resistance       Loan repayment     "
+},
+{
+  "id": "fig-fo6-equilibrium-structure",
+  "level": "2",
+  "url": "fo6.html#fig-fo6-equilibrium-structure",
+  "type": "Figure",
+  "number": "1.6.31",
+  "title": "",
+  "body": " The common mathematical structure of models describing exponential approach toward an equilibrium value.   "
+},
+{
+  "id": "fig-fo6-equilibrium-comparison",
+  "level": "2",
+  "url": "fo6.html#fig-fo6-equilibrium-comparison",
+  "type": "Figure",
+  "number": "1.6.32",
+  "title": "",
+  "body": " Exponential approach toward an attracting equilibrium compared with exponential departure from a repelling equilibrium.     f(t,b)=5+(b-5)*exp(-0.5*t)  g(t,b)=5+(b-5)*exp(0.5*t)  f1(t)=f(t,1)  f2(t)=f(t,3)  f3(t)=f(t,4)  f4(t)=f(t,6)  f5(t)=f(t,7)  f6(t)=f(t,9)  g1(t)=g(t,1)  g2(t)=g(t,3)  g3(t)=g(t,4)  g4(t)=g(t,6)  g5(t)=g(t,7)  g6(t)=g(t,9)                Q'=0.5(5-Q)   Attracting equilibrium                Q'=0.5(Q-5)   Repelling equilibrium           "
 },
 {
   "id": "worksheet-FO1",
