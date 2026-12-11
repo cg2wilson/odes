@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+</style>
+<script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
+startMathJax({
+hasWebworkReps: false,
+hasSage: false,
+isReact: false,
+htmlPresentation: false,
+lang: "en-US",
+});
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/style.css">
+<script onload="onLoad()" type="module" src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/doenet-standalone.js"></script><script>function onLoad() {window.renderDoenetViewerToContainer(document.querySelector(".doenetml-applet"))}</script>
+</head>
+<body class="ptx-content ignore-math">
+<div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lrbrace}[1]{\left\lbrace #1 \right\rbrace}
+\newcommand{\lrpar}[1]{\left( #1 \right)}
+\newcommand{\lrangle}[1]{\left\langle #1 \right\rangle}
+\newcommand{\inv}[1]{#1^{-1}}
+\newcommand{\ds}{\displaystyle}
+\renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div style="aspect-ratio: 1.5;"><div class="doenetml-applet" data-doenet-add-virtual-keyboard="false" data-doenet-send-resize-events="true">
+<div class="doenetml-loading" style="text-align:center">
+<p><img src="https://www.doenet.org/Doenet_Logo_Frontpage.png"></p>
+<p>Waiting on the page to load...</p>
+</div>
+<script type="text/doenetml">
+                    <p>
+    Consider the family of differential equations
+    <m>y''-3y'-4y=e^{kx}</m>.
+</p>
+
+<p>
+    The characteristic polynomial associated with
+    these differential equations is
+    <m>P(r)=r^2-3r-4</m>.
+</p>
+
+<slider name="k"
+        from="-4"
+        to="7"
+        step="0.25"
+        initialValue="2"
+        showValue="true">
+    <label>Forcing exponent k</label>
+</slider>
+
+<math name="pk" simplify>
+    $k^2-3*$k-4
+</math>
+
+<graph xmin="-5"
+       xmax="8"
+       ymin="-10"
+       ymax="32">
+
+    <xLabel>k</xLabel>
+    <yLabel>P(k)</yLabel>
+
+    <function styleNumber="1">
+        x^2-3*x-4
+    </function>
+
+    <point fixed="true">
+        (-1,0)
+    </point>
+
+    <point fixed="true">
+        (4,0)
+    </point>
+
+    <point styleNumber="2"
+           fixed="true">
+        ($k,$pk)
+    </point>
+
+    <lineSegment endpoints="($k,0) ($k,$pk)"
+                 styleNumber="2"
+                 fixed="true"/>
+
+</graph>
+
+<p>
+    The two fixed points represent the roots of the
+    characteristic polynomial. The moving point
+    represents the value of the characteristic
+    polynomial at the forcing exponent.
+</p>
+
+<p>
+    If we propose the particular-solution candidate
+    <m>y_p=Ae^{kx}</m>, substitution into the
+    differential equation produces
+</p>
+
+<me>
+    A(k^2-3k-4)e^{kx}=e^{kx}.
+</me>
+
+<p>
+    Therefore, the coefficient must satisfy
+    <m>A P(k)=1</m>.
+</p>
+
+<conditionalContent>
+
+    <case condition="$pk != 0">
+
+        <p>
+            The characteristic polynomial is nonzero.
+            The ordinary particular-solution candidate
+            succeeds.
+        </p>
+
+        <p>
+            The required coefficient is
+            <math simplify>1/$pk</math>.
+        </p>
+
+    </case>
+
+    <case condition="$k = -1">
+
+        <p>
+            The forcing exponent is a characteristic
+            root. The ordinary candidate is already
+            a homogeneous solution.
+        </p>
+
+        <p>
+            Multiplying the candidate by <m>x</m>
+            produces the particular solution
+        </p>
+
+        <me>
+            y_p=-\frac{1}{5}xe^{-x}.
+        </me>
+
+    </case>
+
+    <case condition="$k = 4">
+
+        <p>
+            The forcing exponent is a characteristic
+            root. The ordinary candidate is already
+            a homogeneous solution.
+        </p>
+
+        <p>
+            Multiplying the candidate by <m>x</m>
+            produces the particular solution
+        </p>
+
+        <me>
+            y_p=\frac{1}{5}xe^{4x}.
+        </me>
+
+    </case>
+
+</conditionalContent>
+
+<p>
+    Adjust the forcing exponent and investigate
+    what happens as it approaches either root
+    of the characteristic polynomial.
+</p>
+
+<p>
+    Why does the success of the ordinary
+    particular-solution candidate depend on both
+    the forcing term and the characteristic
+    polynomial?
+</p>
+                </script>
+</div></div>
+</body>
+</html>
