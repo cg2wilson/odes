@@ -1,0 +1,159 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so2-solution-structure">
+
+    <diagram dimensions="(640,460)" margins="10">
+
+        <coordinates bbox="(0,0,16,12)">
+
+            <!-- Homogeneous equation -->
+
+            <polygon at="homogeneous-equation"
+                     points="((0.5,9),(7.5,9),(7.5,11.5),(0.5,11.5))"
+                     closed="yes"
+                     fill="white"
+                     stroke="black"
+                     thickness="2"/>
+
+            <label anchor="(4,10.75)" color="black">
+                Homogeneous equation
+            </label>
+
+            <label anchor="(4,9.75)" color="black">
+                <m>L[y]=0</m>
+            </label>
+
+
+            <!-- Nonhomogeneous equation -->
+
+            <polygon at="nonhomogeneous-equation"
+                     points="((8.5,9),(15.5,9),(15.5,11.5),(8.5,11.5))"
+                     closed="yes"
+                     fill="white"
+                     stroke="black"
+                     thickness="2"/>
+
+            <label anchor="(12,10.75)" color="black">
+                Nonhomogeneous equation
+            </label>
+
+            <label anchor="(12,9.75)" color="black">
+                <m>L[y]=g(x)</m>
+            </label>
+
+
+            <!-- Homogeneous solution -->
+
+            <polygon at="homogeneous-solution"
+                     points="((0.5,5),(7.5,5),(7.5,7.5),(0.5,7.5))"
+                     closed="yes"
+                     fill="white"
+                     stroke="black"
+                     thickness="2"/>
+
+            <label anchor="(4,6.75)" color="black">
+                Homogeneous solution
+            </label>
+
+            <label anchor="(4,5.75)" color="black">
+                <m>y_h</m>
+            </label>
+
+
+            <!-- Particular solution -->
+
+            <polygon at="particular-solution"
+                     points="((8.5,5),(15.5,5),(15.5,7.5),(8.5,7.5))"
+                     closed="yes"
+                     fill="white"
+                     stroke="black"
+                     thickness="2"/>
+
+            <label anchor="(12,6.75)" color="black">
+                Particular solution
+            </label>
+
+            <label anchor="(12,5.75)" color="black">
+                <m>y_p</m>
+            </label>
+
+
+            <!-- General solution -->
+
+            <polygon at="general-solution"
+                     points="((3.5,0.5),(12.5,0.5),(12.5,3),(3.5,3))"
+                     closed="yes"
+                     fill="white"
+                     stroke="black"
+                     thickness="2"/>
+
+            <label anchor="(8,2.25)" color="black">
+                General solution
+            </label>
+
+            <label anchor="(8,1.25)" color="black">
+                <m>y=y_h+y_p</m>
+            </label>
+
+
+            <!-- Connecting arrows -->
+
+            <line at="arrow-homogeneous"
+                  endpoints="((4,9),(4,7.5))"
+                  stroke="black"
+                  thickness="2"
+                  arrows="1"/>
+
+            <line at="arrow-particular"
+                  endpoints="((12,9),(12,7.5))"
+                  stroke="black"
+                  thickness="2"
+                  arrows="1"/>
+
+            <line at="arrow-combine-homogeneous"
+                  endpoints="((4,5),(6,3))"
+                  stroke="black"
+                  thickness="2"
+                  arrows="1"/>
+
+            <line at="arrow-combine-particular"
+                  endpoints="((12,5),(10,3))"
+                  stroke="black"
+                  thickness="2"
+                  arrows="1"/>
+
+        </coordinates>
+
+        <annotations text="Diagram illustrating the structure of the general solution to a linear nonhomogeneous differential equation.">
+
+            <annotation ref="homogeneous-equation"
+                        text="Associated homogeneous equation, L of y equals zero."/>
+
+            <annotation ref="nonhomogeneous-equation"
+                        text="Nonhomogeneous equation, L of y equals g of x."/>
+
+            <annotation ref="homogeneous-solution"
+                        text="General solution of the associated homogeneous equation."/>
+
+            <annotation ref="particular-solution"
+                        text="One particular solution of the nonhomogeneous equation."/>
+
+            <annotation ref="general-solution"
+                        text="The general solution is the sum of the homogeneous solution and a particular solution."/>
+
+            <annotation ref="arrow-homogeneous"
+                        text="Solve the associated homogeneous equation."/>
+
+            <annotation ref="arrow-particular"
+                        text="Determine one particular solution."/>
+
+            <annotation ref="arrow-combine-homogeneous"
+                        text="Include the homogeneous solution."/>
+
+            <annotation ref="arrow-combine-particular"
+                        text="Add the particular solution."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

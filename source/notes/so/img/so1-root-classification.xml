@@ -1,0 +1,185 @@
+
+<prefigure xmlns="https://prefigure.org"
+           label="so1-root-classification">
+
+    <diagram dimensions="(720,390)"
+             margins="(10,10,10,10)">
+
+        <polygon at="characteristic"
+                 vertices="[(210,290),(510,290),(510,370),(210,370)]"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(360,350)" color="black">
+            Characteristic equation
+        </label>
+
+        <label anchor="(360,325)" color="black">
+            <m>ar^2+br+c=0</m>
+        </label>
+
+        <label anchor="(360,305)" color="black">
+            <m>\Delta=b^2-4ac</m>
+        </label>
+
+        <line endpoints="[(360,290),(360,265)]"
+              stroke="darkblue"
+              thickness="2"/>
+
+        <line endpoints="[(120,265),(600,265)]"
+              stroke="darkblue"
+              thickness="2"/>
+
+        <line at="branch1"
+              endpoints="[(120,265),(120,235)]"
+              stroke="darkblue"
+              thickness="2"
+              arrows="1"/>
+
+        <line at="branch2"
+              endpoints="[(360,265),(360,235)]"
+              stroke="darkblue"
+              thickness="2"
+              arrows="1"/>
+
+        <line at="branch3"
+              endpoints="[(600,265),(600,235)]"
+              stroke="darkblue"
+              thickness="2"
+              arrows="1"/>
+
+        <polygon at="distinct"
+                 vertices="[(10,45),(230,45),(230,235),(10,235)]"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(120,215)" color="black">
+            <m>\Delta>0</m>
+        </label>
+
+        <label anchor="(120,185)" color="black">
+            Distinct real roots
+        </label>
+
+        <label anchor="(120,155)" color="black">
+            <m>r_1,\ r_2</m>
+        </label>
+
+        <line endpoints="[(25,135),(215,135)]"
+              stroke="black"
+              thickness="1"/>
+
+        <label anchor="(120,115)" color="black">
+            Fundamental solutions
+        </label>
+
+        <label anchor="(120,85)" color="black">
+            <m>e^{r_1x}</m>
+        </label>
+
+        <label anchor="(120,60)" color="black">
+            <m>e^{r_2x}</m>
+        </label>
+
+        <polygon at="repeated"
+                 vertices="[(250,45),(470,45),(470,235),(250,235)]"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(360,215)" color="black">
+            <m>\Delta=0</m>
+        </label>
+
+        <label anchor="(360,185)" color="black">
+            Repeated real root
+        </label>
+
+        <label anchor="(360,155)" color="black">
+            <m>r,\ r</m>
+        </label>
+
+        <line endpoints="[(265,135),(455,135)]"
+              stroke="black"
+              thickness="1"/>
+
+        <label anchor="(360,115)" color="black">
+            Fundamental solutions
+        </label>
+
+        <label anchor="(360,85)" color="black">
+            <m>e^{rx}</m>
+        </label>
+
+        <label anchor="(360,60)" color="black">
+            <m>xe^{rx}</m>
+        </label>
+
+        <polygon at="complex"
+                 vertices="[(490,45),(710,45),(710,235),(490,235)]"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(600,215)" color="black">
+            <m>\Delta&lt;0</m>
+        </label>
+
+        <label anchor="(600,185)" color="black">
+            Complex conjugate roots
+        </label>
+
+        <label anchor="(600,155)" color="black">
+            <m>\alpha\pm i\beta</m>
+        </label>
+
+        <line endpoints="[(505,135),(695,135)]"
+              stroke="black"
+              thickness="1"/>
+
+        <label anchor="(600,115)" color="black">
+            Fundamental solutions
+        </label>
+
+        <label anchor="(600,85)" color="black">
+            <m>e^{\alpha x}\cos(\beta x)</m>
+        </label>
+
+        <label anchor="(600,60)" color="black">
+            <m>e^{\alpha x}\sin(\beta x)</m>
+        </label>
+
+        <label anchor="(360,20)" color="black">
+            Each case produces two linearly independent solutions.
+        </label>
+
+        <annotations text="A classification diagram showing the three possible characteristic root structures for a second-order linear homogeneous differential equation.">
+
+            <annotation ref="characteristic"
+                        text="The characteristic equation is a r squared plus b r plus c equals zero. Its discriminant is b squared minus four a c."/>
+
+            <annotation ref="branch1"
+                        text="A positive discriminant produces two distinct real roots."/>
+
+            <annotation ref="distinct"
+                        text="Distinct real roots r one and r two produce the independent exponential solutions e to the r one x and e to the r two x."/>
+
+            <annotation ref="branch2"
+                        text="A zero discriminant produces one repeated real root."/>
+
+            <annotation ref="repeated"
+                        text="A repeated real root r produces the independent solutions e to the r x and x times e to the r x."/>
+
+            <annotation ref="branch3"
+                        text="A negative discriminant produces a complex conjugate pair."/>
+
+            <annotation ref="complex"
+                        text="Complex conjugate roots alpha plus or minus i beta produce e to the alpha x times cosine beta x and e to the alpha x times sine beta x."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

@@ -1,0 +1,164 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo2-solution-process">
+
+    <diagram dimensions="(600,480)" margins="10">
+
+        <polygon at="recognize"
+                 points="((150,410),(450,410),(450,465),(150,465))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(300,445)" color="black">
+            Recognize Structure
+        </label>
+
+        <label anchor="(300,425)" color="black">
+            <m>y'=f(x)g(y)</m>
+        </label>
+
+
+        <polygon at="zeros"
+                 points="((15,300),(265,300),(265,360),(15,360))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(140,340)" color="black">
+            Investigate Zeros
+        </label>
+
+        <label anchor="(140,318)" color="black">
+            <m>g(y)=0</m>
+        </label>
+
+
+        <polygon at="separate"
+                 points="((335,300),(585,300),(585,360),(335,360))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(460,340)" color="black">
+            Separate Variables
+        </label>
+
+        <label anchor="(460,318)" color="black">
+            <m>g(y)\neq 0</m>
+        </label>
+
+
+        <polygon at="integrate"
+                 points="((335,195),(585,195),(585,255),(335,255))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(460,235)" color="black">
+            Integrate
+        </label>
+
+        <label anchor="(460,213)" color="black">
+            <m>G(y)=F(x)+C</m>
+        </label>
+
+
+        <polygon at="verify"
+                 points="((150,95),(450,95),(450,155),(150,155))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(300,135)" color="black">
+            Combine and Verify
+        </label>
+
+        <label anchor="(300,113)" color="black">
+            Candidate Solutions
+        </label>
+
+
+        <polygon at="initial-conditions"
+                 points="((100,10),(500,10),(500,55),(100,55))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(300,32.5)" color="black">
+            Initial Conditions and Intervals
+        </label>
+
+
+        <line p1="(235,405)"
+              p2="(145,365)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+        <line p1="(365,405)"
+              p2="(455,365)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+        <line p1="(460,295)"
+              p2="(460,260)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+        <line p1="(140,295)"
+              p2="(140,180)"
+              stroke="black"
+              thickness="2"/>
+
+        <line p1="(140,180)"
+              p2="(215,160)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+        <line p1="(460,190)"
+              p2="(385,160)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+        <line p1="(300,90)"
+              p2="(300,60)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+
+        <annotations text="A diagram representing the mathematical considerations involved in separation of variables.">
+
+            <annotation ref="recognize"
+                        text="Recognize whether the differential equation can be expressed as a product of a function of x and a function of y."/>
+
+            <annotation ref="zeros"
+                        text="One branch of the diagram investigates zeros of g."/>
+
+            <annotation ref="separate"
+                        text="The other branch separates the variables where g is nonzero."/>
+
+            <annotation ref="integrate"
+                        text="After separation, integration produces a relationship between x and y."/>
+
+            <annotation ref="verify"
+                        text="The two branches converge at a step involving combining and verifying candidate solutions."/>
+
+            <annotation ref="initial-conditions"
+                        text="The final consideration involves initial conditions and intervals of validity."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

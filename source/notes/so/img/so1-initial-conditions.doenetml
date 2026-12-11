@@ -1,0 +1,72 @@
+
+<p>
+    Investigate how the initial value and initial derivative
+    independently determine a solution to
+    <m>y''+y=0</m>.
+</p>
+
+<slider name="a"
+        from="-3"
+        to="3"
+        step="0.5"
+        initialValue="1"
+        showValue="true">
+    <label>Initial value y(0)</label>
+</slider>
+
+<slider name="b"
+        from="-3"
+        to="3"
+        step="0.5"
+        initialValue="2"
+        showValue="true">
+    <label>Initial derivative y'(0)</label>
+</slider>
+
+<graph xmin="-0.5"
+       xmax="6.5"
+       ymin="-5"
+       ymax="5">
+
+    <xLabel>x</xLabel>
+    <yLabel>y</yLabel>
+
+    <function styleNumber="3">
+        $a*cos(x)-2*sin(x)
+    </function>
+
+    <function styleNumber="3">
+        $a*cos(x)
+    </function>
+
+    <function styleNumber="3">
+        $a*cos(x)+2*sin(x)
+    </function>
+
+    <function styleNumber="1">
+        $a*cos(x)+$b*sin(x)
+    </function>
+
+    <point fixed="true">(0,$a)</point>
+
+</graph>
+
+<p>
+    The reference curves share the selected initial value
+    but have initial derivatives of -2, 0, and 2.
+</p>
+
+<p>
+    The selected solution is
+    <m>y(x)=$a\cos(x)+($b)\sin(x)</m>.
+</p>
+
+<p>
+    Hold the initial value fixed and change the initial
+    derivative. What changes about the solution?
+</p>
+
+<p>
+    Now hold the initial derivative fixed and change the
+    initial value.
+</p>

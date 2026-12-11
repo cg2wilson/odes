@@ -1,0 +1,135 @@
+
+<prefigure xmlns="https://prefigure.org"
+           label="so1-characteristic-process">
+
+    <diagram dimensions="(520,540)"
+             margins="(10,10,10,10)">
+
+        <polygon at="equation"
+                 vertices="[(40,450),(480,450),(480,520),(40,520)]"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(260,500)" color="black">
+            Differential equation
+        </label>
+
+        <label anchor="(260,470)" color="black">
+            <m>ay''+by'+cy=0</m>
+        </label>
+
+        <line at="arrow1"
+              endpoints="[(260,450),(260,410)]"
+              stroke="darkblue"
+              thickness="3"
+              arrows="1"/>
+
+        <polygon at="exponential"
+                 vertices="[(40,340),(480,340),(480,410),(40,410)]"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(260,390)" color="black">
+            Exponential representation
+        </label>
+
+        <label anchor="(260,360)" color="black">
+            <m>y=e^{rx}</m>
+        </label>
+
+        <line at="arrow2"
+              endpoints="[(260,340),(260,300)]"
+              stroke="darkblue"
+              thickness="3"
+              arrows="1"/>
+
+        <polygon at="operator"
+                 vertices="[(40,230),(480,230),(480,300),(40,300)]"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(260,280)" color="black">
+            Action of the differential operator
+        </label>
+
+        <label anchor="(260,250)" color="black">
+            <m>L[e^{rx}]=P(r)e^{rx}</m>
+        </label>
+
+        <line at="arrow3"
+              endpoints="[(260,230),(260,190)]"
+              stroke="darkblue"
+              thickness="3"
+              arrows="1"/>
+
+        <polygon at="characteristic"
+                 vertices="[(40,120),(480,120),(480,190),(40,190)]"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(260,170)" color="black">
+            Characteristic equation
+        </label>
+
+        <label anchor="(260,140)" color="black">
+            <m>P(r)=ar^2+br+c=0</m>
+        </label>
+
+        <line at="arrow4"
+              endpoints="[(260,120),(260,80)]"
+              stroke="darkblue"
+              thickness="3"
+              arrows="1"/>
+
+        <polygon at="roots"
+                 vertices="[(40,10),(480,10),(480,80),(40,80)]"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(260,60)" color="black">
+            Characteristic roots
+        </label>
+
+        <label anchor="(260,30)" color="black">
+            Determine the fundamental solutions
+        </label>
+
+        <annotations text="A flow diagram connecting a second-order linear homogeneous differential equation with its characteristic equation.">
+
+            <annotation ref="equation"
+                        text="The original differential equation is a y double prime plus b y prime plus c y equals zero."/>
+
+            <annotation ref="arrow1"
+                        text="Investigate exponential solutions."/>
+
+            <annotation ref="exponential"
+                        text="Consider y equals e raised to r x."/>
+
+            <annotation ref="arrow2"
+                        text="Apply the differential operator."/>
+
+            <annotation ref="operator"
+                        text="The differential operator applied to the exponential equals the characteristic polynomial times the exponential."/>
+
+            <annotation ref="arrow3"
+                        text="The exponential factor is never zero."/>
+
+            <annotation ref="characteristic"
+                        text="The characteristic polynomial must therefore equal zero."/>
+
+            <annotation ref="arrow4"
+                        text="Determine the roots of the characteristic polynomial."/>
+
+            <annotation ref="roots"
+                        text="The characteristic roots determine the fundamental solutions."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

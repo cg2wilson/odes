@@ -3,2683 +3,1402 @@
 <worksheet xml:id="worksheet-SO2"
            xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title>SO2: Linear Nonhomogeneous Differential Equations</title>
+    <title>SO2: Linear Nonhomogeneous Differential Equations</title>
 
-  <introduction>
+    <introduction>
 
-    <objectives>
-        <ul>
-            <li>
-                <p>
-                    I can solve linear, nonhomogeneous differential
-      equations of any order.
-                </p>
-            </li>
-        </ul>
-    </objectives>
-
-    <p>
-      In SO1, we investigated how the characteristic
-      roots of a linear homogeneous differential
-      equation determine the structure of its
-      general solution.
-    </p>
-
-    <p>
-      We now investigate how the presence of a
-      nonzero forcing term affects the structure
-      of the solution family.
-    </p>
-
-    <p>
-      Throughout these investigations, we will
-      restrict our attention to linear differential
-      equations with constant coefficients.
-    </p>
-
-  </introduction>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 1: STRUCTURE OF SOLUTIONS         -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO2-investigation-1">
-
-      <title>From Homogeneous to Nonhomogeneous Equations</title>
-
-      <introduction>
-
-        <p>
-          Consider the following two differential
-          equations.
-          <md>
-            <mrow>
-              \text{A:}\qquad y''-3y'+2y=0,
-            </mrow>
-            <mrow>
-              \text{B:}\qquad y''-3y'+2y=6.
-            </mrow>
-          </md>
-        </p>
-
-        <p>
-          These differential equations differ only
-          in the expression appearing on the
-          right-hand side.
-        </p>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Recall</title>
-
-        <statement>
-
-          <p>
-            Determine the general solution to
-            Equation A using the techniques
-            developed in SO1.
-          </p>
-
-          <p>
-            Explain why this family of functions
-            is not a family of solutions to
-            Equation B.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Investigate</title>
-
-        <statement>
-
-          <p>
-            Determine whether each of the following
-            functions is a solution to Equation B.
-            <md>
-              <mrow>
-                f(t)=3,\qquad g(t)=3+e^t,
-              </mrow>
-              <mrow>
-                h(t)=3+e^{2t},\qquad
-                k(t)=3+2e^t-4e^{2t}.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Distribute the computations among your
-            group members and compare your results.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Conjecture</title>
-
-        <statement>
-
-          <p>
-            Use your group's results to conjecture
-            a general solution to Equation B.
-          </p>
-
-          <p>
-            Describe the relationship between
-            your proposed general solution and
-            the general solution to Equation A.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Compare</title>
-
-        <statement>
-
-          <p>
-            Choose two different solutions to
-            Equation B and subtract one from
-            the other.
-          </p>
-
-          <p>
-            What relationship does the resulting
-            function have with Equation A?
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <page>
-
-    <exercise xml:id="SO2-investigation-1-continued">
-
-      <title>Justifying the Structure of the General Solution</title>
-
-      <introduction>
-
-        <p>
-          Consider a linear nonhomogeneous
-          differential equation of the form
-          <md>
-            <mrow>
-              ay''+by'+cy=f(t),
-              \qquad a\neq 0.
-            </mrow>
-          </md>
-        </p>
-
-        <p>
-          Suppose that <m>y_h</m> is a solution
-          to the corresponding homogeneous
-          differential equation and that
-          <m>y_p</m> is a solution to the
-          nonhomogeneous differential equation.
-        </p>
-
-      </introduction>
-
-      <task workspace="1.25in">
-
-        <title>Justify</title>
-
-        <statement>
-
-          <p>
-            Let
-            <md>
-              <mrow>y=y_h+y_p.</mrow>
-            </md>
-          </p>
-
-          <p>
-            Substitute this expression into the
-            nonhomogeneous differential equation
-            and use the properties of
-            <m>y_h</m> and <m>y_p</m> to
-            justify that <m>y</m> is a solution.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Establish Completeness</title>
-
-        <statement>
-
-          <p>
-            Suppose that <m>z</m> is any solution
-            to the nonhomogeneous differential
-            equation.
-          </p>
-
-          <p>
-            Show that <m>z-y_p</m> is a solution
-            to the corresponding homogeneous
-            differential equation.
-          </p>
-
-          <p>
-            Explain why this establishes that
-            every solution to the nonhomogeneous
-            differential equation can be written
-            in the form <m>y=y_h+y_p</m>.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <conclusion>
-
-        <p>
-          The general solution to a linear
-          nonhomogeneous differential equation
-          can be expressed as
-          <md>
-            <mrow>y=y_h+y_p,</mrow>
-          </md>
-          where
-          <ul>
-
-            <li>
-              <p>
-                <m>y_h</m> is the general solution
-                to the corresponding homogeneous
-                differential equation, called the
-                <term>complementary solution</term>.
-              </p>
-            </li>
-
-            <li>
-              <p>
-                <m>y_p</m> is any single solution
-                to the nonhomogeneous differential
-                equation, called a
-                <term>particular solution</term>.
-              </p>
-            </li>
-
-          </ul>
-        </p>
-
-      </conclusion>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 2: UNDETERMINED COEFFICIENTS       -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO2-investigation-2">
-
-      <title>Constructing a Particular Solution</title>
-
-      <introduction>
-
-        <p>
-          Consider the differential equation
-          <md>
-            <mrow>y''+3y'+2y=8t+10.</mrow>
-          </md>
-        </p>
-
-        <p>
-          We already have a technique for determining
-          the complementary solution. Our attention
-          now turns to determining a particular
-          solution.
-        </p>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Predict</title>
-
-        <statement>
-
-          <p>
-            Three students propose the following
-            forms for a particular solution.
-            <md>
-              <mrow>
-                \text{A:}\qquad y_p=A,
-              </mrow>
-              <mrow>
-                \text{B:}\qquad y_p=At,
-              </mrow>
-              <mrow>
-                \text{C:}\qquad y_p=At+B.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Before performing any computations,
-            discuss which proposed form is most
-            likely to produce a particular solution.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Investigate</title>
-
-        <statement>
-
-          <p>
-            Distribute the proposed forms among
-            your group members.
-          </p>
-
-          <p>
-            Substitute your assigned form into
-            the differential equation and determine
-            whether values of the unknown constants
-            can be found so that the resulting
-            equation holds for every value of
-            <m>t</m>.
-          </p>
-
-          <p>
-            Compare your results.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Construct</title>
-
-        <statement>
-
-          <p>
-            Determine the complementary solution
-            and combine it with your particular
-            solution to construct the general
-            solution.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Generalize</title>
-
-        <statement>
-
-          <p>
-            Suppose that the forcing term were
-            instead
-            <md>
-              <mrow>f(t)=4t^2-3t+7.</mrow>
-            </md>
-          </p>
-
-          <p>
-            Propose an appropriate form for a
-            particular solution without determining
-            its coefficients.
-          </p>
-
-          <p>
-            Explain why your proposed form includes
-            more than just a quadratic term.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <conclusion>
-
-        <p>
-          The process of proposing a functional
-          form for a particular solution and
-          determining its unknown coefficients
-          by substitution is called the
-          <term>method of undetermined coefficients</term>.
-        </p>
-
-      </conclusion>
-
-    </exercise>
-
-  </page>
-
-
-  <page>
-
-    <exercise xml:id="SO2-investigation-2-continued">
-
-      <title>Investigating Exponential Forcing</title>
-
-      <introduction>
-
-        <p>
-          Consider the differential equation
-          <md>
-            <mrow>y''+3y'+2y=12e^t.</mrow>
-          </md>
-        </p>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Predict</title>
-
-        <statement>
-
-          <p>
-            Recall the differentiation properties
-            of exponential functions investigated
-            in SO1.
-          </p>
-
-          <p>
-            Use these properties to propose a
-            functional form for a particular
-            solution.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Determine</title>
-
-        <statement>
-
-          <p>
-            Substitute your proposed particular
-            solution into the differential equation
-            and determine its unknown coefficient
-            or coefficients.
-          </p>
-
-          <p>
-            Construct the general solution.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Generalize</title>
-
-        <statement>
-
-          <p>
-            Consider the differential equation
-            <md>
-              <mrow>ay''+by'+cy=Ke^{\lambda t},</mrow>
-            </md>
-            where <m>K\neq 0</m>.
-          </p>
-
-          <p>
-            Suppose that a particular solution
-            has the form
-            <md>
-              <mrow>y_p=Ae^{\lambda t}.</mrow>
-            </md>
-          </p>
-
-          <p>
-            Substitute this expression into the
-            differential equation and determine
-            an expression for <m>A</m> in terms
-            of the given constants, when possible.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Anticipate</title>
-
-        <statement>
-
-          <p>
-            Under what conditions does your
-            expression for <m>A</m> fail to
-            produce a value?
-          </p>
-
-          <p>
-            Explain how these conditions are
-            related to the characteristic
-            equation of the corresponding
-            homogeneous differential equation.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- PRACTICE: POLYNOMIAL AND EXPONENTIAL FORCING -->
-
-  <page>
-
-    <exercise xml:id="SO2-practice-polynomial-exponential">
-
-      <title>Practice: Polynomial and Exponential Forcing</title>
-
-      <introduction>
-
-        <p>
-          For each differential equation,
-          <ul>
-
-            <li>
-              <p>Determine the complementary solution.</p>
-            </li>
-
-            <li>
-              <p>
-                Propose an appropriate form for
-                a particular solution.
-              </p>
-            </li>
-
-            <li>
-              <p>
-                Determine the unknown coefficients.
-              </p>
-            </li>
-
-            <li>
-              <p>Construct the general solution.</p>
-            </li>
-
-          </ul>
-        </p>
-
-        <p>
-          Begin by working independently before
-          comparing your reasoning with your
-          group members.
-        </p>
-
-      </introduction>
-
-      <task workspace="1.25in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''+5y'+6y=18.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''-3y'+2y=6t-5.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''-4y=12e^{4t}.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''+2y'+y=4t^2+8t+2.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 3: TRIGONOMETRIC FORCING           -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO2-investigation-3">
-
-      <title>Investigating Trigonometric Forcing</title>
-
-      <introduction>
-
-        <p>
-          Consider the differential equation
-          <md>
-            <mrow>y''+2y'+5y=6\cos t.</mrow>
-          </md>
-        </p>
-
-        <p>
-          Although the forcing term contains only
-          a cosine function, differentiation may
-          introduce other trigonometric functions.
-        </p>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Predict</title>
-
-        <statement>
-
-          <p>
-            Two students propose the following
-            forms for a particular solution.
-            <md>
-              <mrow>
-                \text{A:}\qquad y_p=A\cos t,
-              </mrow>
-              <mrow>
-                \text{B:}\qquad
-                y_p=A\cos t+B\sin t.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Which proposed form do you expect
-            to be successful? Explain your
-            reasoning.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Investigate</title>
-
-        <statement>
-
-          <p>
-            Divide your group into two smaller
-            groups and assign one proposed
-            form to each.
-          </p>
-
-          <p>
-            Substitute your assigned form into
-            the differential equation and
-            determine whether appropriate
-            coefficients can be found.
-          </p>
-
-          <p>
-            Compare your results and explain
-            why one proposed form is insufficient.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Construct</title>
-
-        <statement>
-
-          <p>
-            Determine the general solution to
-            the differential equation.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Generalize</title>
-
-        <statement>
-
-          <p>
-            Propose an appropriate form for a
-            particular solution when the forcing
-            term is
-            <md>
-              <mrow>f(t)=4\sin(3t).</mrow>
-            </md>
-          </p>
-
-          <p>
-            Explain why both sine and cosine
-            functions should generally appear
-            in the proposed form.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- PRACTICE: TRIGONOMETRIC FORCING -->
-
-  <page>
-
-    <exercise xml:id="SO2-practice-trigonometric">
-
-      <title>Practice: Trigonometric Forcing</title>
-
-      <introduction>
-
-        <p>
-          Determine the complementary solution,
-          a particular solution, and the general
-          solution to each differential equation.
-        </p>
-
-      </introduction>
-
-      <task workspace="1.5in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''+4y=6\cos t.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.5in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''+2y'+2y=4\sin t.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.5in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''-2y'+5y=8\cos(2t).</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Compare</title>
-
-        <statement>
-
-          <p>
-            In the first differential equation,
-            a particular solution involving
-            only a cosine function is sufficient.
-          </p>
-
-          <p>
-            Explain why this does not contradict
-            the general strategy of proposing
-            a linear combination of sine and
-            cosine functions.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 4: RESONANCE                      -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO2-investigation-4">
-
-      <title>When the Proposed Form Fails</title>
-
-      <introduction>
-
-        <p>
-          Consider the differential equations
-          <md>
-            <mrow>
-              \text{A:}\qquad y''-3y'+2y=6e^{3t},
-            </mrow>
-            <mrow>
-              \text{B:}\qquad y''-3y'+2y=6e^t.
-            </mrow>
-          </md>
-        </p>
-
-        <p>
-          Both differential equations have
-          exponential forcing terms and the
-          same corresponding homogeneous
-          differential equation.
-        </p>
-
-      </introduction>
-
-      <task workspace="1in">
-
-        <title>Compare</title>
-
-        <statement>
-
-          <p>
-            For Equation A, propose a particular
-            solution of the form
-            <m>y_p=Ae^{3t}</m>.
-          </p>
-
-          <p>
-            For Equation B, propose a particular
-            solution of the form
-            <m>y_p=Be^t</m>.
-          </p>
-
-          <p>
-            Determine whether the unknown
-            coefficients can be found.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Explain</title>
-
-        <statement>
-
-          <p>
-            Determine the complementary solution
-            shared by both differential equations.
-          </p>
-
-          <p>
-            Use the complementary solution to
-            explain why the proposed form for
-            Equation B cannot produce a
-            particular solution.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Modify</title>
-
-        <statement>
-
-          <p>
-            Recall how we constructed additional
-            linearly independent solutions when
-            characteristic roots repeated in SO1.
-          </p>
-
-          <p>
-            For Equation B, investigate the
-            modified proposed form
-            <md>
-              <mrow>y_p=Bte^t.</mrow>
-            </md>
-          </p>
-
-          <p>
-            Determine whether a value of
-            <m>B</m> can be found.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Construct</title>
-
-        <statement>
-
-          <p>
-            Construct the general solution to
-            Equation B.
-          </p>
-
-          <p>
-            Explain why multiplying the original
-            proposed form by <m>t</m> resolved
-            the difficulty.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <page>
-
-    <exercise xml:id="SO2-investigation-4-continued">
-
-      <title>Investigating the Role of Multiplicity</title>
-
-      <introduction>
-
-        <p>
-          Consider the differential equation
-          <md>
-            <mrow>y''-4y'+4y=6e^{2t}.</mrow>
-          </md>
-        </p>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Analyze</title>
-
-        <statement>
-
-          <p>
-            Determine the characteristic equation,
-            its roots and their multiplicities,
-            and the complementary solution.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Investigate</title>
-
-        <statement>
-
-          <p>
-            Three students propose the following
-            forms for a particular solution.
-            <md>
-              <mrow>
-                \text{A:}\qquad y_p=Ae^{2t},
-              </mrow>
-              <mrow>
-                \text{B:}\qquad y_p=Bte^{2t},
-              </mrow>
-              <mrow>
-                \text{C:}\qquad y_p=Ct^2e^{2t}.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Distribute the proposed forms among
-            your group members and determine
-            which can produce a particular
-            solution.
-          </p>
-
-          <p>
-            Compare your results and construct
-            the general solution.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Justify</title>
-
-        <statement>
-
-          <p>
-            Recall from SO1 that the substitution
-            <md>
-              <mrow>y=u(t)e^{2t}</mrow>
-            </md>
-            transforms the corresponding
-            homogeneous differential equation
-            into <m>u''=0</m>.
-          </p>
-
-          <p>
-            Use the same substitution in the
-            nonhomogeneous differential equation
-            and determine the resulting equation
-            for <m>u</m>.
-          </p>
-
-          <p>
-            Explain why a quadratic expression
-            for <m>u</m> is now necessary.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Conjecture</title>
-
-        <statement>
-
-          <p>
-            Suppose that a linear nonhomogeneous
-            differential equation has forcing
-            term <m>Ke^{\lambda t}</m>, where
-            <m>K\neq 0</m>, and
-            <m>\lambda</m> is a characteristic
-            root of multiplicity <m>m</m>.
-          </p>
-
-          <p>
-            Conjecture an appropriate form for
-            a particular solution.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <page>
-
-    <exercise xml:id="SO2-investigation-4-trigonometric">
-
-      <title>Extending the Modification Strategy</title>
-
-      <introduction>
-
-        <p>
-          Consider the differential equation
-          <md>
-            <mrow>y''+4y=8\cos(2t).</mrow>
-          </md>
-        </p>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Analyze</title>
-
-        <statement>
-
-          <p>
-            Determine the complementary solution.
-          </p>
-
-          <p>
-            Explain why a proposed particular
-            solution of the form
-            <md>
-              <mrow>
-                y_p=A\cos(2t)+B\sin(2t)
-              </mrow>
-            </md>
-            cannot produce the specified forcing
-            term.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Modify</title>
-
-        <statement>
-
-          <p>
-            Use the modification strategy developed
-            in the preceding investigations to
-            propose a new functional form for
-            a particular solution.
-          </p>
-
-          <p>
-            Determine its unknown coefficients
-            and construct the general solution.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task>
-
-        <title>Represent</title>
-
-        <statement>
-
-          <p>
-            The following figure compares the
-            forcing function and one particular
-            solution to the differential equation.
-          </p>
-
-          <figure>
-
-            <image width="90%">
-              <xi:include href="img/so2-resonance.xml"/>
-            </image>
-
-          </figure>
-
-          <p>
-            Describe how the behavior of the
-            particular solution differs from
-            the behavior of the forcing function.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Interpret</title>
-
-        <statement>
-
-          <p>
-            Explain how a bounded forcing function
-            can produce an unbounded particular
-            solution.
-          </p>
-
-          <p>
-            How is this behavior related to
-            the characteristic roots of the
-            corresponding homogeneous differential
-            equation?
-          </p>
-
-        </statement>
-
-      </task>
-
-      <conclusion>
-
-        <p>
-          When the functional form suggested by
-          the forcing term overlaps with the
-          complementary solution, the proposed
-          form must be modified.
-        </p>
-
-        <p>
-          For the types of forcing terms considered
-          in these investigations, this modification
-          involves multiplying the entire proposed
-          form by an appropriate power of <m>t</m>,
-          determined by the multiplicity of the
-          corresponding characteristic root.
-        </p>
-
-      </conclusion>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- PRACTICE: MODIFYING PROPOSED FORMS -->
-
-  <page>
-
-    <exercise xml:id="SO2-practice-resonance">
-
-      <title>Practice: Modifying Proposed Particular Solutions</title>
-
-      <introduction>
-
-        <p>
-          For each differential equation, determine
-          the complementary solution and decide
-          whether the functional form suggested
-          by the forcing term requires modification.
-        </p>
-
-        <p>
-          Determine a particular solution and
-          construct the general solution.
-        </p>
-
-      </introduction>
-
-      <task workspace="1.25in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''+3y'+2y=4e^{-t}.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''+6y'+9y=8e^{-3t}.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''+9y=6\sin(3t).</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''-2y'=6.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Connect</title>
-
-        <statement>
-
-          <p>
-            Explain how the final differential
-            equation illustrates the same
-            modification strategy even though
-            its forcing term is a constant
-            rather than an exponential or
-            trigonometric function.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 5: SUPERPOSITION                  -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO2-investigation-5">
-
-      <title>Combining Particular Solutions</title>
-
-      <introduction>
-
-        <p>
-          Consider the following differential
-          equations.
-          <md>
-            <mrow>
-              \text{A:}\qquad y''+3y'+2y=6,
-            </mrow>
-            <mrow>
-              \text{B:}\qquad y''+3y'+2y=12e^t,
-            </mrow>
-            <mrow>
-              \text{C:}\qquad
-              y''+3y'+2y=6+12e^t.
-            </mrow>
-          </md>
-        </p>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Investigate</title>
-
-        <statement>
-
-          <p>
-            Divide your group into two smaller
-            groups.
-          </p>
-
-          <p>
-            One group should determine a
-            particular solution to Equation A,
-            while the other determines a
-            particular solution to Equation B.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Conjecture</title>
-
-        <statement>
-
-          <p>
-            Use the two particular solutions
-            to construct a particular solution
-            to Equation C.
-          </p>
-
-          <p>
-            Verify your conjecture by substitution.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Justify</title>
-
-        <statement>
-
-          <p>
-            Suppose that <m>u</m> and <m>v</m>
-            satisfy
-            <md>
-              <mrow>
-                au''+bu'+cu=f(t),
-              </mrow>
-              <mrow>
-                av''+bv'+cv=g(t).
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Show that <m>w=u+v</m> satisfies
-            <md>
-              <mrow>
-                aw''+bw'+cw=f(t)+g(t).
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Explain how this result allows us
-            to decompose a complicated forcing
-            term into simpler components.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Evaluate</title>
-
-        <statement>
-
-          <p>
-            A student claims that the sum of
-            any two solutions to
-            <md>
-              <mrow>y''+3y'+2y=6</mrow>
-            </md>
-            must also be a solution to the
-            same differential equation.
-          </p>
-
-          <p>
-            Evaluate this claim and explain
-            how superposition for nonhomogeneous
-            equations differs from superposition
-            for homogeneous equations.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- HIGHER-ORDER EQUATIONS                         -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO2-investigation-higher-order">
-
-      <title>Extending to Higher-Order Differential Equations</title>
-
-      <introduction>
-
-        <p>
-          The structure of the general solution
-          and the method of undetermined
-          coefficients are not restricted
-          to second-order differential equations.
-        </p>
-
-      </introduction>
-
-      <task workspace="1.25in">
-
-        <title>Investigate</title>
-
-        <statement>
-
-          <p>
-            Consider the differential equation
-            <md>
-              <mrow>y'''-3y''+2y'=6e^{3t}.</mrow>
-            </md>
-          </p>
-
-          <p>
-            Determine the complementary solution.
-            Propose an appropriate form for a
-            particular solution and determine
-            its unknown coefficients.
-          </p>
-
-          <p>
-            Construct the general solution.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Extend</title>
-
-        <statement>
-
-          <p>
-            Consider the differential equation
-            <md>
-              <mrow>
-                y'''-3y''+3y'-y=12e^t.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Determine the characteristic roots
-            and their multiplicities.
-          </p>
-
-          <p>
-            Use the patterns developed in
-            Investigation 4 to propose an
-            appropriate particular solution.
-          </p>
-
-          <p>
-            Determine the general solution.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Generalize</title>
-
-        <statement>
-
-          <p>
-            Suppose that an <m>n</m>th-order
-            linear differential equation has
-            characteristic polynomial
-            <md>
-              <mrow>
-                p(r)=a_nr^n+\cdots+a_1r+a_0.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            If its forcing term is
-            <m>Ke^{\lambda t}</m>, explain how
-            the characteristic polynomial
-            determines whether the proposed
-            form <m>y_p=Ae^{\lambda t}</m>
-            must be modified.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 6: SELECTING PROPOSED FORMS        -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO2-investigation-6">
-
-      <title>Selecting an Appropriate Particular Solution</title>
-
-      <introduction>
-
-        <p>
-          Consider the differential equation
-          <md>
-            <mrow>y''-3y'+2y=f(t).</mrow>
-          </md>
-        </p>
-
-        <p>
-          We will investigate how different
-          forcing terms affect the proposed
-          form of a particular solution.
-        </p>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Analyze</title>
-
-        <statement>
-
-          <p>
-            Determine the complementary solution
-            associated with the differential
-            equation.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Construct</title>
-
-        <statement>
-
-          <p>
-            Distribute the following forcing
-            terms among your group members.
-          </p>
-
-          <p>
-            For each forcing term, propose
-            an appropriate functional form
-            for a particular solution.
-            Do not determine its coefficients.
-          </p>
-
-          <tabular>
-
-            <row header="yes" bottom="minor">
-              <cell>Forcing term</cell>
-              <cell>Proposed particular solution</cell>
-            </row>
-
-            <row>
-              <cell><m>6</m></cell>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>3t^2-2t+1</m></cell>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>4e^{-t}</m></cell>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>5e^t</m></cell>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>7\sin(2t)</m></cell>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>te^{-t}</m></cell>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>te^{2t}</m></cell>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>e^{-t}\cos(3t)</m></cell>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>t^2+e^t</m></cell>
-              <cell/>
-            </row>
-
-          </tabular>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Generalize</title>
-
-        <statement>
-
-          <p>
-            For the forcing terms involving
-            products of polynomials, exponentials,
-            and trigonometric functions, explain
-            how the differentiation properties
-            of these functions inform the
-            proposed form.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Evaluate</title>
-
-        <statement>
-
-          <p>
-            Would the same strategy be appropriate
-            if the forcing term were
-            <m>f(t)=\ln t</m> or
-            <m>f(t)=1/t</m>?
-          </p>
-
-          <p>
-            Explain what makes these forcing
-            terms different from those appearing
-            in the table.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- MIXED PRACTICE                                 -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO2-practice-mixed">
-
-      <title>Practice: Selecting and Applying a Solution Strategy</title>
-
-      <introduction>
-
-        <p>
-          Determine the general solution to
-          each differential equation.
-        </p>
-
-        <p>
-          For each equation, explain how the
-          forcing term and the complementary
-          solution together determine the
-          appropriate form of a particular
-          solution.
-        </p>
-
-      </introduction>
-
-      <task workspace="1.25in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''-5y'+6y=12e^t.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''-5y'+6y=12e^{2t}.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''+4y'+4y=8e^{-2t}.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''+4y=8+6\cos t.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- COLLECTIVE SYNTHESIS                           -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO2-synthesis">
-
-      <title>Developing a General Solution Strategy</title>
-
-      <introduction>
-
-        <p>
-          Draw upon your group's work throughout
-          the preceding investigations to
-          develop a general strategy for
-          solving linear nonhomogeneous
-          differential equations with constant
-          coefficients.
-        </p>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Synthesize</title>
-
-        <statement>
-
-          <p>
-            Complete the following table by
-            identifying the proposed form of
-            a particular solution associated
-            with each forcing term.
-          </p>
-
-          <p>
-            Assume initially that no modification
-            is required due to overlap with
-            the complementary solution.
-          </p>
-
-          <tabular>
-
-            <row header="yes" bottom="minor">
-              <cell>Forcing term</cell>
-              <cell>Proposed form</cell>
-            </row>
-
-            <row>
-              <cell>Constant</cell>
-              <cell/>
-            </row>
-
-            <row>
-              <cell>Polynomial of degree <m>n</m></cell>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>Ke^{\lambda t}</m></cell>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>K\cos(\beta t)</m></cell>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>K\sin(\beta t)</m></cell>
-              <cell/>
-            </row>
-
-            <row>
-              <cell>
-                <m>P_n(t)e^{\lambda t}</m>
-              </cell>
-              <cell/>
-            </row>
-
-            <row>
-              <cell>
-                <m>Ke^{\alpha t}\cos(\beta t)</m>
-              </cell>
-              <cell/>
-            </row>
-
-          </tabular>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Modify</title>
-
-        <statement>
-
-          <p>
-            Explain how the complementary
-            solution determines whether the
-            proposed form of a particular
-            solution must be modified.
-          </p>
-
-          <p>
-            Describe how characteristic root
-            multiplicity determines the
-            necessary modification.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Represent</title>
-
-        <statement>
-
-          <p>
-            Develop a graphical representation
-            of the process of solving a linear
-            nonhomogeneous differential equation.
-          </p>
-
-          <p>
-            Your representation should communicate
-            the relationships among
+        <objectives>
             <ul>
-
-              <li>
-                <p>The characteristic equation.</p>
-              </li>
-
-              <li>
-                <p>The complementary solution.</p>
-              </li>
-
-              <li>
-                <p>The forcing term.</p>
-              </li>
-
-              <li>
-                <p>The proposed particular solution.</p>
-              </li>
-
-              <li>
-                <p>The determined particular solution.</p>
-              </li>
-
-              <li>
-                <p>The general solution.</p>
-              </li>
-
+                <li>
+                    <p>
+                        I can solve linear, nonhomogeneous
+                        differential equations of any order.
+                    </p>
+                </li>
             </ul>
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- ADDITIONAL PRACTICE: INITIAL VALUE PROBLEMS     -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO2-practice-ivp">
-
-      <title>Additional Practice: Initial Value Problems</title>
-
-      <introduction>
+        </objectives>
 
         <p>
-          Solve each initial value problem.
-          Verify that your solution satisfies
-          the differential equation and the
-          specified initial conditions.
-        </p>
-
-      </introduction>
-
-      <task workspace="1.5in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''+3y'+2y=6,</mrow>
-              <mrow>y(0)=1,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.5in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''-3y'+2y=6e^t,</mrow>
-              <mrow>y(0)=2,\qquad y'(0)=1.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.5in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''+4y=8\cos(2t),</mrow>
-              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Discuss</title>
-
-        <statement>
-
-          <p>
-            Explain why the initial conditions
-            should be applied to the complete
-            general solution rather than to
-            the complementary solution alone.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ADDITIONAL PRACTICE: COMBINED FORCING -->
-
-  <page>
-
-    <exercise xml:id="SO2-practice-combined">
-
-      <title>Additional Practice: Combined Forcing Terms</title>
-
-      <introduction>
-
-        <p>
-          Determine the general solution to
-          each differential equation.
+            In SO1, we investigated how the characteristic
+            roots of a linear homogeneous differential
+            equation determine the structure and behavior
+            of its solution family.
         </p>
 
         <p>
-          Use the superposition of particular
-          solutions when appropriate.
+            We now investigate how the introduction of a
+            nonzero forcing term changes that solution
+            family.
         </p>
-
-      </introduction>
-
-      <task workspace="1.5in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''-3y'+2y=6t+4e^t.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.5in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>y''+4y=8+12\cos(2t).</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.5in">
-
-        <statement>
-
-          <p>
-            <md>
-              <mrow>
-                y''+2y'+y=6e^{-t}+4e^t.
-              </mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Compare</title>
-
-        <statement>
-
-          <p>
-            Explain why the modification strategy
-            must be applied separately to the
-            different components of a combined
-            forcing term.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ADDITIONAL PRACTICE: PRODUCT FORCING -->
-
-  <page>
-
-    <exercise xml:id="SO2-practice-products">
-
-      <title>Additional Practice: Products of Forcing Functions</title>
-
-      <introduction>
 
         <p>
-          Determine the complementary solution,
-          an appropriate particular solution,
-          and the general solution to each
-          differential equation.
+            Throughout these investigations, we restrict
+            our attention to linear differential equations
+            with constant coefficients.
         </p>
 
-      </introduction>
+        <p>
+            Our guiding question is:
+            <em>
+                How does the presence of a forcing term
+                change the structure and behavior of the
+                solution family of a linear differential
+                equation?
+            </em>
+        </p>
+
+    </introduction>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 1: SOLUTION STRUCTURE            -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO2-investigation-1">
+
+            <title>What Changes When Forcing Is Introduced?</title>
+
+            <introduction>
+
+                <p>
+                    Consider the differential equations
+                    <md>
+                        <mrow>
+                            \text{A:}\quad y''+3y'+2y\amp=0,
+                        </mrow>
+                        <mrow>
+                            \text{B:}\quad y''+3y'+2y\amp=8.
+                        </mrow>
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.75in">
 
-      <task workspace="1.5in">
+                <title>Recall</title>
 
-        <statement>
+                <statement>
+                    <p>
+                        Determine the general solution to
+                        Equation A.
+                    </p>
 
-          <p>
-            <md>
-              <mrow>y''-3y'+2y=(2t+1)e^{-t}.</mrow>
-            </md>
-          </p>
+                    <p>
+                        Does any member of this solution
+                        family satisfy Equation B?
+                    </p>
+                </statement>
 
-        </statement>
+            </task>
 
-      </task>
+            <task workspace="0.75in">
+
+                <title>Investigate</title>
 
-      <task workspace="1.5in">
+                <statement>
+                    <p>
+                        Determine a constant function
+                        satisfying Equation B.
+                    </p>
 
-        <statement>
+                    <p>
+                        What happens when you add this
+                        function to a solution of
+                        Equation A?
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.25in">
+
+                <title>Compare</title>
+
+                <statement>
+                    <p>
+                        Determine which of the following
+                        functions satisfy Equation B.
+                        <md>
+                            <mrow>
+                                y_1\amp=4,
+                            </mrow>
+                            <mrow>
+                                y_2\amp=4+e^{-x},
+                            </mrow>
+                            <mrow>
+                                y_3\amp=4-3e^{-2x},
+                            </mrow>
+                            <mrow>
+                                y_4\amp=8+e^{-x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        What do the solutions have in common?
+                    </p>
+                </statement>
 
-          <p>
-            <md>
-              <mrow>y''-3y'+2y=(4t+2)e^t.</mrow>
-            </md>
-          </p>
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Suppose <m>L[y]=g(x)</m> is a linear
+                        nonhomogeneous differential equation
+                        and <m>y_p</m> is one particular
+                        solution.
+                    </p>
 
-        </statement>
+                    <p>
+                        Explain why the difference between
+                        any solution <m>y</m> and
+                        <m>y_p</m> must satisfy the
+                        associated homogeneous equation.
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 2: UNDETERMINED COEFFICIENTS     -->
+    <!-- ============================================== -->
 
-      </task>
+    <page>
 
-      <task workspace="1.5in">
+        <exercise xml:id="SO2-investigation-2">
+
+            <title>Why Undetermined Coefficients Works</title>
+
+            <introduction>
+
+                <p>
+                    Consider the differential equation
+                    <me>
+                        y''+2y'+3y=6x+1.
+                    </me>
+                </p>
 
-        <statement>
+                <p>
+                    Our immediate goal is not to determine
+                    the general solution, but to find one
+                    particular solution.
+                </p>
 
-          <p>
-            <md>
-              <mrow>
-                y''+2y'+5y=4e^{-t}\cos t.
-              </mrow>
-            </md>
-          </p>
+            </introduction>
 
-        </statement>
+            <task workspace="0.75in">
 
-      </task>
+                <title>Predict</title>
 
-      <task workspace="0.75in">
+                <statement>
+                    <p>
+                        Which of the following families
+                        appears most promising for finding
+                        a particular solution?
+                        <md>
+                            <mrow>
+                                \text{A:}\quad y_p\amp=Ax,
+                            </mrow>
+                            <mrow>
+                                \text{B:}\quad y_p\amp=Ax+B,
+                            </mrow>
+                            <mrow>
+                                \text{C:}\quad y_p\amp=Ae^x.
+                            </mrow>
+                        </md>
+                    </p>
 
-        <title>Generalize</title>
+                    <p>
+                        Justify your prediction using the
+                        behavior of these functions under
+                        differentiation.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Distribute the three candidates
+                        among your group members.
+                    </p>
 
-        <statement>
+                    <p>
+                        Substitute each candidate into the
+                        differential equation and determine
+                        whether values of its coefficients
+                        can be found that make the equation
+                        true for every <m>x</m>.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Explain</title>
+
+                <statement>
+                    <p>
+                        Why is it not sufficient to find
+                        coefficients that make the equation
+                        true at only one value of <m>x</m>?
+                    </p>
+
+                    <p>
+                        Why does comparing coefficients
+                        allow us to determine a particular
+                        solution?
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Explain how selecting an appropriate
+                        family of candidate functions
+                        transforms a differential equation
+                        into an algebraic problem.
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 3: SELECTING CANDIDATES          -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO2-investigation-3">
+
+            <title>How Does the Forcing Term Suggest a Candidate?</title>
+
+            <task workspace="1in">
+
+                <title>Investigate Differentiation</title>
+
+                <statement>
+                    <p>
+                        Distribute the following functions
+                        among your group members.
+                        <md>
+                            <mrow>
+                                f_1(x)\amp=x^2,
+                            </mrow>
+                            <mrow>
+                                f_2(x)\amp=e^{3x},
+                            </mrow>
+                            <mrow>
+                                f_3(x)\amp=\cos(2x),
+                            </mrow>
+                            <mrow>
+                                f_4(x)\amp=xe^{3x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Differentiate your assigned function
+                        three times. Identify the types of
+                        functions appearing in the original
+                        function and its derivatives.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.25in">
+
+                <title>Construct Candidates</title>
+
+                <statement>
+                    <p>
+                        Based on your observations, propose
+                        an initial particular-solution
+                        candidate for each forcing term.
+                    </p>
+
+                    <p>
+                        Do not yet account for overlap
+                        with homogeneous solutions.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Forcing term</cell>
+                            <cell>Initial candidate</cell>
+                        </row>
+                        <row>
+                            <cell><m>5</m></cell>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>x^2+1</m></cell>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>4e^{3x}</m></cell>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>\sin(2x)</m></cell>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>xe^{3x}</m></cell>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>e^{-x}\cos(2x)</m></cell>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Discuss</title>
+
+                <statement>
+                    <p>
+                        Why should a candidate for a
+                        sinusoidal forcing term generally
+                        contain both a sine function and
+                        a cosine function?
+                    </p>
+
+                    <p>
+                        Why should a polynomial candidate
+                        generally contain all lower-degree
+                        terms?
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Identify the common property of
+                        these candidate families that makes
+                        them useful for the method of
+                        undetermined coefficients.
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 4: OVERLAP                      -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO2-investigation-4">
+
+            <title>When an Ordinary Candidate Fails</title>
+
+            <introduction>
+
+                <p>
+                    Consider the family of differential
+                    equations
+                    <me>
+                        y''-y=e^{kx},
+                    </me>
+                    where <m>k</m> is a constant.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.75in">
+
+                <title>Predict</title>
+
+                <statement>
+                    <p>
+                        Determine the associated homogeneous
+                        solution.
+                    </p>
+
+                    <p>
+                        For which values of <m>k</m> might
+                        the candidate <m>y_p=Ae^{kx}</m>
+                        fail?
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Distribute the values
+                        <me>
+                            k=-1,\quad k=0,\quad k=1,
+                            \quad k=2
+                        </me>
+                        among your group members.
+                    </p>
+
+                    <p>
+                        For your assigned value, substitute
+                        <m>y_p=Ae^{kx}</m> into the
+                        differential equation and attempt
+                        to determine <m>A</m>.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Explain the Failure</title>
+
+                <statement>
+                    <p>
+                        Substitute the general candidate
+                        <m>y_p=Ae^{kx}</m> into the
+                        differential equation.
+                    </p>
+
+                    <p>
+                        Explain the relationship between
+                        the resulting expression and the
+                        characteristic polynomial.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.25in">
+
+                <title>Modify the Candidate</title>
+
+                <statement>
+                    <p>
+                        For each value of <m>k</m> for
+                        which the original candidate fails,
+                        investigate the modified candidate
+                        <me>
+                            y_p=Axe^{kx}.
+                        </me>
+                    </p>
+
+                    <p>
+                        Determine the corresponding
+                        particular solutions.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Explain why the difficulty arises
+                        from the relationship between the
+                        forcing term and the homogeneous
+                        solution family, rather than from
+                        the forcing term alone.
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 5: SUPERPOSITION                 -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO2-investigation-5">
+
+            <title>Decomposing Complicated Forcing Terms</title>
+
+            <introduction>
+
+                <p>
+                    Consider the differential equation
+                    <me>
+                        y''-4y=8x+4e^{2x}+5\cos x.
+                    </me>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.75in">
+
+                <title>Plan</title>
+
+                <statement>
+                    <p>
+                        Determine the associated homogeneous
+                        solution.
+                    </p>
+
+                    <p>
+                        Identify the different types of
+                        forcing terms and propose an
+                        appropriate particular-solution
+                        candidate for each.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.75in">
+
+                <title>Investigate Collaboratively</title>
+
+                <statement>
+                    <p>
+                        Divide your group into three teams.
+                        Each team should determine a
+                        particular solution to one of
+                        the following equations.
+                        <md>
+                            <mrow>
+                                \text{A:}\quad y''-4y\amp=8x,
+                            </mrow>
+                            <mrow>
+                                \text{B:}\quad y''-4y\amp=4e^{2x},
+                            </mrow>
+                            <mrow>
+                                \text{C:}\quad y''-4y\amp=5\cos x.
+                            </mrow>
+                        </md>
+                    </p>
 
-          <p>
-            Explain why multiplying two forcing
-            functions does not generally allow
-            us to obtain a particular solution
-            by multiplying their corresponding
-            particular solutions.
-          </p>
+                    <p>
+                        Explain any modifications required
+                        by overlap with the homogeneous
+                        solution family.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Combine</title>
+
+                <statement>
+                    <p>
+                        Combine your results to construct
+                        a particular solution to the
+                        original differential equation.
+                    </p>
+
+                    <p>
+                        Determine its general solution.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Justify</title>
+
+                <statement>
+                    <p>
+                        Explain why adding the three
+                        particular solutions produces a
+                        particular solution to the original
+                        equation.
+                    </p>
+
+                    <p>
+                        Why is it unnecessary to multiply
+                        every candidate by <m>x</m> when
+                        only one forcing term overlaps
+                        with the homogeneous solution?
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 6: INITIAL CONDITIONS            -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO2-investigation-6">
+
+            <title>Separating Initial Conditions from Forcing</title>
 
-        </statement>
+            <introduction>
+
+                <p>
+                    Consider the initial value problem
+                    <me>
+                        y''+3y'+2y=4,
+                        \qquad y(0)=1,\qquad y'(0)=0.
+                    </me>
+                </p>
 
-      </task>
+            </introduction>
 
-    </exercise>
+            <task workspace="1.25in">
 
-  </page>
+                <title>Solve the Complete Problem</title>
 
+                <statement>
+                    <p>
+                        Determine the homogeneous and
+                        particular solutions.
+                    </p>
+
+                    <p>
+                        Apply the initial conditions to
+                        the complete solution to determine
+                        the arbitrary constants.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <title>Investigate an Alternative Decomposition</title>
+
+                <statement>
+                    <p>
+                        Divide your group into two teams.
+                    </p>
+
+                    <p>
+                        Team A should solve
+                        <me>
+                            u''+3u'+2u=0,
+                            \qquad u(0)=1,\qquad u'(0)=0.
+                        </me>
+                    </p>
+
+                    <p>
+                        Team B should solve
+                        <me>
+                            v''+3v'+2v=4,
+                            \qquad v(0)=0,\qquad v'(0)=0.
+                        </me>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Compare</title>
+
+                <statement>
+                    <p>
+                        Add the solutions obtained by
+                        Teams A and B. Compare the result
+                        with the solution obtained in the
+                        first task.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Interpret</title>
+
+                <statement>
+                    <p>
+                        Which component describes the
+                        influence of the initial conditions?
+                        Which describes the influence of
+                        the forcing term?
+                    </p>
+
+                    <p>
+                        Describe the long-term behavior of
+                        each component.
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 7: RESONANCE                     -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO2-investigation-7">
+
+            <title>When Forcing Changes the Nature of a Solution</title>
+
+            <introduction>
 
-  <!-- ADDITIONAL PRACTICE: HIGHER-ORDER EQUATIONS -->
+                <p>
+                    Consider the initial value problems
+                    <md>
+                        <mrow>
+                            \text{A:}\quad
+                            y''+4y\amp=6\cos x,
+                        </mrow>
+                        <mrow>
+                            \text{B:}\quad
+                            y''+4y\amp=8\cos(2x),
+                        </mrow>
+                    </md>
+                    both with zero initial conditions.
+                </p>
 
-  <page>
+                <p>
+                    Their respective solutions are
+                    <md>
+                        <mrow>
+                            y_A\amp=2\cos x-2\cos(2x),
+                        </mrow>
+                        <mrow>
+                            y_B\amp=2x\sin(2x).
+                        </mrow>
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.75in">
+
+                <title>Compare the Forcing Terms</title>
+
+                <statement>
+                    <p>
+                        Determine the characteristic roots
+                        shared by both equations.
+                    </p>
+
+                    <p>
+                        Explain why the second equation
+                        requires a modification to its
+                        ordinary particular-solution
+                        candidate while the first does not.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Compare Solution Behavior</title>
+
+                <statement>
+                    <p>
+                        Determine whether each solution
+                        remains bounded as <m>x\to\infty</m>.
+                    </p>
+
+                    <p>
+                        Identify functions that bound the
+                        oscillations of each solution.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Interpret</title>
+
+                <statement>
+                    <p>
+                        Both forcing functions are bounded.
+                        Why does this not guarantee that
+                        both solutions are bounded?
+                    </p>
+
+                    <p>
+                        Explain the relationship between
+                        the characteristic roots, overlap,
+                        and resonance.
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 8: SYNTHESIS                     -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO2-synthesis">
+
+            <title>Collective Synthesis</title>
+
+            <task workspace="1in">
+
+                <title>Connect the Ideas</title>
+
+                <statement>
+                    <p>
+                        Construct a diagram connecting the
+                        following concepts.
+                        <ul>
+                            <li>
+                                <p>Associated homogeneous equation</p>
+                            </li>
+                            <li>
+                                <p>Characteristic roots</p>
+                            </li>
+                            <li>
+                                <p>Forcing term</p>
+                            </li>
+                            <li>
+                                <p>Particular-solution candidate</p>
+                            </li>
+                            <li>
+                                <p>Overlap and root multiplicity</p>
+                            </li>
+                            <li>
+                                <p>Undetermined coefficients</p>
+                            </li>
+                            <li>
+                                <p>Superposition</p>
+                            </li>
+                            <li>
+                                <p>General solution</p>
+                            </li>
+                        </ul>
+                    </p>
+
+                    <p>
+                        Explain the mathematical relationships
+                        represented by the connections in
+                        your diagram.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Evaluate a Claim</title>
+
+                <statement>
+                    <p>
+                        A student claims that the forcing
+                        term completely determines the
+                        form of the particular-solution
+                        candidate.
+                    </p>
+
+                    <p>
+                        Evaluate this claim using examples
+                        from today's investigations.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Look Ahead</title>
+
+                <statement>
+                    <p>
+                        Consider the initial value problem
+                        <me>
+                            y''+3y'+2y=e^x,
+                            \qquad y(0)=2,\qquad y'(0)=1.
+                        </me>
+                    </p>
+
+                    <p>
+                        Without solving the problem, describe
+                        how you would approach it using
+                        undetermined coefficients.
+                    </p>
+
+                    <p>
+                        Recall our work with Laplace
+                        transforms in FO3. What might be
+                        advantageous about transforming
+                        this entire initial value problem
+                        into an algebraic equation?
+                    </p>
+                </statement>
+
+            </task>
 
-    <exercise xml:id="SO2-practice-higher-order">
+        </exercise>
+
+    </page>
 
-      <title>Additional Practice: Higher-Order Equations</title>
 
-      <task workspace="1.5in">
+    <!-- ============================================== -->
+    <!-- EXTENSION 1: HIGHER-ORDER EQUATIONS            -->
+    <!-- ============================================== -->
 
-        <statement>
+    <page>
 
-          <p>
-            Determine the general solution.
-            <md>
-              <mrow>y'''+3y''+2y'=12e^t.</mrow>
-            </md>
-          </p>
+        <exercise xml:id="SO2-extension-1">
 
-        </statement>
+            <title>Extension: Higher-Order Nonhomogeneous Equations</title>
 
-      </task>
+            <introduction>
 
-      <task workspace="1.5in">
+                <p>
+                    Consider the differential equation
+                    <me>
+                        y'''-4y'=8e^{2x}+4.
+                    </me>
+                </p>
 
-        <statement>
+            </introduction>
 
-          <p>
-            Determine the general solution.
-            <md>
-              <mrow>y'''-3y'-2y=9e^{-t}.</mrow>
-            </md>
-          </p>
+            <task workspace="1in">
 
-        </statement>
+                <title>Determine the Homogeneous Solution</title>
 
-      </task>
+                <statement>
+                    <p>
+                        Determine the characteristic
+                        polynomial, its roots, and the
+                        associated homogeneous solution.
+                    </p>
+                </statement>
 
-      <task workspace="1.5in">
+            </task>
 
-        <statement>
+            <task workspace="1in">
 
-          <p>
-            Determine the general solution.
-            <md>
-              <mrow>
-                y^{(4)}+5y''+4y=6\cos t.
-              </mrow>
-            </md>
-          </p>
+                <title>Plan the Particular Solution</title>
 
-        </statement>
+                <statement>
+                    <p>
+                        Identify the characteristic root
+                        corresponding to each forcing term.
+                    </p>
 
-      </task>
+                    <p>
+                        Construct an appropriate candidate
+                        for each component of the
+                        particular solution.
+                    </p>
+                </statement>
 
-      <task workspace="0.75in">
+            </task>
 
-        <title>Compare</title>
+            <task workspace="2in">
 
-        <statement>
+                <title>Determine the Coefficients</title>
 
-          <p>
-            Describe which aspects of the
-            solution process depend on the
-            order of the differential equation
-            and which aspects remain unchanged.
-          </p>
+                <statement>
+                    <p>
+                        Substitute your candidates into
+                        the appropriate differential
+                        equations and determine their
+                        coefficients.
+                    </p>
+                </statement>
 
-        </statement>
+            </task>
 
-      </task>
+            <task workspace="0.75in">
 
-    </exercise>
+                <title>Combine and Generalize</title>
 
-  </page>
+                <statement>
+                    <p>
+                        Construct the general solution.
+                    </p>
 
+                    <p>
+                        Which aspects of the solution
+                        method depend on the order of
+                        the differential equation?
+                        Which aspects do not?
+                    </p>
+                </statement>
 
-  <!-- ADDITIONAL PRACTICE: ERROR ANALYSIS -->
+            </task>
 
-  <page>
+        </exercise>
 
-    <exercise xml:id="SO2-practice-error-analysis">
+    </page>
 
-      <title>Additional Practice: Evaluating Mathematical Reasoning</title>
 
-      <task workspace="1.25in">
+    <!-- ============================================== -->
+    <!-- EXTENSION 2: REPEATED OVERLAP                  -->
+    <!-- ============================================== -->
 
-        <title>Evaluate</title>
+    <page>
 
-        <statement>
+        <exercise xml:id="SO2-extension-2">
+
+            <title>Extension: When Multiplication by x Is Not Enough</title>
+
+            <introduction>
+
+                <p>
+                    Consider the differential equation
+                    <me>
+                        y''-6y'+9y=4e^{3x}.
+                    </me>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.75in">
+
+                <title>Identify the Overlap</title>
 
-          <p>
-            A student attempts to solve
-            <md>
-              <mrow>y''+3y'+2y=4e^{-t}</mrow>
-            </md>
-            by proposing
-            <md>
-              <mrow>y_p=Ae^{-t}.</mrow>
-            </md>
-          </p>
+                <statement>
+                    <p>
+                        Determine the associated homogeneous
+                        solution.
+                    </p>
 
-          <p>
-            After substitution, the student
-            obtains
-            <md>
-              <mrow>0=4e^{-t}.</mrow>
-            </md>
-          </p>
+                    <p>
+                        Explain why neither <m>Ae^{3x}</m>
+                        nor <m>Axe^{3x}</m> can produce a
+                        particular solution.
+                    </p>
+                </statement>
 
-          <p>
-            The student concludes that the
-            differential equation has no
-            solutions.
-          </p>
+            </task>
 
-          <p>
-            Identify the error in the student's
-            reasoning and construct a correct
-            general solution.
-          </p>
+            <task workspace="1.25in">
 
-        </statement>
+                <title>Modify the Candidate</title>
 
-      </task>
+                <statement>
+                    <p>
+                        Propose an appropriate modified
+                        candidate and determine the
+                        coefficient required to obtain
+                        a particular solution.
+                    </p>
 
-      <task workspace="1.25in">
+                    <p>
+                        Construct the general solution.
+                    </p>
+                </statement>
 
-        <title>Evaluate</title>
+            </task>
 
-        <statement>
+            <task workspace="1.25in">
 
-          <p>
-            Two students propose the following
-            general solutions to
-            <md>
-              <mrow>y''-3y'+2y=6.</mrow>
-            </md>
-          </p>
+                <title>Explain the Modification</title>
 
-          <p>
-            Their proposed solutions are
-            <md>
-              <mrow>
-                \text{Student A:}\qquad
-                y=C_1e^t+C_2e^{2t}+3,
-              </mrow>
-              <mrow>
-                \text{Student B:}\qquad
-                y=C_1e^t+C_2e^{2t}+3+e^t.
-              </mrow>
-            </md>
-          </p>
+                <statement>
+                    <p>
+                        Let <m>D</m> denote differentiation.
+                        Show that
+                        <me>
+                            (D-3)[e^{3x}v(x)]=e^{3x}v'(x).
+                        </me>
+                    </p>
 
-          <p>
-            Determine whether either, both,
-            or neither of the proposed
-            expressions represents the general
-            solution.
-          </p>
+                    <p>
+                        Use this relationship to explain
+                        why
+                        <me>
+                            (D-3)^2[e^{3x}v(x)]
+                            =e^{3x}v''(x).
+                        </me>
+                    </p>
 
-          <p>
-            Explain what your conclusion suggests
-            about the uniqueness of a particular
-            solution.
-          </p>
+                    <p>
+                        What does this tell you about
+                        the required form of <m>v</m>?
+                    </p>
+                </statement>
 
-        </statement>
+            </task>
 
-      </task>
+            <task workspace="1in">
 
-      <task workspace="1in">
+                <title>Generalize</title>
 
-        <title>Evaluate</title>
+                <statement>
+                    <p>
+                        Suppose a constant-coefficient
+                        differential equation has
+                        characteristic polynomial
+                        <me>
+                            P(r)=(r-3)^4(r+1).
+                        </me>
+                    </p>
 
-        <statement>
+                    <p>
+                        Propose appropriate candidates
+                        for particular solutions when
+                        the forcing term is each of
+                        the following.
+                        <md>
+                            <mrow>g_1(x)\amp=e^{3x},</mrow>
+                            <mrow>g_2(x)\amp=xe^{3x},</mrow>
+                            <mrow>g_3(x)\amp=e^{-x},</mrow>
+                            <mrow>g_4(x)\amp=e^{2x}.</mrow>
+                        </md>
+                    </p>
+                </statement>
 
-          <p>
-            A student claims that a general
-            solution to a second-order
-            nonhomogeneous differential equation
-            should contain three arbitrary
-            constants: two from the complementary
-            solution and one from the particular
-            solution.
-          </p>
+            </task>
 
-          <p>
-            Evaluate this claim and explain
-            the roles of the arbitrary constants
-            and the determined coefficients.
-          </p>
+        </exercise>
 
-        </statement>
+    </page>
 
-      </task>
 
-    </exercise>
+    <!-- ============================================== -->
+    <!-- EXTENSION 3: COMPUTATIONAL PRACTICE            -->
+    <!-- ============================================== -->
 
-  </page>
+    <page>
 
+        <exercise xml:id="SO2-extension-3">
 
-  <!-- ADDITIONAL PRACTICE: CONSTRUCTION -->
+            <title>Extension: Computational Practice</title>
 
-  <page>
+            <introduction>
 
-    <exercise xml:id="SO2-practice-construction">
+                <p>
+                    For each differential equation,
+                    determine the general solution.
+                    Identify any required modification
+                    to the ordinary particular-solution
+                    candidate before computing its
+                    coefficients.
+                </p>
 
-      <title>Additional Practice: Constructing Differential Equations</title>
+            </introduction>
 
-      <task workspace="1.25in">
+            <task workspace="1.5in">
 
-        <title>Reverse the Process</title>
+                <title>Polynomial Forcing</title>
 
-        <statement>
+                <statement>
+                    <p>
+                        <me>
+                            y''+2y'+y=x^2.
+                        </me>
+                    </p>
+                </statement>
 
-          <p>
-            Construct a second-order linear
-            nonhomogeneous differential equation
-            with constant coefficients whose
-            general solution is
-            <md>
-              <mrow>
-                y=C_1e^t+C_2e^{2t}+t+1.
-              </mrow>
-            </md>
-          </p>
+            </task>
 
-          <p>
-            Explain how you determined both
-            the differential operator and the
-            forcing term.
-          </p>
+            <task workspace="1.5in">
 
-        </statement>
+                <title>Exponential Forcing</title>
 
-      </task>
+                <statement>
+                    <p>
+                        <me>
+                            y''-y=6e^{2x}.
+                        </me>
+                    </p>
+                </statement>
 
-      <task workspace="1.25in">
+            </task>
 
-        <title>Construct</title>
+            <task workspace="1.5in">
 
-        <statement>
+                <title>Sinusoidal Forcing</title>
 
-          <p>
-            Construct a second-order linear
-            nonhomogeneous differential equation
-            for which a particular solution
-            has the form
-            <md>
-              <mrow>y_p=At^2e^{3t},</mrow>
-            </md>
-            and neither <m>Ae^{3t}</m> nor
-            <m>Ate^{3t}</m> can produce a
-            particular solution.
-          </p>
+                <statement>
+                    <p>
+                        <me>
+                            y''+2y'+2y=5\sin x.
+                        </me>
+                    </p>
+                </statement>
 
-          <p>
-            Determine the general solution
-            to your differential equation.
-          </p>
+            </task>
 
-        </statement>
+        </exercise>
 
-      </task>
+    </page>
 
-      <task workspace="1.25in">
 
-        <title>Construct</title>
+    <!-- ============================================== -->
+    <!-- EXTENSION 4: REVERSE ENGINEERING               -->
+    <!-- ============================================== -->
 
-        <statement>
+    <page>
 
-          <p>
-            Construct two different second-order
-            linear nonhomogeneous differential
-            equations having the same forcing
-            term
-            <md>
-              <mrow>f(t)=6\cos(2t).</mrow>
-            </md>
-          </p>
+        <exercise xml:id="SO2-extension-4">
 
-          <p>
-            Choose the differential equations
-            so that the proposed particular
-            solution requires modification
-            for one equation but not the other.
-          </p>
+            <title>Extension: Reverse Engineering and Limitations</title>
 
-          <p>
-            Determine both general solutions.
-          </p>
+            <task workspace="1in">
 
-        </statement>
+                <title>Construct a Forcing Term</title>
 
-      </task>
+                <statement>
+                    <p>
+                        Determine the forcing function
+                        <m>g(x)</m> for which
+                        <me>
+                            y=c_1e^x+c_2e^{-x}+xe^x
+                        </me>
+                        is the general solution to
+                        <me>
+                            y''-y=g(x).
+                        </me>
+                    </p>
+                </statement>
 
-      <task workspace="1in">
+            </task>
 
-        <title>Create and Exchange</title>
+            <task workspace="1in">
 
-        <statement>
+                <title>Construct a Differential Equation</title>
 
-          <p>
-            Construct a linear nonhomogeneous
-            differential equation of order
-            two or three.
-          </p>
+                <statement>
+                    <p>
+                        Construct a second-order linear
+                        nonhomogeneous constant-coefficient
+                        differential equation whose general
+                        solution is
+                        <me>
+                            y=c_1\cos(2x)+c_2\sin(2x)+3x.
+                        </me>
+                    </p>
+                </statement>
 
-          <p>
-            Determine its general solution,
-            but provide only the differential
-            equation to another member of
-            your group.
-          </p>
+            </task>
 
-          <p>
-            Compare and discuss your solutions.
-          </p>
+            <task workspace="1in">
 
-        </statement>
+                <title>Construct an Example of Overlap</title>
 
-      </task>
+                <statement>
+                    <p>
+                        Construct a linear nonhomogeneous
+                        differential equation for which
+                        the ordinary particular-solution
+                        candidate must be multiplied by
+                        <m>x^2</m>.
+                    </p>
 
-    </exercise>
+                    <p>
+                        Exchange your equation with another
+                        group and determine its general
+                        solution.
+                    </p>
+                </statement>
 
-  </page>
+            </task>
+
+            <task workspace="1in">
+
+                <title>Investigate the Limitations</title>
+
+                <statement>
+                    <p>
+                        Consider the forcing functions
+                        <md>
+                            <mrow>g_1(x)\amp=e^{2x},</mrow>
+                            <mrow>g_2(x)\amp=\ln x,</mrow>
+                            <mrow>g_3(x)\amp=\frac1x.</mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Differentiate each function several
+                        times.
+                    </p>
+
+                    <p>
+                        Explain why the method of
+                        undetermined coefficients is
+                        naturally suited to the first
+                        forcing function but not to the
+                        other two.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Reflect</title>
+
+                <statement>
+                    <p>
+                        Does the failure of a particular
+                        solution method imply that a
+                        differential equation has no
+                        solution? Explain.
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
 
 </worksheet>

@@ -1,514 +1,1633 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<worksheet xml:id="worksheet-FO6" xmlns:xi="http://www.w3.org/2001/XInclude">
+<worksheet xml:id="worksheet-FO6"
+           xmlns:xi="http://www.w3.org/2001/XInclude">
+
     <title>FO6: Applications of First-Order Differential Equations</title>
 
     <introduction>
+
         <objectives>
             <ul>
                 <li>
                     <p>
-                        I can solve applied problems resulting from first-order
-                        differential equations.
+                        I can solve applied problems resulting from
+                        first-order differential equations.
                     </p>
                 </li>
             </ul>
         </objectives>
 
         <p>
-            Throughout the preceding investigations, we have developed
-            techniques for solving differential equations and analyzing the
-            behavior of their solutions.
+            Throughout the preceding investigations, we have
+            developed mathematical tools for constructing,
+            solving, and analyzing differential equations.
         </p>
 
         <p>
-            In these investigations, your group will construct differential
-            equations from descriptions of physical situations, investigate
-            their solutions, and interpret the mathematical results within the
-            original situations.
+            We will now investigate how these tools can help
+            us understand phenomena involving quantities
+            that change over time.
         </p>
 
         <p>
-            As you work, distinguish between the assumptions used to construct a
-            model and the mathematical conclusions that follow from those
-            assumptions.
+            Our central question is the following:
+            <em>
+                How can we use differential equations to
+                model and understand phenomena?
+            </em>
         </p>
+
+        <p>
+            Throughout these investigations, distinguish
+            between the assumptions used to construct a
+            mathematical model and the mathematical
+            conclusions that follow from those assumptions.
+        </p>
+
+        <p>
+            Your group should develop shared mathematical
+            representations, compare solution techniques,
+            and interpret mathematical results within
+            the situations being modeled.
+        </p>
+
     </introduction>
-    <!-- INVESTIGATION 1 -->
+
+
+    <!-- ============================================= -->
+    <!-- INVESTIGATION 1: TEMPERATURE MODELING          -->
+    <!-- ============================================= -->
+
     <page>
+
         <exercise xml:id="FO6-investigation-1">
+
             <title>Modeling Changes in Temperature</title>
 
             <introduction>
+
                 <p>
-                    A cup of water initially has a temperature of
-                    <m>90^\circ</m>C and is placed in a room maintained at a
-                    temperature of <m>20^\circ</m>C.
+                    A cup of water initially has a temperature
+                    of <m>90^\circ</m>C and is placed in a room
+                    maintained at a temperature of
+                    <m>20^\circ</m>C.
                 </p>
 
                 <p>
-                    Assume that the rate of change of the water's temperature is
-                    proportional to the difference between its temperature and
-                    the temperature of its surroundings, with the change
-                    directed toward the surrounding temperature.
+                    Assume that the rate of change of the
+                    water's temperature is proportional to
+                    the difference between its temperature
+                    and the temperature of its surroundings,
+                    with the change directed toward the
+                    surrounding temperature.
                 </p>
 
                 <p>
-                    Let <m>T(t)</m> represent the temperature of the water,
-                    measured in degrees Celsius, after <m>t</m> minutes.
-                </p>
-            </introduction>
-
-            <task workspace="0.75in">
-                <title>Predict</title>
-
-                <statement>
-                    <p>
-                        Describe how you expect the temperature of the water to
-                        change over time.
-                    </p>
-
-                    <p>
-                        Do you expect the temperature to decrease at a constant
-                        rate?
-                        Explain your reasoning.
-                    </p>
-                </statement>
-            </task>
-
-            <task workspace="1in">
-                <title>Construct</title>
-
-                <statement>
-                    <p>
-                        Introduce a positive proportionality constant <m>k</m>
-                        and construct an initial value problem representing the
-                        situation.
-                    </p>
-
-                    <p>
-                        Explain the meaning of each term in your differential
-                        equation and determine the units of <m>k</m>.
-                    </p>
-                </statement>
-            </task>
-
-            <task workspace="0.75in">
-                <title>Analyze</title>
-
-                <statement>
-                    <p>
-                        Determine the equilibrium solution of your differential
-                        equation.
-                    </p>
-
-                    <p>
-                        Construct a phase line and explain how it supports or
-                        contradicts your group's initial predictions.
-                    </p>
-                </statement>
-            </task>
-
-            <task workspace="1.25in">
-                <title>Solve</title>
-
-                <statement>
-                    <p>
-                        Solve the initial value problem using an appropriate
-                        technique.
-                        Express your solution in terms of the unknown parameter
-                        <m>k</m>.
-                    </p>
-                </statement>
-            </task>
-        </exercise>
-    </page>
-
-    <page>
-        <exercise xml:id="FO6-investigation-1-continued">
-            <title>Interpreting the Temperature Model</title>
-
-            <introduction>
-                <p>
-                    After ten minutes, the temperature of the water is measured
-                    to be <m>55^\circ</m>C.
-                </p>
-            </introduction>
-
-            <task workspace="0.75in">
-                <title>Determine</title>
-
-                <statement>
-                    <p>
-                        Use the additional temperature measurement to determine
-                        the proportionality constant <m>k</m>.
-                    </p>
-
-                    <p>
-                        Explain the different roles played by the initial
-                        temperature and the additional temperature measurement.
-                    </p>
-                </statement>
-            </task>
-
-            <task workspace="0.75in">
-                <title>Apply</title>
-
-                <statement>
-                    <p>
-                        Determine when the temperature of the water will reach
-                        <m>30^\circ</m>C.
-                    </p>
-                </statement>
-            </task>
-
-            <task>
-                <title>Represent</title>
-
-                <statement>
-                    <p>
-                        Sketch the temperature function on the coordinate plane
-                        below.
-                        Include the equilibrium temperature in your
-                        representation.
-                    </p>
-
-                    <figure>
-                        <image width="75%"><xi:include href="img/FO6-cooling-grid.xml"/></image>
-                    </figure>
-                </statement>
-            </task>
-
-            <task workspace="0.75in">
-                <title>Evaluate</title>
-
-                <statement>
-                    <p>
-                        According to the mathematical model, will the water ever
-                        reach exactly the temperature of the room in a finite
-                        amount of time?
-                    </p>
-
-                    <p>
-                        Discuss whether this prediction is consistent with what
-                        you might observe when measuring the temperature of an
-                        actual cup of water.
-                    </p>
-                </statement>
-            </task>
-        </exercise>
-    </page>
-    <!-- INVESTIGATION 2 -->
-    <page>
-        <exercise xml:id="FO6-investigation-2">
-            <title>Modeling Accumulation in a Mixing Tank</title>
-
-            <introduction>
-                <p>
-                    A tank initially contains <m>100</m> liters of water in
-                    which <m>5</m> kilograms of salt are dissolved.
+                    Let <m>T(t)</m> represent the temperature
+                    of the water, measured in degrees Celsius,
+                    after <m>t</m> minutes.
                 </p>
 
-                <p>
-                    A saltwater solution containing <m>0.2</m> kilograms of salt
-                    per liter enters the tank at a rate of <m>4</m> liters per
-                    minute.
-                </p>
-
-                <p>
-                    The solution in the tank is continuously and uniformly mixed
-                    and leaves the tank at a rate of <m>4</m> liters per minute.
-                </p>
-
-                <figure>
-                    <image width="65%"><xi:include href="img/FO6-mixing-tank.xml"/></image>
-                </figure>
-
-                <p>
-                    Let <m>S(t)</m> represent the amount of salt in the tank,
-                    measured in kilograms, after <m>t</m> minutes.
-                </p>
             </introduction>
 
             <task workspace="0.5in">
+
                 <title>Predict</title>
 
                 <statement>
+
                     <p>
-                        Do you expect the amount of salt in the tank to increase
-                        or decrease initially?
-                        What do you expect to happen over a long period of time?
+                        Describe how you expect the temperature
+                        of the water to change over time.
                     </p>
+
+                    <p>
+                        When do you expect the temperature to
+                        change most rapidly? When do you expect
+                        it to change most slowly?
+                        Explain your reasoning.
+                    </p>
+
                 </statement>
+
             </task>
 
             <task workspace="0.75in">
+
                 <title>Construct</title>
 
                 <statement>
+
+                    <p>
+                        Introduce a positive proportionality
+                        constant <m>k</m> and construct an
+                        initial value problem representing
+                        the situation.
+                    </p>
+
+                    <p>
+                        Explain why the sign of the rate
+                        function is consistent with the
+                        assumptions of the model.
+                    </p>
+
+                    <p>
+                        Determine the units of <m>k</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Analyze</title>
+
+                <statement>
+
+                    <p>
+                        Determine the equilibrium solution
+                        and construct a phase line.
+                    </p>
+
+                    <p>
+                        Use your phase line to describe what
+                        would happen if the water were
+                        initially colder than the room.
+                    </p>
+
+                    <p>
+                        Explain how your mathematical analysis
+                        supports or contradicts your group's
+                        initial predictions.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.25in">
+
+                <title>Solve</title>
+
+                <statement>
+
+                    <p>
+                        Solve the initial value problem using
+                        an appropriate solution technique.
+                        Express your solution in terms of
+                        the unknown parameter <m>k</m>.
+                    </p>
+
+                    <p>
+                        Identify the part of your solution
+                        that describes the equilibrium
+                        temperature and the part that describes
+                        the deviation from equilibrium.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================= -->
+    <!-- INVESTIGATION 1 CONTINUED: INTERPRETATION      -->
+    <!-- ============================================= -->
+
+    <page>
+
+        <exercise xml:id="FO6-investigation-1-continued">
+
+            <title>Interpreting the Temperature Model</title>
+
+            <introduction>
+
+                <p>
+                    After ten minutes, the temperature of
+                    the water is measured to be
+                    <m>55^\circ</m>C.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.75in">
+
+                <title>Determine</title>
+
+                <statement>
+
+                    <p>
+                        Use the additional temperature
+                        measurement to determine the
+                        proportionality constant <m>k</m>.
+                    </p>
+
+                    <p>
+                        Explain the different roles played
+                        by the initial temperature and the
+                        additional temperature measurement.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Apply</title>
+
+                <statement>
+
+                    <p>
+                        Determine when the temperature of
+                        the water will reach <m>30^\circ</m>C.
+                    </p>
+
+                    <p>
+                        Explain why determining this time
+                        requires more information than
+                        identifying the equilibrium solution.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Represent</title>
+
+                <statement>
+
+                    <p>
+                        Sketch the temperature function on
+                        the coordinate plane below.
+                    </p>
+
+                    <p>
+                        Include the equilibrium temperature,
+                        the measured temperatures, and the
+                        point corresponding to your
+                        prediction.
+                    </p>
+
+                    <figure>
+                        <image width="75%">
+                            <xi:include href="img/fo6-cooling-grid.xml"/>
+                        </image>
+                    </figure>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Evaluate</title>
+
+                <statement>
+
+                    <p>
+                        According to the mathematical model,
+                        will the water ever reach exactly
+                        the temperature of the room in a
+                        finite amount of time?
+                    </p>
+
+                    <p>
+                        Explain how the precision of a
+                        thermometer might affect what
+                        we observe in an actual experiment.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================= -->
+    <!-- INVESTIGATION 2: CONSTANT-VOLUME MIXING       -->
+    <!-- ============================================= -->
+
+    <page>
+
+        <exercise xml:id="FO6-investigation-2">
+
+            <title>Modeling Accumulation in a Mixing Tank</title>
+
+            <introduction>
+
+                <p>
+                    A tank initially contains <m>100</m>
+                    liters of solution in which <m>5</m>
+                    kilograms of salt are dissolved.
+                </p>
+
+                <p>
+                    A saltwater solution containing
+                    <m>0.2</m> kilograms of salt per liter
+                    enters the tank at a rate of
+                    <m>4</m> liters per minute.
+                </p>
+
+                <p>
+                    The solution in the tank is continuously
+                    and uniformly mixed and leaves the tank
+                    at a rate of <m>4</m> liters per minute.
+                </p>
+
+                <figure>
+                    <image width="60%">
+                        <xi:include href="img/fo6-mixing-tank.xml"/>
+                    </image>
+                </figure>
+
+                <p>
+                    Let <m>S(t)</m> represent the amount
+                    of salt in the tank, measured in
+                    kilograms, after <m>t</m> minutes.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.5in">
+
+                <title>Predict</title>
+
+                <statement>
+
+                    <p>
+                        Compare the initial concentration
+                        of salt in the tank with the
+                        concentration of the incoming
+                        solution.
+                    </p>
+
+                    <p>
+                        Do you expect the amount of salt
+                        in the tank to increase or decrease
+                        initially? Explain.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Construct</title>
+
+                <statement>
+
                     <p>
                         Complete the following table.
                     </p>
 
                     <tabular>
+
                         <row header="yes" bottom="minor">
                             <cell>Quantity</cell>
                             <cell>Expression</cell>
                             <cell>Units</cell>
                         </row>
 
-                        <row>
+                        <row bottom="minor">
                             <cell>Volume of solution</cell>
                             <cell/>
                             <cell/>
                         </row>
 
-                        <row>
-                            <cell>Incoming salt concentration</cell>
+                        <row bottom="minor">
+                            <cell>Incoming concentration</cell>
                             <cell/>
                             <cell/>
                         </row>
 
-                        <row>
-                            <cell>Outgoing salt concentration</cell>
+                        <row bottom="minor">
+                            <cell>Outgoing concentration</cell>
                             <cell/>
                             <cell/>
                         </row>
 
-                        <row>
+                        <row bottom="minor">
                             <cell>Rate of salt entering</cell>
                             <cell/>
                             <cell/>
                         </row>
 
-                        <row>
+                        <row bottom="minor">
                             <cell>Rate of salt leaving</cell>
                             <cell/>
                             <cell/>
                         </row>
+
                     </tabular>
 
                     <p>
-                        Use these expressions to construct an initial value
-                        problem for <m>S(t)</m>.
+                        Use a balance of incoming and
+                        outgoing salt to construct an
+                        initial value problem for
+                        <m>S(t)</m>.
                     </p>
+
                 </statement>
+
             </task>
+
+            <task workspace="0.5in">
+
+                <title>Interpret the Assumptions</title>
+
+                <statement>
+
+                    <p>
+                        Explain where the assumption of
+                        uniform mixing appears in your
+                        mathematical model.
+                    </p>
+
+                    <p>
+                        Why would knowing only the total
+                        amount of salt be insufficient if
+                        the solution were not uniformly mixed?
+                    </p>
+
+                </statement>
+
+            </task>
+
         </exercise>
+
     </page>
 
+
+    <!-- ============================================= -->
+    <!-- INVESTIGATION 2 CONTINUED: MIXING SOLUTIONS    -->
+    <!-- ============================================= -->
+
     <page>
+
         <exercise xml:id="FO6-investigation-2-continued">
+
             <title>Investigating the Mixing Model</title>
 
             <task workspace="0.75in">
+
                 <title>Analyze</title>
 
                 <statement>
+
                     <p>
-                        Determine the equilibrium solution and construct a phase
-                        line.
+                        Determine the equilibrium solution
+                        and construct a phase line.
                     </p>
 
                     <p>
-                        Interpret the equilibrium in terms of both the amount
-                        and concentration of salt in the tank.
+                        Interpret the equilibrium in terms
+                        of both the amount and concentration
+                        of salt in the tank.
                     </p>
+
+                    <p>
+                        At equilibrium, does salt stop
+                        entering and leaving the tank?
+                        Explain.
+                    </p>
+
                 </statement>
+
             </task>
 
             <task workspace="1.25in">
+
                 <title>Solve</title>
 
                 <statement>
+
                     <p>
-                        Divide your group into two smaller groups.
+                        Divide your group into two
+                        smaller groups.
                     </p>
 
                     <p>
-                        One group should solve the initial value problem using
-                        separation of variables, while the other should use the
-                        Laplace transform.
+                        One group should solve the initial
+                        value problem using separation of
+                        variables, while the other should
+                        use the Laplace transform.
                     </p>
 
                     <p>
-                        Compare the resulting solutions and reconcile any
-                        differences.
+                        Compare the resulting solutions
+                        and reconcile any differences.
                     </p>
 
                     <p>
-                        Determine the amount of salt in the tank after
-                        twenty-five minutes.
+                        Determine the amount of salt in
+                        the tank after twenty-five minutes.
                     </p>
+
                 </statement>
+
             </task>
 
             <task>
+
                 <title>Represent</title>
 
                 <statement>
+
                     <p>
-                        Using your phase line, sketch the solutions
-                        corresponding to initial amounts of <m>5</m>, <m>20</m>,
+                        Use your phase line to sketch the
+                        solutions corresponding to initial
+                        amounts of <m>5</m>, <m>20</m>,
                         and <m>30</m> kilograms of salt.
                     </p>
 
                     <figure>
-                        <image width="75%"><xi:include href="img/FO6-mixing-grid.xml"/></image>
+                        <image width="75%">
+                            <xi:include href="img/fo6-mixing-grid.xml"/>
+                        </image>
                     </figure>
+
                 </statement>
+
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="0.5in">
+
                 <title>Connect</title>
 
                 <statement>
+
                     <p>
-                        Compare the mathematical structure of the temperature
-                        and mixing models.
+                        Compare the mathematical structure
+                        of the mixing model with that of
+                        the temperature model.
                     </p>
 
                     <p>
-                        Express both differential equations in the form
-                        <md>
-                            <mrow>y'=A-By.</mrow>
-                        </md>
+                        What features of their solutions
+                        can be explained by their shared
+                        mathematical structure?
                     </p>
 
-                    <p>
-                        Explain how their shared mathematical structure accounts
-                        for similarities in the behavior of their solutions.
-                    </p>
                 </statement>
+
             </task>
+
         </exercise>
+
     </page>
-    <!-- INVESTIGATION 3 -->
+
+
+    <!-- ============================================= -->
+    <!-- INVESTIGATION 3: FINANCIAL MODELING            -->
+    <!-- ============================================= -->
+
     <page>
-        <exercise xml:id="FO6-investigation-3">
-            <title>Comparing Population Models</title>
+
+        <exercise xml:id="FO6-investigation-4">
+
+            <title>Modeling Loan Repayment</title>
 
             <introduction>
+
                 <p>
-                    A population of organisms initially consists of <m>100</m>
-                    individuals.
-                    Two researchers propose different mathematical models for
-                    the population.
+                    For this investigation and the next,
+                    divide your group into two subgroups.
+                    One subgroup should investigate the
+                    financial model, while the other
+                    investigates the mechanical model.
                 </p>
 
                 <p>
-                    Researcher A assumes that the per capita growth rate is
-                    constant.
+                    A borrower takes out a loan of
+                    <m>12000</m> dollars at an annual
+                    interest rate of <m>5\%</m>.
                 </p>
 
                 <p>
-                    Researcher B assumes that the per capita growth rate
-                    decreases linearly with population size, becoming zero when
-                    the population reaches <m>1000</m> individuals.
+                    Assume that interest accumulates
+                    continuously and that the borrower
+                    makes payments continuously at a rate
+                    of <m>1800</m> dollars per year.
                 </p>
 
                 <p>
-                    Both researchers use <m>0.2</m> per day as the intrinsic per
-                    capita growth rate.
+                    Let <m>A(t)</m> represent the outstanding
+                    loan balance, measured in dollars,
+                    after <m>t</m> years.
                 </p>
 
-                <p>
-                    Let <m>P(t)</m> represent the population after <m>t</m>
-                    days.
-                </p>
             </introduction>
 
-            <task workspace="1in">
+            <task workspace="0.75in">
+
                 <title>Construct</title>
 
                 <statement>
+
                     <p>
-                        Distribute the two models among your group members.
+                        Identify the rate at which interest
+                        increases the loan balance and the
+                        rate at which payments decrease
+                        the loan balance.
                     </p>
 
                     <p>
-                        Construct a differential equation corresponding to each
-                        researcher's assumptions.
+                        Construct an initial value problem
+                        representing the loan balance.
                     </p>
 
                     <p>
-                        Explain the meaning of each factor in the resulting
-                        differential equations.
+                        Verify that both terms in your
+                        rate function have the same units.
                     </p>
+
                 </statement>
-            </task>
 
-            <task workspace="1in">
-                <title>Compare</title>
-
-                <statement>
-                    <p>
-                        Determine the equilibrium solutions associated with each
-                        mathematical model and construct the corresponding phase
-                        lines.
-                    </p>
-
-                    <p>
-                        Restrict your analysis to nonnegative population sizes.
-                    </p>
-                </statement>
             </task>
 
             <task workspace="0.75in">
+
+                <title>Analyze</title>
+
+                <statement>
+
+                    <p>
+                        Determine the equilibrium solution,
+                        construct a phase line, and classify
+                        the equilibrium.
+                    </p>
+
+                    <p>
+                        Interpret the equilibrium balance
+                        in the context of the loan.
+                    </p>
+
+                    <p>
+                        Predict whether the borrower will
+                        eventually repay the loan.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.25in">
+
+                <title>Solve</title>
+
+                <statement>
+
+                    <p>
+                        Solve the initial value problem
+                        using an appropriate technique.
+                    </p>
+
+                    <p>
+                        Determine how long it will take
+                        the borrower to repay the loan.
+                    </p>
+
+                    <p>
+                        Explain why the mathematical
+                        solution should not be used to
+                        describe the loan balance after
+                        that time.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Suppose the initial loan balance
+                        is <m>A_0</m>, the annual interest
+                        rate is <m>r>0</m>, and the
+                        continuous payment rate is
+                        <m>p>0</m>.
+                    </p>
+
+                    <p>
+                        Determine a condition relating
+                        <m>A_0</m>, <m>r</m>, and <m>p</m>
+                        that guarantees the loan will
+                        eventually be repaid.
+                    </p>
+
+                    <p>
+                        Explain what happens when the
+                        payment rate is exactly equal to
+                        the initial rate of interest
+                        accumulation.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================= -->
+    <!-- INVESTIGATION 4: MECHANICAL MODELING           -->
+    <!-- ============================================= -->
+
+    <page>
+
+        <exercise xml:id="FO6-investigation-5">
+
+            <title>Modeling Motion with Resistance</title>
+
+            <introduction>
+
+                <p>
+                    A falling object has a mass of
+                    <m>3</m> kilograms and is released
+                    from rest.
+                </p>
+
+                <p>
+                    Assume that the acceleration due to
+                    gravity is constant, with
+                    <m>g=9.8</m> meters per second squared.
+                </p>
+
+                <p>
+                    Assume that the magnitude of the
+                    resistive force is proportional to
+                    the object's speed, with proportionality
+                    constant <m>\gamma=1.5</m> kilograms
+                    per second.
+                </p>
+
+                <p>
+                    Let <m>v(t)</m> represent the velocity
+                    of the object after <m>t</m> seconds,
+                    taking downward to be the positive
+                    direction.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.75in">
+
+                <title>Construct</title>
+
+                <statement>
+
+                    <p>
+                        Draw a diagram representing the
+                        gravitational and resistive forces
+                        acting on the object.
+                    </p>
+
+                    <p>
+                        Use Newton's second law,
+                        <me>F=ma,</me>
+                        to construct an initial value
+                        problem for the velocity.
+                    </p>
+
+                    <p>
+                        Explain how your choice of positive
+                        direction determines the signs
+                        appearing in your equation.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Analyze</title>
+
+                <statement>
+
+                    <p>
+                        Determine the equilibrium velocity,
+                        construct a phase line, and classify
+                        the equilibrium.
+                    </p>
+
+                    <p>
+                        Interpret the equilibrium velocity
+                        in terms of the forces acting on
+                        the object.
+                    </p>
+
+                    <p>
+                        Does equilibrium velocity imply
+                        that the object is no longer moving?
+                        Explain.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.25in">
+
+                <title>Solve</title>
+
+                <statement>
+
+                    <p>
+                        Solve the initial value problem
+                        for the velocity.
+                    </p>
+
+                    <p>
+                        Determine the time required for
+                        the object to reach ninety percent
+                        of its terminal velocity, assuming
+                        it remains in free fall.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Suppose the mass is <m>m>0</m>
+                        and the resistance coefficient
+                        is <m>\gamma>0</m>.
+                    </p>
+
+                    <p>
+                        Determine the terminal velocity
+                        in terms of <m>m</m>, <m>g</m>,
+                        and <m>\gamma</m>.
+                    </p>
+
+                    <p>
+                        Explain how increasing the mass
+                        or increasing the resistance
+                        coefficient affects the terminal
+                        velocity when the other quantities
+                        remain fixed.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================= -->
+    <!-- INVESTIGATION 5: SHARED MATHEMATICAL STRUCTURE -->
+    <!-- ============================================= -->
+
+    <page>
+
+        <exercise xml:id="FO6-investigation-6">
+
+            <title>Comparing Mathematical Structures</title>
+
+            <introduction>
+
+                <p>
+                    Reconvene with your entire group.
+                    Each subgroup should explain the
+                    construction, analysis, and
+                    interpretation of its mathematical
+                    model.
+                </p>
+
+                <p>
+                    Although the four situations we have
+                    investigated involve different
+                    quantities and different physical
+                    processes, their differential equations
+                    have closely related mathematical
+                    structures.
+                </p>
+
+            </introduction>
+
+            <task>
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Complete the following table
+                        using the mathematical models
+                        developed by your group.
+                    </p>
+
+                    <tabular>
+
+                        <row header="yes" bottom="minor">
+                            <cell>Model</cell>
+                            <cell>Rate function</cell>
+                            <cell>Equilibrium</cell>
+                            <cell>Classification</cell>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell>Temperature</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell>Mixing</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell>Loan repayment</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell>Falling object</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+
+                    </tabular>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Recognize</title>
+
+                <statement>
+
+                    <p>
+                        Each of the four differential
+                        equations can be written in the
+                        form
+                        <me>Q'=aQ+b.</me>
+                    </p>
+
+                    <p>
+                        Determine the values of <m>a</m>
+                        and <m>b</m> for each model.
+                    </p>
+
+                    <p>
+                        Explain how the sign of <m>a</m>
+                        determines the classification
+                        of the equilibrium solution
+                        when <m>a\neq 0</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Consider the initial value problem
+                        <md>
+                            <mrow>
+                                Q'\amp=aQ+b,
+                            </mrow>
+                            <mrow>
+                                Q(0)\amp=Q_0,
+                            </mrow>
+                        </md>
+                        where <m>a\neq 0</m>.
+                    </p>
+
+                    <p>
+                        Let <m>Q_*</m> denote the
+                        equilibrium value.
+                    </p>
+
+                    <p>
+                        Show that the differential equation
+                        can be rewritten as
+                        <me>Q'=a(Q-Q_*).</me>
+                    </p>
+
+                    <p>
+                        Solve the resulting initial value
+                        problem in terms of <m>a</m>,
+                        <m>Q_0</m>, and <m>Q_*</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Interpret</title>
+
+                <statement>
+
+                    <p>
+                        Explain how your general solution
+                        describes the evolution of the
+                        deviation from equilibrium.
+                    </p>
+
+                    <p>
+                        Why do the temperature, mixing,
+                        and falling-object models approach
+                        their equilibrium values, while
+                        a nonconstant loan balance moves
+                        away from its equilibrium value?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================= -->
+    <!-- INVESTIGATION 6: COLLECTIVE SYNTHESIS          -->
+    <!-- ============================================= -->
+
+    <page>
+
+        <exercise xml:id="FO6-synthesis">
+
+            <title>Developing a Collective Understanding</title>
+
+            <introduction>
+
+                <p>
+                    Throughout the first-order module,
+                    we have developed several ways to
+                    reason about differential equations
+                    and their solutions.
+                </p>
+
+                <p>
+                    Your group should now synthesize
+                    these mathematical ideas into a
+                    coherent description of the
+                    mathematical modeling process.
+                </p>
+
+            </introduction>
+
+            <task workspace="1in">
+
+                <title>Connect Mathematical Ideas</title>
+
+                <statement>
+
+                    <p>
+                        Explain how each of the following
+                        mathematical activities contributed
+                        to today's investigations:
+                    </p>
+
+                    <p>
+                        <ul>
+                            <li>
+                                <p>
+                                    Identifying and verifying
+                                    solutions to differential
+                                    equations.
+                                </p>
+                            </li>
+
+                            <li>
+                                <p>
+                                    Solving differential
+                                    equations using separation
+                                    of variables.
+                                </p>
+                            </li>
+
+                            <li>
+                                <p>
+                                    Solving differential
+                                    equations using the
+                                    Laplace transform.
+                                </p>
+                            </li>
+
+                            <li>
+                                <p>
+                                    Analyzing solutions
+                                    using graphical
+                                    representations.
+                                </p>
+                            </li>
+
+                            <li>
+                                <p>
+                                    Determining and
+                                    classifying equilibrium
+                                    solutions.
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Compare Forms of Analysis</title>
+
+                <statement>
+
+                    <p>
+                        Identify a question from today's
+                        investigations that could be
+                        answered without determining
+                        an explicit solution.
+                    </p>
+
+                    <p>
+                        Identify another question for
+                        which determining an explicit
+                        solution was useful.
+                    </p>
+
+                    <p>
+                        Explain why both qualitative and
+                        quantitative analysis are valuable
+                        when investigating a mathematical
+                        model.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Distinguish Models from Reality</title>
+
+                <statement>
+
+                    <p>
+                        Identify one modeling assumption
+                        from each of the four applications.
+                    </p>
+
+                    <p>
+                        Select one of these assumptions
+                        and explain how violating it
+                        might change the corresponding
+                        differential equation or the
+                        interpretation of its solutions.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.25in">
+
+                <title>Represent the Modeling Process</title>
+
+                <statement>
+
+                    <p>
+                        Develop a graphical representation
+                        of the mathematical modeling
+                        process.
+                    </p>
+
+                    <p>
+                        Your representation should
+                        communicate the relationships
+                        among phenomena, assumptions,
+                        quantities, differential equations,
+                        mathematical analysis, predictions,
+                        and observations.
+                    </p>
+
+                    <p>
+                        Explain where and why it might
+                        become necessary to revise a
+                        mathematical model.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================= -->
+    <!-- EXTENSION 1: VARIABLE-VOLUME MIXING            -->
+    <!-- ============================================= -->
+
+    <page>
+
+        <exercise xml:id="FO6-extension-1">
+
+            <title>Extension: Mixing with a Changing Volume</title>
+
+            <introduction>
+
+                <p>
+                    A tank with a capacity of <m>160</m>
+                    liters initially contains <m>80</m>
+                    liters of solution in which
+                    <m>4</m> kilograms of salt are dissolved.
+                </p>
+
+                <p>
+                    A solution containing <m>0.15</m>
+                    kilograms of salt per liter enters
+                    the tank at a rate of <m>6</m>
+                    liters per minute.
+                </p>
+
+                <p>
+                    The uniformly mixed solution leaves
+                    the tank at a rate of <m>2</m>
+                    liters per minute.
+                </p>
+
+                <p>
+                    Let <m>V(t)</m> represent the volume
+                    of solution and let <m>S(t)</m>
+                    represent the amount of salt after
+                    <m>t</m> minutes.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.75in">
+
+                <title>Construct</title>
+
+                <statement>
+
+                    <p>
+                        Construct and solve an initial
+                        value problem for <m>V(t)</m>.
+                    </p>
+
+                    <p>
+                        Determine when the tank will
+                        become completely full.
+                    </p>
+
+                    <p>
+                        Explain why the original assumptions
+                        cannot describe the situation
+                        beyond that time.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Model the Amount of Salt</title>
+
+                <statement>
+
+                    <p>
+                        Construct an initial value problem
+                        for <m>S(t)</m> using a balance of
+                        incoming and outgoing salt.
+                    </p>
+
+                    <p>
+                        Determine whether the differential
+                        equation is autonomous, linear,
+                        and separable.
+                    </p>
+
+                    <p>
+                        Explain how the changing volume
+                        affects the mathematical structure
+                        of the differential equation.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.25in">
+
+                <title>Change the Dependent Variable</title>
+
+                <statement>
+
+                    <p>
+                        Let <m>C(t)</m> represent the
+                        concentration of salt in the tank,
+                        so that
+                        <me>S(t)=V(t)C(t).</me>
+                    </p>
+
+                    <p>
+                        Differentiate this relationship
+                        and use your differential equations
+                        for <m>S</m> and <m>V</m> to
+                        establish that
+                        <me>
+                            C'=\frac{6}{80+4t}(0.15-C).
+                        </me>
+                    </p>
+
+                    <p>
+                        Explain why this differential
+                        equation is separable even though
+                        the differential equation for
+                        <m>S(t)</m> is not.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.25in">
+
+                <title>Solve and Interpret</title>
+
+                <statement>
+
+                    <p>
+                        Determine the initial concentration
+                        and solve the initial value problem
+                        for <m>C(t)</m>.
+                    </p>
+
+                    <p>
+                        Use the concentration function
+                        to determine the amount of salt
+                        in the tank when it becomes full.
+                    </p>
+
+                    <p>
+                        Explain how changing the dependent
+                        variable made the mathematical
+                        problem more accessible.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================= -->
+    <!-- EXTENSION 2: POPULATION MODELING               -->
+    <!-- ============================================= -->
+
+    <page>
+
+        <exercise xml:id="FO6-investigation-3">
+
+            <title>Extension: Constructing Population Models</title>
+
+            <introduction>
+
+                <p>
+                    A population initially consists of
+                    <m>100</m> individuals.
+                </p>
+
+                <p>
+                    Two researchers propose different
+                    mathematical models for the population.
+                </p>
+
+                <p>
+                    Researcher A assumes that the per
+                    capita growth rate is constant.
+                </p>
+
+                <p>
+                    Researcher B assumes that the per
+                    capita growth rate decreases linearly
+                    with population size, becoming zero
+                    when the population reaches
+                    <m>1000</m> individuals.
+                </p>
+
+                <p>
+                    Both researchers use <m>0.2</m>
+                    per day as the intrinsic per capita
+                    growth rate.
+                </p>
+
+                <p>
+                    Let <m>P(t)</m> represent the population
+                    after <m>t</m> days.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.75in">
+
+                <title>Interpret</title>
+
+                <statement>
+
+                    <p>
+                        Explain the difference between
+                        the population growth rate
+                        <m>P'</m> and the per capita
+                        growth rate <m>P'/P</m>.
+                    </p>
+
+                    <p>
+                        Determine the units of each
+                        quantity.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Construct</title>
+
+                <statement>
+
+                    <p>
+                        Distribute the two models among
+                        your group members.
+                    </p>
+
+                    <p>
+                        Construct an initial value problem
+                        corresponding to each researcher's
+                        assumptions.
+                    </p>
+
+                    <p>
+                        Explain the meaning of each
+                        factor appearing in the
+                        differential equations.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Determine the equilibrium solutions
+                        associated with each mathematical
+                        model and construct the
+                        corresponding phase lines.
+                    </p>
+
+                    <p>
+                        Restrict your analysis to
+                        nonnegative population sizes.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
                 <title>Predict</title>
 
                 <statement>
+
                     <p>
-                        Compare the rates of population growth predicted by the
-                        two models when the population is small and when the
-                        population is close to <m>1000</m>.
+                        Compare the rates of population
+                        growth predicted by the two
+                        models when the population is
+                        small and when it is close
+                        to <m>1000</m>.
                     </p>
 
                     <p>
-                        Explain how the different assumptions affect the
-                        qualitative behavior of the solutions.
+                        Explain how the different modeling
+                        assumptions affect the predicted
+                        long-term behavior.
                     </p>
+
                 </statement>
+
             </task>
+
         </exercise>
+
     </page>
 
+
+    <!-- ============================================= -->
+    <!-- EXTENSION 3: EVALUATING POPULATION MODELS      -->
+    <!-- ============================================= -->
+
     <page>
+
         <exercise xml:id="FO6-investigation-3-continued">
-            <title>Evaluating Population Models</title>
+
+            <title>Extension: Evaluating Population Models</title>
 
             <introduction>
+
                 <p>
-                    The initial value problems associated with the two models
+                    The initial value problems associated
+                    with the two population models
                     have the solutions
                     <md>
                         <mrow>
-              P_A(t)=100e^{0.2t},
-            </mrow>
+                            P_A(t)\amp=100e^{0.2t},
+                        </mrow>
                         <mrow>
-              P_B(t)=\frac{1000}{1+9e^{-0.2t}}.
-            </mrow>
+                            P_B(t)\amp=
+                            \frac{1000}{1+9e^{-0.2t}}.
+                        </mrow>
                     </md>
                 </p>
 
                 <p>
-                    Suppose that the researchers obtain the following population
-                    measurements.
+                    Suppose that the researchers obtain
+                    the population measurements appearing
+                    in the following table.
                 </p>
+
             </introduction>
 
             <task>
+
                 <title>Investigate</title>
 
                 <statement>
+
                     <p>
-                        Distribute the computations among your group members and
-                        complete the following table.
-                        Round the predicted populations to the nearest whole
-                        number.
+                        Distribute the computations among
+                        your group members and complete
+                        the following table.
+                    </p>
+
+                    <p>
+                        Round the predicted populations
+                        to the nearest whole number.
                     </p>
 
                     <tabular>
+
                         <row header="yes" bottom="minor">
                             <cell>Time (days)</cell>
                             <cell>Observed</cell>
@@ -516,165 +1635,295 @@
                             <cell>Model B</cell>
                         </row>
 
-                        <row>
+                        <row bottom="minor">
                             <cell>0</cell>
                             <cell>100</cell>
                             <cell>100</cell>
                             <cell>100</cell>
                         </row>
 
-                        <row>
+                        <row bottom="minor">
                             <cell>5</cell>
                             <cell>225</cell>
                             <cell/>
                             <cell/>
                         </row>
 
-                        <row>
+                        <row bottom="minor">
                             <cell>10</cell>
                             <cell>460</cell>
                             <cell/>
                             <cell/>
                         </row>
 
-                        <row>
+                        <row bottom="minor">
                             <cell>15</cell>
                             <cell>680</cell>
                             <cell/>
                             <cell/>
                         </row>
 
-                        <row>
+                        <row bottom="minor">
                             <cell>20</cell>
                             <cell>860</cell>
                             <cell/>
                             <cell/>
                         </row>
+
                     </tabular>
+
                 </statement>
+
             </task>
 
             <task>
+
                 <title>Represent</title>
 
                 <statement>
+
                     <p>
-                        Sketch both population functions and plot the observed
-                        populations on the shared coordinate plane.
+                        Sketch both population functions
+                        and plot the observed populations
+                        on the shared coordinate plane.
+                    </p>
+
+                    <p>
+                        Include any relevant equilibrium
+                        population in your representation.
                     </p>
 
                     <figure>
-                        <image width="75%"><xi:include href="img/FO6-population-grid.xml"/></image>
+                        <image width="75%">
+                            <xi:include href="img/fo6-population-grid.xml"/>
+                        </image>
                     </figure>
+
                 </statement>
+
             </task>
 
             <task workspace="0.75in">
+
                 <title>Evaluate</title>
 
                 <statement>
+
                     <p>
-                        Which model appears to describe the observed population
-                        more accurately?
-                        Support your conclusion with mathematical evidence.
+                        Which model appears to describe
+                        the observed population more
+                        accurately?
                     </p>
 
                     <p>
-                        Does the agreement between a model's predictions and the
-                        observations establish that the assumptions underlying
-                        the model are correct?
-                        Explain your reasoning.
+                        Support your conclusion by
+                        comparing the absolute differences
+                        between the observed and predicted
+                        populations.
                     </p>
+
+                    <p>
+                        Does agreement between predictions
+                        and observations establish that
+                        the assumptions underlying the
+                        model are correct?
+                        Explain.
+                    </p>
+
                 </statement>
+
             </task>
+
+            <task workspace="0.5in">
+
+                <title>Revise</title>
+
+                <statement>
+
+                    <p>
+                        Suppose additional observations
+                        indicate that the population
+                        eventually stabilizes near
+                        <m>1200</m> individuals.
+                    </p>
+
+                    <p>
+                        Which assumption of Model B
+                        would you reconsider?
+                        How might you revise the model?
+                    </p>
+
+                </statement>
+
+            </task>
+
         </exercise>
+
     </page>
-    <!-- COLLECTIVE SYNTHESIS -->
+
+
+    <!-- ============================================= -->
+    <!-- EXTENSION 4: REVERSE-ENGINEERING MODELS        -->
+    <!-- ============================================= -->
+
     <page>
-        <exercise xml:id="FO6-synthesis">
-            <title>Developing a Collective Understanding</title>
+
+        <exercise xml:id="FO6-extension-4">
+
+            <title>Extension: Constructing a Mathematical Model</title>
 
             <introduction>
+
                 <p>
-                    Draw upon your group's work throughout the preceding
-                    investigations to develop responses to the following
-                    questions.
+                    Throughout these investigations,
+                    we began with descriptions of
+                    phenomena and constructed
+                    differential equations to
+                    represent them.
                 </p>
+
+                <p>
+                    We will now reverse this process.
+                </p>
+
+                <p>
+                    Consider the following initial
+                    value problems:
+                </p>
+
+                <p>
+                    <em>Model A</em>
+                    <md>
+                        <mrow>
+                            Q'\amp=0.4(50-Q),
+                        </mrow>
+                        <mrow>
+                            Q(0)\amp=10.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    <em>Model B</em>
+                    <md>
+                        <mrow>
+                            Q'\amp=0.4(Q-50),
+                        </mrow>
+                        <mrow>
+                            Q(0)\amp=10.
+                        </mrow>
+                    </md>
+                </p>
+
             </introduction>
 
             <task workspace="1in">
-                <title>Recognize Mathematical Structure</title>
+
+                <title>Analyze</title>
 
                 <statement>
+
                     <p>
-                        Explain how substantially different physical situations
-                        can be represented by differential equations having the
-                        same mathematical structure.
+                        Determine the equilibrium solution
+                        of each differential equation.
                     </p>
 
                     <p>
-                        Support your explanation using examples from the
-                        preceding investigations.
+                        Construct the corresponding phase
+                        lines and describe the predicted
+                        behavior of the solutions
+                        satisfying the given initial
+                        conditions.
                     </p>
+
                 </statement>
+
             </task>
 
             <task workspace="1in">
-                <title>Interpret Mathematical Results</title>
+
+                <title>Construct</title>
 
                 <statement>
+
                     <p>
-                        Explain how an equilibrium solution can provide
-                        meaningful information about a physical situation
-                        without requiring an explicit solution to the
-                        differential equation.
+                        Construct two substantially
+                        different real-world situations
+                        that could be represented by
+                        Model A.
                     </p>
 
                     <p>
-                        Identify a question from today's investigations for
-                        which an explicit solution was useful.
+                        For each situation, identify the
+                        dependent and independent variables,
+                        their units, and the assumptions
+                        that lead to the differential
+                        equation.
                     </p>
+
                 </statement>
+
             </task>
 
             <task workspace="1in">
-                <title>Distinguish Models from Reality</title>
+
+                <title>Extend</title>
 
                 <statement>
+
                     <p>
-                        Identify one assumption made in each of the three
-                        investigations.
+                        Construct a real-world situation
+                        that could be represented by
+                        Model B.
                     </p>
 
                     <p>
-                        Choose one of these assumptions and explain how
-                        violating it might affect the corresponding model or its
-                        predictions.
+                        Explain how the interpretation
+                        of the equilibrium differs from
+                        its interpretation in Model A.
                     </p>
+
+                    <p>
+                        Identify any restrictions on
+                        the time interval over which
+                        your model is meaningful.
+                    </p>
+
                 </statement>
+
             </task>
 
-            <task workspace="1.5in">
-                <title>Generalize</title>
+            <task workspace="0.75in">
+
+                <title>Exchange and Review</title>
 
                 <statement>
+
                     <p>
-                        Develop a graphical representation of the mathematical
-                        modeling process.
+                        Exchange your proposed situations
+                        with another group.
                     </p>
 
                     <p>
-                        Your representation should communicate the relationships
-                        among physical situations, assumptions, differential
-                        equations, solutions, interpretations, and observations.
+                        Independently construct the
+                        differential equations suggested
+                        by their descriptions.
                     </p>
 
                     <p>
-                        Explain where and why it might become necessary to
-                        revise a mathematical model.
+                        Determine whether the assumptions,
+                        units, initial conditions, and
+                        interpretations are consistent
+                        with the intended mathematical
+                        models.
                     </p>
+
                 </statement>
+
             </task>
+
         </exercise>
+
     </page>
+
 </worksheet>

@@ -1,0 +1,65 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo3-resonant-forcing">
+
+    <diagram dimensions="(500,320)" margins="15">
+
+        <definition>f(t)=exp(-t)-exp(-2*t)</definition>
+        <definition>g(t)=t*exp(-2*t)</definition>
+        <definition>h(t)=exp(-2*t)-exp(-3*t)</definition>
+
+        <coordinates bbox="(0,0,4,0.3)">
+
+            <grid spacings="(0.5,0.05)"/>
+
+            <axes xlabel="t" ylabel="y"/>
+
+            <graph at="curve-1"
+                   function="f"
+                   stroke="black"
+                   thickness="3"/>
+
+            <graph at="curve-2"
+                   function="g"
+                   stroke="black"
+                   thickness="3"
+                   dash="8 5"/>
+
+            <graph at="curve-3"
+                   function="h"
+                   stroke="black"
+                   thickness="3"
+                   dash="3 4"/>
+
+            <label anchor="(1.05,0.25)"
+                   color="black">
+                <m>1</m>
+            </label>
+
+            <label anchor="(0.95,0.145)"
+                   color="black">
+                <m>2</m>
+            </label>
+
+            <label anchor="(0.75,0.065)"
+                   color="black">
+                <m>3</m>
+            </label>
+
+        </coordinates>
+
+        <annotations text="Three solution curves corresponding to first-order differential equations with different exponential forcing terms.">
+
+            <annotation ref="curve-1"
+                        text="Curve one is solid. It begins at zero, increases to a maximum of one quarter, and then decreases toward zero."/>
+
+            <annotation ref="curve-2"
+                        text="Curve two has long dashes. It begins at zero, reaches a maximum below that of curve one, and then decreases toward zero."/>
+
+            <annotation ref="curve-3"
+                        text="Curve three has short dashes. It begins at zero, reaches the smallest maximum of the three curves, and then decreases toward zero."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

@@ -1,0 +1,38 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo4-wksht-nonlinear-synthesis">
+
+    <diagram dimensions="(350,350)" margins="10">
+
+        <definition>f(x,y)=x-y^2</definition>
+
+        <coordinates bbox="(-2,-3,4,3)">
+
+            <grid at="grid"/>
+
+            <axes at="axes"
+                  xlabel="x"
+                  ylabel="y"/>
+
+            <slope-field at="field"
+                         function="f"
+                         stroke="black"
+                         thickness="2"/>
+
+        </coordinates>
+
+        <annotations text="Slope field corresponding to y prime equals x minus y squared.">
+
+            <annotation ref="grid"
+                        text="Coordinate grid extending from negative two to four horizontally and negative three to three vertically."/>
+
+            <annotation ref="axes"
+                        text="Horizontal x-axis and vertical y-axis."/>
+
+            <annotation ref="field"
+                        text="Segments are horizontal along the right-opening parabola x equals y squared. Segments rise to the right of this parabola and fall to its left. The slope field is symmetric across the horizontal axis in the sense that points with opposite vertical coordinates have equal slopes."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

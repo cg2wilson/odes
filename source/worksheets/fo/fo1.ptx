@@ -1,1163 +1,1517 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<worksheet xml:id="worksheet-FO1">
+<worksheet xml:id="worksheet-FO1"
+           xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title>FO1: Solutions to Differential Equations</title>
+    <title>FO1: Solutions to Differential Equations</title>
 
-  <introduction>
-    <objectives>
-        <ul>
-          <li>
-            <p>
-              I can determine if a function or family of functions
-      is a solution to a given differential equation,
-      classify a differential equation as linear or
-      nonlinear, and identify its order.
-            </p>
-          </li>
-        </ul>
-    </objectives>
-    <p>
-      Throughout these investigations, you will work
-      with your group to develop conjectures, examine
-      mathematical evidence, and construct arguments
-      about solutions to differential equations.
-    </p>
+    <introduction>
+        <objectives>
+            <ul>
+                <li>
+                    <p>
+                        I can determine if a function or family of functions
+                        is a solution to a given differential equation,
+                        classify a differential equation as linear or
+                        nonlinear, and identify its order.
+                    </p>
+                </li>
+            </ul>
+        </objectives>
 
-    <p>
-      Although some computations may be distributed
-      among group members, everyone should contribute
-      to the discussion and be prepared to explain
-      the reasoning behind the group's conclusions.
-      You do not need to agree initially, but you
-      should work toward a shared understanding.
-    </p>
-  </introduction>
-
-
-  <!-- INVESTIGATION 1 -->
-
-  <page>
-
-    <exercise xml:id="FO1-investigation-1">
-
-      <title>What Makes a Function a Solution?</title>
-
-      <introduction>
         <p>
-          Consider the differential equation
-          <md>
-            <mrow>y'=2xy.</mrow>
-          </md>
-          Your group will investigate the following
-          six functions.
-        </p>
-
-        <sbsgroup widths="30% 30% 30%"
-                  margins="0%">
-
-          <sidebyside>
-            <stack>
-              <p><em>Function A</em></p>
-              <p><m>y=e^{x^2}</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function B</em></p>
-              <p><m>y=e^{2x}</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function C</em></p>
-              <p><m>y=3e^{x^2}</m></p>
-            </stack>
-          </sidebyside>
-
-          <sidebyside>
-            <stack>
-              <p><em>Function D</em></p>
-              <p><m>y=e^{x^2}+3</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function E</em></p>
-              <p><m>y=-e^{x^2}</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function F</em></p>
-              <p><m>y=0</m></p>
-            </stack>
-          </sidebyside>
-
-        </sbsgroup>
-      </introduction>
-
-      <task workspace="0.5in">
-        <title>Predict</title>
-
-        <statement>
-          <p>
-            Before performing any computations,
-            discuss which functions you suspect
-            are solutions. What features of the
-            functions inform your predictions?
-            Record any disagreements within
-            your group.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.25in">
-        <title>Investigate</title>
-
-        <statement>
-          <p>
-            Distribute the six functions among
-            your group members. Determine whether
-            each function satisfies the differential
-            equation, and explain your reasoning
-            to one another.
-          </p>
-
-          <p>
-            Organize your collective results below.
-          </p>
-
-          <tabular>
-            <row header="yes" bottom="minor">
-              <cell>Function</cell>
-              <cell>Solution?</cell>
-              <cell>Mathematical evidence</cell>
-            </row>
-            <row>
-              <cell>A</cell>
-              <cell></cell>
-              <cell></cell>
-            </row>
-            <row>
-              <cell>B</cell>
-              <cell></cell>
-              <cell></cell>
-            </row>
-            <row>
-              <cell>C</cell>
-              <cell></cell>
-              <cell></cell>
-            </row>
-            <row>
-              <cell>D</cell>
-              <cell></cell>
-              <cell></cell>
-            </row>
-            <row>
-              <cell>E</cell>
-              <cell></cell>
-              <cell></cell>
-            </row>
-            <row>
-              <cell>F</cell>
-              <cell></cell>
-              <cell></cell>
-            </row>
-          </tabular>
-        </statement>
-      </task>
-
-      <task workspace="0.5in">
-        <title>Conjecture</title>
-
-        <statement>
-          <p>
-            What relationships do you observe
-            among the functions that are solutions?
-            Use your observations to propose a
-            family of solutions.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Justify</title>
-
-        <statement>
-          <p>
-            Develop a mathematical argument
-            demonstrating that every member of
-            your proposed family satisfies the
-            differential equation.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Evaluate</title>
-
-        <statement>
-          <p>
-            Another group claims that your family
-            contains every possible solution to
-            the differential equation.
-          </p>
-
-          <p>
-            Does the argument you developed
-            establish this claim? What is the
-            difference between showing that every
-            member of a family is a solution and
-            showing that every solution belongs
-            to that family?
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 2 -->
-
-  <page>
-
-    <exercise xml:id="FO1-investigation-2">
-
-      <title>What Can We Know About an Unknown Solution?</title>
-
-      <introduction>
-        <p>
-          Suppose that <m>f</m> is a solution
-          to the differential equation
-          <md>
-            <mrow>y'=x^2+y^2.</mrow>
-          </md>
-          Four students make claims about the
-          behavior of <m>f</m>.
-        </p>
-
-        <sbsgroup widths="48% 48%"
-                  margins="0%"
-                  valign="top">
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Student A</em></p>
-              <p>
-                Every solution must be increasing
-                because its derivative is always
-                nonnegative.
-              </p>
-            </stack>
-
-            <stack>
-              <p><em>Student B</em></p>
-              <p>
-                A solution could be constant
-                because its derivative can
-                equal zero.
-              </p>
-            </stack>
-
-          </sidebyside>
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Student C</em></p>
-              <p>
-                A solution could have a horizontal
-                tangent line without having a
-                local extremum.
-              </p>
-            </stack>
-
-            <stack>
-              <p><em>Student D</em></p>
-              <p>
-                We cannot determine whether a
-                solution is increasing until
-                we know its formula.
-              </p>
-            </stack>
-
-          </sidebyside>
-
-        </sbsgroup>
-      </introduction>
-
-      <task workspace="0.5in">
-        <title>Discuss</title>
-
-        <statement>
-          <p>
-            Individually consider each student's
-            claim before discussing it with your
-            group.
-          </p>
-
-          <p>
-            Which claims generate agreement?
-            Which generate disagreement?
-            Identify the mathematical ideas
-            underlying your disagreements.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.25in">
-        <title>Investigate</title>
-
-        <statement>
-          <p>
-            Use the differential equation to
-            investigate the four claims.
-            Without determining a formula
-            for <m>f</m>, consider the
-            following questions.
-          </p>
-
-          <ul>
-            <li>
-              <p>
-                What possible values can
-                <m>f'(x)</m> take?
-              </p>
-            </li>
-            <li>
-              <p>
-                Under what conditions can
-                <m>f'(x)=0</m>?
-              </p>
-            </li>
-            <li>
-              <p>
-                Can those conditions hold
-                throughout an open interval?
-              </p>
-            </li>
-            <li>
-              <p>
-                What does the sign of
-                <m>f'(x)</m> tell you about
-                the behavior of <m>f</m>?
-              </p>
-            </li>
-          </ul>
-        </statement>
-      </task>
-
-      <task workspace="1.5in">
-        <title>Reach a Consensus</title>
-
-        <statement>
-          <p>
-            Develop a collective mathematical
-            response to each student's claim.
-            If a claim is incorrect or imprecise,
-            revise it to make it mathematically
-            accurate.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Generalize</title>
-
-        <statement>
-          <p>
-            What information can a differential
-            equation provide about a solution
-            even when the formula for that
-            solution is unknown?
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 3 -->
-
-  <page>
-
-    <exercise xml:id="FO1-investigation-3">
-
-      <title>When Does a Proposed Function Become a Solution?</title>
-
-      <introduction>
-        <p>
-          Each of the following investigations
-          consists of a differential equation
-          and a proposed function involving
-          a real parameter <m>k</m>.
+            Throughout these investigations, your group will examine
+            what it means for a function to satisfy a differential
+            equation and how the mathematical structure of a
+            differential equation can be described.
         </p>
 
         <p>
-          Determine all values of <m>k</m>
-          for which the proposed function is
-          a solution on the indicated domain.
-        </p>
-
-        <sbsgroup widths="48% 48%"
-                  margins="0%"
-                  valign="top">
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Investigation A</em></p>
-              <p>
-                <md>
-                  <mrow>y'+5y=0</mrow>
-                  <mrow>y=e^{kx}</mrow>
-                </md>
-              </p>
-              <p>Domain: <m>\mathbb{R}</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Investigation B</em></p>
-              <p>
-                <md>
-                  <mrow>y'=y^2</mrow>
-                  <mrow>y=\frac{k}{x}</mrow>
-                </md>
-              </p>
-              <p>Domain: <m>(0,\infty)</m></p>
-            </stack>
-
-          </sidebyside>
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Investigation C</em></p>
-              <p>
-                <md>
-                  <mrow>y''+9y=0</mrow>
-                  <mrow>y=\cos(kx)</mrow>
-                </md>
-              </p>
-              <p>Domain: <m>\mathbb{R}</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Investigation D</em></p>
-              <p>
-                <md>
-                  <mrow>y'=2x</mrow>
-                  <mrow>y=x^2+k</mrow>
-                </md>
-              </p>
-              <p>Domain: <m>\mathbb{R}</m></p>
-            </stack>
-
-          </sidebyside>
-
-        </sbsgroup>
-      </introduction>
-
-      <task workspace="1.25in">
-        <title>Investigate</title>
-
-        <statement>
-          <p>
-            Distribute the investigations among
-            your group members. Each member
-            should determine the permissible
-            values of <m>k</m> for their assigned
-            investigation.
-          </p>
-
-          <p>
-            Be prepared to explain not only
-            why your values work, but also
-            why no other values work.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Compare</title>
-
-        <statement>
-          <p>
-            Share your results with one another.
-            Identify similarities and differences
-            in the mathematical reasoning used
-            in the four investigations.
-          </p>
-
-          <p>
-            Why do some investigations produce
-            one permissible value of <m>k</m>,
-            others several values, and others
-            infinitely many values?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Construct</title>
-
-        <statement>
-          <p>
-            As a group, construct another
-            investigation for which no real
-            value of <m>k</m> makes the proposed
-            function a solution.
-          </p>
-
-          <p>
-            Justify your construction.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Generalize</title>
-
-        <statement>
-          <p>
-            Develop a general strategy for
-            determining the values of a parameter
-            for which a proposed function
-            satisfies a differential equation.
-          </p>
-
-          <p>
-            How does your strategy ensure that
-            you have found every permissible
-            value of the parameter?
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 4 -->
-
-  <page>
-
-    <exercise xml:id="FO1-investigation-4">
-
-      <title>Are These the Same Family?</title>
-
-      <introduction>
-        <p>
-          Three students propose families of
-          solutions to the differential equation
-          <md>
-            <mrow>y'=3y.</mrow>
-          </md>
-        </p>
-
-        <sidebyside widths="30% 30% 30%"
-                    margins="0%"
-                    valign="top">
-
-          <stack>
-            <p><em>Student A</em></p>
-            <p><m>y=Ce^{3x}</m></p>
-          </stack>
-
-          <stack>
-            <p><em>Student B</em></p>
-            <p><m>y=C^2e^{3x}</m></p>
-          </stack>
-
-          <stack>
-            <p><em>Student C</em></p>
-            <p><m>y=e^{3x+C}</m></p>
-          </stack>
-
-        </sidebyside>
-
-        <p>
-          In each proposed family, <m>C</m>
-          is an arbitrary real constant.
-        </p>
-      </introduction>
-
-      <task workspace="0.5in">
-        <title>Predict</title>
-
-        <statement>
-          <p>
-            Discuss whether you believe the
-            three students have proposed the
-            same family of functions.
-          </p>
-
-          <p>
-            What would it mean for two
-            differently written families
-            to be the same?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Verify</title>
-
-        <statement>
-          <p>
-            Determine whether every member
-            of each proposed family satisfies
-            the differential equation.
-          </p>
-
-          <p>
-            Share and compare your mathematical
-            arguments.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.5in">
-        <title>Represent</title>
-
-        <statement>
-          <p>
-            Sketch several members of each
-            proposed family. Select values of
-            <m>C</m> that help illustrate both
-            similarities and differences among
-            the families.
-          </p>
-
-          <p>
-            Use your sketches to construct a
-            diagram illustrating the relationships
-            among the three collections of
-            functions.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Defend</title>
-
-        <statement>
-          <p>
-            Another student argues that the
-            three families must be equivalent
-            because each contains an arbitrary
-            constant.
-          </p>
-
-          <p>
-            Develop a mathematical response
-            to this argument. Use specific
-            functions as evidence.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Create</title>
-
-        <statement>
-          <p>
-            Construct a fourth family of solutions
-            that describes a different collection
-            of functions from each of the three
-            proposed families.
-          </p>
-
-          <p>
-            Explain how your family differs
-            from the other three.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.5in">
-        <title>Generalize</title>
-
-        <statement>
-          <p>
-            What is the difference between
-            a family of solutions and the
-            collection of all solutions to
-            a differential equation?
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 5 -->
-
-  <page>
-
-    <exercise xml:id="FO1-investigation-5">
-
-      <title>Have We Changed the Solutions?</title>
-
-      <introduction>
-        <p>
-          Consider the following three differential
-          equations.
-        </p>
-
-        <sidebyside widths="30% 30% 30%"
-                    margins="0%"
-                    valign="top">
-
-          <stack>
-            <p><em>Equation A</em></p>
-            <p><m>y'=2xy</m></p>
-          </stack>
-
-          <stack>
-            <p><em>Equation B</em></p>
-            <p><m>\dfrac{y'}{y}=2x</m></p>
-          </stack>
-
-          <stack>
-            <p><em>Equation C</em></p>
-            <p><m>y(y'-2xy)=0</m></p>
-          </stack>
-
-        </sidebyside>
-
-        <p>
-          Three students disagree about the
-          relationships among the equations.
+            Although some computations may be distributed among
+            group members, everyone should contribute to the
+            discussion and be prepared to explain the reasoning
+            behind the group's conclusions.
         </p>
 
         <p>
-          <em>Student A:</em>
-          All three equations have exactly
-          the same solutions because they
-          are algebraically equivalent.
+            You do not need to agree initially, but you should
+            work toward a shared mathematical understanding.
         </p>
-
-        <p>
-          <em>Student B:</em>
-          Dividing by the dependent variable
-          may eliminate solutions.
-        </p>
-
-        <p>
-          <em>Student C:</em>
-          Multiplying by the dependent variable
-          must introduce additional solutions.
-        </p>
-      </introduction>
-
-      <task workspace="0.5in">
-        <title>Discuss</title>
-
-        <statement>
-          <p>
-            Which arguments initially appear
-            convincing? Identify any disagreements
-            within your group and explain the
-            reasoning behind them.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Test</title>
-
-        <statement>
-          <p>
-            Investigate whether each function
-            below is a solution to each differential
-            equation on <m>\mathbb{R}</m>.
-          </p>
-
-          <p>
-            Complete the table using your
-            collective results.
-          </p>
-
-          <tabular>
-            <row header="yes" bottom="minor">
-              <cell>Function</cell>
-              <cell>Equation A</cell>
-              <cell>Equation B</cell>
-              <cell>Equation C</cell>
-            </row>
-
-            <row>
-              <cell><m>y=0</m></cell>
-              <cell></cell>
-              <cell></cell>
-              <cell></cell>
-            </row>
-
-            <row>
-              <cell><m>y=e^{x^2}</m></cell>
-              <cell></cell>
-              <cell></cell>
-              <cell></cell>
-            </row>
-
-            <row>
-              <cell><m>y=-2e^{x^2}</m></cell>
-              <cell></cell>
-              <cell></cell>
-              <cell></cell>
-            </row>
-
-            <row>
-              <cell><m>y=x</m></cell>
-              <cell></cell>
-              <cell></cell>
-              <cell></cell>
-            </row>
-          </tabular>
-
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Resolve</title>
-
-        <statement>
-          <p>
-            Reconsider the three students'
-            claims using the mathematical
-            evidence you have collected.
-          </p>
-
-          <p>
-            Which claims have you established?
-            Which claims have you disproved?
-            Which claims remain unresolved?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Extend</title>
-
-        <statement>
-          <p>
-            Can you establish that every
-            solution to Equation B is also
-            a solution to Equation A without
-            knowing a formula for the solution?
-          </p>
-
-          <p>
-            Can you make a similar argument
-            relating Equations A and C?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Generalize</title>
-
-        <statement>
-          <p>
-            Develop a recommendation for
-            manipulating differential equations
-            without inadvertently eliminating
-            or introducing solutions.
-          </p>
-
-          <p>
-            What role do restrictions on
-            the dependent variable play
-            in your recommendation?
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 6 -->
-
-  <page>
-
-    <exercise xml:id="FO1-investigation-6">
-
-      <title>Reverse-Engineering Differential Equations</title>
-
-      <introduction>
-        <p>
-          In the preceding investigations,
-          you were given differential equations
-          and asked to reason about their solutions.
-          We now reverse this process.
-        </p>
-
-        <p>
-          Your instructor will assign your
-          group one of the following functions
-          or families of functions.
-        </p>
-
-        <sbsgroup widths="30% 30% 30%"
-                  margins="0%"
-                  valign="top">
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Family A</em></p>
-              <p><m>y=x^3-2x</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Family B</em></p>
-              <p><m>y=Ce^{4x}</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Family C</em></p>
-              <p><m>y=C+x^2</m></p>
-            </stack>
-
-          </sidebyside>
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Family D</em></p>
-              <p>
-                <m>y=C_1\cos x+C_2\sin x</m>
-              </p>
-            </stack>
-
-            <stack>
-              <p><em>Family E</em></p>
-              <p><m>y=Ce^{-x}+2</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Family F</em></p>
-              <p><m>y=\dfrac{1}{x+C}</m></p>
-            </stack>
-
-          </sidebyside>
-
-        </sbsgroup>
-
-        <p>
-          All parameters are arbitrary real
-          constants. Consider each function
-          on intervals where it is defined.
-        </p>
-      </introduction>
-
-      <task workspace="1.25in">
-        <title>Construct</title>
-
-        <statement>
-          <p>
-            Construct two distinct differential
-            equations for which your assigned
-            function, or every member of your
-            assigned family, is a solution.
-          </p>
-
-          <p>
-            Your differential equations should
-            not simply be algebraic rearrangements
-            of one another. They should describe
-            genuinely different conditions on
-            their solutions.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Classify</title>
-
-        <statement>
-          <p>
-            Identify the order of each constructed
-            differential equation and determine
-            whether it is linear or nonlinear.
-          </p>
-
-          <p>
-            Develop a mathematical justification
-            for each classification.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Exchange and Review</title>
-
-        <statement>
-          <p>
-            Exchange your constructions and
-            assigned function or family with
-            another group.
-          </p>
-
-          <p>
-            Review the other group's work
-            by investigating the following.
-          </p>
-
-          <ul>
-            <li>
-              <p>
-                Does the assigned function
-                or every member of the assigned
-                family satisfy both equations?
-              </p>
-            </li>
-            <li>
-              <p>
-                Are the equations genuinely
-                different?
-              </p>
-            </li>
-            <li>
-              <p>
-                Are the classifications of
-                order and linearity correct?
-              </p>
-            </li>
-          </ul>
-
-          <p>
-            Provide mathematical feedback
-            to the other group.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Revise</title>
-
-        <statement>
-          <p>
-            Consider the feedback provided
-            by the reviewing group. Revise
-            your constructions or justifications
-            as necessary.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Reflect</title>
-
-        <statement>
-          <p>
-            What does the existence of distinct
-            differential equations sharing a
-            solution tell you about the relationship
-            between a differential equation and
-            its solutions?
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- COLLECTIVE SYNTHESIS -->
-
-  <page>
-
-    <exercise xml:id="FO1-synthesis">
-
-      <title>Developing a Collective Understanding</title>
-
-      <introduction>
-        <p>
-          Draw upon your group's work throughout
-          the preceding investigations to develop
-          responses to the following questions.
-          Your responses should communicate
-          mathematical ideas rather than simply
-          describe computational procedures.
-        </p>
-      </introduction>
-
-      <task workspace="1in">
-        <statement>
-          <p>
-            What does it mean for a function
-            to be a solution to a differential
-            equation on an interval?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <statement>
-          <p>
-            What does it mean for a family
-            of functions to be a family of
-            solutions to a differential equation?
-            How does this differ from describing
-            every solution to the equation?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <statement>
-          <p>
-            What information can a differential
-            equation provide about its solutions
-            without providing explicit formulas
-            for those solutions?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <statement>
-          <p>
-            What mathematical considerations
-            beyond differentiation and substitution
-            are involved in determining whether
-            a function is a solution?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.25in">
-        <statement>
-          <p>
-            Suppose another student will begin
-            studying differential equations
-            tomorrow.
-          </p>
-
-          <p>
-            Develop a mathematical explanation
-            of what it means to be a solution
-            to a differential equation that
-            you could share with that student.
-            Include an example that illustrates
-            an important distinction or subtlety
-            uncovered during your investigations.
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
+    </introduction>
+
+
+    <!-- CORE INVESTIGATION 1 -->
+
+    <page>
+
+        <exercise xml:id="FO1-investigation-1">
+
+            <title>What Makes a Function a Solution?</title>
+
+            <introduction>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        <mrow>y'=2xy.</mrow>
+                    </md>
+                    Your group will investigate the following
+                    six functions on <m>\mathbb{R}</m>.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Function</cell>
+                        <cell>Formula</cell>
+                        <cell>Function</cell>
+                        <cell>Formula</cell>
+                    </row>
+                    <row>
+                        <cell>A</cell>
+                        <cell><m>y=e^{x^2}</m></cell>
+                        <cell>D</cell>
+                        <cell><m>y=e^{x^2}+3</m></cell>
+                    </row>
+                    <row>
+                        <cell>B</cell>
+                        <cell><m>y=e^{2x}</m></cell>
+                        <cell>E</cell>
+                        <cell><m>y=-e^{x^2}</m></cell>
+                    </row>
+                    <row>
+                        <cell>C</cell>
+                        <cell><m>y=3e^{x^2}</m></cell>
+                        <cell>F</cell>
+                        <cell><m>y=0</m></cell>
+                    </row>
+                </tabular>
+            </introduction>
+
+            <task workspace="0.4in">
+                <title>Predict</title>
+
+                <statement>
+                    <p>
+                        Before performing any computations,
+                        discuss which functions you suspect
+                        are solutions. What features of the
+                        functions inform your predictions?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Distribute the six functions among
+                        your group members. Determine whether
+                        each function satisfies the differential
+                        equation and explain your reasoning
+                        to one another.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Function</cell>
+                            <cell><m>y'</m></cell>
+                            <cell><m>2xy</m></cell>
+                            <cell>Solution?</cell>
+                        </row>
+                        <row>
+                            <cell>A</cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell>B</cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell>C</cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell>D</cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell>E</cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell>F</cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Conjecture</title>
+
+                <statement>
+                    <p>
+                        What relationships do you observe among
+                        the functions that are solutions?
+                        Use your observations to propose a
+                        family of solutions containing all of
+                        the functions you identified.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Justify</title>
+
+                <statement>
+                    <p>
+                        Develop a mathematical argument
+                        demonstrating that every member of
+                        your proposed family satisfies the
+                        differential equation.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Evaluate</title>
+
+                <statement>
+                    <p>
+                        Another group claims that your argument
+                        establishes that every possible solution
+                        belongs to your proposed family.
+                    </p>
+
+                    <p>
+                        Does your argument establish this claim?
+                        Explain the difference between verifying
+                        a family of solutions and establishing
+                        that the family contains every solution.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- CORE INVESTIGATION 2 -->
+
+    <page>
+
+        <exercise xml:id="FO1-investigation-intervals">
+
+            <title>Where Is a Function a Solution?</title>
+
+            <introduction>
+                <p>
+                    Consider the differential equation
+                    <md>
+                        <mrow>y'=y^2</mrow>
+                    </md>
+                    and the proposed solution
+                    <md>
+                        <mrow>y=-\dfrac{1}{x}.</mrow>
+                    </md>
+                </p>
+
+                <figure>
+                    <image width="65%">
+                        <xi:include href="img/fo1-solution-intervals.xml"/>
+                    </image>
+                </figure>
+            </introduction>
+
+            <task workspace="0.5in">
+                <title>Verify</title>
+
+                <statement>
+                    <p>
+                        Differentiate the proposed function and
+                        substitute it into the differential equation.
+                        For which values of <m>x</m> does the
+                        resulting equality hold?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Determine whether the proposed function
+                        is a solution on each of the following
+                        intervals. Provide mathematical evidence
+                        for your conclusions.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Interval</cell>
+                            <cell>Solution?</cell>
+                            <cell>Justification</cell>
+                        </row>
+                        <row>
+                            <cell><m>(-3,-1)</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell><m>(0,4)</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell><m>(-2,2)</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell><m>(-\infty,0)</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell><m>(0,\infty)</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell><m>\mathbb{R}</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.6in">
+                <title>Connect</title>
+
+                <statement>
+                    <p>
+                        Consider the following two initial
+                        conditions.
+                    </p>
+
+                    <p>
+                        <ul>
+                            <li>
+                                <p><m>y(-1)=1</m></p>
+                            </li>
+                            <li>
+                                <p><m>y(2)=-\dfrac12</m></p>
+                            </li>
+                        </ul>
+                    </p>
+
+                    <p>
+                        For each initial condition, identify
+                        the largest interval containing the
+                        initial input on which the proposed
+                        function satisfies the differential
+                        equation.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        A student argues that a function is
+                        a solution whenever substitution
+                        produces a true algebraic equality.
+                    </p>
+
+                    <p>
+                        What additional information must
+                        be considered? Revise the student's
+                        claim to account for your observations.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- CORE INVESTIGATION 3 -->
+
+    <page>
+
+        <exercise xml:id="FO1-investigation-3">
+
+            <title>When Does a Proposed Function Become a Solution?</title>
+
+            <introduction>
+                <p>
+                    Each of the following proposed functions
+                    involves a real parameter <m>k</m>.
+                    Determine all values of <m>k</m> for which
+                    the function satisfies the corresponding
+                    differential equation on the indicated
+                    interval.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell></cell>
+                        <cell>Differential Equation</cell>
+                        <cell>Proposed Function</cell>
+                        <cell>Interval</cell>
+                    </row>
+                    <row>
+                        <cell>A</cell>
+                        <cell><m>y'+5y=0</m></cell>
+                        <cell><m>y=e^{kx}</m></cell>
+                        <cell><m>\mathbb{R}</m></cell>
+                    </row>
+                    <row>
+                        <cell>B</cell>
+                        <cell><m>y'=y^2</m></cell>
+                        <cell><m>y=\dfrac{k}{x}</m></cell>
+                        <cell><m>(0,\infty)</m></cell>
+                    </row>
+                    <row>
+                        <cell>C</cell>
+                        <cell><m>y''+9y=0</m></cell>
+                        <cell><m>y=\cos(kx)</m></cell>
+                        <cell><m>\mathbb{R}</m></cell>
+                    </row>
+                    <row>
+                        <cell>D</cell>
+                        <cell><m>y'=2x</m></cell>
+                        <cell><m>y=x^2+k</m></cell>
+                        <cell><m>\mathbb{R}</m></cell>
+                    </row>
+                </tabular>
+            </introduction>
+
+            <task workspace="0.4in">
+                <title>Predict</title>
+
+                <statement>
+                    <p>
+                        Must each investigation produce exactly
+                        one permissible value of <m>k</m>?
+                        Discuss the possible outcomes before
+                        beginning your computations.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.75in">
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Distribute the four investigations among
+                        your group members.
+                    </p>
+
+                    <p>
+                        For each investigation, determine the
+                        permissible values of <m>k</m> and
+                        establish why no other values work.
+                        Share your arguments with one another.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Compare</title>
+
+                <statement>
+                    <p>
+                        Compare your results. How many permissible
+                        parameter values arise in each investigation?
+                        How many distinct functions arise from
+                        those parameter values?
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Investigation</cell>
+                            <cell>Permissible Values</cell>
+                            <cell>Number of Distinct Functions</cell>
+                        </row>
+                        <row>
+                            <cell>A</cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell>B</cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell>C</cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell>D</cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Interpret</title>
+
+                <statement>
+                    <p>
+                        Compare the role of <m>k</m> in
+                        Investigations A and D.
+                    </p>
+
+                    <p>
+                        What is the difference between a
+                        parameter whose value is restricted
+                        by the differential equation and
+                        an arbitrary constant that selects
+                        a member of a family of solutions?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Construct</title>
+
+                <statement>
+                    <p>
+                        Construct an example for which no
+                        real value of a parameter makes a
+                        proposed function a solution to
+                        a differential equation.
+                        Justify your construction.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- CORE INVESTIGATION 4 -->
+
+    <page>
+
+        <exercise xml:id="FO1-investigation-4">
+
+            <title>Are These the Same Family?</title>
+
+            <introduction>
+                <p>
+                    Three students propose families of
+                    solutions to the differential equation
+                    <md>
+                        <mrow>y'=3y.</mrow>
+                    </md>
+                    In each family, <m>C</m> is an arbitrary
+                    real constant.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Family A</cell>
+                        <cell>Family B</cell>
+                        <cell>Family C</cell>
+                    </row>
+                    <row>
+                        <cell><m>y=Ce^{3x}</m></cell>
+                        <cell><m>y=C^2e^{3x}</m></cell>
+                        <cell><m>y=e^{3x+C}</m></cell>
+                    </row>
+                </tabular>
+            </introduction>
+
+            <task workspace="0.5in">
+                <title>Predict and Verify</title>
+
+                <statement>
+                    <p>
+                        Do you believe the three students
+                        have proposed the same family of
+                        functions?
+                    </p>
+
+                    <p>
+                        Distribute the families among your
+                        group members and verify that every
+                        member of each family satisfies
+                        the differential equation.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.25in">
+                <title>Represent</title>
+
+                <statement>
+                    <p>
+                        Sketch several members of each family
+                        on the coordinate systems below.
+                        Choose parameter values that help
+                        illustrate similarities and differences
+                        among the families.
+                    </p>
+
+                    <figure>
+                        <image width="100%">
+                            <xi:include href="img/fo1-family-sketches.xml"/>
+                        </image>
+                    </figure>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Investigate Initial Conditions</title>
+
+                <statement>
+                    <p>
+                        For each initial condition, determine
+                        all real values of <m>C</m> in each
+                        family that produce a function
+                        satisfying that initial condition.
+                    </p>
+
+                    <p>
+                        If no such value exists, indicate
+                        that in the table.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Initial Condition</cell>
+                            <cell>Family A</cell>
+                            <cell>Family B</cell>
+                            <cell>Family C</cell>
+                        </row>
+                        <row>
+                            <cell><m>y(0)=4</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell><m>y(0)=1</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell><m>y(0)=0</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell><m>y(0)=-2</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Compare</title>
+
+                <statement>
+                    <p>
+                        Family B can have two different
+                        parameter values satisfying the
+                        same initial condition.
+                    </p>
+
+                    <p>
+                        Do these parameter values produce
+                        two distinct solutions to the
+                        initial value problem?
+                        Explain your reasoning.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Defend</title>
+
+                <statement>
+                    <p>
+                        A student argues that the three
+                        families must be equivalent because
+                        each contains an arbitrary constant.
+                    </p>
+
+                    <p>
+                        Develop a mathematical response
+                        using your sketches and initial
+                        condition investigations.
+                        Describe how the three collections
+                        of functions are related.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- CORE INVESTIGATION 5 -->
+
+    <page>
+
+        <exercise xml:id="FO1-investigation-classification">
+
+            <title>What Does the Structure of an Equation Tell Us?</title>
+
+            <introduction>
+                <p>
+                    The following differential equations
+                    describe relationships between an
+                    unknown function <m>y</m> and its
+                    derivatives with respect to <m>x</m>.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Label</cell>
+                        <cell>Differential Equation</cell>
+                        <cell>Label</cell>
+                        <cell>Differential Equation</cell>
+                    </row>
+                    <row>
+                        <cell>A</cell>
+                        <cell><m>y'=2x</m></cell>
+                        <cell>F</cell>
+                        <cell><m>y''+(y')^2=0</m></cell>
+                    </row>
+                    <row>
+                        <cell>B</cell>
+                        <cell><m>y'=2xy</m></cell>
+                        <cell>G</cell>
+                        <cell><m>y'''+2y'=x^2</m></cell>
+                    </row>
+                    <row>
+                        <cell>C</cell>
+                        <cell><m>y'=x^2+y^2</m></cell>
+                        <cell>H</cell>
+                        <cell><m>y''+(\sin x)y=0</m></cell>
+                    </row>
+                    <row>
+                        <cell>D</cell>
+                        <cell><m>y''+9y=0</m></cell>
+                        <cell>I</cell>
+                        <cell><m>y''+\sin y=0</m></cell>
+                    </row>
+                    <row>
+                        <cell>E</cell>
+                        <cell><m>xy''+x^2y'=4</m></cell>
+                        <cell>J</cell>
+                        <cell><m>yy''+y'=0</m></cell>
+                    </row>
+                </tabular>
+            </introduction>
+
+            <task workspace="0.5in">
+                <title>Sort by Order</title>
+
+                <statement>
+                    <p>
+                        Organize the equations into collections
+                        according to their order.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>First Order</cell>
+                            <cell>Second Order</cell>
+                            <cell>Third Order</cell>
+                        </row>
+                        <row>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                    </tabular>
+
+                    <p>
+                        What mathematical feature determines
+                        the order of a differential equation?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Sort by Linearity</title>
+
+                <statement>
+                    <p>
+                        Reorganize the same equations according
+                        to whether they are linear or nonlinear.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Linear</cell>
+                            <cell>Nonlinear</cell>
+                        </row>
+                        <row>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                    </tabular>
+
+                    <p>
+                        Identify any equations for which your
+                        group initially disagreed.
+                        Resolve those disagreements by
+                        referring to the mathematical
+                        structure of the equations.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Evaluate Competing Claims</title>
+
+                <statement>
+                    <p>
+                        Consider the following claims.
+                    </p>
+
+                    <p>
+                        <ul>
+                            <li>
+                                <p>
+                                    Student A: Any differential
+                                    equation containing a squared
+                                    quantity is nonlinear.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Student B: Any differential
+                                    equation containing a
+                                    trigonometric function is
+                                    nonlinear.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Student C: A differential
+                                    equation is linear whenever
+                                    the dependent variable and
+                                    its derivatives appear only
+                                    to the first power.
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+
+                    <p>
+                        Use specific equations from the table
+                        to evaluate each claim. Revise the
+                        claims as necessary.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Construct and Exchange</title>
+
+                <statement>
+                    <p>
+                        Construct one example of each of the
+                        following types of differential equations.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Type</cell>
+                            <cell>Your Example</cell>
+                        </row>
+                        <row>
+                            <cell>First-order linear</cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell>First-order nonlinear</cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell>Second-order linear</cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell>Second-order nonlinear</cell>
+                            <cell></cell>
+                        </row>
+                    </tabular>
+
+                    <p>
+                        Exchange your equations with another
+                        group without identifying their
+                        classifications. Classify the other
+                        group's equations and discuss any
+                        disagreements.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Develop a concise description of how
+                        to determine whether a differential
+                        equation is linear.
+                    </p>
+
+                    <p>
+                        Your description should distinguish
+                        between the roles of the independent
+                        variable, the dependent variable,
+                        and the derivatives of the dependent
+                        variable.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- CORE SYNTHESIS -->
+
+    <page>
+
+        <exercise xml:id="FO1-collective-synthesis">
+
+            <title>Collective Synthesis</title>
+
+            <introduction>
+                <p>
+                    Throughout these investigations, your
+                    group has examined relationships between
+                    differential equations, individual
+                    solutions, families of solutions,
+                    initial conditions, and the structure
+                    of differential equations.
+                </p>
+            </introduction>
+
+            <task workspace="0.75in">
+                <title>Connect the Ideas</title>
+
+                <statement>
+                    <p>
+                        Consider the following diagram.
+                    </p>
+
+                    <figure>
+                        <image width="85%">
+                            <xi:include href="img/fo1-conceptual-synthesis.xml"/>
+                        </image>
+                    </figure>
+
+                    <p>
+                        Describe the mathematical relationship
+                        represented by each arrow in the diagram.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Develop a Shared Understanding</title>
+
+                <statement>
+                    <p>
+                        Develop a collective response to the
+                        following question.
+                    </p>
+
+                    <p>
+                        <em>
+                            What does it mean for a function
+                            or family of functions to be a
+                            solution to a differential equation?
+                        </em>
+                    </p>
+
+                    <p>
+                        Your response should account for
+                        the role of derivatives, intervals,
+                        arbitrary constants, and initial
+                        conditions.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Looking Forward</title>
+
+                <statement>
+                    <p>
+                        Suppose you are given a differential
+                        equation but are not given a proposed
+                        solution.
+                    </p>
+
+                    <p>
+                        How is the task of determining a
+                        solution different from the task
+                        of verifying a proposed solution?
+                    </p>
+
+                    <p>
+                        What mathematical questions would
+                        you need to investigate in order
+                        to determine a solution?
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- EXTENSION INVESTIGATION 1 -->
+
+    <page>
+
+        <exercise xml:id="FO1-investigation-2">
+
+            <title>Extension: What Can We Know About an Unknown Solution?</title>
+
+            <introduction>
+                <p>
+                    Suppose that <m>f</m> is a solution
+                    to the differential equation
+                    <md>
+                        <mrow>y'=x^2+y^2.</mrow>
+                    </md>
+                    Four students make claims about the
+                    behavior of <m>f</m>.
+                </p>
+
+                <p>
+                    <em>Student A:</em>
+                    Every solution must be increasing
+                    because its derivative is always
+                    nonnegative.
+                </p>
+
+                <p>
+                    <em>Student B:</em>
+                    A solution could be constant because
+                    its derivative can equal zero.
+                </p>
+
+                <p>
+                    <em>Student C:</em>
+                    A solution could have a horizontal
+                    tangent line without having a local
+                    extremum.
+                </p>
+
+                <p>
+                    <em>Student D:</em>
+                    We cannot determine whether a solution
+                    is increasing until we know its formula.
+                </p>
+            </introduction>
+
+            <task workspace="0.5in">
+                <title>Discuss</title>
+
+                <statement>
+                    <p>
+                        Individually consider each student's
+                        claim before discussing it with your
+                        group.
+                    </p>
+
+                    <p>
+                        Which claims generate agreement?
+                        Which generate disagreement?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.25in">
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Without determining a formula for
+                        <m>f</m>, investigate the following
+                        questions.
+                    </p>
+
+                    <p>
+                        <ul>
+                            <li>
+                                <p>
+                                    Can <m>f'(x)</m> be negative?
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Under what conditions can
+                                    <m>f'(x)=0</m>?
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Can those conditions hold
+                                    throughout an open interval?
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Can a strictly increasing
+                                    function have a horizontal
+                                    tangent line?
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.25in">
+                <title>Reach a Consensus</title>
+
+                <statement>
+                    <p>
+                        Develop a collective mathematical
+                        response to each student's claim.
+                    </p>
+
+                    <p>
+                        If a claim is incorrect or imprecise,
+                        revise it to make it mathematically
+                        accurate.
+                    </p>
+
+                    <p>
+                        Distinguish between a derivative
+                        being zero at an individual point
+                        and a derivative being zero
+                        throughout an interval.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        What information can a differential
+                        equation provide about a solution
+                        even when the formula for that
+                        solution is unknown?
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- EXTENSION INVESTIGATION 2 -->
+
+    <page>
+
+        <exercise xml:id="FO1-investigation-5">
+
+            <title>Extension: Have We Changed the Solutions?</title>
+
+            <introduction>
+                <p>
+                    Consider the following three
+                    differential equations.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Equation A</cell>
+                        <cell>Equation B</cell>
+                        <cell>Equation C</cell>
+                    </row>
+                    <row>
+                        <cell><m>y'=2xy</m></cell>
+                        <cell><m>\dfrac{y'}{y}=2x</m></cell>
+                        <cell><m>y(y'-2xy)=0</m></cell>
+                    </row>
+                </tabular>
+
+                <p>
+                    Three students disagree about the
+                    relationships among the equations.
+                </p>
+
+                <p>
+                    <em>Student A:</em>
+                    All three equations have exactly
+                    the same solutions because they
+                    are algebraically equivalent.
+                </p>
+
+                <p>
+                    <em>Student B:</em>
+                    Dividing by the dependent variable
+                    may eliminate solutions.
+                </p>
+
+                <p>
+                    <em>Student C:</em>
+                    Multiplying by the dependent variable
+                    must introduce additional solutions.
+                </p>
+            </introduction>
+
+            <task workspace="0.4in">
+                <title>Discuss</title>
+
+                <statement>
+                    <p>
+                        Which arguments initially appear
+                        convincing?
+                        Identify any disagreements within
+                        your group.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Test</title>
+
+                <statement>
+                    <p>
+                        Determine whether each function
+                        below is a solution to each
+                        differential equation on
+                        <m>\mathbb{R}</m>.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Function</cell>
+                            <cell>Equation A</cell>
+                            <cell>Equation B</cell>
+                            <cell>Equation C</cell>
+                        </row>
+                        <row>
+                            <cell><m>y=0</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell><m>y=e^{x^2}</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell><m>y=-2e^{x^2}</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                        <row>
+                            <cell><m>y=x</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Resolve</title>
+
+                <statement>
+                    <p>
+                        Reconsider the three students'
+                        claims using your mathematical
+                        evidence.
+                    </p>
+
+                    <p>
+                        Which claims have you established?
+                        Which claims have you disproved?
+                        Which claims remain unresolved?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.25in">
+                <title>Extend</title>
+
+                <statement>
+                    <p>
+                        Determine whether every solution
+                        to Equation A must also be a
+                        solution to Equation C.
+                    </p>
+
+                    <p>
+                        Now consider the reverse relationship.
+                        Suppose that a differentiable function
+                        satisfies Equation C on an open
+                        interval.
+                    </p>
+
+                    <p>
+                        Investigate the following two cases.
+                    </p>
+
+                    <p>
+                        <ul>
+                            <li>
+                                <p>
+                                    At a point where
+                                    <m>y\neq 0</m>, what
+                                    must be true about
+                                    <m>y'-2xy</m>?
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    At a point where
+                                    <m>y=0</m>, what can
+                                    you establish about
+                                    <m>y'</m> using
+                                    differentiability and
+                                    the behavior of the
+                                    function near that point?
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+
+                    <p>
+                        Use your reasoning to investigate
+                        whether Equation C actually has
+                        any solutions that are not
+                        solutions to Equation A.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        What precautions should we take
+                        when multiplying or dividing a
+                        differential equation by an
+                        expression involving its
+                        dependent variable?
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- EXTENSION INVESTIGATION 3 -->
+
+    <page>
+
+        <exercise xml:id="FO1-investigation-6">
+
+            <title>Extension: Reverse-Engineering Differential Equations</title>
+
+            <introduction>
+                <p>
+                    Until now, we have generally been
+                    given a differential equation and
+                    asked to investigate whether a
+                    function satisfies it.
+                </p>
+
+                <p>
+                    We will now reverse this process.
+                    Given a function or family of
+                    functions, we will construct
+                    differential equations that the
+                    function or family satisfies.
+                </p>
+            </introduction>
+
+            <task workspace="0.75in">
+                <title>Construct</title>
+
+                <statement>
+                    <p>
+                        Consider the family of functions
+                        <md>
+                            <mrow>y=Ce^{4x},</mrow>
+                        </md>
+                        where <m>C</m> is an arbitrary
+                        real constant.
+                    </p>
+
+                    <p>
+                        Construct a first-order linear
+                        differential equation that every
+                        member of this family satisfies.
+                        Verify your construction.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <title>Change the Structure</title>
+
+                <statement>
+                    <p>
+                        Construct two additional differential
+                        equations that every member of the
+                        same family satisfies.
+                    </p>
+
+                    <p>
+                        <ul>
+                            <li>
+                                <p>
+                                    A second-order linear
+                                    differential equation.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    A first-order nonlinear
+                                    differential equation.
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+
+                    <p>
+                        Verify both constructions.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <title>Compare</title>
+
+                <statement>
+                    <p>
+                        Must the three differential equations
+                        you constructed have exactly the
+                        same collection of solutions?
+                    </p>
+
+                    <p>
+                        Investigate the function
+                        <m>y=e^{-4x}</m>.
+                        Determine whether it satisfies
+                        each of your three differential
+                        equations.
+                    </p>
+
+                    <p>
+                        If your equations do not distinguish
+                        between <m>e^{4x}</m> and
+                        <m>e^{-4x}</m>, modify one of
+                        your equations so that it does.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <title>Challenge Another Group</title>
+
+                <statement>
+                    <p>
+                        Construct a new family of functions
+                        involving an arbitrary constant.
+                        Exchange your family with another
+                        group.
+                    </p>
+
+                    <p>
+                        For the family you receive,
+                        construct a differential equation
+                        that every member satisfies.
+                    </p>
+
+                    <p>
+                        Return your equation to the original
+                        group so that they can verify your
+                        construction and classify your
+                        differential equation.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Can the same function satisfy
+                        differential equations of different
+                        orders?
+                    </p>
+
+                    <p>
+                        Can the same function satisfy
+                        both linear and nonlinear
+                        differential equations?
+                    </p>
+
+                    <p>
+                        What do your constructions suggest
+                        about the relationship between a
+                        differential equation and its
+                        collection of solutions?
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+
+    </page>
 
 </worksheet>

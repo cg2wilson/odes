@@ -1,0 +1,44 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo2-implicit-branches">
+
+    <diagram dimensions="(450,300)" margins="15">
+
+        <definition>f(x)=sqrt(x^2+1)</definition>
+        <definition>g(x)=-sqrt(x^2+1)</definition>
+
+        <coordinates bbox="(-3.5,-4,3.5,4)">
+
+            <grid/>
+
+            <axes xlabel="x" ylabel="y"/>
+
+            <graph at="upper-branch"
+                   function="f"
+                   stroke="black"
+                   thickness="3"/>
+
+            <graph at="lower-branch"
+                   function="g"
+                   stroke="black"
+                   thickness="3"/>
+
+            <label anchor="(2,0.75)"
+                   color="black">
+                <m>y^2=x^2+1</m>
+            </label>
+
+        </coordinates>
+
+        <annotations text="The graph of the implicit relationship y squared equals x squared plus one.">
+
+            <annotation ref="upper-branch"
+                        text="The upper branch lies entirely above the horizontal axis and passes through the point zero comma one."/>
+
+            <annotation ref="lower-branch"
+                        text="The lower branch lies entirely below the horizontal axis and passes through the point zero comma negative one."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

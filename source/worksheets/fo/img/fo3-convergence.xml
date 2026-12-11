@@ -1,0 +1,86 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo3-convergence">
+
+    <diagram dimensions="(750,260)" margins="10">
+
+        <definition>f(t)=exp(t)</definition>
+        <definition>g(t)=1</definition>
+        <definition>h(t)=exp(-t)</definition>
+
+        <coordinates bbox="(0,0,4,4)"
+                     destination="(25,25,225,210)">
+
+            <grid spacings="(1,1)"/>
+
+            <axes xlabel="t" ylabel=""/>
+
+            <graph at="growing-integrand"
+                   function="f"
+                   domain="(0,log(4))"
+                   stroke="black"
+                   thickness="3"/>
+
+        </coordinates>
+
+        <label anchor="(125,240)"
+               color="black">
+            <m>s=1</m>
+        </label>
+
+
+        <coordinates bbox="(0,0,4,4)"
+                     destination="(275,25,475,210)">
+
+            <grid spacings="(1,1)"/>
+
+            <axes xlabel="t" ylabel=""/>
+
+            <graph at="constant-integrand"
+                   function="g"
+                   stroke="black"
+                   thickness="3"/>
+
+        </coordinates>
+
+        <label anchor="(375,240)"
+               color="black">
+            <m>s=2</m>
+        </label>
+
+
+        <coordinates bbox="(0,0,4,4)"
+                     destination="(525,25,725,210)">
+
+            <grid spacings="(1,1)"/>
+
+            <axes xlabel="t" ylabel=""/>
+
+            <graph at="decaying-integrand"
+                   function="h"
+                   stroke="black"
+                   thickness="3"/>
+
+        </coordinates>
+
+        <label anchor="(625,240)"
+               color="black">
+            <m>s=3</m>
+        </label>
+
+
+        <annotations text="Three graphs representing the integrand e raised to the power two minus s times t, for three different values of s. All three graphs use identical coordinate windows.">
+
+            <annotation ref="growing-integrand"
+                        text="For s equals one, the integrand begins at one and increases exponentially."/>
+
+            <annotation ref="constant-integrand"
+                        text="For s equals two, the integrand is constant at one."/>
+
+            <annotation ref="decaying-integrand"
+                        text="For s equals three, the integrand begins at one and decreases exponentially toward zero."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

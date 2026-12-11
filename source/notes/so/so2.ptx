@@ -1,121 +1,2556 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <section xml:id="so2" xmlns:xi="http://www.w3.org/2001/XInclude">
-    <title>SO2: Linear Non-Homogeneous Differential Equations</title>
+    <title>SO2: Linear Nonhomogeneous Differential Equations</title>
+
     <objectives>
         <ul>
             <li>
                 <p>
-                    I can solve linear, non-homogeneous differential equations of any order.
+                    I can solve linear, non-homogeneous differential
+                    equations of any order.
                 </p>
             </li>
         </ul>
     </objectives>
-   <subsection xml:id="sec-linear-nonhomo-const-coeff-so">
-    <title>Solving Second Order Linear Nonhomogeneous Constant Coefficient ODEs</title>
 
-        <remark>
-            <p>
-                Solving nonhomogeneous equations is very similar to solving homogeneous equations; we add an extra step to the original solution process.        
-            </p>
-        </remark>
+    <introduction>
+        <p>
+            In our study of homogeneous linear differential equations,
+            we investigated how the structure of a differential equation
+            determines the structure of its solution family. In particular,
+            for constant-coefficient differential equations, the roots
+            of the characteristic equation determine the types of
+            functions appearing in the general solution.
+        </p>
+        <p>
+            However, many differential equations arise from situations
+            in which the behavior of a quantity is influenced by
+            something external to the system. A mechanical system may
+            experience an applied force, an electrical circuit may
+            receive an applied voltage, or a population may experience
+            immigration.
+        </p>
+        <p>
+            Mathematically, these influences can be represented by
+            nonhomogeneous terms in differential equations.
+        </p>
+        <p>
+            Our central question is the following:
+            <em>
+                How does the presence of a forcing term change the
+                structure of the solution family of a linear
+                differential equation?
+            </em>
+        </p>
+    </introduction>
+
+    <subsection xml:id="sec-linear-nonhomo-const-coeff-so">
+        <title>From Homogeneous to Nonhomogeneous Equations</title>
+
+        <p>
+            Consider the differential equations
+            <md>
+                <mrow>y''+3y'+2y \amp=0</mrow>
+                <mrow>y''+3y'+2y \amp=6.</mrow>
+            </md>
+            Both equations involve the same linear combination of a
+            function and its derivatives. However, they impose
+            different conditions on that combination.
+        </p>
+
+        <p>
+            From our previous work, we know that the general solution
+            to the first equation is
+            <me>
+                y=c_1e^{-x}+c_2e^{-2x}.
+            </me>
+            Every member of this solution family approaches zero
+            as <m>x\to\infty</m>.
+        </p>
+
+        <p>
+            Now consider the constant function <m>y=3</m>. Since
+            <m>y'=0</m> and <m>y''=0</m>, we have
+            <me>
+                y''+3y'+2y=0+0+6=6.
+            </me>
+            Thus, <m>y=3</m> is a solution to the second equation.
+        </p>
+
+        <p>
+            What happens if we add this constant function to a
+            solution of the homogeneous equation? Consider
+            <me>
+                y=3+c_1e^{-x}+c_2e^{-2x}.
+            </me>
+            Differentiating gives
+            <md>
+                <mrow>y' \amp=-c_1e^{-x}-2c_2e^{-2x}</mrow>
+                <mrow>y'' \amp=c_1e^{-x}+4c_2e^{-2x}.</mrow>
+            </md>
+            Substituting into the nonhomogeneous equation gives
+            <md>
+                <mrow>
+                    y''+3y'+2y
+                    \amp=(1-3+2)c_1e^{-x}
+                </mrow>
+                <mrow>
+                    \amp\qquad +(4-6+2)c_2e^{-2x}+6
+                </mrow>
+                <mrow>
+                    \amp=6.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            Consequently, every function of the form
+            <me>
+                y=3+c_1e^{-x}+c_2e^{-2x}
+            </me>
+            satisfies the nonhomogeneous equation.
+        </p>
+
+        <p>
+            The homogeneous solutions have not disappeared. Instead,
+            they have been combined with a function that accounts
+            for the nonzero right-hand side of the equation.
+        </p>
 
         <definition xml:id="def-forcing-term">
             <title>Forcing Term</title>
-            <idx><h>forcing tem</h></idx>
+            <idx><h>forcing term</h></idx>
             <statement>
                 <p>
-                    In the differential equation 
-                    <md>
-                        a_ny^{(n)} + a_{n-1}y^{(n-1)} + \cdots + a_1y' + a_0 = g(x)
-                    </md>
-                    <m>g(x)</m> is referred to as the <term>forcing term</term>.
+                    In a linear differential equation of the form
+                    <me>
+                        a_ny^{(n)}+a_{n-1}y^{(n-1)}
+                        +\cdots+a_1y'+a_0y=g(x),
+                    </me>
+                    where <m>a_n\neq 0</m>, the function <m>g(x)</m>
+                    is called the <term>forcing term</term>.
+                </p>
+                <p>
+                    When <m>g(x)</m> is identically zero, the equation
+                    is homogeneous. Otherwise, the equation is
+                    nonhomogeneous.
                 </p>
             </statement>
         </definition>
 
-        <example>
+        <definition xml:id="def-associated-homogeneous-equation">
+            <title>Associated Homogeneous Equation</title>
             <statement>
                 <p>
-                    To solve the differential equation <m>y'' - 4y = x + 1</m>, we begin by solving the associated homogeneous equation. 
-                </p>
-                <p>
-                    Since the associated homogeneous equation is given by <m>y'' - 4y = 0</m>, its characteristic equation is given by <m>r^2 - 4 = 0</m>, which results in the homogeneous solution <m>y_h = c_1e^{2x} + c_2e^{-2x}</m>. For the non-homogeneous solution, the <term>particular solution</term>, we will use the method of undetermined coefficients.
-                </p>
-                <p>
-                    Since our forcing term is given by <m>x</m>, our guess is that the particular solution, <m>y_p</m>, is given by 
-                    <md>
-                        y_p = Ax + B
-                    </md>
-                    It's possible that <m>B = 0</m>, but we need to assume that lower-order terms arise and they must be accounted for in the guess.
-                </p>
-                <p>
-                    Now that we have our guess, <m>y_p = Ax + B</m>, we plug it into the differention equation to determine the values of <m>A</m> and <m>B</m> which satisfy the equation. <m>y_p' = A</m> and <m>y_p'' = 0</m> so that 
-                    <md>
-                        <mrow> y_p'' - 4y_p \amp = x+1</mrow>
-                        <mrow>\Rightarrow 0 - 4(Ax+B) \amp = x+1 </mrow>
-                    </md>
-                    In order to have equality, it <em>must be the case</em> that 
-                    <md>
-                        <mrow> -4Ax \amp = x </mrow>
-                        <mrow> -B \amp = 1</mrow>
-                    </md>
-                    so that <m>-4A = 1 \iff A = -\dfrac{1}{4}</m> and <m>B = -1</m>. This means that our particular solution is given by
-                    <md>
-                        y_p = -\dfrac{1}{4}x - 1
-                    </md>
-                </p>
-                <p>
-                    Now, from the principle of superposition (<xref ref="thm-linear-combinations-odes-solution"/>), the solution to the nonhomogeneous equation is given by
-                    <md>
-                        y = y_h + y_p
-                    </md>
-                    so that
-                    <md>
-                        y = c_1e^{2x} + c_2e^{-2x} - \dfrac{1}{4}x - 1
-                    </md>                    
+                    Given a linear nonhomogeneous differential equation
+                    <me>
+                        a_ny^{(n)}+\cdots+a_1y'+a_0y=g(x),
+                    </me>
+                    its <term>associated homogeneous equation</term>
+                    is the equation
+                    <me>
+                        a_ny^{(n)}+\cdots+a_1y'+a_0y=0.
+                    </me>
                 </p>
             </statement>
-        </example>
+        </definition>
+
+        <p>
+            The associated homogeneous equation describes the behavior
+            permitted by the differential equation in the absence of
+            forcing. The nonhomogeneous equation describes how that
+            behavior is modified by the presence of forcing.
+        </p>
+
+    </subsection>
+
+    <subsection xml:id="sec-so2-solution-structure">
+        <title>The Structure of Nonhomogeneous Solutions</title>
+
+        <p>
+            To understand the relationship between homogeneous and
+            nonhomogeneous solutions, it is useful to regard the
+            left-hand side of a linear differential equation as an
+            operation performed on a function.
+        </p>
+
+        <p>
+            For example, define
+            <me>
+                L[y]=y''+3y'+2y.
+            </me>
+            Then the equations
+            <md>
+                <mrow>L[y]\amp=0</mrow>
+                <mrow>L[y]\amp=6</mrow>
+            </md>
+            represent the homogeneous and nonhomogeneous equations
+            considered previously.
+        </p>
+
+        <definition xml:id="def-linear-differential-operator">
+            <title>Linear Differential Operator</title>
+            <statement>
+                <p>
+                    A constant-coefficient <term>linear differential
+                    operator</term> is an operation of the form
+                    <me>
+                        L[y]=a_ny^{(n)}+\cdots+a_1y'+a_0y.
+                    </me>
+                    Such an operator satisfies
+                    <me>
+                        L[c_1u+c_2v]=c_1L[u]+c_2L[v]
+                    </me>
+                    for constants <m>c_1</m> and <m>c_2</m> and
+                    sufficiently differentiable functions <m>u</m>
+                    and <m>v</m>.
+                </p>
+            </statement>
+        </definition>
+
+        <p>
+            The linearity of differentiation guarantees the linearity
+            of the differential operator. This property allows us
+            to construct new solutions from known solutions.
+        </p>
+
+        <definition xml:id="def-particular-solution">
+            <title>Particular Solution</title>
+            <statement>
+                <p>
+                    A <term>particular solution</term> to a
+                    nonhomogeneous differential equation
+                    <me>
+                        L[y]=g(x)
+                    </me>
+                    is any individual function <m>y_p</m> satisfying
+                    <me>
+                        L[y_p]=g(x).
+                    </me>
+                </p>
+            </statement>
+        </definition>
+
+        <p>
+            In contrast to a general solution, a particular solution
+            need not describe the entire solution family. We only
+            require that it satisfy the differential equation.
+        </p>
+
+        <theorem xml:id="thm-so2-general-nonhomogeneous-solution">
+            <title>Structure of Nonhomogeneous Solutions</title>
+            <statement>
+                <p>
+                    Let <m>L</m> be a linear differential operator,
+                    let <m>y_p</m> be a particular solution to
+                    <me>
+                        L[y]=g(x),
+                    </me>
+                    and let <m>y_h</m> represent the general solution
+                    to the associated homogeneous equation
+                    <me>
+                        L[y]=0.
+                    </me>
+                    Then the general solution to the nonhomogeneous
+                    equation is given by
+                    <me>
+                        y=y_h+y_p.
+                    </me>
+                </p>
+            </statement>
+            <proof>
+                <p>
+                    Since <m>L</m> is linear, we have
+                    <md>
+                        <mrow>
+                            L[y_h+y_p]
+                            \amp=L[y_h]+L[y_p]
+                        </mrow>
+                        <mrow>
+                            \amp=0+g(x)
+                        </mrow>
+                        <mrow>
+                            \amp=g(x).
+                        </mrow>
+                    </md>
+                    Therefore, every function of the form
+                    <m>y_h+y_p</m> satisfies the nonhomogeneous
+                    equation.
+                </p>
+                <p>
+                    Conversely, suppose <m>y</m> is any solution
+                    to the nonhomogeneous equation. Then
+                    <md>
+                        <mrow>
+                            L[y-y_p]\amp=L[y]-L[y_p]
+                        </mrow>
+                        <mrow>
+                            \amp=g(x)-g(x)
+                        </mrow>
+                        <mrow>
+                            \amp=0.
+                        </mrow>
+                    </md>
+                    Hence, <m>y-y_p</m> is a solution to the associated
+                    homogeneous equation. Consequently,
+                    <me>
+                        y=y_h+y_p
+                    </me>
+                    for some homogeneous solution <m>y_h</m>.
+                </p>
+            </proof>
+        </theorem>
+
+        <figure xml:id="fig-so2-solution-structure">
+            <caption>
+                The general solution combines the homogeneous
+                solution family with a particular solution.
+            </caption>
+            <image width="90%">
+                <xi:include href="img/so2-solution-structure.xml"/>
+            </image>
+        </figure>
+
+        <p>
+            Notice that this theorem provides more than a procedure
+            for constructing solutions. It also establishes that
+            every solution to the nonhomogeneous equation can be
+            expressed in this way.
+        </p>
 
         <example>
             <statement>
                 <p>
-                    Solving equations whose forcing terms are similar to homogeneous solutions requires a little more extra care. Consider the equation
+                    Consider the differential equation
+                    <me>
+                        y''+3y'+2y=6.
+                    </me>
+                    Explain why both
                     <md>
-                        y'' -3y' - 4y = e^{4x}
+                        <mrow>y_{p,1}\amp=3</mrow>
+                        <mrow>y_{p,2}\amp=3+e^{-x}</mrow>
                     </md>
-                    The complementary solution, <m>y_h</m>, is given by
-                    <md>
-                        y_h = c_1e^{-x} + c_2e^{4x}
-                    </md>
-                    the latter term of which is similar to our forcing function. To account for this difference, we'll suppose that the guess for our particular solution is 
-                    <md>
-                        y_p = Axe^{4x}
-                    </md>
-                    in a similar way to how we modify solutions when repeated roots of the characteristic equation occur.
-                </p>
-                <p>
-                    Now,
-                    <md>
-                        <mrow>y_p' \amp = 4Axe^{4x} + Ae^{4x} </mrow>
-                        <mrow>y_p'' \amp = 4Ae^{4x} + 16Axe^{4x} + 4Ae^{4x}</mrow>
-                    </md>
-                    so that plugging into the ODE gives
-                    <md>
-                        [16Axe^{4x} + 8Ae^{4x}] - 3[4Axe^{4x} + Ae^{4x}] - 4[Axe^{4x}] = e^{4x}
-                    </md>
-                    After reducing, we have the system
-                    <md>
-                        5Ae^{4x} = e^{4x}
-                    </md>
-                    so that <m>A = \dfrac{1}{5}</m> and 
-                    <md>
-                        y = c_1e^{-x} + c_2e^{4x} + \dfrac{1}{5}xe^{4x}
-                    </md>
+                    are particular solutions, and determine whether
+                    they produce different general solution families.
                 </p>
             </statement>
+            <solution>
+                <p>
+                    The constant function <m>y_{p,1}=3</m> satisfies
+                    the differential equation.
+                </p>
+                <p>
+                    Since <m>e^{-x}</m> satisfies the associated
+                    homogeneous equation, linearity gives
+                    <me>
+                        L[3+e^{-x}]=6+0=6.
+                    </me>
+                    Thus, <m>y_{p,2}</m> also satisfies the
+                    nonhomogeneous equation.
+                </p>
+                <p>
+                    Using the first particular solution gives
+                    <me>
+                        y=c_1e^{-x}+c_2e^{-2x}+3.
+                    </me>
+                    Using the second particular solution gives
+                    <md>
+                        <mrow>
+                            y\amp=c_1e^{-x}+c_2e^{-2x}
+                            +3+e^{-x}
+                        </mrow>
+                        <mrow>
+                            \amp=(c_1+1)e^{-x}+c_2e^{-2x}+3.
+                        </mrow>
+                    </md>
+                    Since <m>c_1</m> is arbitrary, so is
+                    <m>c_1+1</m>. Therefore, both expressions
+                    describe the same solution family.
+                </p>
+            </solution>
         </example>
 
-   </subsection>
+        <remark>
+            <p>
+                A particular solution is not unique. Any two
+                particular solutions to the same linear
+                nonhomogeneous differential equation differ by
+                a homogeneous solution.
+            </p>
+        </remark>
+
+        <figure xml:id="fig-so2-solution-family">
+            <caption>
+                Changing the homogeneous component of a solution
+                to <m>y''+3y'+2y=6</m>.
+            </caption>
+            <interactive label="so2-solution-family"
+                         platform="doenetml"
+                         width="90%"
+                         aspect="3:2">
+                <slate surface="doenetml">
+                    <xi:include
+                        href="img/so2-solution-family.doenetml"
+                        parse="text"/>
+                </slate>
+            </interactive>
+        </figure>
+
+        <p>
+            In this example, the homogeneous component approaches
+            zero as <m>x\to\infty</m>. Consequently, every solution
+            approaches the particular solution <m>y_p=3</m>.
+        </p>
+
+        <p>
+            A component of a solution that disappears over time
+            is often called a <term>transient response</term>.
+            Behavior that persists after transient components
+            have disappeared is called a
+            <term>steady-state response</term>.
+        </p>
+
+        <remark>
+            <p>
+                Homogeneous solutions are not necessarily transient,
+                and particular solutions do not necessarily describe
+                steady-state behavior. Whether these interpretations
+                are appropriate depends on the differential equation
+                and the particular solution being considered.
+            </p>
+        </remark>
+
+        <p>
+            Our work with nonhomogeneous differential equations
+            therefore consists of two mathematical problems:
+            <ol>
+                <li>
+                    <p>
+                        Determine the general solution to the
+                        associated homogeneous equation.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Determine one particular solution to the
+                        nonhomogeneous equation.
+                    </p>
+                </li>
+            </ol>
+            We already know how to accomplish the first task for
+            constant-coefficient equations. Our attention now
+            turns to the second.
+        </p>
+
+    </subsection>
+
+    <subsection xml:id="sec-so2-undetermined-coefficients">
+        <title>The Method of Undetermined Coefficients</title>
+
+        <p>
+            Suppose we wish to solve
+            <me>
+                y''-4y=x+1.
+            </me>
+            The associated homogeneous equation is
+            <me>
+                y''-4y=0,
+            </me>
+            whose characteristic equation is
+            <me>
+                r^2-4=0.
+            </me>
+            Consequently, the homogeneous solution is
+            <me>
+                y_h=c_1e^{2x}+c_2e^{-2x}.
+            </me>
+        </p>
+
+        <p>
+            We now seek a function whose second derivative minus
+            four times the original function is equal to
+            <m>x+1</m>.
+        </p>
+
+        <p>
+            Since the forcing term is a polynomial of degree one,
+            it is reasonable to investigate whether another
+            polynomial of degree one can produce the desired
+            result.
+        </p>
+
+        <p>
+            Suppose
+            <me>
+                y_p=Ax+B,
+            </me>
+            where <m>A</m> and <m>B</m> are constants whose values
+            have not yet been determined. Then
+            <md>
+                <mrow>y_p'\amp=A</mrow>
+                <mrow>y_p''\amp=0.</mrow>
+            </md>
+            Substitution into the differential equation gives
+            <md>
+                <mrow>
+                    y_p''-4y_p\amp=x+1
+                </mrow>
+                <mrow>
+                    -4Ax-4B\amp=x+1.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            This equality must hold for every value of <m>x</m>.
+            Consequently, the coefficients of corresponding
+            powers of <m>x</m> must agree:
+            <md>
+                <mrow>-4A\amp=1</mrow>
+                <mrow>-4B\amp=1.</mrow>
+            </md>
+            Thus,
+            <me>
+                A=-\frac14,\qquad B=-\frac14.
+            </me>
+        </p>
+
+        <p>
+            We have obtained the particular solution
+            <me>
+                y_p=-\frac14x-\frac14.
+            </me>
+            Combining this with the homogeneous solution gives
+            <me>
+                y=c_1e^{2x}+c_2e^{-2x}
+                -\frac14x-\frac14.
+            </me>
+        </p>
+
+        <p>
+            Notice what happened in this example. Rather than
+            directly determining an unknown function, we selected
+            a family of functions and determined which member of
+            that family satisfies the differential equation.
+            The original differential equation was thereby
+            reduced to an algebraic problem.
+        </p>
+
+        <definition xml:id="def-undetermined-coefficients">
+            <title>Method of Undetermined Coefficients</title>
+            <statement>
+                <p>
+                    The <term>method of undetermined coefficients</term>
+                    is a technique for determining particular solutions
+                    to certain linear nonhomogeneous
+                    constant-coefficient differential equations.
+                </p>
+                <p>
+                    The method involves selecting an appropriate
+                    family of candidate functions containing unknown
+                    constant coefficients, substituting the candidate
+                    into the differential equation, and determining
+                    the coefficients for which the equation is
+                    satisfied.
+                </p>
+            </statement>
+        </definition>
+
+        <p>
+            The success of this method depends on our ability
+            to select an appropriate family of candidate functions.
+            To understand how to make that selection, we examine
+            the effects of differentiation on several familiar
+            families of functions.
+        </p>
+
+        <subsubsection xml:id="sec-so2-polynomial-forcing">
+            <title>Polynomial Forcing Terms</title>
+
+            <p>
+                Differentiation of a polynomial produces another
+                polynomial of lower degree. For example,
+                <md>
+                    <mrow>y\amp=Ax^2+Bx+C</mrow>
+                    <mrow>y'\amp=2Ax+B</mrow>
+                    <mrow>y''\amp=2A.</mrow>
+                </md>
+                Any linear combination of these functions is
+                again a polynomial of degree at most two.
+            </p>
+
+            <p>
+                Thus, when the forcing term is a polynomial,
+                a natural starting point is a polynomial of
+                the same degree containing all lower-degree terms.
+            </p>
+
+            <example>
+                <statement>
+                    <p>
+                        Determine the general solution to
+                        <me>
+                            y''+y'+y=x^2.
+                        </me>
+                    </p>
+                </statement>
+                <solution>
+                    <p>
+                        The characteristic equation associated
+                        with the homogeneous equation is
+                        <me>
+                            r^2+r+1=0.
+                        </me>
+                        Its roots are
+                        <me>
+                            r=-\frac12\pm\frac{\sqrt3}{2}i.
+                        </me>
+                        Hence,
+                        <me>
+                            y_h=e^{-x/2}
+                            \left(
+                            c_1\cos\frac{\sqrt3x}{2}
+                            +c_2\sin\frac{\sqrt3x}{2}
+                            \right).
+                        </me>
+                    </p>
+                    <p>
+                        Since the forcing term is a polynomial
+                        of degree two, suppose
+                        <me>
+                            y_p=Ax^2+Bx+C.
+                        </me>
+                        Then
+                        <md>
+                            <mrow>y_p'\amp=2Ax+B</mrow>
+                            <mrow>y_p''\amp=2A.</mrow>
+                        </md>
+                        Substitution gives
+                        <md>
+                            <mrow>
+                                2A+(2Ax+B)+(Ax^2+Bx+C)
+                                \amp=x^2
+                            </mrow>
+                            <mrow>
+                                Ax^2+(2A+B)x+(2A+B+C)
+                                \amp=x^2.
+                            </mrow>
+                        </md>
+                        Equating coefficients gives
+                        <md>
+                            <mrow>A\amp=1</mrow>
+                            <mrow>2A+B\amp=0</mrow>
+                            <mrow>2A+B+C\amp=0.</mrow>
+                        </md>
+                        Solving this system yields
+                        <me>
+                            A=1,\qquad B=-2,\qquad C=0.
+                        </me>
+                    </p>
+                    <p>
+                        Therefore,
+                        <me>
+                            y_p=x^2-2x
+                        </me>
+                        and the general solution is
+                        <me>
+                            y=e^{-x/2}
+                            \left(
+                            c_1\cos\frac{\sqrt3x}{2}
+                            +c_2\sin\frac{\sqrt3x}{2}
+                            \right)+x^2-2x.
+                        </me>
+                    </p>
+                </solution>
+            </example>
+
+            <p>
+                Although the forcing term in this example contains
+                only an <m>x^2</m> term, the particular solution
+                also contains an <m>x</m> term. Differentiation
+                generates lower-degree terms, so those terms
+                must be accounted for in the candidate.
+            </p>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so2-exponential-forcing">
+            <title>Exponential Forcing Terms</title>
+
+            <p>
+                Exponential functions have a particularly useful
+                relationship with differentiation:
+                <me>
+                    \frac{d}{dx}e^{kx}=ke^{kx}.
+                </me>
+                Repeated differentiation changes only the
+                coefficient of the exponential function.
+            </p>
+
+            <p>
+                For a second-order constant-coefficient differential
+                operator
+                <me>
+                    L[y]=ay''+by'+cy,
+                </me>
+                we obtain
+                <md>
+                    <mrow>
+                        L[Ae^{kx}]
+                        \amp=aAk^2e^{kx}+bAke^{kx}+cAe^{kx}
+                    </mrow>
+                    <mrow>
+                        \amp=A(ak^2+bk+c)e^{kx}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Therefore, an exponential forcing term
+                <m>Be^{kx}</m> suggests a candidate of the form
+                <m>Ae^{kx}</m>.
+            </p>
+
+            <example>
+                <statement>
+                    <p>
+                        Determine the general solution to
+                        <me>
+                            y''-3y'-4y=6e^{2x}.
+                        </me>
+                    </p>
+                </statement>
+                <solution>
+                    <p>
+                        The associated characteristic equation is
+                        <me>
+                            r^2-3r-4=(r-4)(r+1)=0.
+                        </me>
+                        Thus,
+                        <me>
+                            y_h=c_1e^{4x}+c_2e^{-x}.
+                        </me>
+                    </p>
+                    <p>
+                        Suppose <m>y_p=Ae^{2x}</m>. Then
+                        <md>
+                            <mrow>y_p'\amp=2Ae^{2x}</mrow>
+                            <mrow>y_p''\amp=4Ae^{2x}.</mrow>
+                        </md>
+                        Substituting gives
+                        <md>
+                            <mrow>
+                                4Ae^{2x}-6Ae^{2x}-4Ae^{2x}
+                                \amp=6e^{2x}
+                            </mrow>
+                            <mrow>
+                                -6A\amp=6.
+                            </mrow>
+                        </md>
+                        Consequently, <m>A=-1</m>.
+                    </p>
+                    <p>
+                        The general solution is
+                        <me>
+                            y=c_1e^{4x}+c_2e^{-x}-e^{2x}.
+                        </me>
+                    </p>
+                </solution>
+            </example>
+
+            <p>
+                Notice that the expression multiplying <m>A</m>
+                in this calculation is precisely the characteristic
+                polynomial evaluated at <m>k=2</m>.
+            </p>
+
+            <p>
+                More generally, if
+                <me>
+                    P(r)=a_nr^n+\cdots+a_1r+a_0
+                </me>
+                is the characteristic polynomial of <m>L</m>, then
+                <me>
+                    L[e^{kx}]=P(k)e^{kx}.
+                </me>
+                Consequently, provided <m>P(k)\neq 0</m>, a
+                particular solution to
+                <me>
+                    L[y]=Be^{kx}
+                </me>
+                is given by
+                <me>
+                    y_p=\frac{B}{P(k)}e^{kx}.
+                </me>
+            </p>
+
+            <p>
+                This observation reveals an important connection
+                between the characteristic polynomial and the
+                response of a differential equation to forcing.
+                It also raises a question: what happens when
+                <m>P(k)=0</m>?
+            </p>
+
+            <p>
+                We will return to this question shortly.
+            </p>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so2-sinusoidal-forcing">
+            <title>Sinusoidal Forcing Terms</title>
+
+            <p>
+                Unlike exponential functions, sine and cosine
+                functions change form under differentiation.
+                However, they change into one another:
+                <md>
+                    <mrow>
+                        \frac{d}{dx}\sin(kx)\amp=k\cos(kx)
+                    </mrow>
+                    <mrow>
+                        \frac{d}{dx}\cos(kx)\amp=-k\sin(kx).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Consequently, differentiation preserves the family
+                of functions
+                <me>
+                    A\cos(kx)+B\sin(kx).
+                </me>
+                Even if a forcing term contains only a sine
+                or only a cosine function, its particular
+                solution may require both.
+            </p>
+
+            <example>
+                <statement>
+                    <p>
+                        Determine the general solution to
+                        <me>
+                            y''+2y'+2y=\cos x.
+                        </me>
+                    </p>
+                </statement>
+                <solution>
+                    <p>
+                        The associated characteristic equation
+                        <me>
+                            r^2+2r+2=0
+                        </me>
+                        has roots <m>r=-1\pm i</m>. Thus,
+                        <me>
+                            y_h=e^{-x}(c_1\cos x+c_2\sin x).
+                        </me>
+                    </p>
+                    <p>
+                        Suppose
+                        <me>
+                            y_p=A\cos x+B\sin x.
+                        </me>
+                        Then
+                        <md>
+                            <mrow>
+                                y_p'\amp=-A\sin x+B\cos x
+                            </mrow>
+                            <mrow>
+                                y_p''\amp=-A\cos x-B\sin x.
+                            </mrow>
+                        </md>
+                        Substitution into the differential
+                        equation gives
+                        <me>
+                            (A+2B)\cos x+(B-2A)\sin x
+                            =\cos x.
+                        </me>
+                        Since sine and cosine are linearly
+                        independent, we obtain
+                        <md>
+                            <mrow>A+2B\amp=1</mrow>
+                            <mrow>B-2A\amp=0.</mrow>
+                        </md>
+                        Solving gives
+                        <me>
+                            A=\frac15,\qquad B=\frac25.
+                        </me>
+                    </p>
+                    <p>
+                        Consequently,
+                        <me>
+                            y=e^{-x}(c_1\cos x+c_2\sin x)
+                            +\frac15\cos x+\frac25\sin x.
+                        </me>
+                    </p>
+                </solution>
+            </example>
+
+            <p>
+                The forcing term oscillates with a particular
+                frequency. The particular solution also oscillates
+                with that frequency, but its amplitude and phase
+                need not agree with those of the forcing term.
+            </p>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so2-product-forcing">
+            <title>Products of Forcing Functions</title>
+
+            <p>
+                The preceding observations can be extended to
+                products of polynomial, exponential, and
+                sinusoidal functions.
+            </p>
+
+            <p>
+                For example, consider
+                <me>
+                    y=(Ax+B)e^{kx}.
+                </me>
+                By the product rule,
+                <md>
+                    <mrow>
+                        y'\amp=Ae^{kx}+k(Ax+B)e^{kx}
+                    </mrow>
+                    <mrow>
+                        \amp=(kAx+A+kB)e^{kx}.
+                    </mrow>
+                </md>
+                Differentiation produces another exponential
+                function multiplied by a polynomial of degree
+                at most one.
+            </p>
+
+            <p>
+                Similarly, differentiating a product of an
+                exponential function and a sinusoidal function
+                produces a linear combination of functions of
+                the form
+                <md>
+                    <mrow>e^{\alpha x}\cos(\beta x)</mrow>
+                    <mrow>e^{\alpha x}\sin(\beta x).</mrow>
+                </md>
+            </p>
+
+            <example>
+                <statement>
+                    <p>
+                        Determine a particular solution to
+                        <me>
+                            y''-y=xe^{2x}.
+                        </me>
+                    </p>
+                </statement>
+                <solution>
+                    <p>
+                        Suppose
+                        <me>
+                            y_p=(Ax+B)e^{2x}.
+                        </me>
+                        Differentiating gives
+                        <md>
+                            <mrow>
+                                y_p'\amp=(2Ax+A+2B)e^{2x}
+                            </mrow>
+                            <mrow>
+                                y_p''\amp=(4Ax+4A+4B)e^{2x}.
+                            </mrow>
+                        </md>
+                        Substitution yields
+                        <me>
+                            (3Ax+4A+3B)e^{2x}=xe^{2x}.
+                        </me>
+                        Dividing by <m>e^{2x}</m> and equating
+                        coefficients gives
+                        <md>
+                            <mrow>3A\amp=1</mrow>
+                            <mrow>4A+3B\amp=0.</mrow>
+                        </md>
+                        Thus,
+                        <me>
+                            A=\frac13,\qquad B=-\frac49.
+                        </me>
+                    </p>
+                    <p>
+                        A particular solution is therefore
+                        <me>
+                            y_p=\left(\frac{x}{3}
+                            -\frac49\right)e^{2x}.
+                        </me>
+                    </p>
+                </solution>
+            </example>
+
+            <p>
+                These examples illustrate the common mathematical
+                property underlying the method of undetermined
+                coefficients: we select a finite family of
+                functions whose linear combinations are preserved
+                under differentiation.
+            </p>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so2-candidate-summary">
+            <title>Selecting Candidate Functions</title>
+
+            <p>
+                The following table summarizes the initial
+                candidates suggested by several common forcing
+                terms. Here, <m>P_n(x)</m> denotes a polynomial
+                of degree <m>n</m>, and <m>Q_n(x)</m> and
+                <m>R_n(x)</m> denote general polynomials of degree
+                at most <m>n</m> with undetermined coefficients.
+            </p>
+
+            <table xml:id="table-so2-undetermined-coefficients">
+                <caption>
+                    Initial candidates for particular solutions.
+                </caption>
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Forcing term</cell>
+                        <cell>Initial candidate</cell>
+                    </row>
+                    <row>
+                        <cell><m>P_n(x)</m></cell>
+                        <cell><m>Q_n(x)</m></cell>
+                    </row>
+                    <row>
+                        <cell><m>Ce^{kx}</m></cell>
+                        <cell><m>Ae^{kx}</m></cell>
+                    </row>
+                    <row>
+                        <cell><m>C\cos(kx)</m></cell>
+                        <cell>
+                            <m>A\cos(kx)+B\sin(kx)</m>
+                        </cell>
+                    </row>
+                    <row>
+                        <cell><m>C\sin(kx)</m></cell>
+                        <cell>
+                            <m>A\cos(kx)+B\sin(kx)</m>
+                        </cell>
+                    </row>
+                    <row>
+                        <cell><m>P_n(x)e^{kx}</m></cell>
+                        <cell><m>Q_n(x)e^{kx}</m></cell>
+                    </row>
+                    <row>
+                        <cell>
+                            <m>P_n(x)\cos(kx)</m> or
+                            <m>P_n(x)\sin(kx)</m>
+                        </cell>
+                        <cell>
+                            <m>Q_n(x)\cos(kx)+R_n(x)\sin(kx)</m>
+                        </cell>
+                    </row>
+                    <row>
+                        <cell>
+                            <m>Ce^{\alpha x}\cos(\beta x)</m>
+                            or
+                            <m>Ce^{\alpha x}\sin(\beta x)</m>
+                        </cell>
+                        <cell>
+                            <m>
+                                e^{\alpha x}
+                                (A\cos(\beta x)+B\sin(\beta x))
+                            </m>
+                        </cell>
+                    </row>
+                </tabular>
+            </table>
+
+            <p>
+                These are initial candidates, rather than
+                universally valid candidates. Before determining
+                the coefficients, we must examine the relationship
+                between the candidate and the homogeneous solution
+                family.
+            </p>
+
+        </subsubsection>
+
+    </subsection>
+
+    <subsection xml:id="sec-so2-overlapping-solutions">
+        <title>Overlap with Homogeneous Solutions</title>
+
+        <p>
+            Consider the differential equation
+            <me>
+                y''-3y'-4y=e^{4x}.
+            </me>
+            Its associated characteristic equation is
+            <me>
+                (r-4)(r+1)=0,
+            </me>
+            so the homogeneous solution is
+            <me>
+                y_h=c_1e^{4x}+c_2e^{-x}.
+            </me>
+        </p>
+
+        <p>
+            Based on the forcing term, we might initially
+            propose the candidate
+            <me>
+                y_p=Ae^{4x}.
+            </me>
+            However, this candidate is already a homogeneous
+            solution.
+        </p>
+
+        <p>
+            In particular, regardless of the value of <m>A</m>,
+            <me>
+                L[Ae^{4x}]=0.
+            </me>
+            It is therefore impossible for this candidate to
+            produce the nonzero forcing term <m>e^{4x}</m>.
+        </p>
+
+        <p>
+            The difficulty is not that we selected the wrong
+            coefficient. The entire family of candidate functions
+            is mapped to zero by the differential operator.
+        </p>
+
+        <figure xml:id="fig-so2-characteristic-overlap">
+            <caption>
+                The relationship between exponential forcing and
+                the roots of the characteristic polynomial
+                <m>P(r)=r^2-3r-4</m>.
+            </caption>
+            <interactive label="so2-characteristic-overlap"
+                         platform="doenetml"
+                         width="90%"
+                         aspect="3:2">
+                <slate surface="doenetml">
+                    <xi:include
+                        href="img/so2-characteristic-overlap.doenetml"
+                        parse="text"/>
+                </slate>
+            </interactive>
+        </figure>
+
+        <p>
+            We encountered a related difficulty when studying
+            repeated roots of characteristic equations. In that
+            setting, multiplication by the independent variable
+            allowed us to construct additional linearly independent
+            homogeneous solutions.
+        </p>
+
+        <p>
+            A similar modification is useful here. Instead of
+            proposing <m>Ae^{4x}</m>, suppose
+            <me>
+                y_p=Axe^{4x}.
+            </me>
+        </p>
+
+        <example>
+            <statement>
+                <p>
+                    Determine the general solution to
+                    <me>
+                        y''-3y'-4y=e^{4x}.
+                    </me>
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    The homogeneous solution is
+                    <me>
+                        y_h=c_1e^{4x}+c_2e^{-x}.
+                    </me>
+                    Since the ordinary exponential candidate
+                    overlaps with the homogeneous solution,
+                    suppose
+                    <me>
+                        y_p=Axe^{4x}.
+                    </me>
+                </p>
+                <p>
+                    Differentiating gives
+                    <md>
+                        <mrow>
+                            y_p'\amp=Ae^{4x}+4Axe^{4x}
+                        </mrow>
+                        <mrow>
+                            y_p''\amp=8Ae^{4x}+16Axe^{4x}.
+                        </mrow>
+                    </md>
+                    Substitution yields
+                    <md>
+                        <mrow>
+                            y_p''-3y_p'-4y_p
+                            \amp=(8A-3A)e^{4x}
+                        </mrow>
+                        <mrow>
+                            \amp\qquad +(16A-12A-4A)xe^{4x}
+                        </mrow>
+                        <mrow>
+                            \amp=5Ae^{4x}.
+                        </mrow>
+                    </md>
+                    Consequently,
+                    <me>
+                        5Ae^{4x}=e^{4x}
+                    </me>
+                    and <m>A=\frac15</m>.
+                </p>
+                <p>
+                    The general solution is
+                    <me>
+                        y=c_1e^{4x}+c_2e^{-x}
+                        +\frac15xe^{4x}.
+                    </me>
+                </p>
+            </solution>
+        </example>
+
+        <subsubsection xml:id="sec-so2-overlap-explanation">
+            <title>Why Multiplication by the Independent Variable Works</title>
+
+            <p>
+                Let <m>D</m> denote differentiation. We can
+                express a constant-coefficient differential
+                operator as
+                <me>
+                    L=P(D)=a_nD^n+\cdots+a_1D+a_0,
+                </me>
+                where <m>P</m> is the characteristic polynomial.
+            </p>
+
+            <p>
+                By the product rule,
+                <md>
+                    <mrow>
+                        (D-k)[e^{kx}v(x)]
+                        \amp=\frac{d}{dx}(e^{kx}v(x))
+                        -ke^{kx}v(x)
+                    </mrow>
+                    <mrow>
+                        \amp=e^{kx}v'(x).
+                    </mrow>
+                </md>
+                Consequently, applying <m>D-k</m> repeatedly gives
+                <me>
+                    (D-k)^m[e^{kx}v(x)]=e^{kx}v^{(m)}(x).
+                </me>
+            </p>
+
+            <p>
+                Suppose <m>k</m> is a root of multiplicity
+                <m>m</m> of the characteristic polynomial.
+                We can then factor the differential operator as
+                <me>
+                    P(D)=Q(D)(D-k)^m,
+                </me>
+                where <m>Q(k)\neq 0</m>.
+            </p>
+
+            <p>
+                If <m>v(x)=x^j</m> for <m>j\lt m</m>, then
+                <m>v^{(m)}(x)=0</m>. This explains why the functions
+                <me>
+                    e^{kx},xe^{kx},\ldots,x^{m-1}e^{kx}
+                </me>
+                belong to the homogeneous solution family.
+            </p>
+
+            <p>
+                However, if <m>v(x)=x^m</m>, then
+                <me>
+                    v^{(m)}(x)=m!.
+                </me>
+                Consequently,
+                <md>
+                    <mrow>
+                        P(D)[x^me^{kx}]
+                        \amp=Q(D)[m!e^{kx}]
+                    </mrow>
+                    <mrow>
+                        \amp=m!Q(k)e^{kx}.
+                    </mrow>
+                </md>
+                Since <m>Q(k)\neq 0</m>, this expression is
+                nonzero and is a constant multiple of the
+                desired exponential forcing function.
+            </p>
+
+            <p>
+                Thus, multiplication by a sufficient power of
+                <m>x</m> allows us to construct a candidate that
+                is no longer annihilated by the differential
+                operator.
+            </p>
+
+            <p>
+                The multiplicity of the corresponding
+                characteristic root determines the required
+                power of <m>x</m>.
+            </p>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so2-repeated-overlap">
+            <title>Overlap with Repeated Roots</title>
+
+            <example>
+                <statement>
+                    <p>
+                        Determine the general solution to
+                        <me>
+                            y''-4y'+4y=6e^{2x}.
+                        </me>
+                    </p>
+                </statement>
+                <solution>
+                    <p>
+                        The characteristic equation is
+                        <me>
+                            (r-2)^2=0.
+                        </me>
+                        Therefore,
+                        <me>
+                            y_h=c_1e^{2x}+c_2xe^{2x}.
+                        </me>
+                    </p>
+                    <p>
+                        Both <m>Ae^{2x}</m> and <m>Axe^{2x}</m>
+                        belong to the homogeneous solution family.
+                        Since the characteristic root <m>r=2</m>
+                        has multiplicity two, we instead suppose
+                        <me>
+                            y_p=Ax^2e^{2x}.
+                        </me>
+                    </p>
+                    <p>
+                        Differentiating gives
+                        <md>
+                            <mrow>
+                                y_p'\amp=A(2x+2x^2)e^{2x}
+                            </mrow>
+                            <mrow>
+                                y_p''\amp=A(2+8x+4x^2)e^{2x}.
+                            </mrow>
+                        </md>
+                        Substituting into the differential equation
+                        gives
+                        <me>
+                            2Ae^{2x}=6e^{2x}.
+                        </me>
+                        Thus, <m>A=3</m>.
+                    </p>
+                    <p>
+                        The general solution is
+                        <me>
+                            y=c_1e^{2x}+c_2xe^{2x}
+                            +3x^2e^{2x}.
+                        </me>
+                    </p>
+                </solution>
+            </example>
+
+            <p>
+                This example illustrates why multiplication by
+                <m>x</m> is not always sufficient. The required
+                modification depends on the multiplicity of
+                the overlapping characteristic root.
+            </p>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so2-polynomial-overlap">
+            <title>Overlap with Polynomial Forcing</title>
+
+            <p>
+                The same idea applies to polynomial forcing
+                terms. Since
+                <me>
+                    e^{0x}=1,
+                </me>
+                a polynomial can be viewed as a polynomial
+                multiplied by an exponential function whose
+                exponential rate is zero.
+            </p>
+
+            <p>
+                Consequently, a zero root of the characteristic
+                polynomial can require a modification to a
+                polynomial candidate.
+            </p>
+
+            <example>
+                <statement>
+                    <p>
+                        Determine the general solution to
+                        <me>
+                            y''+2y'=x.
+                        </me>
+                    </p>
+                </statement>
+                <solution>
+                    <p>
+                        The characteristic equation is
+                        <me>
+                            r(r+2)=0.
+                        </me>
+                        Thus,
+                        <me>
+                            y_h=c_1+c_2e^{-2x}.
+                        </me>
+                    </p>
+                    <p>
+                        An ordinary polynomial candidate would
+                        be <m>Ax+B</m>. However, its constant
+                        component overlaps with the homogeneous
+                        solution family.
+                    </p>
+                    <p>
+                        Since zero is a characteristic root of
+                        multiplicity one, multiply the entire
+                        polynomial candidate by <m>x</m>:
+                        <me>
+                            y_p=x(Ax+B)=Ax^2+Bx.
+                        </me>
+                    </p>
+                    <p>
+                        Differentiating and substituting gives
+                        <md>
+                            <mrow>
+                                2A+2(2Ax+B)\amp=x
+                            </mrow>
+                            <mrow>
+                                4Ax+2A+2B\amp=x.
+                            </mrow>
+                        </md>
+                        Equating coefficients yields
+                        <me>
+                            A=\frac14,\qquad B=-\frac14.
+                        </me>
+                    </p>
+                    <p>
+                        Consequently,
+                        <me>
+                            y=c_1+c_2e^{-2x}
+                            +\frac14x^2-\frac14x.
+                        </me>
+                    </p>
+                </solution>
+            </example>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so2-sinusoidal-overlap">
+            <title>Overlap with Sinusoidal Forcing</title>
+
+            <p>
+                Recall from our study of complex characteristic
+                roots that
+                <me>
+                    e^{i\beta x}=\cos(\beta x)+i\sin(\beta x).
+                </me>
+                Consequently, sinusoidal forcing can be
+                understood in terms of complex exponential
+                functions.
+            </p>
+
+            <p>
+                If the characteristic polynomial has roots
+                <m>\pm i\beta</m>, then the functions
+                <m>\cos(\beta x)</m> and <m>\sin(\beta x)</m>
+                belong to the homogeneous solution family.
+                The ordinary sinusoidal candidate must therefore
+                be modified.
+            </p>
+
+            <example>
+                <statement>
+                    <p>
+                        Determine the general solution to
+                        <me>
+                            y''+4y=8\cos(2x).
+                        </me>
+                    </p>
+                </statement>
+                <solution>
+                    <p>
+                        The characteristic equation is
+                        <me>
+                            r^2+4=0,
+                        </me>
+                        so the characteristic roots are
+                        <m>r=\pm 2i</m>. Hence,
+                        <me>
+                            y_h=c_1\cos(2x)+c_2\sin(2x).
+                        </me>
+                    </p>
+                    <p>
+                        Both components of the ordinary
+                        sinusoidal candidate overlap with the
+                        homogeneous solution family. Since the
+                        corresponding characteristic roots each
+                        have multiplicity one, suppose
+                        <me>
+                            y_p=x(A\cos(2x)+B\sin(2x)).
+                        </me>
+                    </p>
+                    <p>
+                        Differentiating gives
+                        <md>
+                            <mrow>
+                                y_p'\amp=A\cos(2x)+B\sin(2x)
+                            </mrow>
+                            <mrow>
+                                \amp\qquad
+                                +x(-2A\sin(2x)+2B\cos(2x))
+                            </mrow>
+                            <mrow>
+                                y_p''\amp=-4A\sin(2x)
+                                +4B\cos(2x)
+                            </mrow>
+                            <mrow>
+                                \amp\qquad
+                                -4x(A\cos(2x)+B\sin(2x)).
+                            </mrow>
+                        </md>
+                        Substituting gives
+                        <me>
+                            -4A\sin(2x)+4B\cos(2x)
+                            =8\cos(2x).
+                        </me>
+                        Thus,
+                        <me>
+                            A=0,\qquad B=2.
+                        </me>
+                    </p>
+                    <p>
+                        The general solution is
+                        <me>
+                            y=c_1\cos(2x)+c_2\sin(2x)
+                            +2x\sin(2x).
+                        </me>
+                    </p>
+                </solution>
+            </example>
+
+            <p>
+                Notice that the homogeneous solution consists of
+                oscillations with constant amplitude, whereas the
+                particular solution contains an oscillatory
+                component multiplied by <m>x</m>.
+            </p>
+
+            <p>
+                The forcing term has produced a fundamentally
+                different type of behavior from that permitted
+                by the homogeneous equation alone.
+            </p>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so2-overlap-generalization">
+            <title>A General Rule for Modifying Candidates</title>
+
+            <p>
+                The preceding examples can be unified by
+                considering forcing terms of the form
+                <me>
+                    g(x)=e^{\alpha x}
+                    \left(
+                        P_n(x)\cos(\beta x)
+                        +R_n(x)\sin(\beta x)
+                    \right),
+                </me>
+                where the polynomials have degree at most
+                <m>n</m>.
+            </p>
+
+            <p>
+                This expression includes polynomial, exponential,
+                sinusoidal, and many product forcing terms.
+            </p>
+
+            <theorem xml:id="thm-so2-candidate-modification">
+                <title>Candidate Modification Rule</title>
+                <statement>
+                    <p>
+                        Consider a linear nonhomogeneous
+                        constant-coefficient differential equation
+                        whose forcing term is
+                        <me>
+                            g(x)=e^{\alpha x}
+                            \left(
+                                P_n(x)\cos(\beta x)
+                                +R_n(x)\sin(\beta x)
+                            \right),
+                        </me>
+                        where <m>\beta\neq 0</m>.
+                    </p>
+                    <p>
+                        Let <m>m</m> denote the multiplicity of
+                        <m>\alpha+i\beta</m> as a root of the
+                        characteristic polynomial, taking
+                        <m>m=0</m> when it is not a root.
+                    </p>
+                    <p>
+                        A suitable particular-solution candidate
+                        is
+                        <me>
+                            y_p=x^me^{\alpha x}
+                            \left(
+                                Q_n(x)\cos(\beta x)
+                                +S_n(x)\sin(\beta x)
+                            \right),
+                        </me>
+                        where <m>Q_n</m> and <m>S_n</m> are general
+                        polynomials of degree at most <m>n</m>.
+                    </p>
+                    <p>
+                        For a forcing term of the form
+                        <m>P_n(x)e^{\alpha x}</m>, the corresponding
+                        candidate is
+                        <me>
+                            y_p=x^me^{\alpha x}Q_n(x),
+                        </me>
+                        where <m>m</m> is the multiplicity of
+                        the real characteristic root <m>\alpha</m>,
+                        or zero when it is not a root.
+                    </p>
+                </statement>
+            </theorem>
+
+            <p>
+                In practice, we can interpret this theorem as
+                follows:
+                <ol>
+                    <li>
+                        <p>
+                            Select the ordinary candidate suggested
+                            by the forcing term.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Identify the corresponding real or
+                            complex characteristic root.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Multiply the entire candidate by
+                            <m>x^m</m>, where <m>m</m> is the
+                            multiplicity of that root.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+
+            <example>
+                <statement>
+                    <p>
+                        Determine an appropriate candidate for a
+                        particular solution to each differential
+                        equation without determining its
+                        coefficients.
+                    </p>
+                    <p>
+                        <ol>
+                            <li>
+                                <p>
+                                    <m>y''-y=xe^x</m>
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    <m>y''+9y=x\sin(3x)</m>
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    <m>y''-2y'+y=e^x\cos x</m>
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    <m>y'''-2y''=x^2</m>
+                                </p>
+                            </li>
+                        </ol>
+                    </p>
+                </statement>
+                <solution>
+                    <p>
+                        <ol>
+                            <li>
+                                <p>
+                                    The characteristic roots are
+                                    <m>\pm1</m>. The forcing term
+                                    corresponds to the simple root
+                                    <m>1</m>, so a suitable candidate
+                                    is
+                                    <me>
+                                        y_p=x(Ax+B)e^x.
+                                    </me>
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    The characteristic roots are
+                                    <m>\pm3i</m>. Since these roots
+                                    are simple, a suitable candidate
+                                    is
+                                    <me>
+                                        y_p=x\left(
+                                        (Ax+B)\cos(3x)
+                                        +(Cx+D)\sin(3x)
+                                        \right).
+                                    </me>
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    The characteristic root is
+                                    <m>1</m> with multiplicity two.
+                                    However, the forcing term
+                                    corresponds to the complex
+                                    roots <m>1\pm i</m>, neither
+                                    of which is a characteristic
+                                    root. Thus,
+                                    <me>
+                                        y_p=e^x(A\cos x+B\sin x).
+                                    </me>
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    The characteristic polynomial
+                                    is <m>r^2(r-2)</m>. Zero is a
+                                    root of multiplicity two, so
+                                    <me>
+                                        y_p=x^2(Ax^2+Bx+C).
+                                    </me>
+                                </p>
+                            </li>
+                        </ol>
+                    </p>
+                </solution>
+            </example>
+
+            <remark>
+                <p>
+                    Overlap is determined by the corresponding
+                    characteristic roots, not simply by whether
+                    the candidate and the homogeneous solution
+                    contain similar-looking functions.
+                </p>
+            </remark>
+
+        </subsubsection>
+
+    </subsection>
+
+    <subsection xml:id="sec-so2-superposition-forcing">
+        <title>Superposition of Forcing Terms</title>
+
+        <p>
+            Linearity provides another useful way of simplifying
+            nonhomogeneous differential equations. Suppose the
+            forcing term consists of a sum of functions:
+            <me>
+                L[y]=g_1(x)+g_2(x).
+            </me>
+            Rather than determining a particular solution to the
+            entire equation at once, we can consider the two
+            forcing terms separately.
+        </p>
+
+        <theorem xml:id="thm-so2-forcing-superposition">
+            <title>Superposition of Particular Solutions</title>
+            <statement>
+                <p>
+                    Suppose <m>L</m> is a linear differential
+                    operator and
+                    <md>
+                        <mrow>L[y_{p,1}]\amp=g_1(x)</mrow>
+                        <mrow>L[y_{p,2}]\amp=g_2(x).</mrow>
+                    </md>
+                    Then
+                    <me>
+                        y_p=c_1y_{p,1}+c_2y_{p,2}
+                    </me>
+                    is a particular solution to
+                    <me>
+                        L[y]=c_1g_1(x)+c_2g_2(x)
+                    </me>
+                    for constants <m>c_1</m> and <m>c_2</m>.
+                </p>
+            </statement>
+            <proof>
+                <p>
+                    By linearity,
+                    <md>
+                        <mrow>
+                            L[c_1y_{p,1}+c_2y_{p,2}]
+                            \amp=c_1L[y_{p,1}]+c_2L[y_{p,2}]
+                        </mrow>
+                        <mrow>
+                            \amp=c_1g_1(x)+c_2g_2(x).
+                        </mrow>
+                    </md>
+                </p>
+            </proof>
+        </theorem>
+
+        <p>
+            Thus, a complicated forcing term can often be
+            decomposed into simpler forcing terms. Each response
+            can be determined independently, and the resulting
+            particular solutions can then be combined.
+        </p>
+
+        <example>
+            <statement>
+                <p>
+                    Determine the general solution to
+                    <me>
+                        y''-y=2x+4e^x+5\cos x.
+                    </me>
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    The associated characteristic equation is
+                    <me>
+                        r^2-1=0,
+                    </me>
+                    so
+                    <me>
+                        y_h=c_1e^x+c_2e^{-x}.
+                    </me>
+                </p>
+
+                <p>
+                    First, consider
+                    <me>
+                        y''-y=2x.
+                    </me>
+                    Suppose <m>y_{p,1}=Ax+B</m>. Substitution
+                    gives
+                    <me>
+                        -Ax-B=2x,
+                    </me>
+                    so
+                    <me>
+                        y_{p,1}=-2x.
+                    </me>
+                </p>
+
+                <p>
+                    Next, consider
+                    <me>
+                        y''-y=4e^x.
+                    </me>
+                    Since <m>1</m> is a simple characteristic
+                    root, suppose
+                    <me>
+                        y_{p,2}=Axe^x.
+                    </me>
+                    Substitution gives
+                    <me>
+                        2Ae^x=4e^x,
+                    </me>
+                    so
+                    <me>
+                        y_{p,2}=2xe^x.
+                    </me>
+                </p>
+
+                <p>
+                    Finally, consider
+                    <me>
+                        y''-y=5\cos x.
+                    </me>
+                    Suppose
+                    <me>
+                        y_{p,3}=A\cos x+B\sin x.
+                    </me>
+                    Substitution gives
+                    <me>
+                        -2A\cos x-2B\sin x=5\cos x.
+                    </me>
+                    Hence,
+                    <me>
+                        y_{p,3}=-\frac52\cos x.
+                    </me>
+                </p>
+
+                <p>
+                    By superposition, a particular solution to
+                    the original differential equation is
+                    <me>
+                        y_p=-2x+2xe^x-\frac52\cos x.
+                    </me>
+                    Therefore, the general solution is
+                    <me>
+                        y=c_1e^x+c_2e^{-x}
+                        -2x+2xe^x-\frac52\cos x.
+                    </me>
+                </p>
+            </solution>
+        </example>
+
+        <p>
+            Notice that the modification for overlap was applied
+            only to the exponential component of the forcing
+            term. The polynomial and sinusoidal components did
+            not require the same modification.
+        </p>
+
+        <remark>
+            <p>
+                When a forcing term is a sum of different types
+                of functions, the appropriate modification should
+                be determined separately for each type.
+            </p>
+        </remark>
+
+    </subsection>
+
+    <subsection xml:id="sec-so2-initial-value-problems">
+        <title>Nonhomogeneous Initial Value Problems</title>
+
+        <p>
+            The general solution to a nonhomogeneous differential
+            equation contains the arbitrary constants arising
+            from the associated homogeneous solution.
+        </p>
+
+        <p>
+            Initial conditions determine the values of these
+            constants. However, the initial conditions must be
+            imposed on the complete solution
+            <me>
+                y=y_h+y_p,
+            </me>
+            rather than on the homogeneous solution alone.
+        </p>
+
+        <example>
+            <statement>
+                <p>
+                    Solve the initial value problem
+                    <me>
+                        y''+3y'+2y=6,
+                        \qquad y(0)=0,\qquad y'(0)=0.
+                    </me>
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    From our earlier work, the general solution is
+                    <me>
+                        y=3+c_1e^{-x}+c_2e^{-2x}.
+                    </me>
+                    Differentiating gives
+                    <me>
+                        y'=-c_1e^{-x}-2c_2e^{-2x}.
+                    </me>
+                </p>
+                <p>
+                    Applying the initial conditions gives
+                    <md>
+                        <mrow>3+c_1+c_2\amp=0</mrow>
+                        <mrow>-c_1-2c_2\amp=0.</mrow>
+                    </md>
+                    Solving this system yields
+                    <me>
+                        c_1=-6,\qquad c_2=3.
+                    </me>
+                    Consequently,
+                    <me>
+                        y=3-6e^{-x}+3e^{-2x}.
+                    </me>
+                </p>
+                <p>
+                    This solution can also be written as
+                    <me>
+                        y=3(1-e^{-x})^2.
+                    </me>
+                </p>
+                <p>
+                    Although the initial value and initial rate
+                    of change are both zero, the solution does
+                    not remain zero. Indeed, the differential
+                    equation implies
+                    <me>
+                        y''(0)=6.
+                    </me>
+                    The forcing term causes the solution to
+                    depart from its initial state.
+                </p>
+                <p>
+                    As <m>x\to\infty</m>, the exponential terms
+                    approach zero, so
+                    <me>
+                        \lim_{x\to\infty}y(x)=3.
+                    </me>
+                </p>
+            </solution>
+        </example>
+
+        <p>
+            We can also decompose the solution to a linear
+            initial value problem in a way that separates the
+            influence of the initial conditions from the
+            influence of the forcing term.
+        </p>
+
+        <definition xml:id="def-zero-input-zero-state">
+            <title>Zero-Input and Zero-State Responses</title>
+            <statement>
+                <p>
+                    Consider a linear initial value problem
+                    <me>
+                        L[y]=g(x)
+                    </me>
+                    with specified initial conditions.
+                </p>
+                <p>
+                    The <term>zero-input response</term> is the
+                    solution to the associated homogeneous equation
+                    satisfying the original initial conditions.
+                </p>
+                <p>
+                    The <term>zero-state response</term> is the
+                    solution to the nonhomogeneous equation
+                    satisfying zero initial conditions.
+                </p>
+            </statement>
+        </definition>
+
+        <p>
+            By linearity, the sum of these two responses
+            satisfies both the original differential equation
+            and the original initial conditions.
+        </p>
+
+        <example>
+            <statement>
+                <p>
+                    Decompose the solution to
+                    <me>
+                        y''+3y'+2y=6,
+                        \qquad y(0)=1,\qquad y'(0)=0
+                    </me>
+                    into its zero-input and zero-state responses.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    The zero-input response satisfies
+                    <me>
+                        y''+3y'+2y=0,
+                        \qquad y(0)=1,\qquad y'(0)=0.
+                    </me>
+                    Applying these initial conditions to
+                    <m>c_1e^{-x}+c_2e^{-2x}</m> gives
+                    <me>
+                        y_{\mathrm{zi}}=2e^{-x}-e^{-2x}.
+                    </me>
+                </p>
+                <p>
+                    From the previous example, the zero-state
+                    response is
+                    <me>
+                        y_{\mathrm{zs}}=3-6e^{-x}+3e^{-2x}.
+                    </me>
+                </p>
+                <p>
+                    Adding these responses gives
+                    <md>
+                        <mrow>
+                            y\amp=y_{\mathrm{zi}}+y_{\mathrm{zs}}
+                        </mrow>
+                        <mrow>
+                            \amp=3-4e^{-x}+2e^{-2x}.
+                        </mrow>
+                    </md>
+                </p>
+            </solution>
+        </example>
+
+        <p>
+            This decomposition differs from an arbitrary
+            homogeneous-plus-particular decomposition because
+            each component is determined by its own initial
+            value problem.
+        </p>
+
+        <p>
+            We will return to this distinction when we investigate
+            the Laplace transform and the response of systems
+            to external influences.
+        </p>
+
+    </subsection>
+
+    <subsection xml:id="sec-so2-resonance">
+        <title>Forcing and Resonance</title>
+
+        <p>
+            Our investigation of overlapping sinusoidal forcing
+            revealed that a forcing term can produce behavior
+            fundamentally different from the behavior of the
+            homogeneous equation.
+        </p>
+
+        <p>
+            To investigate this phenomenon further, consider
+            the family of initial value problems
+            <me>
+                y''+4y=F\cos(\omega x),
+                \qquad y(0)=0,\qquad y'(0)=0,
+            </me>
+            where <m>F\gt0</m> and <m>\omega\gt0</m>.
+        </p>
+
+        <p>
+            The associated homogeneous solution is
+            <me>
+                y_h=c_1\cos(2x)+c_2\sin(2x).
+            </me>
+            Thus, the unforced system oscillates with angular
+            frequency <m>2</m>.
+        </p>
+
+        <p>
+            We will compare what happens when the forcing
+            frequency differs from this frequency with what
+            happens when the two frequencies agree.
+        </p>
+
+        <subsubsection xml:id="sec-so2-nonresonant-forcing">
+            <title>Nonresonant Forcing</title>
+
+            <p>
+                Suppose <m>\omega\neq2</m>. A suitable
+                particular-solution candidate is
+                <me>
+                    y_p=A\cos(\omega x)+B\sin(\omega x).
+                </me>
+                Substitution gives
+                <me>
+                    (4-\omega^2)
+                    (A\cos(\omega x)+B\sin(\omega x))
+                    =F\cos(\omega x).
+                </me>
+                Consequently,
+                <me>
+                    A=\frac{F}{4-\omega^2},
+                    \qquad B=0.
+                </me>
+            </p>
+
+            <p>
+                The general solution is
+                <me>
+                    y=c_1\cos(2x)+c_2\sin(2x)
+                    +\frac{F}{4-\omega^2}\cos(\omega x).
+                </me>
+                Applying the zero initial conditions yields
+                <me>
+                    y=\frac{F}{4-\omega^2}
+                    \left(\cos(\omega x)-\cos(2x)\right).
+                </me>
+            </p>
+
+            <p>
+                For each fixed <m>\omega\neq2</m>, this solution
+                is bounded because it is a linear combination
+                of bounded sinusoidal functions.
+            </p>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so2-resonant-forcing">
+            <title>Resonant Forcing</title>
+
+            <p>
+                Now suppose <m>\omega=2</m>. The differential
+                equation becomes
+                <me>
+                    y''+4y=F\cos(2x).
+                </me>
+                The forcing function overlaps with the
+                homogeneous solution family, so the candidate
+                must be modified to
+                <me>
+                    y_p=x(A\cos(2x)+B\sin(2x)).
+                </me>
+            </p>
+
+            <p>
+                Substitution gives
+                <me>
+                    -4A\sin(2x)+4B\cos(2x)=F\cos(2x).
+                </me>
+                Hence,
+                <me>
+                    A=0,\qquad B=\frac F4.
+                </me>
+                The general solution is
+                <me>
+                    y=c_1\cos(2x)+c_2\sin(2x)
+                    +\frac F4x\sin(2x).
+                </me>
+            </p>
+
+            <p>
+                Applying the zero initial conditions gives
+                <me>
+                    y=\frac F4x\sin(2x).
+                </me>
+            </p>
+
+            <p>
+                Unlike the preceding nonresonant solutions,
+                this solution is unbounded. Its oscillations
+                occur within the envelopes
+                <me>
+                    y=\pm\frac F4x.
+                </me>
+            </p>
+
+            <definition xml:id="def-so2-resonance">
+                <title>Resonance</title>
+                <statement>
+                    <p>
+                        In an undamped oscillatory system,
+                        <term>resonance</term> occurs when the
+                        frequency of a sinusoidal forcing term
+                        agrees with a natural frequency of
+                        the associated homogeneous system,
+                        producing oscillations whose amplitude
+                        grows over time.
+                    </p>
+                </statement>
+            </definition>
+
+            <figure xml:id="fig-so2-resonance">
+                <caption>
+                    Comparing resonant and nonresonant responses
+                    to sinusoidal forcing.
+                </caption>
+                <interactive label="so2-resonance"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="3:2">
+                    <slate surface="doenetml">
+                        <xi:include
+                            href="img/so2-resonance.doenetml"
+                            parse="text"/>
+                    </slate>
+                </interactive>
+            </figure>
+
+            <p>
+                Although the forcing term remains bounded,
+                the resulting resonant solution is unbounded.
+                Thus, bounded forcing does not necessarily
+                produce bounded solutions.
+            </p>
+
+            <p>
+                The algebraic modification of multiplying a
+                candidate by <m>x</m> has a meaningful
+                interpretation: it reflects the interaction
+                between the forcing function and the natural
+                behavior of the system.
+            </p>
+
+            <p>
+                We will investigate the physical significance
+                of this phenomenon when studying mechanical
+                and electrical systems.
+            </p>
+
+        </subsubsection>
+
+    </subsection>
+
+    <subsection xml:id="sec-so2-higher-order">
+        <title>Higher-Order Nonhomogeneous Differential Equations</title>
+
+        <p>
+            Although many of our examples have involved
+            second-order differential equations, the underlying
+            ideas do not depend on the order of the equation.
+        </p>
+
+        <p>
+            For an <m>n</m>th-order linear constant-coefficient
+            differential equation
+            <me>
+                a_ny^{(n)}+a_{n-1}y^{(n-1)}
+                +\cdots+a_1y'+a_0y=g(x),
+            </me>
+            we still have
+            <me>
+                y=y_h+y_p.
+            </me>
+        </p>
+
+        <p>
+            The associated homogeneous solution is determined
+            by the roots of the characteristic polynomial
+            <me>
+                P(r)=a_nr^n+a_{n-1}r^{n-1}
+                +\cdots+a_1r+a_0.
+            </me>
+            The particular solution can be determined using
+            the same candidate-selection and modification
+            principles developed for second-order equations.
+        </p>
+
+        <example>
+            <statement>
+                <p>
+                    Determine the general solution to
+                    <me>
+                        y'''-y'=6e^x+2.
+                    </me>
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    The associated characteristic equation is
+                    <me>
+                        r^3-r=r(r-1)(r+1)=0.
+                    </me>
+                    Its roots are <m>0</m>, <m>1</m>, and
+                    <m>-1</m>. Consequently,
+                    <me>
+                        y_h=c_1+c_2e^x+c_3e^{-x}.
+                    </me>
+                </p>
+
+                <p>
+                    Consider the exponential forcing term
+                    <m>6e^x</m>. Since <m>1</m> is a simple
+                    characteristic root, suppose
+                    <me>
+                        y_{p,1}=Axe^x.
+                    </me>
+                    Differentiating gives
+                    <md>
+                        <mrow>y_{p,1}'\amp=A(x+1)e^x</mrow>
+                        <mrow>y_{p,1}''\amp=A(x+2)e^x</mrow>
+                        <mrow>y_{p,1}'''\amp=A(x+3)e^x.</mrow>
+                    </md>
+                    Thus,
+                    <me>
+                        y_{p,1}'''-y_{p,1}'=2Ae^x.
+                    </me>
+                    Equating this expression with <m>6e^x</m>
+                    gives <m>A=3</m>.
+                </p>
+
+                <p>
+                    Now consider the constant forcing term
+                    <m>2</m>. Since zero is a simple
+                    characteristic root, suppose
+                    <me>
+                        y_{p,2}=Bx.
+                    </me>
+                    Substitution gives
+                    <me>
+                        -B=2,
+                    </me>
+                    so <m>B=-2</m>.
+                </p>
+
+                <p>
+                    Combining the particular solutions gives
+                    <me>
+                        y_p=3xe^x-2x.
+                    </me>
+                    Therefore, the general solution is
+                    <me>
+                        y=c_1+c_2e^x+c_3e^{-x}
+                        +3xe^x-2x.
+                    </me>
+                </p>
+            </solution>
+        </example>
+
+        <p>
+            The order of the equation determines the number
+            of independent homogeneous solutions and the
+            number of arbitrary constants. It does not change
+            the underlying structure of the method.
+        </p>
+
+        <p>
+            For an <m>n</m>th-order constant-coefficient
+            differential equation, specifying <m>n</m> initial
+            conditions at a common point determines a unique
+            solution, provided the forcing term is continuous
+            on the interval under consideration.
+        </p>
+
+    </subsection>
+
+    <subsection xml:id="sec-so2-synthesis">
+        <title>Synthesis and Limitations</title>
+
+        <p>
+            Our study of linear nonhomogeneous differential
+            equations has revealed that the solution family
+            retains the structure of the associated homogeneous
+            solution family while incorporating a response to
+            the forcing term.
+        </p>
+
+        <p>
+            The process of solving a linear nonhomogeneous
+            constant-coefficient differential equation by
+            undetermined coefficients can be summarized as
+            follows:
+            <ol>
+                <li>
+                    <p>
+                        Determine the associated homogeneous
+                        equation and its characteristic polynomial.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Use the characteristic roots to construct
+                        the homogeneous solution <m>y_h</m>.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Identify the structure of the forcing
+                        term. Decompose sums of forcing functions
+                        when appropriate.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Select a candidate for each particular
+                        solution based on the behavior of the
+                        forcing functions under differentiation.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Examine the corresponding characteristic
+                        roots and modify each candidate by the
+                        appropriate power of <m>x</m>.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Substitute the candidates into the
+                        differential equation and determine
+                        their coefficients.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Combine the homogeneous and particular
+                        solutions to obtain
+                        <me>
+                            y=y_h+y_p.
+                        </me>
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Apply any initial conditions to the
+                        complete solution and verify the result.
+                    </p>
+                </li>
+            </ol>
+        </p>
+
+        <p>
+            Although this method is effective for many forcing
+            functions, it is not a universal method for solving
+            linear nonhomogeneous differential equations.
+        </p>
+
+        <p>
+            Consider, for example, the differential equations
+            <md>
+                <mrow>y''+y\amp=e^x</mrow>
+                <mrow>y''+y\amp=\frac1x</mrow>
+                <mrow>y''+y\amp=\ln x.</mrow>
+            </md>
+            Each equation has the same associated homogeneous
+            equation. However, the forcing functions have
+            substantially different behavior under
+            differentiation.
+        </p>
+
+        <p>
+            The exponential function is preserved under
+            differentiation up to multiplication by a constant.
+            In contrast, repeated differentiation of
+            <m>1/x</m> produces an increasing collection of
+            negative powers of <m>x</m>, while repeated
+            differentiation of <m>\ln x</m> produces reciprocal
+            powers of <m>x</m>.
+        </p>
+
+        <p>
+            Consequently, the finite candidate families used
+            in the method of undetermined coefficients do not
+            generally provide a suitable approach to these
+            latter forcing functions.
+        </p>
+
+        <p>
+            This limitation concerns the method, rather than
+            the existence of solutions to the differential
+            equation.
+        </p>
+
+        <p>
+            We have also seen that the forcing term and the
+            characteristic polynomial must be considered
+            together. A forcing function that is easily handled
+            by one differential operator may require a
+            substantially different candidate when acted upon
+            by another differential operator.
+        </p>
+
+        <p>
+            Our next investigation returns to the Laplace
+            transform. Rather than constructing candidate
+            functions directly in the original variable, we
+            will transform the differential equation into an
+            algebraic equation in another variable.
+        </p>
+
+        <p>
+            This alternative representation will allow us to
+            incorporate initial conditions directly into the
+            solution process and will prepare us to investigate
+            forcing functions that change abruptly or act over
+            very short periods of time.
+        </p>
+
+    </subsection>
+
 </section>

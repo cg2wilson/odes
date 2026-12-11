@@ -1,0 +1,143 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo3-representation-synthesis">
+
+    <diagram dimensions="(600,330)" margins="10">
+
+        <polygon at="original-problem"
+                 points="((10,215),(270,215),(270,320),(10,320))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(140,295)"
+               color="black">
+            Initial Value Problem
+        </label>
+
+        <label anchor="(140,265)"
+               color="black">
+            <m>ay'+by=f(t)</m>
+        </label>
+
+        <label anchor="(140,240)"
+               color="black">
+            <m>y(0)=c</m>
+        </label>
+
+
+        <polygon at="algebraic-equation"
+                 points="((330,215),(590,215),(590,320),(330,320))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(460,295)"
+               color="black">
+            Algebraic Equation
+        </label>
+
+        <label anchor="(460,255)"
+               color="black">
+            <m>(as+b)Y(s)-ac=F(s)</m>
+        </label>
+
+
+        <polygon at="transformed-solution"
+                 points="((330,10),(590,10),(590,115),(330,115))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(460,90)"
+               color="black">
+            Transformed Solution
+        </label>
+
+        <label anchor="(460,50)"
+               color="black">
+            <m>Y(s)=\frac{F(s)+ac}{as+b}</m>
+        </label>
+
+
+        <polygon at="original-solution"
+                 points="((10,10),(270,10),(270,115),(10,115))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(140,90)"
+               color="black">
+            Solution
+        </label>
+
+        <label anchor="(140,50)"
+               color="black">
+            <m>y(t)</m>
+        </label>
+
+
+        <line at="transform-arrow"
+              p1="(275,267.5)"
+              p2="(325,267.5)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+        <line at="algebra-arrow"
+              p1="(460,210)"
+              p2="(460,120)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+        <line at="inverse-arrow"
+              p1="(325,62.5)"
+              p2="(275,62.5)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+        <line at="verification-arrow"
+              p1="(140,120)"
+              p2="(140,210)"
+              arrows="1"
+              stroke="black"
+              thickness="2"
+              dash="6 4"/>
+
+
+        <annotations text="Four boxes connected by arrows representing different mathematical representations of an initial value problem.">
+
+            <annotation ref="original-problem"
+                        text="The original initial value problem contains a first-order linear differential equation and an initial condition."/>
+
+            <annotation ref="algebraic-equation"
+                        text="An algebraic equation involving Y of s and F of s."/>
+
+            <annotation ref="transformed-solution"
+                        text="An expression for Y of s obtained by solving the algebraic equation."/>
+
+            <annotation ref="original-solution"
+                        text="The solution y of t in the original domain."/>
+
+            <annotation ref="transform-arrow"
+                        text="A solid arrow from the initial value problem to the algebraic equation."/>
+
+            <annotation ref="algebra-arrow"
+                        text="A solid arrow from the algebraic equation to the transformed solution."/>
+
+            <annotation ref="inverse-arrow"
+                        text="A solid arrow from the transformed solution to the original solution."/>
+
+            <annotation ref="verification-arrow"
+                        text="A dashed arrow from the original solution back to the initial value problem."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

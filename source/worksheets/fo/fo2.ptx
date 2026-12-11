@@ -1,1155 +1,1317 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<worksheet xml:id="worksheet-FO2"
+           xmlns:xi="http://www.w3.org/2001/XInclude">
 
-<worksheet xml:id="worksheet-FO2">
+    <title>FO2: Separation of Variables</title>
 
-  <title>FO2: Separation of Variables</title>
+    <introduction>
+        <objectives>
+            <ul>
+                <li>
+                    <p>
+                        I can determine when to use separation of
+                        variables to solve a first-order differential
+                        equation and appropriately apply the technique
+                        to find a solution.
+                    </p>
+                </li>
+            </ul>
+        </objectives>
 
-  <introduction>
-    <objectives>
-      <ul>
-        <li>
-          <p>
-            I can determine when to use separation of
-      variables to solve a first-order differential
-      equation and appropriately apply the technique
-      to find a solution.
-          </p>
-        </li>
-      </ul>
-    </objectives>
-
-    <p>
-      Throughout these investigations, your group
-      will examine the structure of differential
-      equations, develop a technique for determining
-      their solutions, and investigate the mathematical
-      considerations involved in applying that technique.
-    </p>
-
-    <p>
-      Everyone should contribute to the mathematical
-      discussions and be prepared to explain the
-      reasoning behind the group's conclusions.
-    </p>
-  </introduction>
-
-
-  <!-- INVESTIGATION 1 -->
-
-  <page>
-
-    <exercise xml:id="FO2-investigation-1">
-
-      <title>Recognizing Mathematical Structure</title>
-
-      <introduction>
         <p>
-          Consider the following differential equations.
-          Although each equation is first-order, the
-          relationships between the independent and
-          dependent variables differ.
-        </p>
-
-        <sbsgroup widths="30% 30% 30%"
-                  margins="0%">
-
-          <sidebyside>
-            <stack>
-              <p><em>Equation A</em></p>
-              <p><m>y'=xy</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Equation B</em></p>
-              <p><m>y'=x+y</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Equation C</em></p>
-              <p><m>y'=x(1+y^2)</m></p>
-            </stack>
-          </sidebyside>
-
-          <sidebyside>
-            <stack>
-              <p><em>Equation D</em></p>
-              <p><m>y'=x^2+xy</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Equation E</em></p>
-              <p><m>y'=e^{x+y}</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Equation F</em></p>
-              <p><m>y'=x^2+x^2y+xy+x</m></p>
-            </stack>
-          </sidebyside>
-
-          <sidebyside>
-            <stack>
-              <p><em>Equation G</em></p>
-              <p><m>y'=\dfrac{x}{1+y}</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Equation H</em></p>
-              <p><m>y'=x^2+1</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Equation I</em></p>
-              <p><m>y'=y^2-4</m></p>
-            </stack>
-          </sidebyside>
-
-        </sbsgroup>
-      </introduction>
-
-      <task workspace="0.75in">
-        <title>Sort</title>
-
-        <statement>
-          <p>
-            Without attempting to solve the differential
-            equations, organize them into collections
-            based on similarities in their mathematical
-            structure.
-          </p>
-
-          <p>
-            Discuss possible ways of organizing the
-            equations and explain the criteria your
-            group ultimately chooses.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.25in">
-        <title>Investigate</title>
-
-        <statement>
-          <p>
-            Determine which equations can be expressed
-            in the form
-            <md>
-              <mrow>\frac{dy}{dx}=f(x)g(y).</mrow>
-            </md>
-            For each equation that can be expressed
-            in this form, identify appropriate
-            functions <m>f</m> and <m>g</m>.
-          </p>
-
-          <p>
-            Consider whether algebraic manipulation
-            might reveal a structure that is not
-            immediately apparent.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Evaluate</title>
-
-        <statement>
-          <p>
-            A student claims that a differential
-            equation cannot have the desired
-            structure if its right-hand side
-            contains addition.
-          </p>
-
-          <p>
-            Develop a mathematical response to
-            this claim using examples from the
-            preceding investigation.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Generalize</title>
-
-        <statement>
-          <p>
-            A first-order differential equation
-            that can be expressed in the form
-            <md>
-              <mrow>y'=f(x)g(y)</mrow>
-            </md>
-            is called a <term>separable differential
-            equation</term>.
-          </p>
-
-          <p>
-            Develop a strategy for recognizing
-            whether a differential equation is
-            separable. What features should you
-            examine before making a decision?
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 2 -->
-
-  <page>
-
-    <exercise xml:id="FO2-investigation-2">
-
-      <title>Why Does Separation Work?</title>
-
-      <introduction>
-        <p>
-          Suppose that <m>y</m> is a differentiable
-          function of <m>x</m> satisfying
-          <md>
-            <mrow>y'=xy.</mrow>
-          </md>
-          For now, suppose that <m>y(x)\neq 0</m>
-          throughout the interval under consideration.
+            In FO1, we investigated what it means for a function
+            or family of functions to satisfy a differential
+            equation. We will now investigate how the mathematical
+            structure of a differential equation can help us
+            determine its solutions.
         </p>
 
         <p>
-          Two students propose different approaches
-          to determining a solution.
-        </p>
-
-        <sidebyside widths="48% 48%"
-                    margins="0%"
-                    valign="top">
-
-          <stack>
-            <p><em>Student A</em></p>
-
-            <p>
-              Rearrange the differential equation
-              to obtain
-              <md>
-                <mrow>\frac{1}{y}\,dy=x\,dx.</mrow>
-              </md>
-              Integrate both sides.
-            </p>
-          </stack>
-
-          <stack>
-            <p><em>Student B</em></p>
-
-            <p>
-              Divide both sides by <m>y</m>
-              to obtain
-              <md>
-                <mrow>\frac{1}{y}\frac{dy}{dx}=x.</mrow>
-              </md>
-              Recognize the left-hand side as
-              the derivative of a composition
-              of functions.
-            </p>
-          </stack>
-
-        </sidebyside>
-      </introduction>
-
-      <task workspace="0.75in">
-        <title>Discuss</title>
-
-        <statement>
-          <p>
-            Compare the two approaches.
-            What mathematical operations
-            are the students performing?
-            In what ways are their approaches
-            similar or different?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Connect</title>
-
-        <statement>
-          <p>
-            Use the chain rule to compute
-            <md>
-              <mrow>\frac{d}{dx}\ln|y(x)|.</mrow>
-            </md>
-            How does your result relate to
-            Student B's approach?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Investigate</title>
-
-        <statement>
-          <p>
-            Carry out both students' approaches
-            and compare the resulting equations.
-          </p>
-
-          <p>
-            Do the approaches produce equivalent
-            relationships between <m>x</m> and
-            <m>y</m>? Explain.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.25in">
-        <title>Generalize</title>
-
-        <statement>
-          <p>
-            Now suppose that <m>y</m> satisfies
-            the separable differential equation
-            <md>
-              <mrow>y'=f(x)g(y),</mrow>
-            </md>
-            where <m>g(y(x))\neq 0</m> throughout
-            the interval under consideration.
-          </p>
-
-          <p>
-            Suppose that <m>G</m> is an
-            antiderivative of <m>1/g</m>.
-            Use the chain rule to explain why
-            <md>
-              <mrow>\frac{d}{dx}G(y(x))=f(x).</mrow>
-            </md>
-          </p>
-
-          <p>
-            What relationship between <m>x</m>
-            and <m>y</m> follows from this equation?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Justify</title>
-
-        <statement>
-          <p>
-            Explain why the technique of
-            separation of variables works.
-            Your explanation should describe
-            the mathematical ideas underlying
-            the technique rather than simply
-            list its computational steps.
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 3 -->
-
-  <page>
-
-    <exercise xml:id="FO2-investigation-3">
-
-      <title>Comparing Solution Processes</title>
-
-      <introduction>
-        <p>
-          Each of the following differential
-          equations is separable, but applying
-          separation of variables leads to
-          different mathematical considerations.
-        </p>
-
-        <sbsgroup widths="48% 48%"
-                  margins="0%">
-
-          <sidebyside>
-            <stack>
-              <p><em>Investigation A</em></p>
-              <p><m>y'=3x^2y</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Investigation B</em></p>
-              <p><m>y'=xy^2</m></p>
-            </stack>
-          </sidebyside>
-
-          <sidebyside>
-            <stack>
-              <p><em>Investigation C</em></p>
-              <p><m>y'=\dfrac{x}{y}</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Investigation D</em></p>
-              <p><m>y'=\dfrac{1+y^2}{1+x^2}</m></p>
-            </stack>
-          </sidebyside>
-
-        </sbsgroup>
-      </introduction>
-
-      <task workspace="1.5in">
-        <title>Investigate</title>
-
-        <statement>
-          <p>
-            Distribute the differential equations
-            among your group members.
-          </p>
-
-          <p>
-            Apply separation of variables to
-            determine a family of solutions to
-            your assigned equation.
-            Record any restrictions introduced
-            during the solution process.
-          </p>
-
-          <p>
-            Verify your result by differentiating
-            the relationship you obtained.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.25in">
-        <title>Compare</title>
-
-        <statement>
-          <p>
-            Share your solution processes with
-            one another. Organize your collective
-            results in the following table.
-          </p>
-
-          <tabular>
-            <row header="yes" bottom="minor">
-              <cell>Equation</cell>
-              <cell>Integrated relationship</cell>
-              <cell>Explicit solution</cell>
-              <cell>Restrictions</cell>
-            </row>
-
-            <row>
-              <cell>A</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell>B</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell>C</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell>D</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-          </tabular>
-
-          <p>
-            What mathematical steps were common
-            to all four investigations?
-            What difficulties were specific
-            to particular equations?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Discuss</title>
-
-        <statement>
-          <p>
-            In Investigation C, separation
-            of variables produces a relationship
-            involving <m>y^2</m>.
-          </p>
-
-          <p>
-            Why might this relationship describe
-            more than one explicit function?
-            Can both branches represent solutions?
-            What restrictions must be considered?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Evaluate</title>
-
-        <statement>
-          <p>
-            A student claims that separation
-            of variables has not successfully
-            solved a differential equation
-            unless the resulting relationship
-            can be expressed explicitly as
-            <m>y=h(x)</m>.
-          </p>
-
-          <p>
-            Discuss the merits and limitations
-            of this claim.
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 4 -->
-
-  <page>
-
-    <exercise xml:id="FO2-investigation-4">
-
-      <title>Have We Lost Any Solutions?</title>
-
-      <introduction>
-        <p>
-          Recall from our investigation of
-          solutions to differential equations
-          that algebraic manipulation can
-          change the collection of solutions
-          to an equation.
+            Throughout these investigations, attend not only to
+            the computational steps involved in solving differential
+            equations, but also to the mathematical reasoning that
+            justifies those steps.
         </p>
 
         <p>
-          Consider the differential equation
-          <md>
-            <mrow>y'=y(y-2).</mrow>
-          </md>
-          Three students begin investigating
-          the equation in different ways.
+            Everyone should contribute to the mathematical
+            discussions and be prepared to explain the reasoning
+            behind the group's conclusions.
         </p>
-
-        <sidebyside widths="30% 30% 30%"
-                    margins="0%"
-                    valign="top">
-
-          <stack>
-            <p><em>Student A</em></p>
-
-            <p>
-              <md>
-                <mrow>
-                  \frac{dy}{y(y-2)}=dx
-                </mrow>
-              </md>
-            </p>
-
-            <p>
-              Separate the variables and
-              integrate.
-            </p>
-          </stack>
-
-          <stack>
-            <p><em>Student B</em></p>
-
-            <p>
-              <md>
-                <mrow>y(y-2)=0</mrow>
-              </md>
-            </p>
-
-            <p>
-              Investigate whether any constant
-              functions satisfy the equation.
-            </p>
-          </stack>
-
-          <stack>
-            <p><em>Student C</em></p>
-
-            <p>
-              Separation of variables should
-              automatically produce every
-              solution, so investigating
-              constant functions is unnecessary.
-            </p>
-          </stack>
-
-        </sidebyside>
-      </introduction>
-
-      <task workspace="0.75in">
-        <title>Discuss</title>
-
-        <statement>
-          <p>
-            What assumptions are implicit in
-            Student A's approach?
-            What mathematical purpose might
-            Student B's approach serve?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Investigate</title>
-
-        <statement>
-          <p>
-            Determine all constant functions
-            satisfying the original differential
-            equation.
-          </p>
-
-          <p>
-            Determine whether those functions
-            satisfy the separated equation
-            proposed by Student A.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.5in">
-        <title>Solve</title>
-
-        <statement>
-          <p>
-            Carry out Student A's approach
-            using the partial fraction decomposition
-            <md>
-              <mrow>
-                \frac{1}{y(y-2)}
-                =-\frac{1}{2y}
-                +\frac{1}{2(y-2)}.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Determine a family of nonconstant
-            solutions and identify the restrictions
-            on any arbitrary constants introduced
-            during the solution process.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Resolve</title>
-
-        <statement>
-          <p>
-            Reconsider Student C's claim.
-            Does the family obtained through
-            separation automatically include
-            the constant solutions?
-          </p>
-
-          <p>
-            Distinguish between solutions
-            obtained through the integration
-            process and solutions recovered
-            by examining the resulting formula.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Generalize</title>
-
-        <statement>
-          <p>
-            Suppose that a differential equation
-            can be expressed as
-            <md>
-              <mrow>y'=f(x)g(y).</mrow>
-            </md>
-            Develop a recommendation for
-            investigating solutions before
-            dividing by <m>g(y)</m>.
-          </p>
-
-          <p>
-            Explain why this recommendation
-            is mathematically necessary.
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 5 -->
-
-  <page>
-
-    <exercise xml:id="FO2-investigation-5">
-
-      <title>What Does an Initial Condition Determine?</title>
-
-      <introduction>
-        <p>
-          Consider the differential equation
-          <md>
-            <mrow>y'=y^2.</mrow>
-          </md>
-          Applying separation of variables
-          to nonzero solutions produces
-          the family
-          <md>
-            <mrow>y(x)=\frac{1}{C-x},</mrow>
-          </md>
-          where <m>C</m> is a real constant.
-        </p>
-
-        <p>
-          Your group will investigate the
-          following four initial conditions.
-        </p>
-
-        <sbsgroup widths="48% 48%"
-                  margins="0%">
-
-          <sidebyside>
-            <stack>
-              <p><em>Condition A</em></p>
-              <p><m>y(0)=1</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Condition B</em></p>
-              <p><m>y(0)=-1</m></p>
-            </stack>
-          </sidebyside>
-
-          <sidebyside>
-            <stack>
-              <p><em>Condition C</em></p>
-              <p><m>y(0)=2</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Condition D</em></p>
-              <p><m>y(0)=0</m></p>
-            </stack>
-          </sidebyside>
-
-        </sbsgroup>
-      </introduction>
-
-      <task workspace="0.75in">
-        <title>Predict</title>
-
-        <statement>
-          <p>
-            Before determining explicit solutions,
-            use the differential equation to
-            predict the behavior of solutions
-            satisfying each initial condition.
-          </p>
-
-          <p>
-            What can you conclude about their
-            slopes, monotonicity, and possible
-            constant behavior?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.25in">
-        <title>Investigate</title>
-
-        <statement>
-          <p>
-            Distribute the initial conditions
-            among your group members.
-            Determine a solution satisfying
-            each condition.
-          </p>
-
-          <p>
-            Identify the maximal interval
-            containing <m>x=0</m> on which
-            each solution is defined.
-          </p>
-
-          <p>
-            If a solution cannot be obtained
-            from the displayed family, explain
-            why and investigate whether another
-            solution exists.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.75in">
-        <title>Represent</title>
-
-        <statement>
-          <p>
-            Share your solutions and sketch
-            all four on a common set of axes.
-          </p>
-
-          <p>
-            Use your collective representation
-            to compare the behavior and domains
-            of the four solutions.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Evaluate</title>
-
-        <statement>
-          <p>
-            A student claims that the domain
-            of the solution to Condition A is
-            <md>
-              <mrow>
-                (-\infty,1)\cup(1,\infty).
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Explain the distinction between
-            the domain of the displayed formula
-            and the interval of solution to
-            the initial value problem.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Generalize</title>
-
-        <statement>
-          <p>
-            What additional information does
-            an initial condition provide when
-            solving a differential equation?
-          </p>
-
-          <p>
-            Explain why determining the value
-            of an arbitrary constant may not
-            be sufficient to completely describe
-            the solution to an initial value problem.
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 6 -->
-
-  <page>
-
-    <exercise xml:id="FO2-investigation-6">
-
-      <title>Reverse-Engineering Separable Equations</title>
-
-      <introduction>
-        <p>
-          In the preceding investigations,
-          you were given differential equations
-          and asked to determine their solutions.
-          We now reverse this process.
-        </p>
-
-        <p>
-          Your instructor will assign your
-          group one of the following mathematical
-          challenges.
-        </p>
-
-        <sbsgroup widths="48% 48%"
-                  margins="0%"
-                  valign="top">
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Challenge A</em></p>
-
-              <p>
-                Construct a separable differential
-                equation that is nonlinear and
-                has exactly two constant solutions.
-              </p>
-            </stack>
-
-            <stack>
-              <p><em>Challenge B</em></p>
-
-              <p>
-                Construct a separable differential
-                equation whose separable structure
-                is not immediately apparent.
-              </p>
-            </stack>
-
-          </sidebyside>
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Challenge C</em></p>
-
-              <p>
-                Construct a separable differential
-                equation for which integration
-                produces a logarithmic relationship
-                involving the dependent variable.
-              </p>
-            </stack>
-
-            <stack>
-              <p><em>Challenge D</em></p>
-
-              <p>
-                Construct a separable differential
-                equation for which different
-                initial conditions produce
-                solutions with different maximal
-                intervals.
-              </p>
-            </stack>
-
-          </sidebyside>
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Challenge E</em></p>
-
-              <p>
-                Construct a separable differential
-                equation for which integration
-                produces an implicit relationship
-                with multiple possible branches.
-              </p>
-            </stack>
-
-            <stack>
-              <p><em>Challenge F</em></p>
-
-              <p>
-                Construct a separable differential
-                equation having no constant
-                solutions and involving both
-                the independent and dependent
-                variables.
-              </p>
-            </stack>
-
-          </sidebyside>
-
-        </sbsgroup>
-      </introduction>
-
-      <task workspace="1in">
-        <title>Construct</title>
-
-        <statement>
-          <p>
-            Develop a differential equation
-            satisfying your assigned challenge.
-            Justify why it satisfies each
-            specified condition.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.25in">
-        <title>Solve</title>
-
-        <statement>
-          <p>
-            Apply separation of variables to
-            determine a family of solutions
-            to your constructed equation.
-          </p>
-
-          <p>
-            Investigate any constant solutions
-            and identify restrictions introduced
-            during the solution process.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Exchange and Review</title>
-
-        <statement>
-          <p>
-            Exchange your differential equation
-            and assigned challenge with another
-            group, but do not provide your
-            solution process.
-          </p>
-
-          <p>
-            Investigate whether the other group's
-            equation satisfies its assigned
-            challenge. Apply separation of
-            variables and compare your results
-            with those obtained by the constructing
-            group.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Revise</title>
-
-        <statement>
-          <p>
-            Discuss any differences between
-            the two solution processes.
-            Revise your construction or
-            mathematical arguments as necessary.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.5in">
-        <title>Reflect</title>
-
-        <statement>
-          <p>
-            How does constructing a separable
-            differential equation require
-            different mathematical reasoning
-            from solving one?
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- COLLECTIVE SYNTHESIS -->
-
-  <page>
-
-    <exercise xml:id="FO2-synthesis">
-
-      <title>Developing a Collective Understanding</title>
-
-      <introduction>
-        <p>
-          Draw upon your group's work throughout
-          the preceding investigations to develop
-          responses to the following questions.
-          Your responses should communicate
-          mathematical ideas rather than simply
-          describe computational procedures.
-        </p>
-      </introduction>
-
-      <task workspace="0.75in">
-        <statement>
-          <p>
-            What mathematical structure makes
-            a differential equation separable?
-            How can that structure be recognized?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <statement>
-          <p>
-            Why does separation of variables
-            provide a technique for determining
-            solutions to differential equations?
-            Explain the role of the chain rule
-            and integration.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <statement>
-          <p>
-            Why might applying separation of
-            variables fail to produce every
-            solution to a differential equation?
-            How can this difficulty be addressed?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <statement>
-          <p>
-            What mathematical considerations
-            are involved in determining whether
-            a relationship obtained through
-            integration actually describes
-            a solution to a differential equation?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.5in">
-        <statement>
-          <p>
-            Develop a strategy that another
-            student could use when encountering
-            an unfamiliar first-order differential
-            equation.
-          </p>
-
-          <p>
-            Your strategy should explain how
-            to determine whether separation
-            of variables is appropriate,
-            how to apply the technique, and
-            how to evaluate the resulting
-            solutions.
-          </p>
-
-          <p>
-            Organize your strategy as a flowchart,
-            diagram, or mathematical explanation.
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
+    </introduction>
+
+
+    <!-- CORE INVESTIGATION 1 -->
+
+    <page>
+        <exercise xml:id="FO2-investigation-1">
+
+            <title>Recognizing Mathematical Structure</title>
+
+            <introduction>
+                <p>
+                    Consider the following first-order differential
+                    equations.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Equation</cell>
+                        <cell>Formula</cell>
+                        <cell>Equation</cell>
+                        <cell>Formula</cell>
+                    </row>
+                    <row>
+                        <cell>A</cell>
+                        <cell><m>y'=xy</m></cell>
+                        <cell>F</cell>
+                        <cell><m>y'=x^2+x^2y+xy+x</m></cell>
+                    </row>
+                    <row>
+                        <cell>B</cell>
+                        <cell><m>y'=x+y</m></cell>
+                        <cell>G</cell>
+                        <cell><m>y'=\dfrac{x}{1+y}</m></cell>
+                    </row>
+                    <row>
+                        <cell>C</cell>
+                        <cell><m>y'=x(1+y^2)</m></cell>
+                        <cell>H</cell>
+                        <cell><m>y'=x^2+1</m></cell>
+                    </row>
+                    <row>
+                        <cell>D</cell>
+                        <cell><m>y'=x^2+xy</m></cell>
+                        <cell>I</cell>
+                        <cell><m>y'=y^2-4</m></cell>
+                    </row>
+                    <row>
+                        <cell>E</cell>
+                        <cell><m>y'=e^{x+y}</m></cell>
+                        <cell>J</cell>
+                        <cell><m>y'=x^2+y^2</m></cell>
+                    </row>
+                </tabular>
+            </introduction>
+
+            <task workspace="0.4in">
+                <title>Recall</title>
+
+                <statement>
+                    <p>
+                        Drawing upon your work in FO1, classify
+                        the equations as linear or nonlinear.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Determine which equations can be expressed
+                        in the form
+                        <md>
+                            <mrow>y'=f(x)g(y).</mrow>
+                        </md>
+                        For each such equation, identify appropriate
+                        functions <m>f</m> and <m>g</m>.
+                    </p>
+
+                    <p>
+                        Consider whether factoring, exponent
+                        properties, or other algebraic manipulations
+                        reveal a structure that is not immediately
+                        apparent.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Compare</title>
+
+                <statement>
+                    <p>
+                        Organize the equations into the following
+                        four collections.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell/>
+                            <cell>Linear</cell>
+                            <cell>Nonlinear</cell>
+                        </row>
+                        <row>
+                            <cell>Separable</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Not separable</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+
+                    <p>
+                        What does your classification suggest
+                        about the relationship between linearity
+                        and separability?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Evaluate</title>
+
+                <statement>
+                    <p>
+                        Consider the following claims.
+                    </p>
+
+                    <p>
+                        <ul>
+                            <li>
+                                <p>
+                                    A differential equation cannot
+                                    be separable if its right-hand
+                                    side contains addition.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Every linear first-order
+                                    differential equation is separable.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    A separable differential equation
+                                    must explicitly contain both
+                                    <m>x</m> and <m>y</m>.
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+
+                    <p>
+                        Use examples from your investigation to
+                        evaluate each claim.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Develop a strategy for recognizing
+                        separable differential equations.
+                        What mathematical features should
+                        you examine before attempting to
+                        solve an equation?
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- CORE INVESTIGATION 2 -->
+
+    <page>
+        <exercise xml:id="FO2-investigation-2">
+
+            <title>Why Does Separation Work?</title>
+
+            <introduction>
+                <p>
+                    Suppose that <m>y</m> is a differentiable
+                    function satisfying
+                    <md>
+                        <mrow>y'=xy.</mrow>
+                    </md>
+                    For now, suppose that <m>y(x)\neq 0</m>
+                    throughout the interval under consideration.
+                </p>
+
+                <p>
+                    Two students propose different approaches
+                    to determining a solution.
+                </p>
+
+                <sidebyside widths="48% 48%"
+                            margins="0%"
+                            valign="top">
+
+                    <stack>
+                        <p><em>Student A</em></p>
+
+                        <p>
+                            Separate the variables to obtain
+                            <md>
+                                <mrow>\frac{1}{y}\,dy=x\,dx.</mrow>
+                            </md>
+                            Integrate both sides.
+                        </p>
+                    </stack>
+
+                    <stack>
+                        <p><em>Student B</em></p>
+
+                        <p>
+                            Divide both sides by <m>y</m> to obtain
+                            <md>
+                                <mrow>\frac{1}{y}\frac{dy}{dx}=x.</mrow>
+                            </md>
+                            Recognize the left-hand side as
+                            the derivative of a composition
+                            of functions.
+                        </p>
+                    </stack>
+
+                </sidebyside>
+            </introduction>
+
+            <task workspace="0.5in">
+                <title>Connect</title>
+
+                <statement>
+                    <p>
+                        Use the chain rule to compute
+                        <md>
+                            <mrow>\frac{d}{dx}\ln|y(x)|.</mrow>
+                        </md>
+                        Explain how your result relates to
+                        Student B's approach.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Carry out both students' approaches
+                        and compare the resulting relationships
+                        between <m>x</m> and <m>y</m>.
+                    </p>
+
+                    <p>
+                        In what sense are the two approaches
+                        performing the same mathematical work?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Interpret the Constant</title>
+
+                <statement>
+                    <p>
+                        Your solution process should produce
+                        a relationship of the form
+                        <md>
+                            <mrow>\ln|y|=\frac{x^2}{2}+C.</mrow>
+                        </md>
+                        Express <m>y</m> explicitly as a function
+                        of <m>x</m>.
+                    </p>
+
+                    <p>
+                        Which values are permissible for the
+                        new arbitrary constant? Explain how
+                        both positive and negative solutions
+                        arise.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Suppose that <m>y</m> satisfies
+                        <md>
+                            <mrow>y'=f(x)g(y),</mrow>
+                        </md>
+                        where <m>g(y(x))\neq 0</m> throughout
+                        the interval under consideration.
+                    </p>
+
+                    <p>
+                        Let <m>G</m> be an antiderivative of
+                        <m>1/g</m> and let <m>F</m> be an
+                        antiderivative of <m>f</m>.
+                    </p>
+
+                    <p>
+                        Use the chain rule and integration to
+                        justify the relationship
+                        <md>
+                            <mrow>G(y(x))=F(x)+C.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Evaluate</title>
+
+                <statement>
+                    <p>
+                        A student describes separation of
+                        variables as a technique that works
+                        because we can move <m>dx</m> and
+                        <m>dy</m> to opposite sides of an equation.
+                    </p>
+
+                    <p>
+                        Develop a more complete mathematical
+                        explanation that accounts for the
+                        chain rule, integration, and the
+                        restrictions on <m>g(y)</m>.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- CORE INVESTIGATION 3 -->
+
+    <page>
+        <exercise xml:id="FO2-investigation-3">
+
+            <title>Comparing Solution Processes</title>
+
+            <introduction>
+                <p>
+                    Each of the following differential equations
+                    is separable, but applying separation of
+                    variables leads to different mathematical
+                    considerations.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Investigation</cell>
+                        <cell>Differential Equation</cell>
+                    </row>
+                    <row>
+                        <cell>A</cell>
+                        <cell><m>y'=3x^2y</m></cell>
+                    </row>
+                    <row>
+                        <cell>B</cell>
+                        <cell><m>y'=xy^2</m></cell>
+                    </row>
+                    <row>
+                        <cell>C</cell>
+                        <cell><m>y'=\dfrac{x}{y}</m></cell>
+                    </row>
+                    <row>
+                        <cell>D</cell>
+                        <cell><m>y'=\dfrac{x}{1+y^2}</m></cell>
+                    </row>
+                </tabular>
+            </introduction>
+
+            <task workspace="1.5in">
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Distribute the differential equations
+                        among your group members.
+                    </p>
+
+                    <p>
+                        Apply separation of variables to
+                        determine a family of solutions to
+                        your assigned equation.
+                    </p>
+
+                    <p>
+                        Record restrictions introduced during
+                        the solution process, investigate any
+                        excluded constant solutions, and verify
+                        the resulting relationship through
+                        differentiation.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Compare</title>
+
+                <statement>
+                    <p>
+                        Share your solution processes and
+                        organize your collective results.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Equation</cell>
+                            <cell>Integrated Relationship</cell>
+                            <cell>Restrictions</cell>
+                            <cell>Constant Solutions</cell>
+                        </row>
+                        <row>
+                            <cell>A</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>B</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>C</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>D</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Investigate Multiple Branches</title>
+
+                <statement>
+                    <p>
+                        Investigation C produces a relationship
+                        that can describe more than one function.
+                        Consider the particular relationship
+                        <md>
+                            <mrow>y^2=x^2+1.</mrow>
+                        </md>
+                    </p>
+
+                    <figure>
+                        <image width="60%">
+                            <xi:include href="img/fo2-implicit-branches.xml"/>
+                        </image>
+                    </figure>
+
+                    <p>
+                        Identify the explicit functions represented
+                        by the two branches. Determine whether
+                        each satisfies the original differential
+                        equation.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Evaluate Implicit Solutions</title>
+
+                <statement>
+                    <p>
+                        Investigation D produces a relationship
+                        involving both <m>y</m> and <m>y^3</m>.
+                    </p>
+
+                    <p>
+                        Without explicitly solving for <m>y</m>,
+                        use implicit differentiation to verify
+                        that the relationship satisfies the
+                        differential equation.
+                    </p>
+
+                    <p>
+                        Must a solution always be expressed
+                        explicitly as <m>y=h(x)</m>?
+                        Justify your conclusion.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- CORE INVESTIGATION 4 -->
+
+    <page>
+        <exercise xml:id="FO2-investigation-4">
+
+            <title>Have We Lost Any Solutions?</title>
+
+            <introduction>
+                <p>
+                    Recall from FO1 that algebraic manipulation
+                    can change the collection of solutions to
+                    an equation.
+                </p>
+
+                <p>
+                    Consider the differential equation
+                    <md>
+                        <mrow>y'=y(y-2).</mrow>
+                    </md>
+                    Three students begin investigating the
+                    equation in different ways.
+                </p>
+
+                <sidebyside widths="30% 30% 30%"
+                            margins="0%"
+                            valign="top">
+
+                    <stack>
+                        <p><em>Student A</em></p>
+
+                        <p>
+                            Separate the variables.
+                            <md>
+                                <mrow>\frac{dy}{y(y-2)}=dx.</mrow>
+                            </md>
+                        </p>
+                    </stack>
+
+                    <stack>
+                        <p><em>Student B</em></p>
+
+                        <p>
+                            Investigate constant solutions by
+                            considering
+                            <md>
+                                <mrow>y(y-2)=0.</mrow>
+                            </md>
+                        </p>
+                    </stack>
+
+                    <stack>
+                        <p><em>Student C</em></p>
+
+                        <p>
+                            Separation of variables should
+                            automatically produce every solution,
+                            so examining constant solutions
+                            is unnecessary.
+                        </p>
+                    </stack>
+
+                </sidebyside>
+            </introduction>
+
+            <task workspace="0.5in">
+                <title>Predict</title>
+
+                <statement>
+                    <p>
+                        What assumptions are implicit in
+                        Student A's approach? What mathematical
+                        purpose might Student B's approach serve?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Investigate Constant Solutions</title>
+
+                <statement>
+                    <p>
+                        Determine all constant functions satisfying
+                        the original differential equation.
+                        Verify each by substitution.
+                    </p>
+
+                    <p>
+                        Are these functions permitted in the
+                        separated equation?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.5in">
+                <title>Solve</title>
+
+                <statement>
+                    <p>
+                        Carry out Student A's approach using
+                        the partial fraction decomposition
+                        <md>
+                            <mrow>
+                                \frac{1}{y(y-2)}
+                                =-\frac{1}{2y}
+                                +\frac{1}{2(y-2)}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Determine a family of nonconstant
+                        solutions. Track the restrictions on
+                        the arbitrary constants introduced
+                        during your solution process.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Recover Excluded Solutions</title>
+
+                <statement>
+                    <p>
+                        One way of expressing the resulting
+                        family is
+                        <md>
+                            <mrow>y=\frac{2}{1-Ce^{2x}}.</mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Investigate the following questions.
+                    </p>
+
+                    <p>
+                        <ul>
+                            <li>
+                                <p>
+                                    Is <m>C=0</m> permitted by
+                                    the original integration process?
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Does substituting <m>C=0</m>
+                                    into the resulting formula
+                                    produce a solution?
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Can every constant solution
+                                    be recovered from this formula?
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Reconsider Student C's claim.
+                        Distinguish between solutions obtained
+                        directly through separation and solutions
+                        recovered by examining the original
+                        differential equation or resulting formula.
+                    </p>
+
+                    <p>
+                        Develop a recommendation for investigating
+                        solutions to <m>y'=f(x)g(y)</m> before
+                        dividing by <m>g(y)</m>.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- CORE INVESTIGATION 5 -->
+
+    <page>
+        <exercise xml:id="FO2-investigation-5">
+
+            <title>What Does an Initial Condition Determine?</title>
+
+            <introduction>
+                <p>
+                    In FO1, we investigated the importance of
+                    specifying an interval on which a function
+                    satisfies a differential equation.
+                </p>
+
+                <p>
+                    Consider the differential equation
+                    <md>
+                        <mrow>y'=y^2.</mrow>
+                    </md>
+                    Separation of variables applied to nonzero
+                    solutions produces the family
+                    <md>
+                        <mrow>y(x)=\frac{1}{C-x}.</mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Your group will investigate four initial
+                    conditions.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Condition A</cell>
+                        <cell>Condition B</cell>
+                        <cell>Condition C</cell>
+                        <cell>Condition D</cell>
+                    </row>
+                    <row>
+                        <cell><m>y(0)=1</m></cell>
+                        <cell><m>y(0)=-1</m></cell>
+                        <cell><m>y(0)=2</m></cell>
+                        <cell><m>y(0)=0</m></cell>
+                    </row>
+                </tabular>
+            </introduction>
+
+            <task workspace="0.4in">
+                <title>Predict</title>
+
+                <statement>
+                    <p>
+                        Before determining explicit solutions,
+                        use the differential equation to predict
+                        the initial slope and possible monotonic
+                        behavior of each solution.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Distribute the initial conditions among
+                        your group members. Determine a solution
+                        satisfying each condition and identify
+                        its maximal interval containing <m>x=0</m>.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Condition</cell>
+                            <cell>Solution</cell>
+                            <cell>Maximal Interval</cell>
+                        </row>
+                        <row>
+                            <cell>A</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>B</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>C</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>D</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.25in">
+                <title>Represent</title>
+
+                <statement>
+                    <p>
+                        Sketch all four solutions on the
+                        coordinate system below. Sketch only
+                        the portion of each solution belonging
+                        to its maximal interval.
+                    </p>
+
+                    <figure>
+                        <image width="75%">
+                            <xi:include href="img/fo2-ivp-sketches.xml"/>
+                        </image>
+                    </figure>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Evaluate</title>
+
+                <statement>
+                    <p>
+                        A student claims that the solution to
+                        Condition A has domain
+                        <md>
+                            <mrow>(-\infty,1)\cup(1,\infty).</mrow>
+                        </md>
+                        Explain the distinction between the
+                        domain of the formula and the interval
+                        of solution to the initial value problem.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Replace the four initial conditions
+                        with the general condition
+                        <m>y(0)=y_0</m>.
+                    </p>
+
+                    <p>
+                        Express the solution in terms of
+                        <m>y_0</m> and determine how its maximal
+                        interval depends on whether <m>y_0</m>
+                        is positive, negative, or zero.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- CORE SYNTHESIS -->
+
+    <page>
+        <exercise xml:id="FO2-synthesis">
+
+            <title>Developing a Collective Understanding</title>
+
+            <introduction>
+                <p>
+                    Draw upon your group's investigations to
+                    develop a mathematical explanation of
+                    separation of variables.
+                </p>
+            </introduction>
+
+            <task workspace="0.75in">
+                <title>Connect Structure and Technique</title>
+
+                <statement>
+                    <p>
+                        Why does the structure
+                        <m>y'=f(x)g(y)</m> allow us to recover
+                        a relationship between <m>x</m> and
+                        <m>y</m> through integration?
+                    </p>
+
+                    <p>
+                        Explain the role of the chain rule.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Evaluate a Solution Process</title>
+
+                <statement>
+                    <p>
+                        A student describes their solution
+                        process as follows.
+                    </p>
+
+                    <p>
+                        <em>
+                            I separated the variables, integrated
+                            both sides, and solved for y.
+                            Therefore, I have found every
+                            solution to the differential equation.
+                        </em>
+                    </p>
+
+                    <p>
+                        What additional mathematical considerations
+                        might be necessary before accepting
+                        this conclusion?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Develop a Strategy</title>
+
+                <statement>
+                    <p>
+                        The following diagram identifies several
+                        considerations involved in separation
+                        of variables.
+                    </p>
+
+                    <figure>
+                        <image width="90%">
+                            <xi:include href="img/fo2-solution-process.xml"/>
+                        </image>
+                    </figure>
+
+                    <p>
+                        Use the diagram to develop a strategy
+                        for solving an unfamiliar separable
+                        differential equation.
+                    </p>
+
+                    <p>
+                        Explain why each consideration is
+                        mathematically important.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Looking Forward</title>
+
+                <statement>
+                    <p>
+                        Consider the differential equation
+                        <md>
+                            <mrow>y'+2y=x.</mrow>
+                        </md>
+                        Classify the equation according to its
+                        order, linearity, and separability.
+                    </p>
+
+                    <p>
+                        What does this example suggest about
+                        the need for additional techniques
+                        for solving differential equations?
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- EXTENSION INVESTIGATION 1 -->
+
+    <page>
+        <exercise xml:id="FO2-investigation-models">
+
+            <title>Extension: From Rates to Mathematical Models</title>
+
+            <introduction>
+                <p>
+                    Differential equations frequently arise
+                    from assumptions about how quantities
+                    change.
+                </p>
+
+                <p>
+                    Consider three quantities whose initial
+                    values are all equal to <m>10</m>.
+                    Their rates of change are described by
+                    the following differential equations.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Model</cell>
+                        <cell>Differential Equation</cell>
+                    </row>
+                    <row>
+                        <cell>A</cell>
+                        <cell><m>y'=0.2y</m></cell>
+                    </row>
+                    <row>
+                        <cell>B</cell>
+                        <cell><m>y'=0.2y(1-y/50)</m></cell>
+                    </row>
+                    <row>
+                        <cell>C</cell>
+                        <cell><m>y'=0.2(50-y)</m></cell>
+                    </row>
+                </tabular>
+            </introduction>
+
+            <task workspace="0.75in">
+                <title>Interpret</title>
+
+                <statement>
+                    <p>
+                        Describe in words how the rate of
+                        change depends on the quantity in
+                        each model.
+                    </p>
+
+                    <p>
+                        What mathematical role does the value
+                        <m>50</m> play in Models B and C?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Predict</title>
+
+                <statement>
+                    <p>
+                        Determine the initial rate of change
+                        in each model.
+                    </p>
+
+                    <p>
+                        Predict how the quantities will behave
+                        over time. Which quantities might
+                        approach a limiting value?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.5in">
+                <title>Solve</title>
+
+                <statement>
+                    <p>
+                        Distribute the models among your group
+                        members. Use separation of variables
+                        to solve each initial value problem.
+                    </p>
+
+                    <p>
+                        For Model B, the following partial
+                        fraction decomposition may be useful.
+                        <md>
+                            <mrow>
+                                \frac{1}{y(1-y/50)}
+                                =\frac{1}{y}+\frac{1}{50-y}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Identify any constant solutions excluded
+                        during the solution process.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.25in">
+                <title>Compare</title>
+
+                <statement>
+                    <p>
+                        The following diagram represents the
+                        three solutions for nonnegative time.
+                        Identify the model corresponding to
+                        each curve.
+                    </p>
+
+                    <figure>
+                        <image width="85%">
+                            <xi:include href="img/fo2-model-comparison.xml"/>
+                        </image>
+                    </figure>
+
+                    <p>
+                        Use both the explicit solutions and
+                        the original differential equations
+                        to justify your identifications.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Interpret the Results</title>
+
+                <statement>
+                    <p>
+                        Models B and C approach the same
+                        limiting value. Does this mean that
+                        they describe the same relationship
+                        between a quantity and its rate
+                        of change?
+                    </p>
+
+                    <p>
+                        Explain how the mathematical structure
+                        of each equation influences the
+                        behavior of its solutions.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- EXTENSION INVESTIGATION 2 -->
+
+    <page>
+        <exercise xml:id="FO2-investigation-6">
+
+            <title>Extension: Reverse-Engineering Separable Equations</title>
+
+            <introduction>
+                <p>
+                    Rather than beginning with a differential
+                    equation and determining its solutions,
+                    your group will construct a differential
+                    equation exhibiting specified mathematical
+                    properties.
+                </p>
+
+                <p>
+                    Select or receive one of the following
+                    challenges.
+                </p>
+
+                <p>
+                    <ul>
+                        <li>
+                            <p>
+                                <em>Challenge A:</em>
+                                Construct a separable differential
+                                equation having exactly two
+                                constant solutions.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <em>Challenge B:</em>
+                                Construct a differential equation
+                                that is both separable and nonlinear.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <em>Challenge C:</em>
+                                Construct a separable differential
+                                equation for which integration
+                                produces a logarithmic relationship
+                                involving the dependent variable.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <em>Challenge D:</em>
+                                Construct a separable differential
+                                equation for which different
+                                initial conditions produce solutions
+                                with different maximal intervals.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <em>Challenge E:</em>
+                                Construct a separable differential
+                                equation for which integration
+                                produces an implicit relationship
+                                with multiple possible branches.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <em>Challenge F:</em>
+                                Construct a separable differential
+                                equation having no constant solutions
+                                and involving both the independent
+                                and dependent variables.
+                            </p>
+                        </li>
+                    </ul>
+                </p>
+            </introduction>
+
+            <task workspace="0.75in">
+                <title>Construct</title>
+
+                <statement>
+                    <p>
+                        Develop a differential equation satisfying
+                        your assigned challenge.
+                    </p>
+
+                    <p>
+                        Explain how the functions <m>f(x)</m>
+                        and <m>g(y)</m> in your construction
+                        produce the desired mathematical properties.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.25in">
+                <title>Solve and Verify</title>
+
+                <statement>
+                    <p>
+                        Apply separation of variables to determine
+                        a family of solutions to your constructed
+                        equation.
+                    </p>
+
+                    <p>
+                        Investigate constant solutions, identify
+                        restrictions introduced during the solution
+                        process, and verify your results.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <title>Exchange and Review</title>
+
+                <statement>
+                    <p>
+                        Exchange your differential equation and
+                        assigned challenge with another group,
+                        but do not provide your solution process.
+                    </p>
+
+                    <p>
+                        Investigate whether the other group's
+                        equation satisfies its assigned challenge.
+                        Solve the equation and compare your results
+                        with those obtained by the constructing
+                        group.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Reflect</title>
+
+                <statement>
+                    <p>
+                        How does constructing a differential
+                        equation with specified solution properties
+                        require different mathematical reasoning
+                        from solving a given differential equation?
+                    </p>
+
+                    <p>
+                        What connections between the structure
+                        of a differential equation and the
+                        properties of its solutions became
+                        apparent during this investigation?
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
 
 </worksheet>

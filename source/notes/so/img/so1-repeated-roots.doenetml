@@ -1,0 +1,73 @@
+
+<p>
+    The differential equation <m>y''+2y'+y=0</m>
+    has a repeated characteristic root of -1.
+</p>
+
+<p>
+    Its fundamental solutions are <m>e^{-x}</m>
+    and <m>xe^{-x}</m>.
+</p>
+
+<slider name="c1"
+        from="-3"
+        to="3"
+        step="0.5"
+        initialValue="1"
+        showValue="true">
+    <label>Coefficient of the exponential solution</label>
+</slider>
+
+<slider name="c2"
+        from="-3"
+        to="3"
+        step="0.5"
+        initialValue="3"
+        showValue="true">
+    <label>Coefficient of the polynomial-exponential solution</label>
+</slider>
+
+<graph xmin="0"
+       xmax="6"
+       ymin="-4"
+       ymax="4">
+
+    <xLabel>x</xLabel>
+    <yLabel>y</yLabel>
+
+    <function styleNumber="2">
+        $c1*e^(-x)
+    </function>
+
+    <function styleNumber="3">
+        $c2*x*e^(-x)
+    </function>
+
+    <function styleNumber="1">
+        ($c1+$c2*x)*e^(-x)
+    </function>
+
+    <point fixed="true">(0,$c1)</point>
+
+</graph>
+
+<p>
+    The selected solution is
+    <m>y(x)=($c1+($c2)x)e^{-x}</m>.
+</p>
+
+<p>
+    The initial value is <m>y(0)=$c1</m>, while
+    the initial derivative is
+    <m>y'(0)=c_2-c_1</m>.
+</p>
+
+<p>
+    Investigate how the polynomial factor changes
+    the behavior of the solution.
+</p>
+
+<p>
+    Can the solution initially increase while still
+    approaching zero in the long term?
+</p>

@@ -1,0 +1,72 @@
+
+<p>
+    Consider the differential equation
+    <m>y''+\frac12y'-\frac12y=0</m>.
+</p>
+
+<p>
+    Its characteristic roots are -1 and 1/2, so
+    its general solution is
+    <m>y=c_1e^{-x}+c_2e^{x/2}</m>.
+</p>
+
+<slider name="c1"
+        from="-3"
+        to="3"
+        step="0.25"
+        initialValue="2"
+        showValue="true">
+    <label>Coefficient of the decaying exponential</label>
+</slider>
+
+<slider name="c2"
+        from="-2"
+        to="2"
+        step="0.25"
+        initialValue="0.5"
+        showValue="true">
+    <label>Coefficient of the growing exponential</label>
+</slider>
+
+<graph xmin="0"
+       xmax="5"
+       ymin="-10"
+       ymax="10">
+
+    <xLabel>x</xLabel>
+    <yLabel>y</yLabel>
+
+    <function styleNumber="2">
+        $c1*e^(-x)
+    </function>
+
+    <function styleNumber="3">
+        $c2*e^(x/2)
+    </function>
+
+    <function styleNumber="1">
+        $c1*e^(-x)+$c2*e^(x/2)
+    </function>
+
+</graph>
+
+<p>
+    The curves represent the decaying contribution,
+    the growing contribution, and their sum.
+</p>
+
+<p>
+    The selected solution is
+    <m>y(x)=$c1 e^{-x}+($c2)e^{x/2}</m>.
+</p>
+
+<p>
+    Set the coefficient of the growing exponential
+    equal to zero. Describe the long-term behavior
+    of the resulting solution.
+</p>
+
+<p>
+    Then choose a nonzero coefficient for the growing
+    exponential and compare the resulting behavior.
+</p>

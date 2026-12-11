@@ -1,0 +1,69 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo4-wksht-concavity-regions">
+
+    <diagram dimensions="(350,350)" margins="10">
+
+        <definition>f(x,y)=x-y</definition>
+
+        <definition>g(x)=x</definition>
+
+        <definition>h(x)=x-1</definition>
+
+        <coordinates bbox="(-3,-3,3,3)">
+
+            <grid at="grid"/>
+
+            <axes at="axes"
+                  xlabel="x"
+                  ylabel="y"/>
+
+            <slope-field at="field"
+                         function="f"
+                         stroke="black"
+                         thickness="1"/>
+
+            <graph at="line-a"
+                   function="g"
+                   domain="(-3,3)"
+                   stroke="darkblue"
+                   thickness="3"
+                   dash="8 5"/>
+
+            <graph at="line-b"
+                   function="h"
+                   domain="(-2,3)"
+                   stroke="darkred"
+                   thickness="3"
+                   dash="3 4"/>
+
+            <label anchor="(1.8,2.3)"
+                   color="black">
+                <m>A</m>
+            </label>
+
+            <label anchor="(2.6,1.2)"
+                   color="black">
+                <m>B</m>
+            </label>
+
+        </coordinates>
+
+        <annotations text="Slope field corresponding to y prime equals x minus y, with two parallel dashed lines dividing the coordinate plane into three regions.">
+
+            <annotation ref="grid"
+                        text="Coordinate grid extending from negative three to three along both axes."/>
+
+            <annotation ref="field"
+                        text="Segments rise below the diagonal y equals x, are horizontal along that diagonal, and fall above it."/>
+
+            <annotation ref="line-a"
+                        text="Line A has long dashes and passes through the origin with slope one."/>
+
+            <annotation ref="line-b"
+                        text="Line B has short dashes and passes through zero comma negative one with slope one."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

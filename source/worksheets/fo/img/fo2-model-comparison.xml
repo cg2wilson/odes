@@ -1,0 +1,85 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo2-model-comparison">
+
+    <diagram dimensions="(500,340)" margins="15">
+
+        <definition>f(t)=10*exp(0.2*t)</definition>
+        <definition>g(t)=50/(1+4*exp(-0.2*t))</definition>
+        <definition>h(t)=50-40*exp(-0.2*t)</definition>
+
+        <coordinates bbox="(0,0,12,80)">
+
+            <grid spacings="(2,10)"/>
+
+            <axes xlabel="t" ylabel="y"/>
+
+            <line at="reference-line"
+                  p1="(0,50)"
+                  p2="(12,50)"
+                  stroke="black"
+                  thickness="1"
+                  dash="2 5"/>
+
+            <graph at="curve-1"
+                   function="f"
+                   domain="(0,log(8)/0.2)"
+                   stroke="black"
+                   thickness="3"/>
+
+            <graph at="curve-2"
+                   function="g"
+                   domain="(0,12)"
+                   stroke="black"
+                   thickness="3"
+                   dash="8 5"/>
+
+            <graph at="curve-3"
+                   function="h"
+                   domain="(0,12)"
+                   stroke="black"
+                   thickness="3"
+                   dash="3 4"/>
+
+            <point at="initial-point"
+                   p="(0,10)"
+                   fill="black"/>
+
+            <label anchor="(8.5,60)"
+                   color="black">
+                <m>1</m>
+            </label>
+
+            <label anchor="(11.5,33)"
+                   color="black">
+                <m>2</m>
+            </label>
+
+            <label anchor="(11.5,48)"
+                   color="black">
+                <m>3</m>
+            </label>
+
+        </coordinates>
+
+        <annotations text="Three curves representing solutions to differential equations with the same initial condition.">
+
+            <annotation ref="initial-point"
+                        text="All three curves begin at the point zero comma ten."/>
+
+            <annotation ref="curve-1"
+                        text="Curve one is solid. It increases at an increasing rate and eventually leaves the top of the coordinate window."/>
+
+            <annotation ref="curve-2"
+                        text="Curve two has long dashes. It initially increases at an increasing rate, then increases at a decreasing rate."/>
+
+            <annotation ref="curve-3"
+                        text="Curve three has short dashes. It increases at a decreasing rate throughout the displayed interval."/>
+
+            <annotation ref="reference-line"
+                        text="A thin dotted horizontal reference line is located at y equals fifty."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

@@ -1,1348 +1,1696 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<worksheet xml:id="worksheet-FO3"
+           xmlns:xi="http://www.w3.org/2001/XInclude">
 
-<worksheet xml:id="worksheet-FO3">
+    <title>FO3: The Laplace Transform (First-Order Equations)</title>
 
-  <title>FO3: The Laplace Transform (First-Order Equations)</title>
+    <introduction>
 
-  <introduction>
-    <objectives>
-      <ul>
-        <li>
-          <p>
-            I can use the Laplace transform to solve
-      first-order, linear differential equations
-      with or without forcing terms.
-          </p>
-        </li>
-      </ul>
-    </objectives>
+        <objectives>
+            <ul>
+                <li>
+                    <p>
+                        I can use the Laplace transform to solve
+                        first-order, linear differential equations
+                        with or without forcing terms.
+                    </p>
+                </li>
+            </ul>
+        </objectives>
 
-    <p>
-      In our previous investigations, we developed
-      a technique for solving differential equations
-      by exploiting relationships between the
-      independent and dependent variables.
-      We now investigate a technique that changes
-      the representation of the problem itself.
-    </p>
-
-    <p>
-      Throughout these investigations, your group
-      will examine relationships between functions
-      and their Laplace transforms, compare
-      mathematical arguments, and develop a
-      strategy for solving differential equations
-      using the Laplace transform.
-    </p>
-  </introduction>
-
-
-  <!-- INVESTIGATION 1 -->
-
-  <page>
-
-    <exercise xml:id="FO3-investigation-1">
-
-      <title>Changing Mathematical Representations</title>
-
-      <introduction>
         <p>
-          Recall that the Laplace transform of
-          a function <m>f</m> is defined by
-          <md>
-            <mrow>
-              \mathcal{L}\{f(t)\}
-              =\int_0^\infty e^{-st}f(t)\,dt,
-            </mrow>
-          </md>
-          whenever the integral converges.
+            In FO2, we developed a technique for determining
+            solutions to differential equations by exploiting
+            relationships between the independent and dependent
+            variables.
         </p>
 
         <p>
-          Consider the following functions.
-        </p>
-
-        <sbsgroup widths="30% 30% 30%"
-                  margins="0%">
-
-          <sidebyside>
-            <stack>
-              <p><em>Function A</em></p>
-              <p><m>f(t)=1</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function B</em></p>
-              <p><m>f(t)=t</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function C</em></p>
-              <p><m>f(t)=e^{-2t}</m></p>
-            </stack>
-          </sidebyside>
-
-          <sidebyside>
-            <stack>
-              <p><em>Function D</em></p>
-              <p><m>f(t)=\cos(2t)</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function E</em></p>
-              <p><m>f(t)=\sin(2t)</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function F</em></p>
-              <p><m>f(t)=3+2e^{-2t}</m></p>
-            </stack>
-          </sidebyside>
-
-        </sbsgroup>
-      </introduction>
-
-      <task workspace="0.5in">
-        <title>Predict</title>
-
-        <statement>
-          <p>
-            Examine the functions before computing
-            their Laplace transforms.
-            What similarities or differences do
-            you expect to observe among their
-            transforms?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Investigate</title>
-
-        <statement>
-          <p>
-            Distribute the functions among your
-            group members. Using the definition,
-            known transform pairs, or properties
-            of the Laplace transform, determine
-            the transform of each function.
-          </p>
-
-          <p>
-            Share your results and explain the
-            mathematical reasoning used to
-            obtain them.
-          </p>
-
-          <tabular>
-            <row header="yes" bottom="minor">
-              <cell>Function</cell>
-              <cell>Laplace transform</cell>
-              <cell>Method used</cell>
-            </row>
-            <row>
-              <cell>A</cell>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>B</cell>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>C</cell>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>D</cell>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>E</cell>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>F</cell>
-              <cell/>
-              <cell/>
-            </row>
-          </tabular>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Compare</title>
-
-        <statement>
-          <p>
-            Examine the relationships between
-            Functions A, C, and F and their
-            corresponding Laplace transforms.
-          </p>
-
-          <p>
-            How does the linearity of the Laplace
-            transform allow us to determine the
-            transform of Function F without
-            evaluating an additional improper
-            integral?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Evaluate</title>
-
-        <statement>
-          <p>
-            A student observes that all six
-            Laplace transforms are rational
-            functions of <m>s</m> and concludes
-            that the Laplace transform of every
-            function must be a rational function.
-          </p>
-
-          <p>
-            Does the evidence collected by your
-            group justify this conclusion?
-            Explain.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Generalize</title>
-
-        <statement>
-          <p>
-            Several of the original functions
-            involve exponential or trigonometric
-            expressions, whereas their transforms
-            involve algebraic expressions.
-          </p>
-
-          <p>
-            Discuss why changing the representation
-            of a function in this way might be
-            useful when solving differential
-            equations.
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 2 -->
-
-  <page>
-
-    <exercise xml:id="FO3-investigation-2">
-
-      <title>Where Does the Initial Condition Go?</title>
-
-      <introduction>
-        <p>
-          Suppose that <m>y</m> is a sufficiently
-          well-behaved differentiable function
-          and that
-          <md>
-            <mrow>Y(s)=\mathcal{L}\{y(t)\}.</mrow>
-          </md>
-          Three students propose expressions
-          for the Laplace transform of
-          <m>y'(t)</m>.
-        </p>
-
-        <sidebyside widths="30% 30% 30%"
-                    margins="0%"
-                    valign="top">
-
-          <stack>
-            <p><em>Student A</em></p>
-            <p>
-              <m>\mathcal{L}\{y'\}=Y'(s)</m>
-            </p>
-          </stack>
-
-          <stack>
-            <p><em>Student B</em></p>
-            <p>
-              <m>\mathcal{L}\{y'\}=sY(s)</m>
-            </p>
-          </stack>
-
-          <stack>
-            <p><em>Student C</em></p>
-            <p>
-              <m>\mathcal{L}\{y'\}=sY(s)-y(0)</m>
-            </p>
-          </stack>
-
-        </sidebyside>
-      </introduction>
-
-      <task workspace="0.5in">
-        <title>Discuss</title>
-
-        <statement>
-          <p>
-            Which expressions initially appear
-            mathematically reasonable?
-            Discuss the reasoning that might
-            lead someone to propose each
-            expression.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Test</title>
-
-        <statement>
-          <p>
-            Use the following functions to
-            investigate the three proposed
-            expressions.
-          </p>
-
-          <sidebyside widths="48% 48%"
-                      margins="0%">
-
-            <p><m>y(t)=t</m></p>
-
-            <p><m>y(t)=e^{-2t}</m></p>
-
-          </sidebyside>
-
-          <p>
-            For each function, compute
-            <m>\mathcal{L}\{y'\}</m> directly
-            and compare the result with the
-            three proposed expressions.
-          </p>
-
-          <p>
-            Why is it useful to investigate
-            both functions rather than only
-            the first?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.5in">
-        <title>Justify</title>
-
-        <statement>
-          <p>
-            Begin with the definition
-            <md>
-              <mrow>
-                \mathcal{L}\{y'(t)\}
-                =\int_0^\infty e^{-st}y'(t)\,dt.
-              </mrow>
-            </md>
-            Apply integration by parts using
-            <md>
-              <mrow>u=e^{-st}</mrow>
-              <mrow>dv=y'(t)\,dt.</mrow>
-            </md>
-          </p>
-
-          <p>
-            Assume that
-            <md>
-              <mrow>
-                \lim_{t\to\infty}e^{-st}y(t)=0.
-              </mrow>
-            </md>
-            Develop a mathematical argument
-            establishing which student's
-            expression is correct.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Interpret</title>
-
-        <statement>
-          <p>
-            Identify precisely where the
-            expression <m>y(0)</m> enters
-            your mathematical argument.
-          </p>
-
-          <p>
-            Why does transforming a derivative
-            require information about the
-            original function at <m>t=0</m>?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Generalize</title>
-
-        <statement>
-          <p>
-            Explain why the relationship
-            <md>
-              <mrow>
-                \mathcal{L}\{y'\}=sY(s)-y(0)
-              </mrow>
-            </md>
-            might be particularly useful when
-            solving initial value problems.
-          </p>
-
-          <p>
-            What has happened to the derivative
-            appearing in the original problem?
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 3 -->
-
-  <page>
-
-    <exercise xml:id="FO3-investigation-3">
-
-      <title>Two Approaches, One Solution</title>
-
-      <introduction>
-        <p>
-          Consider the initial value problem
-          <md>
-            <mrow>y'+3y=0,\qquad y(0)=4.</mrow>
-          </md>
-          Your group will investigate two
-          approaches to determining its
-          solution.
-        </p>
-
-        <sidebyside widths="48% 48%"
-                    margins="0%"
-                    valign="top">
-
-          <stack>
-            <p><em>Approach A</em></p>
-            <p>Separation of variables</p>
-          </stack>
-
-          <stack>
-            <p><em>Approach B</em></p>
-            <p>The Laplace transform</p>
-          </stack>
-
-        </sidebyside>
-      </introduction>
-
-      <task workspace="1.5in">
-        <title>Investigate</title>
-
-        <statement>
-          <p>
-            Divide your group into two smaller
-            groups, with each investigating one
-            of the proposed approaches.
-          </p>
-
-          <p>
-            For Approach A, apply separation
-            of variables and use the initial
-            condition to determine a particular
-            solution.
-          </p>
-
-          <p>
-            For Approach B, let
-            <m>Y(s)=\mathcal{L}\{y(t)\}</m>
-            and apply the Laplace transform
-            to both sides of the differential
-            equation.
-          </p>
-
-          <p>
-            Solve the resulting equation for
-            <m>Y(s)</m> and determine the
-            corresponding function <m>y(t)</m>.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Compare</title>
-
-        <statement>
-          <p>
-            Explain your solution processes
-            to one another.
-            Compare the mathematical operations
-            performed in the two approaches.
-          </p>
-
-          <tabular>
-            <row header="yes" bottom="minor">
-              <cell>Consideration</cell>
-              <cell>Approach A</cell>
-              <cell>Approach B</cell>
-            </row>
-            <row>
-              <cell>Initial operation</cell>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>Role of integration</cell>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>Use of initial condition</cell>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>Intermediate equation</cell>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>Resulting solution</cell>
-              <cell/>
-              <cell/>
-            </row>
-          </tabular>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Interpret</title>
-
-        <statement>
-          <p>
-            In Approach A, the initial condition
-            is used after determining a family
-            of solutions.
-          </p>
-
-          <p>
-            At what point is the initial condition
-            incorporated into Approach B?
-            How does this affect the nature of
-            the solution process?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Extend</title>
-
-        <statement>
-          <p>
-            Now consider the more general
-            initial value problem
-            <md>
-              <mrow>
-                y'+ay=0,\qquad y(0)=b,
-              </mrow>
-            </md>
-            where <m>a</m> and <m>b</m> are
-            real constants.
-          </p>
-
-          <p>
-            Use the Laplace transform to
-            determine its solution.
-            Explain the roles of <m>a</m>
-            and <m>b</m> in the transformed
-            equation and in the resulting
-            solution.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Evaluate</title>
-
-        <statement>
-          <p>
-            Which approach would your group
-            choose for this particular initial
-            value problem? Explain.
-          </p>
-
-          <p>
-            Does the existence of a shorter
-            solution technique make the other
-            technique mathematically less
-            valuable?
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 4 -->
-
-  <page>
-
-    <exercise xml:id="FO3-investigation-4">
-
-      <title>What Does the Forcing Term Change?</title>
-
-      <introduction>
-        <p>
-          Consider the following four initial
-          value problems. Each has the same
-          initial condition and the same
-          expression on the left-hand side
-          of the differential equation.
-        </p>
-
-        <sbsgroup widths="48% 48%"
-                  margins="0%"
-                  valign="top">
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Investigation A</em></p>
-              <p>
-                <md>
-                  <mrow>y'+2y=6</mrow>
-                  <mrow>y(0)=4</mrow>
-                </md>
-              </p>
-            </stack>
-
-            <stack>
-              <p><em>Investigation B</em></p>
-              <p>
-                <md>
-                  <mrow>y'+2y=6e^t</mrow>
-                  <mrow>y(0)=4</mrow>
-                </md>
-              </p>
-            </stack>
-
-          </sidebyside>
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Investigation C</em></p>
-              <p>
-                <md>
-                  <mrow>y'+2y=5\cos(t)</mrow>
-                  <mrow>y(0)=4</mrow>
-                </md>
-              </p>
-            </stack>
-
-            <stack>
-              <p><em>Investigation D</em></p>
-              <p>
-                <md>
-                  <mrow>y'+2y=4t</mrow>
-                  <mrow>y(0)=4</mrow>
-                </md>
-              </p>
-            </stack>
-
-          </sidebyside>
-
-        </sbsgroup>
-      </introduction>
-
-      <task workspace="0.5in">
-        <title>Predict</title>
-
-        <statement>
-          <p>
-            Without solving the initial value
-            problems, discuss which portions
-            of their transformed equations
-            you expect to be identical and
-            which portions you expect to differ.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.5in">
-        <title>Investigate</title>
-
-        <statement>
-          <p>
-            Distribute the initial value problems
-            among your group members.
-          </p>
-
-          <p>
-            Apply the Laplace transform to
-            determine the solution to your
-            assigned initial value problem.
-            Record the transformed equation,
-            the expression for <m>Y(s)</m>,
-            any necessary partial fraction
-            decomposition, and the resulting
-            function <m>y(t)</m>.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Compare</title>
-
-        <statement>
-          <p>
-            Share your solution processes and
-            organize your collective results
-            in the following table.
-          </p>
-
-          <tabular>
-            <row header="yes" bottom="minor">
-              <cell>IVP</cell>
-              <cell>Transformed forcing</cell>
-              <cell><m>Y(s)</m></cell>
-              <cell><m>y(t)</m></cell>
-            </row>
-            <row>
-              <cell>A</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>B</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>C</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-            <row>
-              <cell>D</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-          </tabular>
-
-          <p>
-            Which mathematical operations
-            were common to all four solution
-            processes? Which depended on
-            the forcing term?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Generalize</title>
-
-        <statement>
-          <p>
-            Suppose that
-            <md>
-              <mrow>
-                y'+ay=f(t),\qquad y(0)=b,
-              </mrow>
-            </md>
-            where <m>a</m> and <m>b</m> are
-            real constants and
-            <m>F(s)=\mathcal{L}\{f(t)\}</m>.
-          </p>
-
-          <p>
-            Determine an expression for
-            <m>Y(s)</m> in terms of
-            <m>a</m>, <m>b</m>, and <m>F(s)</m>.
-          </p>
-
-          <p>
-            Explain how this expression
-            accounts for the similarities
-            and differences observed in
-            the preceding investigations.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Interpret</title>
-
-        <statement>
-          <p>
-            Rewrite your general expression
-            for <m>Y(s)</m> as the sum of
-            two terms: one involving the
-            initial condition and one
-            involving the forcing term.
-          </p>
-
-          <p>
-            What does this representation
-            suggest about the respective
-            contributions of the initial
-            condition and the forcing term
-            to the solution?
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 5 -->
-
-  <page>
-
-    <exercise xml:id="FO3-investigation-5">
-
-      <title>From Algebra Back to Functions</title>
-
-      <introduction>
-        <p>
-          Consider the initial value problem
-          <md>
-            <mrow>
-              y'+2y=3e^{-2t},\qquad y(0)=4.
-            </mrow>
-          </md>
-          After applying the Laplace transform
-          and solving for <m>Y(s)</m>, a group
-          obtains
-          <md>
-            <mrow>
-              Y(s)=\frac{4s+11}{(s+2)^2}.
-            </mrow>
-          </md>
-          Three students propose different
-          ways to recover the solution
-          <m>y(t)</m>.
-        </p>
-
-        <sidebyside widths="30% 30% 30%"
-                    margins="0%"
-                    valign="top">
-
-          <stack>
-            <p><em>Student A</em></p>
-
-            <p>
-              Rewrite the expression as
-              <md>
-                <mrow>
-                  Y(s)=\frac{A}{s+2}
-                </mrow>
-                <mrow>
-                  +\frac{B}{(s+2)^2}.
-                </mrow>
-              </md>
-            </p>
-          </stack>
-
-          <stack>
-            <p><em>Student B</em></p>
-
-            <p>
-              Rewrite the expression as
-              <md>
-                <mrow>
-                  Y(s)=\frac{A}{s+2}
-                </mrow>
-                <mrow>
-                  +\frac{B}{s+2}.
-                </mrow>
-              </md>
-            </p>
-          </stack>
-
-          <stack>
-            <p><em>Student C</em></p>
-
-            <p>
-              Rewrite the expression as
-              <md>
-                <mrow>
-                  Y(s)=\frac{4}{s+2}
-                </mrow>
-                <mrow>
-                  +\frac{3}{(s+2)^2}.
-                </mrow>
-              </md>
-            </p>
-          </stack>
-
-        </sidebyside>
-      </introduction>
-
-      <task workspace="0.5in">
-        <title>Discuss</title>
-
-        <statement>
-          <p>
-            Which proposed approaches appear
-            mathematically reasonable?
-            Identify similarities and differences
-            among the three representations.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Investigate</title>
-
-        <statement>
-          <p>
-            Determine whether real values of
-            <m>A</m> and <m>B</m> exist that
-            make each of the first two
-            representations equivalent to
-            the original expression.
-          </p>
-
-          <p>
-            Determine whether Student C's
-            proposed representation is correct.
-            Justify your conclusions algebraically.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Recover</title>
-
-        <statement>
-          <p>
-            Use a correct representation of
-            <m>Y(s)</m> to determine
-            <m>y(t)</m>.
-          </p>
-
-          <p>
-            Verify that your result satisfies
-            both the original differential
-            equation and its initial condition.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Compare</title>
-
-        <statement>
-          <p>
-            Reconsider Investigation B from
-            the preceding exercise, in which
-            the forcing term was <m>6e^t</m>.
-          </p>
-
-          <p>
-            Compare the denominators appearing
-            in the two expressions for
-            <m>Y(s)</m>.
-            Why does one involve distinct
-            linear factors while the other
-            involves a repeated linear factor?
-          </p>
-
-          <p>
-            How does this difference affect
-            the resulting partial fraction
-            decompositions and solutions?
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Evaluate</title>
-
-        <statement>
-          <p>
-            A student proposes the general rule
-            <md>
-              <mrow>
-                \mathcal{L}^{-1}\{F(s)G(s)\}
-              </mrow>
-              <mrow>
-                =\mathcal{L}^{-1}\{F(s)\}
-                \mathcal{L}^{-1}\{G(s)\}.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Use the transform pair involving
-            <m>e^{-2t}</m> and the transform
-            pair involving <m>te^{-2t}</m>
-            to investigate this claim.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Generalize</title>
-
-        <statement>
-          <p>
-            Explain the mathematical purpose
-            of partial fraction decomposition
-            when solving differential equations
-            using the Laplace transform.
-          </p>
-
-          <p>
-            Why is it not sufficient simply
-            to determine an algebraically
-            correct expression for <m>Y(s)</m>?
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 6 -->
-
-  <page>
-
-    <exercise xml:id="FO3-investigation-6">
-
-      <title>Reverse-Engineering an Initial Value Problem</title>
-
-      <introduction>
-        <p>
-          In the preceding investigations,
-          you were given initial value problems
-          and asked to determine their solutions.
-          We now reverse this process.
+            We now investigate a technique that changes the
+            mathematical representation of the problem itself.
+            Rather than working directly with a differential
+            equation, we will transform the equation into an
+            algebraic equation, solve that equation, and recover
+            a solution to the original problem.
         </p>
 
         <p>
-          Your instructor will assign your
-          group one of the following functions.
+            Throughout these investigations, attend to the
+            relationships between the different representations
+            and the mathematical properties that allow us to
+            move between them.
         </p>
 
-        <sbsgroup widths="48% 48%"
-                  margins="0%"
-                  valign="top">
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Function A</em></p>
-              <p><m>y(t)=3e^{-2t}</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function B</em></p>
-              <p><m>y(t)=2+3e^{-2t}</m></p>
-            </stack>
-
-          </sidebyside>
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Function C</em></p>
-              <p><m>y(t)=2e^t+3e^{-2t}</m></p>
-            </stack>
-
-            <stack>
-              <p><em>Function D</em></p>
-              <p><m>y(t)=3e^{-2t}+2te^{-2t}</m></p>
-            </stack>
-
-          </sidebyside>
-
-          <sidebyside>
-
-            <stack>
-              <p><em>Function E</em></p>
-              <p>
-                <m>y(t)=2\cos(t)+\sin(t)+e^{-2t}</m>
-              </p>
-            </stack>
-
-            <stack>
-              <p><em>Function F</em></p>
-              <p><m>y(t)=2t-1+4e^{-2t}</m></p>
-            </stack>
-
-          </sidebyside>
-
-        </sbsgroup>
-      </introduction>
-
-      <task workspace="1in">
-        <title>Construct</title>
-
-        <statement>
-          <p>
-            Construct an initial value problem
-            of the form
-            <md>
-              <mrow>
-                y'+2y=f(t),\qquad y(0)=b,
-              </mrow>
-            </md>
-            for which your assigned function
-            is a solution.
-          </p>
-
-          <p>
-            Determine appropriate expressions
-            for <m>f(t)</m> and <m>b</m>.
-            Justify your construction.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1in">
-        <title>Transform</title>
-
-        <statement>
-          <p>
-            Determine the Laplace transform
-            of your assigned function directly.
-          </p>
-
-          <p>
-            Independently, apply the Laplace
-            transform to your constructed
-            initial value problem and solve
-            for <m>Y(s)</m>.
-          </p>
-
-          <p>
-            Explain why these two approaches
-            must produce equivalent expressions.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="1.25in">
-        <title>Exchange and Review</title>
-
-        <statement>
-          <p>
-            Exchange your constructed initial
-            value problem with another group.
-            Do not provide the function from
-            which your problem was constructed.
-          </p>
-
-          <p>
-            Apply the Laplace transform to
-            solve the other group's initial
-            value problem.
-          </p>
-
-          <p>
-            Compare your solution with the
-            function originally assigned to
-            that group. Investigate and resolve
-            any discrepancies.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Extend</title>
-
-        <statement>
-          <p>
-            Suppose that your constructed
-            differential equation remains
-            unchanged, but its initial
-            condition is replaced by
-            <md>
-              <mrow>y(0)=b+1.</mrow>
-            </md>
-          </p>
-
-          <p>
-            Without repeating the entire
-            solution process, determine how
-            this change affects <m>Y(s)</m>
-            and <m>y(t)</m>.
-          </p>
-        </statement>
-      </task>
-
-      <task workspace="0.75in">
-        <title>Reflect</title>
-
-        <statement>
-          <p>
-            What relationships did your group
-            uncover among the forcing term,
-            the initial condition, the
-            transformed equation, and the
-            resulting solution?
-          </p>
-
-          <p>
-            How did constructing an initial
-            value problem require different
-            mathematical reasoning from
-            solving one?
-          </p>
-        </statement>
-      </task>
-
-    </exercise>
-
-  </page>
+    </introduction>
 
 
-  <!-- COLLECTIVE SYNTHESIS -->
+    <!-- CORE INVESTIGATION 1 -->
 
-  <page>
+    <page>
+        <exercise xml:id="FO3-investigation-1">
 
-    <exercise xml:id="FO3-synthesis">
+            <title>Changing Mathematical Representations</title>
 
-      <title>Developing a Collective Understanding</title>
+            <introduction>
 
-      <introduction>
-        <p>
-          Draw upon your group's work throughout
-          the preceding investigations to
-          develop responses to the following
-          questions.
-        </p>
+                <p>
+                    Recall that the Laplace transform of a
+                    function <m>f</m> is defined by
+                    <md>
+                        <mrow>
+                            \mathcal{L}\{f(t)\}
+                            =\int_0^\infty e^{-st}f(t)\,dt,
+                        </mrow>
+                    </md>
+                    whenever the improper integral converges.
+                </p>
 
-        <p>
-          Your responses should communicate
-          mathematical ideas rather than
-          simply describe computational
-          procedures.
-        </p>
-      </introduction>
+                <p>
+                    Consider the following functions.
+                </p>
 
-      <task workspace="1in">
-        <statement>
-          <p>
-            What happens to a differential
-            equation when the Laplace transform
-            is applied to it?
-          </p>
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Function</cell>
+                        <cell>Formula</cell>
+                        <cell>Function</cell>
+                        <cell>Formula</cell>
+                    </row>
+                    <row>
+                        <cell>A</cell>
+                        <cell><m>f(t)=1</m></cell>
+                        <cell>D</cell>
+                        <cell><m>f(t)=\cos(2t)</m></cell>
+                    </row>
+                    <row>
+                        <cell>B</cell>
+                        <cell><m>f(t)=t</m></cell>
+                        <cell>E</cell>
+                        <cell><m>f(t)=\sin(2t)</m></cell>
+                    </row>
+                    <row>
+                        <cell>C</cell>
+                        <cell><m>f(t)=e^{-2t}</m></cell>
+                        <cell>F</cell>
+                        <cell><m>f(t)=3+2e^{-2t}</m></cell>
+                    </row>
+                </tabular>
 
-          <p>
-            Explain why the resulting equation
-            may be easier to solve than the
-            original differential equation.
-          </p>
-        </statement>
-      </task>
+            </introduction>
 
-      <task workspace="0.75in">
-        <statement>
-          <p>
-            What role does the initial condition
-            play when solving a differential
-            equation using the Laplace transform?
-          </p>
+            <task workspace="0.5in">
+                <title>Interpret the Definition</title>
 
-          <p>
-            How does this differ from its role
-            when using separation of variables?
-          </p>
-        </statement>
-      </task>
+                <statement>
+                    <p>
+                        In the definition of the Laplace
+                        transform, which variable is the
+                        variable of integration?
+                    </p>
 
-      <task workspace="1in">
-        <statement>
-          <p>
-            Consider a first-order, linear
-            differential equation with constant
-            coefficients.
-          </p>
+                    <p>
+                        What role does <m>s</m> play during
+                        integration? Why is the resulting
+                        expression a function of <m>s</m>
+                        rather than <m>t</m>?
+                    </p>
+                </statement>
+            </task>
 
-          <p>
-            Which portions of the Laplace
-            transform solution process depend
-            on the forcing term, and which
-            portions remain unchanged when
-            the forcing term changes?
-          </p>
-        </statement>
-      </task>
+            <task workspace="0.75in">
+                <title>Investigate Convergence</title>
 
-      <task workspace="0.75in">
-        <statement>
-          <p>
-            Why does solving for <m>Y(s)</m>
-            not complete the solution of the
-            original initial value problem?
-          </p>
+                <statement>
+                    <p>
+                        Consider the Laplace transform of
+                        <m>f(t)=e^{2t}</m>.
+                    </p>
 
-          <p>
-            What mathematical considerations
-            are involved in recovering
-            <m>y(t)</m> from <m>Y(s)</m>?
-          </p>
-        </statement>
-      </task>
+                    <p>
+                        The following graphs represent the
+                        integrand <m>e^{-st}e^{2t}</m> for
+                        three different values of <m>s</m>.
+                    </p>
 
-      <task workspace="1.75in">
-        <statement>
-          <p>
-            Develop a mathematical representation
-            of the entire process of solving
-            an initial value problem using
-            the Laplace transform.
-          </p>
+                    <figure>
+                        <image width="100%">
+                            <xi:include href="img/fo3-convergence.xml"/>
+                        </image>
+                    </figure>
 
-          <p>
-            Your representation should identify
-            the different mathematical objects
-            encountered during the process,
-            the operations connecting them,
-            and the roles of the initial
-            condition and forcing term.
-          </p>
+                    <p>
+                        Determine which of the three corresponding
+                        improper integrals converge.
+                    </p>
 
-          <p>
-            Organize your representation as
-            a flowchart, diagram, or mathematical
-            explanation that could help another
-            student understand why the
-            technique works.
-          </p>
-        </statement>
-      </task>
+                    <p>
+                        More generally, for which real values
+                        of <m>s</m> does the Laplace transform
+                        of <m>e^{2t}</m> exist?
+                    </p>
+                </statement>
+            </task>
 
-    </exercise>
+            <task workspace="0.75in">
+                <title>Compute and Compare</title>
 
-  </page>
+                <statement>
+                    <p>
+                        Distribute Functions A through F among
+                        your group members. Use the definition,
+                        known transform pairs, or properties of
+                        the Laplace transform to determine
+                        their transforms.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Function</cell>
+                            <cell>Laplace Transform</cell>
+                            <cell>Method Used</cell>
+                        </row>
+                        <row>
+                            <cell>A</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>B</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>C</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>D</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>E</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>F</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Connect</title>
+
+                <statement>
+                    <p>
+                        Explain how the linearity of the
+                        Laplace transform allows you to
+                        determine the transform of Function F
+                        from the transforms of Functions A
+                        and C.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Several of the original functions
+                        involve exponential or trigonometric
+                        expressions, whereas their transforms
+                        are rational functions.
+                    </p>
+
+                    <p>
+                        Why might changing the representation
+                        of a function in this way be useful
+                        when solving differential equations?
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- CORE INVESTIGATION 2 -->
+
+    <page>
+        <exercise xml:id="FO3-investigation-2">
+
+            <title>Where Does the Initial Condition Go?</title>
+
+            <introduction>
+
+                <p>
+                    Suppose that <m>y</m> is a continuously
+                    differentiable function and that
+                    <md>
+                        <mrow>
+                            Y(s)=\mathcal{L}\{y(t)\}.
+                        </mrow>
+                    </md>
+                    Three students propose expressions for
+                    the Laplace transform of <m>y'(t)</m>.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Student A</cell>
+                        <cell>Student B</cell>
+                        <cell>Student C</cell>
+                    </row>
+                    <row>
+                        <cell>
+                            <m>\mathcal{L}\{y'\}=Y'(s)</m>
+                        </cell>
+                        <cell>
+                            <m>\mathcal{L}\{y'\}=sY(s)</m>
+                        </cell>
+                        <cell>
+                            <m>\mathcal{L}\{y'\}=sY(s)-y(0)</m>
+                        </cell>
+                    </row>
+                </tabular>
+
+            </introduction>
+
+            <task workspace="0.4in">
+                <title>Predict</title>
+
+                <statement>
+                    <p>
+                        Which expression initially appears
+                        most reasonable? Discuss the mathematical
+                        reasoning that might lead someone to
+                        propose each expression.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <title>Test</title>
+
+                <statement>
+                    <p>
+                        Investigate the proposed expressions
+                        using the functions
+                        <md>
+                            <mrow>y(t)=t</mrow>
+                            <mrow>y(t)=e^{-2t}.</mrow>
+                        </md>
+                        For each function, compute
+                        <m>\mathcal{L}\{y'\}</m> directly
+                        and compare your result with each
+                        student's proposed expression.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Expression</cell>
+                            <cell><m>y(t)=t</m></cell>
+                            <cell><m>y(t)=e^{-2t}</m></cell>
+                        </row>
+                        <row>
+                            <cell><m>Y(s)</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>\mathcal{L}\{y'\}</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>Y'(s)</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>sY(s)</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>sY(s)-y(0)</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+
+                    <p>
+                        Why is it important to investigate
+                        both functions rather than only
+                        the first?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.25in">
+                <title>Justify</title>
+
+                <statement>
+                    <p>
+                        Begin with the definition
+                        <md>
+                            <mrow>
+                                \mathcal{L}\{y'(t)\}
+                                =\lim_{N\to\infty}
+                                \int_0^N e^{-st}y'(t)\,dt.
+                            </mrow>
+                        </md>
+                        Apply integration by parts using
+                        <md>
+                            <mrow>u=e^{-st}</mrow>
+                            <mrow>dv=y'(t)\,dt.</mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Assume that <m>Y(s)</m> exists and that
+                        <md>
+                            <mrow>
+                                \lim_{N\to\infty}
+                                e^{-sN}y(N)=0.
+                            </mrow>
+                        </md>
+                        Develop a mathematical argument
+                        establishing the correct expression
+                        for <m>\mathcal{L}\{y'\}</m>.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Interpret</title>
+
+                <statement>
+                    <p>
+                        Identify precisely where the
+                        expression <m>y(0)</m> enters
+                        your mathematical argument.
+                    </p>
+
+                    <p>
+                        What mathematical feature of the
+                        definition of the Laplace transform
+                        accounts for the appearance of
+                        the initial value?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Explain how the relationship
+                        <md>
+                            <mrow>
+                                \mathcal{L}\{y'\}
+                                =sY(s)-y(0)
+                            </mrow>
+                        </md>
+                        changes the mathematical structure
+                        of a differential equation.
+                    </p>
+
+                    <p>
+                        Distinguish between differentiating
+                        <m>y(t)</m> and differentiating
+                        <m>Y(s)</m>.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- CORE INVESTIGATION 3 -->
+
+    <page>
+        <exercise xml:id="FO3-investigation-3">
+
+            <title>Two Approaches, One Solution</title>
+
+            <introduction>
+
+                <p>
+                    Consider the initial value problem
+                    <md>
+                        <mrow>
+                            y'+3y=0,\qquad y(0)=4.
+                        </mrow>
+                    </md>
+                    Your group will investigate two approaches
+                    to determining its solution.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.25in">
+                <title>Recognize</title>
+
+                <statement>
+                    <p>
+                        Classify the differential equation
+                        according to its order, linearity,
+                        and separability.
+                    </p>
+
+                    <p>
+                        Why are both separation of variables
+                        and the Laplace transform applicable
+                        to this problem?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.25in">
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Divide your group into two smaller
+                        groups. Each smaller group should
+                        investigate one of the following
+                        solution processes.
+                    </p>
+
+                    <sidebyside widths="48% 48%"
+                                margins="0%"
+                                valign="top">
+
+                        <stack>
+                            <p>
+                                <em>Approach A:</em>
+                                Separation of variables
+                            </p>
+
+                            <p>
+                                Determine a family of solutions
+                                and apply the initial condition.
+                            </p>
+                        </stack>
+
+                        <stack>
+                            <p>
+                                <em>Approach B:</em>
+                                The Laplace transform
+                            </p>
+
+                            <p>
+                                Transform the equation, solve
+                                for <m>Y(s)</m>, and recover
+                                <m>y(t)</m>.
+                            </p>
+                        </stack>
+
+                    </sidebyside>
+
+                    <figure>
+                        <image width="100%">
+                            <xi:include href="img/fo3-method-comparison.xml"/>
+                        </image>
+                    </figure>
+
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Compare</title>
+
+                <statement>
+                    <p>
+                        Explain your solution processes to
+                        one another and compare the mathematical
+                        operations involved.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Consideration</cell>
+                            <cell>Approach A</cell>
+                            <cell>Approach B</cell>
+                        </row>
+                        <row>
+                            <cell>Initial operation</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Intermediate equation</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Use of initial condition</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Role of integration</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Resulting solution</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Consider the more general initial
+                        value problem
+                        <md>
+                            <mrow>
+                                y'+ay=0,\qquad y(0)=b,
+                            </mrow>
+                        </md>
+                        where <m>a</m> and <m>b</m> are
+                        real constants.
+                    </p>
+
+                    <p>
+                        Use the Laplace transform to determine
+                        its solution. Explain the roles of
+                        <m>a</m> and <m>b</m> in both
+                        <m>Y(s)</m> and <m>y(t)</m>.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Evaluate</title>
+
+                <statement>
+                    <p>
+                        Which technique would your group
+                        choose for the original initial
+                        value problem?
+                    </p>
+
+                    <p>
+                        Does the existence of a shorter
+                        solution process make the other
+                        technique mathematically less
+                        valuable? Explain.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- CORE INVESTIGATION 4 -->
+
+    <page>
+        <exercise xml:id="FO3-investigation-5">
+
+            <title>From Algebra Back to Functions</title>
+
+            <introduction>
+
+                <p>
+                    After applying the Laplace transform
+                    to a differential equation and solving
+                    for <m>Y(s)</m>, we must recover the
+                    original function <m>y(t)</m>.
+                </p>
+
+                <p>
+                    Consider the following four expressions
+                    that might arise during this process.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Expression</cell>
+                        <cell><m>Y(s)</m></cell>
+                    </row>
+                    <row>
+                        <cell>A</cell>
+                        <cell>
+                            <m>\dfrac{4s+10}{s(s+2)}</m>
+                        </cell>
+                    </row>
+                    <row>
+                        <cell>B</cell>
+                        <cell>
+                            <m>\dfrac{4s+11}{(s+2)^2}</m>
+                        </cell>
+                    </row>
+                    <row>
+                        <cell>C</cell>
+                        <cell>
+                            <m>\dfrac{2s^2+5s+2}{(s+2)(s^2+1)}</m>
+                        </cell>
+                    </row>
+                    <row>
+                        <cell>D</cell>
+                        <cell>
+                            <m>\dfrac{3s^2+2}{s^2(s+2)}</m>
+                        </cell>
+                    </row>
+                </tabular>
+
+            </introduction>
+
+            <task workspace="0.75in">
+                <title>Recognize Structure</title>
+
+                <statement>
+                    <p>
+                        Before determining any coefficients,
+                        identify an appropriate form for
+                        the partial fraction decomposition
+                        of each expression.
+                    </p>
+
+                    <p>
+                        Explain how the structure of each
+                        denominator determines the form
+                        of its decomposition.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.25in">
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Distribute the four expressions
+                        among your group members.
+                    </p>
+
+                    <p>
+                        Determine the coefficients in the
+                        partial fraction decomposition of
+                        your assigned expression and use
+                        known transform pairs to recover
+                        <m>y(t)</m>.
+                    </p>
+
+                    <p>
+                        Share your results and explain
+                        your solution processes.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Expression</cell>
+                            <cell>Decomposition</cell>
+                            <cell><m>y(t)</m></cell>
+                        </row>
+                        <row>
+                            <cell>A</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>B</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>C</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>D</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Evaluate a Proposed Decomposition</title>
+
+                <statement>
+                    <p>
+                        A student proposes decomposing
+                        Expression B as
+                        <md>
+                            <mrow>
+                                \frac{4s+11}{(s+2)^2}
+                                =\frac{A}{s+2}
+                                +\frac{B}{s+2}.
+                            </mrow>
+                        </md>
+                        Can values of <m>A</m> and <m>B</m>
+                        be found that make this an identity?
+                        Justify your conclusion.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Evaluate a Proposed Property</title>
+
+                <statement>
+                    <p>
+                        Another student argues that
+                        <md>
+                            <mrow>
+                                \mathcal{L}^{-1}
+                                \left\{\frac{1}{(s+2)^2}\right\}
+                                =\left(
+                                \mathcal{L}^{-1}
+                                \left\{\frac{1}{s+2}\right\}
+                                \right)^2.
+                            </mrow>
+                        </md>
+                        Use known transform pairs to
+                        investigate this claim.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Why is partial fraction decomposition
+                        useful when recovering functions
+                        from their Laplace transforms?
+                    </p>
+
+                    <p>
+                        Distinguish between an algebraically
+                        correct representation of <m>Y(s)</m>
+                        and a representation that makes its
+                        inverse transform readily recognizable.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- CORE INVESTIGATION 5 -->
+
+    <page>
+        <exercise xml:id="FO3-investigation-4">
+
+            <title>What Does the Forcing Term Change?</title>
+
+            <introduction>
+
+                <p>
+                    Consider the following initial value
+                    problems. Each has the initial condition
+                    <m>y(0)=4</m>.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Investigation</cell>
+                        <cell>Differential Equation</cell>
+                    </row>
+                    <row>
+                        <cell>A</cell>
+                        <cell><m>y'+2y=6</m></cell>
+                    </row>
+                    <row>
+                        <cell>B</cell>
+                        <cell><m>y'+2y=6e^t</m></cell>
+                    </row>
+                    <row>
+                        <cell>C</cell>
+                        <cell><m>y'+2y=5\cos(t)</m></cell>
+                    </row>
+                    <row>
+                        <cell>D</cell>
+                        <cell><m>y'+2y=4t</m></cell>
+                    </row>
+                </tabular>
+
+            </introduction>
+
+            <task workspace="0.4in">
+                <title>Predict</title>
+
+                <statement>
+                    <p>
+                        What similarities do you expect
+                        to observe among the transformed
+                        equations?
+                    </p>
+
+                    <p>
+                        Which aspects of the transformed
+                        equations should depend on the
+                        forcing terms?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.5in">
+                <title>Solve</title>
+
+                <statement>
+                    <p>
+                        Distribute the initial value problems
+                        among your group members.
+                    </p>
+
+                    <p>
+                        For your assigned problem, carry out
+                        the following mathematical work.
+                    </p>
+
+                    <p>
+                        <ul>
+                            <li>
+                                <p>
+                                    Apply the Laplace transform
+                                    to the differential equation.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Solve the resulting
+                                    equation for <m>Y(s)</m>.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Rewrite <m>Y(s)</m> using
+                                    recognizable transform pairs.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Recover <m>y(t)</m> and
+                                    verify the initial condition.
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Compare</title>
+
+                <statement>
+                    <p>
+                        Share your results and organize
+                        them in the following table.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Investigation</cell>
+                            <cell><m>F(s)</m></cell>
+                            <cell><m>Y(s)</m></cell>
+                            <cell><m>y(t)</m></cell>
+                        </row>
+                        <row>
+                            <cell>A</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>B</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>C</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>D</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+
+                    <p>
+                        Identify the mathematical features
+                        common to all four expressions
+                        for <m>Y(s)</m>.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Change the Leading Coefficient</title>
+
+                <statement>
+                    <p>
+                        Now consider the initial value problem
+                        <md>
+                            <mrow>
+                                2y'+4y=6,\qquad y(0)=4.
+                            </mrow>
+                        </md>
+                        One student claims that this problem
+                        has the same solution as Investigation A
+                        because both equations have the same
+                        forcing term.
+                    </p>
+
+                    <p>
+                        Use the Laplace transform to solve
+                        the new initial value problem and
+                        evaluate the student's claim.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Consider the general initial value
+                        problem
+                        <md>
+                            <mrow>
+                                ay'+by=f(t),\qquad y(0)=c,
+                            </mrow>
+                        </md>
+                        where <m>a\neq 0</m>.
+                    </p>
+
+                    <p>
+                        Determine an expression for
+                        <m>Y(s)</m> in terms of <m>a</m>,
+                        <m>b</m>, <m>c</m>, and
+                        <m>F(s)=\mathcal{L}\{f(t)\}</m>.
+                    </p>
+
+                    <p>
+                        Explain how your expression accounts
+                        for the similarities and differences
+                        observed in the preceding investigations.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- CORE INVESTIGATION 6 -->
+
+    <page>
+        <exercise xml:id="FO3-investigation-contributions">
+
+            <title>Where Does the Solution Come From?</title>
+
+            <introduction>
+
+                <p>
+                    Consider the following three initial
+                    value problems.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Problem</cell>
+                        <cell>Differential Equation</cell>
+                        <cell>Initial Condition</cell>
+                    </row>
+                    <row>
+                        <cell>A</cell>
+                        <cell><m>y'+2y=0</m></cell>
+                        <cell><m>y(0)=4</m></cell>
+                    </row>
+                    <row>
+                        <cell>B</cell>
+                        <cell><m>y'+2y=6</m></cell>
+                        <cell><m>y(0)=0</m></cell>
+                    </row>
+                    <row>
+                        <cell>C</cell>
+                        <cell><m>y'+2y=6</m></cell>
+                        <cell><m>y(0)=4</m></cell>
+                    </row>
+                </tabular>
+
+                <p>
+                    Let <m>y_A</m>, <m>y_B</m>, and
+                    <m>y_C</m> denote the corresponding
+                    solutions.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.5in">
+                <title>Predict</title>
+
+                <statement>
+                    <p>
+                        Compare the three initial value
+                        problems.
+                    </p>
+
+                    <p>
+                        What aspects of Problem C are
+                        represented separately by Problems
+                        A and B?
+                    </p>
+
+                    <p>
+                        Conjecture a mathematical relationship
+                        among their solutions.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Use the Laplace transform to determine
+                        <m>Y_A(s)</m>, <m>Y_B(s)</m>, and
+                        <m>Y_C(s)</m>.
+                    </p>
+
+                    <p>
+                        Recover the three corresponding
+                        solutions and investigate your
+                        conjecture.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Represent and Interpret</title>
+
+                <statement>
+                    <p>
+                        The following graph represents the
+                        three solutions.
+                    </p>
+
+                    <figure>
+                        <image width="80%">
+                            <xi:include href="img/fo3-wksht-solution-contributions.xml"/>
+                        </image>
+                    </figure>
+
+                    <p>
+                        Identify the curve corresponding
+                        to each initial value problem.
+                        Explain how the graph illustrates
+                        the relationship among the solutions.
+                    </p>
+
+                    <p>
+                        What happens to the contribution
+                        of the initial condition as
+                        <m>t\to\infty</m>?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Justify</title>
+
+                <statement>
+                    <p>
+                        Use the differential equations
+                        satisfied by <m>y_A</m> and
+                        <m>y_B</m> to establish that
+                        <m>y_A+y_B</m> satisfies the
+                        differential equation in Problem C.
+                    </p>
+
+                    <p>
+                        Verify that <m>y_A+y_B</m> also
+                        satisfies the appropriate initial
+                        condition.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Recall that the transformed solution
+                        to
+                        <md>
+                            <mrow>
+                                y'+ay=f(t),\qquad y(0)=b
+                            </mrow>
+                        </md>
+                        can be expressed as
+                        <md>
+                            <mrow>
+                                Y(s)=\frac{b}{s+a}
+                                +\frac{F(s)}{s+a}.
+                            </mrow>
+                        </md>
+                        Explain how the two terms account
+                        for the separate contributions
+                        of the initial condition and the
+                        forcing term.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- CORE SYNTHESIS -->
+
+    <page>
+        <exercise xml:id="FO3-synthesis">
+
+            <title>Developing a Collective Understanding</title>
+
+            <introduction>
+
+                <p>
+                    Throughout these investigations, your
+                    group has examined the mathematical
+                    properties that allow us to transform
+                    a differential equation into an
+                    algebraic equation and recover a
+                    solution to the original problem.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.75in">
+                <title>Connect the Representations</title>
+
+                <statement>
+                    <p>
+                        Consider the following diagram.
+                    </p>
+
+                    <figure>
+                        <image width="90%">
+                            <xi:include href="img/fo3-representation-synthesis.xml"/>
+                        </image>
+                    </figure>
+
+                    <p>
+                        Identify the mathematical operation
+                        represented by each arrow.
+                    </p>
+
+                    <p>
+                        Explain how the properties of the
+                        Laplace transform justify these
+                        operations.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Evaluate a Solution Process</title>
+
+                <statement>
+                    <p>
+                        A student attempts to solve
+                        <md>
+                            <mrow>
+                                y'+2y=6,\qquad y(0)=4
+                            </mrow>
+                        </md>
+                        by writing
+                        <md>
+                            <mrow>
+                                sY(s)+2Y(s)=\frac{6}{s}
+                            </mrow>
+                            <mrow>
+                                Y(s)=\frac{6}{s(s+2)}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Identify the mathematical error
+                        and explain its effect on the
+                        resulting solution.
+                    </p>
+
+                    <p>
+                        What initial value problem does
+                        the student's expression actually
+                        represent?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Develop a Strategy</title>
+
+                <statement>
+                    <p>
+                        Develop a concise mathematical
+                        strategy for solving an unfamiliar
+                        first-order linear differential
+                        equation with constant coefficients
+                        using the Laplace transform.
+                    </p>
+
+                    <p>
+                        Your strategy should account for
+                        the initial condition, the forcing
+                        term, algebraic manipulation, and
+                        verification of the resulting
+                        solution.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Looking Forward</title>
+
+                <statement>
+                    <p>
+                        Consider the differential equation
+                        <md>
+                            <mrow>y'=t-y^2.</mrow>
+                        </md>
+                        Explain why neither separation of
+                        variables nor the Laplace transform
+                        techniques developed thus far
+                        immediately produce an explicit
+                        solution.
+                    </p>
+
+                    <p>
+                        What mathematical information might
+                        we nevertheless be able to determine
+                        about its solutions?
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- EXTENSION INVESTIGATION 1 -->
+
+    <page>
+        <exercise xml:id="FO3-investigation-6">
+
+            <title>
+                Extension: Reverse-Engineering an Initial Value Problem
+            </title>
+
+            <introduction>
+
+                <p>
+                    In the preceding investigations, you
+                    were given initial value problems and
+                    asked to determine their solutions.
+                    We now reverse this process.
+                </p>
+
+                <p>
+                    Your instructor will assign your group
+                    one of the following functions.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Function</cell>
+                        <cell>Formula</cell>
+                    </row>
+                    <row>
+                        <cell>A</cell>
+                        <cell><m>y(t)=3e^{-2t}</m></cell>
+                    </row>
+                    <row>
+                        <cell>B</cell>
+                        <cell><m>y(t)=2+3e^{-2t}</m></cell>
+                    </row>
+                    <row>
+                        <cell>C</cell>
+                        <cell><m>y(t)=2e^t+3e^{-2t}</m></cell>
+                    </row>
+                    <row>
+                        <cell>D</cell>
+                        <cell>
+                            <m>y(t)=3e^{-2t}+2te^{-2t}</m>
+                        </cell>
+                    </row>
+                    <row>
+                        <cell>E</cell>
+                        <cell>
+                            <m>y(t)=2\cos(t)+\sin(t)+e^{-2t}</m>
+                        </cell>
+                    </row>
+                    <row>
+                        <cell>F</cell>
+                        <cell>
+                            <m>y(t)=2t-1+4e^{-2t}</m>
+                        </cell>
+                    </row>
+                </tabular>
+
+            </introduction>
+
+            <task workspace="0.75in">
+                <title>Construct in the Time Domain</title>
+
+                <statement>
+                    <p>
+                        Determine the initial condition
+                        satisfied by your assigned function.
+                    </p>
+
+                    <p>
+                        Construct a forcing term <m>f(t)</m>
+                        so that your function satisfies
+                        <md>
+                            <mrow>y'+2y=f(t).</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <title>Construct in the Transform Domain</title>
+
+                <statement>
+                    <p>
+                        Determine the Laplace transform
+                        <m>Y(s)</m> of your assigned function.
+                    </p>
+
+                    <p>
+                        Use the relationship
+                        <md>
+                            <mrow>
+                                (s+2)Y(s)-y(0)=F(s)
+                            </mrow>
+                        </md>
+                        to determine the transform of
+                        the forcing term.
+                    </p>
+
+                    <p>
+                        Recover <m>f(t)</m> and compare
+                        your result with your earlier
+                        construction.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.25in">
+                <title>Exchange and Verify</title>
+
+                <statement>
+                    <p>
+                        Exchange your constructed initial
+                        value problem with another group
+                        without providing its solution.
+                    </p>
+
+                    <p>
+                        Solve the initial value problem
+                        you receive using the Laplace
+                        transform.
+                    </p>
+
+                    <p>
+                        Return your solution to the
+                        constructing group for verification.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Change the Structure</title>
+
+                <statement>
+                    <p>
+                        Construct a different forcing term
+                        so that your originally assigned
+                        function satisfies
+                        <md>
+                            <mrow>y'+3y=g(t).</mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Does a particular function uniquely
+                        determine a first-order linear
+                        differential equation that it
+                        satisfies?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Reflect</title>
+
+                <statement>
+                    <p>
+                        What relationships between the
+                        structure of a solution and the
+                        structure of its differential
+                        equation became apparent during
+                        this investigation?
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- EXTENSION INVESTIGATION 2 -->
+
+    <page>
+        <exercise xml:id="FO3-investigation-resonance">
+
+            <title>Extension: Investigating Resonant Forcing</title>
+
+            <introduction>
+
+                <p>
+                    Consider the following initial value
+                    problems, each having the initial
+                    condition <m>y(0)=0</m>.
+                </p>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Problem</cell>
+                        <cell>Differential Equation</cell>
+                    </row>
+                    <row>
+                        <cell>A</cell>
+                        <cell><m>y'+2y=e^{-t}</m></cell>
+                    </row>
+                    <row>
+                        <cell>B</cell>
+                        <cell><m>y'+2y=e^{-2t}</m></cell>
+                    </row>
+                    <row>
+                        <cell>C</cell>
+                        <cell><m>y'+2y=e^{-3t}</m></cell>
+                    </row>
+                </tabular>
+
+            </introduction>
+
+            <task workspace="0.5in">
+                <title>Predict</title>
+
+                <statement>
+                    <p>
+                        All three problems involve exponential
+                        forcing terms.
+                    </p>
+
+                    <p>
+                        Do you expect the transformed
+                        solutions to have the same algebraic
+                        structure? Explain your prediction.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.25in">
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Distribute the three problems among
+                        your group members.
+                    </p>
+
+                    <p>
+                        Solve each problem using the Laplace
+                        transform and compare the resulting
+                        expressions for <m>Y(s)</m> and
+                        <m>y(t)</m>.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Problem</cell>
+                            <cell><m>Y(s)</m></cell>
+                            <cell><m>y(t)</m></cell>
+                        </row>
+                        <row>
+                            <cell>A</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>B</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>C</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Compare Graphically</title>
+
+                <statement>
+                    <p>
+                        The following graph represents
+                        the three solutions.
+                    </p>
+
+                    <figure>
+                        <image width="80%">
+                            <xi:include href="img/fo3-resonant-forcing.xml"/>
+                        </image>
+                    </figure>
+
+                    <p>
+                        Identify the curve corresponding
+                        to each initial value problem.
+                    </p>
+
+                    <p>
+                        Compare the initial slopes and
+                        long-term behaviors of the
+                        three solutions.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Consider the initial value problem
+                        <md>
+                            <mrow>
+                                y'+ay=e^{kt},\qquad y(0)=0.
+                            </mrow>
+                        </md>
+                        Determine <m>Y(s)</m> in terms
+                        of <m>a</m> and <m>k</m>.
+                    </p>
+
+                    <p>
+                        Investigate separately the cases
+                        <m>k\neq -a</m> and <m>k=-a</m>.
+                        Determine the solution in each case.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Connect the Two Cases</title>
+
+                <statement>
+                    <p>
+                        For <m>k\neq -a</m>, your solution
+                        should have the form
+                        <md>
+                            <mrow>
+                                y(t)=\frac{e^{kt}-e^{-at}}{k+a}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        For a fixed value of <m>t</m>,
+                        evaluate
+                        <md>
+                            <mrow>
+                                \lim_{k\to -a}
+                                \frac{e^{kt}-e^{-at}}{k+a}.
+                            </mrow>
+                        </md>
+                        Compare your result with the solution
+                        obtained directly when <m>k=-a</m>.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Interpret</title>
+
+                <statement>
+                    <p>
+                        Explain how a relationship between
+                        the forcing term and the homogeneous
+                        solution produces a repeated factor
+                        in the transform domain.
+                    </p>
+
+                    <p>
+                        Does the appearance of a repeated
+                        factor necessarily imply that the
+                        solution grows without bound?
+                        Use your investigations to justify
+                        your response.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
 
 </worksheet>

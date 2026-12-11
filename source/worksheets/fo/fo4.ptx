@@ -1,91 +1,108 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<worksheet xml:id="worksheet-FO4" xmlns:xi="http://www.w3.org/2001/XInclude">
+<worksheet xml:id="worksheet-FO4"
+           xmlns:xi="http://www.w3.org/2001/XInclude">
+
     <title>FO4: Slope Fields</title>
 
     <introduction>
+
         <objectives>
-                <ul>
-                    <li>
-                        <p>
-                            I can use a slope field to analyze
-            the behaviors of solutions to a first-order differential equation.
-                        </p>
-                    </li>
-                </ul>
+            <ul>
+                <li>
+                    <p>
+                        I can use a slope field to analyze
+                        the behaviors of solutions to a
+                        first-order differential equation.
+                    </p>
+                </li>
+            </ul>
         </objectives>
 
         <p>
-            In our previous investigations, we developed techniques for
-            determining explicit formulas for solutions to differential
-            equations.
-            However, determining an explicit formula is not always possible or
-            necessary.
+            In FO2 and FO3, we developed techniques for
+            determining explicit formulas for solutions
+            to differential equations.
+            However, determining an explicit formula
+            is not always possible or necessary.
         </p>
 
         <p>
-            Throughout these investigations, your group will examine how
-            information about the derivative of an unknown function can be used
-            to reason about the behavior of that function.
+            A differential equation describes relationships
+            between quantities and their rates of change.
+            Even when we cannot recover an explicit formula
+            for a quantity, information about its rate of
+            change may allow us to reason about its behavior.
         </p>
 
         <p>
-            Your group should develop shared graphical representations,
-            mathematical conjectures, and arguments supporting those
-            conjectures.
-            Everyone should be prepared to explain the reasoning behind the
-            group's conclusions.
+            Throughout these investigations, your group
+            will develop graphical representations,
+            formulate conjectures about solutions, and
+            construct mathematical arguments supporting
+            those conjectures.
         </p>
+
     </introduction>
-    <!-- INVESTIGATION 1 -->
+
+
+    <!-- CORE INVESTIGATION 1 -->
+
     <page>
         <exercise xml:id="FO4-investigation-1">
-            <title>From Differential Equations to Slope Fields</title>
+
+            <title>From Local Rates to a Slope Field</title>
 
             <introduction>
+
                 <p>
                     Consider the differential equation
                     <md>
                         <mrow>y'=x-y.</mrow>
                     </md>
-                    Although we do not know an explicit formula for a solution,
-                    the differential equation provides information about the
-                    derivative of any solution passing through a particular
-                    point.
+                    Although we do not know an explicit
+                    formula for a solution, the differential
+                    equation provides information about
+                    the derivative of any solution passing
+                    through a particular point.
                 </p>
+
             </introduction>
 
-            <task workspace="0.75in">
+            <task workspace="0.5in">
                 <title>Interpret</title>
 
                 <statement>
                     <p>
-                        Suppose that <m>f</m> is a solution satisfying
-                        <m>f(1)=2</m>.
+                        Suppose that <m>f</m> is a solution
+                        satisfying <m>f(1)=2</m>.
                     </p>
 
                     <p>
-                        What must be true about <m>f'(1)</m>?
-                        What does this tell you about the graph of <m>f</m> near
-                        the point <m>(1,2)</m>?
+                        Determine <m>f'(1)</m>.
+                        What does this tell you about
+                        the graph of <m>f</m> near
+                        <m>(1,2)</m>?
                         What information remains unknown?
                     </p>
                 </statement>
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="0.5in">
                 <title>Predict</title>
 
                 <statement>
                     <p>
-                        Without computing slopes at individual points, identify
-                        regions of the coordinate plane in which solutions must
-                        have positive, negative, or zero derivatives.
+                        Without computing slopes at individual
+                        points, identify regions of the
+                        coordinate plane in which solutions
+                        must have positive, negative, or
+                        zero derivatives.
                     </p>
 
                     <p>
-                        Justify your predictions using the differential
-                        equation.
+                        Justify your predictions using
+                        the differential equation.
                     </p>
                 </statement>
             </task>
@@ -95,317 +112,244 @@
 
                 <statement>
                     <p>
-                        Distribute the integer-coordinate points on the
-                        following grid among your group members.
+                        Distribute the integer-coordinate
+                        points on the following grid
+                        among your group members.
                     </p>
 
                     <p>
-                        At each assigned point, determine the slope of a
-                        solution passing through that point.
-                        Represent the slope using a short line segment centered
-                        at the point.
+                        At each assigned point, determine
+                        the slope of a solution passing
+                        through that point. Represent this
+                        slope using a short line segment
+                        centered at the point.
                     </p>
 
-                    <image>
-                        <xi:include href="img/fo4-blank-grid.xml" width="65%"/>
-                        <description>
-                            <p>
-                                A blank Cartesian coordinate grid extending from
-                                negative two to positive two along both axes,
-                                with gridlines at integer values.
-                            </p>
-                        </description>
-                    </image>
+                    <figure>
+                        <image width="60%">
+                            <xi:include href="img/fo4-blank-grid-1.xml"/>
+                        </image>
+                    </figure>
 
                     <p>
-                        Combine your results to produce a shared graphical
-                        representation of the differential equation.
+                        Combine your results to produce
+                        a shared graphical representation
+                        of the differential equation.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="0.5in">
+                <title>Recognize Structure</title>
+
+                <statement>
+                    <p>
+                        Identify collections of points
+                        at which your line segments have
+                        identical slopes.
+                    </p>
+
+                    <p>
+                        Use the differential equation to
+                        explain why these patterns occur.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
                 <title>Generalize</title>
 
                 <statement>
                     <p>
-                        A graphical representation of a first-order differential
-                        equation consisting of short line segments indicating
-                        the slopes of possible solutions is called a
+                        A graphical representation of
+                        a first-order differential equation
+                        consisting of short line segments
+                        indicating the slopes of possible
+                        solutions is called a
                         <term>slope field</term>.
                     </p>
 
                     <p>
-                        Explain what an individual line segment represents and
-                        what the collection of line segments represents.
-                        Does the slope field itself represent a solution to the
-                        differential equation?
+                        Explain what an individual segment
+                        represents and what the collection
+                        of segments represents.
+                    </p>
+
+                    <p>
+                        Does the slope field itself represent
+                        a solution to the differential
+                        equation? Explain.
                     </p>
                 </statement>
             </task>
+
         </exercise>
     </page>
-    <!-- INVESTIGATION 2 -->
+
+
+    <!-- CORE INVESTIGATION 2 -->
+
     <page>
         <exercise xml:id="FO4-investigation-2">
+
             <title>Reading a Slope Field</title>
 
             <introduction>
+
                 <p>
-                    The following slope field represents a first-order
-                    differential equation.
-                    For now, investigate the slope field without using an
-                    algebraic representation of the differential equation.
+                    The following slope field represents
+                    a first-order differential equation.
+                    Initially, investigate the slope field
+                    without using an algebraic representation
+                    of the differential equation.
                 </p>
 
-                <image width="65%">
-                    <xi:include href="img/fo4-slope-field-1.xml"/>
-                    <description>
-                        <p>
-                            A Cartesian coordinate plane extending from negative
-                            three to positive three along both axes.
-                            Short line segments are centered at points spaced
-                            one-half unit apart.
-                            The slopes vary according to the difference between
-                            the horizontal and vertical coordinates of each
-                            point.
-                        </p>
-                    </description>
-                </image>
+                <figure>
+                    <image width="65%">
+                        <xi:include href="img/fo4-slope-field-1.xml"/>
+                    </image>
+                </figure>
+
             </introduction>
 
-            <task workspace="0.75in">
+            <task workspace="0.5in">
                 <title>Observe</title>
 
                 <statement>
                     <p>
-                        Individually examine the slope field and identify at
-                        least two mathematical features that you consider
-                        significant.
+                        Identify regions of the coordinate
+                        plane in which solution curves
+                        must increase or decrease.
                     </p>
 
                     <p>
-                        Share your observations and develop a collective
-                        description of the slope field.
+                        Identify points at which solutions
+                        must have horizontal tangents.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="1in">
-                <title>Analyze</title>
-
-                <statement>
-                    <p>
-                        Identify regions of the coordinate plane in which
-                        solutions must be increasing or decreasing.
-                    </p>
-
-                    <p>
-                        Describe the collection of points at which solutions
-                        have horizontal tangents.
-                    </p>
-
-                    <p>
-                        Identify collections of points at which solutions appear
-                        to have identical slopes.
-                    </p>
-                </statement>
-            </task>
-
-            <task>
+            <task workspace="0.5in">
                 <title>Construct</title>
 
                 <statement>
                     <p>
-                        Distribute the following initial conditions among your
-                        group members.
+                        Sketch possible solution curves
+                        satisfying each of the following
+                        initial conditions.
+                    </p>
+
+                    <p>
                         <md>
-                            <mrow>
-                                y(0)=-2,\qquad y(0)=-1,
-                            </mrow>
-                            <mrow>
-                                y(0)=0,\qquad y(0)=2.
-                            </mrow>
+                            <mrow>y(0)=2</mrow>
+                            <mrow>y(0)=0</mrow>
+                            <mrow>y(0)=-2</mrow>
                         </md>
                     </p>
 
                     <p>
-                        Sketch the corresponding solution curves directly on the
-                        slope field.
-                        Extend each curve in both directions as far as the
-                        graphical information reasonably permits.
-                    </p>
-
-                    <p>
-                        Compare your sketches and explain how the slope segments
-                        guided their construction.
+                        Your curves should be consistent
+                        with the local slope information
+                        provided by the field.
                     </p>
                 </statement>
             </task>
-        </exercise>
-    </page>
 
-    <page>
-        <exercise xml:id="FO4-investigation-2-continued">
-            <title>Reading a Slope Field (Continued)</title>
-
-            <introduction>
-                <p>
-                    Refer to the slope field and solution curves from the
-                    preceding investigation.
-                </p>
-            </introduction>
-
-            <task workspace="1in">
+            <task workspace="0.5in">
                 <title>Compare</title>
 
                 <statement>
                     <p>
-                        Compare the qualitative behavior of the four solution
-                        curves.
+                        Compare the behaviors of your
+                        three solution curves.
                     </p>
 
                     <p>
-                        Which solutions appear to be increasing throughout the
-                        displayed interval?
-                        Which appear to change from increasing to decreasing or
-                        from decreasing to increasing?
-                    </p>
-
-                    <p>
-                        Which solutions appear to have local extrema?
-                        Classify those extrema.
+                        Does each curve initially increase,
+                        decrease, or have a horizontal
+                        tangent?
+                        Does this behavior appear to change
+                        as <m>x</m> increases?
                     </p>
                 </statement>
             </task>
 
-            <task workspace="1in">
-                <title>Conjecture</title>
-
-                <statement>
-                    <p>
-                        One of the solution curves may appear to be a straight
-                        line.
-                    </p>
-
-                    <p>
-                        Use the graphical representation to propose an explicit
-                        formula for this solution.
-                    </p>
-
-                    <p>
-                        What appears to happen to the other solutions as
-                        <m>x</m> increases?
-                    </p>
-                </statement>
-            </task>
-
-            <task workspace="1.25in">
-                <title>Evaluate</title>
-
-                <statement>
-                    <p>
-                        Three students make the following claims about the slope
-                        field.
-                    </p>
-                    <p>
-                    <ul>
-                        <li>
-                            <p>
-                                <em>Student A:</em> A solution passing through a
-                                point where the slope is zero must have a local
-                                extremum.
-                            </p>
-                        </li>
-
-                        <li>
-                            <p>
-                                <em>Student B:</em> The line containing all of
-                                the horizontal slope segments must itself be a
-                                solution.
-                            </p>
-                        </li>
-
-                        <li>
-                            <p>
-                                <em>Student C:</em> All solutions appear to
-                                approach the same straight line as <m>x</m>
-                                increases.
-                            </p>
-                        </li>
-                    </ul>
-                    </p>
-                    <p>
-                        Discuss each claim.
-                        Determine which claims are supported by the graphical
-                        representation and which require additional mathematical
-                        justification.
-                    </p>
-                </statement>
-            </task>
-
-            <task workspace="1.25in">
+            <task workspace="0.5in">
                 <title>Connect</title>
 
                 <statement>
                     <p>
-                        The differential equation associated with the slope
-                        field is
+                        The slope field corresponds to
+                        the differential equation
                         <md>
                             <mrow>y'=x-y.</mrow>
                         </md>
+                        Use this equation to justify your
+                        earlier observations about the
+                        signs of the derivatives.
                     </p>
 
                     <p>
-                        Use the differential equation to justify your
-                        conclusions about increasing and decreasing behavior and
-                        horizontal tangents.
-                    </p>
-
-                    <p>
-                        Verify whether your conjectured straight-line solution
-                        satisfies the differential equation.
-                    </p>
-
-                    <p>
-                        Which of your earlier conjectures remain unproven?
+                        Determine the equation of the
+                        curve consisting of points at
+                        which the slope is zero.
                     </p>
                 </statement>
             </task>
+
+            <task workspace="0.5in">
+                <title>Distinguish</title>
+
+                <statement>
+                    <p>
+                        A student argues that the line
+                        <m>y=x</m> is a solution because
+                        all slope segments centered on
+                        that line are horizontal.
+                    </p>
+
+                    <p>
+                        Evaluate the student's claim
+                        graphically and algebraically.
+                    </p>
+                </statement>
+            </task>
+
         </exercise>
     </page>
-    <!-- INVESTIGATION 3 -->
+
+
+    <!-- CORE INVESTIGATION 3 -->
+
     <page>
         <exercise xml:id="FO4-investigation-3">
-            <title>Comparing Slope Fields</title>
+
+            <title>Comparing the Structure of Slope Fields</title>
 
             <introduction>
+
                 <p>
                     Consider the following four slope fields.
-                    Each represents a different first-order differential
-                    equation.
+                    Investigate the relationships between
+                    their graphical structures and the
+                    differential equations they represent.
                 </p>
 
                 <figure>
-                    <caption>Four slope fields</caption>
-                    <sbsgroup widths="48% 48%" margins="0%" valign="top">
+
+                    <sbsgroup widths="46% 46%"
+                              margins="0%"
+                              valign="top">
+
                         <sidebyside>
+
                             <stack>
                                 <p>
                                     <em>Slope Field A</em>
                                 </p>
 
                                 <image>
-                                    <xi:include href="img/fo4-compare-a.xml"/>
-                                    <description>
-                                        <p>
-                                            A slope field with identical slopes
-                                        along vertical lines.
-                                        Segments tilt downward to the left of
-                                        the vertical axis and upward to its
-                                        right.
-                                        </p>
-                                    </description>
+                                    <xi:include href="img/fo4-compare-a-1.xml"/>
                                 </image>
                             </stack>
 
@@ -416,19 +360,13 @@
 
                                 <image>
                                     <xi:include href="img/fo4-compare-b.xml"/>
-                                    <description>
-                                        <p>
-                                            A slope field with identical slopes
-                                        along horizontal lines.
-                                        Segments tilt upward above the
-                                        horizontal axis and downward below it.
-                                        </p>
-                                    </description>
                                 </image>
                             </stack>
+
                         </sidebyside>
 
                         <sidebyside>
+
                             <stack>
                                 <p>
                                     <em>Slope Field C</em>
@@ -436,15 +374,6 @@
 
                                 <image>
                                     <xi:include href="img/fo4-compare-c.xml"/>
-                                    <description>
-                                        <p>
-                                            A slope field with horizontal segments
-                                        along both coordinate axes.
-                                        Segments tilt upward in the first and
-                                        third quadrants and downward in the
-                                        second and fourth quadrants.
-                                        </p>
-                                    </description>
                                 </image>
                             </stack>
 
@@ -455,186 +384,73 @@
 
                                 <image>
                                     <xi:include href="img/fo4-compare-d.xml"/>
-                                    <description>
-                                        <p>
-                                            A slope field with identical slopes
-                                        along downward-sloping diagonal lines.
-                                        Horizontal segments occur along the
-                                        diagonal through the origin.
-                                        </p>
-                                    </description>
                                 </image>
                             </stack>
+
                         </sidebyside>
+
                     </sbsgroup>
+
                 </figure>
+
             </introduction>
 
-            <task workspace="0.75in">
+            <task workspace="0.5in">
                 <title>Investigate</title>
 
                 <statement>
                     <p>
-                        Assign each slope field to a member of your group.
+                        For each slope field, identify
+                        patterns involving collections
+                        of segments with identical slopes.
                     </p>
 
                     <p>
-                        Develop a mathematical description of your assigned
-                        slope field that could allow another person to
-                        distinguish it from the remaining slope fields.
-                    </p>
-
-                    <p>
-                        Share your descriptions without initially identifying
-                        which slope field you investigated.
+                        Identify where slopes are positive,
+                        negative, and zero.
                     </p>
                 </statement>
             </task>
-        </exercise>
-    </page>
 
-    <page>
-        <exercise xml:id="FO4-investigation-3-continued">
-            <title>Comparing Slope Fields (Continued)</title>
-
-            <task workspace="0.75in">
-                <title>Classify</title>
+            <task workspace="0.5in">
+                <title>Match and Justify</title>
 
                 <statement>
                     <p>
-                        Organize your group's observations in the following
-                        table.
+                        Match each slope field with one
+                        of the following differential
+                        equations.
                     </p>
 
                     <tabular>
-                        <row header="yes" bottom="minor">
-                            <cell>Characteristic</cell>
-                            <cell>A</cell>
-                            <cell>B</cell>
-                            <cell>C</cell>
-                            <cell>D</cell>
-                        </row>
-
                         <row>
-                            <cell>Locations of zero slopes</cell>
-                            <cell/>
-                            <cell/>
-                            <cell/>
-                            <cell/>
-                        </row>
-
-                        <row>
-                            <cell>Regions of positive slopes</cell>
-                            <cell/>
-                            <cell/>
-                            <cell/>
-                            <cell/>
-                        </row>
-
-                        <row>
-                            <cell>Regions of negative slopes</cell>
-                            <cell/>
-                            <cell/>
-                            <cell/>
-                            <cell/>
-                        </row>
-
-                        <row>
-                            <cell>
-                                Identical slopes along horizontal lines?
-                            </cell>
-                            <cell/>
-                            <cell/>
-                            <cell/>
-                            <cell/>
-                        </row>
-
-                        <row>
-                            <cell>Identical slopes along vertical lines?</cell>
-                            <cell/>
-                            <cell/>
-                            <cell/>
-                            <cell/>
-                        </row>
-
-                        <row>
-                            <cell>Possible constant solutions?</cell>
-                            <cell/>
-                            <cell/>
-                            <cell/>
-                            <cell/>
+                            <cell><m>y'=xy</m></cell>
+                            <cell><m>y'=x+y</m></cell>
+                            <cell><m>y'=y</m></cell>
+                            <cell><m>y'=x</m></cell>
                         </row>
                     </tabular>
-                </statement>
-            </task>
-
-            <task workspace="1.25in">
-                <title>Match</title>
-
-                <statement>
-                    <p>
-                        The four slope fields correspond to the following
-                        differential equations.
-                    </p>
-
-                    <sidebyside widths="22% 22% 22% 22%" margins="0%">
-                        <p>
-                            <m>y'=xy</m>
-                        </p>
-
-                        <p>
-                            <m>y'=x+y</m>
-                        </p>
-
-                        <p>
-                            <m>y'=y</m>
-                        </p>
-
-                        <p>
-                            <m>y'=x</m>
-                        </p>
-                    </sidebyside>
 
                     <p>
-                        Match each differential equation with its corresponding
-                        slope field.
-                    </p>
-
-                    <p>
-                        For each match, develop an argument that explains why
-                        the graphical characteristics are consistent with the
-                        selected differential equation and inconsistent with the
-                        remaining possibilities.
+                        Justify each match using a
+                        mathematical feature of the
+                        corresponding slope field.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="0.75in">
-                <title>Evaluate</title>
-
-                <statement>
-                    <p>
-                        Which graphical characteristics were most useful in
-                        distinguishing among the four slope fields?
-                    </p>
-
-                    <p>
-                        Would those characteristics alone have been sufficient
-                        to determine the differential equations if the four
-                        possibilities had not been provided?
-                    </p>
-                </statement>
-            </task>
-
-            <task workspace="1in">
+            <task workspace="0.5in">
                 <title>Generalize</title>
 
                 <statement>
                     <p>
-                        Describe the graphical characteristics you would expect
-                        from slope fields associated with differential equations
-                        of the following forms.
+                        Describe graphical characteristics
+                        that you would expect to observe
+                        in slope fields corresponding to
+                        differential equations of the
+                        following forms.
                     </p>
+
                     <p>
                         <md>
                             <mrow>y'=f(x)</mrow>
@@ -644,104 +460,94 @@
                     </p>
 
                     <p>
-                        Which characteristics are guaranteed by the algebraic
-                        structure, and which depend on the particular functions
-                        involved?
+                        Explain why these characteristics
+                        arise.
                     </p>
                 </statement>
             </task>
+
         </exercise>
     </page>
-    <!-- INVESTIGATION 4 -->
+
+
+    <!-- CORE INVESTIGATION 4 -->
+
     <page>
         <exercise xml:id="FO4-investigation-4">
-            <title>Same Initial Condition, Different Behavior</title>
+
+            <title>From a Slope Field to a Solution Curve</title>
 
             <introduction>
+
                 <p>
-                    Consider the following three slope fields.
-                    The point corresponding to the initial condition
+                    Consider the following three slope
+                    fields. In each field, we are interested
+                    in a solution satisfying the initial
+                    condition
                     <md>
-                        <mrow>y(0)=1</mrow>
+                        <mrow>y(0)=1.</mrow>
                     </md>
-                    has been identified in each field.
                 </p>
 
                 <figure>
-                    <caption>Three slope fields</caption>
-                    <sidebyside widths="32% 32% 32%" margins="0%" valign="top">
-                        <stack>
-                            <p>
-                                <em>Field A</em>
-                            </p>
 
-                            <image>
-                                <xi:include href="img/fo4-initial-a.xml"/>
-                                <description>
-                                    <p>
-                                        A slope field whose slopes are identical
-                                    along horizontal lines.
-                                    The slopes become smaller as the vertical
-                                    coordinate increases, reaching zero at a
-                                    height of two.
-                                    The point zero comma one is marked.
-                                    </p>
-                                </description>
-                            </image>
-                        </stack>
+                    <sbsgroup widths="31% 31% 31%"
+                              margins="0%"
+                              valign="top">
 
-                        <stack>
-                            <p>
-                                <em>Field B</em>
-                            </p>
+                        <sidebyside>
 
-                            <image>
-                                <xi:include href="img/fo4-initial-b.xml"/>
-                                <description>
-                                    <p>
-                                        A slope field whose slopes are identical
-                                    along horizontal lines.
-                                    The slopes become larger as the vertical
-                                    coordinate increases.
-                                    The point zero comma one is marked.
-                                    </p>
-                                </description>
-                            </image>
-                        </stack>
+                            <stack>
+                                <p>
+                                    <em>Field A</em>
+                                </p>
 
-                        <stack>
-                            <p>
-                                <em>Field C</em>
-                            </p>
+                                <image>
+                                    <xi:include href="img/fo4-initial-a.xml"/>
+                                </image>
+                            </stack>
 
-                            <image>
-                                <xi:include href="img/fo4-initial-c.xml"/>
-                                <description>
-                                    <p>
-                                        A slope field in which every segment has
-                                    slope one.
-                                    The point zero comma one is marked.
-                                    </p>
-                                </description>
-                            </image>
-                        </stack>
-                    </sidebyside>
+                            <stack>
+                                <p>
+                                    <em>Field B</em>
+                                </p>
+
+                                <image>
+                                    <xi:include href="img/fo4-initial-b.xml"/>
+                                </image>
+                            </stack>
+
+                            <stack>
+                                <p>
+                                    <em>Field C</em>
+                                </p>
+
+                                <image>
+                                    <xi:include href="img/fo4-initial-c.xml"/>
+                                </image>
+                            </stack>
+
+                        </sidebyside>
+
+                    </sbsgroup>
+
                 </figure>
+
             </introduction>
 
-            <task workspace="0.75in">
+            <task workspace="0.4in">
                 <title>Predict</title>
 
                 <statement>
                     <p>
-                        Estimate the slope of each solution at its initial
-                        point.
+                        Estimate the slope of each solution
+                        at the initial point.
                     </p>
 
                     <p>
-                        Based only on the initial value and initial slope, what
-                        similarities would you expect the three solution curves
-                        to exhibit?
+                        Do you expect the three solutions
+                        to behave similarly as <m>x</m>
+                        increases? Explain.
                     </p>
                 </statement>
             </task>
@@ -751,54 +557,229 @@
 
                 <statement>
                     <p>
-                        Distribute the slope fields among your group members.
+                        Sketch the solution satisfying
+                        the initial condition on each
+                        of the three slope fields.
                     </p>
 
                     <p>
-                        Sketch the solution satisfying the given initial
-                        condition directly on each slope field.
-                    </p>
-
-                    <p>
-                        Share your sketches and explain how the surrounding
-                        slope segments influence the behavior of each solution.
+                        Attend to how the slope changes
+                        as you move along each solution
+                        curve.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="1.25in">
+            <task workspace="0.5in">
                 <title>Compare</title>
 
                 <statement>
                     <p>
-                        Compare the behavior of the three solutions as <m>x</m>
-                        increases.
+                        Complete the following table
+                        using your graphical constructions.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Property</cell>
+                            <cell>Field A</cell>
+                            <cell>Field B</cell>
+                            <cell>Field C</cell>
+                        </row>
+                        <row>
+                            <cell>Initial value</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Initial slope</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Increasing or decreasing</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Concavity</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Possible long-term behavior</cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Connect</title>
+
+                <statement>
+                    <p>
+                        The three slope fields correspond
+                        to the differential equations
+                        <md>
+                            <mrow>y'=2-y</mrow>
+                            <mrow>y'=y</mrow>
+                            <mrow>y'=1.</mrow>
+                        </md>
+                        Match each equation with its
+                        corresponding slope field.
                     </p>
 
                     <p>
-                        Which solution appears to increase at an increasing
-                        rate?
-                        Which appears to increase at a decreasing rate?
-                        Which appears to increase at a constant rate?
-                    </p>
-
-                    <p>
-                        Which solutions appear to be bounded above?
-                        What graphical evidence supports your conjectures?
+                        Explain how each equation accounts
+                        for the behavior of its solution
+                        as <m>x</m> increases.
                     </p>
                 </statement>
             </task>
+
+            <task workspace="0.5in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        All three solutions have the same
+                        initial value and initial slope.
+                    </p>
+
+                    <p>
+                        Explain why this information alone
+                        is insufficient to determine the
+                        subsequent behavior of a solution.
+                    </p>
+
+                    <p>
+                        What additional information is
+                        provided by the differential
+                        equation?
+                    </p>
+                </statement>
+            </task>
+
         </exercise>
     </page>
 
-    <page>
-        <exercise xml:id="FO4-investigation-4-continued">
-            <title>
-                Same Initial Condition, Different Behavior (Continued)
-            </title>
 
-            <task workspace="1in">
-                <title>Distinguish</title>
+    <!-- CORE INVESTIGATION 5 -->
+
+    <page>
+        <exercise xml:id="FO4-investigation-horizontal">
+
+            <title>Horizontal Tangents and Constant Solutions</title>
+
+            <introduction>
+
+                <p>
+                    Consider the slope fields corresponding
+                    to the differential equations
+                    <md>
+                        <mrow>y'=x</mrow>
+                        <mrow>y'=x^2</mrow>
+                        <mrow>y'=2-y.</mrow>
+                    </md>
+                    Each slope field contains a collection
+                    of points at which the slope is zero.
+                </p>
+
+                <figure>
+
+                    <sbsgroup widths="31% 31% 31%"
+                              margins="0%"
+                              valign="top">
+
+                        <sidebyside>
+
+                            <stack>
+                                <p>
+                                    <m>y'=x</m>
+                                </p>
+
+                                <image>
+                                    <xi:include href="img/fo4-compare-a-2.xml"/>
+                                </image>
+                            </stack>
+
+                            <stack>
+                                <p>
+                                    <m>y'=x^2</m>
+                                </p>
+
+                                <image>
+                                    <xi:include href="img/fo4-horizontal-x-squared.xml"/>
+                                </image>
+                            </stack>
+
+                            <stack>
+                                <p>
+                                    <m>y'=2-y</m>
+                                </p>
+
+                                <image>
+                                    <xi:include href="img/fo4-horizontal-autonomous.xml"/>
+                                </image>
+                            </stack>
+
+                        </sidebyside>
+
+                    </sbsgroup>
+
+                </figure>
+
+            </introduction>
+
+            <task workspace="0.5in">
+                <title>Identify</title>
+
+                <statement>
+                    <p>
+                        For each differential equation,
+                        determine the collection of points
+                        at which a solution must have
+                        a horizontal tangent.
+                    </p>
+
+                    <p>
+                        Compare these collections of
+                        points graphically.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Construct</title>
+
+                <statement>
+                    <p>
+                        For each of the first two slope
+                        fields, sketch a solution satisfying
+                        <m>y(0)=0</m>.
+                    </p>
+
+                    <p>
+                        For the third slope field, sketch
+                        a solution satisfying <m>y(0)=2</m>.
+                    </p>
+
+                    <p>
+                        Compare the behaviors of these
+                        solutions near their initial points.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Evaluate</title>
 
                 <statement>
                     <p>
@@ -807,155 +788,436 @@
 
                     <blockquote>
                         <p>
-                            Since the three solutions have the same initial
-                            value and the same initial derivative, they must
-                            represent the same function.
+                            If a solution has a horizontal
+                            tangent at a point, then the
+                            solution has a local extremum
+                            at that point.
                         </p>
                     </blockquote>
 
                     <p>
-                        Develop a response to this claim using evidence from
-                        your graphical investigations.
-                    </p>
-
-                    <p>
-                        What information does the slope field provide that the
-                        initial value and initial derivative alone do not?
+                        Use your graphical constructions
+                        to evaluate the student's claim.
+                        Explain the role played by the
+                        sign of the derivative on either
+                        side of the point.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="1in">
-                <title>Connect</title>
+            <task workspace="0.5in">
+                <title>Distinguish</title>
 
                 <statement>
                     <p>
-                        The differential equations associated with Fields A, B,
-                        and C are, respectively,
-                    </p>
-
-                    <sidebyside widths="30% 30% 30%" margins="0%">
-                        <p>
-                            <m>y'=2-y</m>
-                        </p>
-
-                        <p>
-                            <m>y'=y</m>
-                        </p>
-
-                        <p>
-                            <m>y'=1</m>
-                        </p>
-                    </sidebyside>
-
-                    <p>
-                        Differentiate both sides of each differential equation
-                        with respect to <m>x</m>.
+                        Which of the three differential
+                        equations admits a constant solution?
                     </p>
 
                     <p>
-                        Use the resulting expressions for <m>y''</m> to justify
-                        your conclusions about the concavity of the three
-                        solution curves near their initial points.
+                        Verify your conclusion by
+                        substituting an appropriate
+                        constant function into the
+                        differential equation.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="1.25in">
-                <title>Evaluate</title>
-
-                <statement>
-                    <p>
-                        Three students make the following claims.
-                    </p>
-
-                    <p>
-                        <ul>
-                            <li>
-                                <p>
-                                    <em>Student A:</em> A solution with a positive
-                                    derivative must be concave up.
-                                </p>
-                            </li>
-
-                            <li>
-                                <p>
-                                    <em>Student B:</em> A solution can be increasing
-                                    while its derivative is decreasing.
-                                </p>
-                            </li>
-
-                            <li>
-                                <p>
-                                    <em>Student C:</em> A solution whose derivative
-                                    approaches zero must approach a finite value.
-                                </p>
-                            </li>
-                        </ul>
-                    </p>
-
-                    <p>
-                        Determine which claims are mathematically valid.
-                        Use examples or counterexamples to justify your
-                        conclusions.
-                    </p>
-
-                    <p>
-                        You may use examples beyond the three provided slope
-                        fields.
-                    </p>
-                </statement>
-            </task>
-
-            <task workspace="0.75in">
+            <task workspace="0.5in">
                 <title>Generalize</title>
 
                 <statement>
                     <p>
-                        Explain the distinction between the value of a solution,
-                        the rate at which the solution changes, and the rate at
-                        which that rate of change changes.
+                        Consider a differential equation
+                        of the form
+                        <md>
+                            <mrow>y'=f(x,y).</mrow>
+                        </md>
+                        What must be true about
+                        <m>f(x,c)</m> throughout an interval
+                        for <m>y(x)=c</m> to be a solution
+                        on that interval?
                     </p>
 
                     <p>
-                        How are these three quantities represented graphically?
+                        Explain why knowing that
+                        <m>f(x_0,c)=0</m> at a single
+                        point is insufficient.
                     </p>
                 </statement>
             </task>
+
         </exercise>
     </page>
-    <!-- INVESTIGATION 5 -->
+
+
+    <!-- CORE INVESTIGATION 6 -->
+
     <page>
-        <exercise xml:id="FO4-investigation-5">
-            <title>Evaluating Candidate Solutions</title>
+        <exercise xml:id="FO4-investigation-concavity">
+
+            <title>Investigating Concavity</title>
 
             <introduction>
+
                 <p>
-                    Four students have proposed solution curves for the
-                    differential equation represented by the following slope
-                    field.
+                    The sign of <m>y'</m> provides
+                    information about whether a solution
+                    is increasing or decreasing.
                 </p>
 
-                <image width="70%">
-                    <xi:include href="img/fo4-candidates.xml"/>
-                    <description>
+                <p>
+                    We now investigate how changes in
+                    the derivative provide information
+                    about the concavity of a solution.
+                </p>
+
+                <p>
+                    Consider the differential equation
+                    <md>
+                        <mrow>y'=x-y.</mrow>
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.5in">
+                <title>Predict</title>
+
+                <statement>
                     <p>
-                        A slope field with slopes depending only on the
-                        horizontal coordinate.
-                        Slopes are negative to the left of the vertical axis,
-                        zero along that axis, and positive to its right.
-                        Curve A is an upward-opening parabola with vertex at
-                        zero comma negative two.
-                        Curve B is a downward-opening parabola with vertex at
-                        zero comma two.
-                        Curve C is an upward-opening parabola with vertex at
-                        zero comma negative one-half.
-                        Curve D is an increasing straight line passing through
-                        zero comma one.
+                        Consider solutions passing through
+                        the points <m>(0,2)</m>,
+                        <m>(0,0)</m>, and <m>(0,-2)</m>.
                     </p>
-                        
-                    </description>
-                </image>
+
+                    <p>
+                        Use the slope field from
+                        Investigation 2 to conjecture
+                        the concavity of each solution
+                        near its specified point.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Develop</title>
+
+                <statement>
+                    <p>
+                        Differentiate both sides of
+                        <m>y'=x-y</m> with respect
+                        to <m>x</m>.
+                    </p>
+
+                    <p>
+                        Use the original differential
+                        equation to eliminate <m>y'</m>
+                        from the resulting expression.
+                    </p>
+
+                    <p>
+                        Express <m>y''</m> entirely in
+                        terms of <m>x</m> and <m>y</m>.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Analyze</title>
+
+                <statement>
+                    <p>
+                        Complete the following table.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Point</cell>
+                            <cell><m>y'</m></cell>
+                            <cell><m>y''</m></cell>
+                            <cell>Local Behavior</cell>
+                        </row>
+                        <row>
+                            <cell><m>(0,2)</m></cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>(0,0)</m></cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>(0,-2)</m></cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+
+                    <p>
+                        Compare your conclusions with
+                        your graphical predictions.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Represent</title>
+
+                <statement>
+                    <p>
+                        The following slope field contains
+                        two dashed lines.
+                    </p>
+
+                    <figure>
+                        <image width="55%">
+                            <xi:include href="img/fo4-concavity-regions.xml"/>
+                        </image>
+                    </figure>
+
+                    <p>
+                        Identify which line consists of
+                        points where <m>y'=0</m> and
+                        which consists of points where
+                        <m>y''=0</m>.
+                    </p>
+
+                    <p>
+                        Label the resulting regions
+                        according to whether solutions
+                        increase or decrease and are
+                        concave up or concave down.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Suppose that a differential equation
+                        has the form
+                        <md>
+                            <mrow>y'=f(x,y),</mrow>
+                        </md>
+                        where <m>f</m> is continuously
+                        differentiable.
+                    </p>
+
+                    <p>
+                        Use the chain rule to establish
+                        that
+                        <md>
+                            <mrow>
+                                y''=f_x(x,y)+f_y(x,y)f(x,y).
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Explain how this relationship
+                        allows us to investigate concavity
+                        without explicitly determining
+                        a solution.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- CORE SYNTHESIS -->
+
+    <page>
+        <exercise xml:id="FO4-synthesis">
+
+            <title>Developing a Collective Understanding</title>
+
+            <introduction>
+
+                <p>
+                    Consider the nonlinear differential
+                    equation
+                    <md>
+                        <mrow>y'=x-y^2.</mrow>
+                    </md>
+                    Although the solution techniques
+                    developed in FO2 and FO3 do not
+                    immediately produce an explicit
+                    formula, we can investigate the
+                    behaviors of its solutions.
+                </p>
+
+                <figure>
+                    <image width="60%">
+                        <xi:include href="img/fo4-nonlinear-synthesis.xml"/>
+                    </image>
+                </figure>
+
+            </introduction>
+
+            <task workspace="0.5in">
+                <title>Classify</title>
+
+                <statement>
+                    <p>
+                        Explain why the differential
+                        equation is neither linear
+                        nor separable.
+                    </p>
+
+                    <p>
+                        Why does this prevent us from
+                        directly applying the solution
+                        techniques developed in FO2
+                        and FO3?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Analyze</title>
+
+                <statement>
+                    <p>
+                        Determine the collection of
+                        points at which solutions have
+                        horizontal tangents.
+                    </p>
+
+                    <p>
+                        Identify regions of the coordinate
+                        plane in which solutions increase
+                        or decrease.
+                    </p>
+
+                    <p>
+                        Relate your conclusions to
+                        features of the slope field.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Sketch possible solutions satisfying
+                        the initial conditions
+                        <md>
+                            <mrow>y(0)=0</mrow>
+                            <mrow>y(0)=1.</mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Determine the initial slope and
+                        initial concavity of each solution.
+                    </p>
+
+                    <p>
+                        Compare these results with your
+                        graphical constructions.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Evaluate</title>
+
+                <statement>
+                    <p>
+                        A student argues that
+                        <m>y=\sqrt{x}</m> is a solution
+                        because it passes through points
+                        at which the slope field contains
+                        horizontal segments.
+                    </p>
+
+                    <p>
+                        Evaluate the student's claim
+                        using the differential equation.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Synthesize</title>
+
+                <statement>
+                    <p>
+                        Explain the relationships among
+                        a differential equation, its slope
+                        field, an initial condition, and
+                        a solution curve.
+                    </p>
+
+                    <p>
+                        Distinguish between information
+                        that can be determined algebraically
+                        and information that can only be
+                        conjectured from the displayed
+                        portion of a slope field.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Looking Forward</title>
+
+                <statement>
+                    <p>
+                        Suppose that the derivative of
+                        a solution depends only on the
+                        value of the solution itself,
+                        so that
+                        <md>
+                            <mrow>y'=g(y).</mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        What features of the corresponding
+                        slope field might allow us to
+                        describe solution behaviors without
+                        constructing the entire field?
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- EXTENSION INVESTIGATION 1 -->
+
+    <page>
+        <exercise xml:id="FO4-investigation-5">
+
+            <title>Extension: Evaluating Candidate Solutions</title>
+
+            <introduction>
+
+                <p>
+                    The following graphic contains a
+                    slope field and four proposed
+                    solution curves.
+                </p>
+
+                <figure>
+                    <image width="65%">
+                        <xi:include href="img/fo4-candidates.xml"/>
+                    </image>
+                </figure>
+
             </introduction>
 
             <task workspace="0.75in">
@@ -963,497 +1225,457 @@
 
                 <statement>
                     <p>
-                        Individually examine the four proposed solution curves.
+                        Determine which curves appear
+                        consistent with the slope field
+                        and which do not.
                     </p>
 
                     <p>
-                        Determine which curves appear consistent with the slope
-                        field and which do not.
-                    </p>
-
-                    <p>
-                        Discuss any disagreements within your group.
-                    </p>
-                </statement>
-            </task>
-
-            <task workspace="1in">
-                <title>Justify</title>
-
-                <statement>
-                    <p>
-                        For each curve that your group considers inconsistent
-                        with the slope field, identify a specific point or
-                        region that provides evidence supporting your
-                        conclusion.
-                    </p>
-
-                    <p>
-                        For each remaining curve, describe the graphical
-                        evidence supporting its classification.
+                        For each inconsistent curve,
+                        identify a point or region
+                        illustrating the inconsistency.
                     </p>
                 </statement>
             </task>
 
             <task workspace="0.75in">
-                <title>Interpret</title>
+                <title>Justify</title>
 
                 <statement>
                     <p>
-                        Is it possible to use a slope field to conclusively
-                        determine that a proposed function is not a solution?
+                        The slope field corresponds to
+                        <m>y'=x</m>, and the proposed
+                        solution curves are given by
+                        the following functions.
                     </p>
 
-                    <p>
-                        Is it equally straightforward to conclusively determine
-                        that a proposed function is a solution?
-                        Explain.
-                    </p>
-                </statement>
-            </task>
-        </exercise>
-    </page>
-
-    <page>
-        <exercise xml:id="FO4-investigation-5-continued">
-            <title>Evaluating Candidate Solutions (Continued)</title>
-
-            <introduction>
-                <p>
-                    The following claims concern slope fields and solution
-                    curves in general, rather than a particular differential
-                    equation.
-                </p>
-            </introduction>
-
-            <task workspace="1.5in">
-                <title>Discuss</title>
-
-                <statement>
-                    <p>
-                        Classify each claim as necessarily true, necessarily
-                        false, or dependent on additional information.
-                    </p>
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Curve</cell>
+                            <cell>Function</cell>
+                        </row>
+                        <row>
+                            <cell>A</cell>
+                            <cell><m>y=\frac{x^2}{2}-2</m></cell>
+                        </row>
+                        <row>
+                            <cell>B</cell>
+                            <cell><m>y=-\frac{x^2}{2}+2</m></cell>
+                        </row>
+                        <row>
+                            <cell>C</cell>
+                            <cell><m>y=\frac{x^2}{2}-\frac12</m></cell>
+                        </row>
+                        <row>
+                            <cell>D</cell>
+                            <cell><m>y=\frac{x}{2}+1</m></cell>
+                        </row>
+                    </tabular>
 
                     <p>
-                        <ul>
-                            <li>
-                                <p>
-                                    <em>Claim A:</em> A solution curve must have the
-                                    slope indicated by the differential equation at
-                                    every point through which it passes.
-                                </p>
-                            </li>
-
-                            <li>
-                                <p>
-                                    <em>Claim B:</em> A curve having the increasing
-                                    and decreasing behavior indicated by a slope
-                                    field must be a solution.
-                                </p>
-                            </li>
-
-                            <li>
-                                <p>
-                                    <em>Claim C:</em> Two distinct solution curves
-                                    cannot intersect.
-                                </p>
-                            </li>
-
-                            <li>
-                                <p>
-                                    <em>Claim D:</em> A solution curve passing
-                                    through several points where the slope is zero
-                                    must be constant.
-                                </p>
-                            </li>
-
-                            <li>
-                                <p>
-                                    <em>Claim E:</em> A differentiable curve
-                                    agreeing with every displayed slope segment
-                                    through which it passes must be a solution.
-                                </p>
-                            </li>
-                        </ul>
-                    </p>
-
-                    <p>
-                        Develop mathematical arguments supporting your
-                        classifications.
-                        Revise any incorrect claims to make them mathematically
-                        valid.
+                        Determine algebraically which
+                        functions satisfy the differential
+                        equation.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="1.25in">
+            <task workspace="0.75in">
                 <title>Investigate</title>
 
                 <statement>
                     <p>
-                        Suppose that slope fields are constructed using only
-                        points whose coordinates are integers.
-                    </p>
-
-                    <p>
                         Consider the differential equations
                         <md>
-                            <mrow>y'=x,</mrow>
+                            <mrow>y'=x</mrow>
                             <mrow>y'=x+\sin(\pi x).</mrow>
                         </md>
                     </p>
 
                     <p>
-                        Explain why the two differential equations produce
-                        identical slope segments at every sampled point.
+                        Suppose that a slope field is
+                        constructed using only points
+                        with integer coordinates.
                     </p>
 
                     <p>
-                        Must their solutions be identical?
-                        Justify your conclusion.
+                        Explain why these two differential
+                        equations produce identical
+                        slope segments at all sampled
+                        points.
+                    </p>
+
+                    <p>
+                        Do the equations have the same
+                        family of solutions? Justify
+                        your conclusion.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="1in">
+            <task workspace="0.5in">
                 <title>Generalize</title>
 
                 <statement>
                     <p>
-                        Explain the distinction between the derivative
-                        information provided by a differential equation and the
-                        derivative information displayed in a slope field.
-                    </p>
-
-                    <p>
-                        How does this distinction affect the conclusions that
-                        can be drawn from a graphical representation?
+                        Explain why a graphical
+                        representation may provide
+                        compelling evidence that a
+                        function is a solution without
+                        establishing that it satisfies
+                        the differential equation
+                        throughout an interval.
                     </p>
                 </statement>
             </task>
+
         </exercise>
     </page>
-    <!-- INVESTIGATION 6 -->
+
+
+    <!-- EXTENSION INVESTIGATION 2 -->
+
     <page>
-        <exercise xml:id="FO4-investigation-6">
-            <title>Reverse-Engineering Slope Fields</title>
+        <exercise xml:id="FO4-investigation-uniqueness">
+
+            <title>Extension: Existence and Uniqueness</title>
 
             <introduction>
+
                 <p>
-                    In the preceding investigations, you examined graphical
-                    representations of differential equations.
-                    We now reverse this process.
+                    Consider the following two initial
+                    value problems.
                 </p>
 
                 <p>
-                    Your instructor will assign your group one of the following
-                    challenges.
+                    <md>
+                        <mrow>
+                            \text{A:}\quad
+                            y'=y,\qquad y(0)=0
+                        </mrow>
+                        <mrow>
+                            \text{B:}\quad
+                            y'=3y^{2/3},\qquad y(0)=0.
+                        </mrow>
+                    </md>
                 </p>
 
-                <sbsgroup widths="48% 48%" margins="0%" valign="top">
-                    <sidebyside>
-                        <stack>
-                            <p>
-                                <em>Challenge A</em>
-                            </p>
+                <figure>
 
-                            <p>
-                                Construct a differential equation whose slope
-                                field has horizontal segments precisely along
-                                the line <m>y=2x</m>.
-                            </p>
-                        </stack>
+                    <sbsgroup widths="48% 48%"
+                              margins="0%"
+                              valign="top">
 
-                        <stack>
-                            <p>
-                                <em>Challenge B</em>
-                            </p>
+                        <sidebyside>
 
-                            <p>
-                                Construct a differential equation whose slope
-                                field has identical slopes along each vertical
-                                line but not along each horizontal line.
-                            </p>
-                        </stack>
-                    </sidebyside>
+                            <stack>
+                                <p>
+                                    <em>Problem A</em>
+                                </p>
 
-                    <sidebyside>
-                        <stack>
-                            <p>
-                                <em>Challenge C</em>
-                            </p>
+                                <image>
+                                    <xi:include href="img/fo4-uniqueness-a.xml"/>
+                                </image>
+                            </stack>
 
-                            <p>
-                                Construct a differential equation whose slope
-                                field has identical slopes along each horizontal
-                                line but not along each vertical line.
-                            </p>
-                        </stack>
+                            <stack>
+                                <p>
+                                    <em>Problem B</em>
+                                </p>
 
-                        <stack>
-                            <p>
-                                <em>Challenge D</em>
-                            </p>
+                                <image>
+                                    <xi:include href="img/fo4-uniqueness-b.xml"/>
+                                </image>
+                            </stack>
 
-                            <p>
-                                Construct a differential equation whose slope
-                                field has positive slopes in Quadrants II and IV
-                                and negative slopes in Quadrants I and III.
-                            </p>
-                        </stack>
-                    </sidebyside>
+                        </sidebyside>
 
-                    <sidebyside>
-                        <stack>
-                            <p>
-                                <em>Challenge E</em>
-                            </p>
+                    </sbsgroup>
 
-                            <p>
-                                Construct a differential equation whose slope
-                                field has no horizontal segments and whose
-                                slopes depend on both variables.
-                            </p>
-                        </stack>
+                </figure>
 
-                        <stack>
-                            <p>
-                                <em>Challenge F</em>
-                            </p>
-
-                            <p>
-                                Construct a differential equation whose slope
-                                field has horizontal segments precisely along
-                                the unit circle <m>x^2+y^2=1</m>.
-                            </p>
-                        </stack>
-                    </sidebyside>
-                </sbsgroup>
             </introduction>
 
+            <task workspace="0.5in">
+                <title>Predict</title>
+
+                <statement>
+                    <p>
+                        Sketch possible solution curves
+                        satisfying the initial condition
+                        in each slope field.
+                    </p>
+
+                    <p>
+                        Does each slope field appear
+                        to determine exactly one solution
+                        through the initial point?
+                    </p>
+                </statement>
+            </task>
+
             <task workspace="0.75in">
+                <title>Investigate Problem A</title>
+
+                <statement>
+                    <p>
+                        Use a solution technique from
+                        FO2 or FO3 to determine the
+                        solution to Problem A.
+                    </p>
+
+                    <p>
+                        Explain why no other member
+                        of the corresponding solution
+                        family satisfies the initial
+                        condition.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Investigate Problem B</title>
+
+                <statement>
+                    <p>
+                        Verify that both
+                        <md>
+                            <mrow>y(x)=0</mrow>
+                            <mrow>y(x)=x^3</mrow>
+                        </md>
+                        satisfy Problem B.
+                    </p>
+
+                    <p>
+                        Sketch both solutions on the
+                        corresponding slope field.
+                    </p>
+
+                    <p>
+                        Explain why their intersection
+                        does not contradict the local
+                        slope information.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Connect</title>
+
+                <statement>
+                    <p>
+                        Let <m>f(x,y)</m> denote the
+                        right-hand side of each
+                        differential equation.
+                    </p>
+
+                    <p>
+                        Determine <m>f_y(x,y)</m>
+                        for each equation.
+                    </p>
+
+                    <p>
+                        Investigate the continuity of
+                        <m>f</m> and <m>f_y</m>
+                        near the initial point.
+                    </p>
+
+                    <p>
+                        Relate your conclusions to
+                        the existence and uniqueness
+                        theorem discussed in the notes.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Evaluate the following claim:
+                    </p>
+
+                    <blockquote>
+                        <p>
+                            Because a slope field assigns
+                            exactly one slope to each
+                            point, exactly one solution
+                            must pass through each point.
+                        </p>
+                    </blockquote>
+
+                    <p>
+                        Distinguish between uniqueness
+                        of a slope and uniqueness of
+                        a solution.
+                    </p>
+                </statement>
+            </task>
+
+        </exercise>
+    </page>
+
+
+    <!-- EXTENSION INVESTIGATION 3 -->
+
+    <page>
+        <exercise xml:id="FO4-investigation-6">
+
+            <title>Extension: Reverse-Engineering Slope Fields</title>
+
+            <introduction>
+
+                <p>
+                    In the preceding investigations,
+                    we constructed or analyzed slope
+                    fields corresponding to given
+                    differential equations.
+                </p>
+
+                <p>
+                    We now reverse this process by
+                    constructing differential equations
+                    whose slope fields exhibit specified
+                    mathematical characteristics.
+                </p>
+
+            </introduction>
+
+            <task workspace="1.25in">
                 <title>Construct</title>
 
                 <statement>
                     <p>
-                        Develop a differential equation satisfying your assigned
-                        challenge.
+                        Construct a first-order differential
+                        equation satisfying each of the
+                        following descriptions.
                     </p>
 
                     <p>
-                        Justify mathematically why its slope field must have the
-                        specified graphical characteristics.
+                        <ul>
+                            <li>
+                                <p>
+                                    Slopes are identical
+                                    along vertical lines,
+                                    and slopes are zero
+                                    when <m>x=2</m>.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Slopes are identical
+                                    along horizontal lines,
+                                    and slopes are positive
+                                    below <m>y=1</m>
+                                    and negative above it.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Slopes are zero along
+                                    both coordinate axes,
+                                    positive in Quadrants
+                                    I and III, and negative
+                                    in Quadrants II and IV.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Slopes are zero along
+                                    <m>y=x^2</m>, positive
+                                    above this curve, and
+                                    negative below it.
+                                </p>
+                            </li>
+                        </ul>
                     </p>
                 </statement>
             </task>
 
-            <task workspace="1.5in">
+            <task workspace="0.5in">
                 <title>Represent</title>
 
                 <statement>
                     <p>
-                        Construct a graphical representation of your
-                        differential equation.
-                        Select points strategically to emphasize the
-                        characteristics specified in your challenge.
+                        Select one of your constructed
+                        differential equations and
+                        sketch a corresponding slope
+                        field on the following grid.
                     </p>
 
-                    <p>
-                        Sketch at least two possible solution curves and
-                        describe their qualitative behavior.
-                    </p>
+                    <figure>
+                        <image width="55%">
+                            <xi:include href="img/fo4-blank-grid-2.xml"/>
+                        </image>
+                    </figure>
                 </statement>
             </task>
-        </exercise>
-    </page>
 
-    <page>
-        <exercise xml:id="FO4-investigation-6-continued">
-            <title>Reverse-Engineering Slope Fields (Continued)</title>
-
-            <task workspace="1.25in">
+            <task workspace="0.5in">
                 <title>Exchange and Review</title>
 
                 <statement>
                     <p>
-                        Exchange your slope field and assigned challenge with
-                        another group, but do not provide your differential
-                        equation.
+                        Exchange your slope field with
+                        another group without providing
+                        the differential equation.
                     </p>
 
                     <p>
-                        Examine the other group's graphical representation and
-                        propose a differential equation that could produce it.
+                        Construct a differential equation
+                        that is consistent with the
+                        slope field you receive.
                     </p>
 
                     <p>
-                        Justify your proposal using graphical evidence.
+                        Compare your construction with
+                        the original equation.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="1in">
-                <title>Compare</title>
-
-                <statement>
-                    <p>
-                        Compare your proposed differential equation with the
-                        equation originally constructed by the other group.
-                    </p>
-
-                    <p>
-                        If the equations differ, investigate whether both
-                        satisfy the assigned challenge and whether both are
-                        consistent with the displayed slope segments.
-                    </p>
-                </statement>
-            </task>
-
-            <task workspace="1in">
+            <task workspace="0.75in">
                 <title>Extend</title>
 
                 <statement>
                     <p>
-                        Return to your group's original differential equation.
+                        Suppose that a differential equation
+                        <m>y'=f(x,y)</m> satisfies one
+                        of the original descriptions.
                     </p>
 
                     <p>
-                        Construct a different differential equation whose slope
-                        field has the same locations of positive, negative, and
-                        zero slopes.
+                        Investigate whether the equation
+                        <md>
+                            <mrow>y'=2f(x,y)</mrow>
+                        </md>
+                        satisfies the same description.
                     </p>
 
                     <p>
-                        Explain how the two slope fields would be similar and
-                        how they would differ.
+                        Which graphical characteristics
+                        are preserved? Which are changed?
                     </p>
                 </statement>
             </task>
 
-            <task workspace="1in">
+            <task workspace="0.5in">
                 <title>Reflect</title>
 
                 <statement>
                     <p>
-                        Does specifying a collection of qualitative
-                        characteristics uniquely determine a differential
-                        equation?
-                    </p>
-
-                    <p>
-                        What additional graphical or numerical information might
-                        help distinguish among possible differential equations?
+                        Distinguish between determining
+                        a differential equation from
+                        complete information about its
+                        slopes and constructing one
+                        from qualitative information
+                        about its slope field.
                     </p>
                 </statement>
             </task>
+
         </exercise>
     </page>
-    <!-- COLLECTIVE SYNTHESIS -->
-    <page>
-        <exercise xml:id="FO4-synthesis">
-            <title>Developing a Collective Understanding</title>
 
-            <introduction>
-                <p>
-                    Draw upon your group's work throughout the preceding
-                    investigations to develop responses to the following
-                    questions.
-                </p>
-
-                <p>
-                    Your responses should communicate mathematical ideas rather
-                    than simply describe computational procedures.
-                </p>
-            </introduction>
-
-            <task workspace="0.75in">
-                <statement>
-                    <p>
-                        Explain the relationship among a differential equation,
-                        a slope field, an initial condition, and a solution
-                        curve.
-                    </p>
-
-                    <p>
-                        What mathematical information does each representation
-                        provide?
-                    </p>
-                </statement>
-            </task>
-
-            <task workspace="1in">
-                <statement>
-                    <p>
-                        Suppose that you are provided with a slope field but not
-                        its associated differential equation.
-                    </p>
-
-                    <p>
-                        Develop a strategy for investigating the qualitative
-                        behavior of solutions represented by the slope field.
-                    </p>
-
-                    <p>
-                        Identify the graphical features you would examine and
-                        explain why those features are mathematically
-                        meaningful.
-                    </p>
-                </statement>
-            </task>
-
-            <task workspace="1in">
-                <statement>
-                    <p>
-                        Explain how a slope field can provide information about
-                        increasing and decreasing behavior, local extrema,
-                        concavity, and long-term behavior.
-                    </p>
-
-                    <p>
-                        Which of these characteristics can be determined
-                        directly from individual slope segments?
-                        Which require examining how slopes change along a
-                        solution?
-                    </p>
-                </statement>
-            </task>
-
-            <task workspace="1in">
-                <statement>
-                    <p>
-                        Explain the distinction between a mathematical
-                        conjecture based on a slope field and a conclusion
-                        established using the associated differential equation.
-                    </p>
-
-                    <p>
-                        Provide an example from the preceding investigations
-                        that illustrates this distinction.
-                    </p>
-                </statement>
-            </task>
-
-            <task workspace="1.25in">
-                <statement>
-                    <p>
-                        A student claims that studying a differential equation
-                        without determining an explicit solution is
-                        mathematically unproductive.
-                    </p>
-
-                    <p>
-                        Develop a collective response to this claim using
-                        evidence from your group's investigations.
-                    </p>
-
-                    <p>
-                        Your response should address both the usefulness and the
-                        limitations of slope fields as tools for understanding
-                        differential equations.
-                    </p>
-                </statement>
-            </task>
-        </exercise>
-    </page>
 </worksheet>

@@ -1,0 +1,131 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo3-method-comparison">
+
+    <diagram dimensions="(600,410)" margins="10">
+
+        <polygon at="initial-value-problem"
+                 points="((150,350),(450,350),(450,400),(150,400))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(300,375)"
+               color="black">
+            <m>y'+3y=0,\quad y(0)=4</m>
+        </label>
+
+
+        <label anchor="(145,305)"
+               color="black">
+            Separation of Variables
+        </label>
+
+        <label anchor="(455,305)"
+               color="black">
+            Laplace Transform
+        </label>
+
+
+        <polygon at="separation-step-1"
+                 points="((10,205),(280,205),(280,285),(10,285))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <polygon at="separation-step-2"
+                 points="((10,90),(280,90),(280,170),(10,170))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+
+        <polygon at="laplace-step-1"
+                 points="((320,205),(590,205),(590,285),(320,285))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <polygon at="laplace-step-2"
+                 points="((320,90),(590,90),(590,170),(320,170))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+
+        <polygon at="solution"
+                 points="((150,5),(450,5),(450,55),(150,55))"
+                 closed="yes"
+                 fill="white"
+                 stroke="black"
+                 thickness="2"/>
+
+        <label anchor="(185,30)"
+               color="black">
+            <m>y(t)=</m>
+        </label>
+
+
+        <line p1="(220,345)"
+              p2="(145,320)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+        <line p1="(380,345)"
+              p2="(455,320)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+        <line p1="(145,200)"
+              p2="(145,175)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+        <line p1="(455,200)"
+              p2="(455,175)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+        <line p1="(145,85)"
+              p2="(220,60)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+        <line p1="(455,85)"
+              p2="(380,60)"
+              arrows="1"
+              stroke="black"
+              thickness="2"/>
+
+
+        <annotations text="A diagram providing workspace for two approaches to solving the initial value problem y prime plus three y equals zero, with initial value four.">
+
+            <annotation ref="separation-step-1"
+                        text="First blank workspace for separation of variables."/>
+
+            <annotation ref="separation-step-2"
+                        text="Second blank workspace for separation of variables."/>
+
+            <annotation ref="laplace-step-1"
+                        text="First blank workspace for the Laplace transform method."/>
+
+            <annotation ref="laplace-step-2"
+                        text="Second blank workspace for the Laplace transform method."/>
+
+            <annotation ref="solution"
+                        text="Both solution processes lead to a common blank box for recording the solution."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

@@ -1,0 +1,124 @@
+<p>
+    Investigate the solution to
+    <m>y''+4y=F\cos(\omega x)</m>
+    with zero initial conditions.
+</p>
+
+<p>
+    The natural angular frequency of the
+    homogeneous system is 2.
+</p>
+
+<slider name="omega"
+        from="0.5"
+        to="4"
+        step="0.1"
+        initialValue="2"
+        showValue="true">
+    <label>Forcing frequency</label>
+</slider>
+
+<slider name="F"
+        from="0.5"
+        to="4"
+        step="0.5"
+        initialValue="2"
+        showValue="true">
+    <label>Forcing amplitude</label>
+</slider>
+
+<conditionalContent>
+
+    <case condition="$omega = 2">
+
+        <p>
+            Resonant forcing: the forcing frequency
+            agrees with the natural frequency.
+        </p>
+
+        <p>
+            The solution is
+            <m>y=\frac{$F}{4}x\sin(2x)</m>.
+        </p>
+
+        <graph xmin="0"
+               xmax="12"
+               ymin="-12"
+               ymax="12">
+
+            <xLabel>x</xLabel>
+            <yLabel>y</yLabel>
+
+            <function styleNumber="1">
+                ($F/4)*x*sin(2*x)
+            </function>
+
+            <function styleNumber="2">
+                ($F/4)*x
+                <label>Upper envelope</label>
+            </function>
+
+            <function styleNumber="2">
+                -($F/4)*x
+                <label>Lower envelope</label>
+            </function>
+
+        </graph>
+
+        <p>
+            The oscillation envelopes grow linearly.
+            The solution is unbounded as x increases.
+        </p>
+
+    </case>
+
+    <else>
+
+        <p>
+            Nonresonant forcing: the forcing frequency
+            differs from the natural frequency.
+        </p>
+
+        <p>
+            The solution is
+            <m>
+                y=\frac{$F}{4-$omega^2}
+                (\cos($omega x)-\cos(2x))
+            </m>.
+        </p>
+
+        <graph xmin="0"
+               xmax="12"
+               ymin="-12"
+               ymax="12">
+
+            <xLabel>x</xLabel>
+            <yLabel>y</yLabel>
+
+            <function styleNumber="1">
+                ($F/(4-$omega^2))*
+                (cos($omega*x)-cos(2*x))
+            </function>
+
+        </graph>
+
+        <p>
+            For each fixed nonresonant forcing frequency,
+            the solution remains bounded.
+        </p>
+
+    </else>
+
+</conditionalContent>
+
+<p>
+    Compare the behavior when the forcing frequency
+    is substantially different from 2, close to 2,
+    and exactly equal to 2.
+</p>
+
+<p>
+    How does changing the forcing amplitude affect
+    the solution? Does changing the amplitude change
+    the frequency at which resonance occurs?
+</p>

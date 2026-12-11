@@ -1,0 +1,45 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo1-solution-intervals">
+
+    <diagram dimensions="(450,340)" margins="15">
+
+        <definition>f(x)=-1/x</definition>
+
+        <coordinates bbox="(-4.5,-4.5,4.5,4.5)">
+
+            <grid/>
+
+            <axes xlabel="x" ylabel="y"/>
+
+            <graph at="left-branch"
+                   function="f"
+                   domain="(-4.5,-1/4.5)"
+                   stroke="black"
+                   thickness="3"/>
+
+            <graph at="right-branch"
+                   function="f"
+                   domain="(1/4.5,4.5)"
+                   stroke="black"
+                   thickness="3"/>
+
+            <label anchor="(2.5,2.75)"
+                   color="black">
+                <m>y=-\frac{1}{x}</m>
+            </label>
+
+        </coordinates>
+
+        <annotations text="The graph of y equals negative one divided by x.">
+
+            <annotation ref="left-branch"
+                        text="A branch of the graph lies above the horizontal axis for negative x. It approaches the vertical axis without intersecting it."/>
+
+            <annotation ref="right-branch"
+                        text="A branch of the graph lies below the horizontal axis for positive x. It approaches the vertical axis without intersecting it."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

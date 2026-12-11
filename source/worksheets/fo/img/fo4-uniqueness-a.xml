@@ -1,0 +1,43 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo4-wksht-uniqueness-a">
+
+    <diagram dimensions="(300,300)" margins="10">
+
+        <definition>f(x,y)=y</definition>
+
+        <coordinates bbox="(-2,-3,2,3)">
+
+            <grid at="grid"/>
+
+            <axes at="axes"
+                  xlabel="x"
+                  ylabel="y"/>
+
+            <slope-field at="field"
+                         function="f"
+                         stroke="black"
+                         thickness="2"/>
+
+            <point at="initial"
+                   p="(0,0)"
+                   size="4"
+                   fill="black"
+                   alignment="ne">
+                <m>(0,0)</m>
+            </point>
+
+        </coordinates>
+
+        <annotations text="Slope field for y prime equals y with initial point at the origin.">
+
+            <annotation ref="field"
+                        text="Segments have identical slopes along horizontal lines. Segments rise above the horizontal axis, fall below it, and are horizontal along it."/>
+
+            <annotation ref="initial"
+                        text="The initial point is the origin."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

@@ -1,0 +1,38 @@
+<prefigure xmlns="https://prefigure.org"
+           label="fo4-wksht-horizontal-x-squared">
+
+    <diagram dimensions="(250,250)" margins="10">
+
+        <definition>f(x,y)=x^2</definition>
+
+        <coordinates bbox="(-2,-2,2,2)">
+
+            <grid at="grid"/>
+
+            <axes at="axes"
+                  xlabel="x"
+                  ylabel="y"/>
+
+            <slope-field at="field"
+                         function="f"
+                         stroke="black"
+                         thickness="2"/>
+
+        </coordinates>
+
+        <annotations text="Slope field corresponding to y prime equals x squared.">
+
+            <annotation ref="grid"
+                        text="Coordinate grid extending from negative two to two along both axes."/>
+
+            <annotation ref="axes"
+                        text="Horizontal x-axis and vertical y-axis."/>
+
+            <annotation ref="field"
+                        text="Segments have identical slopes along vertical lines. All segments rise from left to right except those centered on the vertical axis, which are horizontal. Slopes increase in magnitude farther from the vertical axis."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

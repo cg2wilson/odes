@@ -1,54 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-
 <worksheet xml:id="worksheet-FO5"
            xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title>FO5: Equilibrium Points &amp; Autonomous Equations</title>
+  <title>FO5: Equilibrium Solutions &amp; Autonomous Equations</title>
 
   <introduction>
 
     <objectives>
-          <ul>
-            <li>
-              <p>
-                I can determine the equilibrium solutions
-      of autonomous differential equations and
-      use a phase line (and associated terminology)
-      to describe their behavior.
-              </p>
-            </li>
-          </ul>
-      </objectives>
+      <ul>
+        <li>
+          <p>
+            I can determine the equilibrium solutions
+            of autonomous differential equations and
+            use a phase line (and associated terminology)
+            to describe their behavior.
+          </p>
+        </li>
+      </ul>
+    </objectives>
 
     <p>
-      In our previous investigations, we used
-      slope fields to reason about the behavior
-      of solutions to differential equations
-      without determining explicit formulas
-      for those solutions.
+      In our previous investigations, we used slope
+      fields to reason about the behavior of solutions
+      to differential equations without determining
+      explicit formulas for those solutions.
     </p>
 
     <p>
-      Throughout these investigations, your
-      group will examine a particular class
-      of differential equations for which
-      qualitative information can be represented
-      in a substantially simpler way.
+      We will now investigate a class of differential
+      equations for which much of this qualitative
+      information can be represented using a single
+      number line.
     </p>
 
     <p>
-      Your group should develop shared graphical
-      representations, mathematical conjectures,
-      and arguments supporting those conjectures.
-      Everyone should be prepared to explain
-      the reasoning behind the group's conclusions.
+      Our central question is the following:
+      <em>
+        How does the relationship between a quantity
+        and its rate of change determine its long-term
+        behavior?
+      </em>
+    </p>
+
+    <p>
+      Throughout these investigations, your group
+      should develop shared mathematical representations,
+      formulate conjectures, and construct arguments
+      supporting those conjectures. Everyone should
+      be prepared to explain the reasoning behind
+      the group's conclusions.
     </p>
 
   </introduction>
 
 
-  <!-- INVESTIGATION 1 -->
+  <!-- ============================================= -->
+  <!-- INVESTIGATION 1: AUTONOMOUS STRUCTURE           -->
+  <!-- ============================================= -->
 
   <page>
 
@@ -60,7 +69,7 @@
 
         <p>
           Consider the following six differential
-          equations.
+          equations and their associated slope fields.
         </p>
 
         <sbsgroup widths="30% 30% 30%" margins="0%">
@@ -79,170 +88,32 @@
 
         </sbsgroup>
 
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Classify</title>
-
-        <statement>
-
-          <p>
-            Organize the differential equations
-            into groups according to their
-            mathematical structure.
-          </p>
-
-          <p>
-            Compare the classification systems
-            proposed by members of your group.
-            Develop a shared classification
-            system and explain the criteria
-            used to distinguish among your
-            categories.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Predict</title>
-
-        <statement>
-
-          <p>
-            Suppose that <m>g</m> and <m>h</m>
-            are solutions to the same
-            differential equation and satisfy
-            <md>
-              <mrow>g(1)=h(3)=2.</mrow>
-            </md>
-          </p>
-
-          <p>
-            For each differential equation,
-            determine whether
-            <m>g'(1)=h'(3)</m>.
-          </p>
-
-          <p>
-            For which equations is knowing
-            the value of a solution sufficient
-            to determine its derivative,
-            regardless of the value of the
-            independent variable?
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Conjecture</title>
-
-        <statement>
-
-          <p>
-            Predict how the slope fields
-            associated with these differential
-            equations might reflect the
-            algebraic characteristics identified
-            by your group.
-          </p>
-
-          <p>
-            What graphical characteristics
-            would allow you to distinguish
-            equations for which the derivative
-            depends only on the dependent
-            variable?
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <page>
-
-    <exercise xml:id="FO5-investigation-1-continued">
-
-      <title>Recognizing Autonomous Differential Equations (Continued)</title>
-
-      <introduction>
-
-        <p>
-          The following six slope fields
-          correspond to the differential
-          equations from the preceding page.
-        </p>
-
         <figure>
-
-          <image width="95%">
+          <image width="85%">
             <xi:include href="img/fo5-autonomous-fields.xml"/>
           </image>
-
         </figure>
 
       </introduction>
 
-      <task workspace="0.75in">
+      <task workspace="0.5in">
 
-        <title>Match</title>
-
-        <statement>
-
-          <p>
-            Match each differential equation
-            with its corresponding slope field.
-          </p>
-
-          <p>
-            Justify each match using the
-            algebraic structure of the
-            differential equation and the
-            graphical characteristics of
-            the slope field.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Formalize</title>
+        <title>Recognize</title>
 
         <statement>
-
-          <p>
-            A first-order differential equation
-            is called an
-            <term>autonomous differential equation</term>
-            if it can be expressed in the form
-            <md>
-              <mrow>\frac{dy}{dt}=f(y).</mrow>
-            </md>
-          </p>
 
           <p>
             Identify the autonomous differential
-            equations from the preceding
-            investigation.
+            equations and match them with their
+            corresponding slope fields.
           </p>
 
           <p>
-            Explain how this definition relates
-            to your group's original
-            classification system.
+            What graphical characteristic is shared
+            by all of these slope fields?
+            Explain why this characteristic follows
+            from the algebraic structure of an
+            autonomous differential equation.
           </p>
 
         </statement>
@@ -256,18 +127,20 @@
         <statement>
 
           <p>
-            Explain why examining the slope
-            segments along a single vertical
-            line is sufficient to recover
-            the displayed slope information
-            in an autonomous slope field.
+            Suppose <m>g(t)</m> is a solution to
+            <m>y'=f(y)</m>. Let <m>a</m> be a constant
+            and define
+            <me>h(t)=g(t-a).</me>
           </p>
 
           <p>
-            What makes this possible for
-            autonomous differential equations
-            but not generally possible for
-            nonautonomous differential equations?
+            Use the chain rule to establish that
+            <m>h</m> also satisfies the differential
+            equation wherever it is defined.
+          </p>
+
+          <p>
+            Interpret this result graphically.
           </p>
 
         </statement>
@@ -279,7 +152,9 @@
   </page>
 
 
-  <!-- INVESTIGATION 2 -->
+  <!-- ============================================= -->
+  <!-- INVESTIGATION 2: DEVELOPING PHASE LINES         -->
+  <!-- ============================================= -->
 
   <page>
 
@@ -290,40 +165,45 @@
       <introduction>
 
         <p>
-          Consider the autonomous differential
-          equation
-          <md>
-            <mrow>y'=y(4-y).</mrow>
-          </md>
+          Consider the autonomous differential equation
+          <me>y'=y(4-y).</me>
         </p>
 
         <figure>
 
-          <image width="65%">
-            <xi:include href="img/fo5-logistic-field.xml"/>
-          </image>
+          <sidebyside widths="65% 25%" margins="0%"
+                      valign="middle">
+
+            <image>
+              <xi:include href="img/fo5-logistic-field-1.xml"/>
+            </image>
+
+            <image>
+              <xi:include href="img/fo5-logistic-phase-blank.xml"/>
+            </image>
+
+          </sidebyside>
 
         </figure>
 
       </introduction>
 
-      <task workspace="0.75in">
+      <task workspace="0.4in">
 
         <title>Observe</title>
 
         <statement>
 
           <p>
-            Identify any horizontal lines
-            that could represent solutions
-            to the differential equation.
+            Identify the equilibrium solutions
+            suggested by the slope field.
+            Verify these solutions algebraically.
           </p>
 
           <p>
-            Explain how the slope field
-            supports your conclusions.
-            Verify your proposed solutions
-            algebraically.
+            Explain why finding the zeros of the
+            rate function determines all equilibrium
+            solutions.
           </p>
 
         </statement>
@@ -332,171 +212,69 @@
 
       <task>
 
-        <title>Predict</title>
+        <title>Investigate</title>
 
         <statement>
 
           <p>
-            Distribute the following initial
-            conditions among your group members.
-          </p>
-
-          <md>
-            <mrow>
-              y(0)=-1,\qquad y(0)=1,
-            </mrow>
-            <mrow>
-              y(0)=3,\qquad y(0)=5.
-            </mrow>
-          </md>
-
-          <p>
-            Sketch the corresponding solution
-            curves directly on the slope field.
+            Distribute the following initial conditions
+            among your group members:
+            <me>
+              y(0)=-1,\quad y(0)=1,\quad
+              y(0)=3,\quad y(0)=5.
+            </me>
           </p>
 
           <p>
-            Compare the increasing and
-            decreasing behavior of the
-            four solutions.
+            Sketch the corresponding solution curves
+            directly on the slope field.
+            Compare their increasing and decreasing
+            behavior.
           </p>
 
         </statement>
 
       </task>
 
-      <task workspace="0.75in">
-
-        <title>Formalize</title>
-
-        <statement>
-
-          <p>
-            An <term>equilibrium solution</term>
-            of an autonomous differential
-            equation is a constant solution
-            <m>y(t)=c</m>.
-          </p>
-
-          <p>
-            Explain why finding the zeros
-            of <m>f(y)</m> determines all
-            equilibrium solutions of
-            <m>y'=f(y)</m>.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <page>
-
-    <exercise xml:id="FO5-investigation-2-continued">
-
-      <title>From Slope Fields to Phase Lines (Continued)</title>
-
-      <task>
+      <task workspace="0.4in">
 
         <title>Represent</title>
 
         <statement>
 
           <p>
-            Recall the differential equation
-            <md>
-              <mrow>y'=y(4-y).</mrow>
-            </md>
+            On the vertical number line, mark the
+            equilibrium values and draw arrows
+            indicating the direction in which
+            solutions evolve.
           </p>
 
           <p>
-            On the vertical number line
-            provided below, identify the
-            equilibrium values.
-          </p>
-
-          <p>
-            Use upward-pointing arrows to
-            represent intervals on which
-            solutions increase and
-            downward-pointing arrows to
-            represent intervals on which
-            solutions decrease.
-          </p>
-
-          <figure>
-
-            <sidebyside widths="65% 25%" margins="0%">
-
-              <image>
-                <xi:include href="img/fo5-logistic-field-1.xml"/>
-              </image>
-
-              <image>
-                <xi:include href="img/fo5-logistic-phase-blank.xml"/>
-              </image>
-
-            </sidebyside>
-
-          </figure>
-
-          <p>
-            This graphical representation
-            of an autonomous differential
-            equation is called a
-            <term>phase line</term>.
+            Explain how the sign of <m>y(4-y)</m>
+            determines the direction of each arrow.
           </p>
 
         </statement>
 
       </task>
 
-      <task workspace="1in">
-
-        <title>Connect</title>
-
-        <statement>
-
-          <p>
-            Explain the relationship between
-            the signs of <m>f(y)</m>, the
-            orientations of the slope segments,
-            and the directions of the arrows
-            on the phase line.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
+      <task workspace="0.5in">
 
         <title>Evaluate</title>
 
         <statement>
 
           <p>
-            A student makes the following claim.
+            A student claims that a phase line
+            contains all of the information
+            contained in the slope field of an
+            autonomous differential equation.
           </p>
 
-          <blockquote>
-            <p>
-              A phase line contains all of
-              the information contained in
-              a slope field for an autonomous
-              differential equation.
-            </p>
-          </blockquote>
-
           <p>
-            Develop a response to this claim.
-            Identify information retained
-            by the phase line and information
-            that is no longer represented.
+            Evaluate this claim. What information
+            is preserved, and what information
+            is lost?
           </p>
 
         </statement>
@@ -508,7 +286,9 @@
   </page>
 
 
-  <!-- INVESTIGATION 3 -->
+  <!-- ============================================= -->
+  <!-- INVESTIGATION 3: CLASSIFYING EQUILIBRIA         -->
+  <!-- ============================================= -->
 
   <page>
 
@@ -519,271 +299,129 @@
       <introduction>
 
         <p>
-          Each of the following phase lines
-          represents an autonomous differential
-          equation having exactly one
-          equilibrium solution,
-          <m>y(t)=c</m>.
+          The following phase lines illustrate four
+          possible patterns of behavior near an
+          isolated equilibrium value <m>c</m>.
         </p>
 
         <figure>
-
-          <image width="85%">
+          <image width="90%">
             <xi:include href="img/fo5-stability-types.xml"/>
           </image>
-
         </figure>
 
       </introduction>
 
-      <task workspace="1in">
+      <task workspace="0.75in">
 
         <title>Investigate</title>
 
         <statement>
 
           <p>
-            Assign each phase line to a
-            member of your group.
+            For each phase line, imagine a solution
+            whose initial value is slightly greater
+            than <m>c</m> and another whose initial
+            value is slightly less than <m>c</m>.
           </p>
 
           <p>
-            Describe the forward behavior
-            of solutions whose initial
-            values are slightly above or
-            slightly below the equilibrium
-            value.
-          </p>
-
-          <p>
-            Sketch representative solution
-            curves for your assigned phase
-            line on a separate coordinate
-            plane.
+            Describe whether each solution moves
+            toward or away from the equilibrium
+            as time increases.
           </p>
 
         </statement>
 
       </task>
 
-      <task workspace="1in">
-
-        <title>Compare</title>
-
-        <statement>
-
-          <p>
-            Organize your group's observations
-            in the following table.
-          </p>
-
-          <tabular>
-
-            <row header="yes" bottom="minor">
-              <cell>Phase line</cell>
-              <cell>Behavior from below</cell>
-              <cell>Behavior from above</cell>
-            </row>
-
-            <row>
-              <cell>A</cell>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell>B</cell>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell>C</cell>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell>D</cell>
-              <cell/>
-              <cell/>
-            </row>
-
-          </tabular>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
+      <task workspace="0.5in">
 
         <title>Classify</title>
 
         <statement>
 
           <p>
-            Develop a classification system
-            for the equilibrium solutions
-            based on the behavior of nearby
-            solutions.
+            Use your observations to match each
+            phase line with the appropriate
+            classification:
           </p>
 
           <p>
-            Which equilibrium solutions
-            should belong to the same
-            classification?
-            Justify your reasoning.
+            <ul>
+              <li>
+                <p>
+                  A <term>source</term> repels nearby
+                  solutions on both sides.
+                </p>
+              </li>
+
+              <li>
+                <p>
+                  A <term>sink</term> attracts nearby
+                  solutions on both sides.
+                </p>
+              </li>
+
+              <li>
+                <p>
+                  A <term>node</term>, or semistable
+                  equilibrium, attracts nearby solutions
+                  on one side and repels nearby
+                  solutions on the other.
+                </p>
+              </li>
+            </ul>
           </p>
 
         </statement>
 
       </task>
-
-    </exercise>
-
-  </page>
-
-
-  <page>
-
-    <exercise xml:id="FO5-investigation-3-continued">
-
-      <title>Classifying Equilibrium Solutions (Continued)</title>
-
-      <introduction>
-
-        <p>
-          For isolated equilibrium solutions
-          of autonomous differential equations
-          satisfying the usual existence and
-          uniqueness conditions, we use the
-          following terminology.
-        </p>
-
-        <p><ul>
-          <li>
-            <p>
-              An equilibrium solution is
-              called <term>stable</term> or a <term>sink</term> 
-              if sufficiently nearby solutions
-              remain nearby and approach the
-              equilibrium as time increases.
-            </p>
-          </li>
-
-          <li>
-            <p>
-              An equilibrium solution is said to be
-              <term>unstable</term> or a <term>source</term> 
-              if solutions starting arbitrarily
-              close to the equilibrium can
-              eventually leave a fixed
-              neighborhood of it.
-            </p>
-          </li>
-
-          <li>
-            <p>
-              An isolated equilibrium solution is
-              <term>semistable</term> or a <term>node</term>
-              if nearby solutions approach
-              the equilibrium from one side
-              and move away from it on
-              the other side.
-            </p>
-          </li>
-
-        </ul></p>
-
-        <p>
-          In our phase-line classifications,
-          we distinguish semistable equilibria
-          from equilibria that repel solutions
-          on both sides, although semistable
-          equilibria are unstable in the
-          formal two-sided sense.
-        </p>
-
-      </introduction>
 
       <task workspace="0.75in">
 
-        <title>Formalize</title>
+        <title>Connect</title>
 
         <statement>
 
           <p>
-            Classify each equilibrium from
-            the preceding investigation
-            using the terminology introduced
-            above.
+            Return to the logistic differential equation
+            <m>y'=y(4-y)</m>.
           </p>
 
           <p>
-            Explain how these classifications
-            relate to the classification
-            system developed by your group.
+            Classify each equilibrium solution.
+            Support your classifications using both
+            the slope field and the phase line
+            constructed in the preceding investigation.
           </p>
 
         </statement>
 
       </task>
 
-      <task workspace="1.25in">
+      <task workspace="0.75in">
 
-        <title>Match</title>
-
-        <statement>
-
-          <p>
-            The four phase lines correspond
-            to the following differential
-            equations, with <m>c=2</m>.
-          </p>
-
-          <sbsgroup widths="45% 45%" margins="0%">
-
-            <sidebyside>
-              <p><m>y'=(y-2)^2</m></p>
-              <p><m>y'=2-y</m></p>
-            </sidebyside>
-
-            <sidebyside>
-              <p><m>y'=-(y-2)^2</m></p>
-              <p><m>y'=y-2</m></p>
-            </sidebyside>
-
-          </sbsgroup>
-
-          <p>
-            Match each differential equation
-            with its corresponding phase line.
-            Support each match with an
-            algebraic argument.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Generalize</title>
+        <title>Interpret</title>
 
         <statement>
 
           <p>
-            A student claims that the stability
-            of an equilibrium solution can
-            be determined simply by finding
-            the zeros of <m>f(y)</m>.
+            Suppose a quantity is initially at an
+            equilibrium value, but a small disturbance
+            changes its value.
           </p>
 
           <p>
-            Use the preceding differential
-            equations to evaluate this claim.
-            What additional mathematical
-            information is necessary?
+            Which classification suggests that the
+            quantity will return toward its original
+            value? Which suggests that the disturbance
+            will grow?
+          </p>
+
+          <p>
+            Why does the direction of the disturbance
+            matter for a node?
           </p>
 
         </statement>
@@ -795,77 +433,137 @@
   </page>
 
 
-  <!-- INVESTIGATION 4 -->
+  <!-- ============================================= -->
+  <!-- INVESTIGATION 4: THE DERIVATIVE TEST            -->
+  <!-- ============================================= -->
 
   <page>
 
     <exercise xml:id="FO5-investigation-4">
 
-      <title>Predicting the Behavior of Solutions</title>
+      <title>Developing the Derivative Test</title>
 
       <introduction>
 
         <p>
-          Consider the autonomous differential
-          equation
-          <md>
-            <mrow>y'=(y+2)(y-1)(y-3).</mrow>
-          </md>
+          Constructing a phase line requires us to
+          determine the sign of the rate function
+          on either side of an equilibrium value.
+          We will investigate whether differentiation
+          provides a more efficient way to classify
+          equilibrium solutions.
+        </p>
+
+        <p>
+          Consider the following autonomous
+          differential equations. Each has an
+          equilibrium solution <m>y(t)=0</m>.
         </p>
 
       </introduction>
 
-      <task workspace="0.75in">
-
-        <title>Predict</title>
-
-        <statement>
-
-          <p>
-            Determine all equilibrium solutions.
-          </p>
-
-          <p>
-            Is knowing the locations of the
-            equilibrium values sufficient
-            to predict the behavior of
-            nearby solutions?
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
+      <task>
 
         <title>Investigate</title>
 
         <statement>
 
           <p>
-            Distribute the intervals determined
-            by the equilibrium values among
-            your group members.
+            Distribute the differential equations
+            among your group members.
           </p>
 
           <p>
-            Determine the sign of <m>y'</m>
-            on each interval. Combine your
-            results to complete the phase
-            line below.
+            For each equation, determine the signs
+            of <m>f(y)</m> immediately to the left
+            and right of zero, sketch a phase line,
+            classify the equilibrium, and calculate
+            <m>f'(0)</m>.
           </p>
 
-          <figure>
+          <table>
 
-            <image width="25%">
-              <xi:include href="img/fo5-cubic-phase-blank.xml"/>
-            </image>
+            <tabular>
 
-          </figure>
+              <row header="yes" bottom="minor">
+                <cell><m>f(y)</m></cell>
+                <cell>Sign to left</cell>
+                <cell>Sign to right</cell>
+                <cell>Phase line</cell>
+                <cell>Classification</cell>
+                <cell><m>f'(0)</m></cell>
+              </row>
+
+              <row bottom="minor">
+                <cell><m>y</m></cell>
+                <cell/>
+                <cell/>
+                <cell/>
+                <cell/>
+                <cell/>
+              </row>
+
+              <row bottom="minor">
+                <cell><m>-y</m></cell>
+                <cell/>
+                <cell/>
+                <cell/>
+                <cell/>
+                <cell/>
+              </row>
+
+              <row bottom="minor">
+                <cell><m>y^3</m></cell>
+                <cell/>
+                <cell/>
+                <cell/>
+                <cell/>
+                <cell/>
+              </row>
+
+              <row bottom="minor">
+                <cell><m>-y^3</m></cell>
+                <cell/>
+                <cell/>
+                <cell/>
+                <cell/>
+                <cell/>
+              </row>
+
+              <row bottom="minor">
+                <cell><m>y^2</m></cell>
+                <cell/>
+                <cell/>
+                <cell/>
+                <cell/>
+                <cell/>
+              </row>
+
+            </tabular>
+
+          </table>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Conjecture</title>
+
+        <statement>
 
           <p>
-            Classify each equilibrium solution
-            and justify your classifications.
+            Compare your classifications with
+            the corresponding values of
+            <m>f'(0)</m>.
+          </p>
+
+          <p>
+            Formulate a conjecture describing
+            what the sign of <m>f'(c)</m> tells
+            us about the classification of an
+            equilibrium solution <m>y(t)=c</m>.
           </p>
 
         </statement>
@@ -874,26 +572,50 @@
 
       <task workspace="1in">
 
-        <title>Conjecture</title>
+        <title>Justify</title>
 
         <statement>
 
           <p>
-            Suppose that the initial value
-            of a solution lies between two
-            consecutive equilibrium values.
+            Suppose <m>f(c)=0</m> and <m>f'(c)>0</m>.
           </p>
 
           <p>
-            What restrictions do you expect
-            this to impose on the subsequent
-            behavior of the solution?
+            Use the definition of the derivative,
+            <me>
+              f'(c)=\lim_{y\to c}
+              \frac{f(y)-f(c)}{y-c},
+            </me>
+            to explain why <m>f(y)</m> must be
+            negative immediately to the left
+            of <m>c</m> and positive immediately
+            to its right.
           </p>
 
           <p>
-            Can the solution cross either
-            equilibrium solution?
-            Explain your reasoning.
+            How would the argument change if
+            <m>f'(c)&lt;0</m>?
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Recognize a Limitation</title>
+
+        <statement>
+
+          <p>
+            Explain why <m>f'(c)=0</m> is not
+            sufficient to classify an equilibrium
+            solution.
+          </p>
+
+          <p>
+            Use the examples from your table
+            to support your explanation.
           </p>
 
         </statement>
@@ -905,97 +627,42 @@
   </page>
 
 
+  <!-- ============================================= -->
+  <!-- INVESTIGATION 5: PREDICTING SOLUTION BEHAVIOR   -->
+  <!-- ============================================= -->
+
   <page>
 
-    <exercise xml:id="FO5-investigation-4-continued">
+    <exercise xml:id="FO5-investigation-5">
 
-      <title>Predicting the Behavior of Solutions (Continued)</title>
+      <title>Predicting the Behavior of Solutions</title>
 
-      <task workspace="0.75in">
+      <introduction>
 
-        <title>Analyze</title>
+        <p>
+          Consider the autonomous differential equation
+          <me>y'=(y+2)(y-1)(y-3).</me>
+        </p>
+
+        <p>
+          We will use the mathematical representations
+          developed in the preceding investigations
+          to predict the behavior of its solutions.
+        </p>
+
+      </introduction>
+
+      <task workspace="0.5in">
+
+        <title>Identify</title>
 
         <statement>
 
           <p>
-            Distribute the initial conditions
-            in the following table among
-            your group members.
+            Determine all equilibrium solutions.
+            Explain why there cannot be any
+            additional equilibrium solutions.
           </p>
-
-          <p>
-            Describe the qualitative behavior
-            of each solution on its maximal
-            forward interval of existence.
-          </p>
-
-          <tabular>
-
-            <row header="yes" bottom="minor">
-              <cell><m>y(0)</m></cell>
-              <cell>Monotonicity</cell>
-              <cell>Bounded above?</cell>
-              <cell>Bounded below?</cell>
-              <cell>Forward behavior</cell>
-            </row>
-
-            <row>
-              <cell><m>-3</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>-2</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>0</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>1</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>2</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>3</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>4</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-          </tabular>
 
         </statement>
 
@@ -1008,149 +675,83 @@
         <statement>
 
           <p>
-            Sketch all seven solution curves
-            on the shared coordinate plane
-            below without explicitly solving
-            the differential equation.
+            Determine the sign of the rate function
+            on each interval between consecutive
+            equilibrium values and on the two
+            exterior intervals.
           </p>
 
-          <figure>
+          <sidebyside widths="70% 20%" margins="0%"
+                      valign="middle">
 
-            <image width="80%">
-              <xi:include href="img/fo5-cubic-solution-grid.xml"/>
+            <stack>
+
+              <tabular>
+
+                <row header="yes" bottom="minor">
+                  <cell>Interval</cell>
+                  <cell>Test value</cell>
+                  <cell>Sign of <m>f(y)</m></cell>
+                </row>
+
+                <row bottom="minor">
+                  <cell><m>(-\infty,-2)</m></cell>
+                  <cell/>
+                  <cell/>
+                </row>
+
+                <row bottom="minor">
+                  <cell><m>(-2,1)</m></cell>
+                  <cell/>
+                  <cell/>
+                </row>
+
+                <row bottom="minor">
+                  <cell><m>(1,3)</m></cell>
+                  <cell/>
+                  <cell/>
+                </row>
+
+                <row bottom="minor">
+                  <cell><m>(3,\infty)</m></cell>
+                  <cell/>
+                  <cell/>
+                </row>
+
+              </tabular>
+
+              <p>
+                Use your sign analysis to complete
+                the phase line.
+              </p>
+
+            </stack>
+
+            <image>
+              <xi:include href="img/fo5-cubic-phase-blank.xml"/>
             </image>
 
-          </figure>
-
-          <p>
-            Your sketches should communicate
-            the locations of equilibrium
-            solutions, increasing and decreasing
-            behavior, and the relationships
-            among neighboring solutions.
-          </p>
-
-          <p>
-            Do not assume that every solution
-            exists for all future time.
-          </p>
+          </sidebyside>
 
         </statement>
 
       </task>
 
-    </exercise>
+      <task workspace="0.75in">
 
-  </page>
-
-
-  <page>
-
-    <exercise xml:id="FO5-investigation-4-claims">
-
-      <title>Evaluating Claims About Autonomous Equations</title>
-
-      <introduction>
-
-        <p>
-          Assume throughout this investigation
-          that <m>f</m> is continuously
-          differentiable and that
-          <m>y'=f(y)</m> is defined for
-          all real values of <m>y</m>.
-        </p>
-
-      </introduction>
-
-      <task workspace="1in">
-
-        <title>Evaluate Claim A</title>
+        <title>Verify</title>
 
         <statement>
 
-          <blockquote>
-            <p>
-              Every solution to an autonomous
-              differential equation must
-              approach an equilibrium solution.
-            </p>
-          </blockquote>
-
           <p>
-            Determine whether this claim
-            is mathematically valid.
-            Provide a justification or
-            counterexample.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Evaluate Claim B</title>
-
-        <statement>
-
-          <blockquote>
-            <p>
-              A solution whose initial value
-              lies strictly between two
-              consecutive equilibrium values
-              must remain strictly between
-              those values throughout its
-              interval of existence.
-            </p>
-          </blockquote>
-
-          <p>
-            Explain how the uniqueness of
-            solutions relates to this claim.
+            Classify each equilibrium solution
+            using your phase line.
           </p>
 
           <p>
-            What would happen if a nonconstant
-            solution intersected an equilibrium
-            solution?
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Evaluate Claim C</title>
-
-        <statement>
-
-          <blockquote>
-            <p>
-              If a solution exists for all
-              future time, is increasing,
-              and is bounded above, then
-              it must approach an equilibrium
-              value.
-            </p>
-          </blockquote>
-
-          <p>
-            Suppose that the solution
-            approaches a finite value
-            <m>L</m>.
-          </p>
-
-          <p>
-            What would happen to the
-            solution if <m>f(L)&gt;0</m>?
-            What if <m>f(L)&lt;0</m>?
-          </p>
-
-          <p>
-            Use your reasoning to determine
-            what must be true about
-            <m>f(L)</m>.
+            Independently verify your classifications
+            using the derivative test.
+            Compare the two methods.
           </p>
 
         </statement>
@@ -1159,14 +760,28 @@
 
       <task workspace="0.75in">
 
-        <title>Generalize</title>
+        <title>Predict</title>
 
         <statement>
 
           <p>
-            Develop a corresponding statement
-            for decreasing solutions that
-            are bounded below.
+            Suppose <m>g</m> and <m>h</m> are
+            solutions satisfying
+            <me>g(0)=0,\qquad h(0)=2.</me>
+          </p>
+
+          <p>
+            Describe how each solution changes
+            as time increases. Predict whether
+            they approach the same equilibrium
+            solution.
+          </p>
+
+          <p>
+            Can two solutions approach the same
+            equilibrium while having derivatives
+            of opposite signs?
+            Explain.
           </p>
 
         </statement>
@@ -1178,24 +793,467 @@
   </page>
 
 
-  <!-- INVESTIGATION 5 -->
+  <!-- ============================================= -->
+  <!-- INVESTIGATION 6: BARRIERS AND BASINS            -->
+  <!-- ============================================= -->
 
   <page>
 
-    <exercise xml:id="FO5-investigation-5">
+    <exercise xml:id="FO5-investigation-6">
 
-      <title>Changing the Differential Equation</title>
+      <title>Equilibrium Boundaries and Basins of Attraction</title>
 
       <introduction>
 
         <p>
+          Continue investigating the differential equation
+          <me>y'=(y+2)(y-1)(y-3).</me>
+        </p>
+
+        <p>
+          The coordinate plane below contains
+          seven marked initial values.
+        </p>
+
+        <figure>
+          <image width="75%">
+            <xi:include href="img/fo5-cubic-solution-grid.xml"/>
+          </image>
+        </figure>
+
+      </introduction>
+
+      <task>
+
+        <title>Represent</title>
+
+        <statement>
+
+          <p>
+            Sketch qualitatively reasonable solution
+            curves through each marked initial value.
+            Use the phase line from the preceding
+            investigation to guide your sketches.
+          </p>
+
+          <p>
+            If a solution leaves the displayed
+            coordinate plane, do not assume that
+            it necessarily exists for all future time.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Justify</title>
+
+        <statement>
+
+          <p>
+            Suppose a solution satisfies
+            <m>y(0)=0</m> and reaches <m>y=1</m>
+            at some finite time <m>T</m>.
+          </p>
+
+          <p>
+            What two solutions would then satisfy
+            the initial condition <m>y(T)=1</m>?
+          </p>
+
+          <p>
+            Explain why this contradicts the
+            uniqueness of solutions for this
+            differential equation.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.5in">
+
+        <title>Generalize</title>
+
+        <statement>
+
+          <p>
+            Explain why a solution beginning
+            between two equilibrium values
+            must remain between them, provided
+            the uniqueness conditions are satisfied.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.5in">
+
+        <title>Interpret</title>
+
+        <statement>
+
+          <p>
+            The <term>basin of attraction</term>
+            of an equilibrium is the collection
+            of initial values for which solutions
+            approach that equilibrium as time
+            increases without bound.
+          </p>
+
+          <p>
+            Determine the basin of attraction
+            of <m>y=1</m>.
+            Explain why the endpoints of this
+            interval are excluded.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================= -->
+  <!-- INVESTIGATION 7: LIMITATIONS OF PHASE LINES     -->
+  <!-- ============================================= -->
+
+  <page>
+
+    <exercise xml:id="FO5-investigation-7">
+
+      <title>What a Phase Line Cannot Tell Us</title>
+
+      <introduction>
+
+        <p>
+          Consider the following two initial value
+          problems:
+        </p>
+
+        <sidebyside widths="48% 48%">
+
+          <stack>
+
+            <p><em>Problem A</em></p>
+
+            <p>
+              <md>
+                <mrow>y'\amp=y,</mrow>
+                <mrow>y(0)\amp=1.</mrow>
+              </md>
+            </p>
+
+          </stack>
+
+          <stack>
+
+            <p><em>Problem B</em></p>
+
+            <p>
+              <md>
+                <mrow>y'\amp=y^3,</mrow>
+                <mrow>y(0)\amp=1.</mrow>
+              </md>
+            </p>
+
+          </stack>
+
+        </sidebyside>
+
+      </introduction>
+
+      <task workspace="0.75in">
+
+        <title>Predict</title>
+
+        <statement>
+
+          <p>
+            Construct a phase line for each
+            differential equation.
+          </p>
+
+          <p>
+            Compare the equilibrium solutions,
+            their classifications, and the
+            predicted behavior of the solutions
+            satisfying the given initial conditions.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1.5in">
+
+        <title>Investigate</title>
+
+        <statement>
+
+          <p>
+            Divide your group into two subgroups.
+            Each subgroup should solve one of
+            the initial value problems using
+            separation of variables.
+          </p>
+
+          <p>
+            Determine the maximal interval
+            containing <m>t=0</m> on which
+            each solution is defined.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Compare</title>
+
+        <statement>
+
+          <p>
+            Compare the behavior of the two
+            solutions as time increases.
+          </p>
+
+          <p>
+            For which solution does the quantity
+            grow without bound as
+            <m>t\to\infty</m>?
+          </p>
+
+          <p>
+            For which solution does the quantity
+            become unbounded in finite time?
+            Determine that time.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Reconcile</title>
+
+        <statement>
+
+          <p>
+            The two differential equations have
+            identical phase lines, but their
+            solutions exhibit different forward
+            behaviors.
+          </p>
+
+          <p>
+            Explain why these observations
+            are not contradictory.
+          </p>
+
+          <p>
+            What additional information about
+            a rate function might be important
+            when investigating the existence
+            of solutions over time?
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================= -->
+  <!-- INVESTIGATION 8: COLLECTIVE UNDERSTANDING       -->
+  <!-- ============================================= -->
+
+  <page>
+
+    <exercise xml:id="FO5-investigation-8">
+
+      <title>Developing a Collective Understanding</title>
+
+      <introduction>
+
+        <p>
+          Throughout these investigations, we have
+          developed several mathematical tools for
+          analyzing autonomous differential equations.
+        </p>
+
+        <p>
+          Your group should now synthesize these
+          ideas into a coherent description of
+          how a rate function determines the
+          qualitative behavior of its solutions.
+        </p>
+
+      </introduction>
+
+      <task workspace="1in">
+
+        <title>Develop a Strategy</title>
+
+        <statement>
+
+          <p>
+            Suppose you are given an autonomous
+            differential equation
+            <me>y'=f(y),</me>
+            where <m>f</m> is continuously
+            differentiable.
+          </p>
+
+          <p>
+            Develop a strategy for determining
+            its equilibrium solutions,
+            constructing a phase line, and
+            classifying isolated equilibrium
+            solutions.
+          </p>
+
+          <p>
+            Explain the mathematical reasoning
+            supporting each step rather than
+            simply listing computational procedures.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="1in">
+
+        <title>Connect Representations</title>
+
+        <statement>
+
+          <p>
+            Explain how each of the following
+            mathematical representations communicates
+            information about the same differential
+            equation:
+          </p>
+
+          <p>
+            <ul>
+              <li><p>The formula for <m>f(y)</m>.</p></li>
+              <li><p>The graph of <m>f(y)</m>.</p></li>
+              <li><p>The slope field.</p></li>
+              <li><p>The phase line.</p></li>
+              <li><p>The graphs of individual solutions.</p></li>
+            </ul>
+          </p>
+
+          <p>
+            What information is most readily
+            available from each representation?
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Identify Limitations</title>
+
+        <statement>
+
+          <p>
+            Identify two questions about the
+            behavior of solutions that cannot
+            generally be answered using a
+            phase line alone.
+          </p>
+
+          <p>
+            Explain what additional mathematical
+            information would help answer
+            those questions.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Synthesize</title>
+
+        <statement>
+
+          <p>
+            Return to the central question
+            of this worksheet:
+          </p>
+
+          <p>
+            <em>
+              How does the relationship between
+              a quantity and its rate of change
+              determine its long-term behavior?
+            </em>
+          </p>
+
+          <p>
+            Develop a shared response that
+            incorporates equilibrium solutions,
+            stability, initial values, and the
+            limitations of qualitative analysis.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================= -->
+  <!-- EXTENSION 1: PARAMETER INVESTIGATION           -->
+  <!-- ============================================= -->
+
+  <page>
+
+    <exercise xml:id="FO5-extension-1">
+
+      <title>Extension: Changing the Differential Equation</title>
+
+      <introduction>
+
+        <p>
+          Until now, we have investigated the
+          behavior of solutions to individual
+          differential equations.
+        </p>
+
+        <p>
+          We will now investigate how the
+          qualitative behavior of solutions
+          changes when the differential equation
+          itself changes.
+        </p>
+
+        <p>
           Consider the family of autonomous
           differential equations
-          <md>
-            <mrow>y'=y^3-\mu y,</mrow>
-          </md>
-          where <m>\mu</m> is a real-valued
-          parameter.
+          <me>y'=y^3-\mu y,</me>
+          where <m>\mu</m> is a real parameter.
         </p>
 
       </introduction>
@@ -1207,10 +1265,15 @@
         <statement>
 
           <p>
-            Discuss how changing the value
-            of <m>\mu</m> might affect the
-            number, locations, and classifications
-            of equilibrium solutions.
+            Determine the equilibrium values
+            in terms of <m>\mu</m>.
+          </p>
+
+          <p>
+            Does every value of <m>\mu</m>
+            produce the same number of
+            equilibrium solutions?
+            Explain.
           </p>
 
         </statement>
@@ -1225,28 +1288,21 @@
 
           <p>
             Distribute the following parameter
-            values among your group members.
-          
+            values among your group members:
+            <me>\mu=-2,-1,0,1,2.</me>
+          </p>
 
-          <md>
-            <mrow>
-              \mu=-2,\quad -1,\quad 0,\quad 1,\quad 2.
-            </mrow>
-          </md>
-</p>
           <p>
             For each parameter value, determine
-            the equilibrium solutions and
-            complete the corresponding
-            phase line.
+            the equilibrium solutions, complete
+            the corresponding phase line, and
+            classify each equilibrium.
           </p>
 
           <figure>
-
             <image width="95%">
               <xi:include href="img/fo5-parameter-phase-blank.xml"/>
             </image>
-
           </figure>
 
         </statement>
@@ -1260,55 +1316,38 @@
         <statement>
 
           <p>
-            Combine your group's results
-            in the following table.
+            Compare the five completed phase lines.
           </p>
 
-          <tabular>
+          <p>
+            Describe how the number and
+            classification of equilibrium
+            solutions change as <m>\mu</m>
+            increases.
+          </p>
 
-            <row header="yes" bottom="minor">
-              <cell><m>\mu</m></cell>
-              <cell>Number of equilibria</cell>
-              <cell>Equilibrium values</cell>
-              <cell>Classifications</cell>
-            </row>
+        </statement>
 
-            <row>
-              <cell><m>-2</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
+      </task>
 
-            <row>
-              <cell><m>-1</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
+      <task workspace="0.75in">
 
-            <row>
-              <cell><m>0</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
+        <title>Explain</title>
 
-            <row>
-              <cell><m>1</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
+        <statement>
 
-            <row>
-              <cell><m>2</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
+          <p>
+            Use the derivative test to explain
+            why the classification of the
+            equilibrium solution <m>y=0</m>
+            changes as <m>\mu</m> passes
+            through zero.
+          </p>
 
-          </tabular>
+          <p>
+            Why must the case <m>\mu=0</m>
+            be investigated separately?
+          </p>
 
         </statement>
 
@@ -1319,38 +1358,55 @@
   </page>
 
 
+  <!-- ============================================= -->
+  <!-- EXTENSION 2: BIFURCATION DIAGRAMS               -->
+  <!-- ============================================= -->
+
   <page>
 
-    <exercise xml:id="FO5-investigation-5-continued">
+    <exercise xml:id="FO5-extension-2">
 
-      <title>Changing the Differential Equation (Continued)</title>
+      <title>Extension: Constructing a Bifurcation Diagram</title>
 
-      <task workspace="1.25in">
+      <introduction>
+
+        <p>
+          Continue investigating the family
+          <me>y'=y^3-\mu y.</me>
+        </p>
+
+        <p>
+          A <term>bifurcation</term> occurs
+          when a change in a parameter produces
+          a qualitative change in the behavior
+          of solutions.
+        </p>
+
+        <p>
+          A bifurcation diagram represents
+          equilibrium values and their
+          classifications as functions
+          of a parameter.
+        </p>
+
+      </introduction>
+
+      <task workspace="0.75in">
 
         <title>Generalize</title>
 
         <statement>
 
           <p>
-            Rather than investigating additional
-            individual values of <m>\mu</m>,
-            determine the equilibrium solutions
-            and their classifications for
-            each of the following cases.
-          
+            Use the preceding investigation
+            to describe the equilibrium
+            solutions for each of the cases
+            <me>\mu&lt;0,\qquad \mu=0,\qquad \mu>0.</me>
+          </p>
 
-          <md>
-            <mrow>
-              \mu&lt;0,\qquad \mu=0,\qquad \mu&gt;0.
-            </mrow>
-          </md>
-</p>
           <p>
-            Justify why these three cases
-            are sufficient to describe
-            the equilibrium behavior of
-            the entire family of differential
-            equations.
+            Determine the classification of
+            each equilibrium in each case.
           </p>
 
         </statement>
@@ -1364,32 +1420,344 @@
         <statement>
 
           <p>
-            The following coordinate plane
-            represents the parameter
-            <m>\mu</m> on the horizontal
-            axis and equilibrium values
-            on the vertical axis.
-          </p>
-
-          <figure>
-
-            <image width="80%">
-              <xi:include href="img/fo5-bifurcation-blank.xml"/>
-            </image>
-
-          </figure>
-
-          <p>
-            Represent the locations of all
-            equilibrium solutions as functions
-            of <m>\mu</m>.
+            On the coordinate plane below,
+            plot the equilibrium values
+            as functions of <m>\mu</m>.
           </p>
 
           <p>
             Use solid curves to represent
-            asymptotically stable equilibria
-            and dashed curves to represent
-            unstable equilibria.
+            sinks and dashed curves to
+            represent sources.
+            Classify the equilibrium at
+            <m>\mu=0</m> separately.
+          </p>
+
+          <figure>
+            <image width="85%">
+              <xi:include href="img/fo5-bifurcation-blank.xml"/>
+            </image>
+          </figure>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Interpret</title>
+
+        <statement>
+
+          <p>
+            Identify the parameter value
+            at which a bifurcation occurs.
+          </p>
+
+          <p>
+            Describe the qualitative changes
+            represented by the bifurcation
+            diagram.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Extend</title>
+
+        <statement>
+
+          <p>
+            Suppose the differential equation
+            is replaced by
+            <me>y'=\mu y-y^3.</me>
+          </p>
+
+          <p>
+            Without repeating all of your
+            calculations, predict how the
+            bifurcation diagram changes.
+            Justify your prediction.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================= -->
+  <!-- EXTENSION 3: REVERSE ENGINEERING                -->
+  <!-- ============================================= -->
+
+  <page>
+
+    <exercise xml:id="FO5-extension-3">
+
+      <title>Extension: Reverse-Engineering Phase Lines</title>
+
+      <introduction>
+
+        <p>
+          In the preceding investigations,
+          we began with a differential
+          equation and constructed a
+          phase line.
+        </p>
+
+        <p>
+          We will now reverse this process.
+        </p>
+
+        <figure>
+          <image width="100%">
+            <xi:include href="img/fo5-phase-challenges.xml"/>
+          </image>
+        </figure>
+
+      </introduction>
+
+      <task workspace="1.25in">
+
+        <title>Construct</title>
+
+        <statement>
+
+          <p>
+            Distribute the six phase lines
+            among your group members.
+          </p>
+
+          <p>
+            For each assigned phase line,
+            construct an autonomous differential
+            equation whose solutions exhibit
+            the indicated qualitative behavior.
+          </p>
+
+          <p>
+            Begin by considering the zeros
+            of the rate function. Then
+            determine how the rate function
+            must change sign, or fail to
+            change sign, at each zero.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Exchange and Review</title>
+
+        <statement>
+
+          <p>
+            Exchange your proposed differential
+            equations with another member
+            of your group.
+          </p>
+
+          <p>
+            Independently construct a phase
+            line for each proposed equation
+            and verify that it agrees with
+            the assigned phase line.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Investigate</title>
+
+        <statement>
+
+          <p>
+            Select one of your proposed
+            differential equations and
+            construct a different differential
+            equation with exactly the same
+            phase line.
+          </p>
+
+          <p>
+            Explain why the two equations
+            have identical phase lines.
+            Must their nonconstant solutions
+            also be identical?
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Generalize</title>
+
+        <statement>
+
+          <p>
+            Suppose <m>y'=f(y)</m> is an
+            autonomous differential equation
+            and <m>g(y)>0</m> for every
+            real number <m>y</m>.
+          </p>
+
+          <p>
+            Compare the phase lines for
+            <me>
+              y'=f(y)
+              \qquad\text{and}\qquad
+              y'=g(y)f(y).
+            </me>
+          </p>
+
+          <p>
+            Explain why multiplying a rate
+            function by a strictly positive
+            function preserves its qualitative
+            phase-line structure.
+          </p>
+
+        </statement>
+
+      </task>
+
+    </exercise>
+
+  </page>
+
+
+  <!-- ============================================= -->
+  <!-- EXTENSION 4: MATHEMATICAL CLAIMS                -->
+  <!-- ============================================= -->
+
+  <page>
+
+    <exercise xml:id="FO5-extension-4">
+
+      <title>Extension: Evaluating Mathematical Claims</title>
+
+      <introduction>
+
+        <p>
+          In mathematics, examples can help
+          us develop conjectures, but examples
+          alone are generally insufficient
+          to establish that a claim is true.
+        </p>
+
+        <p>
+          For each claim below, determine
+          whether it is always true.
+          If it is true, construct a
+          mathematical argument supporting it.
+          If it is false, provide a
+          counterexample.
+        </p>
+
+        <p>
+          Throughout this investigation,
+          assume that <m>f</m> is continuously
+          differentiable and that the
+          differential equation is
+          <m>y'=f(y)</m>.
+        </p>
+
+      </introduction>
+
+      <task workspace="0.75in">
+
+        <title>Claim A</title>
+
+        <statement>
+
+          <p>
+            If <m>f'(c)=0</m>, then
+            <m>y(t)=c</m> is an equilibrium
+            solution.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Claim B</title>
+
+        <statement>
+
+          <p>
+            If <m>y(t)=c</m> is an
+            equilibrium solution and
+            <m>f'(c)=0</m>, then the
+            equilibrium is a node.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Claim C</title>
+
+        <statement>
+
+          <p>
+            If a solution exists for all
+            <m>t\geq 0</m> and satisfies
+            <me>\lim_{t\to\infty}y(t)=L,</me>
+            where <m>L</m> is finite,
+            then <m>f(L)=0</m>.
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Claim D</title>
+
+        <statement>
+
+          <p>
+            Every solution that is increasing
+            throughout its maximal forward
+            interval of existence satisfies
+            <me>\lim_{t\to\infty}y(t)=\infty.</me>
+          </p>
+
+        </statement>
+
+      </task>
+
+      <task workspace="0.75in">
+
+        <title>Claim E</title>
+
+        <statement>
+
+          <p>
+            If two autonomous differential
+            equations have identical phase
+            lines, then their solutions
+            satisfying the same initial
+            condition have identical
+            maximal intervals of existence.
           </p>
 
         </statement>
@@ -1403,388 +1771,14 @@
         <statement>
 
           <p>
-            Explain what happens to the
-            equilibrium solutions as
-            <m>\mu</m> passes through zero.
+            Select one false claim and
+            revise it to produce a true
+            mathematical statement.
           </p>
 
           <p>
-            A qualitative change in the
-            behavior of a differential
-            equation resulting from a
-            change in a parameter is
-            called a <term>bifurcation</term>.
-          </p>
-
-          <p>
-            Explain how this terminology
-            relates to your investigation.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- INVESTIGATION 6 -->
-
-  <page>
-
-    <exercise xml:id="FO5-investigation-6">
-
-      <title>Reverse-Engineering Phase Lines</title>
-
-      <introduction>
-
-        <p>
-          In the preceding investigations,
-          you constructed phase lines
-          associated with autonomous
-          differential equations.
-        </p>
-
-        <p>
-          We now reverse this process.
-          Your instructor will assign your
-          group one of the following
-          phase lines.
-        </p>
-
-        <figure>
-
-          <image width="95%">
-            <xi:include href="img/fo5-phase-challenges.xml"/>
-          </image>
-
-        </figure>
-
-      </introduction>
-
-      <task workspace="1.25in">
-
-        <title>Construct</title>
-
-        <statement>
-
-          <p>
-            Construct a polynomial autonomous
-            differential equation whose
-            phase line agrees with your
-            assigned phase line.
-          </p>
-
-          <p>
-            Provide a mathematical argument
-            establishing that your differential
-            equation satisfies all of the
-            specified graphical characteristics.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Exchange and Review</title>
-
-        <statement>
-
-          <p>
-            Exchange your differential
-            equation with another group
-            without providing your assigned
-            phase line.
-          </p>
-
-          <p>
-            Construct the phase line associated
-            with the other group's differential
-            equation.
-          </p>
-
-          <p>
-            Compare your result with their
-            original phase line and resolve
-            any discrepancies.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <page>
-
-    <exercise xml:id="FO5-investigation-6-continued">
-
-      <title>Reverse-Engineering Phase Lines (Continued)</title>
-
-      <task workspace="1in">
-
-        <title>Extend</title>
-
-        <statement>
-
-          <p>
-            Construct a second polynomial
-            differential equation having
-            exactly the same phase line
-            as your first differential
-            equation.
-          </p>
-
-          <p>
-            Justify why the two phase lines
-            are identical.
-          </p>
-
-          <p>
-            Must the two differential
-            equations have the same
-            solution curves?
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Investigate</title>
-
-        <statement>
-
-          <p>
-            Consider the following family
-            of differential equations,
-            where <m>n</m> is a positive
-            integer.
-          
-
-          <md>
-            <mrow>y'=(y-1)^n.</mrow>
-          </md>
-</p>
-          <p>
-            Distribute several different
-            values of <m>n</m> among
-            your group members.
-          </p>
-
-          <p>
-            Construct the corresponding
-            phase lines and compare the
-            classifications of the equilibrium
-            solution.
-          </p>
-
-          <p>
-            Repeat the investigation for
-            <md>
-              <mrow>y'=-(y-1)^n.</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Generalize</title>
-
-        <statement>
-
-          <p>
-            Develop a conjecture concerning
-            the relationship between the
-            multiplicity of a root of a
-            polynomial <m>f(y)</m> and the
-            classification of the corresponding
-            equilibrium solution of
-            <m>y'=f(y)</m>.
-          </p>
-
-          <p>
-            Address the following questions
-            in your conjecture.
-          
-
-          <ul>
-
-            <li>
-              <p>
-                What happens to the sign
-                of <m>f(y)</m> at a root
-                of even multiplicity?
-              </p>
-            </li>
-
-            <li>
-              <p>
-                What happens to the sign
-                of <m>f(y)</m> at a root
-                of odd multiplicity?
-              </p>
-            </li>
-
-            <li>
-              <p>
-                Is multiplicity alone sufficient
-                to distinguish an asymptotically
-                stable equilibrium from an
-                unstable equilibrium?
-              </p>
-            </li>
-
-          </ul>
-</p>
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- COLLECTIVE SYNTHESIS -->
-
-  <page>
-
-    <exercise xml:id="FO5-synthesis">
-
-      <title>Developing a Collective Understanding</title>
-
-      <introduction>
-
-        <p>
-          Draw upon your group's work throughout
-          the preceding investigations to
-          develop responses to the following
-          questions.
-        </p>
-
-        <p>
-          Your responses should communicate
-          mathematical ideas rather than
-          simply describe computational
-          procedures.
-        </p>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <statement>
-
-          <p>
-            Explain why autonomous differential
-            equations can be represented using
-            phase lines.
-          </p>
-
-          <p>
-            What properties of autonomous
-            differential equations make this
-            representation possible?
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <statement>
-
-          <p>
-            Explain the relationship among
-            a zero of <m>f(y)</m>, an equilibrium
-            solution of <m>y'=f(y)</m>, and
-            a horizontal solution curve
-            in the corresponding slope field.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <statement>
-
-          <p>
-            Explain how the behavior of
-            <m>f(y)</m> near an equilibrium
-            value determines the classification
-            of the equilibrium solution.
-          </p>
-
-          <p>
-            Include the meanings of
-            asymptotically stable, unstable,
-            and semistable equilibria in
-            your explanation.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <statement>
-
-          <p>
-            Develop a strategy for predicting
-            the qualitative behavior of
-            a solution to an autonomous
-            differential equation when
-            an initial condition is provided.
-          </p>
-
-          <p>
-            Explain the role of equilibrium
-            solutions, signs of derivatives,
-            and uniqueness of solutions
-            in your strategy.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <statement>
-
-          <p>
-            A student claims that two autonomous
-            differential equations having
-            identical phase lines must have
-            identical solutions.
-          </p>
-
-          <p>
-            Evaluate this claim and explain
-            what mathematical information
-            a phase line retains and what
-            information it omits.
-          </p>
-
-          <p>
-            Support your response with an
-            example or counterexample.
+            Explain why your modifications
+            are necessary.
           </p>
 
         </statement>
@@ -1796,4 +1790,3 @@
   </page>
 
 </worksheet>
-
