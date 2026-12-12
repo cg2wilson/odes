@@ -1,0 +1,75 @@
+<p>
+    Change the trace and determinant of a matrix
+    and investigate how its eigenvalue structure changes.
+</p>
+
+<slider name="T" from="-5" to="5" step="0.25"
+        initialValue="-2" showValue="true">
+    <label>Trace</label>
+</slider>
+
+<slider name="D" from="-2" to="7" step="0.25"
+        initialValue="2" showValue="true">
+    <label>Determinant</label>
+</slider>
+
+<math name="disc" simplify>$T^2-4*$D</math>
+
+<graph xmin="-5.5" xmax="5.5"
+       ymin="-2.5" ymax="7.5">
+
+    <xLabel>T</xLabel>
+    <yLabel>D</yLabel>
+
+    <function styleNumber="1">
+        x^2/4
+    </function>
+
+    <lineSegment endpoints="($T,0) ($T,$D)"
+                 fixed="true"
+                 styleNumber="2"/>
+
+    <lineSegment endpoints="(0,$D) ($T,$D)"
+                 fixed="true"
+                 styleNumber="2"/>
+
+    <point fixed="true" styleNumber="3">
+        ($T,$D)
+    </point>
+
+</graph>
+
+<p>
+    Trace:
+    <math simplify>$T</math>.
+</p>
+
+<p>
+    Determinant:
+    <math simplify>$D</math>.
+</p>
+
+<p>
+    Discriminant:
+    <math simplify>$disc</math>.
+</p>
+
+<p>
+    The eigenvalues are
+    <math simplify>($T+sqrt($disc))/2</math>
+    and
+    <math simplify>($T-sqrt($disc))/2</math>.
+</p>
+
+<p>
+    Compare the location of the point with the
+    trace-determinant classification diagram.
+</p>
+
+<p>
+    Move the point across the parabola, across
+    the horizontal axis, and across the vertical
+    axis above the origin.
+    Describe the changes in eigenvalue structure
+    that occur.
+</p>

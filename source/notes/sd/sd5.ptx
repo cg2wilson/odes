@@ -1,18 +1,4783 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<section xml:id="sd5" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="sd5"
+         xmlns:xi="http://www.w3.org/2001/XInclude">
+
     <title>SD5: Phase Plane Analysis</title>
+
     <objectives>
         <ul>
             <li>
                 <p>
-                   I can describe the qualitative behavior of a system of differential equations by analyzing its phase plane.
+                    I can describe the qualitative
+                    behavior of a system of differential
+                    equations by analyzing its phase plane.
                 </p>
             </li>
         </ul>
     </objectives>
-    
-    <p>
-        
-    </p>
+
+    <introduction>
+
+        <p>
+            In SD3 and SD4, we investigated how the
+            eigenvalues and eigenvectors of a matrix
+            can be used to construct solutions to
+            systems of differential equations.
+        </p>
+
+        <p>
+            However, explicitly determining a solution
+            is not always necessary to understand
+            its behavior. We may instead be interested
+            in questions such as the following:
+            <ul>
+                <li>
+                    <p>
+                        Do solutions approach an
+                        equilibrium state?
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Do solutions move away from
+                        an equilibrium state?
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Do solutions oscillate?
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        How does changing the initial
+                        state affect the behavior
+                        of a solution?
+                    </p>
+                </li>
+            </ul>
+        </p>
+
+        <p>
+            These questions concern the qualitative
+            behavior of solutions rather than their
+            explicit algebraic representations.
+        </p>
+
+        <p>
+            <em>
+                How can we describe the behavior
+                of an entire family of solutions
+                without explicitly solving every
+                initial-value problem?
+            </em>
+        </p>
+
+    </introduction>
+
+
+    <!-- ============================================== -->
+    <!-- THE PHASE PLANE                                -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd5-phase-plane">
+
+        <title>The Phase Plane</title>
+
+        <p>
+            Consider an autonomous system of
+            differential equations
+            <md>
+                <mrow>
+                    x_1' \amp= f(x_1,x_2)
+                </mrow>
+                <mrow>
+                    x_2' \amp= g(x_1,x_2).
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            A solution to this system consists of
+            two functions,
+            <m>x_1(t)</m> and <m>x_2(t)</m>,
+            which describe how the two quantities
+            change with respect to time.
+        </p>
+
+        <p>
+            Rather than graphing each component
+            separately as a function of time,
+            we may represent the solution as a
+            moving point
+            <md>
+                <mrow>
+                    \vec{x}(t)=
+                    \begin{pmatrix}
+                        x_1(t)\\
+                        x_2(t)
+                    \end{pmatrix}
+                </mrow>
+            </md>
+            in a two-dimensional coordinate plane.
+        </p>
+
+        <definition xml:id="def-phase-plane">
+
+            <title>Phase Plane</title>
+
+            <statement>
+
+                <p>
+                    The <term>phase plane</term>
+                    of a two-dimensional autonomous
+                    system of differential equations
+                    is the coordinate plane whose
+                    coordinates represent the two
+                    components of the state vector.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <p>
+            Each point in the phase plane represents
+            a possible state of the system.
+            As time changes, the state moves through
+            the phase plane.
+        </p>
+
+        <definition xml:id="def-trajectory">
+
+            <title>Trajectory</title>
+
+            <statement>
+
+                <p>
+                    A <term>trajectory</term>
+                    is the path in the phase plane
+                    traced by a solution
+                    <m>\vec{x}(t)</m> as time varies.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <p>
+            The trajectory describes the states
+            through which a solution passes.
+            Arrows may be used to indicate the
+            direction in which the state moves
+            as time increases.
+        </p>
+
+        <example>
+
+            <title>Representing a Solution in the Phase Plane</title>
+
+            <statement>
+
+                <p>
+                    Consider the solution
+                    <md>
+                        <mrow>
+                            \vec{x}(t)=
+                            \begin{pmatrix}
+                                2e^{-t}\\
+                                3e^{-2t}
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Determine an equation relating
+                    the two components of the state
+                    and describe the resulting
+                    trajectory for <m>t\geq0</m>.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The component functions satisfy
+                    <md>
+                        <mrow>
+                            x_1 \amp= 2e^{-t}
+                        </mrow>
+                        <mrow>
+                            x_2 \amp= 3e^{-2t}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Since
+                    <md>
+                        <mrow>
+                            e^{-t}=\frac{x_1}{2},
+                        </mrow>
+                    </md>
+                    we obtain
+                    <md>
+                        <mrow>
+                            x_2
+                            \amp=3(e^{-t})^2
+                        </mrow>
+                        <mrow>
+                            \amp=3
+                            \left(\frac{x_1}{2}\right)^2
+                        </mrow>
+                        <mrow>
+                            \amp=\frac{3}{4}x_1^2.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Consequently, the trajectory
+                    for <m>t\geq0</m> lies on the
+                    portion of the parabola
+                    <md>
+                        <mrow>
+                            x_2=\frac{3}{4}x_1^2,
+                            \qquad 0&lt;x_1\leq2.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    The state begins at <m>(2,3)</m>
+                    and approaches the origin as
+                    time increases.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <figure xml:id="fig-sd5-state-trajectory">
+
+            <caption>
+                A state moving along a trajectory
+                in the phase plane. The vector based
+                at the current state indicates its
+                instantaneous direction of motion.
+            </caption>
+
+            <interactive label="sd5-state-trajectory"
+                         platform="doenetml"
+                         width="90%"
+                         aspect="3:4">
+
+                <slate surface="doenetml">
+
+                    <xi:include
+                        href="img/sd5-state-trajectory.doenetml"
+                        parse="text"/>
+
+                </slate>
+
+            </interactive>
+
+        </figure>
+
+        <definition xml:id="def-phase-portrait">
+
+            <title>Phase Portrait</title>
+
+            <statement>
+
+                <p>
+                    A <term>phase portrait</term>
+                    is a graphical representation
+                    of representative trajectories
+                    of a system of differential
+                    equations in its phase plane,
+                    together with information about
+                    their directions of motion.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <p>
+            A phase portrait allows us to investigate
+            the behavior of many solutions
+            simultaneously.
+        </p>
+
+        <remark>
+
+            <title>Time and the Phase Plane</title>
+
+            <p>
+                Neither coordinate axis of the phase
+                plane represents time. Both axes
+                represent components of the state.
+            </p>
+
+            <p>
+                Time determines where the state
+                is located along a trajectory,
+                but it is not itself a coordinate
+                of the phase plane.
+            </p>
+
+            <p>
+                Consequently, the shape of a
+                trajectory alone does not generally
+                determine how quickly a state
+                moves along that trajectory.
+            </p>
+
+        </remark>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- EQUILIBRIUM STATES                             -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd5-equilibria">
+
+        <title>Equilibrium States</title>
+
+        <p>
+            In FO5, we investigated equilibrium
+            solutions of autonomous first-order
+            differential equations. These were
+            solutions for which the quantity
+            being modeled remained constant.
+        </p>
+
+        <p>
+            The same idea extends naturally
+            to systems of differential equations.
+        </p>
+
+        <definition xml:id="def-system-equilibrium">
+
+            <title>Equilibrium State</title>
+
+            <statement>
+
+                <p>
+                    An <term>equilibrium state</term>
+                    of an autonomous system
+                    <md>
+                        <mrow>
+                            \vec{x}'=\vec{F}(\vec{x})
+                        </mrow>
+                    </md>
+                    is a state <m>\vec{x}_e</m>
+                    satisfying
+                    <md>
+                        <mrow>
+                            \vec{F}(\vec{x}_e)=\vec{0}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    The corresponding constant
+                    solution
+                    <md>
+                        <mrow>
+                            \vec{x}(t)=\vec{x}_e
+                        </mrow>
+                    </md>
+                    is called an
+                    <term>equilibrium solution</term>.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <p>
+            For a homogeneous linear system
+            <md>
+                <mrow>
+                    \vec{x}'=A\vec{x},
+                </mrow>
+            </md>
+            the equilibrium states are precisely
+            the solutions to the homogeneous
+            matrix equation
+            <md>
+                <mrow>
+                    A\vec{x}=\vec{0}.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            Recall from SD1 that the structure
+            of the solutions to this equation
+            depends on whether the matrix
+            <m>A</m> is singular.
+        </p>
+
+        <theorem xml:id="thm-linear-system-equilibria">
+
+            <title>Equilibria of Homogeneous Linear Systems</title>
+
+            <statement>
+
+                <p>
+                    Consider the system
+                    <m>\vec{x}'=A\vec{x}</m>.
+                    <ul>
+                        <li>
+                            <p>
+                                The origin is always
+                                an equilibrium state.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                If <m>\det(A)\neq0</m>,
+                                the origin is the
+                                only equilibrium state.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                If <m>\det(A)=0</m>,
+                                there are infinitely
+                                many equilibrium states.
+                            </p>
+                        </li>
+                    </ul>
+                </p>
+
+            </statement>
+
+            <proof>
+
+                <p>
+                    Since
+                    <md>
+                        <mrow>
+                            A\vec{0}=\vec{0},
+                        </mrow>
+                    </md>
+                    the origin is always an
+                    equilibrium state.
+                </p>
+
+                <p>
+                    If <m>\det(A)\neq0</m>,
+                    then <m>A</m> is nonsingular.
+                    Therefore, the homogeneous
+                    equation
+                    <md>
+                        <mrow>
+                            A\vec{x}=\vec{0}
+                        </mrow>
+                    </md>
+                    has only the trivial solution.
+                </p>
+
+                <p>
+                    If <m>\det(A)=0</m>,
+                    then <m>A</m> is singular.
+                    Consequently, there exists
+                    a nonzero vector <m>\vec{v}</m>
+                    satisfying
+                    <md>
+                        <mrow>
+                            A\vec{v}=\vec{0}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    By linearity,
+                    <md>
+                        <mrow>
+                            A(c\vec{v})
+                            \amp=cA\vec{v}
+                        </mrow>
+                        <mrow>
+                            \amp=\vec{0}
+                        </mrow>
+                    </md>
+                    for every real number <m>c</m>.
+                    Hence there are infinitely
+                    many equilibrium states.
+                </p>
+
+            </proof>
+
+        </theorem>
+
+        <example>
+
+            <title>An Isolated Equilibrium</title>
+
+            <statement>
+
+                <p>
+                    Determine the equilibrium states
+                    of the system
+                    <md>
+                        <mrow>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                1 \amp 2\\
+                                2 \amp 1
+                            \end{pmatrix}
+                            \vec{x}.
+                        </mrow>
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The determinant of the coefficient
+                    matrix is
+                    <md>
+                        <mrow>
+                            \det(A)
+                            \amp=1-4
+                        </mrow>
+                        <mrow>
+                            \amp=-3.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Since the determinant is nonzero,
+                    the origin is the only equilibrium
+                    state.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <example>
+
+            <title>A Line of Equilibrium States</title>
+
+            <statement>
+
+                <p>
+                    Determine the equilibrium states
+                    of the system
+                    <md>
+                        <mrow>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                1 \amp 2\\
+                                2 \amp 4
+                            \end{pmatrix}
+                            \vec{x}.
+                        </mrow>
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    Equilibrium states satisfy
+                    <md>
+                        <mrow>
+                            \begin{pmatrix}
+                                1 \amp 2\\
+                                2 \amp 4
+                            \end{pmatrix}
+                            \begin{pmatrix}
+                                x_1\\x_2
+                            \end{pmatrix}
+                            =
+                            \begin{pmatrix}
+                                0\\0
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Both equations reduce to
+                    <md>
+                        <mrow>
+                            x_1+2x_2=0.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Therefore, every state of the
+                    form
+                    <md>
+                        <mrow>
+                            \vec{x}_e=
+                            c\begin{pmatrix}-2\\1\end{pmatrix},
+                            \qquad c\in\mathbb{R},
+                        </mrow>
+                    </md>
+                    is an equilibrium state.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <p>
+            For much of our discussion, we will
+            consider nonsingular coefficient matrices
+            so that the origin is the only
+            equilibrium state.
+        </p>
+
+        <p>
+            We will return to systems with singular
+            coefficient matrices after developing
+            the classification of isolated
+            equilibrium states.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- VECTOR FIELDS                                  -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd5-vector-fields">
+
+        <title>Vector Fields and Directions of Motion</title>
+
+        <p>
+            In FO4, we used slope fields to
+            represent the instantaneous rates
+            of change of solutions to first-order
+            differential equations.
+        </p>
+
+        <p>
+            For a system of differential equations,
+            the instantaneous rate of change is
+            a vector rather than a single scalar.
+        </p>
+
+        <p>
+            Consider the system
+            <md>
+                <mrow>
+                    \vec{x}'=\vec{F}(\vec{x}).
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            At a state <m>\vec{p}</m>, the vector
+            <md>
+                <mrow>
+                    \vec{F}(\vec{p})
+                </mrow>
+            </md>
+            describes the instantaneous rate
+            at which the state changes.
+        </p>
+
+        <definition xml:id="def-system-vector-field">
+
+            <title>Vector Field</title>
+
+            <statement>
+
+                <p>
+                    A <term>vector field</term>
+                    associated with an autonomous
+                    system of differential equations
+                    assigns to each state
+                    <m>\vec{p}</m> its corresponding
+                    instantaneous rate of change
+                    <m>\vec{F}(\vec{p})</m>.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <p>
+            A graphical representation of a vector
+            field places representative rate vectors
+            at their corresponding states in
+            the phase plane.
+        </p>
+
+        <p>
+            For a homogeneous linear system,
+            the vector assigned to a state
+            <m>\vec{p}</m> is simply
+            <md>
+                <mrow>
+                    A\vec{p}.
+                </mrow>
+            </md>
+        </p>
+
+        <example>
+
+            <title>Determining Directions of Motion</title>
+
+            <statement>
+
+                <p>
+                    Consider the system
+                    <md>
+                        <mrow>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                -1 \amp 0\\
+                                0 \amp -2
+                            \end{pmatrix}
+                            \vec{x}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Determine the instantaneous
+                    rates of change at the states
+                    <m>(2,1)</m>, <m>(-2,1)</m>,
+                    <m>(-2,-1)</m>, and <m>(2,-1)</m>.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    For an arbitrary state
+                    <m>(x_1,x_2)</m>,
+                    <md>
+                        <mrow>
+                            A\vec{x}
+                            =
+                            \begin{pmatrix}
+                                -x_1\\
+                                -2x_2
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Consequently, we obtain the
+                    following rates of change.
+                </p>
+
+                <table>
+
+                    <title>States and Instantaneous Rates</title>
+
+                    <tabular>
+
+                        <row header="yes" bottom="minor">
+                            <cell>State</cell>
+                            <cell>Rate of change</cell>
+                            <cell>Direction of motion</cell>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell><m>(2,1)</m></cell>
+                            <cell><m>(-2,-2)</m></cell>
+                            <cell>Down and left</cell>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell><m>(-2,1)</m></cell>
+                            <cell><m>(2,-2)</m></cell>
+                            <cell>Down and right</cell>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell><m>(-2,-1)</m></cell>
+                            <cell><m>(2,2)</m></cell>
+                            <cell>Up and right</cell>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell><m>(2,-1)</m></cell>
+                            <cell><m>(-2,2)</m></cell>
+                            <cell>Up and left</cell>
+                        </row>
+
+                    </tabular>
+
+                </table>
+
+                <p>
+                    These vectors suggest that
+                    solutions move toward the
+                    origin.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <p>
+            The relationship between a trajectory
+            and its vector field follows directly
+            from the differential equation.
+        </p>
+
+        <theorem xml:id="thm-trajectory-tangent">
+
+            <title>Trajectories and Vector Fields</title>
+
+            <statement>
+
+                <p>
+                    Suppose <m>\vec{x}(t)</m> is
+                    a solution to the autonomous
+                    system
+                    <md>
+                        <mrow>
+                            \vec{x}'=\vec{F}(\vec{x}).
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    At every nonequilibrium state
+                    along its trajectory, the
+                    vector field is tangent to
+                    the trajectory and points in
+                    the direction of increasing time.
+                </p>
+
+            </statement>
+
+            <proof>
+
+                <p>
+                    The derivative
+                    <m>\vec{x}'(t)</m> is tangent
+                    to the trajectory traced by
+                    <m>\vec{x}(t)</m>.
+                </p>
+
+                <p>
+                    Since the solution satisfies
+                    <md>
+                        <mrow>
+                            \vec{x}'(t)
+                            =\vec{F}(\vec{x}(t)),
+                        </mrow>
+                    </md>
+                    the vector field gives precisely
+                    this tangent vector.
+                </p>
+
+            </proof>
+
+        </theorem>
+
+        <remark>
+
+            <title>Trajectories Cannot Cross</title>
+
+            <p>
+                For the autonomous linear systems
+                considered in this module, every
+                initial state determines a unique
+                solution.
+            </p>
+
+            <p>
+                Consequently, two distinct
+                trajectories cannot cross in
+                the phase plane.
+            </p>
+
+            <p>
+                If two solutions pass through the
+                same state, they must trace the
+                same trajectory, possibly with
+                different choices of the initial
+                time.
+            </p>
+
+            <p>
+                Similarly, a nonequilibrium solution
+                cannot reach an equilibrium state
+                in finite time.
+            </p>
+
+        </remark>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- INVARIANT LINES                                -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd5-invariant-lines">
+
+        <title>Eigenvectors and Invariant Lines</title>
+
+        <p>
+            In SD2, we identified eigenvectors
+            as vectors for which the action of
+            a matrix is particularly simple.
+        </p>
+
+        <p>
+            If <m>\vec{v}</m> is an eigenvector
+            associated with a real eigenvalue
+            <m>\lambda</m>, then
+            <md>
+                <mrow>
+                    A\vec{v}=\lambda\vec{v}.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            Thus, at any state of the form
+            <m>c\vec{v}</m>, the instantaneous
+            rate of change is
+            <md>
+                <mrow>
+                    A(c\vec{v})
+                    \amp=cA\vec{v}
+                </mrow>
+                <mrow>
+                    \amp=c\lambda\vec{v}.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            The instantaneous rate of change
+            is parallel to the state itself.
+            Consequently, a solution beginning
+            along an eigenvector direction
+            remains along that direction.
+        </p>
+
+        <definition xml:id="def-invariant-line">
+
+            <title>Invariant Line</title>
+
+            <statement>
+
+                <p>
+                    A line in the phase plane
+                    is called an
+                    <term>invariant line</term>
+                    if every solution beginning
+                    on the line remains on the
+                    line throughout its evolution.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <theorem xml:id="thm-eigenvector-invariant-line">
+
+            <title>Eigenvectors Determine Invariant Lines</title>
+
+            <statement>
+
+                <p>
+                    Let <m>\lambda</m> be a real
+                    eigenvalue of a real matrix
+                    <m>A</m> with corresponding
+                    real eigenvector <m>\vec{v}</m>.
+                </p>
+
+                <p>
+                    Then the line
+                    <md>
+                        <mrow>
+                            L=\{c\vec{v}:c\in\mathbb{R}\}
+                        </mrow>
+                    </md>
+                    is invariant under the system
+                    <m>\vec{x}'=A\vec{x}</m>.
+                </p>
+
+            </statement>
+
+            <proof>
+
+                <p>
+                    Suppose the initial state is
+                    <md>
+                        <mrow>
+                            \vec{x}(0)=c\vec{v}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    From SD3, the corresponding
+                    solution is
+                    <md>
+                        <mrow>
+                            \vec{x}(t)
+                            =ce^{\lambda t}\vec{v}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Since <m>ce^{\lambda t}</m>
+                    is a scalar for every
+                    <m>t</m>, the solution remains
+                    on the line <m>L</m>.
+                </p>
+
+            </proof>
+
+        </theorem>
+
+        <p>
+            The sign of the eigenvalue determines
+            the direction of motion along the
+            corresponding invariant line.
+        </p>
+
+        <table xml:id="tab-sd5-eigenvalue-direction">
+
+            <title>
+                Motion Along an Eigenvector Direction
+            </title>
+
+            <tabular>
+
+                <row header="yes" bottom="minor">
+                    <cell>Eigenvalue</cell>
+                    <cell>Scalar factor</cell>
+                    <cell>Behavior</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell><m>\lambda&lt;0</m></cell>
+                    <cell><m>e^{\lambda t}</m> decays</cell>
+                    <cell>Toward the origin</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell><m>\lambda=0</m></cell>
+                    <cell><m>e^{\lambda t}=1</m></cell>
+                    <cell>State remains constant</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell><m>\lambda&gt;0</m></cell>
+                    <cell><m>e^{\lambda t}</m> grows</cell>
+                    <cell>Away from the origin</cell>
+                </row>
+
+            </tabular>
+
+        </table>
+
+        <example>
+
+            <title>Identifying Invariant Lines</title>
+
+            <statement>
+
+                <p>
+                    Determine the invariant lines
+                    associated with the eigenvectors
+                    of
+                    <md>
+                        <mrow>
+                            A=
+                            \begin{pmatrix}
+                                1 \amp 2\\
+                                2 \amp 1
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Describe the motion along
+                    each invariant line.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The eigenvalues and corresponding
+                    eigenvectors are
+                    <md>
+                        <mrow>
+                            \lambda_1 \amp=3,
+                            \qquad
+                            \vec{v}_1=
+                            \begin{pmatrix}1\\1\end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \lambda_2 \amp=-1,
+                            \qquad
+                            \vec{v}_2=
+                            \begin{pmatrix}1\\-1\end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    The corresponding invariant
+                    lines are
+                    <md>
+                        <mrow>
+                            x_2 \amp=x_1
+                        </mrow>
+                        <mrow>
+                            x_2 \amp=-x_1.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Along the line <m>x_2=x_1</m>,
+                    nonequilibrium solutions move
+                    away from the origin.
+                </p>
+
+                <p>
+                    Along the line <m>x_2=-x_1</m>,
+                    nonequilibrium solutions move
+                    toward the origin.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <figure xml:id="fig-sd5-invariant-lines">
+
+            <caption>
+                Eigenvectors determine invariant
+                lines. Changing the initial state
+                changes the contributions of the
+                two eigenvector directions.
+            </caption>
+
+            <interactive label="sd5-invariant-lines"
+                         platform="doenetml"
+                         width="90%"
+                         aspect="3:5">
+
+                <slate surface="doenetml">
+
+                    <xi:include
+                        href="img/sd5-invariant-lines.doenetml"
+                        parse="text"/>
+
+                </slate>
+
+            </interactive>
+
+        </figure>
+
+        <p>
+            The invariant lines provide a geometric
+            framework for understanding the
+            behavior of the remaining trajectories.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- STABILITY                                      -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd5-stability">
+
+        <title>Stability of Equilibrium States</title>
+
+        <p>
+            When analyzing an equilibrium state,
+            we are often interested in what
+            happens when the initial state is
+            slightly displaced from that equilibrium.
+        </p>
+
+        <p>
+            Does the solution remain nearby?
+            Does it eventually return?
+            Can a small displacement produce
+            a solution that moves far away?
+        </p>
+
+        <p>
+            These questions motivate the concept
+            of stability.
+        </p>
+
+        <definition xml:id="def-system-stable-equilibrium">
+
+            <title>Stable Equilibrium State</title>
+
+            <statement>
+
+                <p>
+                    An equilibrium state is
+                    <term>stable</term> if,
+                    for every prescribed distance
+                    from the equilibrium, there
+                    exists a sufficiently small
+                    neighborhood of initial states
+                    whose solutions remain within
+                    that prescribed distance
+                    for all future time.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <p>
+            Stability concerns whether solutions
+            beginning sufficiently close to an
+            equilibrium remain close to it.
+            It does not require those solutions
+            to approach the equilibrium.
+        </p>
+
+        <definition xml:id="def-system-asymptotically-stable">
+
+            <title>Asymptotically Stable Equilibrium State</title>
+
+            <statement>
+
+                <p>
+                    An equilibrium state
+                    <m>\vec{x}_e</m> is
+                    <term>asymptotically stable</term>
+                    if it is stable and every
+                    solution beginning sufficiently
+                    close to it satisfies
+                    <md>
+                        <mrow>
+                            \lim_{t\to\infty}
+                            \vec{x}(t)=\vec{x}_e.
+                        </mrow>
+                    </md>
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <definition xml:id="def-system-unstable-equilibrium">
+
+            <title>Unstable Equilibrium State</title>
+
+            <statement>
+
+                <p>
+                    An equilibrium state is
+                    <term>unstable</term> if
+                    it is not stable.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <p>
+            Instability means that there is
+            some prescribed distance from the
+            equilibrium such that initial states
+            can be chosen arbitrarily close
+            to the equilibrium whose solutions
+            eventually move beyond that distance.
+        </p>
+
+        <remark>
+
+            <title>Stability and Attraction</title>
+
+            <p>
+                An asymptotically stable equilibrium
+                is both stable and attracting.
+            </p>
+
+            <p>
+                A stable equilibrium need not
+                be attracting. Solutions may
+                remain close to the equilibrium
+                indefinitely without approaching it.
+            </p>
+
+            <p>
+                Furthermore, an unstable equilibrium
+                may still have some trajectories
+                that approach it.
+            </p>
+
+        </remark>
+
+        <p>
+            We will now investigate how the
+            eigenvalue structure of a real
+            <m>2\times2</m> coefficient matrix
+            determines the qualitative behavior
+            of the corresponding linear system.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- DISTINCT REAL EIGENVALUES                      -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd5-distinct-real">
+
+        <title>Distinct Real Eigenvalues</title>
+
+        <introduction>
+
+            <p>
+                Suppose <m>A</m> has two distinct,
+                nonzero real eigenvalues
+                <m>\lambda_1</m> and
+                <m>\lambda_2</m> with corresponding
+                eigenvectors <m>\vec{v}_1</m>
+                and <m>\vec{v}_2</m>.
+            </p>
+
+            <p>
+                From SD3, the general solution is
+                <md>
+                    <mrow>
+                        \vec{x}(t)=
+                        c_1e^{\lambda_1t}\vec{v}_1
+                        +c_2e^{\lambda_2t}\vec{v}_2.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                The signs of the eigenvalues
+                determine whether the corresponding
+                exponential contributions grow
+                or decay.
+            </p>
+
+        </introduction>
+
+        <subsubsection xml:id="sec-sd5-stable-nodes">
+
+            <title>Stable Nodes</title>
+
+            <p>
+                Suppose both eigenvalues are negative:
+                <md>
+                    <mrow>
+                        \lambda_1&lt;0,
+                        \qquad
+                        \lambda_2&lt;0.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Both exponential factors approach
+                zero as time increases.
+                Consequently,
+                <md>
+                    <mrow>
+                        \lim_{t\to\infty}\vec{x}(t)
+                        =\vec{0}
+                    </mrow>
+                </md>
+                for every initial state.
+            </p>
+
+            <p>
+                Since both exponential factors
+                remain bounded for <m>t\geq0</m>,
+                sufficiently small initial states
+                also remain sufficiently close
+                to the origin.
+            </p>
+
+            <definition xml:id="def-stable-node">
+
+                <title>Stable Node</title>
+
+                <statement>
+
+                    <p>
+                        An isolated equilibrium
+                        of a planar linear system
+                        whose eigenvalues are
+                        real and negative is
+                        called a
+                        <term>stable node</term>.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                A stable node is asymptotically
+                stable.
+            </p>
+
+            <p>
+                If
+                <md>
+                    <mrow>
+                        \lambda_1&lt;\lambda_2&lt;0,
+                    </mrow>
+                </md>
+                then the contribution associated
+                with <m>\lambda_1</m> decays
+                more rapidly.
+            </p>
+
+            <p>
+                Provided <m>c_2\neq0</m>,
+                the direction of the state
+                therefore approaches the
+                eigenvector direction associated
+                with <m>\lambda_2</m>.
+            </p>
+
+            <example>
+
+                <title>Classifying a Stable Node</title>
+
+                <statement>
+
+                    <p>
+                        Describe the qualitative
+                        behavior of the system
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    -3 \amp 1\\
+                                    1 \amp -3
+                                \end{pmatrix}
+                                \vec{x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The characteristic polynomial
+                        is
+                        <md>
+                            <mrow>
+                                p_A(\lambda)
+                                \amp=(-3-\lambda)^2-1
+                            </mrow>
+                            <mrow>
+                                \amp=\lambda^2+6\lambda+8
+                            </mrow>
+                            <mrow>
+                                \amp=(\lambda+2)(\lambda+4).
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        The eigenvalues and corresponding
+                        eigenvectors are
+                        <md>
+                            <mrow>
+                                \lambda_1 \amp=-2,
+                                \qquad
+                                \vec{v}_1=
+                                \begin{pmatrix}1\\1\end{pmatrix}
+                            </mrow>
+                            <mrow>
+                                \lambda_2 \amp=-4,
+                                \qquad
+                                \vec{v}_2=
+                                \begin{pmatrix}1\\-1\end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Both eigenvalues are negative,
+                        so the origin is a stable node.
+                    </p>
+
+                    <p>
+                        Both invariant lines have
+                        directions of motion toward
+                        the origin.
+                    </p>
+
+                    <p>
+                        Except for solutions beginning
+                        on the line <m>x_2=-x_1</m>,
+                        nonequilibrium solutions
+                        approach the origin with
+                        their state directions
+                        approaching the line
+                        <m>x_2=x_1</m>.
+                    </p>
+
+                </solution>
+
+            </example>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd5-unstable-nodes">
+
+            <title>Unstable Nodes</title>
+
+            <p>
+                Suppose both eigenvalues are positive:
+                <md>
+                    <mrow>
+                        \lambda_1&gt;0,
+                        \qquad
+                        \lambda_2&gt;0.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Both exponential factors grow
+                without bound as time increases.
+            </p>
+
+            <p>
+                Since the eigenvectors are linearly
+                independent, every nonequilibrium
+                solution eventually moves
+                arbitrarily far from the origin.
+            </p>
+
+            <definition xml:id="def-unstable-node">
+
+                <title>Unstable Node</title>
+
+                <statement>
+
+                    <p>
+                        An isolated equilibrium
+                        of a planar linear system
+                        whose eigenvalues are
+                        real and positive is
+                        called an
+                        <term>unstable node</term>.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                If
+                <md>
+                    <mrow>
+                        0&lt;\lambda_1&lt;\lambda_2,
+                    </mrow>
+                </md>
+                then the contribution associated
+                with <m>\lambda_2</m> grows
+                more rapidly.
+            </p>
+
+            <p>
+                Provided that its coefficient
+                is nonzero, this contribution
+                determines the eventual direction
+                of the state as it moves away
+                from the origin.
+            </p>
+
+            <p>
+                Notice that replacing a coefficient
+                matrix <m>A</m> with <m>-A</m>
+                reverses every vector in the
+                corresponding vector field.
+            </p>
+
+            <p>
+                Consequently, the phase portraits
+                of these two systems have the
+                same trajectories but opposite
+                directions of motion.
+            </p>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd5-saddles">
+
+            <title>Saddle Points</title>
+
+            <p>
+                Suppose the eigenvalues have
+                opposite signs:
+                <md>
+                    <mrow>
+                        \lambda_1&lt;0&lt;\lambda_2.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                The general solution is
+                <md>
+                    <mrow>
+                        \vec{x}(t)=
+                        c_1e^{\lambda_1t}\vec{v}_1
+                        +c_2e^{\lambda_2t}\vec{v}_2.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                The contribution associated
+                with <m>\lambda_1</m> decays,
+                while the contribution associated
+                with <m>\lambda_2</m> grows.
+            </p>
+
+            <p>
+                Consequently, solutions beginning
+                on the invariant line associated
+                with the negative eigenvalue
+                approach the origin.
+            </p>
+
+            <p>
+                Every solution having a nonzero
+                contribution from the positive
+                eigenvalue eventually moves
+                arbitrarily far from the origin.
+            </p>
+
+            <definition xml:id="def-saddle-point">
+
+                <title>Saddle Point</title>
+
+                <statement>
+
+                    <p>
+                        An isolated equilibrium
+                        of a planar linear system
+                        whose eigenvalues are
+                        real and have opposite
+                        signs is called a
+                        <term>saddle point</term>.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                The invariant line associated
+                with the negative eigenvalue
+                is called the
+                <term>stable eigendirection</term>.
+            </p>
+
+            <p>
+                The invariant line associated
+                with the positive eigenvalue
+                is called the
+                <term>unstable eigendirection</term>.
+            </p>
+
+            <p>
+                Although some solutions approach
+                a saddle point, the equilibrium
+                itself is unstable.
+            </p>
+
+            <example>
+
+                <title>Classifying a Saddle Point</title>
+
+                <statement>
+
+                    <p>
+                        Describe the qualitative
+                        behavior of
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    2 \amp 0\\
+                                    0 \amp -1
+                                \end{pmatrix}
+                                \vec{x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The eigenvalues and corresponding
+                        eigenvectors are
+                        <md>
+                            <mrow>
+                                \lambda_1 \amp=2,
+                                \qquad
+                                \vec{v}_1=
+                                \begin{pmatrix}1\\0\end{pmatrix}
+                            </mrow>
+                            <mrow>
+                                \lambda_2 \amp=-1,
+                                \qquad
+                                \vec{v}_2=
+                                \begin{pmatrix}0\\1\end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Since the eigenvalues have
+                        opposite signs, the origin
+                        is a saddle point.
+                    </p>
+
+                    <p>
+                        The horizontal axis is
+                        the unstable eigendirection,
+                        while the vertical axis is
+                        the stable eigendirection.
+                    </p>
+
+                    <p>
+                        The general solution is
+                        <md>
+                            <mrow>
+                                \vec{x}(t)=
+                                \begin{pmatrix}
+                                    c_1e^{2t}\\
+                                    c_2e^{-t}
+                                \end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Unless <m>c_1=0</m>,
+                        the magnitude of the first
+                        component grows without
+                        bound.
+                    </p>
+
+                </solution>
+
+            </example>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd5-real-comparison">
+
+            <title>Comparing the Real Eigenvalue Cases</title>
+
+            <figure xml:id="fig-sd5-real-eigenvalues">
+
+                <caption>
+                    Changing the signs of two
+                    real eigenvalues changes
+                    the qualitative behavior
+                    of the corresponding system.
+                </caption>
+
+                <interactive label="sd5-real-eigenvalues"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="3:4">
+
+                    <slate surface="doenetml">
+
+                        <xi:include
+                            href="img/sd5-real-eigenvalues.doenetml"
+                            parse="text"/>
+
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+            <p>
+                For distinct, nonzero real
+                eigenvalues, the classification
+                depends entirely on their signs.
+            </p>
+
+            <table>
+
+                <title>
+                    Classification Using Distinct Real Eigenvalues
+                </title>
+
+                <tabular>
+
+                    <row header="yes" bottom="minor">
+                        <cell>Eigenvalues</cell>
+                        <cell>Classification</cell>
+                        <cell>Stability</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell>
+                            <m>\lambda_1,\lambda_2&lt;0</m>
+                        </cell>
+                        <cell>Stable node</cell>
+                        <cell>Asymptotically stable</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell>
+                            <m>\lambda_1,\lambda_2&gt;0</m>
+                        </cell>
+                        <cell>Unstable node</cell>
+                        <cell>Unstable</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell>
+                            <m>\lambda_1\lambda_2&lt;0</m>
+                        </cell>
+                        <cell>Saddle point</cell>
+                        <cell>Unstable</cell>
+                    </row>
+
+                </tabular>
+
+            </table>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- REPEATED REAL EIGENVALUES                      -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd5-repeated-real">
+
+        <title>Repeated Real Eigenvalues</title>
+
+        <introduction>
+
+            <p>
+                In SD4, we established that a
+                repeated eigenvalue does not
+                necessarily imply that a matrix
+                is defective.
+            </p>
+
+            <p>
+                The dimension of the eigenspace
+                determines the form of the
+                general solution and, consequently,
+                the geometry of the phase portrait.
+            </p>
+
+        </introduction>
+
+        <subsubsection xml:id="sec-sd5-proper-nodes">
+
+            <title>Proper Nodes</title>
+
+            <p>
+                Suppose a real <m>2\times2</m>
+                matrix has a repeated, nonzero
+                eigenvalue <m>\lambda</m> and
+                two linearly independent
+                eigenvectors.
+            </p>
+
+            <p>
+                Since every vector can be
+                expressed as a linear combination
+                of these eigenvectors, the matrix
+                satisfies
+                <md>
+                    <mrow>
+                        A\vec{x}=\lambda\vec{x}
+                    </mrow>
+                </md>
+                for every state <m>\vec{x}</m>.
+            </p>
+
+            <p>
+                Therefore,
+                <md>
+                    <mrow>
+                        A=\lambda I.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                The general solution can be
+                expressed as
+                <md>
+                    <mrow>
+                        \vec{x}(t)
+                        =e^{\lambda t}\vec{x}(0).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Every nonequilibrium trajectory
+                lies on a ray extending from
+                the origin.
+            </p>
+
+            <definition xml:id="def-proper-node">
+
+                <title>Proper Node</title>
+
+                <statement>
+
+                    <p>
+                        An isolated equilibrium
+                        of a planar linear system
+                        with a repeated real
+                        eigenvalue and two linearly
+                        independent eigenvectors
+                        is called a
+                        <term>proper node</term>,
+                        or a <term>star node</term>.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                If <m>\lambda&lt;0</m>, every
+                nonequilibrium solution moves
+                directly toward the origin.
+            </p>
+
+            <p>
+                If <m>\lambda&gt;0</m>, every
+                nonequilibrium solution moves
+                directly away from the origin.
+            </p>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd5-improper-nodes">
+
+            <title>Improper Nodes</title>
+
+            <p>
+                Suppose a real <m>2\times2</m>
+                matrix has a repeated, nonzero
+                eigenvalue <m>\lambda</m>
+                but only one independent
+                eigenvector direction.
+            </p>
+
+            <p>
+                From SD4, the general solution
+                has the form
+                <md>
+                    <mrow>
+                        \vec{x}(t)=
+                        e^{\lambda t}
+                        \left[
+                            (c_1+c_2t)\vec{v}
+                            +c_2\vec{w}
+                        \right],
+                    </mrow>
+                </md>
+                where <m>\vec{v}</m> is an
+                eigenvector and <m>\vec{w}</m>
+                is an associated generalized
+                eigenvector.
+            </p>
+
+            <definition xml:id="def-improper-node">
+
+                <title>Improper Node</title>
+
+                <statement>
+
+                    <p>
+                        An isolated equilibrium
+                        of a planar linear system
+                        with a repeated real
+                        eigenvalue and a defective
+                        coefficient matrix is
+                        called an
+                        <term>improper node</term>.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                There is exactly one invariant
+                line through the origin.
+            </p>
+
+            <p>
+                Solutions beginning on this
+                line remain on it.
+                Other solutions follow curved
+                trajectories.
+            </p>
+
+            <p>
+                If <m>c_2\neq0</m>, we may
+                express the solution, for
+                <m>t&gt;0</m>, as
+                <md>
+                    <mrow>
+                        \vec{x}(t)=
+                        te^{\lambda t}
+                        \left[
+                            \left(
+                                \frac{c_1}{t}+c_2
+                            \right)\vec{v}
+                            +\frac{c_2}{t}\vec{w}
+                        \right].
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                As time increases, the vector
+                inside the brackets approaches
+                <m>c_2\vec{v}</m>.
+            </p>
+
+            <p>
+                Consequently, the direction of
+                the state approaches an
+                eigenvector direction.
+            </p>
+
+            <p>
+                If <m>\lambda&lt;0</m>, both
+                <m>e^{\lambda t}</m> and
+                <m>te^{\lambda t}</m> approach
+                zero. Thus, the origin is
+                asymptotically stable.
+            </p>
+
+            <p>
+                If <m>\lambda&gt;0</m>, every
+                nonequilibrium solution eventually
+                moves arbitrarily far from
+                the origin.
+            </p>
+
+            <example>
+
+                <title>Classifying an Improper Node</title>
+
+                <statement>
+
+                    <p>
+                        Describe the qualitative
+                        behavior of the system
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    -1 \amp 1\\
+                                    0 \amp -1
+                                \end{pmatrix}
+                                \vec{x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The repeated eigenvalue
+                        is <m>\lambda=-1</m>.
+                    </p>
+
+                    <p>
+                        The eigenspace is
+                        <md>
+                            <mrow>
+                                E_{-1}
+                                =
+                                \left\{
+                                    c\begin{pmatrix}1\\0\end{pmatrix}
+                                    :c\in\mathbb{R}
+                                \right\}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Since the coefficient
+                        matrix is defective,
+                        the origin is a stable
+                        improper node.
+                    </p>
+
+                    <p>
+                        An associated generalized
+                        eigenvector is
+                        <md>
+                            <mrow>
+                                \vec{w}=
+                                \begin{pmatrix}0\\1\end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        The general solution is
+                        <md>
+                            <mrow>
+                                \vec{x}(t)=
+                                e^{-t}
+                                \begin{pmatrix}
+                                    c_1+c_2t\\
+                                    c_2
+                                \end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Every solution approaches
+                        the origin.
+                        The horizontal axis is
+                        the only invariant line
+                        through the origin.
+                    </p>
+
+                    <p>
+                        Solutions beginning outside
+                        this line approach the
+                        origin with their directions
+                        approaching the horizontal
+                        axis.
+                    </p>
+
+                </solution>
+
+            </example>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd5-repeated-comparison">
+
+            <title>Comparing Repeated Eigenvalue Cases</title>
+
+            <figure xml:id="fig-sd5-repeated-eigenvalues">
+
+                <caption>
+                    A repeated eigenvalue may
+                    produce either a proper node
+                    or an improper node,
+                    depending on the eigenspace.
+                </caption>
+
+                <interactive label="sd5-repeated-eigenvalues"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="3:4">
+
+                    <slate surface="doenetml">
+
+                        <xi:include
+                            href="img/sd5-repeated-eigenvalues.doenetml"
+                            parse="text"/>
+
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+            <table>
+
+                <title>
+                    Classification Using Repeated Nonzero Eigenvalues
+                </title>
+
+                <tabular>
+
+                    <row header="yes" bottom="minor">
+                        <cell>Eigenspace dimension</cell>
+                        <cell>Eigenvalue</cell>
+                        <cell>Classification</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell>2</cell>
+                        <cell><m>\lambda&lt;0</m></cell>
+                        <cell>Stable proper node</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell>2</cell>
+                        <cell><m>\lambda&gt;0</m></cell>
+                        <cell>Unstable proper node</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell>1</cell>
+                        <cell><m>\lambda&lt;0</m></cell>
+                        <cell>Stable improper node</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell>1</cell>
+                        <cell><m>\lambda&gt;0</m></cell>
+                        <cell>Unstable improper node</cell>
+                    </row>
+
+                </tabular>
+
+            </table>
+
+            <remark>
+
+                <title>Terminology for Repeated Eigenvalues</title>
+
+                <p>
+                    Terminology for nodes varies
+                    among differential equations
+                    textbooks.
+                </p>
+
+                <p>
+                    In these notes, we use
+                    proper node or star node
+                    for the repeated-eigenvalue
+                    case with two independent
+                    eigenvectors, and improper
+                    node for the defective case.
+                </p>
+
+            </remark>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- COMPLEX EIGENVALUES                            -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd5-complex-eigenvalues">
+
+        <title>Complex Eigenvalues</title>
+
+        <introduction>
+
+            <p>
+                Suppose a real <m>2\times2</m>
+                matrix has complex conjugate
+                eigenvalues
+                <md>
+                    <mrow>
+                        \lambda_{1,2}
+                        =\alpha\pm\beta i,
+                        \qquad \beta\neq0.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Recall from SD3 that the general
+                real-valued solution consists
+                of trigonometric contributions
+                multiplied by the exponential
+                factor <m>e^{\alpha t}</m>.
+            </p>
+
+            <p>
+                The real part of the eigenvalues
+                determines whether these contributions
+                grow or decay, while the imaginary
+                part is associated with oscillation.
+            </p>
+
+            <p>
+                To investigate the geometry of
+                these solutions, consider the
+                matrix
+                <md>
+                    <mrow>
+                        A=
+                        \begin{pmatrix}
+                            \alpha \amp -\beta\\
+                            \beta \amp \alpha
+                        \end{pmatrix}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                The solution satisfying
+                <m>\vec{x}(0)=(1,0)</m> is
+                <md>
+                    <mrow>
+                        \vec{x}(t)=
+                        e^{\alpha t}
+                        \begin{pmatrix}
+                            \cos(\beta t)\\
+                            \sin(\beta t)
+                        \end{pmatrix}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Its distance from the origin
+                is
+                <md>
+                    <mrow>
+                        \|\vec{x}(t)\|
+                        \amp=
+                        e^{\alpha t}
+                        \sqrt{
+                            \cos^2(\beta t)
+                            +\sin^2(\beta t)
+                        }
+                    </mrow>
+                    <mrow>
+                        \amp=e^{\alpha t}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Thus, the exponential factor
+                controls the distance from
+                the origin, while the
+                trigonometric factors produce
+                rotation.
+            </p>
+
+        </introduction>
+
+        <subsubsection xml:id="sec-sd5-stable-spirals">
+
+            <title>Stable Spirals</title>
+
+            <p>
+                Suppose the real part of the
+                eigenvalues is negative:
+                <md>
+                    <mrow>
+                        \alpha&lt;0.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Since
+                <md>
+                    <mrow>
+                        \lim_{t\to\infty}
+                        e^{\alpha t}=0,
+                    </mrow>
+                </md>
+                the oscillatory contributions
+                decay as time increases.
+            </p>
+
+            <p>
+                Every solution approaches
+                the origin, and nonequilibrium
+                trajectories spiral toward it.
+            </p>
+
+            <definition xml:id="def-stable-spiral">
+
+                <title>Stable Spiral</title>
+
+                <statement>
+
+                    <p>
+                        An isolated equilibrium
+                        of a planar linear system
+                        whose eigenvalues are
+                        complex conjugates with
+                        negative real part is
+                        called a
+                        <term>stable spiral</term>.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                A stable spiral is asymptotically
+                stable.
+            </p>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd5-unstable-spirals">
+
+            <title>Unstable Spirals</title>
+
+            <p>
+                Suppose the real part of the
+                eigenvalues is positive:
+                <md>
+                    <mrow>
+                        \alpha&gt;0.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                The exponential factor
+                <m>e^{\alpha t}</m> grows
+                without bound.
+            </p>
+
+            <p>
+                Consequently, nonequilibrium
+                trajectories spiral away
+                from the origin.
+            </p>
+
+            <definition xml:id="def-unstable-spiral">
+
+                <title>Unstable Spiral</title>
+
+                <statement>
+
+                    <p>
+                        An isolated equilibrium
+                        of a planar linear system
+                        whose eigenvalues are
+                        complex conjugates with
+                        positive real part is
+                        called an
+                        <term>unstable spiral</term>.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd5-centers">
+
+            <title>Centers</title>
+
+            <p>
+                Suppose the real part of the
+                eigenvalues is zero:
+                <md>
+                    <mrow>
+                        \alpha=0.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                The eigenvalues are purely
+                imaginary,
+                <md>
+                    <mrow>
+                        \lambda_{1,2}=\pm\beta i,
+                        \qquad \beta\neq0.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Since the exponential factor
+                is identically equal to one,
+                the oscillatory contributions
+                neither grow nor decay.
+            </p>
+
+            <p>
+                Every nonequilibrium solution
+                is periodic, with period
+                <md>
+                    <mrow>
+                        P=\frac{2\pi}{|\beta|}.
+                    </mrow>
+                </md>
+            </p>
+
+            <definition xml:id="def-center">
+
+                <title>Center</title>
+
+                <statement>
+
+                    <p>
+                        An isolated equilibrium
+                        of a planar linear system
+                        whose eigenvalues are
+                        nonzero and purely imaginary
+                        is called a <term>center</term>.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                The trajectories surrounding
+                a center are closed curves.
+            </p>
+
+            <p>
+                A center is stable because
+                sufficiently small initial states
+                produce solutions that remain
+                close to the origin.
+            </p>
+
+            <p>
+                However, a center is not
+                asymptotically stable because
+                nonequilibrium solutions do
+                not approach the origin.
+            </p>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd5-complex-geometry">
+
+            <title>Geometry and Direction of Rotation</title>
+
+            <p>
+                For the matrix
+                <md>
+                    <mrow>
+                        A=
+                        \begin{pmatrix}
+                            \alpha \amp -\beta\\
+                            \beta \amp \alpha
+                        \end{pmatrix},
+                    </mrow>
+                </md>
+                the parameter <m>\beta</m>
+                determines the direction
+                of rotation.
+            </p>
+
+            <p>
+                Positive values of <m>\beta</m>
+                produce counterclockwise rotation,
+                while negative values produce
+                clockwise rotation.
+            </p>
+
+            <p>
+                However, for a general real
+                matrix with complex eigenvalues,
+                the direction of rotation cannot
+                be determined from the unordered
+                pair of eigenvalues alone.
+            </p>
+
+            <p>
+                Instead, we can evaluate the
+                vector field at a convenient
+                state and examine its direction.
+            </p>
+
+            <example>
+
+                <title>Determining the Direction of Rotation</title>
+
+                <statement>
+
+                    <p>
+                        Classify the origin and
+                        determine the direction
+                        of rotation for the system
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    -1 \amp 2\\
+                                    -2 \amp -1
+                                \end{pmatrix}
+                                \vec{x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The characteristic polynomial
+                        is
+                        <md>
+                            <mrow>
+                                p_A(\lambda)
+                                \amp=(-1-\lambda)^2+4
+                            </mrow>
+                            <mrow>
+                                \amp=\lambda^2+2\lambda+5.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore, the eigenvalues
+                        are
+                        <md>
+                            <mrow>
+                                \lambda_{1,2}=-1\pm2i.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Since the real part is
+                        negative, the origin
+                        is a stable spiral.
+                    </p>
+
+                    <p>
+                        To determine the direction
+                        of rotation, consider
+                        the state
+                        <md>
+                            <mrow>
+                                \vec{p}=
+                                \begin{pmatrix}1\\0\end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Its instantaneous rate
+                        of change is
+                        <md>
+                            <mrow>
+                                A\vec{p}=
+                                \begin{pmatrix}-1\\-2\end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        At a state on the positive
+                        horizontal axis, the
+                        direction of motion has
+                        a negative vertical
+                        component.
+                    </p>
+
+                    <p>
+                        Consequently, the trajectories
+                        rotate clockwise.
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <remark>
+
+                <title>Circular and Elliptical Trajectories</title>
+
+                <p>
+                    The matrix family used to
+                    motivate complex eigenvalue
+                    behavior produces circular
+                    trajectories when
+                    <m>\alpha=0</m>.
+                </p>
+
+                <p>
+                    More generally, the real
+                    and imaginary parts of a
+                    complex eigenvector determine
+                    two independent directions
+                    in the phase plane.
+                </p>
+
+                <p>
+                    The resulting trajectories
+                    of a center are generally
+                    ellipses rather than circles.
+                </p>
+
+                <p>
+                    Similarly, spiral trajectories
+                    need not have a circular
+                    geometry, and their distance
+                    from the origin need not
+                    change monotonically.
+                </p>
+
+                <p>
+                    Nevertheless, the real part
+                    of the eigenvalues determines
+                    their eventual growth or
+                    decay.
+                </p>
+
+            </remark>
+
+            <figure xml:id="fig-sd5-complex-eigenvalues">
+
+                <caption>
+                    The real part of a complex
+                    eigenvalue determines eventual
+                    growth or decay. The imaginary
+                    part is associated with
+                    oscillation and rotation.
+                </caption>
+
+                <interactive label="sd5-complex-eigenvalues"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="3:4">
+
+                    <slate surface="doenetml">
+
+                        <xi:include
+                            href="img/sd5-complex-eigenvalues.doenetml"
+                            parse="text"/>
+
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+            <table>
+
+                <title>
+                    Classification Using Complex Eigenvalues
+                </title>
+
+                <tabular>
+
+                    <row header="yes" bottom="minor">
+                        <cell>Real part</cell>
+                        <cell>Classification</cell>
+                        <cell>Stability</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>\alpha&lt;0</m></cell>
+                        <cell>Stable spiral</cell>
+                        <cell>Asymptotically stable</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>\alpha=0</m></cell>
+                        <cell>Center</cell>
+                        <cell>Stable, not asymptotically stable</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>\alpha&gt;0</m></cell>
+                        <cell>Unstable spiral</cell>
+                        <cell>Unstable</cell>
+                    </row>
+
+                </tabular>
+
+            </table>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- ZERO EIGENVALUES                               -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd5-zero-eigenvalues">
+
+        <title>Zero Eigenvalues and Nonisolated Equilibria</title>
+
+        <introduction>
+
+            <p>
+                Our previous classifications
+                concerned systems for which
+                the origin was the only
+                equilibrium state.
+            </p>
+
+            <p>
+                If a matrix has an eigenvalue
+                equal to zero, then the matrix
+                is singular.
+            </p>
+
+            <p>
+                Consequently, the corresponding
+                homogeneous linear system
+                has infinitely many equilibrium
+                states.
+            </p>
+
+        </introduction>
+
+        <subsubsection xml:id="sec-sd5-one-zero-eigenvalue">
+
+            <title>One Zero Eigenvalue</title>
+
+            <p>
+                Suppose
+                <md>
+                    <mrow>
+                        \lambda_1=0,
+                        \qquad
+                        \lambda_2\neq0.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Since the eigenvalues are distinct,
+                there are two linearly independent
+                eigenvectors.
+            </p>
+
+            <p>
+                The general solution is
+                <md>
+                    <mrow>
+                        \vec{x}(t)=
+                        c_1\vec{v}_1
+                        +c_2e^{\lambda_2t}\vec{v}_2.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Every state on the line
+                <md>
+                    <mrow>
+                        L=\{c\vec{v}_1:c\in\mathbb{R}\}
+                    </mrow>
+                </md>
+                is an equilibrium state.
+            </p>
+
+            <p>
+                If <m>\lambda_2&lt;0</m>, then
+                <md>
+                    <mrow>
+                        \lim_{t\to\infty}\vec{x}(t)
+                        =c_1\vec{v}_1.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Thus, every solution approaches
+                some equilibrium state, but
+                not necessarily the origin.
+            </p>
+
+            <p>
+                Each equilibrium state is
+                stable but is not asymptotically
+                stable.
+            </p>
+
+            <p>
+                If <m>\lambda_2&gt;0</m>,
+                every solution beginning outside
+                the equilibrium line eventually
+                moves arbitrarily far from it.
+                In this case, each equilibrium
+                state is unstable.
+            </p>
+
+            <figure xml:id="fig-sd5-equilibrium-line">
+
+                <caption>
+                    When one eigenvalue is zero,
+                    solutions may approach or
+                    move away from an entire
+                    line of equilibrium states.
+                </caption>
+
+                <interactive label="sd5-equilibrium-line"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="3:5">
+
+                    <slate surface="doenetml">
+
+                        <xi:include
+                            href="img/sd5-equilibrium-line.doenetml"
+                            parse="text"/>
+
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd5-two-zero-eigenvalues">
+
+            <title>Two Zero Eigenvalues</title>
+
+            <p>
+                Suppose both eigenvalues are
+                equal to zero.
+            </p>
+
+            <p>
+                If the matrix has two linearly
+                independent eigenvectors, then
+                <md>
+                    <mrow>
+                        A=
+                        \begin{pmatrix}
+                            0 \amp 0\\
+                            0 \amp 0
+                        \end{pmatrix}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Every solution is constant,
+                and every state is an
+                equilibrium state.
+            </p>
+
+            <p>
+                Each equilibrium state is
+                stable but is not asymptotically
+                stable.
+            </p>
+
+            <p>
+                If the matrix is defective,
+                the general solution has
+                the form
+                <md>
+                    <mrow>
+                        \vec{x}(t)=
+                        (c_1+c_2t)\vec{v}
+                        +c_2\vec{w}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                If <m>c_2=0</m>, the solution
+                remains constant.
+            </p>
+
+            <p>
+                If <m>c_2\neq0</m>, the state
+                moves along a straight line
+                parallel to the eigenvector
+                direction and eventually moves
+                arbitrarily far from its
+                initial state.
+            </p>
+
+            <p>
+                Consequently, the equilibrium
+                states of such a system are
+                unstable.
+            </p>
+
+            <example>
+
+                <title>Repeated Zero Eigenvalues</title>
+
+                <statement>
+
+                    <p>
+                        Describe the equilibrium
+                        states and qualitative
+                        behavior of
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    0 \amp 1\\
+                                    0 \amp 0
+                                \end{pmatrix}
+                                \vec{x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The component equations
+                        are
+                        <md>
+                            <mrow>
+                                x_1' \amp=x_2
+                            </mrow>
+                            <mrow>
+                                x_2' \amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            <mrow>
+                                x_2(t) \amp=c_2
+                            </mrow>
+                            <mrow>
+                                x_1(t) \amp=c_1+c_2t.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Every state on the
+                        horizontal axis is an
+                        equilibrium state.
+                    </p>
+
+                    <p>
+                        Solutions beginning above
+                        the horizontal axis move
+                        horizontally to the right,
+                        while solutions beginning
+                        below the horizontal axis
+                        move horizontally to the left.
+                    </p>
+
+                    <p>
+                        Although the distance
+                        from the equilibrium line
+                        remains constant, the
+                        distance from any particular
+                        equilibrium state eventually
+                        becomes arbitrarily large
+                        for a nonequilibrium solution.
+                    </p>
+
+                    <p>
+                        Thus, every equilibrium
+                        state is unstable.
+                    </p>
+
+                </solution>
+
+            </example>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- TRACE-DETERMINANT ANALYSIS                     -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd5-trace-determinant">
+
+        <title>Trace-Determinant Analysis</title>
+
+        <introduction>
+
+            <p>
+                We have established that the
+                eigenvalues of a coefficient
+                matrix determine much of the
+                qualitative behavior of the
+                corresponding system.
+            </p>
+
+            <p>
+                However, it is not always
+                necessary to compute the
+                eigenvalues explicitly.
+            </p>
+
+            <p>
+                Recall from SD2 that the
+                characteristic polynomial
+                of a <m>2\times2</m> matrix
+                can be expressed in terms
+                of its trace and determinant.
+            </p>
+
+            <p>
+                Let
+                <md>
+                    <mrow>
+                        T \amp=\operatorname{tr}(A)
+                    </mrow>
+                    <mrow>
+                        D \amp=\det(A).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Then the characteristic polynomial
+                is
+                <md>
+                    <mrow>
+                        p_A(\lambda)=\lambda^2-T\lambda+D.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Consequently, the eigenvalues
+                satisfy
+                <md>
+                    <mrow>
+                        \lambda_1+\lambda_2 \amp=T
+                    </mrow>
+                    <mrow>
+                        \lambda_1\lambda_2 \amp=D.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Furthermore, by the quadratic
+                formula,
+                <md>
+                    <mrow>
+                        \lambda_{1,2}
+                        =
+                        \frac{T\pm\sqrt{T^2-4D}}{2}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                These relationships allow us
+                to classify the eigenvalue
+                structure using only the trace
+                and determinant.
+            </p>
+
+        </introduction>
+
+        <subsubsection xml:id="sec-sd5-determinant-analysis">
+
+            <title>The Role of the Determinant</title>
+
+            <p>
+                Since
+                <md>
+                    <mrow>
+                        D=\lambda_1\lambda_2,
+                    </mrow>
+                </md>
+                the sign of the determinant
+                provides information about
+                the eigenvalues.
+            </p>
+
+            <p>
+                If the eigenvalues are complex
+                conjugates, then
+                <md>
+                    <mrow>
+                        D
+                        \amp=(\alpha+\beta i)
+                        (\alpha-\beta i)
+                    </mrow>
+                    <mrow>
+                        \amp=\alpha^2+\beta^2
+                    </mrow>
+                    <mrow>
+                        \amp&gt;0.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Consequently, a negative
+                determinant cannot occur
+                when the eigenvalues are
+                complex conjugates.
+            </p>
+
+            <p>
+                If <m>D&lt;0</m>, the eigenvalues
+                must be real and have opposite
+                signs.
+            </p>
+
+            <p>
+                If <m>D=0</m>, at least one
+                eigenvalue is zero.
+            </p>
+
+            <p>
+                If <m>D&gt;0</m>, the eigenvalues
+                are either real with the same
+                sign or complex conjugates.
+            </p>
+
+            <table>
+
+                <title>
+                    Information Provided by the Determinant
+                </title>
+
+                <tabular>
+
+                    <row header="yes" bottom="minor">
+                        <cell>Determinant</cell>
+                        <cell>Eigenvalue structure</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>D&lt;0</m></cell>
+                        <cell>Real, opposite signs</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>D=0</m></cell>
+                        <cell>At least one zero eigenvalue</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>D&gt;0</m></cell>
+                        <cell>
+                            Real, same sign,
+                            or complex conjugates
+                        </cell>
+                    </row>
+
+                </tabular>
+
+            </table>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd5-trace-analysis">
+
+            <title>The Role of the Trace</title>
+
+            <p>
+                Suppose <m>D&gt;0</m>.
+            </p>
+
+            <p>
+                If the eigenvalues are real,
+                they have the same sign.
+                Since
+                <md>
+                    <mrow>
+                        T=\lambda_1+\lambda_2,
+                    </mrow>
+                </md>
+                the trace determines whether
+                both eigenvalues are positive
+                or both are negative.
+            </p>
+
+            <p>
+                If the eigenvalues are complex
+                conjugates, then
+                <md>
+                    <mrow>
+                        T
+                        \amp=(\alpha+\beta i)
+                        +(\alpha-\beta i)
+                    </mrow>
+                    <mrow>
+                        \amp=2\alpha.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Consequently, the trace determines
+                the sign of their real part.
+            </p>
+
+            <p>
+                In either case, provided that
+                <m>D&gt;0</m>, the sign of the
+                trace determines the stability
+                of the origin.
+            </p>
+
+            <table>
+
+                <title>
+                    Stability When the Determinant Is Positive
+                </title>
+
+                <tabular>
+
+                    <row header="yes" bottom="minor">
+                        <cell>Trace</cell>
+                        <cell>Stability</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>T&lt;0</m></cell>
+                        <cell>Asymptotically stable</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>T=0</m></cell>
+                        <cell>Stable, not asymptotically stable</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>T&gt;0</m></cell>
+                        <cell>Unstable</cell>
+                    </row>
+
+                </tabular>
+
+            </table>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd5-discriminant">
+
+            <title>The Role of the Discriminant</title>
+
+            <p>
+                The trace and determinant
+                together determine whether
+                the eigenvalues are real
+                or complex.
+            </p>
+
+            <definition xml:id="def-system-discriminant">
+
+                <title>Discriminant</title>
+
+                <statement>
+
+                    <p>
+                        For a real <m>2\times2</m>
+                        matrix with trace <m>T</m>
+                        and determinant <m>D</m>,
+                        the <term>discriminant</term>
+                        of its characteristic
+                        polynomial is
+                        <md>
+                            <mrow>
+                                \Delta=T^2-4D.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                By the quadratic formula,
+                <ul>
+                    <li>
+                        <p>
+                            If <m>\Delta&gt;0</m>,
+                            the eigenvalues are
+                            distinct and real.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            If <m>\Delta=0</m>,
+                            the eigenvalue is
+                            repeated and real.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            If <m>\Delta&lt;0</m>,
+                            the eigenvalues are
+                            complex conjugates.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+
+            <p>
+                Consequently, the determinant,
+                trace, and discriminant together
+                determine the eigenvalue structure
+                without requiring us to compute
+                the eigenvalues explicitly.
+            </p>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd5-trace-determinant-plane">
+
+            <title>The Trace-Determinant Plane</title>
+
+            <p>
+                Every real <m>2\times2</m>
+                matrix determines a point
+                <md>
+                    <mrow>
+                        (T,D)
+                    </mrow>
+                </md>
+                in a coordinate plane whose
+                horizontal axis represents the
+                trace and whose vertical axis
+                represents the determinant.
+            </p>
+
+            <p>
+                The equation
+                <md>
+                    <mrow>
+                        \Delta=0
+                    </mrow>
+                </md>
+                is equivalent to
+                <md>
+                    <mrow>
+                        D=\frac{T^2}{4}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Thus, the parabola
+                <m>D=T^2/4</m> separates the
+                regions associated with real
+                and complex eigenvalues.
+            </p>
+
+            <p>
+                Points below the parabola
+                correspond to distinct real
+                eigenvalues, points on the
+                parabola correspond to repeated
+                real eigenvalues, and points
+                above the parabola correspond
+                to complex eigenvalues.
+            </p>
+
+            <figure xml:id="fig-sd5-trace-determinant-reference">
+
+                <caption>
+                    The trace-determinant plane
+                    classifies planar homogeneous
+                    linear systems according to
+                    their eigenvalue structure.
+                    The horizontal axis corresponds
+                    to systems with at least one
+                    zero eigenvalue.
+                </caption>
+
+                <image width="95%">
+
+                    <xi:include
+                        href="img/sd5-trace-determinant.xml"/>
+
+                </image>
+
+            </figure>
+
+            <p>
+                Notice that the trace-determinant
+                plane is not a phase plane.
+            </p>
+
+            <p>
+                A point in the phase plane
+                represents a state of a
+                particular system.
+                A point in the trace-determinant
+                plane represents the trace
+                and determinant of a coefficient
+                matrix.
+            </p>
+
+            <figure xml:id="fig-sd5-trace-determinant-interactive">
+
+                <caption>
+                    Changing the trace and
+                    determinant changes the
+                    eigenvalue structure and
+                    the qualitative classification
+                    of the corresponding system.
+                </caption>
+
+                <interactive label="sd5-trace-determinant"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="3:4">
+
+                    <slate surface="doenetml">
+
+                        <xi:include
+                            href="img/sd5-trace-determinant.doenetml"
+                            parse="text"/>
+
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd5-trace-determinant-examples">
+
+            <title>Classification Without Computing Eigenvalues</title>
+
+            <example>
+
+                <title>Classifying a Node</title>
+
+                <statement>
+
+                    <p>
+                        Classify the origin for
+                        the system
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    -4 \amp 1\\
+                                    2 \amp -3
+                                \end{pmatrix}
+                                \vec{x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The trace and determinant
+                        are
+                        <md>
+                            <mrow>
+                                T \amp=-4-3=-7
+                            </mrow>
+                            <mrow>
+                                D \amp=12-2=10.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        The discriminant is
+                        <md>
+                            <mrow>
+                                \Delta
+                                \amp=(-7)^2-4(10)
+                            </mrow>
+                            <mrow>
+                                \amp=9.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Since <m>\Delta&gt;0</m>,
+                        the eigenvalues are distinct
+                        and real.
+                    </p>
+
+                    <p>
+                        Since <m>D&gt;0</m>,
+                        they have the same sign.
+                    </p>
+
+                    <p>
+                        Since <m>T&lt;0</m>,
+                        both eigenvalues are negative.
+                    </p>
+
+                    <p>
+                        Therefore, the origin
+                        is a stable node.
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <example>
+
+                <title>Classifying a Saddle Point</title>
+
+                <statement>
+
+                    <p>
+                        Classify the origin for
+                        the system
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    3 \amp 2\\
+                                    2 \amp 1
+                                \end{pmatrix}
+                                \vec{x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The determinant is
+                        <md>
+                            <mrow>
+                                D
+                                \amp=3-4
+                            </mrow>
+                            <mrow>
+                                \amp=-1.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Since the determinant
+                        is negative, the eigenvalues
+                        must be real and have
+                        opposite signs.
+                    </p>
+
+                    <p>
+                        Therefore, the origin
+                        is a saddle point.
+                    </p>
+
+                    <p>
+                        Notice that neither the
+                        trace nor the discriminant
+                        was necessary to make
+                        this classification.
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <example>
+
+                <title>Classifying a Spiral</title>
+
+                <statement>
+
+                    <p>
+                        Classify the origin for
+                        the system
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    1 \amp -4\\
+                                    2 \amp -3
+                                \end{pmatrix}
+                                \vec{x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        We obtain
+                        <md>
+                            <mrow>
+                                T \amp=1-3=-2
+                            </mrow>
+                            <mrow>
+                                D \amp=-3+8=5
+                            </mrow>
+                            <mrow>
+                                \Delta \amp=(-2)^2-4(5)
+                            </mrow>
+                            <mrow>
+                                \amp=-16.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Since the discriminant
+                        is negative, the eigenvalues
+                        are complex conjugates.
+                    </p>
+
+                    <p>
+                        Since the trace is negative,
+                        their real part is negative.
+                    </p>
+
+                    <p>
+                        Therefore, the origin
+                        is a stable spiral.
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <example>
+
+                <title>Classifying a Center</title>
+
+                <statement>
+
+                    <p>
+                        Classify the origin for
+                        the system
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    1 \amp -2\\
+                                    3 \amp -1
+                                \end{pmatrix}
+                                \vec{x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        We obtain
+                        <md>
+                            <mrow>
+                                T \amp=1-1=0
+                            </mrow>
+                            <mrow>
+                                D \amp=-1+6=5
+                            </mrow>
+                            <mrow>
+                                \Delta \amp=-20.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        The eigenvalues are
+                        complex conjugates with
+                        zero real part.
+                    </p>
+
+                    <p>
+                        Therefore, the origin
+                        is a center.
+                    </p>
+
+                </solution>
+
+            </example>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd5-trace-determinant-limitations">
+
+            <title>Limitations of Trace-Determinant Analysis</title>
+
+            <p>
+                The trace and determinant
+                determine the characteristic
+                polynomial and therefore
+                the eigenvalues.
+            </p>
+
+            <p>
+                However, they do not generally
+                determine the eigenvectors.
+            </p>
+
+            <example>
+
+                <title>Identical Trace and Determinant</title>
+
+                <statement>
+
+                    <p>
+                        Compare the systems
+                        associated with the
+                        matrices
+                        <md>
+                            <mrow>
+                                A=
+                                \begin{pmatrix}
+                                    -2 \amp 0\\
+                                    0 \amp -2
+                                \end{pmatrix},
+                                \qquad
+                                B=
+                                \begin{pmatrix}
+                                    -2 \amp 1\\
+                                    0 \amp -2
+                                \end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Both matrices satisfy
+                        <md>
+                            <mrow>
+                                T \amp=-4
+                            </mrow>
+                            <mrow>
+                                D \amp=4
+                            </mrow>
+                            <mrow>
+                                \Delta \amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Consequently, both systems
+                        correspond to the same
+                        point in the trace-determinant
+                        plane.
+                    </p>
+
+                    <p>
+                        Both have repeated
+                        eigenvalue <m>-2</m>,
+                        and both have asymptotically
+                        stable equilibrium states
+                        at the origin.
+                    </p>
+
+                    <p>
+                        However, matrix <m>A</m>
+                        has two independent
+                        eigenvectors, while
+                        matrix <m>B</m> is
+                        defective.
+                    </p>
+
+                    <p>
+                        Therefore, the first
+                        system has a stable
+                        proper node, while
+                        the second has a stable
+                        improper node.
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                Trace-determinant analysis
+                does not determine
+                <ul>
+                    <li>
+                        <p>
+                            the orientations of
+                            invariant lines;
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            whether a matrix with
+                            repeated eigenvalues
+                            is defective;
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            the direction of
+                            rotation of spiral
+                            trajectories;
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            the precise shapes
+                            of individual
+                            trajectories.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+
+            <p>
+                These properties require
+                additional information about
+                the coefficient matrix.
+            </p>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- CONSTRUCTING PHASE PORTRAITS                   -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd5-constructing-phase-portraits">
+
+        <title>Constructing a Qualitative Phase Portrait</title>
+
+        <p>
+            The preceding results provide a
+            framework for constructing a
+            qualitative phase portrait without
+            explicitly solving an initial-value
+            problem for every possible initial
+            state.
+        </p>
+
+        <p>
+            For a homogeneous linear system
+            <m>\vec{x}'=A\vec{x}</m>, we can
+            proceed as follows:
+            <ol>
+                <li>
+                    <p>
+                        Determine the equilibrium
+                        states by considering
+                        <m>A\vec{x}=\vec{0}</m>.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Determine the eigenvalue
+                        structure using either
+                        the characteristic polynomial
+                        or trace-determinant analysis.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Classify the equilibrium
+                        and determine its stability.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        If the eigenvalues are
+                        real, determine the
+                        eigenvector directions
+                        and draw the corresponding
+                        invariant lines.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Use the signs of the
+                        eigenvalues to indicate
+                        the direction of motion
+                        along the invariant lines.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Evaluate the vector field
+                        at representative states
+                        to determine additional
+                        directions of motion.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Sketch representative
+                        trajectories consistent
+                        with the classification
+                        and the vector field.
+                    </p>
+                </li>
+            </ol>
+        </p>
+
+        <example>
+
+            <title>Constructing a Saddle Phase Portrait</title>
+
+            <statement>
+
+                <p>
+                    Construct a qualitative
+                    phase portrait for
+                    <md>
+                        <mrow>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                0 \amp 2\\
+                                2 \amp 0
+                            \end{pmatrix}
+                            \vec{x}.
+                        </mrow>
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The determinant is
+                    <md>
+                        <mrow>
+                            D=-4.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Therefore, the origin is
+                    the only equilibrium state
+                    and is a saddle point.
+                </p>
+
+                <p>
+                    The eigenvalues and corresponding
+                    eigenvectors are
+                    <md>
+                        <mrow>
+                            \lambda_1 \amp=2,
+                            \qquad
+                            \vec{v}_1=
+                            \begin{pmatrix}1\\1\end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \lambda_2 \amp=-2,
+                            \qquad
+                            \vec{v}_2=
+                            \begin{pmatrix}1\\-1\end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    The line <m>x_2=x_1</m>
+                    is the unstable eigendirection,
+                    while the line
+                    <m>x_2=-x_1</m> is the
+                    stable eigendirection.
+                </p>
+
+                <p>
+                    At representative states,
+                    the vector field satisfies
+                    <md>
+                        <mrow>
+                            A\begin{pmatrix}1\\0\end{pmatrix}
+                            \amp=\begin{pmatrix}0\\2\end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            A\begin{pmatrix}0\\1\end{pmatrix}
+                            \amp=\begin{pmatrix}2\\0\end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            A\begin{pmatrix}-1\\0\end{pmatrix}
+                            \amp=\begin{pmatrix}0\\-2\end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            A\begin{pmatrix}0\\-1\end{pmatrix}
+                            \amp=\begin{pmatrix}-2\\0\end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    These directions allow us
+                    to sketch trajectories
+                    between the invariant lines.
+                </p>
+
+                <p>
+                    The trajectories cannot
+                    cross either invariant line.
+                    Every trajectory outside
+                    the stable eigendirection
+                    eventually moves away
+                    from the origin.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <p>
+            Notice that we were able to
+            characterize the qualitative
+            behavior of the system without
+            explicitly determining the
+            coefficients of a general solution.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- SECOND-ORDER CONNECTION                        -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd5-second-order-connection">
+
+        <title>Connecting Phase Portraits to Second-Order Equations</title>
+
+        <p>
+            In Module SO, we investigated
+            second-order linear differential
+            equations of the form
+            <md>
+                <mrow>
+                    ay''+by'+cy=0,
+                    \qquad a\neq0.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            Introducing the state variables
+            <md>
+                <mrow>
+                    x_1 \amp=y
+                </mrow>
+                <mrow>
+                    x_2 \amp=y'
+                </mrow>
+            </md>
+            gives the system
+            <md>
+                <mrow>
+                    \vec{x}'=
+                    \begin{pmatrix}
+                        0 \amp 1\\
+                        -c/a \amp -b/a
+                    \end{pmatrix}
+                    \vec{x}.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            The trace and determinant of
+            the coefficient matrix are
+            <md>
+                <mrow>
+                    T \amp=-\frac{b}{a}
+                </mrow>
+                <mrow>
+                    D \amp=\frac{c}{a}.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            The discriminant of its characteristic
+            polynomial is
+            <md>
+                <mrow>
+                    \Delta
+                    \amp=T^2-4D
+                </mrow>
+                <mrow>
+                    \amp=\frac{b^2-4ac}{a^2}.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            Thus, the discriminant used in
+            our phase plane classification
+            is directly related to the
+            discriminant of the characteristic
+            equation developed in SO1.
+        </p>
+
+        <example>
+
+            <title>Phase Portraits of Mechanical Systems</title>
+
+            <statement>
+
+                <p>
+                    Consider the unforced
+                    mass-spring-damper system
+                    <md>
+                        <mrow>
+                            my''+cy'+ky=0,
+                        </mrow>
+                    </md>
+                    where <m>m&gt;0</m>,
+                    <m>k&gt;0</m>, and
+                    <m>c\geq0</m>.
+                </p>
+
+                <p>
+                    Relate the damping
+                    classifications developed
+                    in SO6 to the corresponding
+                    phase portraits.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The corresponding coefficient
+                    matrix is
+                    <md>
+                        <mrow>
+                            A=
+                            \begin{pmatrix}
+                                0 \amp 1\\
+                                -k/m \amp -c/m
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Therefore,
+                    <md>
+                        <mrow>
+                            T \amp=-\frac{c}{m}
+                        </mrow>
+                        <mrow>
+                            D \amp=\frac{k}{m}
+                        </mrow>
+                        <mrow>
+                            \Delta
+                            \amp=\frac{c^2-4mk}{m^2}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Since the mass and spring
+                    constant are positive,
+                    the determinant is positive.
+                </p>
+
+                <p>
+                    The trace is nonpositive
+                    because the damping
+                    coefficient is nonnegative.
+                </p>
+
+                <p>
+                    We obtain the following
+                    correspondence.
+                </p>
+
+                <table>
+
+                    <title>
+                        Damping and Phase Portraits
+                    </title>
+
+                    <tabular>
+
+                        <row header="yes" bottom="minor">
+                            <cell>Physical behavior</cell>
+                            <cell>Condition</cell>
+                            <cell>Phase portrait</cell>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell>Undamped</cell>
+                            <cell><m>c=0</m></cell>
+                            <cell>Center</cell>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell>Underdamped</cell>
+                            <cell>
+                                <m>0&lt;c&lt;2\sqrt{mk}</m>
+                            </cell>
+                            <cell>Stable spiral</cell>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell>Critically damped</cell>
+                            <cell><m>c=2\sqrt{mk}</m></cell>
+                            <cell>Stable improper node</cell>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell>Overdamped</cell>
+                            <cell><m>c&gt;2\sqrt{mk}</m></cell>
+                            <cell>Stable node</cell>
+                        </row>
+
+                    </tabular>
+
+                </table>
+
+                <p>
+                    The critically damped system
+                    has a defective coefficient
+                    matrix because it has a
+                    repeated eigenvalue but
+                    cannot be a scalar multiple
+                    of the identity matrix.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <p>
+            The phase portrait therefore provides
+            a geometric representation of the
+            physical behaviors investigated
+            in SO6.
+        </p>
+
+        <p>
+            The origin represents a mass at
+            its equilibrium position with
+            zero velocity.
+        </p>
+
+        <p>
+            A center corresponds to sustained
+            oscillation, a stable spiral
+            corresponds to decaying oscillation,
+            and a stable node corresponds
+            to nonoscillatory return toward
+            equilibrium.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- SYNTHESIS                                      -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd5-synthesis">
+
+        <title>Synthesis</title>
+
+        <p>
+            The qualitative behavior of a
+            homogeneous linear system is
+            closely related to the eigenstructure
+            of its coefficient matrix.
+        </p>
+
+        <table xml:id="tab-sd5-classification">
+
+            <title>
+                Classification of Isolated Equilibrium States
+            </title>
+
+            <tabular>
+
+                <row header="yes" bottom="minor">
+                    <cell>Eigenvalue structure</cell>
+                    <cell>Classification</cell>
+                    <cell>Stability</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>
+                        Distinct negative real
+                    </cell>
+                    <cell>Stable node</cell>
+                    <cell>Asymptotically stable</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>
+                        Distinct positive real
+                    </cell>
+                    <cell>Unstable node</cell>
+                    <cell>Unstable</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>
+                        Real, opposite signs
+                    </cell>
+                    <cell>Saddle point</cell>
+                    <cell>Unstable</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>
+                        Repeated negative,
+                        nondefective
+                    </cell>
+                    <cell>Stable proper node</cell>
+                    <cell>Asymptotically stable</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>
+                        Repeated positive,
+                        nondefective
+                    </cell>
+                    <cell>Unstable proper node</cell>
+                    <cell>Unstable</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>
+                        Repeated negative,
+                        defective
+                    </cell>
+                    <cell>Stable improper node</cell>
+                    <cell>Asymptotically stable</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>
+                        Repeated positive,
+                        defective
+                    </cell>
+                    <cell>Unstable improper node</cell>
+                    <cell>Unstable</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>
+                        Complex, negative real part
+                    </cell>
+                    <cell>Stable spiral</cell>
+                    <cell>Asymptotically stable</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>
+                        Purely imaginary, nonzero
+                    </cell>
+                    <cell>Center</cell>
+                    <cell>Stable, not asymptotically stable</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>
+                        Complex, positive real part
+                    </cell>
+                    <cell>Unstable spiral</cell>
+                    <cell>Unstable</cell>
+                </row>
+
+            </tabular>
+
+        </table>
+
+        <p>
+            If at least one eigenvalue is
+            zero, the origin is not an
+            isolated equilibrium state,
+            and the system must be
+            investigated separately.
+        </p>
+
+        <theorem xml:id="thm-sd5-asymptotic-stability">
+
+            <title>Asymptotic Stability of Planar Linear Systems</title>
+
+            <statement>
+
+                <p>
+                    Consider a real homogeneous
+                    linear system
+                    <md>
+                        <mrow>
+                            \vec{x}'=A\vec{x},
+                        </mrow>
+                    </md>
+                    where <m>A</m> is a
+                    <m>2\times2</m> matrix.
+                </p>
+
+                <p>
+                    The following conditions
+                    are equivalent:
+                    <ol>
+                        <li>
+                            <p>
+                                The origin is
+                                asymptotically stable.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Every eigenvalue
+                                of <m>A</m> has
+                                negative real part.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                The trace and
+                                determinant satisfy
+                                <md>
+                                    <mrow>
+                                        \operatorname{tr}(A)&lt;0,
+                                        \qquad
+                                        \det(A)&gt;0.
+                                    </mrow>
+                                </md>
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+
+            </statement>
+
+            <proof>
+
+                <p>
+                    The equivalence of the
+                    first two conditions follows
+                    from our classification of
+                    systems with distinct real,
+                    repeated real, complex,
+                    and zero eigenvalues.
+                </p>
+
+                <p>
+                    To establish the equivalence
+                    of the second and third
+                    conditions, suppose first
+                    that every eigenvalue has
+                    negative real part.
+                </p>
+
+                <p>
+                    If the eigenvalues are real,
+                    both are negative, so their
+                    sum is negative and their
+                    product is positive.
+                </p>
+
+                <p>
+                    If the eigenvalues are
+                    complex conjugates
+                    <m>\alpha\pm\beta i</m>,
+                    then <m>\alpha&lt;0</m>
+                    and
+                    <md>
+                        <mrow>
+                            T \amp=2\alpha&lt;0
+                        </mrow>
+                        <mrow>
+                            D \amp=\alpha^2+\beta^2&gt;0.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Conversely, suppose
+                    <m>T&lt;0</m> and
+                    <m>D&gt;0</m>.
+                </p>
+
+                <p>
+                    If the eigenvalues are real,
+                    their positive product
+                    implies that they have
+                    the same sign.
+                    Their negative sum implies
+                    that both are negative.
+                </p>
+
+                <p>
+                    If the eigenvalues are
+                    complex conjugates, their
+                    real part is
+                    <md>
+                        <mrow>
+                            \alpha=\frac{T}{2}&lt;0.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Therefore, every eigenvalue
+                    has negative real part.
+                </p>
+
+            </proof>
+
+        </theorem>
+
+        <p>
+            This theorem illustrates the
+            connection between the algebraic
+            properties of a matrix and the
+            qualitative behavior of an entire
+            family of solutions.
+        </p>
+
+        <p>
+            Throughout Module SD, we have
+            developed several complementary
+            representations of systems of
+            differential equations.
+            <ul>
+                <li>
+                    <p>
+                        Matrix algebra provides
+                        a way to represent
+                        relationships among
+                        multiple quantities.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Eigenvalues and eigenvectors
+                        identify directions along
+                        which those relationships
+                        become particularly simple.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Independent solutions
+                        allow us to represent
+                        every possible initial
+                        state.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Phase portraits allow
+                        us to interpret the
+                        qualitative behavior
+                        of entire families
+                        of solutions.
+                    </p>
+                </li>
+            </ul>
+        </p>
+
+        <p>
+            Together, these representations
+            allow us to move between the
+            algebraic structure of a system,
+            its analytical solutions, and
+            the geometric behavior of its
+            states.
+        </p>
+
+        <p>
+            More broadly, throughout this
+            course we have investigated
+            differential equations as
+            mathematical descriptions of
+            change.
+        </p>
+
+        <p>
+            Whether we are studying a single
+            quantity, a second-order physical
+            model, or a system of interacting
+            quantities, our objective is
+            not merely to determine a
+            function satisfying an equation.
+        </p>
+
+        <p>
+            Our objective is to understand
+            how the mathematical relationships
+            among quantities and their rates
+            of change determine the behavior
+            of the quantities themselves.
+        </p>
+
+    </subsection>
+
 </section>

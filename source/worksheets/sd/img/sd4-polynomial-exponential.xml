@@ -1,0 +1,41 @@
+<prefigure xmlns="https://prefigure.org"
+           label="sd4-wksht-polynomial-exponential">
+
+    <diagram dimensions="(500,280)" margins="15">
+
+        <definition>f(t)=exp(-t)</definition>
+
+        <definition>g(t)=t*exp(-t)</definition>
+
+        <coordinates bbox="(-0.5,-0.1,6.5,1.2)">
+
+            <grid at="grid"/>
+
+            <axes at="axes"
+                  xlabel="t"
+                  ylabel="y"/>
+
+            <graph function="f"
+                   domain="(0,6)"
+                   stroke="black"
+                   thickness="2"/>
+
+            <graph function="g"
+                   domain="(0,6)"
+                   stroke="black"
+                   thickness="2"
+                   dash="5 5"/>
+
+            <label p="(0.6,0.75)">
+                <m>f(t)</m>
+            </label>
+
+            <label p="(1.6,0.45)">
+                <m>g(t)</m>
+            </label>
+
+        </coordinates>
+
+    </diagram>
+
+</prefigure>

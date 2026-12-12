@@ -1,0 +1,74 @@
+<p>
+    Investigate the transformation
+    (x,y) to (2x+y,x+2y).
+</p>
+
+<slider name="x"
+        from="-3"
+        to="3"
+        step="0.5"
+        initialValue="1"
+        showValue="true">
+    <label>Horizontal component</label>
+</slider>
+
+<slider name="y"
+        from="-3"
+        to="3"
+        step="0.5"
+        initialValue="2"
+        showValue="true">
+    <label>Vertical component</label>
+</slider>
+
+<math name="outputX" simplify>
+    2*$x+$y
+</math>
+
+<math name="outputY" simplify>
+    $x+2*$y
+</math>
+
+<graph xmin="-10" xmax="10"
+       ymin="-10" ymax="10">
+
+    <xLabel>x</xLabel>
+    <yLabel>y</yLabel>
+
+    <vector name="outputVector"
+            tail="(0,0)"
+            head="($outputX,$outputY)"
+            styleNumber="3"
+            fixed="true"/>
+
+    <vector name="inputVector"
+            tail="(0,0)"
+            head="($x,$y)"
+            styleNumber="2"
+            fixed="true"/>
+
+    <legend position="upperleft">
+        <label forObject="$inputVector">Input vector</label>
+        <label forObject="$outputVector">Transformed vector</label>
+    </legend>
+
+</graph>
+
+<p>
+    Input vector: ($x, $y).
+</p>
+
+<p>
+    Transformed vector: ($outputX, $outputY).
+</p>
+
+<p>
+    Does the transformation always change the direction
+    of the input vector?
+</p>
+
+<p>
+    Find two nonzero input vectors that are transformed
+    into scalar multiples of themselves but do not lie
+    on the same line.
+</p>

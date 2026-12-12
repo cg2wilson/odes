@@ -1,0 +1,59 @@
+<prefigure xmlns="https://prefigure.org" label="so5-convolution-process">
+    <diagram dimensions="(640,600)" margins="10">
+        <coordinates bbox="(0,0,16,16)">
+
+            <polygon points="((3,13),(13,13),(13,15.5),(3,15.5))"
+                     closed="yes" fill="white"
+                     stroke="black" thickness="2"/>
+
+            <label anchor="(8,14.8)">Begin with two functions</label>
+            <label anchor="(8,13.8)">
+                <m>f(\tau),\quad g(\tau)</m>
+            </label>
+
+            <line endpoints="((8,13),(8,12))"
+                  stroke="black" thickness="2" arrows="1"/>
+
+            <polygon points="((3,9.5),(13,9.5),(13,12),(3,12))"
+                     closed="yes" fill="white"
+                     stroke="black" thickness="2"/>
+
+            <label anchor="(8,11.3)">Reflect and translate</label>
+            <label anchor="(8,10.3)">
+                <m>f(\tau)\longrightarrow f(t-\tau)</m>
+            </label>
+
+            <line endpoints="((8,9.5),(8,8.5))"
+                  stroke="black" thickness="2" arrows="1"/>
+
+            <polygon points="((3,6),(13,6),(13,8.5),(3,8.5))"
+                     closed="yes" fill="white"
+                     stroke="black" thickness="2"/>
+
+            <label anchor="(8,7.8)">Multiply the functions</label>
+            <label anchor="(8,6.8)">
+                <m>f(t-\tau)g(\tau)</m>
+            </label>
+
+            <line endpoints="((8,6),(8,5))"
+                  stroke="black" thickness="2" arrows="1"/>
+
+            <polygon points="((3,2.5),(13,2.5),(13,5),(3,5))"
+                     closed="yes" fill="white"
+                     stroke="black" thickness="2"/>
+
+            <label anchor="(8,4.3)">Accumulate the product</label>
+            <label anchor="(8,3.3)">
+                <m>\int_0^t f(t-\tau)g(\tau)\,d\tau</m>
+            </label>
+
+            <line endpoints="((8,2.5),(8,1.5))"
+                  stroke="black" thickness="2" arrows="1"/>
+
+            <label anchor="(8,0.9)">
+                <m>(f*g)(t)</m>
+            </label>
+
+        </coordinates>
+    </diagram>
+</prefigure>

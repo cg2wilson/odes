@@ -1,0 +1,46 @@
+<p>
+    The convolution assigns an accumulated product to each
+    observation time <m>t</m>.
+</p>
+
+<slider name="t" from="0" to="6" step="0.25"
+        initialValue="1" showValue="true">
+    <label>Observation time t</label>
+</slider>
+
+<math name="convolutionValue" simplify>
+    max(0,min($t,2,5-$t))
+</math>
+
+<graph xmin="-1" xmax="7" ymin="-0.5" ymax="3">
+
+    <xLabel>t</xLabel>
+    <yLabel>(f*g)(t)</yLabel>
+
+    <function name="convolution" styleNumber="1">
+        max(0,min(x,2,5-x))
+    </function>
+
+    <point styleNumber="2" fixed="true">
+        ($t,$convolutionValue)
+    </point>
+
+    <lineSegment endpoints="($t,0) ($t,$convolutionValue)"
+                 styleNumber="2" fixed="true"/>
+
+</graph>
+
+<p>
+    At the selected observation time, the accumulated product is
+    <math simplify>$convolutionValue</math>.
+</p>
+
+<p>
+    Explain why the convolution increases initially, remains
+    constant for an interval, and then decreases.
+</p>
+
+<p>
+    How are the locations of the corners related to the widths
+    of the original rectangular pulses?
+</p>

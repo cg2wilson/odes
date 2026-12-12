@@ -1,0 +1,1941 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<worksheet xml:id="worksheet-SD3"
+           xmlns:xi="http://www.w3.org/2001/XInclude">
+
+    <title>SD3: Complex &amp; Real Eigenvalues</title>
+
+    <objectives>
+        <ul>
+            <li>
+                <p>
+                    I can solve a system of differential
+                    equations with complex or distinct
+                    real eigenvalues.
+                </p>
+            </li>
+        </ul>
+    </objectives>
+
+    <introduction>
+
+        <p>
+            In SD1 and SD2, we investigated how matrices
+            act on vectors and how eigenvectors provide
+            directions along which that action becomes
+            particularly simple.
+        </p>
+
+        <p>
+            We now investigate how those ideas allow us
+            to construct solutions to systems of
+            differential equations.
+        </p>
+
+        <p>
+            <em>
+                How can the eigenstructure of a matrix
+                help us determine how a system evolves
+                over time?
+            </em>
+        </p>
+
+    </introduction>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 1                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD3-investigation-1">
+
+            <title>From an Eigenpair to a Solution</title>
+
+            <introduction>
+
+                <p>
+                    Suppose <m>\vec{v}</m> is an
+                    eigenvector of a matrix <m>A</m>
+                    with corresponding eigenvalue
+                    <m>\lambda</m>.
+                </p>
+
+                <p>
+                    We want to construct a solution
+                    to <m>\vec{x}'=A\vec{x}</m> that
+                    remains along the direction
+                    determined by <m>\vec{v}</m>.
+                </p>
+
+                <p>
+                    Consider a function of the form
+                    <md>
+                        \vec{x}(t)=f(t)\vec{v}.
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.65in">
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Compute <m>\vec{x}'(t)</m> and
+                        <m>A\vec{x}(t)</m>. Use the
+                        relationship
+                        <m>A\vec{v}=\lambda\vec{v}</m>
+                        to simplify your expressions.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Connect</title>
+
+                <statement>
+
+                    <p>
+                        What scalar differential equation
+                        must <m>f</m> satisfy?
+                        Solve that differential equation.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Interpret</title>
+
+                <statement>
+
+                    <p>
+                        Suppose
+                        <m>\vec{v}=(1,1)</m> and
+                        <m>\vec{x}(0)=\vec{v}</m>.
+                        Complete the table.
+                    </p>
+
+                    <table>
+
+                        <tabular>
+
+                            <row header="yes" bottom="minor">
+                                <cell>Time</cell>
+                                <cell><m>\lambda=1</m></cell>
+                                <cell><m>\lambda=-1</m></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>0</m></cell>
+                                <cell><m>(1,1)</m></cell>
+                                <cell><m>(1,1)</m></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>\ln 2</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>\ln 4</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                        </tabular>
+
+                    </table>
+
+                    <p>
+                        Plot the states from both columns.
+                        Use arrows to indicate the direction
+                        in which each state evolves.
+                    </p>
+
+                    <figure>
+
+                        <image width="48%">
+
+                            <xi:include
+                                href="img/sd3-eigenvector-evolution.xml"/>
+
+                        </image>
+
+                    </figure>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Describe the different roles
+                        played by an eigenvalue and
+                        its corresponding eigenvector
+                        in the evolution of a state.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 2                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD3-investigation-2">
+
+            <title>Combining Independent Solutions</title>
+
+            <introduction>
+
+                <p>
+                    Consider the system
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            1 \amp 2\\
+                            2 \amp 1
+                        \end{pmatrix}
+                        \vec{x}.
+                    </md>
+                </p>
+
+                <p>
+                    The coefficient matrix has eigenpairs
+                    <md>
+                        \lambda_1=3,\qquad
+                        \vec{v}_1=
+                        \begin{pmatrix}1\\1\end{pmatrix},
+                    </md>
+                    and
+                    <md>
+                        \lambda_2=-1,\qquad
+                        \vec{v}_2=
+                        \begin{pmatrix}1\\-1\end{pmatrix}.
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.6in">
+
+                <title>Construct</title>
+
+                <statement>
+
+                    <p>
+                        Use the results of the previous
+                        investigation to construct two
+                        solutions, <m>\vec{u}(t)</m>
+                        and <m>\vec{w}(t)</m>, to
+                        this system.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.9in">
+
+                <title>Justify</title>
+
+                <statement>
+
+                    <p>
+                        Let
+                        <md>
+                            \vec{z}(t)=
+                            c_1\vec{u}(t)+c_2\vec{w}(t).
+                        </md>
+                        Explain why
+                        <m>\vec{z}'=A\vec{z}</m>
+                        for every choice of the
+                        constants <m>c_1,c_2</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Represent</title>
+
+                <statement>
+
+                    <p>
+                        Let <m>c_1=1</m> and
+                        <m>c_2=2</m>.
+                    </p>
+
+                    <p>
+                        At <m>t=0</m>, draw the vectors
+                        <m>c_1\vec{u}(0)</m> and
+                        <m>c_2\vec{w}(0)</m>.
+                        Construct their vector sum.
+                    </p>
+
+                    <figure>
+
+                        <image width="48%">
+
+                            <xi:include
+                                href="img/sd3-mode-decomposition.xml"/>
+
+                        </image>
+
+                    </figure>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Discuss</title>
+
+                <statement>
+
+                    <p>
+                        As time increases, which
+                        component grows and which
+                        component decays? Does the
+                        complete solution remain along
+                        either eigenvector direction?
+                        Explain.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Why is linear independence
+                        important if we want to
+                        represent every possible
+                        initial state?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 3                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD3-investigation-3">
+
+            <title>Constructing the General Solution</title>
+
+            <introduction>
+
+                <p>
+                    Consider the system
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            0 \amp 2\\
+                            1 \amp 1
+                        \end{pmatrix}
+                        \vec{x}.
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="1in">
+
+                <title>Determine the Eigenvalues</title>
+
+                <statement>
+
+                    <p>
+                        Determine the characteristic
+                        polynomial and eigenvalues
+                        of the coefficient matrix.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.4in">
+
+                <title>Determine the Eigenvectors</title>
+
+                <statement>
+
+                    <p>
+                        Determine an eigenvector
+                        corresponding to each
+                        eigenvalue.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Establish Independence</title>
+
+                <statement>
+
+                    <p>
+                        Use the determinant of the
+                        matrix whose columns are
+                        your eigenvectors to verify
+                        that the eigenvectors are
+                        linearly independent.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Construct</title>
+
+                <statement>
+
+                    <p>
+                        Construct the general solution
+                        to the system.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Interpret</title>
+
+                <statement>
+
+                    <p>
+                        Describe the behavior of
+                        each individual solution
+                        component as
+                        <m>t\to\infty</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Discuss</title>
+
+                <statement>
+
+                    <p>
+                        Suppose an initial state has
+                        no contribution from the
+                        growing mode. What can you
+                        conclude about the long-term
+                        behavior of that solution?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 4                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD3-investigation-4">
+
+            <title>Decomposing an Initial State</title>
+
+            <introduction>
+
+                <p>
+                    Return to the system
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            1 \amp 2\\
+                            2 \amp 1
+                        \end{pmatrix}
+                        \vec{x}.
+                    </md>
+                </p>
+
+                <p>
+                    Its general solution is
+                    <md>
+                        \vec{x}(t)=
+                        c_1e^{3t}
+                        \begin{pmatrix}1\\1\end{pmatrix}
+                        +
+                        c_2e^{-t}
+                        \begin{pmatrix}1\\-1\end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Suppose the initial state is
+                    <m>\vec{x}(0)=(3,1)</m>.
+                </p>
+
+            </introduction>
+
+            <task>
+
+                <title>Predict Geometrically</title>
+
+                <statement>
+
+                    <p>
+                        Decompose the initial state
+                        into a sum of two vectors,
+                        one along each eigenvector
+                        direction.
+                    </p>
+
+                    <figure>
+
+                        <image width="45%">
+
+                            <xi:include
+                                href="img/sd3-initial-state.xml"/>
+
+                        </image>
+
+                    </figure>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Investigate Algebraically</title>
+
+                <statement>
+
+                    <p>
+                        Substitute <m>t=0</m> into
+                        the general solution and
+                        construct an algebraic system
+                        for <m>c_1</m> and <m>c_2</m>.
+                        Solve the system.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Construct</title>
+
+                <statement>
+
+                    <p>
+                        Write the solution satisfying
+                        the given initial condition.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Complete the following table
+                        for other initial states.
+                    </p>
+
+                    <table>
+
+                        <tabular>
+
+                            <row header="yes" bottom="minor">
+                                <cell>Initial state</cell>
+                                <cell><m>c_1</m></cell>
+                                <cell><m>c_2</m></cell>
+                                <cell>Long-term behavior</cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>(2,2)</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>(2,-2)</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>(0,2)</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>(0,0)</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                        </tabular>
+
+                    </table>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        When the initial state changes,
+                        which parts of the general
+                        solution change? Which parts
+                        remain unchanged?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 5                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD3-investigation-5">
+
+            <title>Constructing Real Solutions from Complex Solutions</title>
+
+            <introduction>
+
+                <p>
+                    Suppose a real matrix <m>A</m>
+                    has a complex eigenvalue
+                    <m>\lambda=\alpha+\beta i</m>
+                    with corresponding eigenvector
+                    <md>
+                        \vec{v}=\vec{p}+i\vec{q},
+                    </md>
+                    where <m>\vec{p}</m> and
+                    <m>\vec{q}</m> are real vectors.
+                </p>
+
+                <p>
+                    As before, we can construct
+                    the solution
+                    <md>
+                        \vec{z}(t)=e^{\lambda t}\vec{v}.
+                    </md>
+                    However, this solution is
+                    complex-valued.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.8in">
+
+                <title>Recall</title>
+
+                <statement>
+
+                    <p>
+                        Use Euler's formula to express
+                        <m>e^{(\alpha+\beta i)t}</m>
+                        in terms of real exponential
+                        and trigonometric functions.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.2in">
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Expand the expression
+                        <md>
+                            e^{(\alpha+\beta i)t}
+                            (\vec{p}+i\vec{q}).
+                        </md>
+                        Collect its real and
+                        imaginary parts.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.1in">
+
+                <title>Justify</title>
+
+                <statement>
+
+                    <p>
+                        Suppose
+                        <m>\vec{z}=\vec{u}+i\vec{w}</m>
+                        satisfies
+                        <m>\vec{z}'=A\vec{z}</m>.
+                    </p>
+
+                    <p>
+                        Substitute this representation
+                        into the differential equation
+                        and equate real and imaginary
+                        parts.
+                    </p>
+
+                    <p>
+                        What differential equations
+                        do <m>\vec{u}</m> and
+                        <m>\vec{w}</m> satisfy?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Establish Independence</title>
+
+                <statement>
+
+                    <p>
+                        Evaluate your real and imaginary
+                        solution components at
+                        <m>t=0</m>.
+                    </p>
+
+                    <p>
+                        Explain why the independence
+                        of <m>\vec{p}</m> and
+                        <m>\vec{q}</m> guarantees
+                        that the two solutions are
+                        linearly independent.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Write the general real-valued
+                        solution in terms of the
+                        real and imaginary parts
+                        of the complex solution.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 6                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD3-investigation-6">
+
+            <title>Solving a System with Complex Eigenvalues</title>
+
+            <introduction>
+
+                <p>
+                    Consider the initial-value problem
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            -1 \amp -2\\
+                            2 \amp -1
+                        \end{pmatrix}
+                        \vec{x},
+                        \qquad
+                        \vec{x}(0)=
+                        \begin{pmatrix}1\\2\end{pmatrix}.
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.9in">
+
+                <title>Determine the Eigenvalues</title>
+
+                <statement>
+
+                    <p>
+                        Determine the characteristic
+                        polynomial and eigenvalues
+                        of the coefficient matrix.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Determine an Eigenvector</title>
+
+                <statement>
+
+                    <p>
+                        Select the eigenvalue with
+                        positive imaginary part and
+                        determine a corresponding
+                        complex eigenvector.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.1in">
+
+                <title>Construct Real Solutions</title>
+
+                <statement>
+
+                    <p>
+                        Construct the corresponding
+                        complex-valued solution.
+                        Use Euler's formula to
+                        separate its real and
+                        imaginary parts.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Construct the General Solution</title>
+
+                <statement>
+
+                    <p>
+                        Write the general real-valued
+                        solution to the system.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.9in">
+
+                <title>Apply the Initial Condition</title>
+
+                <statement>
+
+                    <p>
+                        Determine the constants and
+                        write the solution satisfying
+                        the given initial condition.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Interpret</title>
+
+                <statement>
+
+                    <p>
+                        Does the solution exhibit
+                        exponential growth or decay?
+                        What is the angular frequency
+                        of its oscillatory factors?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 7                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD3-investigation-7">
+
+            <title>Interpreting Complex Eigenvalues</title>
+
+            <introduction>
+
+                <p>
+                    Consider the family of matrices
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            \alpha \amp -\beta\\
+                            \beta \amp \alpha
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    For this family, the solution
+                    satisfying
+                    <m>\vec{x}(0)=(1,0)</m> is
+                    <md>
+                        \vec{x}(t)=
+                        e^{\alpha t}
+                        \begin{pmatrix}
+                            \cos(\beta t)\\
+                            \sin(\beta t)
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.5in">
+
+                <title>Predict</title>
+
+                <statement>
+
+                    <p>
+                        What effect do you expect
+                        changing <m>\alpha</m> to
+                        have on the solution?
+                        What effect do you expect
+                        changing <m>\beta</m> to have?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        The following graphs represent
+                        the first component of solutions
+                        corresponding to the eigenvalue
+                        pairs
+                        <md>
+                            -0.3\pm2i,\qquad
+                            \pm2i,\qquad
+                            0.3\pm2i.
+                        </md>
+                    </p>
+
+                    <figure>
+
+                        <caption>
+                            Three oscillatory functions
+                            with the same angular
+                            frequency and different
+                            exponential envelopes.
+                        </caption>
+
+                        <image width="65%">
+
+                            <xi:include
+                                href="img/sd3-complex-comparison.xml"/>
+
+                        </image>
+
+                    </figure>
+
+                    <p>
+                        Match each graph with its
+                        corresponding eigenvalue pair.
+                    </p>
+
+                    <table>
+
+                        <tabular>
+
+                            <row header="yes" bottom="minor">
+                                <cell>Graph</cell>
+                                <cell>Eigenvalues</cell>
+                                <cell>Justification</cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>A</cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>B</cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>C</cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                        </tabular>
+
+                    </table>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Justify</title>
+
+                <statement>
+
+                    <p>
+                        Compute
+                        <m>\|\vec{x}(t)\|</m>
+                        and use your result to
+                        explain the role of
+                        <m>\alpha</m> for this
+                        matrix family.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Explain what happens to the
+                        oscillatory factors when
+                        <m>|\beta|</m> is doubled.
+                        Does this change their
+                        exponential envelope?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 8                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD3-investigation-8">
+
+            <title>One Method, Two Cases</title>
+
+            <introduction>
+
+                <p>
+                    Throughout this investigation,
+                    we have constructed solutions
+                    to systems with distinct real
+                    eigenvalues and systems with
+                    complex eigenvalues.
+                </p>
+
+            </introduction>
+
+            <task>
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Complete the following table
+                        to summarize the similarities
+                        and differences between
+                        the two cases.
+                    </p>
+
+                    <table>
+
+                        <tabular>
+
+                            <row header="yes" bottom="minor">
+                                <cell>Property</cell>
+                                <cell>Distinct real</cell>
+                                <cell>Complex</cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>Form of eigenvalues</cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>
+                                    Eigenvectors needed
+                                </cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>
+                                    Construction of
+                                    individual solutions
+                                </cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>
+                                    Number of independent
+                                    real solutions
+                                </cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>
+                                    Form of the
+                                    general solution
+                                </cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>
+                                    Role of the
+                                    initial condition
+                                </cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                        </tabular>
+
+                    </table>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Explain</title>
+
+                <statement>
+
+                    <p>
+                        A student claims that solving
+                        a system with complex
+                        eigenvalues requires a
+                        completely different method
+                        from solving a system with
+                        distinct real eigenvalues.
+                    </p>
+
+                    <p>
+                        Explain why this claim is
+                        misleading.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Distinguish</title>
+
+                <statement>
+
+                    <p>
+                        Explain the roles of each of
+                        the following in constructing
+                        a solution:
+                        <ul>
+                            <li>
+                                <p>Eigenvalues</p>
+                            </li>
+                            <li>
+                                <p>Eigenvectors</p>
+                            </li>
+                            <li>
+                                <p>Linear independence</p>
+                            </li>
+                            <li>
+                                <p>Initial conditions</p>
+                            </li>
+                        </ul>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Look Ahead</title>
+
+                <statement>
+
+                    <p>
+                        Suppose a matrix has only
+                        one independent eigenvector.
+                        What difficulty would arise
+                        if we attempted to use the
+                        method developed in this
+                        worksheet?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE 1                         -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD3-extension-1">
+
+            <title>Additional Practice: Distinct Real Eigenvalues</title>
+
+            <introduction>
+
+                <p>
+                    For each system, determine the
+                    eigenvalues and corresponding
+                    eigenvectors, construct the
+                    general solution, and describe
+                    the behavior of its individual
+                    solution components.
+                </p>
+
+            </introduction>
+
+            <task workspace="1.5in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                4 \amp 1\\
+                                2 \amp 3
+                            \end{pmatrix}
+                            \vec{x}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                -3 \amp 2\\
+                                0 \amp -1
+                            \end{pmatrix}
+                            \vec{x}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                2 \amp 2\\
+                                1 \amp 1
+                            \end{pmatrix}
+                            \vec{x}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Which system has a nonzero
+                        constant solution?
+                        Explain how this possibility
+                        is related to its eigenvalues.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE 2                         -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD3-extension-2">
+
+            <title>Additional Practice: Complex Eigenvalues</title>
+
+            <introduction>
+
+                <p>
+                    For each system, determine the
+                    eigenvalues, find an appropriate
+                    complex eigenvector, and construct
+                    the general real-valued solution.
+                </p>
+
+            </introduction>
+
+            <task workspace="1.6in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                2 \amp -3\\
+                                3 \amp 2
+                            \end{pmatrix}
+                            \vec{x}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.6in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                0 \amp -4\\
+                                1 \amp 0
+                            \end{pmatrix}
+                            \vec{x}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.6in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                1 \amp -5\\
+                                1 \amp -1
+                            \end{pmatrix}
+                            \vec{x}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        The second and third matrices
+                        have the same eigenvalues.
+                        Do they have the same general
+                        solution? Explain.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE 3                         -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD3-extension-3">
+
+            <title>Additional Practice: Initial-Value Problems</title>
+
+            <introduction>
+
+                <p>
+                    Solve each initial-value problem.
+                    Verify that your solution
+                    satisfies the prescribed
+                    initial condition.
+                </p>
+
+            </introduction>
+
+            <task workspace="2in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                4 \amp 1\\
+                                2 \amp 3
+                            \end{pmatrix}
+                            \vec{x},
+                            \qquad
+                            \vec{x}(0)=
+                            \begin{pmatrix}3\\0\end{pmatrix}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="2in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                1 \amp -2\\
+                                4 \amp -3
+                            \end{pmatrix}
+                            \vec{x},
+                            \qquad
+                            \vec{x}(0)=
+                            \begin{pmatrix}2\\1\end{pmatrix}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                -3 \amp 2\\
+                                0 \amp -1
+                            \end{pmatrix}
+                            \vec{x},
+                            \qquad
+                            \vec{x}(0)=
+                            \begin{pmatrix}2\\2\end{pmatrix}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Interpret</title>
+
+                <statement>
+
+                    <p>
+                        Which of the preceding solutions
+                        contains only one exponential
+                        eigenvector mode? How can you
+                        recognize this from its initial
+                        condition?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE 4                         -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD3-extension-4">
+
+            <title>Connecting Component Functions and Trajectories</title>
+
+            <introduction>
+
+                <p>
+                    Consider the solution
+                    <md>
+                        \vec{x}(t)=
+                        \begin{pmatrix}
+                            \cos t\\
+                            \sin t
+                        \end{pmatrix}
+                    </md>
+                    to the system
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            0 \amp -1\\
+                            1 \amp 0
+                        \end{pmatrix}
+                        \vec{x}.
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task>
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Complete the following table.
+                    </p>
+
+                    <table>
+
+                        <tabular>
+
+                            <row header="yes" bottom="minor">
+                                <cell><m>t</m></cell>
+                                <cell><m>x_1(t)</m></cell>
+                                <cell><m>x_2(t)</m></cell>
+                                <cell>State</cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>0</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>\pi/2</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>\pi</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>3\pi/2</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>2\pi</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                        </tabular>
+
+                    </table>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Represent</title>
+
+                <statement>
+
+                    <p>
+                        The upper graph displays
+                        the component functions.
+                        Plot the states from your
+                        table on the lower graph.
+                        Connect the points and
+                        indicate the direction
+                        of motion.
+                    </p>
+
+                    <figure>
+
+                        <image width="65%">
+
+                            <xi:include
+                                href="img/sd3-component-trajectory.xml"/>
+
+                        </image>
+
+                    </figure>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Justify</title>
+
+                <statement>
+
+                    <p>
+                        Use a trigonometric identity
+                        to determine an equation
+                        relating <m>x_1</m> and
+                        <m>x_2</m> along the trajectory.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Predict</title>
+
+                <statement>
+
+                    <p>
+                        How would the trajectory
+                        change if both component
+                        functions were multiplied
+                        by <m>e^{-t}</m>?
+                        Explain without explicitly
+                        constructing the new
+                        trajectory.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE 5                         -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD3-extension-5">
+
+            <title>Connecting Systems and Second-Order Equations</title>
+
+            <introduction>
+
+                <p>
+                    Consider the second-order
+                    initial-value problem
+                    <md>
+                        y''+4y'+13y=0,
+                        \qquad
+                        y(0)=2,
+                        \qquad
+                        y'(0)=-1.
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.8in">
+
+                <title>Represent</title>
+
+                <statement>
+
+                    <p>
+                        Let <m>x_1=y</m> and
+                        <m>x_2=y'</m>.
+                        Express the initial-value
+                        problem as a system of
+                        first-order differential
+                        equations in matrix form.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.9in">
+
+                <title>Determine the Eigenvalues</title>
+
+                <statement>
+
+                    <p>
+                        Determine the eigenvalues
+                        of the coefficient matrix.
+                        Compare them with the
+                        characteristic roots of
+                        the original differential
+                        equation.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <title>Solve the System</title>
+
+                <statement>
+
+                    <p>
+                        Determine an appropriate
+                        complex eigenvector and
+                        construct the general
+                        real-valued solution.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Apply the Initial Condition</title>
+
+                <statement>
+
+                    <p>
+                        Solve the initial-value
+                        problem for the system.
+                        Identify the solution to
+                        the original second-order
+                        differential equation.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Connect</title>
+
+                <statement>
+
+                    <p>
+                        Explain how the method
+                        developed in SD3 relates
+                        to the characteristic
+                        equation method developed
+                        in SO1.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Look Ahead</title>
+
+                <statement>
+
+                    <p>
+                        Suppose the original
+                        differential equation were
+                        instead
+                        <m>y''+4y'+4y=0</m>.
+                    </p>
+
+                    <p>
+                        Determine the eigenvalues
+                        of its corresponding
+                        coefficient matrix.
+                        What new difficulty might
+                        arise?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+</worksheet>

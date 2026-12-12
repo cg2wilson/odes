@@ -1,0 +1,1870 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<worksheet xml:id="worksheet-SD1"
+           xmlns:xi="http://www.w3.org/2001/XInclude">
+
+    <title>SD1: Matrix Essentials</title>
+
+    <objectives>
+        <ul>
+            <li>
+                <p>
+                    I can use matrix algebra to compute linear
+                    combinations, products of matrices, and
+                    determinants of matrices, as well as
+                    determine when these are not possible.
+                </p>
+            </li>
+        </ul>
+    </objectives>
+
+    <introduction>
+
+        <p>
+            <em>Guiding Question:</em>
+            How can we represent and manipulate relationships
+            among several quantities simultaneously?
+        </p>
+
+    </introduction>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 1                                -->
+    <!-- REPRESENTING A SYSTEM                          -->
+    <!-- 5 MINUTES                                      -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD1-investigation-1">
+
+            <title>Representing a System</title>
+
+            <introduction>
+
+                <p>
+                    Consider a mechanical system whose
+                    displacement satisfies the differential
+                    equation
+                    <md>
+                        y''+3y'+2y=0.
+                    </md>
+                </p>
+
+                <p>
+                    Let <m>v=y'</m> denote the velocity
+                    of the mass.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.65in">
+
+                <title>Represent</title>
+
+                <statement>
+
+                    <p>
+                        Express the original differential
+                        equation as two first-order
+                        differential equations involving
+                        <m>y</m> and <m>v</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Suppose the displacement and velocity
+                        of the mass at a particular instant
+                        are given by
+                        <md>
+                            \mathbf{x}=
+                            \begin{pmatrix}
+                                2\\
+                                -1
+                            \end{pmatrix}.
+                        </md>
+                        Determine the corresponding rate
+                        vector
+                        <m>\mathbf{x}'</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Organize</title>
+
+                <statement>
+
+                    <p>
+                        Organize the coefficients in your
+                        system of differential equations
+                        into a matrix <m>A</m> so that
+                        <md>
+                            \mathbf{x}'=A\mathbf{x}.
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Interpret</title>
+
+                <statement>
+
+                    <p>
+                        What does each row of your matrix
+                        describe?
+                        What information is contained in
+                        each column?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Discuss</title>
+
+                <statement>
+
+                    <p>
+                        Does the matrix <m>A</m> transform
+                        the current state into a future
+                        state or into an instantaneous
+                        rate of change?
+                        Explain.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 2                                -->
+    <!-- LINEAR COMBINATIONS                            -->
+    <!-- 10 MINUTES                                     -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD1-investigation-2">
+
+            <title>Combining Vectors and Matrices</title>
+
+            <introduction>
+
+                <p>
+                    Consider the vectors
+                    <md>
+                        \mathbf{u}=
+                        \begin{pmatrix}
+                            2\\
+                            1
+                        \end{pmatrix},
+                        \qquad
+                        \mathbf{v}=
+                        \begin{pmatrix}
+                            -1\\
+                            2
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.5in">
+
+                <title>Compute</title>
+
+                <statement>
+
+                    <p>
+                        Compute the following linear
+                        combinations:
+                        <md>
+                            \mathbf{u}+\mathbf{v},
+                            \qquad
+                            2\mathbf{u}-\mathbf{v},
+                            \qquad
+                            -\mathbf{u}+\mathbf{v}.
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Sketch and label each of the three
+                        vectors you computed on the
+                        coordinate plane below.
+                    </p>
+
+                    <figure>
+
+                        <caption>
+                            The original vectors
+                            <m>\mathbf{u}</m> and
+                            <m>\mathbf{v}</m>.
+                        </caption>
+
+                        <image width="55%">
+                            <xi:include href="img/sd1-linear-combination.xml"/>
+                        </image>
+
+                    </figure>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Reverse the Process</title>
+
+                <statement>
+
+                    <p>
+                        Determine scalars <m>r</m> and
+                        <m>s</m> such that
+                        <md>
+                            r\mathbf{u}+s\mathbf{v}
+                            =
+                            \begin{pmatrix}
+                                3\\
+                                4
+                            \end{pmatrix}.
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Extend</title>
+
+                <statement>
+
+                    <p>
+                        Let
+                        <md>
+                            A=
+                            \begin{pmatrix}
+                                2 \amp -1\\
+                                1 \amp 2
+                            \end{pmatrix},
+                            \qquad
+                            B=
+                            \begin{pmatrix}
+                                1 \amp 0\\
+                                -2 \amp 3
+                            \end{pmatrix}.
+                        </md>
+                        Compute <m>2A-B</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Could a linear combination of a
+                        <m>2\times2</m> matrix and a
+                        <m>2\times3</m> matrix be computed
+                        using the same operations?
+                        Explain.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 3                                -->
+    <!-- MATRIX-VECTOR PRODUCTS                         -->
+    <!-- 10 MINUTES                                     -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD1-investigation-3">
+
+            <title>Two Interpretations of Matrix-Vector Multiplication</title>
+
+            <introduction>
+
+                <p>
+                    Throughout this investigation, consider
+                    the matrix
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            2 \amp -1\\
+                            1 \amp 2
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.65in">
+
+                <title>Compute</title>
+
+                <statement>
+
+                    <p>
+                        Compute each of the following
+                        matrix-vector products:
+                        <md>
+                            A
+                            \begin{pmatrix}
+                                1\\
+                                0
+                            \end{pmatrix},
+                            \qquad
+                            A
+                            \begin{pmatrix}
+                                0\\
+                                1
+                            \end{pmatrix},
+                            \qquad
+                            A
+                            \begin{pmatrix}
+                                2\\
+                                -1
+                            \end{pmatrix}.
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Identify</title>
+
+                <statement>
+
+                    <p>
+                        What relationship exists between
+                        the first two products and the
+                        entries of <m>A</m>?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Connect</title>
+
+                <statement>
+
+                    <p>
+                        Let
+                        <md>
+                            \mathbf{u}=
+                            \begin{pmatrix}
+                                2\\
+                                1
+                            \end{pmatrix},
+                            \qquad
+                            \mathbf{v}=
+                            \begin{pmatrix}
+                                -1\\
+                                2
+                            \end{pmatrix}.
+                        </md>
+                        Express the product
+                        <md>
+                            A
+                            \begin{pmatrix}
+                                2\\
+                                -1
+                            \end{pmatrix}
+                        </md>
+                        as a linear combination of
+                        <m>\mathbf{u}</m> and
+                        <m>\mathbf{v}</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Let
+                        <md>
+                            B=
+                            \begin{pmatrix}
+                                a \amp b\\
+                                c \amp d
+                            \end{pmatrix}.
+                        </md>
+                        Express the product
+                        <md>
+                            B
+                            \begin{pmatrix}
+                                x\\
+                                y
+                            \end{pmatrix}
+                        </md>
+                        both as a column vector and as
+                        a linear combination of the
+                        columns of <m>B</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Extend</title>
+
+                <statement>
+
+                    <p>
+                        Compute
+                        <md>
+                            \begin{pmatrix}
+                                1 \amp 2 \amp -1\\
+                                0 \amp 3 \amp 4
+                            \end{pmatrix}
+                            \begin{pmatrix}
+                                2\\
+                                -1\\
+                                3
+                            \end{pmatrix}
+                        </md>
+                        using the column interpretation
+                        of matrix-vector multiplication.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Discuss</title>
+
+                <statement>
+
+                    <p>
+                        If a matrix has <m>n</m> columns,
+                        how many components must an input
+                        column vector have?
+                        What determines the number of
+                        components in the output vector?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 4                                -->
+    <!-- MATRIX COMPOSITION                             -->
+    <!-- 10 MINUTES                                     -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD1-investigation-4">
+
+            <title>Composing Matrix Transformations</title>
+
+            <introduction>
+
+                <p>
+                    Consider the matrices
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            2 \amp 0\\
+                            0 \amp 1
+                        \end{pmatrix},
+                        \qquad
+                        B=
+                        \begin{pmatrix}
+                            0 \amp -1\\
+                            1 \amp 0
+                        \end{pmatrix},
+                    </md>
+                    and the vector
+                    <md>
+                        \mathbf{x}=
+                        \begin{pmatrix}
+                            1\\
+                            2
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.5in">
+
+                <title>Predict</title>
+
+                <statement>
+
+                    <p>
+                        Describe the transformation
+                        associated with each matrix.
+                        Do you expect the order in which
+                        the transformations are performed
+                        to matter?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Compute
+                        <m>A\mathbf{x}</m>,
+                        <m>B\mathbf{x}</m>,
+                        <m>A(B\mathbf{x})</m>, and
+                        <m>B(A\mathbf{x})</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Visualize</title>
+
+                <statement>
+
+                    <p>
+                        Sketch and label the original
+                        vector and the two final vectors
+                        on the coordinate plane below.
+                    </p>
+
+                    <figure>
+
+                        <caption>
+                            Coordinate plane for comparing
+                            successive transformations.
+                        </caption>
+
+                        <image width="48%">
+                            <xi:include href="img/sd1-transformation-grid.xml"/>
+                        </image>
+
+                    </figure>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Compose</title>
+
+                <statement>
+
+                    <p>
+                        Compute the matrix products
+                        <m>AB</m> and <m>BA</m>.
+                        Verify that
+                        <md>
+                            (AB)\mathbf{x}=A(B\mathbf{x})
+                        </md>
+                        and
+                        <md>
+                            (BA)\mathbf{x}=B(A\mathbf{x}).
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.4in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Explain why matrix multiplication
+                        is not generally commutative.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 5                                -->
+    <!-- GEOMETRIC MEANING OF DETERMINANTS               -->
+    <!-- 10 MINUTES                                     -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD1-investigation-5">
+
+            <title>Transforming the Unit Square</title>
+
+            <introduction>
+
+                <p>
+                    Consider the unit square with vertices
+                    <md>
+                        O=(0,0),\quad
+                        P=(1,0),\quad
+                        Q=(1,1),\quad
+                        R=(0,1).
+                    </md>
+                </p>
+
+                <p>
+                    We will investigate how matrix
+                    transformations affect its area
+                    and orientation.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.5in">
+
+                <title>Compute</title>
+
+                <statement>
+
+                    <p>
+                        Let
+                        <md>
+                            A=
+                            \begin{pmatrix}
+                                2 \amp 1\\
+                                0 \amp 1
+                            \end{pmatrix}.
+                        </md>
+                        Determine the image of each
+                        vertex under the transformation
+                        described by <m>A</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Visualize</title>
+
+                <statement>
+
+                    <p>
+                        Sketch the transformed square
+                        on the coordinate plane below.
+                        Label its vertices.
+                    </p>
+
+                    <figure>
+
+                        <caption>
+                            The original unit square.
+                        </caption>
+
+                        <image width="50%">
+                            <xi:include href="img/sd1-unit-square.xml"/>
+                        </image>
+
+                    </figure>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Compute the area of the transformed
+                        square and the determinant of
+                        <m>A</m>.
+                        What relationship do you observe?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Repeat the vertex and determinant
+                        computations for
+                        <md>
+                            B=
+                            \begin{pmatrix}
+                                1 \amp 2\\
+                                1 \amp 0
+                            \end{pmatrix}.
+                        </md>
+                        Compare the area and orientation
+                        of the resulting parallelogram
+                        with those obtained using <m>A</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.4in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        What information is provided by
+                        the magnitude of a determinant?
+                        What information is provided by
+                        its sign?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 6                                -->
+    <!-- SINGULARITY                                    -->
+    <!-- 10 MINUTES                                     -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD1-investigation-6">
+
+            <title>When a Transformation Collapses Space</title>
+
+            <introduction>
+
+                <p>
+                    Consider the matrices
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            1 \amp 2\\
+                            2 \amp 1
+                        \end{pmatrix},
+                        \qquad
+                        B=
+                        \begin{pmatrix}
+                            1 \amp 2\\
+                            2 \amp 4
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <figure>
+
+                    <caption>
+                        Comparing the columns of
+                        matrices <m>A</m> and <m>B</m>.
+                    </caption>
+
+                    <image width="90%">
+                        <xi:include href="img/sd1-singularity.xml"/>
+                    </image>
+
+                </figure>
+
+            </introduction>
+
+            <task workspace="0.5in">
+
+                <title>Predict</title>
+
+                <statement>
+
+                    <p>
+                        Without computing any determinants,
+                        predict which matrix transforms
+                        the unit square into a region
+                        having nonzero area.
+                        Justify your prediction using
+                        the columns of the matrices.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Verify</title>
+
+                <statement>
+
+                    <p>
+                        Compute <m>\det(A)</m> and
+                        <m>\det(B)</m>.
+                        Compare the results with your
+                        prediction.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Compute
+                        <md>
+                            B
+                            \begin{pmatrix}
+                                2\\
+                                0
+                            \end{pmatrix},
+                            \qquad
+                            B
+                            \begin{pmatrix}
+                                0\\
+                                1
+                            \end{pmatrix},
+                            \qquad
+                            B
+                            \begin{pmatrix}
+                                -2\\
+                                1
+                            \end{pmatrix}.
+                        </md>
+                        What do these products reveal
+                        about the transformation
+                        described by <m>B</m>?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Justify</title>
+
+                <statement>
+
+                    <p>
+                        Express
+                        <md>
+                            B
+                            \begin{pmatrix}
+                                x\\
+                                y
+                            \end{pmatrix}
+                        </md>
+                        as a scalar multiple of
+                        <md>
+                            \begin{pmatrix}
+                                1\\
+                                2
+                            \end{pmatrix}.
+                        </md>
+                        Explain why every output lies
+                        on the same line.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Discuss</title>
+
+                <statement>
+
+                    <p>
+                        Suppose you know the output
+                        of the transformation described
+                        by <m>B</m>.
+                        Can you uniquely determine the
+                        original input?
+                        Explain.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <conclusion>
+
+                <p>
+                    A square matrix whose determinant is
+                    zero is called singular.
+                    Its transformation collapses space
+                    into a lower-dimensional subspace.
+                </p>
+
+            </conclusion>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 7                                -->
+    <!-- HOMOGENEOUS MATRIX EQUATIONS                   -->
+    <!-- 15 MINUTES                                     -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD1-investigation-7">
+
+            <title>Finding Nonzero Solutions</title>
+
+            <introduction>
+
+                <p>
+                    Consider the homogeneous matrix
+                    equation
+                    <md>
+                        M\mathbf{x}=\mathbf{0}.
+                    </md>
+                </p>
+
+                <p>
+                    The zero vector is always a solution.
+                    We are interested in determining
+                    when other solutions exist.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.5in">
+
+                <title>Predict</title>
+
+                <statement>
+
+                    <p>
+                        Consider
+                        <md>
+                            A=
+                            \begin{pmatrix}
+                                2 \amp 1\\
+                                1 \amp 2
+                            \end{pmatrix},
+                            \qquad
+                            B=
+                            \begin{pmatrix}
+                                2 \amp 1\\
+                                4 \amp 2
+                            \end{pmatrix}.
+                        </md>
+                        Predict which matrix admits
+                        nonzero solutions to its
+                        homogeneous matrix equation.
+                        Explain your prediction.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.85in">
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Determine all solutions to
+                        <md>
+                            A\mathbf{x}=\mathbf{0}
+                            \qquad\text{and}\qquad
+                            B\mathbf{x}=\mathbf{0}.
+                        </md>
+                        Express each solution set using
+                        vector notation.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Compute the determinants of
+                        <m>A</m> and <m>B</m>.
+                        How do their values relate to
+                        the solution sets you obtained?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Extend</title>
+
+                <statement>
+
+                    <p>
+                        Consider the family of matrices
+                        <md>
+                            C(k)=
+                            \begin{pmatrix}
+                                3 \amp 2\\
+                                k \amp 4
+                            \end{pmatrix}.
+                        </md>
+                        Determine all values of <m>k</m>
+                        for which
+                        <md>
+                            C(k)\mathbf{x}=\mathbf{0}
+                        </md>
+                        has a nonzero solution.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Verify</title>
+
+                <statement>
+
+                    <p>
+                        For the value of <m>k</m>
+                        obtained above, determine all
+                        solutions to the corresponding
+                        homogeneous matrix equation.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Justify</title>
+
+                <statement>
+
+                    <p>
+                        Suppose a square matrix <m>M</m>
+                        is nonsingular, so that its
+                        inverse exists.
+                    </p>
+
+                    <p>
+                        Explain why multiplying both
+                        sides of
+                        <md>
+                            M\mathbf{x}=\mathbf{0}
+                        </md>
+                        by <m>M^{-1}</m> demonstrates
+                        that the only solution is
+                        the zero vector.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <conclusion>
+
+                <p>
+                    A homogeneous matrix equation
+                    <m>M\mathbf{x}=\mathbf{0}</m>,
+                    where <m>M</m> is square, admits
+                    a nonzero solution if and only if
+                    <m>\det(M)=0</m>.
+                </p>
+
+            </conclusion>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 8                                -->
+    <!-- SYNTHESIS                                      -->
+    <!-- 5 MINUTES                                      -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD1-synthesis">
+
+            <title>Connecting Matrix Algebra and Systems</title>
+
+            <task workspace="0.75in">
+
+                <title>Synthesize</title>
+
+                <statement>
+
+                    <p>
+                        Complete the following table.
+                        For each operation, describe
+                        when it is defined and what
+                        kind of mathematical object
+                        it produces.
+                    </p>
+
+                    <tabular>
+
+                        <row header="yes" bottom="minor">
+                            <cell>Operation</cell>
+                            <cell>When Defined</cell>
+                            <cell>Result</cell>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell><m>A+B</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell><m>rA</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell><m>AB</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+
+                        <row bottom="minor">
+                            <cell><m>\det(A)</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+
+                    </tabular>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Connect</title>
+
+                <statement>
+
+                    <p>
+                        Consider the system
+                        <md>
+                            \mathbf{x}'=
+                            \begin{pmatrix}
+                                0 \amp 1\\
+                                -2 \amp -3
+                            \end{pmatrix}
+                            \mathbf{x}.
+                        </md>
+                        Compute the rate vectors
+                        associated with the states
+                        <md>
+                            \mathbf{u}=
+                            \begin{pmatrix}
+                                1\\
+                                -1
+                            \end{pmatrix},
+                            \qquad
+                            \mathbf{v}=
+                            \begin{pmatrix}
+                                1\\
+                                -2
+                            \end{pmatrix}.
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <title>Observe</title>
+
+                <statement>
+
+                    <p>
+                        Compare each rate vector with
+                        its corresponding state vector.
+                        What is unusual about these
+                        relationships?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Reflect</title>
+
+                <statement>
+
+                    <p>
+                        Suppose the rate vector associated
+                        with a nonzero state vector is
+                        always a scalar multiple of that
+                        state vector.
+                    </p>
+
+                    <p>
+                        How might this relationship
+                        simplify our investigation of
+                        the evolution of a system?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <conclusion>
+
+                <p>
+                    Matrix algebra provides a language
+                    for describing relationships among
+                    several quantities simultaneously.
+                </p>
+
+                <p>
+                    In the next section, we will investigate
+                    how the structure of a matrix reveals
+                    special directions along which a
+                    system evolves.
+                </p>
+
+            </conclusion>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE 1                          -->
+    <!-- DIMENSIONS AND LINEAR COMBINATIONS             -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD1-practice-linear-combinations">
+
+            <title>Additional Practice: Dimensions and Linear Combinations</title>
+
+            <introduction>
+
+                <p>
+                    Consider the matrices
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            2 \amp -1\\
+                            3 \amp 0
+                        \end{pmatrix},
+                        \qquad
+                        B=
+                        \begin{pmatrix}
+                            -1 \amp 4\\
+                            2 \amp 1
+                        \end{pmatrix},
+                    </md>
+                    <md>
+                        C=
+                        \begin{pmatrix}
+                            1 \amp 0 \amp 2\\
+                            -1 \amp 3 \amp 4
+                        \end{pmatrix},
+                        \qquad
+                        D=
+                        \begin{pmatrix}
+                            2 \amp 1 \amp -1\\
+                            0 \amp -2 \amp 3
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Determine whether each expression
+                    is defined.
+                    If it is defined, compute the
+                    resulting matrix.
+                    Otherwise, explain why the
+                    operation is not defined.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.65in">
+
+                <statement>
+                    <p><m>A+B</m></p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <statement>
+                    <p><m>3A-2B</m></p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <statement>
+                    <p><m>A+C</m></p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <statement>
+                    <p><m>2C-D</m></p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <statement>
+                    <p><m>A-3I_2</m></p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <statement>
+                    <p><m>C+I_2</m></p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.85in">
+
+                <statement>
+
+                    <p>
+                        Determine scalars <m>r</m> and
+                        <m>s</m> such that
+                        <md>
+                            rA+sB=
+                            \begin{pmatrix}
+                                5 \amp -6\\
+                                4 \amp -1
+                            \end{pmatrix}.
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE 2                          -->
+    <!-- MATRIX MULTIPLICATION                          -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD1-practice-matrix-products">
+
+            <title>Additional Practice: Matrix Products</title>
+
+            <introduction>
+
+                <p>
+                    Consider the matrices
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            1 \amp 2\\
+                            -1 \amp 3
+                        \end{pmatrix},
+                        \qquad
+                        B=
+                        \begin{pmatrix}
+                            2 \amp 0\\
+                            1 \amp -1
+                        \end{pmatrix},
+                    </md>
+                    <md>
+                        C=
+                        \begin{pmatrix}
+                            1 \amp 0 \amp -2\\
+                            3 \amp 1 \amp 4
+                        \end{pmatrix},
+                        \qquad
+                        D=
+                        \begin{pmatrix}
+                            2 \amp 1\\
+                            0 \amp -1\\
+                            1 \amp 3
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    For each product, determine whether
+                    it is defined.
+                    If it is defined, state the dimensions
+                    of the resulting matrix and compute
+                    the product.
+                    Otherwise, explain why the product
+                    is not defined.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.65in">
+
+                <statement>
+                    <p><m>AB</m></p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <statement>
+                    <p><m>BA</m></p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <statement>
+                    <p><m>AC</m></p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <statement>
+                    <p><m>CA</m></p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <statement>
+                    <p><m>CD</m></p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.85in">
+
+                <statement>
+                    <p><m>DC</m></p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <statement>
+                    <p><m>C^2</m></p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE 3                          -->
+    <!-- DETERMINANTS                                   -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD1-practice-determinants">
+
+            <title>Additional Practice: Determinants</title>
+
+            <introduction>
+
+                <p>
+                    For each matrix, determine whether
+                    its determinant is defined.
+                    If it is defined, compute the
+                    determinant, classify the matrix
+                    as singular or nonsingular, and
+                    interpret the determinant
+                    geometrically.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.65in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            A=
+                            \begin{pmatrix}
+                                3 \amp -2\\
+                                1 \amp 4
+                            \end{pmatrix}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            B=
+                            \begin{pmatrix}
+                                2 \amp 6\\
+                                -1 \amp -3
+                            \end{pmatrix}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.65in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            C=
+                            \begin{pmatrix}
+                                0 \amp 2\\
+                                3 \amp 1
+                            \end{pmatrix}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            D=
+                            \begin{pmatrix}
+                                1 \amp 2 \amp 3\\
+                                0 \amp -1 \amp 4
+                            \end{pmatrix}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.85in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            E=
+                            \begin{pmatrix}
+                                2 \amp 0 \amp 1\\
+                                1 \amp 3 \amp -1\\
+                                0 \amp 2 \amp 1
+                            \end{pmatrix}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.85in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            F=
+                            \begin{pmatrix}
+                                1 \amp 2 \amp 0\\
+                                2 \amp 4 \amp 0\\
+                                3 \amp 1 \amp 2
+                            \end{pmatrix}
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE 4                          -->
+    <!-- PARAMETERS AND SINGULARITY                     -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD1-practice-singularity">
+
+            <title>Additional Practice: Singularity and Matrix Equations</title>
+
+            <task workspace="1in">
+
+                <statement>
+
+                    <p>
+                        Determine all values of <m>k</m>
+                        for which the matrix
+                        <md>
+                            A(k)=
+                            \begin{pmatrix}
+                                k \amp 2\\
+                                3 \amp 6
+                            \end{pmatrix}
+                        </md>
+                        is singular.
+                        For each such value, determine
+                        all solutions to
+                        <m>A(k)\mathbf{x}=\mathbf{0}</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.25in">
+
+                <statement>
+
+                    <p>
+                        Determine all values of <m>k</m>
+                        for which the matrix
+                        <md>
+                            B(k)=
+                            \begin{pmatrix}
+                                k \amp 1\\
+                                4 \amp k
+                            \end{pmatrix}
+                        </md>
+                        is singular.
+                        For each such value, determine
+                        all solutions to
+                        <m>B(k)\mathbf{x}=\mathbf{0}</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <statement>
+
+                    <p>
+                        Suppose <m>A</m> and <m>B</m>
+                        are <m>2\times2</m> matrices
+                        satisfying
+                        <md>
+                            \det(A)=-2,
+                            \qquad
+                            \det(B)=3.
+                        </md>
+                        Compute
+                        <md>
+                            \det(AB),\qquad
+                            \det(BA),\qquad
+                            \det(3A).
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <statement>
+
+                    <p>
+                        Construct two nonzero
+                        <m>2\times2</m> matrices
+                        <m>A</m> and <m>B</m> such that
+                        <md>
+                            AB=
+                            \begin{pmatrix}
+                                0 \amp 0\\
+                                0 \amp 0
+                            \end{pmatrix}.
+                        </md>
+                        Verify your construction.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <statement>
+
+                    <p>
+                        Suppose
+                        <m>\mathbf{u}</m> and
+                        <m>\mathbf{v}</m> are the
+                        columns of a nonsingular
+                        <m>2\times2</m> matrix.
+                    </p>
+
+                    <p>
+                        Is it possible for
+                        <m>\mathbf{v}=3\mathbf{u}</m>?
+                        Justify your answer using
+                        determinants or the geometric
+                        interpretation of matrix-vector
+                        multiplication.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+</worksheet>

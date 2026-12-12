@@ -1,153 +1,3432 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<section xml:id="sd2" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="sd2"
+         xmlns:xi="http://www.w3.org/2001/XInclude">
+
     <title>SD2: Eigenvalues &amp; Eigenvectors; Linear Independence</title>
+
     <objectives>
         <ul>
             <li>
                 <p>
-                    I can find the eigenvalues and eigenvectors for a 2x2 matrix, and determine when any two vectors are linearly independent.
+                    I can find the eigenvalues and eigenvectors
+                    for a <m>2\times2</m> matrix, and determine
+                    when any two vectors are linearly independent.
                 </p>
             </li>
         </ul>
     </objectives>
+
+    <introduction>
+
+        <p>
+            <em>Guiding Question:</em>
+            How can we identify special directions associated
+            with a matrix, and what do these directions reveal
+            about a system?
+        </p>
+
+        <p>
+            In the previous section, we developed the matrix
+            algebra necessary to describe relationships among
+            several quantities simultaneously. In particular,
+            we interpreted matrix-vector multiplication as
+            a transformation of one vector into another.
+        </p>
+
+        <p>
+            When a matrix describes a system of differential
+            equations,
+            <md>
+                \vec{x}'=A\vec{x},
+            </md>
+            this transformation associates each state vector
+            with a corresponding rate vector.
+        </p>
+
+        <p>
+            In general, the rate vector may point in a
+            different direction from the state vector.
+            However, certain state vectors may have the
+            property that their corresponding rate vectors
+            are scalar multiples of themselves.
+        </p>
+
+        <p>
+            These special relationships will allow us to
+            understand complicated systems by identifying
+            simpler patterns of change within them.
+        </p>
+
+    </introduction>
+
+
+    <!-- ============================================== -->
+    <!-- EIGENVALUES AND EIGENVECTORS                   -->
+    <!-- ============================================== -->
+
     <subsection xml:id="sec-systems-eigenvalues-eigenvectors">
+
         <title>Eigenvalues &amp; Eigenvectors</title>
-        
+
+        <p>
+            Consider the transformation described by the matrix
+            <md>
+                A=
+                \begin{pmatrix}
+                    2 \amp 1\\
+                    1 \amp 2
+                \end{pmatrix}.
+            </md>
+            Applying this transformation to the vector
+            <m>\vec{u}=(1,0)</m> produces
+            <md>
+                A\vec{u}
+                =
+                \begin{pmatrix}
+                    2 \amp 1\\
+                    1 \amp 2
+                \end{pmatrix}
+                \begin{pmatrix}
+                    1\\
+                    0
+                \end{pmatrix}
+                =
+                \begin{pmatrix}
+                    2\\
+                    1
+                \end{pmatrix}.
+            </md>
+            The resulting vector has a different direction
+            from the original vector.
+        </p>
+
+        <p>
+            However, applying the same transformation to
+            the vector <m>\vec{v}=(1,1)</m> produces
+            <md>
+                A\vec{v}
+                =
+                \begin{pmatrix}
+                    2 \amp 1\\
+                    1 \amp 2
+                \end{pmatrix}
+                \begin{pmatrix}
+                    1\\
+                    1
+                \end{pmatrix}
+                =
+                \begin{pmatrix}
+                    3\\
+                    3
+                \end{pmatrix}
+                =
+                3\vec{v}.
+            </md>
+            In this case, the transformation changes the
+            magnitude of the vector but not its direction.
+        </p>
+
+        <p>
+            Similarly, if <m>\vec{w}=(1,-1)</m>, then
+            <md>
+                A\vec{w}
+                =
+                \begin{pmatrix}
+                    2 \amp 1\\
+                    1 \amp 2
+                \end{pmatrix}
+                \begin{pmatrix}
+                    1\\
+                    -1
+                \end{pmatrix}
+                =
+                \begin{pmatrix}
+                    1\\
+                    -1
+                \end{pmatrix}
+                =
+                \vec{w}.
+            </md>
+            The transformation leaves this vector unchanged.
+        </p>
+
+        <figure xml:id="fig-sd2-special-directions">
+
+            <caption>
+                Investigating directions for which a matrix
+                transforms a vector into a scalar multiple
+                of itself.
+            </caption>
+
+            <interactive label="sd2-special-directions"
+                         platform="doenetml"
+                         width="90%"
+                         aspect="3:2">
+
+                <slate surface="doenetml">
+                    <xi:include href="img/sd2-special-directions.doenetml"
+                                parse="text"/>
+                </slate>
+
+            </interactive>
+
+        </figure>
+
+        <p>
+            Although the matrix generally changes both the
+            magnitude and direction of a vector, the lines
+            generated by <m>(1,1)</m> and <m>(1,-1)</m>
+            are preserved by the transformation.
+        </p>
+
+        <p>
+            We formalize this relationship using the
+            terminology of eigenvalues and eigenvectors.
+        </p>
+
         <definition xml:id="def-eigenvalue">
+
             <title>Eigenvalues &amp; Eigenvectors</title>
+
             <idx><h>eigenvalue</h></idx>
             <idx><h>eigenvector</h></idx>
+
             <statement>
+
                 <p>
-                    Let <m>A</m> be a square matrix. A nonzero vector <m>\vec{v}\in \R^n</m> is called an <term>eigenvector</term> of <m>A</m> if there is some scalar value <m>\lambda</m> such that
+                    Let <m>A</m> be an <m>n\times n</m>
+                    matrix. A nonzero vector <m>\vec{v}</m>
+                    is called an <term>eigenvector</term>
+                    of <m>A</m> if there exists a scalar
+                    <m>\lambda</m> such that
                     <md>
-                        A\vec{v} = \lambda\vec{v}
+                        A\vec{v}=\lambda\vec{v}.
                     </md>
-                    the scalar value <m>\lambda</m> is called an <term>eigenvalue</term> of <m>A</m>. 
+                    The scalar <m>\lambda</m> is called
+                    the corresponding <term>eigenvalue</term>
+                    of <m>A</m>.
                 </p>
+
+                <p>
+                    When the eigenvalue and eigenvector
+                    are considered together, we refer to
+                    <m>(\lambda,\vec{v})</m> as an
+                    <term>eigenpair</term>.
+                </p>
+
             </statement>
+
         </definition>
 
-        <example>
-            <statement>
-                <p>
-                    The matrix <m>A = \begin{pmatrix} 1 \amp 0 \\ 1\amp 2\end{pmatrix}</m> has two eigenvalues: <m>\lambda_1 = 1</m> and <m>\lambda_2 = 2</m>. The corresponding eigenvectors are <m>\vec{v}_1 = \begin{pmatrix}1 \\ -1\end{pmatrix}</m> and <m>\vec{v}_2 = \begin{pmatrix} 0 \\ 1\end{pmatrix}</m>.
-                </p>
-                <p>
-                    We can check this by doing the multiplication:
-                    <md>
-                        \begin{pmatrix}
-                            1 \amp 0 \\ 1 \amp 2
-                        \end{pmatrix}
-                        \begin{pmatrix}
-                            0 \\ 1 
-                        \end{pmatrix} 
-                        = 
-                        \begin{pmatrix}
-                            0 \\ 1 
-                        \end{pmatrix} 
-                    </md>
-                    which is precisely the same as
-                    <md>
-                        2\cdot
-                        \begin{pmatrix}
-                            0 \\ 1
-                        \end{pmatrix}
-                        =
-                        \begin{pmatrix}
-                            0 \\ 2 
-                        \end{pmatrix} 
-                    </md>
-                </p>
-                <p>
-                    For the second eigenpair, we have
-                    <md>
-                        \begin{pmatrix}
-                            1 \amp 0 \\ 1 \amp 2
-                        \end{pmatrix}
-                        \begin{pmatrix}
-                            1 \\ -1 
-                        \end{pmatrix} 
-                        = 
-                        \begin{pmatrix}
-                            1 \\ -1 
-                        \end{pmatrix} 
-                    </md>
-                    which is precisely the same as
-                    <md>
-                        1\cdot
-                        \begin{pmatrix}
-                            1 \\ -1
-                        \end{pmatrix}
-                        =
-                        \begin{pmatrix}
-                            1 \\ -1 
-                        \end{pmatrix} 
-                    </md>
-                    
-                </p>
-            </statement>
-        </example>
-        
-    </subsection>
-    <subsection xml:id="sec-systems-finding-eigenvalues">
-        <title>Finding Eigenvalues</title>
-        
-        <assemblage>
-            <title>Finding Eigenvalues</title>
+        <p>
+            For a real matrix, eigenvalues and eigenvectors
+            may have either real or complex entries.
+            When discussing geometric directions in the
+            plane, we will restrict our attention to
+            real eigenvectors.
+        </p>
+
+        <remark>
+
+            <title>The Nonzero Requirement</title>
+
             <p>
-                The eigenvalues of matrix <m>A</m> are the solutions the equation <m>\det (A - \lambda I)=0</m>. 
+                The zero vector is not an eigenvector.
+                Notice that
+                <md>
+                    A\vec{0}=\lambda\vec{0}
+                </md>
+                for every matrix <m>A</m> and every
+                scalar <m>\lambda</m>.
             </p>
-        </assemblage>
+
+            <p>
+                Allowing the zero vector to be an
+                eigenvector would therefore make every
+                scalar an eigenvalue of every square
+                matrix.
+            </p>
+
+            <p>
+                An eigenvalue, however, may equal zero.
+                A zero eigenvalue means that a nonzero
+                eigenvector is transformed into the
+                zero vector.
+            </p>
+
+        </remark>
 
         <example>
+
+            <title>Verifying Eigenpairs</title>
+
             <statement>
+
                 <p>
-                    Consider the matrix <m>A = \begin{pmatrix} 7 \amp 1 \\ -1 \amp 2\end{pmatrix}</m>. To find the eigenvalues, we first compute
+                    Consider the matrix
                     <md>
-                        <mrow> A - \lambda I \amp =  \begin{pmatrix} 7 \amp 1 \\ -1 \amp 2\end{pmatrix} - \lambda \begin{pmatrix} 1 \amp 0 \\ 0 \amp 1\end{pmatrix}</mrow>
-                        <mrow> \amp = \begin{pmatrix} 7 \amp 1 \\ -1 \amp 2\end{pmatrix} - \begin{pmatrix} \lambda \amp 0 \\ 0 \amp \lambda\end{pmatrix} </mrow>
-                        <mrow> \amp =  \begin{pmatrix} 7 - \lambda \amp 1 \\ -1 \amp 2  - \lambda\end{pmatrix}</mrow>
+                        A=
+                        \begin{pmatrix}
+                            1 \amp 0\\
+                            1 \amp 2
+                        \end{pmatrix}.
                     </md>
-                </p>
-                <p>
-                    Next, we find the determinant of the resulting matrix:
+                    Verify that
                     <md>
-                        <mrow>\det (A - \lambda I) \amp = \det \begin{pmatrix} 7 - \lambda \amp 1 \\ -1 \amp 2  - \lambda\end{pmatrix} </mrow>
-                        <mrow> \amp = (7-\lambda)(2-\lambda) - (-1) </mrow>
-                        <mrow> \amp = 15 - 9\lambda + \lambda^2</mrow>
+                        \lambda_1=1,
+                        \qquad
+                        \vec{v}_1=
+                        \begin{pmatrix}
+                            1\\
+                            -1
+                        \end{pmatrix}
                     </md>
-                </p>
-                <p>
-                    Finally, solve the resulting equation:
+                    and
                     <md>
-                        <mrow>\lambda^2 - 9\lambda + 15 = 0 \amp \iff \lambda = \dfrac{9 \pm \sqrt{81 - 4(1)(15)}}{2}</mrow>
-                        <mrow> \amp \iff \lambda = \dfrac{9 \pm \sqrt{21}}{2} </mrow>
+                        \lambda_2=2,
+                        \qquad
+                        \vec{v}_2=
+                        \begin{pmatrix}
+                            0\\
+                            1
+                        \end{pmatrix}
                     </md>
-                    So the matrix has two eigenvalues, <m>\dfrac{9 + \sqrt{21}}{2}</m> and <m>\dfrac{9-\sqrt{21}}{2}</m>
+                    are eigenpairs of <m>A</m>.
                 </p>
+
             </statement>
+
+            <solution>
+
+                <p>
+                    For the first eigenpair, we have
+                    <md>
+                        <mrow>
+                            A\vec{v}_1
+                            \amp=
+                            \begin{pmatrix}
+                                1 \amp 0\\
+                                1 \amp 2
+                            \end{pmatrix}
+                            \begin{pmatrix}
+                                1\\
+                                -1
+                            \end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \begin{pmatrix}
+                                1\\
+                                -1
+                            \end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp=1\vec{v}_1.
+                        </mrow>
+                    </md>
+                    Therefore, <m>\vec{v}_1</m> is an
+                    eigenvector corresponding to the
+                    eigenvalue <m>\lambda_1=1</m>.
+                </p>
+
+                <p>
+                    For the second eigenpair,
+                    <md>
+                        <mrow>
+                            A\vec{v}_2
+                            \amp=
+                            \begin{pmatrix}
+                                1 \amp 0\\
+                                1 \amp 2
+                            \end{pmatrix}
+                            \begin{pmatrix}
+                                0\\
+                                1
+                            \end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \begin{pmatrix}
+                                0\\
+                                2
+                            \end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp=2\vec{v}_2.
+                        </mrow>
+                    </md>
+                    Thus, <m>\vec{v}_2</m> is an
+                    eigenvector corresponding to the
+                    eigenvalue <m>\lambda_2=2</m>.
+                </p>
+
+            </solution>
+
         </example>
 
-        <example>
-            <statement>
-                <p>
-                    
-                </p>
-            </statement>
-        </example>
+        <paragraphs>
+
+            <title>Interpreting Real Eigenvalues</title>
+
+            <p>
+                When an eigenvector and its corresponding
+                eigenvalue are real, the relationship
+                <md>
+                    A\vec{v}=\lambda\vec{v}
+                </md>
+                has a geometric interpretation.
+                The eigenvalue determines how the matrix
+                scales vectors along the corresponding
+                eigenvector direction.
+            </p>
+
+            <table xml:id="tab-sd2-eigenvalue-interpretation">
+
+                <caption>
+                    Geometric interpretation of real eigenvalues.
+                </caption>
+
+                <tabular>
+
+                    <row header="yes" bottom="minor">
+                        <cell>Eigenvalue</cell>
+                        <cell>Effect on an eigenvector</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>\lambda&gt;1</m></cell>
+                        <cell>
+                            Length increases; direction is preserved.
+                        </cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>\lambda=1</m></cell>
+                        <cell>The vector is unchanged.</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>0&lt;\lambda&lt;1</m></cell>
+                        <cell>
+                            Length decreases; direction is preserved.
+                        </cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>\lambda=0</m></cell>
+                        <cell>
+                            The vector is mapped to the zero vector.
+                        </cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>-1&lt;\lambda&lt;0</m></cell>
+                        <cell>
+                            Length decreases; direction is reversed.
+                        </cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>\lambda=-1</m></cell>
+                        <cell>
+                            Length is unchanged; direction is reversed.
+                        </cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>\lambda&lt;-1</m></cell>
+                        <cell>
+                            Length increases; direction is reversed.
+                        </cell>
+                    </row>
+
+                </tabular>
+
+            </table>
+
+            <figure xml:id="fig-sd2-eigenvector-scaling">
+
+                <caption>
+                    The effect of changing a real eigenvalue
+                    associated with a fixed eigenvector.
+                </caption>
+
+                <interactive label="sd2-eigenvector-scaling"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="3:2">
+
+                    <slate surface="doenetml">
+                        <xi:include href="img/sd2-eigenvector-scaling.doenetml"
+                                    parse="text"/>
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+            <p>
+                These interpretations describe the effect
+                of applying the matrix to a vector once.
+                When the matrix describes a system of
+                differential equations, the eigenvalue
+                will instead describe a continuous rate
+                of change along an eigenvector direction.
+            </p>
+
+            <p>
+                We will develop this distinction in the
+                next section.
+            </p>
+
+        </paragraphs>
+
+        <paragraphs>
+
+            <title>Eigenvectors and Scalar Multiples</title>
+
+            <p>
+                Suppose <m>\vec{v}</m> is an eigenvector
+                of <m>A</m> corresponding to the eigenvalue
+                <m>\lambda</m>.
+            </p>
+
+            <p>
+                Because matrix-vector multiplication
+                respects scalar multiplication, we have
+                <md>
+                    <mrow>
+                        A(c\vec{v})
+                        \amp=cA\vec{v}
+                    </mrow>
+                    <mrow>
+                        \amp=c\lambda\vec{v}
+                    </mrow>
+                    <mrow>
+                        \amp=\lambda(c\vec{v}).
+                    </mrow>
+                </md>
+                Therefore, whenever <m>c\ne0</m>,
+                the vector <m>c\vec{v}</m> is also an
+                eigenvector corresponding to
+                <m>\lambda</m>.
+            </p>
+
+            <p>
+                Consequently, eigenvectors are not unique.
+                Once we have found an eigenvector, every
+                nonzero scalar multiple of that vector
+                is another eigenvector corresponding to
+                the same eigenvalue.
+            </p>
+
+        </paragraphs>
+
     </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- FINDING EIGENVALUES                            -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-systems-finding-eigenvalues">
+
+        <title>Finding Eigenvalues</title>
+
+        <p>
+            Verifying an eigenpair is relatively
+            straightforward when both the eigenvalue
+            and eigenvector are already known.
+            However, we need a method for determining
+            these quantities from the matrix itself.
+        </p>
+
+        <p>
+            Our starting point is the defining relationship
+            <md>
+                A\vec{v}=\lambda\vec{v}.
+            </md>
+            Notice that the scalar multiplication on the
+            right-hand side can be expressed using the
+            identity matrix:
+            <md>
+                \lambda\vec{v}
+                =
+                \lambda I\vec{v}.
+            </md>
+            Consequently,
+            <md>
+                <mrow>
+                    A\vec{v}=\lambda\vec{v}
+                    \amp\iff
+                    A\vec{v}-\lambda I\vec{v}=\vec{0}
+                </mrow>
+                <mrow>
+                    \amp\iff
+                    (A-\lambda I)\vec{v}=\vec{0}.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            This is a homogeneous matrix equation of
+            the same form investigated in the previous
+            section.
+        </p>
+
+        <p>
+            Recall that a homogeneous matrix equation
+            <md>
+                M\vec{x}=\vec{0}
+            </md>
+            admits a nonzero solution precisely when
+            the square matrix <m>M</m> is singular.
+        </p>
+
+        <p>
+            Because an eigenvector must be nonzero,
+            the matrix <m>A-\lambda I</m> must be
+            singular. Equivalently,
+            <md>
+                \det(A-\lambda I)=0.
+            </md>
+            This equation allows us to determine the
+            possible values of <m>\lambda</m> before
+            determining the corresponding eigenvectors.
+        </p>
+
+        <definition xml:id="def-sd2-characteristic-polynomial">
+
+            <title>Characteristic Polynomial and Characteristic Equation</title>
+
+            <idx><h>characteristic polynomial</h></idx>
+            <idx><h>characteristic equation</h></idx>
+
+            <statement>
+
+                <p>
+                    Let <m>A</m> be a square matrix.
+                    The polynomial
+                    <md>
+                        p_A(\lambda)=\det(A-\lambda I)
+                    </md>
+                    is called the
+                    <term>characteristic polynomial</term>
+                    of <m>A</m>.
+                </p>
+
+                <p>
+                    The equation
+                    <md>
+                        p_A(\lambda)=0
+                    </md>
+                    is called the
+                    <term>characteristic equation</term>
+                    of <m>A</m>.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <theorem xml:id="thm-sd2-characteristic-equation">
+
+            <title>Finding Eigenvalues</title>
+
+            <statement>
+
+                <p>
+                    A scalar <m>\lambda</m> is an
+                    eigenvalue of a square matrix
+                    <m>A</m> if and only if
+                    <md>
+                        \det(A-\lambda I)=0.
+                    </md>
+                </p>
+
+            </statement>
+
+            <proof>
+
+                <p>
+                    The scalar <m>\lambda</m> is an
+                    eigenvalue of <m>A</m> if and only
+                    if there exists a nonzero vector
+                    <m>\vec{v}</m> satisfying
+                    <md>
+                        A\vec{v}=\lambda\vec{v}.
+                    </md>
+                </p>
+
+                <p>
+                    Equivalently, there must exist
+                    a nonzero solution to
+                    <md>
+                        (A-\lambda I)\vec{v}=\vec{0}.
+                    </md>
+                    Such a solution exists if and only
+                    if <m>A-\lambda I</m> is singular.
+                </p>
+
+                <p>
+                    Therefore,
+                    <md>
+                        \det(A-\lambda I)=0.
+                    </md>
+                </p>
+
+            </proof>
+
+        </theorem>
+
+        <figure xml:id="fig-sd2-characteristic-polynomial">
+
+            <caption>
+                Eigenvalues are precisely the values for
+                which the shifted matrix is singular.
+            </caption>
+
+            <interactive label="sd2-characteristic-polynomial"
+                         platform="doenetml"
+                         width="90%"
+                         aspect="3:2">
+
+                <slate surface="doenetml">
+                    <xi:include href="img/sd2-characteristic-polynomial.doenetml"
+                                parse="text"/>
+                </slate>
+
+            </interactive>
+
+        </figure>
+
+        <paragraphs>
+
+            <title>Characteristic Polynomials of Two-by-Two Matrices</title>
+
+            <p>
+                Suppose
+                <md>
+                    A=
+                    \begin{pmatrix}
+                        a \amp b\\
+                        c \amp d
+                    \end{pmatrix}.
+                </md>
+                Then
+                <md>
+                    <mrow>
+                        p_A(\lambda)
+                        \amp=\det(A-\lambda I)
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        \det
+                        \begin{pmatrix}
+                            a-\lambda \amp b\\
+                            c \amp d-\lambda
+                        \end{pmatrix}
+                    </mrow>
+                    <mrow>
+                        \amp=(a-\lambda)(d-\lambda)-bc
+                    </mrow>
+                    <mrow>
+                        \amp=\lambda^2-(a+d)\lambda+ad-bc.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Notice that the constant term is the
+                determinant of <m>A</m>, while the
+                coefficient of <m>\lambda</m> is the
+                negative of the sum of its diagonal entries.
+            </p>
+
+            <definition xml:id="def-sd2-trace">
+
+                <title>Trace of a Matrix</title>
+
+                <idx><h>trace</h></idx>
+
+                <statement>
+
+                    <p>
+                        The <term>trace</term> of a square
+                        matrix is the sum of its diagonal
+                        entries.
+                    </p>
+
+                    <p>
+                        For a <m>2\times2</m> matrix,
+                        <md>
+                            \operatorname{tr}(A)=a+d.
+                        </md>
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <assemblage>
+
+                <title>Characteristic Polynomial of a Two-by-Two Matrix</title>
+
+                <p>
+                    If <m>A</m> is a <m>2\times2</m>
+                    matrix, then
+                    <md>
+                        p_A(\lambda)
+                        =
+                        \lambda^2
+                        -\operatorname{tr}(A)\lambda
+                        +\det(A).
+                    </md>
+                </p>
+
+            </assemblage>
+
+            <p>
+                This expression provides an efficient
+                method for computing characteristic
+                polynomials and will also help us
+                classify the behavior of systems in
+                later sections.
+            </p>
+
+        </paragraphs>
+
+        <example>
+
+            <title>Finding Distinct Real Eigenvalues</title>
+
+            <statement>
+
+                <p>
+                    Determine the eigenvalues of
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            4 \amp 1\\
+                            2 \amp 3
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    First, compute the shifted matrix:
+                    <md>
+                        <mrow>
+                            A-\lambda I
+                            \amp=
+                            \begin{pmatrix}
+                                4 \amp 1\\
+                                2 \amp 3
+                            \end{pmatrix}
+                            -
+                            \lambda
+                            \begin{pmatrix}
+                                1 \amp 0\\
+                                0 \amp 1
+                            \end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \begin{pmatrix}
+                                4-\lambda \amp 1\\
+                                2 \amp 3-\lambda
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Its determinant is
+                    <md>
+                        <mrow>
+                            p_A(\lambda)
+                            \amp=(4-\lambda)(3-\lambda)-2
+                        </mrow>
+                        <mrow>
+                            \amp=\lambda^2-7\lambda+10
+                        </mrow>
+                        <mrow>
+                            \amp=(\lambda-5)(\lambda-2).
+                        </mrow>
+                    </md>
+                    Setting the characteristic polynomial
+                    equal to zero gives
+                    <md>
+                        \lambda_1=5,
+                        \qquad
+                        \lambda_2=2.
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+        <example>
+
+            <title>Finding Eigenvalues Using the Quadratic Formula</title>
+
+            <statement>
+
+                <p>
+                    Determine the eigenvalues of
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            7 \amp 1\\
+                            -1 \amp 2
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The characteristic polynomial is
+                    <md>
+                        <mrow>
+                            p_A(\lambda)
+                            \amp=
+                            \det
+                            \begin{pmatrix}
+                                7-\lambda \amp 1\\
+                                -1 \amp 2-\lambda
+                            \end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp=(7-\lambda)(2-\lambda)+1
+                        </mrow>
+                        <mrow>
+                            \amp=\lambda^2-9\lambda+15.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Applying the quadratic formula,
+                    <md>
+                        <mrow>
+                            \lambda
+                            \amp=
+                            \frac{9\pm\sqrt{81-60}}{2}
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{9\pm\sqrt{21}}{2}.
+                        </mrow>
+                    </md>
+                    Thus, the eigenvalues are
+                    <md>
+                        \lambda_1=\frac{9+\sqrt{21}}{2},
+                        \qquad
+                        \lambda_2=\frac{9-\sqrt{21}}{2}.
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+        <paragraphs>
+
+            <title>Classifying Eigenvalues</title>
+
+            <p>
+                Because the characteristic polynomial of
+                a <m>2\times2</m> matrix is quadratic,
+                the possible eigenvalues of a real matrix
+                can be classified using the discriminant
+                <md>
+                    \Delta=
+                    \operatorname{tr}(A)^2-4\det(A).
+                </md>
+            </p>
+
+            <table xml:id="tab-sd2-eigenvalue-classification">
+
+                <caption>
+                    Classification of the eigenvalues of a
+                    real two-by-two matrix.
+                </caption>
+
+                <tabular>
+
+                    <row header="yes" bottom="minor">
+                        <cell>Discriminant</cell>
+                        <cell>Eigenvalues</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>\Delta&gt;0</m></cell>
+                        <cell>Two distinct real eigenvalues</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>\Delta=0</m></cell>
+                        <cell>One repeated real eigenvalue</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell><m>\Delta&lt;0</m></cell>
+                        <cell>Two complex conjugate eigenvalues</cell>
+                    </row>
+
+                </tabular>
+
+            </table>
+
+            <p>
+                These three possibilities will lead to
+                different methods for solving systems of
+                differential equations.
+            </p>
+
+        </paragraphs>
+
+        <example>
+
+            <title>A Repeated Real Eigenvalue</title>
+
+            <statement>
+
+                <p>
+                    Determine the eigenvalues of
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            3 \amp 1\\
+                            0 \amp 3
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The characteristic polynomial is
+                    <md>
+                        <mrow>
+                            p_A(\lambda)
+                            \amp=(3-\lambda)^2
+                        </mrow>
+                        <mrow>
+                            \amp=(\lambda-3)^2.
+                        </mrow>
+                    </md>
+                    Therefore, <m>\lambda=3</m> is
+                    a repeated eigenvalue.
+                </p>
+
+                <p>
+                    We say that this eigenvalue has
+                    algebraic multiplicity two because
+                    it occurs twice as a root of the
+                    characteristic polynomial.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <example>
+
+            <title>Complex Eigenvalues</title>
+
+            <statement>
+
+                <p>
+                    Determine the eigenvalues of
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            1 \amp -2\\
+                            2 \amp 1
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The characteristic polynomial is
+                    <md>
+                        <mrow>
+                            p_A(\lambda)
+                            \amp=(1-\lambda)^2+4
+                        </mrow>
+                        <mrow>
+                            \amp=\lambda^2-2\lambda+5.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Solving the characteristic equation,
+                    <md>
+                        <mrow>
+                            (1-\lambda)^2+4=0
+                            \amp\iff(1-\lambda)^2=-4
+                        </mrow>
+                        <mrow>
+                            \amp\iff\lambda=1\pm2i.
+                        </mrow>
+                    </md>
+                    Therefore, the eigenvalues are
+                    <md>
+                        \lambda_1=1+2i,
+                        \qquad
+                        \lambda_2=1-2i.
+                    </md>
+                </p>
+
+                <p>
+                    This matrix has no real eigenvalues
+                    and therefore no real eigenvectors.
+                    There is no nonzero real vector that
+                    the matrix transforms into a real
+                    scalar multiple of itself.
+                </p>
+
+            </solution>
+
+        </example>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- FINDING EIGENVECTORS                            -->
+    <!-- ============================================== -->
 
     <subsection xml:id="sec-systems-finding-eigenvectors">
+
         <title>Finding Eigenvectors</title>
 
+        <p>
+            Once an eigenvalue has been determined,
+            the corresponding eigenvectors can be
+            found by returning to the equation
+            <md>
+                (A-\lambda I)\vec{v}=\vec{0}.
+            </md>
+        </p>
+
+        <p>
+            Because <m>\lambda</m> is an eigenvalue,
+            the shifted matrix is singular. We are
+            therefore guaranteed that this homogeneous
+            matrix equation has nonzero solutions.
+        </p>
+
         <assemblage>
+
             <title>Finding Eigenvectors</title>
+
             <p>
-                
+                Given an eigenvalue <m>\lambda</m>
+                of a matrix <m>A</m>:
             </p>
+
+            <p>
+                <ol>
+                    <li>
+                        <p>
+                            Compute the shifted matrix
+                            <m>A-\lambda I</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Solve the homogeneous matrix
+                            equation
+                            <md>
+                                (A-\lambda I)\vec{v}
+                                =\vec{0}.
+                            </md>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Identify the nonzero vectors
+                            in the resulting solution set.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+
         </assemblage>
-        
+
+        <figure xml:id="fig-sd2-eigenvalue-process">
+
+            <caption>
+                The relationship between eigenpairs,
+                homogeneous matrix equations, and singularity.
+            </caption>
+
+            <image width="65%">
+
+                <description>
+                    Starting with the eigenvector relationship,
+                    rewrite the equation as a homogeneous
+                    matrix equation. Requiring a nonzero
+                    solution means that the shifted matrix
+                    must be singular. Solve the resulting
+                    characteristic equation to determine the
+                    eigenvalues. For each eigenvalue, solve
+                    the homogeneous matrix equation to
+                    determine the corresponding eigenvectors.
+                </description>
+
+                <xi:include href="img/sd2-eigenvalue-process.xml"/>
+
+            </image>
+
+        </figure>
+
+        <example>
+
+            <title>Finding Eigenvectors for Distinct Real Eigenvalues</title>
+
+            <statement>
+
+                <p>
+                    Determine the eigenvectors of
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            4 \amp 1\\
+                            2 \amp 3
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    We previously determined that the
+                    eigenvalues of this matrix are
+                    <m>\lambda_1=5</m> and
+                    <m>\lambda_2=2</m>.
+                </p>
+
+                <p>
+                    For <m>\lambda_1=5</m>, we solve
+                    <md>
+                        (A-5I)\vec{v}=\vec{0}.
+                    </md>
+                    Writing the equation in terms of
+                    the components of the eigenvector,
+                    <md>
+                        \begin{pmatrix}
+                            -1 \amp 1\\
+                            2 \amp -2
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            v_1\\
+                            v_2
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            0\\
+                            0
+                        \end{pmatrix}.
+                    </md>
+                    This produces the system
+                    <md>
+                        <mrow>
+                            -v_1+v_2\amp=0
+                        </mrow>
+                        <mrow>
+                            2v_1-2v_2\amp=0.
+                        </mrow>
+                    </md>
+                    Both equations describe the same
+                    relationship:
+                    <md>
+                        v_2=v_1.
+                    </md>
+                    Letting <m>v_1=c</m>, we obtain
+                    <md>
+                        \vec{v}
+                        =
+                        \begin{pmatrix}
+                            c\\
+                            c
+                        \end{pmatrix}
+                        =
+                        c
+                        \begin{pmatrix}
+                            1\\
+                            1
+                        \end{pmatrix}.
+                    </md>
+                    Every nonzero scalar multiple of
+                    <m>(1,1)</m> is an eigenvector
+                    corresponding to <m>\lambda_1=5</m>.
+                </p>
+
+                <p>
+                    For <m>\lambda_2=2</m>, we solve
+                    <md>
+                        (A-2I)\vec{v}=\vec{0}.
+                    </md>
+                    Thus,
+                    <md>
+                        \begin{pmatrix}
+                            2 \amp 1\\
+                            2 \amp 1
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            v_1\\
+                            v_2
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            0\\
+                            0
+                        \end{pmatrix}.
+                    </md>
+                    Both rows give the equation
+                    <md>
+                        2v_1+v_2=0.
+                    </md>
+                    Therefore,
+                    <md>
+                        v_2=-2v_1.
+                    </md>
+                    The corresponding eigenvectors are
+                    <md>
+                        \vec{v}
+                        =
+                        c
+                        \begin{pmatrix}
+                            1\\
+                            -2
+                        \end{pmatrix},
+                        \qquad c\ne0.
+                    </md>
+                </p>
+
+                <p>
+                    We may therefore select the
+                    representative eigenpairs
+                    <md>
+                        \lambda_1=5,
+                        \qquad
+                        \vec{v}_1=
+                        \begin{pmatrix}
+                            1\\
+                            1
+                        \end{pmatrix},
+                    </md>
+                    and
+                    <md>
+                        \lambda_2=2,
+                        \qquad
+                        \vec{v}_2=
+                        \begin{pmatrix}
+                            1\\
+                            -2
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+        <remark>
+
+            <title>Choosing Representative Eigenvectors</title>
+
+            <p>
+                The free parameter that appears when
+                solving a homogeneous matrix equation
+                allows us to choose any convenient
+                nonzero representative eigenvector.
+            </p>
+
+            <p>
+                For example, the vectors
+                <md>
+                    \begin{pmatrix}
+                        1\\
+                        -2
+                    \end{pmatrix},
+                    \qquad
+                    \begin{pmatrix}
+                        -1\\
+                        2
+                    \end{pmatrix},
+                    \qquad
+                    \begin{pmatrix}
+                        3\\
+                        -6
+                    \end{pmatrix}
+                </md>
+                represent the same eigenvector direction.
+            </p>
+
+            <p>
+                There is no requirement that an
+                eigenvector have length one.
+            </p>
+
+        </remark>
+
+        <paragraphs>
+
+            <title>Eigenspaces</title>
+
+            <p>
+                For a particular eigenvalue, the solutions
+                to the homogeneous matrix equation
+                <md>
+                    (A-\lambda I)\vec{v}=\vec{0}
+                </md>
+                form a collection of vectors that is
+                closed under linear combinations.
+            </p>
+
+            <p>
+                We refer to this collection as the
+                eigenspace associated with the eigenvalue.
+            </p>
+
+            <definition xml:id="def-sd2-eigenspace">
+
+                <title>Eigenspace</title>
+
+                <idx><h>eigenspace</h></idx>
+
+                <statement>
+
+                    <p>
+                        Let <m>\lambda</m> be an
+                        eigenvalue of a matrix <m>A</m>.
+                        The <term>eigenspace</term>
+                        corresponding to <m>\lambda</m>
+                        is the set
+                        <md>
+                            E_\lambda=
+                            \left\{
+                                \vec{v}:
+                                (A-\lambda I)\vec{v}
+                                =\vec{0}
+                            \right\}.
+                        </md>
+                    </p>
+
+                    <p>
+                        The eigenspace consists of the
+                        zero vector together with all
+                        eigenvectors corresponding to
+                        <m>\lambda</m>.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                Notice the distinction between an
+                eigenvector and an eigenspace. The zero
+                vector belongs to every eigenspace,
+                but it is not itself an eigenvector.
+            </p>
+
+            <p>
+                For the matrix in the previous example,
+                the eigenspaces are
+                <md>
+                    E_5=
+                    \left\{
+                        c
+                        \begin{pmatrix}
+                            1\\
+                            1
+                        \end{pmatrix}
+                        :c\in\R
+                    \right\}
+                </md>
+                and
+                <md>
+                    E_2=
+                    \left\{
+                        c
+                        \begin{pmatrix}
+                            1\\
+                            -2
+                        \end{pmatrix}
+                        :c\in\R
+                    \right\}.
+                </md>
+                Each eigenspace is a line through the
+                origin.
+            </p>
+
+        </paragraphs>
+
+        <example>
+
+            <title>A Zero Eigenvalue</title>
+
+            <statement>
+
+                <p>
+                    Determine the eigenvalues and
+                    eigenvectors of
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            2 \amp 4\\
+                            1 \amp 2
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The characteristic polynomial is
+                    <md>
+                        <mrow>
+                            p_A(\lambda)
+                            \amp=(2-\lambda)^2-4
+                        </mrow>
+                        <mrow>
+                            \amp=\lambda^2-4\lambda
+                        </mrow>
+                        <mrow>
+                            \amp=\lambda(\lambda-4).
+                        </mrow>
+                    </md>
+                    Therefore,
+                    <md>
+                        \lambda_1=0,
+                        \qquad
+                        \lambda_2=4.
+                    </md>
+                </p>
+
+                <p>
+                    For <m>\lambda_1=0</m>, we solve
+                    <md>
+                        A\vec{v}=\vec{0}.
+                    </md>
+                    This gives
+                    <md>
+                        v_1+2v_2=0.
+                    </md>
+                    Consequently,
+                    <md>
+                        \vec{v}
+                        =
+                        c
+                        \begin{pmatrix}
+                            -2\\
+                            1
+                        \end{pmatrix},
+                        \qquad c\ne0.
+                    </md>
+                </p>
+
+                <p>
+                    For <m>\lambda_2=4</m>, we solve
+                    <md>
+                        \begin{pmatrix}
+                            -2 \amp 4\\
+                            1 \amp -2
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            v_1\\
+                            v_2
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            0\\
+                            0
+                        \end{pmatrix}.
+                    </md>
+                    This gives <m>v_1=2v_2</m>,
+                    so the corresponding eigenvectors are
+                    <md>
+                        \vec{v}
+                        =
+                        c
+                        \begin{pmatrix}
+                            2\\
+                            1
+                        \end{pmatrix},
+                        \qquad c\ne0.
+                    </md>
+                </p>
+
+                <p>
+                    Notice that the original matrix is
+                    singular. Its zero eigenvalue
+                    corresponds to a direction that is
+                    collapsed to the zero vector.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <corollary xml:id="cor-sd2-zero-eigenvalue">
+
+            <statement>
+
+                <p>
+                    A square matrix <m>A</m> is singular
+                    if and only if zero is an eigenvalue
+                    of <m>A</m>.
+                </p>
+
+            </statement>
+
+            <proof>
+
+                <p>
+                    Zero is an eigenvalue precisely when
+                    <md>
+                        \det(A-0I)=\det(A)=0.
+                    </md>
+                    This is precisely the condition that
+                    <m>A</m> is singular.
+                </p>
+
+            </proof>
+
+        </corollary>
+
     </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- COMPLEX EIGENVALUES AND EIGENVECTORS           -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd2-complex-eigenpairs">
+
+        <title>Complex Eigenvalues and Eigenvectors</title>
+
+        <p>
+            The method for finding eigenvectors does
+            not change when an eigenvalue is complex.
+            We continue to solve the homogeneous matrix
+            equation
+            <md>
+                (A-\lambda I)\vec{v}=\vec{0}.
+            </md>
+        </p>
+
+        <p>
+            The primary difference is that the components
+            of the eigenvector may now be complex numbers.
+        </p>
+
+        <example>
+
+            <title>Finding Complex Eigenvectors</title>
+
+            <statement>
+
+                <p>
+                    Determine the eigenvalues and
+                    eigenvectors of
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            1 \amp -2\\
+                            2 \amp 1
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    We previously determined that the
+                    eigenvalues are
+                    <md>
+                        \lambda_1=1+2i,
+                        \qquad
+                        \lambda_2=1-2i.
+                    </md>
+                </p>
+
+                <p>
+                    For <m>\lambda_1=1+2i</m>, we solve
+                    <md>
+                        \begin{pmatrix}
+                            -2i \amp -2\\
+                            2 \amp -2i
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            v_1\\
+                            v_2
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            0\\
+                            0
+                        \end{pmatrix}.
+                    </md>
+                    The first equation gives
+                    <md>
+                        <mrow>
+                            -2iv_1-2v_2=0
+                            \amp\iff v_2=-iv_1.
+                        </mrow>
+                    </md>
+                    Substituting this relationship into
+                    the second equation confirms that
+                    the second equation is also satisfied.
+                </p>
+
+                <p>
+                    Letting <m>v_1=1</m>, we obtain
+                    the representative eigenvector
+                    <md>
+                        \vec{v}_1=
+                        \begin{pmatrix}
+                            1\\
+                            -i
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Similarly, for <m>\lambda_2=1-2i</m>,
+                    the corresponding homogeneous matrix
+                    equation is
+                    <md>
+                        \begin{pmatrix}
+                            2i \amp -2\\
+                            2 \amp 2i
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            v_1\\
+                            v_2
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            0\\
+                            0
+                        \end{pmatrix}.
+                    </md>
+                    This gives <m>v_2=iv_1</m>,
+                    so we may select
+                    <md>
+                        \vec{v}_2=
+                        \begin{pmatrix}
+                            1\\
+                            i
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Notice that both the eigenvalues
+                    and the representative eigenvectors
+                    occur in complex conjugate pairs.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <theorem xml:id="thm-sd2-conjugate-eigenpairs">
+
+            <title>Complex Conjugate Eigenpairs</title>
+
+            <statement>
+
+                <p>
+                    Let <m>A</m> be a real matrix.
+                    If <m>(\lambda,\vec{v})</m> is
+                    a complex eigenpair of <m>A</m>,
+                    then
+                    <md>
+                        (\overline{\lambda},
+                        \overline{\vec{v}})
+                    </md>
+                    is also an eigenpair of <m>A</m>.
+                </p>
+
+            </statement>
+
+            <proof>
+
+                <p>
+                    Suppose
+                    <md>
+                        A\vec{v}=\lambda\vec{v}.
+                    </md>
+                    Taking the complex conjugate of
+                    both sides gives
+                    <md>
+                        \overline{A\vec{v}}
+                        =
+                        \overline{\lambda\vec{v}}.
+                    </md>
+                    Because the entries of <m>A</m>
+                    are real, we have
+                    <md>
+                        A\overline{\vec{v}}
+                        =
+                        \overline{\lambda}
+                        \overline{\vec{v}}.
+                    </md>
+                    Since the complex conjugate of a
+                    nonzero vector is nonzero,
+                    <m>\overline{\vec{v}}</m> is an
+                    eigenvector corresponding to
+                    <m>\overline{\lambda}</m>.
+                </p>
+
+            </proof>
+
+        </theorem>
+
+        <p>
+            Consequently, when a real matrix has two
+            complex conjugate eigenvalues, it is only
+            necessary to compute one corresponding
+            eigenvector. The other can be obtained
+            by taking its complex conjugate.
+        </p>
+
+        <p>
+            Although complex eigenvectors cannot be
+            interpreted as ordinary directions in
+            the real plane, their real and imaginary
+            components will allow us to construct
+            real-valued solutions to systems of
+            differential equations.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- REPEATED EIGENVALUES                           -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd2-repeated-eigenvalues">
+
+        <title>Repeated Eigenvalues</title>
+
+        <p>
+            When a characteristic polynomial has a
+            repeated root, it is natural to ask whether
+            the corresponding matrix still possesses
+            two distinct eigenvector directions.
+        </p>
+
+        <p>
+            The multiplicity of an eigenvalue as a
+            root of the characteristic polynomial
+            does not, by itself, answer this question.
+        </p>
+
+        <example>
+
+            <title>A Repeated Eigenvalue with One Eigenvector Direction</title>
+
+            <statement>
+
+                <p>
+                    Determine the eigenvalues and
+                    eigenvectors of
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            3 \amp 1\\
+                            0 \amp 3
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The characteristic polynomial is
+                    <md>
+                        p_A(\lambda)=(3-\lambda)^2.
+                    </md>
+                    Therefore, <m>\lambda=3</m> is
+                    an eigenvalue with algebraic
+                    multiplicity two.
+                </p>
+
+                <p>
+                    To determine the corresponding
+                    eigenvectors, solve
+                    <md>
+                        (A-3I)\vec{v}=\vec{0}.
+                    </md>
+                    Thus,
+                    <md>
+                        \begin{pmatrix}
+                            0 \amp 1\\
+                            0 \amp 0
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            v_1\\
+                            v_2
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            0\\
+                            0
+                        \end{pmatrix}.
+                    </md>
+                    The only restriction is
+                    <m>v_2=0</m>.
+                </p>
+
+                <p>
+                    Therefore, the eigenspace is
+                    <md>
+                        E_3=
+                        \left\{
+                            c
+                            \begin{pmatrix}
+                                1\\
+                                0
+                            \end{pmatrix}
+                            :c\in\R
+                        \right\}.
+                    </md>
+                    All corresponding eigenvectors lie
+                    on the horizontal axis.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <example>
+
+            <title>A Repeated Eigenvalue with Every Direction Preserved</title>
+
+            <statement>
+
+                <p>
+                    Determine the eigenvalues and
+                    eigenvectors of
+                    <md>
+                        B=
+                        \begin{pmatrix}
+                            3 \amp 0\\
+                            0 \amp 3
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    As in the previous example,
+                    <md>
+                        p_B(\lambda)=(3-\lambda)^2.
+                    </md>
+                    Thus, <m>\lambda=3</m> is again
+                    an eigenvalue with algebraic
+                    multiplicity two.
+                </p>
+
+                <p>
+                    However, the homogeneous matrix
+                    equation is now
+                    <md>
+                        (B-3I)\vec{v}
+                        =
+                        \begin{pmatrix}
+                            0 \amp 0\\
+                            0 \amp 0
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            v_1\\
+                            v_2
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            0\\
+                            0
+                        \end{pmatrix}.
+                    </md>
+                    This equation places no restrictions
+                    on the components of <m>\vec{v}</m>.
+                </p>
+
+                <p>
+                    Therefore,
+                    <md>
+                        E_3=\R^2.
+                    </md>
+                    Every nonzero vector in the plane
+                    is an eigenvector corresponding to
+                    <m>\lambda=3</m>.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <p>
+            The matrices in these two examples have
+            identical characteristic polynomials and
+            identical eigenvalues. However, their
+            eigenspaces are different.
+        </p>
+
+        <p>
+            This distinction will become important when
+            we solve systems associated with repeated
+            eigenvalues.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- LINEAR INDEPENDENCE                            -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd2-linear-independence">
+
+        <title>Linear Independence</title>
+
+        <p>
+            Finding eigenvectors provides us with
+            directions associated with a matrix.
+            However, knowing several eigenvectors does
+            not necessarily mean that we have found
+            several distinct directions.
+        </p>
+
+        <p>
+            Consider the vectors
+            <md>
+                \vec{u}=
+                \begin{pmatrix}
+                    1\\
+                    2
+                \end{pmatrix},
+                \qquad
+                \vec{v}=
+                \begin{pmatrix}
+                    3\\
+                    6
+                \end{pmatrix}.
+            </md>
+            Although these are different vectors,
+            they satisfy
+            <md>
+                \vec{v}=3\vec{u}.
+            </md>
+        </p>
+
+        <p>
+            Consequently, every linear combination
+            of the two vectors can be expressed as
+            a scalar multiple of <m>\vec{u}</m>:
+            <md>
+                <mrow>
+                    c_1\vec{u}+c_2\vec{v}
+                    \amp=c_1\vec{u}+3c_2\vec{u}
+                </mrow>
+                <mrow>
+                    \amp=(c_1+3c_2)\vec{u}.
+                </mrow>
+            </md>
+            The second vector does not provide an
+            additional direction.
+        </p>
+
+        <p>
+            By contrast, the vectors
+            <md>
+                \vec{u}=
+                \begin{pmatrix}
+                    1\\
+                    2
+                \end{pmatrix},
+                \qquad
+                \vec{w}=
+                \begin{pmatrix}
+                    2\\
+                    1
+                \end{pmatrix}
+            </md>
+            cannot be expressed as scalar multiples
+            of one another.
+        </p>
+
+        <p>
+            Their linear combinations generate the
+            entire plane rather than a single line.
+            Neither vector is redundant.
+        </p>
+
+        <definition xml:id="def-sd2-linear-independence">
+
+            <title>Linear Independence and Linear Dependence</title>
+
+            <idx><h>linear independence</h></idx>
+            <idx><h>linear dependence</h></idx>
+
+            <statement>
+
+                <p>
+                    Two vectors <m>\vec{u}</m> and
+                    <m>\vec{v}</m> are
+                    <term>linearly independent</term>
+                    if the equation
+                    <md>
+                        c_1\vec{u}+c_2\vec{v}=\vec{0}
+                    </md>
+                    has only the trivial solution
+                    <md>
+                        c_1=c_2=0.
+                    </md>
+                </p>
+
+                <p>
+                    The vectors are
+                    <term>linearly dependent</term>
+                    if there exists a solution to
+                    the equation in which at least
+                    one of the scalars is nonzero.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <p>
+            Linear dependence means that a nontrivial
+            linear combination of the vectors produces
+            the zero vector.
+        </p>
+
+        <p>
+            For two nonzero real vectors in the plane,
+            this occurs precisely when the vectors
+            lie on the same line through the origin.
+        </p>
+
+        <example>
+
+            <title>Determining Linear Dependence</title>
+
+            <statement>
+
+                <p>
+                    Determine whether
+                    <md>
+                        \vec{u}=
+                        \begin{pmatrix}
+                            2\\
+                            -3
+                        \end{pmatrix},
+                        \qquad
+                        \vec{v}=
+                        \begin{pmatrix}
+                            -4\\
+                            6
+                        \end{pmatrix}
+                    </md>
+                    are linearly independent.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    Notice that
+                    <md>
+                        \vec{v}=-2\vec{u}.
+                    </md>
+                    Therefore,
+                    <md>
+                        2\vec{u}+\vec{v}=\vec{0}.
+                    </md>
+                    The coefficients of this linear
+                    combination are not both zero.
+                </p>
+
+                <p>
+                    Consequently, the vectors are
+                    linearly dependent.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <example>
+
+            <title>Determining Linear Independence</title>
+
+            <statement>
+
+                <p>
+                    Determine whether
+                    <md>
+                        \vec{u}=
+                        \begin{pmatrix}
+                            2\\
+                            1
+                        \end{pmatrix},
+                        \qquad
+                        \vec{v}=
+                        \begin{pmatrix}
+                            1\\
+                            3
+                        \end{pmatrix}
+                    </md>
+                    are linearly independent.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    Consider the equation
+                    <md>
+                        c_1\vec{u}+c_2\vec{v}=\vec{0}.
+                    </md>
+                    Substituting the vectors gives
+                    <md>
+                        c_1
+                        \begin{pmatrix}
+                            2\\
+                            1
+                        \end{pmatrix}
+                        +
+                        c_2
+                        \begin{pmatrix}
+                            1\\
+                            3
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            0\\
+                            0
+                        \end{pmatrix}.
+                    </md>
+                    Equating components,
+                    <md>
+                        <mrow>
+                            2c_1+c_2\amp=0
+                        </mrow>
+                        <mrow>
+                            c_1+3c_2\amp=0.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    The first equation gives
+                    <m>c_2=-2c_1</m>. Substituting
+                    into the second equation,
+                    <md>
+                        c_1-6c_1=-5c_1=0.
+                    </md>
+                    Therefore,
+                    <md>
+                        c_1=c_2=0.
+                    </md>
+                    Since the only solution is the
+                    trivial solution, the vectors
+                    are linearly independent.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <remark>
+
+            <title>The Zero Vector and Linear Dependence</title>
+
+            <p>
+                Any collection of vectors containing
+                the zero vector is linearly dependent.
+            </p>
+
+            <p>
+                For example, if <m>\vec{v}=\vec{0}</m>,
+                then
+                <md>
+                    0\vec{u}+1\vec{v}=\vec{0}.
+                </md>
+                The coefficients are not both zero,
+                so the vectors are linearly dependent.
+            </p>
+
+        </remark>
+
+        <paragraphs>
+
+            <title>Linear Independence and Determinants</title>
+
+            <p>
+                Recall from SD1 that matrix-vector
+                multiplication can be interpreted as
+                a linear combination of the columns
+                of a matrix.
+            </p>
+
+            <p>
+                If
+                <md>
+                    \vec{u}=
+                    \begin{pmatrix}
+                        u_1\\
+                        u_2
+                    \end{pmatrix},
+                    \qquad
+                    \vec{v}=
+                    \begin{pmatrix}
+                        v_1\\
+                        v_2
+                    \end{pmatrix},
+                </md>
+                then
+                <md>
+                    c_1\vec{u}+c_2\vec{v}
+                    =
+                    \begin{pmatrix}
+                        u_1 \amp v_1\\
+                        u_2 \amp v_2
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        c_1\\
+                        c_2
+                    \end{pmatrix}.
+                </md>
+            </p>
+
+            <p>
+                Therefore, determining whether the vectors
+                are linearly independent is equivalent
+                to determining whether the homogeneous
+                matrix equation
+                <md>
+                    \begin{pmatrix}
+                        u_1 \amp v_1\\
+                        u_2 \amp v_2
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        c_1\\
+                        c_2
+                    \end{pmatrix}
+                    =
+                    \begin{pmatrix}
+                        0\\
+                        0
+                    \end{pmatrix}
+                </md>
+                has only the trivial solution.
+            </p>
+
+            <p>
+                This occurs precisely when the matrix
+                formed from the vectors is nonsingular.
+            </p>
+
+            <theorem xml:id="thm-sd2-determinant-independence">
+
+                <title>Determining Linear Independence Using Determinants</title>
+
+                <statement>
+
+                    <p>
+                        Let <m>\vec{u}</m> and
+                        <m>\vec{v}</m> be vectors
+                        in <m>\R^2</m> or
+                        <m>\mathbb{C}^2</m>.
+                        The vectors are linearly
+                        independent if and only if
+                        <md>
+                            \det
+                            \begin{pmatrix}
+                                u_1 \amp v_1\\
+                                u_2 \amp v_2
+                            \end{pmatrix}
+                            \ne0.
+                        </md>
+                    </p>
+
+                </statement>
+
+            </theorem>
+
+            <figure xml:id="fig-sd2-linear-independence">
+
+                <caption>
+                    Investigating the relationship between
+                    linear independence, determinants,
+                    and the area of a parallelogram.
+                </caption>
+
+                <interactive label="sd2-linear-independence"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="3:2">
+
+                    <slate surface="doenetml">
+                        <xi:include href="img/sd2-linear-independence.doenetml"
+                                    parse="text"/>
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+            <p>
+                For real vectors in the plane, the
+                magnitude of the determinant is the
+                area of the parallelogram generated
+                by the vectors.
+            </p>
+
+            <p>
+                If the determinant is zero, the
+                parallelogram collapses to a line
+                segment or a point. The vectors do
+                not provide two independent directions.
+            </p>
+
+        </paragraphs>
+
+        <example>
+
+            <title>Using a Determinant to Test Linear Independence</title>
+
+            <statement>
+
+                <p>
+                    Determine whether
+                    <md>
+                        \vec{u}=
+                        \begin{pmatrix}
+                            3\\
+                            2
+                        \end{pmatrix},
+                        \qquad
+                        \vec{v}=
+                        \begin{pmatrix}
+                            -1\\
+                            4
+                        \end{pmatrix}
+                    </md>
+                    are linearly independent.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    Forming a matrix whose columns
+                    are the given vectors,
+                    <md>
+                        <mrow>
+                            \det
+                            \begin{pmatrix}
+                                3 \amp -1\\
+                                2 \amp 4
+                            \end{pmatrix}
+                            \amp=12+2
+                        </mrow>
+                        <mrow>
+                            \amp=14.
+                        </mrow>
+                    </md>
+                    Since the determinant is nonzero,
+                    the vectors are linearly independent.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <example>
+
+            <title>Linear Independence of Parameterized Vectors</title>
+
+            <statement>
+
+                <p>
+                    Determine all values of <m>k</m>
+                    for which the vectors
+                    <md>
+                        \vec{u}=
+                        \begin{pmatrix}
+                            2\\
+                            3
+                        \end{pmatrix},
+                        \qquad
+                        \vec{v}=
+                        \begin{pmatrix}
+                            k\\
+                            6
+                        \end{pmatrix}
+                    </md>
+                    are linearly independent.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The determinant of the matrix
+                    formed from the vectors is
+                    <md>
+                        \det
+                        \begin{pmatrix}
+                            2 \amp k\\
+                            3 \amp 6
+                        \end{pmatrix}
+                        =12-3k.
+                    </md>
+                    The determinant is zero when
+                    <m>k=4</m>.
+                </p>
+
+                <p>
+                    Therefore, the vectors are
+                    linearly independent for every
+                    <m>k\ne4</m>.
+                </p>
+
+                <p>
+                    When <m>k=4</m>, we have
+                    <md>
+                        \vec{v}=
+                        \begin{pmatrix}
+                            4\\
+                            6
+                        \end{pmatrix}
+                        =
+                        2\vec{u},
+                    </md>
+                    so the vectors are linearly dependent.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <paragraphs>
+
+            <title>Independent Vectors as a Coordinate System</title>
+
+            <p>
+                Suppose <m>\vec{u}</m> and <m>\vec{v}</m>
+                are linearly independent vectors in
+                <m>\R^2</m>.
+            </p>
+
+            <p>
+                Every vector <m>\vec{x}\in\R^2</m>
+                can then be expressed uniquely as
+                <md>
+                    \vec{x}=c_1\vec{u}+c_2\vec{v}.
+                </md>
+            </p>
+
+            <p>
+                To see why, write this relationship as
+                <md>
+                    \begin{pmatrix}
+                        u_1 \amp v_1\\
+                        u_2 \amp v_2
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        c_1\\
+                        c_2
+                    \end{pmatrix}
+                    =
+                    \vec{x}.
+                </md>
+                Since the columns are linearly independent,
+                the coefficient matrix is nonsingular.
+                Therefore, the equation has a unique
+                solution for every vector <m>\vec{x}</m>.
+            </p>
+
+            <p>
+                Consequently, two linearly independent
+                vectors provide an alternative way to
+                describe every point in the plane.
+            </p>
+
+            <p>
+                When these vectors are eigenvectors of
+                a matrix, this alternative representation
+                will simplify the study of systems of
+                differential equations.
+            </p>
+
+        </paragraphs>
+
+        <example>
+
+            <title>Expressing a Vector Using Independent Directions</title>
+
+            <statement>
+
+                <p>
+                    Express the vector
+                    <md>
+                        \vec{x}=
+                        \begin{pmatrix}
+                            5\\
+                            -1
+                        \end{pmatrix}
+                    </md>
+                    as a linear combination of
+                    <md>
+                        \vec{v}_1=
+                        \begin{pmatrix}
+                            1\\
+                            1
+                        \end{pmatrix},
+                        \qquad
+                        \vec{v}_2=
+                        \begin{pmatrix}
+                            1\\
+                            -2
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    We seek scalars satisfying
+                    <md>
+                        c_1
+                        \begin{pmatrix}
+                            1\\
+                            1
+                        \end{pmatrix}
+                        +
+                        c_2
+                        \begin{pmatrix}
+                            1\\
+                            -2
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            5\\
+                            -1
+                        \end{pmatrix}.
+                    </md>
+                    Equating components,
+                    <md>
+                        <mrow>
+                            c_1+c_2\amp=5
+                        </mrow>
+                        <mrow>
+                            c_1-2c_2\amp=-1.
+                        </mrow>
+                    </md>
+                    Solving this system gives
+                    <md>
+                        c_1=3,
+                        \qquad
+                        c_2=2.
+                    </md>
+                    Therefore,
+                    <md>
+                        \vec{x}=3\vec{v}_1+2\vec{v}_2.
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- INDEPENDENCE OF EIGENVECTORS                    -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd2-independent-eigenvectors">
+
+        <title>Linear Independence of Eigenvectors</title>
+
+        <p>
+            We have established that two linearly
+            independent vectors provide two independent
+            directions through which every vector in
+            the plane can be represented.
+        </p>
+
+        <p>
+            We now investigate when the eigenvectors
+            of a matrix provide such directions.
+        </p>
+
+        <theorem xml:id="thm-sd2-distinct-eigenvalues-independence">
+
+            <title>Eigenvectors Corresponding to Distinct Eigenvalues</title>
+
+            <statement>
+
+                <p>
+                    Suppose <m>\vec{v}_1</m> and
+                    <m>\vec{v}_2</m> are eigenvectors
+                    of a matrix <m>A</m> corresponding
+                    to distinct eigenvalues
+                    <m>\lambda_1</m> and
+                    <m>\lambda_2</m>.
+                </p>
+
+                <p>
+                    Then <m>\vec{v}_1</m> and
+                    <m>\vec{v}_2</m> are linearly
+                    independent.
+                </p>
+
+            </statement>
+
+            <proof>
+
+                <p>
+                    Suppose
+                    <md>
+                        c_1\vec{v}_1+c_2\vec{v}_2
+                        =\vec{0}.
+                    </md>
+                    Applying the matrix <m>A</m> to
+                    both sides gives
+                    <md>
+                        c_1A\vec{v}_1+c_2A\vec{v}_2
+                        =\vec{0}.
+                    </md>
+                    Since the vectors are eigenvectors,
+                    <md>
+                        c_1\lambda_1\vec{v}_1+
+                        c_2\lambda_2\vec{v}_2
+                        =\vec{0}.
+                    </md>
+                </p>
+
+                <p>
+                    Multiplying the original equation
+                    by <m>\lambda_2</m> gives
+                    <md>
+                        c_1\lambda_2\vec{v}_1+
+                        c_2\lambda_2\vec{v}_2
+                        =\vec{0}.
+                    </md>
+                    Subtracting these two equations,
+                    <md>
+                        c_1(\lambda_1-\lambda_2)
+                        \vec{v}_1=\vec{0}.
+                    </md>
+                </p>
+
+                <p>
+                    Because <m>\lambda_1\ne\lambda_2</m>
+                    and <m>\vec{v}_1\ne\vec{0}</m>,
+                    we must have <m>c_1=0</m>.
+                </p>
+
+                <p>
+                    Substituting into the original
+                    equation gives
+                    <md>
+                        c_2\vec{v}_2=\vec{0}.
+                    </md>
+                    Since <m>\vec{v}_2\ne\vec{0}</m>,
+                    we must also have <m>c_2=0</m>.
+                </p>
+
+                <p>
+                    Therefore, the vectors are
+                    linearly independent.
+                </p>
+
+            </proof>
+
+        </theorem>
+
+        <p>
+            This theorem guarantees that a real
+            <m>2\times2</m> matrix with two distinct
+            real eigenvalues possesses two linearly
+            independent real eigenvectors.
+        </p>
+
+        <p>
+            Consequently, every vector in the plane
+            can be expressed uniquely as a linear
+            combination of these eigenvectors.
+        </p>
+
+        <example>
+
+            <title>Distinct Eigenvalues and Independent Directions</title>
+
+            <statement>
+
+                <p>
+                    Consider the matrix
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            4 \amp 1\\
+                            2 \amp 3
+                        \end{pmatrix}.
+                    </md>
+                    Explain why the eigenvectors
+                    <md>
+                        \vec{v}_1=
+                        \begin{pmatrix}
+                            1\\
+                            1
+                        \end{pmatrix},
+                        \qquad
+                        \vec{v}_2=
+                        \begin{pmatrix}
+                            1\\
+                            -2
+                        \end{pmatrix}
+                    </md>
+                    are linearly independent.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    These eigenvectors correspond
+                    to the distinct eigenvalues
+                    <m>\lambda_1=5</m> and
+                    <m>\lambda_2=2</m>.
+                    Therefore, they must be linearly
+                    independent.
+                </p>
+
+                <p>
+                    We can also verify their independence
+                    directly:
+                    <md>
+                        \det
+                        \begin{pmatrix}
+                            1 \amp 1\\
+                            1 \amp -2
+                        \end{pmatrix}
+                        =-3\ne0.
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+        <paragraphs>
+
+            <title>Independent Eigenvectors for Repeated Eigenvalues</title>
+
+            <p>
+                When an eigenvalue is repeated,
+                the previous theorem does not apply.
+                We must investigate the corresponding
+                eigenspace to determine how many
+                linearly independent eigenvectors
+                can be obtained.
+            </p>
+
+            <p>
+                Recall the matrices
+                <md>
+                    A=
+                    \begin{pmatrix}
+                        3 \amp 1\\
+                        0 \amp 3
+                    \end{pmatrix},
+                    \qquad
+                    B=
+                    \begin{pmatrix}
+                        3 \amp 0\\
+                        0 \amp 3
+                    \end{pmatrix}.
+                </md>
+                Both matrices have the repeated
+                eigenvalue <m>\lambda=3</m>.
+            </p>
+
+            <p>
+                For <m>A</m>, every eigenvector is
+                a scalar multiple of
+                <md>
+                    \begin{pmatrix}
+                        1\\
+                        0
+                    \end{pmatrix}.
+                </md>
+                Therefore, it is impossible to select
+                two linearly independent eigenvectors.
+            </p>
+
+            <p>
+                For <m>B</m>, every nonzero vector
+                is an eigenvector. In particular,
+                we may select
+                <md>
+                    \vec{v}_1=
+                    \begin{pmatrix}
+                        1\\
+                        0
+                    \end{pmatrix},
+                    \qquad
+                    \vec{v}_2=
+                    \begin{pmatrix}
+                        0\\
+                        1
+                    \end{pmatrix}.
+                </md>
+                These vectors are linearly independent.
+            </p>
+
+            <definition xml:id="def-sd2-eigenvalue-multiplicity">
+
+                <title>Algebraic and Geometric Multiplicity</title>
+
+                <idx><h>algebraic multiplicity</h></idx>
+                <idx><h>geometric multiplicity</h></idx>
+
+                <statement>
+
+                    <p>
+                        The <term>algebraic multiplicity</term>
+                        of an eigenvalue is its multiplicity
+                        as a root of the characteristic
+                        polynomial.
+                    </p>
+
+                    <p>
+                        The <term>geometric multiplicity</term>
+                        of an eigenvalue is the maximum
+                        number of linearly independent
+                        eigenvectors that can be selected
+                        from its corresponding eigenspace.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                Both matrices have an eigenvalue with
+                algebraic multiplicity two.
+                However, the geometric multiplicity
+                is one for <m>A</m> and two for <m>B</m>.
+            </p>
+
+            <p>
+                This difference will determine whether
+                ordinary eigenvectors are sufficient
+                to construct the general solution
+                of the corresponding system of
+                differential equations.
+            </p>
+
+        </paragraphs>
+
+        <paragraphs>
+
+            <title>Complex Eigenvectors and Real Independent Directions</title>
+
+            <p>
+                Suppose a real matrix has a nonreal
+                eigenvalue
+                <md>
+                    \lambda=\alpha+i\beta,
+                    \qquad \beta\ne0,
+                </md>
+                with corresponding eigenvector
+                <md>
+                    \vec{v}=\vec{p}+i\vec{q},
+                </md>
+                where <m>\vec{p}</m> and <m>\vec{q}</m>
+                are real vectors.
+            </p>
+
+            <p>
+                Substituting into the eigenvector
+                relationship gives
+                <md>
+                    <mrow>
+                        A(\vec{p}+i\vec{q})
+                        \amp=
+                        (\alpha+i\beta)
+                        (\vec{p}+i\vec{q})
+                    </mrow>
+                    <mrow>
+                        A\vec{p}+iA\vec{q}
+                        \amp=
+                        (\alpha\vec{p}-\beta\vec{q})
+                        +
+                        i(\beta\vec{p}+\alpha\vec{q}).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Equating the real and imaginary parts,
+                <md>
+                    <mrow>
+                        A\vec{p}
+                        \amp=
+                        \alpha\vec{p}-\beta\vec{q}
+                    </mrow>
+                    <mrow>
+                        A\vec{q}
+                        \amp=
+                        \beta\vec{p}+\alpha\vec{q}.
+                    </mrow>
+                </md>
+                These relationships describe how the
+                matrix mixes the two real vectors.
+            </p>
+
+            <p>
+                The vectors <m>\vec{p}</m> and
+                <m>\vec{q}</m> must be linearly
+                independent. Otherwise, the complex
+                eigenvector could be expressed as
+                a complex scalar multiple of a
+                nonzero real vector, which would
+                then be an eigenvector of a real
+                matrix with a nonreal eigenvalue.
+                This is impossible.
+            </p>
+
+            <p>
+                Thus, although the matrix has no
+                real eigenvectors, its complex
+                eigenvectors still provide two
+                independent real directions.
+            </p>
+
+            <p>
+                We will use these directions to
+                construct real-valued solutions
+                when solving systems with complex
+                eigenvalues.
+            </p>
+
+        </paragraphs>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- CONNECTION TO DIFFERENTIAL EQUATIONS           -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd2-connection-to-systems">
+
+        <title>Connecting Eigenpairs to Differential Equations</title>
+
+        <p>
+            Our investigation of eigenvalues and
+            eigenvectors has been motivated by the
+            system
+            <md>
+                \vec{x}'=A\vec{x}.
+            </md>
+        </p>
+
+        <p>
+            Recall that a matrix transforms a general
+            state vector into a rate vector that may
+            point in a different direction.
+        </p>
+
+        <p>
+            However, suppose the state vector is a
+            scalar multiple of an eigenvector:
+            <md>
+                \vec{x}(t)=f(t)\vec{v},
+            </md>
+            where
+            <md>
+                A\vec{v}=\lambda\vec{v}.
+            </md>
+            The vector <m>\vec{v}</m> is fixed,
+            while the scalar function <m>f(t)</m>
+            describes how the state changes with time.
+        </p>
+
+        <p>
+            Differentiating,
+            <md>
+                \vec{x}'(t)=f'(t)\vec{v}.
+            </md>
+            Applying the matrix to the state vector,
+            <md>
+                <mrow>
+                    A\vec{x}(t)
+                    \amp=A(f(t)\vec{v})
+                </mrow>
+                <mrow>
+                    \amp=f(t)A\vec{v}
+                </mrow>
+                <mrow>
+                    \amp=\lambda f(t)\vec{v}.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            Therefore, the system
+            <m>\vec{x}'=A\vec{x}</m> becomes
+            <md>
+                f'(t)\vec{v}
+                =
+                \lambda f(t)\vec{v}.
+            </md>
+            Since <m>\vec{v}</m> is nonzero,
+            this is equivalent to the scalar
+            differential equation
+            <md>
+                f'(t)=\lambda f(t).
+            </md>
+        </p>
+
+        <p>
+            This is a familiar first-order
+            differential equation whose solutions
+            are
+            <md>
+                f(t)=Ce^{\lambda t}.
+            </md>
+        </p>
+
+        <p>
+            Consequently, the original system
+            possesses solutions of the form
+            <md>
+                \vec{x}(t)=Ce^{\lambda t}\vec{v}.
+            </md>
+        </p>
+
+        <p>
+            The eigenvector identifies a direction
+            along which the system can evolve,
+            while the eigenvalue determines the
+            exponential rate of change along that
+            direction.
+        </p>
+
+        <remark>
+
+            <title>Matrix Transformations and Continuous Change</title>
+
+            <p>
+                A negative real eigenvalue reverses
+                the direction of an eigenvector when
+                the matrix is applied directly.
+            </p>
+
+            <p>
+                In a differential equation, however,
+                a negative real eigenvalue produces
+                an exponentially decreasing factor
+                <m>e^{\lambda t}</m>.
+                This factor remains positive for
+                every finite real value of <m>t</m>.
+            </p>
+
+            <p>
+                Therefore, a solution evolving along
+                a real eigenvector direction approaches
+                the origin when <m>\lambda&lt;0</m>,
+                rather than repeatedly reversing
+                direction.
+            </p>
+
+        </remark>
+
+        <p>
+            If a matrix has two linearly independent
+            real eigenvectors, then every initial
+            state in the plane can be expressed as
+            a linear combination of those vectors.
+        </p>
+
+        <p>
+            This suggests that we may be able to
+            construct solutions to the system by
+            combining simpler solutions associated
+            with the individual eigenvectors.
+        </p>
+
+        <p>
+            Developing this method will be the focus
+            of the next section.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- SYNTHESIS                                      -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd2-synthesis">
+
+        <title>Synthesis</title>
+
+        <p>
+            Eigenvalues and eigenvectors reveal
+            structural properties of a matrix that
+            are not immediately apparent from its
+            individual entries.
+        </p>
+
+        <table xml:id="tab-sd2-synthesis">
+
+            <caption>
+                Summary of the mathematical relationships
+                developed in this section.
+            </caption>
+
+            <tabular>
+
+                <row header="yes" bottom="minor">
+                    <cell>Concept</cell>
+                    <cell>Mathematical relationship</cell>
+                    <cell>Interpretation</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Eigenpair</cell>
+                    <cell>
+                        <m>A\vec{v}=\lambda\vec{v}</m>
+                    </cell>
+                    <cell>
+                        A vector is transformed into
+                        a scalar multiple of itself.
+                    </cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Eigenvalues</cell>
+                    <cell>
+                        <m>\det(A-\lambda I)=0</m>
+                    </cell>
+                    <cell>
+                        The shifted matrix must be
+                        singular.
+                    </cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Eigenvectors</cell>
+                    <cell>
+                        <m>(A-\lambda I)\vec{v}=\vec{0}</m>
+                    </cell>
+                    <cell>
+                        Nonzero solutions to a
+                        homogeneous matrix equation.
+                    </cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Eigenspace</cell>
+                    <cell>
+                        <m>E_\lambda=\ker(A-\lambda I)</m>
+                    </cell>
+                    <cell>
+                        All eigenvectors for a fixed
+                        eigenvalue, together with zero.
+                    </cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Linear independence</cell>
+                    <cell>
+                        <m>\det(\vec{u}\ \vec{v})\ne0</m>
+                    </cell>
+                    <cell>
+                        Two vectors in the plane
+                        provide independent directions.
+                    </cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Distinct eigenvalues</cell>
+                    <cell>
+                        <m>\lambda_1\ne\lambda_2</m>
+                    </cell>
+                    <cell>
+                        Corresponding eigenvectors
+                        are linearly independent.
+                    </cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>System of differential equations</cell>
+                    <cell>
+                        <m>\vec{x}(t)=e^{\lambda t}\vec{v}</m>
+                    </cell>
+                    <cell>
+                        An eigenpair generates a
+                        solution to the system.
+                    </cell>
+                </row>
+
+            </tabular>
+
+        </table>
+
+        <p>
+            For real <m>2\times2</m> matrices, the
+            possible eigenvalue structures can be
+            summarized as follows.
+        </p>
+
+        <table xml:id="tab-sd2-system-classification">
+
+            <caption>
+                Eigenvalue structures of real two-by-two
+                matrices and their implications for
+                solving systems.
+            </caption>
+
+            <tabular>
+
+                <row header="yes" bottom="minor">
+                    <cell>Eigenvalue structure</cell>
+                    <cell>Available directions</cell>
+                    <cell>Connection to systems</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Distinct real eigenvalues</cell>
+                    <cell>
+                        Two independent real eigenvectors
+                    </cell>
+                    <cell>
+                        Combine two real exponential
+                        solutions.
+                    </cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Complex conjugate eigenvalues</cell>
+                    <cell>
+                        Two independent complex
+                        eigenvectors; independent real
+                        and imaginary components
+                    </cell>
+                    <cell>
+                        Construct real solutions from
+                        complex exponential solutions.
+                    </cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>
+                        Repeated real eigenvalue with
+                        geometric multiplicity two
+                    </cell>
+                    <cell>
+                        Two independent real eigenvectors
+                    </cell>
+                    <cell>
+                        Ordinary eigenvectors are
+                        sufficient.
+                    </cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>
+                        Repeated real eigenvalue with
+                        geometric multiplicity one
+                    </cell>
+                    <cell>
+                        Only one independent
+                        eigenvector direction
+                    </cell>
+                    <cell>
+                        An additional solution
+                        construction is necessary.
+                    </cell>
+                </row>
+
+            </tabular>
+
+        </table>
+
+        <p>
+            In SD1, matrix algebra allowed us to
+            represent and manipulate relationships
+            among several quantities simultaneously.
+        </p>
+
+        <p>
+            In SD2, eigenvalues and eigenvectors
+            have allowed us to identify simpler
+            relationships contained within those
+            multidimensional transformations.
+        </p>
+
+        <p>
+            In the following sections, we will use
+            these relationships to construct solutions
+            and interpret the behavior of systems of
+            differential equations.
+        </p>
+
+    </subsection>
+
 </section>

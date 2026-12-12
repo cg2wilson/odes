@@ -1,0 +1,57 @@
+<p>
+    Move the time slider to observe how the state
+    changes along its trajectory.
+</p>
+
+<slider name="t" from="0" to="3" step="0.05"
+        initialValue="0.5" showValue="true">
+    <label>Time t</label>
+</slider>
+
+<math name="x1" simplify>2*e^(-$t)</math>
+<math name="x2" simplify>3*e^(-2*$t)</math>
+
+<graph xmin="-0.5" xmax="4" ymin="-0.5" ymax="4">
+
+    <xLabel>x_1</xLabel>
+    <yLabel>x_2</yLabel>
+
+    <curve parMin="0" parMax="6" styleNumber="1">
+        (2*e^(-x),3*e^(-2*x))
+    </curve>
+
+    <point fixed="true" styleNumber="3">
+        (2,3)
+    </point>
+
+    <vector tail="(0,0)"
+            head="($x1,$x2)"
+            styleNumber="2"
+            fixed="true"/>
+
+    <vector tail="($x1,$x2)"
+            head="(0.75*$x1,0.5*$x2)"
+            styleNumber="3"
+            fixed="true"/>
+
+    <point fixed="true" styleNumber="1">
+        ($x1,$x2)
+    </point>
+
+</graph>
+
+<p>
+    Current state:
+    <math simplify>($x1,$x2)</math>
+</p>
+
+<p>
+    Instantaneous rate of change:
+    <math simplify>(-$x1,-2*$x2)</math>
+</p>
+
+<p>
+    The vector based at the current state represents
+    one-fourth of its instantaneous rate of change.
+    Its direction is tangent to the trajectory.
+</p>

@@ -1,70 +1,2707 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<section xml:id="so3" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="so3"
+         xmlns:xi="http://www.w3.org/2001/XInclude">
+
     <title>SO3: The Laplace Transform (Second-Order Equations)</title>
+
     <objectives>
         <ul>
             <li>
                 <p>
-                    I can use the Laplace transform to solve second-order, linear differential equations.
+                    I can use the Laplace transform to solve
+                    second-order, linear differential equations.
                 </p>
             </li>
         </ul>
     </objectives>
-   <subsection xml:id="sec-laplace-second-order-deriv">
-    <title>The Laplace Transform for Second-Order Derivatives</title>
-        <assemblage>
-            <title>Laplace Transform of a Second Derivative</title>
+
+
+    <!-- ============================================== -->
+    <!-- MOTIVATION                                    -->
+    <!-- ============================================== -->
+
+    <introduction>
+
+        <p>
+            In SO1, we investigated how the characteristic
+            polynomial associated with a linear homogeneous
+            differential equation determines the structure
+            of its solution family.
+        </p>
+
+        <p>
+            In SO2, we extended this investigation to
+            nonhomogeneous differential equations by
+            decomposing their general solutions into
+            homogeneous and particular components.
+        </p>
+
+        <p>
+            Both approaches allow us to solve initial
+            value problems. However, the initial conditions
+            are typically incorporated only after we have
+            determined the general solution.
+        </p>
+
+        <p>
+            Consider, for example, the initial value problem
+            <md>
+                <mrow>
+                    y''+3y'+2y\amp=6,
+                </mrow>
+                <mrow>
+                    y(0)\amp=1,
+                </mrow>
+                <mrow>
+                    y'(0)\amp=0.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            Using the methods developed in SO1 and SO2,
+            we would first determine the characteristic
+            roots and construct the homogeneous solution
+            <md>
+                y_h=c_1e^{-t}+c_2e^{-2t}.
+            </md>
+        </p>
+
+        <p>
+            We would then determine a particular solution,
+            <md>
+                y_p=3,
+            </md>
+            and combine these components to obtain the
+            general solution
+            <md>
+                y=c_1e^{-t}+c_2e^{-2t}+3.
+            </md>
+        </p>
+
+        <p>
+            Finally, we would use the initial conditions
+            to determine the values of the arbitrary
+            constants.
+        </p>
+
+        <p>
+            This approach is effective, but it treats the
+            differential equation, forcing term, and
+            initial conditions in separate stages.
+        </p>
+
+        <p>
+            Recall that in FO3 we developed an alternative
+            approach to solving first-order linear
+            differential equations: the Laplace transform.
+            By changing the representation of a differential
+            equation, we were able to transform an initial
+            value problem into an algebraic equation.
+        </p>
+
+        <p>
+            We now extend that approach to second-order
+            linear differential equations.
+        </p>
+
+        <figure xml:id="fig-so3-transform-process">
+
+            <caption>
+                Two approaches to solving a linear
+                nonhomogeneous initial value problem.
+            </caption>
+
+            <image width="95%">
+                <xi:include href="img/so3-transform-process.xml"/>
+            </image>
+
+        </figure>
+
+        <p>
+            Our guiding question throughout this section is:
+            <em>
+                What becomes easier when we change the
+                representation of a second-order initial
+                value problem?
+            </em>
+        </p>
+
+    </introduction>
+
+
+    <!-- ============================================== -->
+    <!-- TRANSFORMS OF DERIVATIVES                     -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-laplace-second-order-deriv">
+
+        <title>The Laplace Transform for Second-Order Derivatives</title>
+
+        <p>
+            Recall that the Laplace transform of a function
+            <m>f(t)</m> is defined by
+            <md>
+                F(s)=\mathcal{L}(f(t))
+                =\int_0^\infty e^{-st}f(t)\,dt,
+            </md>
+            whenever the integral converges.
+        </p>
+
+        <p>
+            In <xref ref="sec-laplace-transform-solving-first-order"/>,
+            we developed the relationship
+            <md>
+                \mathcal{L}(f'(t))=sF(s)-f(0).
+            </md>
+        </p>
+
+        <p>
+            This relationship is particularly important
+            because differentiation in the time domain
+            becomes multiplication by <m>s</m> in the
+            Laplace domain, together with a correction
+            involving the initial value of the function.
+        </p>
+
+
+        <subsubsection xml:id="sec-so3-second-derivative-development">
+
+            <title>Extending the First-Derivative Formula</title>
+
             <p>
-                Using the techniques developed in <xref ref="sec-laplace-transform-solving-first-order"/>, it can be shown that, given a function <m>f(t)</m>,
+                A second derivative is itself the derivative
+                of a first derivative. Consequently, we
+                can apply the first-derivative transform
+                formula to the function <m>f'(t)</m>.
+            </p>
+
+            <p>
+                Doing so gives
                 <md>
-                    \mathcal{L}(f''(t)) = s^2F(s) - sf(0) - f'(0)
+                    <mrow>
+                        \mathcal{L}(f''(t))
+                        \amp=\mathcal{L}((f'(t))')
+                        ,
+                    </mrow>
+                    <mrow>
+                        \amp=s\mathcal{L}(f'(t))-f'(0).
+                    </mrow>
                 </md>
             </p>
+
+            <p>
+                Substituting the formula for the Laplace
+                transform of the first derivative gives
+                <md>
+                    <mrow>
+                        \mathcal{L}(f''(t))
+                        \amp=s[sF(s)-f(0)]-f'(0),
+                    </mrow>
+                    <mrow>
+                        \amp=s^2F(s)-sf(0)-f'(0).
+                    </mrow>
+                </md>
+            </p>
+
+            <theorem xml:id="thm-so3-second-derivative-transform">
+
+                <title>Laplace Transform of a Second Derivative</title>
+
+                <statement>
+
+                    <p>
+                        Suppose <m>f</m> and <m>f'</m>
+                        are continuous and of exponential
+                        order on <m>[0,\infty)</m>, and
+                        <m>f''</m> is piecewise continuous
+                        on every bounded interval.
+                    </p>
+
+                    <p>
+                        For sufficiently large <m>s</m>,
+                        <md>
+                            \mathcal{L}(f''(t))
+                            =s^2F(s)-sf(0)-f'(0),
+                        </md>
+                        where <m>F(s)=\mathcal{L}(f(t))</m>.
+                    </p>
+
+                </statement>
+
+            </theorem>
+
+            <p>
+                Notice that both initial values,
+                <m>f(0)</m> and <m>f'(0)</m>, appear
+                naturally in the transformed expression.
+            </p>
+
+            <p>
+                This is not an additional step imposed
+                upon the solution process. Rather, the
+                initial values arise directly from the
+                relationship between differentiation
+                and the Laplace transform.
+            </p>
+
+            <example>
+
+                <title>Transforming a Second Derivative</title>
+
+                <statement>
+
+                    <p>
+                        Suppose
+                        <md>
+                            f(0)=2,\qquad f'(0)=-3.
+                        </md>
+                    </p>
+
+                    <p>
+                        Express the Laplace transform of
+                        <m>f''(t)</m> in terms of <m>F(s)</m>.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Applying the second-derivative
+                        transform formula gives
+                        <md>
+                            <mrow>
+                                \mathcal{L}(f''(t))
+                                \amp=s^2F(s)-sf(0)-f'(0),
+                            </mrow>
+                            <mrow>
+                                \amp=s^2F(s)-2s+3.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Although we do not know the function
+                        <m>f</m>, we can express the transform
+                        of its second derivative using the
+                        transform of the original function
+                        and its initial values.
+                    </p>
+
+                </solution>
+
+            </example>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-so3-derivative-pattern">
+
+            <title>Recognizing a General Pattern</title>
+
+            <p>
+                The same reasoning can be applied to
+                higher-order derivatives.
+            </p>
+
+            <p>
+                For example,
+                <md>
+                    <mrow>
+                        \mathcal{L}(f'''(t))
+                        \amp=s\mathcal{L}(f''(t))-f''(0),
+                    </mrow>
+                    <mrow>
+                        \amp=s^3F(s)-s^2f(0)
+                        -sf'(0)-f''(0).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                More generally, under appropriate
+                regularity and growth assumptions,
+                <md>
+                    <mrow>
+                        \mathcal{L}(f^{(n)}(t))
+                        \amp=s^nF(s)
+                        -s^{n-1}f(0)
+                        -s^{n-2}f'(0)
+                    </mrow>
+                    <mrow>
+                        \amp\qquad-\cdots-f^{(n-1)}(0).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                There are two important features of
+                this relationship.
+                <ul>
+                    <li>
+                        <p>
+                            An <m>n</m>th derivative
+                            introduces the factor
+                            <m>s^n</m> multiplying
+                            <m>F(s)</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The initial values of the
+                            function and its first
+                            <m>n-1</m> derivatives
+                            appear in the transformed
+                            expression.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+
+            <p>
+                Thus, the information needed to specify
+                an initial value problem is precisely
+                the information that appears when its
+                derivatives are transformed.
+            </p>
+
+            <p>
+                Although our primary focus in this section
+                is second-order differential equations,
+                this pattern explains why the Laplace
+                transform approach extends naturally to
+                higher-order linear equations.
+            </p>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- GENERAL TRANSFORMED EQUATION                  -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-so3-transformed-ivp">
+
+        <title>Transforming an Entire Initial Value Problem</title>
+
+        <p>
+            Consider the general second-order linear
+            constant-coefficient initial value problem
+            <md>
+                <mrow>
+                    ay''+by'+cy\amp=g(t),
+                </mrow>
+                <mrow>
+                    y(0)\amp=y_0,
+                </mrow>
+                <mrow>
+                    y'(0)\amp=v_0,
+                </mrow>
+            </md>
+            where <m>a\neq 0</m>.
+        </p>
+
+        <p>
+            We will use
+            <md>
+                Y(s)=\mathcal{L}(y(t))
+                \qquad\text{and}\qquad
+                G(s)=\mathcal{L}(g(t)).
+            </md>
+        </p>
+
+        <p>
+            Applying the Laplace transform to both sides
+            of the differential equation and using
+            linearity gives
+            <md>
+                a\mathcal{L}(y'')
+                +b\mathcal{L}(y')
+                +c\mathcal{L}(y)
+                =G(s).
+            </md>
+        </p>
+
+        <p>
+            Applying the derivative transform formulas
+            produces
+            <md>
+                <mrow>
+                    a[s^2Y(s)-sy_0-v_0]
+                    \amp+b[sY(s)-y_0]
+                </mrow>
+                <mrow>
+                    \amp+cY(s)=G(s).
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            Collecting the terms involving <m>Y(s)</m>,
+            we obtain
+            <md>
+                (as^2+bs+c)Y(s)
+                =G(s)+(as+b)y_0+av_0.
+            </md>
+        </p>
+
+        <p>
+            Solving this algebraic equation for
+            <m>Y(s)</m> gives
+            <md>
+                Y(s)=
+                \frac{G(s)+(as+b)y_0+av_0}
+                     {as^2+bs+c}.
+            </md>
+        </p>
+
+        <assemblage xml:id="asm-so3-general-transform">
+
+            <title>The Transformed Second-Order Initial Value Problem</title>
+
+            <p>
+                Given the initial value problem
+                <md>
+                    <mrow>
+                        ay''+by'+cy\amp=g(t),
+                    </mrow>
+                    <mrow>
+                        y(0)\amp=y_0,
+                    </mrow>
+                    <mrow>
+                        y'(0)\amp=v_0,
+                    </mrow>
+                </md>
+                its Laplace transform satisfies
+                <md>
+                    Y(s)=
+                    \frac{G(s)+(as+b)y_0+av_0}
+                         {as^2+bs+c},
+                </md>
+                provided the relevant transforms exist.
+            </p>
+
+            <p>
+                The solution to the original initial
+                value problem is obtained by computing
+                <md>
+                    y(t)=\mathcal{L}^{-1}(Y(s)).
+                </md>
+            </p>
+
         </assemblage>
 
+        <p>
+            Notice that the transformed equation
+            simultaneously incorporates three sources
+            of information.
+        </p>
+
+        <table xml:id="table-so3-transformed-information">
+
+            <caption>
+                Information contained in the transformed
+                initial value problem.
+            </caption>
+
+            <tabular>
+
+                <row header="yes" bottom="minor">
+                    <cell>Information</cell>
+                    <cell>Transformed expression</cell>
+                </row>
+
+                <row>
+                    <cell>
+                        Differential equation coefficients
+                    </cell>
+                    <cell><m>as^2+bs+c</m></cell>
+                </row>
+
+                <row>
+                    <cell>Initial conditions</cell>
+                    <cell><m>(as+b)y_0+av_0</m></cell>
+                </row>
+
+                <row>
+                    <cell>Forcing term</cell>
+                    <cell><m>G(s)</m></cell>
+                </row>
+
+            </tabular>
+
+        </table>
+
+        <p>
+            Rather than constructing a general solution
+            and subsequently imposing initial conditions,
+            we have incorporated all the information
+            defining the initial value problem into a
+            single algebraic equation.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- CONNECTION TO SO1                             -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-so3-characteristic-structure">
+
+        <title>Recognizing the Characteristic Polynomial</title>
+
+        <p>
+            In SO1, we associated the differential equation
+            <md>
+                ay''+by'+cy=0
+            </md>
+            with the characteristic polynomial
+            <md>
+                P(r)=ar^2+br+c.
+            </md>
+        </p>
+
+        <p>
+            Now consider the transformed initial value
+            problem developed in the previous subsection:
+            <md>
+                Y(s)=
+                \frac{G(s)+(as+b)y_0+av_0}
+                     {as^2+bs+c}.
+            </md>
+        </p>
+
+        <p>
+            The denominator contains precisely the
+            characteristic polynomial associated with
+            the differential equation, evaluated at
+            <m>s</m> rather than <m>r</m>.
+        </p>
+
+        <p>
+            Consequently, we can rewrite the transformed
+            equation as
+            <md>
+                Y(s)=
+                \frac{G(s)+(as+b)y_0+av_0}{P(s)}.
+            </md>
+        </p>
+
+        <p>
+            The algebraic structure that determined
+            the form of the homogeneous solution in SO1
+            has not disappeared. It is now encoded in
+            the denominator of the transformed equation.
+        </p>
+
+
+        <subsubsection xml:id="sec-so3-distinct-real-roots">
+
+            <title>Distinct Real Characteristic Roots</title>
+
+            <example>
+
+                <statement>
+
+                    <p>
+                        Use the Laplace transform to solve
+                        the initial value problem
+                        <md>
+                            <mrow>
+                                y''+3y'+2y\amp=0,
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=2,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=-3.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Transforming the differential
+                        equation gives
+                        <md>
+                            <mrow>
+                                s^2Y(s)-2s+3
+                                \amp+3[sY(s)-2]
+                                +2Y(s)=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Collecting terms and solving
+                        for <m>Y(s)</m> gives
+                        <md>
+                            <mrow>
+                                (s^2+3s+2)Y(s)
+                                \amp=2s+3,
+                            </mrow>
+                            <mrow>
+                                Y(s)
+                                \amp=\frac{2s+3}
+                                {(s+1)(s+2)}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Using partial fraction
+                        decomposition, we obtain
+                        <md>
+                            Y(s)=\frac{1}{s+1}
+                            +\frac{1}{s+2}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying the inverse Laplace
+                        transform gives
+                        <md>
+                            y(t)=e^{-t}+e^{-2t}.
+                        </md>
+                    </p>
+
+                    <p>
+                        The factors <m>s+1</m> and
+                        <m>s+2</m> correspond to the
+                        characteristic roots
+                        <m>r=-1</m> and <m>r=-2</m>.
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                Recall that in SO1, distinct real
+                characteristic roots <m>r_1</m> and
+                <m>r_2</m> produced solutions of the form
+                <md>
+                    y=c_1e^{r_1t}+c_2e^{r_2t}.
+                </md>
+            </p>
+
+            <p>
+                In the Laplace domain, the corresponding
+                partial fraction decomposition has the form
+                <md>
+                    Y(s)=\frac{A}{s-r_1}
+                    +\frac{B}{s-r_2}.
+                </md>
+            </p>
+
+            <p>
+                Taking the inverse transform recovers
+                the same exponential functions.
+            </p>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-so3-repeated-real-roots">
+
+            <title>Repeated Real Characteristic Roots</title>
+
+            <p>
+                When a characteristic root repeats,
+                the transformed equation contains a
+                repeated denominator factor.
+            </p>
+
+            <example>
+
+                <statement>
+
+                    <p>
+                        Use the Laplace transform to solve
+                        the initial value problem
+                        <md>
+                            <mrow>
+                                y''+4y'+4y\amp=0,
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=1,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Transforming the equation gives
+                        <md>
+                            (s^2+4s+4)Y(s)=s+4.
+                        </md>
+                    </p>
+
+                    <p>
+                        Factoring the denominator gives
+                        <md>
+                            Y(s)=\frac{s+4}{(s+2)^2}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Rewriting the numerator,
+                        <md>
+                            <mrow>
+                                Y(s)
+                                \amp=\frac{(s+2)+2}{(s+2)^2},
+                            </mrow>
+                            <mrow>
+                                \amp=\frac{1}{s+2}
+                                +\frac{2}{(s+2)^2}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Recall the transform pairs
+                        <md>
+                            <mrow>
+                                \mathcal{L}(e^{-2t})
+                                \amp=\frac{1}{s+2},
+                            </mrow>
+                            <mrow>
+                                \mathcal{L}(te^{-2t})
+                                \amp=\frac{1}{(s+2)^2}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Consequently,
+                        <md>
+                            y(t)=e^{-2t}+2te^{-2t}.
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                The additional factor of <m>t</m>
+                that appeared in SO1 when a characteristic
+                root repeated now arises from the repeated
+                denominator factor in the Laplace domain.
+            </p>
+
+            <p>
+                More generally, recall that
+                <md>
+                    \mathcal{L}(t^ne^{rt})
+                    =\frac{n!}{(s-r)^{n+1}}.
+                </md>
+            </p>
+
+            <p>
+                Thus, higher powers of a denominator
+                factor correspond to higher powers of
+                <m>t</m> multiplying an exponential
+                function.
+            </p>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-so3-complex-roots">
+
+            <title>Complex Characteristic Roots</title>
+
+            <example>
+
+                <statement>
+
+                    <p>
+                        Use the Laplace transform to solve
+                        the initial value problem
+                        <md>
+                            <mrow>
+                                y''+2y'+5y\amp=0,
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=1,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=1.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Transforming the differential
+                        equation and incorporating the
+                        initial conditions gives
+                        <md>
+                            (s^2+2s+5)Y(s)=s+3.
+                        </md>
+                    </p>
+
+                    <p>
+                        Completing the square in the
+                        denominator produces
+                        <md>
+                            Y(s)=\frac{s+3}{(s+1)^2+4}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Rewriting the numerator gives
+                        <md>
+                            Y(s)=
+                            \frac{s+1}{(s+1)^2+4}
+                            +\frac{2}{(s+1)^2+4}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Recall the transform pairs
+                        <md>
+                            <mrow>
+                                \mathcal{L}(e^{-t}\cos(2t))
+                                \amp=\frac{s+1}{(s+1)^2+4},
+                            </mrow>
+                            <mrow>
+                                \mathcal{L}(e^{-t}\sin(2t))
+                                \amp=\frac{2}{(s+1)^2+4}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Taking the inverse Laplace
+                        transform gives
+                        <md>
+                            y(t)=e^{-t}
+                            [\cos(2t)+\sin(2t)].
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                The characteristic roots associated with
+                this differential equation are
+                <md>
+                    r=-1\pm 2i.
+                </md>
+            </p>
+
+            <p>
+                The real part of these roots appears
+                in the exponential factor of the
+                solution, while the imaginary part
+                determines the angular frequency of
+                its oscillations.
+            </p>
+
+            <p>
+                These same quantities are visible in
+                the completed-square representation of
+                the denominator.
+            </p>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-so3-root-structure-synthesis">
+
+            <title>Two Representations of the Same Structure</title>
+
+            <p>
+                The characteristic-root approach and
+                the Laplace transform approach are not
+                unrelated methods.
+            </p>
+
+            <p>
+                They reveal the same underlying
+                mathematical structure through different
+                representations.
+            </p>
+
+            <table xml:id="table-so3-root-correspondence">
+
+                <caption>
+                    Correspondence between characteristic
+                    roots, transformed expressions, and
+                    time-domain functions.
+                </caption>
+
+                <tabular>
+
+                    <row header="yes" bottom="minor">
+                        <cell>Root structure</cell>
+                        <cell>Laplace domain</cell>
+                        <cell>Time domain</cell>
+                    </row>
+
+                    <row>
+                        <cell>
+                            Simple real root <m>r</m>
+                        </cell>
+                        <cell>
+                            <m>\frac{1}{s-r}</m>
+                        </cell>
+                        <cell>
+                            <m>e^{rt}</m>
+                        </cell>
+                    </row>
+
+                    <row>
+                        <cell>
+                            Repeated real root <m>r</m>
+                        </cell>
+                        <cell>
+                            <m>\frac{1}{(s-r)^2}</m>
+                        </cell>
+                        <cell>
+                            <m>te^{rt}</m>
+                        </cell>
+                    </row>
+
+                    <row>
+                        <cell>
+                            Complex roots
+                            <m>\alpha\pm\beta i</m>
+                        </cell>
+                        <cell>
+                            <m>
+                                \frac{s-\alpha}
+                                {(s-\alpha)^2+\beta^2}
+                            </m>
+                        </cell>
+                        <cell>
+                            <m>e^{\alpha t}\cos(\beta t)</m>
+                        </cell>
+                    </row>
+
+                    <row>
+                        <cell>
+                            Complex roots
+                            <m>\alpha\pm\beta i</m>
+                        </cell>
+                        <cell>
+                            <m>
+                                \frac{\beta}
+                                {(s-\alpha)^2+\beta^2}
+                            </m>
+                        </cell>
+                        <cell>
+                            <m>e^{\alpha t}\sin(\beta t)</m>
+                        </cell>
+                    </row>
+
+                </tabular>
+
+            </table>
+
+            <p>
+                The following interactive allows us to
+                investigate how the characteristic
+                polynomial changes as the coefficients
+                of a differential equation change.
+            </p>
+
+            <figure xml:id="fig-so3-characteristic-roots">
+
+                <caption>
+                    Investigating the characteristic
+                    polynomial associated with a
+                    second-order differential equation.
+                </caption>
+
+                <interactive label="so3-characteristic-roots"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="3:2">
+
+                    <slate surface="doenetml">
+                        <xi:include
+                            href="img/so3-characteristic-roots.doenetml"
+                            parse="text"/>
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+            <remark>
+
+                <title>Cancellation of Denominator Factors</title>
+
+                <p>
+                    A characteristic root identifies a
+                    possible component of a homogeneous
+                    solution. It does not guarantee that
+                    the component appears in every
+                    solution.
+                </p>
+
+                <p>
+                    For example, consider
+                    <md>
+                        <mrow>
+                            y''+3y'+2y\amp=0,
+                        </mrow>
+                        <mrow>
+                            y(0)\amp=1,
+                        </mrow>
+                        <mrow>
+                            y'(0)\amp=-1.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Transforming gives
+                    <md>
+                        <mrow>
+                            Y(s)
+                            \amp=\frac{s+2}{(s+1)(s+2)},
+                        </mrow>
+                        <mrow>
+                            \amp=\frac{1}{s+1}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Consequently,
+                    <md>
+                        y(t)=e^{-t}.
+                    </md>
+                </p>
+
+                <p>
+                    The characteristic root <m>-2</m>
+                    remains a root of the characteristic
+                    polynomial, but the corresponding
+                    exponential component is absent
+                    from this particular solution.
+                </p>
+
+                <p>
+                    In the Laplace domain, this absence
+                    is represented by cancellation of
+                    the corresponding denominator factor.
+                </p>
+
+            </remark>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- CONNECTION TO SO2                             -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-so3-initial-forced-contributions">
+
+        <title>Separating the Effects of Initial Conditions and Forcing</title>
+
+        <p>
+            In SO2, we developed the decomposition
+            <md>
+                y=y_h+y_p,
+            </md>
+            where <m>y_h</m> is a solution to the
+            associated homogeneous equation and
+            <m>y_p</m> is a particular solution to
+            the nonhomogeneous equation.
+        </p>
+
+        <p>
+            We also investigated a more specific
+            decomposition of an initial value problem:
+            separating the influence of its initial
+            conditions from the influence of its
+            forcing term.
+        </p>
+
+        <p>
+            The Laplace transform makes this second
+            decomposition especially transparent.
+        </p>
+
+        <p>
+            Recall that
+            <md>
+                Y(s)=
+                \frac{G(s)+(as+b)y_0+av_0}{P(s)}.
+            </md>
+        </p>
+
+        <p>
+            Separating the terms in the numerator gives
+            <md>
+                Y(s)=
+                \frac{(as+b)y_0+av_0}{P(s)}
+                +\frac{G(s)}{P(s)}.
+            </md>
+        </p>
+
+        <p>
+            The first term depends on the initial
+            conditions but not on the forcing function.
+            The second term depends on the forcing
+            function but not on the initial conditions.
+        </p>
+
+        <p>
+            By linearity of the inverse Laplace
+            transform, we can write
+            <md>
+                y(t)=u(t)+v(t),
+            </md>
+            where
+            <md>
+                <mrow>
+                    u(t)
+                    \amp=\mathcal{L}^{-1}
+                    \left(
+                    \frac{(as+b)y_0+av_0}{P(s)}
+                    \right),
+                </mrow>
+                <mrow>
+                    v(t)
+                    \amp=\mathcal{L}^{-1}
+                    \left(
+                    \frac{G(s)}{P(s)}
+                    \right).
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            The function <m>u</m> is the zero-input
+            response: the solution to the associated
+            homogeneous equation with the original
+            initial conditions.
+        </p>
+
+        <p>
+            The function <m>v</m> is the zero-state
+            response: the solution to the nonhomogeneous
+            equation with zero initial conditions.
+        </p>
+
         <example>
+
+            <title>Separating the Two Contributions</title>
+
             <statement>
+
                 <p>
-                    We'll use the Laplace transform to solve the equation
+                    Solve the initial value problem
                     <md>
-                        y'' - 2y' + 5y = -5
+                        <mrow>
+                            y''+3y'+2y\amp=6,
+                        </mrow>
+                        <mrow>
+                            y(0)\amp=1,
+                        </mrow>
+                        <mrow>
+                            y'(0)\amp=0,
+                        </mrow>
                     </md>
-                    with <m>y(0) = 0</m> and <m>y'(0) = -3</m>.
+                    and identify its zero-input and
+                    zero-state responses.
                 </p>
-                <p>
-                    Transform each component:
-                    <md>
-                        \mathcal{L}(y'') = s^2Y(s) - sy(0) - y'(0) = s^2 Y(s) + 3
-                    </md>
-                    <md>
-                        \mathcal{L}(y') = sY(s) - y(0) = sY(s)
-                    </md>
-                    and
-                    <md>
-                        \mathcal{L}(y) = Y(s)
-                    </md>
-                    so that we have
-                    <md>
-                        s^2Y(s) + 3 - 2sY(s) + 5Y(s) = \dfrac{-5}{s}
-                    </md>
-                    and
-                    <md>
-                        Y(s) = -\dfrac{3}{s^2-2s+5} + \dfrac{-5}{s(s^2-2s+5)}
-                    </md>
-                </p>
-                <p>
-                    Decomposing and working the algebra gives
-                    <md>
-                        Y(s) = -\dfrac{1}{s} + \dfrac{s-1}{(s-1)^2 + 4} - 2\cdot \dfrac{2}{(s-1)^2 + 4}
-                    </md>
-                    which, after comparing to <xref ref="table-laplace-transforms-first"/>, gives the solution
-                    <md>
-                        y(t) = -1 + e^t[\cos (2t) - 2\sin(2t)]
-                    </md>
-                    
-                </p>
+
             </statement>
+
+            <solution>
+
+                <p>
+                    Applying the Laplace transform gives
+                    <md>
+                        (s^2+3s+2)Y(s)=s+3+\frac{6}{s}.
+                    </md>
+                </p>
+
+                <p>
+                    Therefore,
+                    <md>
+                        Y(s)=
+                        \frac{s+3}{(s+1)(s+2)}
+                        +\frac{6}{s(s+1)(s+2)}.
+                    </md>
+                </p>
+
+                <p>
+                    The first term can be decomposed as
+                    <md>
+                        \frac{s+3}{(s+1)(s+2)}
+                        =\frac{2}{s+1}-\frac{1}{s+2}.
+                    </md>
+                </p>
+
+                <p>
+                    Consequently, the zero-input
+                    response is
+                    <md>
+                        u(t)=2e^{-t}-e^{-2t}.
+                    </md>
+                </p>
+
+                <p>
+                    The second term can be decomposed as
+                    <md>
+                        \frac{6}{s(s+1)(s+2)}
+                        =\frac{3}{s}
+                        -\frac{6}{s+1}
+                        +\frac{3}{s+2}.
+                    </md>
+                </p>
+
+                <p>
+                    Consequently, the zero-state
+                    response is
+                    <md>
+                        v(t)=3-6e^{-t}+3e^{-2t}.
+                    </md>
+                </p>
+
+                <p>
+                    Combining the two contributions gives
+                    <md>
+                        <mrow>
+                            y(t)\amp=u(t)+v(t),
+                        </mrow>
+                        <mrow>
+                            \amp=3-4e^{-t}+2e^{-2t}.
+                        </mrow>
+                    </md>
+                </p>
+
+            </solution>
+
         </example>
-   </subsection>
+
+        <p>
+            Notice that the zero-state response is not
+            simply the constant particular solution
+            <m>y_p=3</m>.
+        </p>
+
+        <p>
+            The zero-state response must also satisfy
+            the zero initial conditions. Its exponential
+            components ensure that these conditions
+            are satisfied.
+        </p>
+
+        <p>
+            Thus, the decomposition into zero-input
+            and zero-state responses is related to,
+            but distinct from, the decomposition into
+            homogeneous and particular solutions.
+        </p>
+
+        <figure xml:id="fig-so3-solution-contributions">
+
+            <caption>
+                Investigating how initial conditions and
+                constant forcing independently contribute
+                to the solution of a second-order
+                initial value problem.
+            </caption>
+
+            <interactive label="so3-solution-contributions"
+                         platform="doenetml"
+                         width="90%"
+                         aspect="3:2">
+
+                <slate surface="doenetml">
+                    <xi:include
+                        href="img/so3-solution-contributions.doenetml"
+                        parse="text"/>
+                </slate>
+
+            </interactive>
+
+        </figure>
+
+        <p>
+            For the differential equation represented
+            in the interactive, the influence of the
+            initial conditions eventually disappears,
+            while the influence of the constant forcing
+            term persists.
+        </p>
+
+        <p>
+            This behavior follows from the negative
+            characteristic roots of the associated
+            homogeneous equation.
+        </p>
+
+        <p>
+            It is not a universal property of
+            nonhomogeneous differential equations.
+            If the associated homogeneous equation
+            contains growing or persistent oscillatory
+            solutions, the influence of the initial
+            conditions need not disappear.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- CONSTANT FORCING                              -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-so3-solving-nonhomogeneous">
+
+        <title>Solving Nonhomogeneous Initial Value Problems</title>
+
+        <p>
+            We now investigate how different forcing
+            functions appear in the transformed
+            initial value problem.
+        </p>
+
+        <p>
+            In SO2, the forcing function suggested
+            the form of a particular-solution candidate.
+        </p>
+
+        <p>
+            In the Laplace transform approach, we
+            instead determine the transform of the
+            forcing function and investigate the
+            resulting algebraic expression.
+        </p>
+
+
+        <subsubsection xml:id="sec-so3-constant-forcing">
+
+            <title>Constant Forcing</title>
+
+            <example>
+
+                <statement>
+
+                    <p>
+                        Use the Laplace transform to solve
+                        the initial value problem
+                        <md>
+                            <mrow>
+                                y''-2y'+5y\amp=-5,
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=-3.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Transforming each derivative gives
+                        <md>
+                            <mrow>
+                                \mathcal{L}(y'')
+                                \amp=s^2Y(s)+3,
+                            </mrow>
+                            <mrow>
+                                \mathcal{L}(y')
+                                \amp=sY(s).
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        The transform of the forcing
+                        function is
+                        <md>
+                            \mathcal{L}(-5)=-\frac{5}{s}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            s^2Y(s)+3-2sY(s)+5Y(s)
+                            =-\frac{5}{s}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Solving for <m>Y(s)</m> gives
+                        <md>
+                            Y(s)=
+                            -\frac{3}{s^2-2s+5}
+                            -\frac{5}{s(s^2-2s+5)}.
+                        </md>
+                    </p>
+
+                    <p>
+                        To decompose the second term,
+                        write
+                        <md>
+                            -\frac{5}{s(s^2-2s+5)}
+                            =\frac{A}{s}
+                            +\frac{Bs+C}{s^2-2s+5}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Multiplying through by the
+                        common denominator gives
+                        <md>
+                            <mrow>
+                                -5
+                                \amp=A(s^2-2s+5)+s(Bs+C),
+                            </mrow>
+                            <mrow>
+                                \amp=(A+B)s^2+(-2A+C)s+5A.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Comparing coefficients produces
+                        <md>
+                            A=-1,\qquad B=1,\qquad C=-2.
+                        </md>
+                    </p>
+
+                    <p>
+                        Substituting these values into
+                        the transformed solution gives
+                        <md>
+                            <mrow>
+                                Y(s)
+                                \amp=-\frac{1}{s}
+                                +\frac{s-5}{s^2-2s+5},
+                            </mrow>
+                            <mrow>
+                                \amp=-\frac{1}{s}
+                                +\frac{s-1}{(s-1)^2+4}
+                                -\frac{4}{(s-1)^2+4}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Using the transform pairs in
+                        <xref ref="table-laplace-transforms-first"/>,
+                        we obtain
+                        <md>
+                            y(t)=-1+e^t
+                            [\cos(2t)-2\sin(2t)].
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                The constant component of this solution
+                corresponds to the forcing function,
+                while the exponentially growing
+                oscillatory components reflect the
+                characteristic roots
+                <md>
+                    r=1\pm 2i.
+                </md>
+            </p>
+
+            <p>
+                Unlike the previous example, the
+                homogeneous contributions do not
+                decay over time.
+            </p>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-so3-exponential-forcing">
+
+            <title>Exponential Forcing</title>
+
+            <example>
+
+                <statement>
+
+                    <p>
+                        Use the Laplace transform to solve
+                        the initial value problem
+                        <md>
+                            <mrow>
+                                y''+3y'+2y\amp=6e^t,
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Since both initial conditions
+                        are zero, transforming the
+                        equation gives
+                        <md>
+                            (s^2+3s+2)Y(s)
+                            =\frac{6}{s-1}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Solving for <m>Y(s)</m> gives
+                        <md>
+                            Y(s)=
+                            \frac{6}{(s-1)(s+1)(s+2)}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Using partial fraction
+                        decomposition,
+                        <md>
+                            Y(s)=
+                            \frac{1}{s-1}
+                            -\frac{3}{s+1}
+                            +\frac{2}{s+2}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying the inverse transform
+                        gives
+                        <md>
+                            y(t)=e^t-3e^{-t}+2e^{-2t}.
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                Notice that the denominator of the
+                transformed solution contains factors
+                originating from two different sources.
+            </p>
+
+            <p>
+                The factors <m>s+1</m> and <m>s+2</m>
+                originate from the characteristic
+                polynomial, while the factor
+                <m>s-1</m> originates from the
+                transform of the forcing function.
+            </p>
+
+            <p>
+                These factors correspond to the three
+                exponential functions appearing in
+                the solution.
+            </p>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-so3-polynomial-forcing">
+
+            <title>Polynomial Forcing</title>
+
+            <example>
+
+                <statement>
+
+                    <p>
+                        Use the Laplace transform to solve
+                        the initial value problem
+                        <md>
+                            <mrow>
+                                y''+3y'+2y\amp=2t,
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Recall that
+                        <md>
+                            \mathcal{L}(2t)=\frac{2}{s^2}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Transforming the differential
+                        equation and solving for
+                        <m>Y(s)</m> gives
+                        <md>
+                            Y(s)=\frac{2}{s^2(s+1)(s+2)}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Because the denominator contains
+                        the repeated factor <m>s^2</m>,
+                        the partial fraction decomposition
+                        must have the form
+                        <md>
+                            Y(s)=\frac{A}{s}
+                            +\frac{B}{s^2}
+                            +\frac{C}{s+1}
+                            +\frac{D}{s+2}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Multiplying through by the
+                        common denominator and
+                        determining the coefficients
+                        gives
+                        <md>
+                            Y(s)=
+                            -\frac{3}{2s}
+                            +\frac{1}{s^2}
+                            +\frac{2}{s+1}
+                            -\frac{1}{2(s+2)}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Taking the inverse transform gives
+                        <md>
+                            y(t)=t-\frac{3}{2}
+                            +2e^{-t}-\frac{1}{2}e^{-2t}.
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                The polynomial component of the solution
+                originates from the powers of <m>s</m>
+                in the transformed forcing function.
+            </p>
+
+            <p>
+                The exponential components originate
+                from the characteristic polynomial.
+            </p>
+
+            <p>
+                Their coefficients ensure that the
+                complete solution satisfies the
+                prescribed initial conditions.
+            </p>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-so3-sinusoidal-forcing">
+
+            <title>Sinusoidal Forcing</title>
+
+            <example>
+
+                <statement>
+
+                    <p>
+                        Use the Laplace transform to solve
+                        the initial value problem
+                        <md>
+                            <mrow>
+                                y''+4y\amp=6\cos t,
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Transforming the differential
+                        equation gives
+                        <md>
+                            (s^2+4)Y(s)=\frac{6s}{s^2+1}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            Y(s)=
+                            \frac{6s}{(s^2+1)(s^2+4)}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Decomposing this expression gives
+                        <md>
+                            Y(s)=\frac{2s}{s^2+1}
+                            -\frac{2s}{s^2+4}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Taking the inverse transform
+                        produces
+                        <md>
+                            y(t)=2\cos t-2\cos(2t).
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                The solution contains oscillations at
+                two different angular frequencies.
+            </p>
+
+            <p>
+                The angular frequency <m>1</m> originates
+                from the forcing function, while the
+                angular frequency <m>2</m> originates
+                from the characteristic roots of the
+                associated homogeneous equation.
+            </p>
+
+            <p>
+                Both contributions are bounded, so
+                the complete solution is also bounded.
+            </p>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- OVERLAP AND RESONANCE                         -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-so3-overlap-resonance">
+
+        <title>Reinterpreting Overlap and Resonance</title>
+
+        <p>
+            In SO2, we encountered situations in which
+            an ordinary particular-solution candidate
+            was already a solution to the associated
+            homogeneous equation.
+        </p>
+
+        <p>
+            We addressed this difficulty by multiplying
+            the candidate by an appropriate power of
+            the independent variable.
+        </p>
+
+        <p>
+            The Laplace transform provides another
+            way to understand why this modification
+            is necessary.
+        </p>
+
+
+        <subsubsection xml:id="sec-so3-exponential-overlap">
+
+            <title>Overlap with Exponential Forcing</title>
+
+            <example>
+
+                <statement>
+
+                    <p>
+                        Use the Laplace transform to solve
+                        the initial value problem
+                        <md>
+                            <mrow>
+                                y''+3y'+2y\amp=4e^{-t},
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Transforming the differential
+                        equation gives
+                        <md>
+                            (s+1)(s+2)Y(s)=\frac{4}{s+1}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Consequently,
+                        <md>
+                            Y(s)=\frac{4}{(s+1)^2(s+2)}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Notice that the factor <m>s+1</m>
+                        originates from both the
+                        characteristic polynomial and
+                        the transformed forcing function.
+                    </p>
+
+                    <p>
+                        Their product produces a repeated
+                        denominator factor.
+                    </p>
+
+                    <p>
+                        Using partial fraction
+                        decomposition gives
+                        <md>
+                            Y(s)=
+                            -\frac{4}{s+1}
+                            +\frac{4}{(s+1)^2}
+                            +\frac{4}{s+2}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Taking the inverse transform gives
+                        <md>
+                            y(t)=-4e^{-t}
+                            +4te^{-t}+4e^{-2t}.
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                In the method of undetermined coefficients,
+                we would have recognized the overlap
+                between the forcing function and the
+                homogeneous solution family.
+            </p>
+
+            <p>
+                This overlap would have required us to
+                replace the ordinary candidate
+                <m>Ae^{-t}</m> with the modified
+                candidate <m>Ate^{-t}</m>.
+            </p>
+
+            <p>
+                In the Laplace transform approach,
+                the factor of <m>t</m> arises naturally
+                from the repeated denominator factor
+                <m>(s+1)^2</m>.
+            </p>
+
+            <p>
+                The two methods therefore reveal the
+                same mathematical phenomenon.
+            </p>
+
+            <remark>
+
+                <title>Overlap Does Not Always Produce Growth</title>
+
+                <p>
+                    Although overlap introduces a factor
+                    of <m>t</m> in this example, the
+                    resulting function <m>te^{-t}</m>
+                    still approaches zero as
+                    <m>t\to\infty</m>.
+                </p>
+
+                <p>
+                    The appearance of a repeated factor
+                    does not, by itself, imply that
+                    the solution is unbounded.
+                </p>
+
+                <p>
+                    Long-term behavior depends on both
+                    the polynomial and exponential
+                    components of the solution.
+                </p>
+
+            </remark>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-so3-sinusoidal-resonance">
+
+            <title>Resonant Sinusoidal Forcing</title>
+
+            <p>
+                Consider again the differential equation
+                <md>
+                    y''+4y=6\cos t.
+                </md>
+            </p>
+
+            <p>
+                We previously found that its solution
+                with zero initial conditions is
+                <md>
+                    y(t)=2\cos t-2\cos(2t).
+                </md>
+            </p>
+
+            <p>
+                We now change the forcing function so
+                that its angular frequency matches
+                the natural angular frequency of the
+                associated homogeneous equation.
+            </p>
+
+            <example>
+
+                <statement>
+
+                    <p>
+                        Use the Laplace transform to solve
+                        the initial value problem
+                        <md>
+                            <mrow>
+                                y''+4y\amp=8\cos(2t),
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Transforming the differential
+                        equation gives
+                        <md>
+                            (s^2+4)Y(s)=\frac{8s}{s^2+4}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Solving for <m>Y(s)</m> gives
+                        <md>
+                            Y(s)=\frac{8s}{(s^2+4)^2}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Unlike the preceding sinusoidal
+                        example, the transformed forcing
+                        function and characteristic
+                        polynomial contribute the same
+                        quadratic factor.
+                    </p>
+
+                    <p>
+                        To invert this expression, recall
+                        that differentiating a Laplace
+                        transform with respect to
+                        <m>s</m> gives
+                        <md>
+                            \mathcal{L}(tf(t))=-F'(s),
+                        </md>
+                        under appropriate convergence
+                        conditions.
+                    </p>
+
+                    <p>
+                        Since
+                        <md>
+                            \mathcal{L}(\sin(2t))
+                            =\frac{2}{s^2+4},
+                        </md>
+                        it follows that
+                        <md>
+                            <mrow>
+                                \mathcal{L}(t\sin(2t))
+                                \amp=-\frac{d}{ds}
+                                \left(\frac{2}{s^2+4}\right),
+                            </mrow>
+                            <mrow>
+                                \amp=\frac{4s}{(s^2+4)^2}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            Y(s)=2\mathcal{L}(t\sin(2t)),
+                        </md>
+                        and the solution is
+                        <md>
+                            y(t)=2t\sin(2t).
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                The factor of <m>t</m> multiplying
+                the sinusoidal function causes the
+                amplitude of the oscillations to
+                grow without bound.
+            </p>
+
+            <figure xml:id="fig-so3-resonant-response">
+
+                <caption>
+                    Comparing a bounded nonresonant
+                    response with an unbounded resonant
+                    response.
+                </caption>
+
+                <image width="95%">
+                    <xi:include
+                        href="img/so3-resonant-response.xml"/>
+                </image>
+
+            </figure>
+
+            <p>
+                Both forcing functions are bounded.
+                However, the corresponding solutions
+                have fundamentally different long-term
+                behaviors.
+            </p>
+
+            <p>
+                The difference is explained by the
+                relationship between the transformed
+                forcing function and the characteristic
+                polynomial.
+            </p>
+
+            <p>
+                When their denominator factors coincide,
+                the transformed solution acquires a
+                repeated factor, which in this case
+                produces an oscillation with growing
+                amplitude.
+            </p>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- TRANSFORMED STRUCTURE                         -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-so3-reading-transformed-solutions">
+
+        <title>Reading the Structure of a Transformed Solution</title>
+
+        <p>
+            We have used partial fraction decomposition
+            to rewrite transformed solutions in forms
+            that can be inverted using known transform
+            pairs.
+        </p>
+
+        <p>
+            However, the denominator of a transformed
+            solution often provides useful information
+            before the partial fraction decomposition
+            is performed.
+        </p>
+
+        <definition xml:id="def-so3-pole">
+
+            <title>Pole</title>
+
+            <statement>
+
+                <p>
+                    For a rational function
+                    <md>
+                        R(s)=\frac{N(s)}{D(s)},
+                    </md>
+                    written with all common polynomial
+                    factors canceled, a root of the
+                    denominator <m>D(s)</m> is called
+                    a <term>pole</term> of the function.
+                </p>
+
+                <p>
+                    The multiplicity of the corresponding
+                    denominator factor determines the
+                    order of the pole.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <p>
+            Poles of a rational transformed solution
+            determine the types of functions that
+            appear in its inverse Laplace transform.
+        </p>
+
+        <example>
+
+            <title>Predicting Solution Structure</title>
+
+            <statement>
+
+                <p>
+                    Suppose the transformed solution
+                    to an initial value problem is
+                    <md>
+                        Y(s)=
+                        \frac{1}{s(s+2)^2(s^2+9)}.
+                    </md>
+                </p>
+
+                <p>
+                    Without computing the partial
+                    fraction coefficients, determine
+                    the form of the corresponding
+                    time-domain solution.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The denominator contains the factors
+                    <md>
+                        <mrow>
+                            s,\qquad (s+2)^2,\qquad s^2+9.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Therefore, the partial fraction
+                    decomposition has the form
+                    <md>
+                        Y(s)=
+                        \frac{A}{s}
+                        +\frac{B}{s+2}
+                        +\frac{C}{(s+2)^2}
+                        +\frac{Ds+E}{s^2+9}.
+                    </md>
+                </p>
+
+                <p>
+                    Applying the inverse transform
+                    to each term gives
+                    <md>
+                        <mrow>
+                            y(t)
+                            \amp=A+Be^{-2t}+Cte^{-2t}
+                        </mrow>
+                        <mrow>
+                            \amp\qquad+D\cos(3t)
+                            +\frac{E}{3}\sin(3t).
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Although we have not determined
+                    the coefficients, we have identified
+                    the types of functions appearing
+                    in the solution.
+                </p>
+
+                <p>
+                    We can also conclude that the
+                    solution is bounded for
+                    <m>t\geq 0</m>.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <p>
+            This provides a connection to our earlier
+            qualitative investigations.
+        </p>
+
+        <p>
+            Just as a slope field allowed us to
+            investigate solution behavior without
+            explicitly determining the solution,
+            the algebraic structure of a transformed
+            equation can reveal aspects of solution
+            behavior before we complete the inverse
+            transform.
+        </p>
+
+        <p>
+            For rational transformed solutions of
+            the types considered here:
+            <ul>
+                <li>
+                    <p>
+                        Negative real poles correspond
+                        to decaying exponential
+                        components.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Positive real poles correspond
+                        to growing exponential
+                        components.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Nonreal poles correspond to
+                        oscillatory components whose
+                        exponential behavior depends
+                        on their real parts.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Repeated poles introduce
+                        polynomial factors multiplying
+                        the corresponding exponential
+                        or oscillatory components.
+                    </p>
+                </li>
+            </ul>
+        </p>
+
+        <p>
+            These conclusions concern poles of the
+            reduced transformed solution, not simply
+            roots of an uncanceled denominator.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- SOLUTION PROCESS                              -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-so3-solution-process">
+
+        <title>Organizing the Solution Process</title>
+
+        <p>
+            Our investigations suggest the following
+            general approach to solving a second-order
+            linear constant-coefficient initial value
+            problem using the Laplace transform.
+        </p>
+
+        <assemblage xml:id="asm-so3-solution-process">
+
+            <title>Solving an Initial Value Problem Using the Laplace Transform</title>
+
+            <p>
+                <ol>
+                    <li>
+
+                        <p>
+                            <em>Transform the differential equation.</em>
+                        </p>
+
+                        <p>
+                            Apply the Laplace transform
+                            to both sides, using linearity
+                            and the derivative transform
+                            formulas.
+                        </p>
+
+                    </li>
+
+                    <li>
+
+                        <p>
+                            <em>Incorporate the initial conditions.</em>
+                        </p>
+
+                        <p>
+                            Substitute the prescribed
+                            initial values into the
+                            transformed equation.
+                        </p>
+
+                    </li>
+
+                    <li>
+
+                        <p>
+                            <em>Solve the algebraic equation.</em>
+                        </p>
+
+                        <p>
+                            Collect the terms involving
+                            <m>Y(s)</m> and solve for
+                            the transformed solution.
+                        </p>
+
+                    </li>
+
+                    <li>
+
+                        <p>
+                            <em>Investigate the algebraic structure.</em>
+                        </p>
+
+                        <p>
+                            Factor the denominator when
+                            possible, identify repeated
+                            factors, complete the square
+                            when appropriate, and simplify
+                            the transformed expression.
+                        </p>
+
+                    </li>
+
+                    <li>
+
+                        <p>
+                            <em>Compute the inverse Laplace transform.</em>
+                        </p>
+
+                        <p>
+                            Rewrite the expression using
+                            known transform pairs and
+                            apply the inverse transform
+                            to recover the time-domain
+                            solution.
+                        </p>
+
+                    </li>
+
+                    <li>
+
+                        <p>
+                            <em>Interpret and verify.</em>
+                        </p>
+
+                        <p>
+                            Check the initial conditions
+                            and differential equation,
+                            and interpret the components
+                            of the resulting solution.
+                        </p>
+
+                    </li>
+
+                </ol>
+            </p>
+
+        </assemblage>
+
+        <p>
+            The algebraic work required in this
+            process depends on the characteristic
+            polynomial and the transform of the
+            forcing function.
+        </p>
+
+        <p>
+            Unlike the method of undetermined
+            coefficients, we do not need to select
+            and modify a particular-solution candidate.
+        </p>
+
+        <p>
+            Instead, the appropriate functions emerge
+            from the structure of the transformed
+            solution and its inverse transform.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- SYNTHESIS AND TRANSITION                      -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-so3-synthesis">
+
+        <title>What Is Gained by Changing Representations?</title>
+
+        <p>
+            We now have two approaches to solving
+            linear nonhomogeneous constant-coefficient
+            initial value problems.
+        </p>
+
+        <p>
+            The methods developed in SO1 and SO2
+            construct solutions directly in the
+            time domain.
+        </p>
+
+        <p>
+            The Laplace transform approach changes
+            the representation of the problem,
+            solves an algebraic equation, and then
+            returns to the time domain.
+        </p>
+
+        <table xml:id="table-so3-method-comparison">
+
+            <caption>
+                Comparing time-domain and Laplace-domain
+                approaches.
+            </caption>
+
+            <tabular>
+
+                <row header="yes" bottom="minor">
+                    <cell>Feature</cell>
+                    <cell>Time-domain approach</cell>
+                    <cell>Laplace transform approach</cell>
+                </row>
+
+                <row>
+                    <cell>Characteristic polynomial</cell>
+                    <cell>
+                        Determines homogeneous solutions.
+                    </cell>
+                    <cell>
+                        Appears in the denominator.
+                    </cell>
+                </row>
+
+                <row>
+                    <cell>Forcing term</cell>
+                    <cell>
+                        Suggests a particular-solution
+                        candidate.
+                    </cell>
+                    <cell>
+                        Contributes its Laplace transform.
+                    </cell>
+                </row>
+
+                <row>
+                    <cell>Initial conditions</cell>
+                    <cell>
+                        Determine arbitrary constants
+                        after constructing the general
+                        solution.
+                    </cell>
+                    <cell>
+                        Appear during transformation
+                        of the differential equation.
+                    </cell>
+                </row>
+
+                <row>
+                    <cell>Overlap</cell>
+                    <cell>
+                        Requires modification of a
+                        particular-solution candidate.
+                    </cell>
+                    <cell>
+                        Produces repeated denominator
+                        factors in the forcing response.
+                    </cell>
+                </row>
+
+                <row>
+                    <cell>Primary computational work</cell>
+                    <cell>
+                        Differentiation and determining
+                        coefficients.
+                    </cell>
+                    <cell>
+                        Algebraic manipulation and
+                        inverse transformation.
+                    </cell>
+                </row>
+
+            </tabular>
+
+        </table>
+
+        <p>
+            Neither approach is necessarily more
+            efficient for every initial value problem.
+        </p>
+
+        <p>
+            For a simple homogeneous equation,
+            the characteristic-root approach may
+            require substantially less computation.
+        </p>
+
+        <p>
+            For other problems, incorporating the
+            initial conditions and forcing function
+            directly into an algebraic equation
+            may be advantageous.
+        </p>
+
+        <p>
+            The most important advantage of the
+            Laplace transform, however, becomes
+            apparent when we consider forcing
+            functions that are not conveniently
+            represented by a single elementary
+            expression.
+        </p>
+
+        <p>
+            For example, suppose a system experiences
+            no external forcing until time
+            <m>t=2</m>, at which point a constant
+            external force is applied.
+        </p>
+
+        <p>
+            Such a system might be modeled by
+            <md>
+                y''+4y=g(t),
+            </md>
+            where
+            <md>
+                g(t)=
+                \begin{cases}
+                    0, \amp 0\leq t\lt 2,\\
+                    8, \amp t\geq 2.
+                \end{cases}
+            </md>
+        </p>
+
+        <p>
+            The forcing function changes abruptly
+            at a particular moment in time.
+        </p>
+
+        <p>
+            How can we represent this change
+            mathematically? Can we solve the entire
+            initial value problem without separately
+            solving differential equations on
+            different time intervals?
+        </p>
+
+        <p>
+            These questions motivate our development
+            of the unit step function and the
+            Laplace transform techniques in SO4.
+        </p>
+
+        <p>
+            There is also another question suggested
+            by our transformed solution
+            <md>
+                Y(s)=
+                \frac{(as+b)y_0+av_0}{P(s)}
+                +\frac{G(s)}{P(s)}.
+            </md>
+        </p>
+
+        <p>
+            The forcing response is represented by
+            the product
+            <md>
+                \frac{1}{P(s)}G(s).
+            </md>
+        </p>
+
+        <p>
+            We know that addition in the Laplace
+            domain corresponds to addition in the
+            time domain.
+        </p>
+
+        <p>
+            What operation in the time domain
+            corresponds to multiplication in the
+            Laplace domain?
+        </p>
+
+        <p>
+            This question will motivate our study
+            of convolution in SO5.
+        </p>
+
+    </subsection>
+
 </section>

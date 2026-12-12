@@ -1,0 +1,73 @@
+<p>
+    Compare three undamped systems satisfying
+    <m>y''+4y=P\cos(\Omega t)</m>
+    with zero initial conditions.
+</p>
+
+<p>
+    The natural angular frequency of each system
+    is 2.
+    The forcing frequencies are 1, 1.8, and 2.
+</p>
+
+<slider name="p" from="0" to="12" step="1"
+        initialValue="8" showValue="true">
+    <label>Forcing amplitude P</label>
+</slider>
+
+<graph xmin="0" xmax="20" ymin="-65" ymax="65">
+
+    <xLabel>t</xLabel>
+    <yLabel>Displacement</yLabel>
+
+    <function name="nonresonant" styleNumber="1">
+        ($p/3)*(cos(x)-cos(2*x))
+    </function>
+
+    <function name="nearresonant" styleNumber="2">
+        ($p/(4-1.8^2))*(cos(1.8*x)-cos(2*x))
+    </function>
+
+    <function name="resonant" styleNumber="3">
+        ($p/4)*x*sin(2*x)
+    </function>
+
+    <legend position="upperleft">
+
+        <label forObject="$nonresonant">
+            Forcing frequency = 1
+        </label>
+
+        <label forObject="$nearresonant">
+            Forcing frequency = 1.8
+        </label>
+
+        <label forObject="$resonant">
+            Forcing frequency = 2
+        </label>
+
+    </legend>
+
+</graph>
+
+<p>
+    Compare the amplitudes of the three responses.
+    Which responses remain bounded?
+</p>
+
+<p>
+    Describe how the amplitude of the near-resonant
+    response changes over time.
+</p>
+
+<p>
+    Explain why the resonant response contains
+    a factor of t.
+</p>
+
+<p>
+    Change the forcing amplitude.
+    Does changing the amplitude determine whether
+    resonance occurs, or does it change the magnitude
+    of the resulting response?
+</p>

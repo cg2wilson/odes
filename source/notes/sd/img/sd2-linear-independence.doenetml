@@ -1,0 +1,84 @@
+<p>
+    The vector <m>\mathbf{u}=(2,1)</m> is fixed.
+    Change the components of the vector
+    <m>\mathbf{v}=(a,b)</m>.
+</p>
+
+<slider name="a"
+        from="-4"
+        to="4"
+        step="0.5"
+        initialValue="1"
+        showValue="true">
+    <label>Horizontal component of v</label>
+</slider>
+
+<slider name="b"
+        from="-4"
+        to="4"
+        step="0.5"
+        initialValue="3"
+        showValue="true">
+    <label>Vertical component of v</label>
+</slider>
+
+<math name="determinant" simplify>
+    2*$b-$a
+</math>
+
+<graph xmin="-6" xmax="6" ymin="-6" ymax="6">
+
+    <xLabel>x</xLabel>
+    <yLabel>y</yLabel>
+
+    <lineSegment endpoints="(2,1) (2+$a,1+$b)"
+                 styleNumber="3"
+                 fixed="true"/>
+
+    <lineSegment endpoints="($a,$b) (2+$a,1+$b)"
+                 styleNumber="3"
+                 fixed="true"/>
+
+    <vector name="u"
+            tail="(0,0)"
+            head="(2,1)"
+            styleNumber="1"
+            fixed="true"/>
+
+    <vector name="v"
+            tail="(0,0)"
+            head="($a,$b)"
+            styleNumber="2"
+            fixed="true"/>
+
+    <legend position="upperright">
+        <label forObject="$u">Vector u</label>
+        <label forObject="$v">Vector v</label>
+    </legend>
+
+</graph>
+
+<p>
+    Determinant:
+    <math simplify>$determinant</math>
+</p>
+
+<p>
+    Area of the parallelogram:
+    <math simplify>abs($determinant)</math>
+</p>
+
+<p>
+    Find several choices of the components of
+    <m>\mathbf{v}</m> for which the determinant is zero.
+</p>
+
+<p>
+    What relationship exists between the two vectors
+    in each of these cases?
+</p>
+
+<p>
+    What happens when <m>\mathbf{v}</m> is the zero
+    vector?
+</p>

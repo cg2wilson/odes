@@ -1,0 +1,63 @@
+<prefigure xmlns="https://prefigure.org"
+           label="sd5-trace-determinant-reference">
+
+    <diagram dimensions="(600,480)" margins="20">
+
+        <definition>f(x)=x^2/4</definition>
+
+        <coordinates bbox="(-5.5,-2.5,5.5,7.5)">
+
+            <axes at="axes"
+                  xlabel="T"
+                  ylabel="D"/>
+
+            <graph function="f"
+                   domain="(-5.4,5.4)"
+                   stroke="black"
+                   thickness="2"/>
+
+            <line endpoints="((0,0),(0,7.3))"
+                  stroke="black"
+                  thickness="3"/>
+
+            <label p="(-2.8,5.8)">
+                Stable spirals
+            </label>
+
+            <label p="(2.8,5.8)">
+                Unstable spirals
+            </label>
+
+            <label p="(-3.7,1.2)">
+                Stable nodes
+            </label>
+
+            <label p="(3.7,1.2)">
+                Unstable nodes
+            </label>
+
+            <label p="(0,-1.4)">
+                Saddles
+            </label>
+
+            <label p="(0,3.8)" anchor="w">
+                Centers
+            </label>
+
+            <label p="(-4.3,4.8)" anchor="se">
+                Repeated eigenvalues
+            </label>
+
+            <label p="(3.7,3.6)" anchor="nw">
+                <m>D=T^2/4</m>
+            </label>
+
+            <label p="(2.8,0)" anchor="n">
+                Zero eigenvalue
+            </label>
+
+        </coordinates>
+
+    </diagram>
+
+</prefigure>

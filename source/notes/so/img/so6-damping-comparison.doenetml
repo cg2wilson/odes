@@ -1,0 +1,74 @@
+<p>
+    Consider three mass-spring-damper systems with
+    <m>m=1</m> and <m>k=4</m>.
+    Their damping coefficients are 2, 4, and 5.
+</p>
+
+<slider name="y0" from="-2" to="2" step="0.25"
+        initialValue="1" showValue="true">
+    <label>Initial displacement</label>
+</slider>
+
+<slider name="v0" from="-3" to="3" step="0.25"
+        initialValue="0" showValue="true">
+    <label>Initial velocity</label>
+</slider>
+
+<graph xmin="0" xmax="8" ymin="-3" ymax="3">
+
+    <xLabel>t</xLabel>
+    <yLabel>Displacement</yLabel>
+
+    <function name="under" styleNumber="1">
+        e^(-x)*(
+            $y0*cos(sqrt(3)*x)
+            +(($v0+$y0)/sqrt(3))*sin(sqrt(3)*x)
+        )
+    </function>
+
+    <function name="critical" styleNumber="2">
+        ($y0+($v0+2*$y0)*x)*e^(-2*x)
+    </function>
+
+    <function name="over" styleNumber="3">
+        ((4*$y0+$v0)/3)*e^(-x)
+        -(($y0+$v0)/3)*e^(-4*x)
+    </function>
+
+    <legend position="upperright">
+
+        <label forObject="$under">
+            Underdamped: c = 2
+        </label>
+
+        <label forObject="$critical">
+            Critically damped: c = 4
+        </label>
+
+        <label forObject="$over">
+            Overdamped: c = 5
+        </label>
+
+    </legend>
+
+</graph>
+
+<p>
+    All three systems have identical initial conditions.
+    Compare their responses as time increases.
+</p>
+
+<p>
+    Can an overdamped or critically damped system
+    cross its equilibrium position?
+</p>
+
+<p>
+    Find initial conditions for which the overdamped
+    response contains only one exponential term.
+</p>
+
+<p>
+    Does increasing the damping coefficient always
+    produce a faster return toward equilibrium?
+</p>

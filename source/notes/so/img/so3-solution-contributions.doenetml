@@ -1,0 +1,101 @@
+<p>
+    Investigate the solution to the initial value problem
+    <m>y''+3y'+2y=K</m> by changing the initial
+    conditions and the constant forcing term.
+</p>
+
+<slider name="a"
+        from="-4"
+        to="4"
+        step="0.5"
+        initialValue="1"
+        showValue="true">
+    <label>Initial value y(0)</label>
+</slider>
+
+<slider name="b"
+        from="-6"
+        to="6"
+        step="0.5"
+        initialValue="0"
+        showValue="true">
+    <label>Initial derivative y'(0)</label>
+</slider>
+
+<slider name="k"
+        from="-8"
+        to="12"
+        step="1"
+        initialValue="6"
+        showValue="true">
+    <label>Constant forcing K</label>
+</slider>
+
+<graph xmin="0"
+       xmax="6"
+       ymin="-8"
+       ymax="10">
+
+    <xLabel>t</xLabel>
+    <yLabel>y</yLabel>
+
+    <function name="zeroInput"
+              styleNumber="2">
+        (2*$a+$b)*e^(-x)-($a+$b)*e^(-2*x)
+    </function>
+
+    <function name="zeroState"
+              styleNumber="3">
+        ($k/2)*(1-e^(-x))^2
+    </function>
+
+    <function name="completeSolution"
+              styleNumber="1">
+        (2*$a+$b)*e^(-x)-($a+$b)*e^(-2*x)
+        +($k/2)*(1-e^(-x))^2
+    </function>
+
+    <legend position="upperright">
+
+        <label forObject="$zeroInput">
+            Zero-input response
+        </label>
+
+        <label forObject="$zeroState">
+            Zero-state response
+        </label>
+
+        <label forObject="$completeSolution">
+            Complete solution
+        </label>
+
+    </legend>
+
+</graph>
+
+<p>
+    Change the initial conditions while holding the
+    forcing term fixed. Which components change?
+</p>
+
+<p>
+    Change the forcing term while holding the
+    initial conditions fixed. Which components change?
+</p>
+
+<p>
+    Set both initial conditions equal to zero.
+    Compare the complete solution with the
+    zero-state response.
+</p>
+
+<p>
+    Set the forcing term equal to zero.
+    Compare the complete solution with the
+    zero-input response.
+</p>
+
+<p>
+    Which parameter determines the long-term
+    limiting value of the complete solution?
+</p>

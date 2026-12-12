@@ -1,0 +1,105 @@
+<p>
+    Consider the solution
+    <m>
+        \vec{x}(t)=
+        c_1e^{3t}(1,1)+c_2e^{-t}(1,-1).
+    </m>
+</p>
+
+<slider name="c1"
+        from="-1" to="1"
+        step="0.25"
+        initialValue="0.5"
+        showValue="true">
+    <label>Coefficient of growing mode</label>
+</slider>
+
+<slider name="c2"
+        from="-2" to="2"
+        step="0.25"
+        initialValue="1"
+        showValue="true">
+    <label>Coefficient of decaying mode</label>
+</slider>
+
+<slider name="t"
+        from="0" to="0.5"
+        step="0.01"
+        initialValue="0"
+        showValue="true">
+    <label>Time</label>
+</slider>
+
+<math name="a" simplify>
+    $c1*e^(3*$t)
+</math>
+
+<math name="b" simplify>
+    $c2*e^(-$t)
+</math>
+
+<graph xmin="-7" xmax="7"
+       ymin="-7" ymax="7">
+
+    <xLabel>x_1</xLabel>
+    <yLabel>x_2</yLabel>
+
+    <function styleNumber="4">x</function>
+    <function styleNumber="4">-x</function>
+
+    <vector name="mode1"
+            tail="(0,0)"
+            head="($a,$a)"
+            styleNumber="1"
+            fixed="true"/>
+
+    <vector name="mode2"
+            tail="(0,0)"
+            head="($b,-$b)"
+            styleNumber="2"
+            fixed="true"/>
+
+    <vector name="complete"
+            tail="(0,0)"
+            head="($a+$b,$a-$b)"
+            styleNumber="3"
+            fixed="true"/>
+
+    <lineSegment
+        endpoints="($a,$a) ($a+$b,$a-$b)"
+        styleNumber="2"
+        fixed="true"/>
+
+    <lineSegment
+        endpoints="($b,-$b) ($a+$b,$a-$b)"
+        styleNumber="1"
+        fixed="true"/>
+
+    <legend position="upperleft">
+        <label forObject="$mode1">Growing mode</label>
+        <label forObject="$mode2">Decaying mode</label>
+        <label forObject="$complete">Complete solution</label>
+    </legend>
+
+</graph>
+
+<p>
+    Growing mode:
+    <math simplify>($a,$a)</math>.
+</p>
+
+<p>
+    Decaying mode:
+    <math simplify>($b,-$b)</math>.
+</p>
+
+<p>
+    Complete solution:
+    <math simplify>($a+$b,$a-$b)</math>.
+</p>
+
+<p>
+    What happens when one coefficient is zero?
+    What happens when both coefficients are nonzero?
+    Which component eventually dominates the solution?
+</p>

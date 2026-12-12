@@ -1,0 +1,138 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so6-rlc-circuit">
+
+    <diagram dimensions="(600,400)" margins="15">
+
+        <definition>
+            f1(x)=7.5+sqrt(0.25-(x-8.5)^2)
+        </definition>
+
+        <definition>
+            f2(x)=7.5+sqrt(0.25-(x-9.5)^2)
+        </definition>
+
+        <definition>
+            f3(x)=7.5+sqrt(0.25-(x-10.5)^2)
+        </definition>
+
+        <definition>
+            f4(x)=7.5+sqrt(0.25-(x-11.5)^2)
+        </definition>
+
+        <coordinates bbox="(0,0,16,10)">
+
+            <!-- Upper left wire -->
+
+            <line endpoints="((2,5.5),(2,7.5))"
+                  stroke="black" thickness="2"/>
+
+            <line endpoints="((2,7.5),(4,7.5))"
+                  stroke="black" thickness="2"/>
+
+            <!-- Resistor -->
+
+            <polygon points="((4,7.5),(4.25,8),
+                              (4.75,7),(5.25,8),
+                              (5.75,7),(6.25,8),
+                              (6.75,7),(7,7.5))"
+                     closed="no"
+                     fill="none"
+                     stroke="black"
+                     thickness="2"/>
+
+            <label anchor="(5.5,8.6)">
+                <m>R</m>
+            </label>
+
+            <line endpoints="((7,7.5),(8,7.5))"
+                  stroke="black" thickness="2"/>
+
+            <!-- Inductor -->
+
+            <graph function="f1"
+                   domain="(8,9)"
+                   stroke="black" thickness="2"/>
+
+            <graph function="f2"
+                   domain="(9,10)"
+                   stroke="black" thickness="2"/>
+
+            <graph function="f3"
+                   domain="(10,11)"
+                   stroke="black" thickness="2"/>
+
+            <graph function="f4"
+                   domain="(11,12)"
+                   stroke="black" thickness="2"/>
+
+            <label anchor="(10,8.6)">
+                <m>L</m>
+            </label>
+
+            <!-- Upper right wire -->
+
+            <line endpoints="((12,7.5),(14,7.5))"
+                  stroke="black" thickness="2"/>
+
+            <line endpoints="((14,7.5),(14,5))"
+                  stroke="black" thickness="2"/>
+
+            <!-- Capacitor -->
+
+            <line endpoints="((13.1,5),(14.9,5))"
+                  stroke="black" thickness="3"/>
+
+            <line endpoints="((13.1,4.4),(14.9,4.4))"
+                  stroke="black" thickness="3"/>
+
+            <label anchor="(15.3,4.7)">
+                <m>C</m>
+            </label>
+
+            <!-- Lower wire -->
+
+            <line endpoints="((14,4.4),(14,1.5))"
+                  stroke="black" thickness="2"/>
+
+            <line endpoints="((14,1.5),(2,1.5))"
+                  stroke="black" thickness="2"/>
+
+            <line endpoints="((2,1.5),(2,3.5))"
+                  stroke="black" thickness="2"/>
+
+            <!-- Voltage source -->
+
+            <circle center="(2,4.5)"
+                    radius="1"
+                    stroke="black"
+                    fill="white"
+                    thickness="2"/>
+
+            <label anchor="(2,4.9)">
+                <m>+</m>
+            </label>
+
+            <label anchor="(2,4.1)">
+                <m>-</m>
+            </label>
+
+            <label anchor="(4,4.5)">
+                <m>E(t)</m>
+            </label>
+
+            <!-- Current direction -->
+
+            <line endpoints="((7,6),(10,6))"
+                  stroke="black"
+                  thickness="2"
+                  arrows="1"/>
+
+            <label anchor="(8.5,6.5)">
+                <m>I(t)</m>
+            </label>
+
+        </coordinates>
+
+    </diagram>
+
+</prefigure>

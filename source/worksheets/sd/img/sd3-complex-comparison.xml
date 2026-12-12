@@ -1,0 +1,79 @@
+<prefigure xmlns="https://prefigure.org"
+           label="sd3-wksht-complex-comparison">
+
+    <diagram dimensions="(600,480)" margins="15">
+
+        <definition>
+            f(t)=exp(-0.3*t)*cos(2*t)
+        </definition>
+
+        <definition>
+            g(t)=cos(2*t)
+        </definition>
+
+        <definition>
+            h(t)=exp(0.3*t)*cos(2*t)
+        </definition>
+
+        <definition>fa(t)=f(t)+16</definition>
+        <definition>gb(t)=g(t)+8</definition>
+
+        <coordinates bbox="(-1,-7,6.5,23)">
+
+            <line endpoints="((0,16),(6,16))"
+                  stroke="black"
+                  arrows="1"/>
+
+            <line endpoints="((0,8),(6,8))"
+                  stroke="black"
+                  arrows="1"/>
+
+            <line endpoints="((0,0),(6,0))"
+                  stroke="black"
+                  arrows="1"/>
+
+            <line endpoints="((0,10),(0,22))"
+                  stroke="gray"/>
+
+            <line endpoints="((0,2),(0,14))"
+                  stroke="gray"/>
+
+            <line endpoints="((0,-6),(0,6))"
+                  stroke="gray"/>
+
+            <graph function="fa"
+                   domain="(0,6)"
+                   stroke="black"
+                   thickness="2"/>
+
+            <graph function="gb"
+                   domain="(0,6)"
+                   stroke="black"
+                   thickness="2"/>
+
+            <graph function="h"
+                   domain="(0,6)"
+                   stroke="black"
+                   thickness="2"/>
+
+            <label p="(-0.5,16)">A</label>
+            <label p="(-0.5,8)">B</label>
+            <label p="(-0.5,0)">C</label>
+
+            <label p="(6,16)" anchor="se">
+                <m>t</m>
+            </label>
+
+            <label p="(6,8)" anchor="se">
+                <m>t</m>
+            </label>
+
+            <label p="(6,0)" anchor="se">
+                <m>t</m>
+            </label>
+
+        </coordinates>
+
+    </diagram>
+
+</prefigure>

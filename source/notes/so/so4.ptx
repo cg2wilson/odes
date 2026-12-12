@@ -2,314 +2,3021 @@
 
 <section xml:id="so4" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>SO4: The Laplace Transform (Unit Step and Impulse Functions)</title>
+
     <objectives>
         <ul>
             <li>
                 <p>
-                    I can use the Laplace transform to solve differential equations involving unit step or impulse functions.
+                    I can use the Laplace transform to solve differential
+                    equations involving unit step or impulse functions.
                 </p>
             </li>
         </ul>
     </objectives>
+    <!-- ============================================== -->
+    <!-- MOTIVATION                                    -->
+    <!-- ============================================== -->
+    <introduction>
+        <p>
+            Throughout SO2 and SO3, we investigated how external forcing
+            influences the solutions to linear differential equations.
+        </p>
+
+        <p>
+            In particular, we found that the solution to the initial value
+            problem
+            <md>
+                <mrow>
+                    ay''+by'+cy\amp=g(t),
+                </mrow>
+                <mrow>
+                    y(0)\amp=y_0,
+                </mrow>
+                <mrow>
+                    y'(0)\amp=v_0
+                </mrow>
+            </md>
+            can be represented in the Laplace domain as
+            <md>
+                Y(s)=
+                \frac{(as+b)y_0+av_0}{P(s)}
+                +\frac{G(s)}{P(s)},
+            </md>
+            where
+            <md>
+                P(s)=as^2+bs+c.
+            </md>
+        </p>
+
+        <p>
+            This representation separates the influence of the initial
+            conditions from the influence of the forcing function.
+        </p>
+
+        <p>
+            Until now, most of our forcing functions have been represented by a
+            single elementary expression.
+        </p>
+
+        <p>
+            However, many systems experience external influences that change
+            abruptly.
+        </p>
+
+        <p>
+            For example:
+            <ul>
+                <li>
+                    <p>
+                        A motor is turned on at a particular moment.
+                    </p>
+                </li>
+
+                <li>
+                    <p>
+                        An external force is applied for a finite duration and
+                        then removed.
+                    </p>
+                </li>
+
+                <li>
+                    <p>
+                        A voltage source changes from one value to another.
+                    </p>
+                </li>
+
+                <li>
+                    <p>
+                        An object receives a sudden impact.
+                    </p>
+                </li>
+            </ul>
+        </p>
+
+        <p>
+            At the conclusion of SO3, we considered the initial value problem
+            <md>
+                <mrow>
+                    y''+4y\amp=g(t),
+                </mrow>
+                <mrow>
+                    y(0)\amp=0,
+                </mrow>
+                <mrow>
+                    y'(0)\amp=0,
+                </mrow>
+            </md>
+            where
+            <md>
+                g(t)=
+                \begin{cases}
+                    0, \amp 0\leq t\lt 2,\\
+                    8, \amp t\geq 2.
+                \end{cases}
+            </md>
+        </p>
+
+        <p>
+            Before time <m>t=2</m>, the system experiences no external forcing.
+            At time <m>t=2</m>, a constant external force is applied.
+        </p>
+
+        <p>
+            We could solve this problem by solving separate differential
+            equations on different time intervals and determining how their
+            solutions must connect.
+        </p>
+
+        <p>
+            However, the Laplace transform provides another possibility:
+            representing the change in forcing within a single mathematical
+            expression.
+        </p>
+
+        <p>
+            Our guiding question throughout this section is:
+            <em>
+                How can we represent and analyze
+                systems that experience abrupt changes
+                or nearly instantaneous external
+                influences?
+            </em>
+        </p>
+    </introduction>
+    <!-- ============================================== -->
+    <!-- UNIT STEP FUNCTIONS                           -->
+    <!-- ============================================== -->
     <subsection xml:id="sec-laplace-unit-functions">
-        <title>Unit Step/Heaviside Functions</title>
+        <title>Unit Step and Heaviside Functions</title>
+
+        <subsubsection xml:id="sec-so4-mathematical-switch">
+            <title>A Mathematical Switch</title>
+
+            <p>
+                Suppose an external influence is absent before a particular time
+                and present afterward.
+            </p>
+
+            <p>
+                We would like to construct a function that represents the
+                transition between these two states.
+            </p>
+
             <definition xml:id="def-unit-step-function">
                 <title>Unit Step Function</title>
+
                 <idx><h>unit step function</h></idx>
                 <idx><h>Heaviside function</h></idx>
                 <statement>
                     <p>
-                        The <term>unit step function</term>, also called the <term>Heaviside function</term>, is the piecewise function
+                        The <term>unit step function</term>, also called the
+                        <term>Heaviside function</term>, is defined by
                         <md>
-                            u(t) = 
+                            u(t)=
                             \begin{cases}
-                                0 \amp t \lt 0\\
-                                1 \amp t \geq 0
-                            \end{cases}
-                        </md>
-                        This can be generalized as
-                        <md>
-                            u(t-a) = 
-                            \begin{cases}
-                                0 \amp t \lt a \\
-                                1 \amp t \geq a
+                                0, \amp t\lt 0,\\
+                                1, \amp t\geq 0.
                             \end{cases}
                         </md>
                     </p>
+
                     <p>
-                        Other notations for <m>u(t-a)</m> are <m>u_a(t)</m> or <m>H(t-a)</m>. 
+                        More generally, the unit step function with switching
+                        time <m>a</m> is
+                        <md>
+                            u(t-a)=
+                            \begin{cases}
+                                0, \amp t\lt a,\\
+                                1, \amp t\geq a.
+                            \end{cases}
+                        </md>
                     </p>
-                    <figure xml:id="so4-heaviside-1">
-                        <image width = "60%">
-                            <xi:include href="img/so4-heaviside-1.xml"/>
-                        </image>
-                        <caption>The graph of a general Heaviside function, <m>u(t-a)</m></caption>
-                    </figure>
+
+                    <p>
+                        Alternative notations include <m>u_a(t)</m> and
+                        <m>H(t-a)</m>.
+                    </p>
                 </statement>
             </definition>
-            
-            <note>
-                <p>
-                    The Heaviside function <m>u(t-a)</m> can be thought of as turning an object <q>on</q> at the input <m>a</m>.
-                </p>
-            </note>
 
-            <example>
-                <statement>
-                    <p>
-                        We can write functions in terms of the Heaviside function. Consider the function 
-                        <md>
-                            f(t) = 
-                            \begin{cases}
-                                0 \amp t \lt 1 \\
-                                t \amp t \geq 1
-                            \end{cases}
-                        </md>
-                        The graph of the function is given below.
-                    </p>
-                    <figure xml:id="so4-heaviside-2">
-                        <image width="60%">
-                            <xi:include href="img/so4-heaviside-2.xml"/>
-                        </image>
-                        <caption>The graph of <m>f(t)</m></caption>
-                    </figure>
-                    <p>
-                        The first part of the function behaves like <m>u(t-1)</m>, but we must contend with the second part of the definition. Since <m>1\cdot t = t</m>, we can write
-                        <md>
-                            f(t) = tu_1(t)
-                        </md>
-                    </p>
-                </statement>
-            </example>
-            <example>
-                <statement>
-                    <p>
-                        Suppose a capacitor takes two seconds to charge, discharges immediately, and does not charge again. Graphically, we have the image below.
-                    </p>
-                    <figure xml:id="so4-heaviside-3">
-                        <image width="60%">
-                            <xi:include href="./img/so4-heaviside-3.xml"/>
-                        </image>
-                        <caption>The graph of a charging and discharging capacitor</caption>
-                    </figure>
-                    <p>
-                        Let <m>C(t)</m> be the function describing the charge of the capacitor at time <m>t</m>. Since we want <m>C(t)</m> to be equal to <m>t</m> on <m>[0,2]</m>, we have
-                        <md>
-                            C(t) = 
-                            \begin{cases}
-                                t \amp 0 \geq t \lt 2 \\
-                                0 \amp t\geq 2
-                            \end{cases}
-                        </md>
-                        We can start by writing <m>u(2-t)</m>, whose graph is given below: 
-                    </p>
-                    <figure xml:id="so4-heaviside-4">
-                        <image width="60%">
-                            <xi:include href="img/so4-heaviside-4.xml"/>
-                        </image>
-                        <caption>The graph of <m>u(2-t)</m></caption>
-                    </figure>
-                    <p>
-                        Now, we can write <m>C(t)</m> in terms of the Heaviside function: <m>C(t) = tu(2-t)</m>. 
-                    </p>
-                </statement>
-            </example>
+            <figure xml:id="so4-heaviside-1">
+                <caption>
+                    The unit step function with switching time <m>a</m>.
+                </caption>
 
-            <exercise>
-                <statement>
-                    <p>
-                        Write the graph of <m>f(t)</m> below in terms of the unit step function.
-                    </p>
-                    <figure xml:id="so4-heaviside-5">
-                        <image width="60%">
-                            <xi:include href="img/so4-heaviside-5.xml"/>
-                        </image>
-                        <caption>The graph of <m>f(t)</m></caption>
-                    </figure>
-                </statement>
-            </exercise>
-    </subsection>
+                <image width="60%"><xi:include href="img/so4-heaviside-1.xml"/></image>
+            </figure>
 
-    <subsection xml:id="sec-laplace-discontinuous-forcing">
-        <title>Solving Equations with Discontinuous Forcing</title>
-        
-        <example>
-            <statement>
-                <p>
-                    One of the advantages of the Laplace transform is that it allows us to more easily solve differential equations whose forcing terms are discontinuous
-                </p>
-                <p>
-                    The Laplace transform of the Heaviside function itself is not particularly difficult; since 
-                    <md>
-                        u(t-a) = 
-                        \begin{cases}
-                            0 \amp t \lt a \\
-                            1 \amp t \geq a
-                        \end{cases}
-                    </md>
-                    We have
-                    <md>
-                        <mrow> \mathcal{L}(u(t-a)) \amp = \begin{cases} \mathcal{L}(0) \amp t \lt a \\ \mathcal{L}(1) \amp t \geq a \end{cases}  </mrow>
-                        <mrow> \amp = \begin{cases} \ds \int_0^a 0e^{-st}\, dt \\ \ds \int_a^\infty 1e^{-st}\, dt \end{cases} </mrow>
-                        <mrow> \amp = \begin{cases} 0 \amp t \lt a \\ \ds \lim_{N\to\infty} -\dfrac{1}{s}e^{-st}\bigg\rvert_a^N\amp t \geq a\end{cases}</mrow>
-                        <mrow> \amp = \begin{cases} 0 \amp t \lt a \\ \dfrac{1}{s}e^{-as}\end{cases}</mrow>
-                    </md>
-                    So <m>\mathcal{L}(u(t-a)) = \dfrac{1}{s}e^{-as}</m>. 
-                </p>
-                <p>
-                    A similar computation shows that for a function like <m>f(t-a)u(t-a)</m>, we get 
-                    <md>
-                        \mathcal{L}(f(t-a)u(t-a)) = e^{-as}F(s)
-                    </md>
-                    where <m>F(s)</m> is the Laplace transform of <m>f(t)</m>. <alert>Note</alert>: the definition of this transform <em>requires</em> that we use <m>f(t-a)</m> rather than simply <m>f(t)</m>. 
-                </p>
-            </statement>
-        </example>
-
-        <assemblage>
-            <title>Laplace Transforms Involving Unit Step Functions</title>
             <p>
-                The above example gives rise to two new transform rules:
+                We can interpret the unit step function as a mathematical
+                switch.
             </p>
+
             <p>
+                Before time <m>a</m>, the switch is off.
+                At and after time <m>a</m>, the switch is on.
+            </p>
+
+            <p>
+                Multiplying a function by this switch allows us to control when
+                that function contributes to a mathematical model.
+            </p>
+
+            <remark>
+                <title>The Value at the Switching Time</title>
+
+                <p>
+                    Different conventions assign different values to the unit
+                    step function at its point of discontinuity.
+                </p>
+
+                <p>
+                    In this course, we use <m>u(0)=1</m>.
+                </p>
+
+                <p>
+                    Changing the value of an ordinary piecewise-continuous
+                    function at a single point does not change its Laplace
+                    transform.
+                </p>
+            </remark>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-switching-delaying">
+            <title>Switching On a Function Versus Delaying a Function</title>
+
+            <p>
+                There are two closely related, but mathematically distinct, ways
+                in which we can use the unit step function.
+            </p>
+
+            <p>
+                First, consider the product
                 <md>
-                    <mrow>\mathcal{L}(u(t-a)) \amp = \dfrac{1}{s}e^{-as} </mrow>
-                    <mrow>\mathcal{L}(f(t-a)u(t-a)) \amp = e^{-as}F(s) </mrow>
+                    f(t)u(t-a).
                 </md>
             </p>
-        </assemblage>
 
-        <example>
-            <statement>
+            <p>
+                By the definition of the unit step function,
+                <md>
+                    f(t)u(t-a)=
+                    \begin{cases}
+                        0, \amp t\lt a,\\
+                        f(t), \amp t\geq a.
+                    \end{cases}
+                </md>
+            </p>
+
+            <p>
+                The function <m>f(t)</m> is suppressed before time <m>a</m>, but
+                its original time dependence is preserved afterward.
+            </p>
+
+            <p>
+                We can think of this as switching on the function at time
+                <m>a</m>.
+            </p>
+
+            <p>
+                Now consider the product
+                <md>
+                    f(t-a)u(t-a).
+                </md>
+            </p>
+
+            <p>
+                In this case,
+                <md>
+                    f(t-a)u(t-a)=
+                    \begin{cases}
+                        0, \amp t\lt a,\\
+                        f(t-a), \amp t\geq a.
+                    \end{cases}
+                </md>
+            </p>
+
+            <p>
+                The original function is not merely switched on.
+                Its behavior is delayed by <m>a</m> time units.
+            </p>
+
+            <p>
+                At time <m>t=a</m>, the delayed function begins with the value
+                <m>f(0)</m>, rather than the value <m>f(a)</m>.
+            </p>
+
+            <example>
+                <title>Switching and Delaying a Linear Function</title>
+
+                <statement>
+                    <p>
+                        Compare the functions
+                        <md>
+                            <mrow>
+                                g(t)\amp=tu(t-2),
+                            </mrow>
+                            <mrow>
+                                h(t)\amp=(t-2)u(t-2).
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        Writing each function in piecewise form gives
+                        <md>
+                            <mrow>
+                                g(t)\amp=
+                                \begin{cases}
+                                    0, \amp t\lt 2,\\
+                                    t, \amp t\geq 2,
+                                \end{cases}
+                            </mrow>
+                            <mrow>
+                                h(t)\amp=
+                                \begin{cases}
+                                    0, \amp t\lt 2,\\
+                                    t-2, \amp t\geq 2.
+                                \end{cases}
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Both functions are zero before time <m>t=2</m>.
+                    </p>
+
+                    <p>
+                        However, at the switching time,
+                        <md>
+                            <mrow>
+                                g(2)\amp=2,
+                            </mrow>
+                            <mrow>
+                                h(2)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        The first function begins at the value the original
+                        function would have attained at time two.
+                    </p>
+
+                    <p>
+                        The second function begins at the original function's
+                        initial value.
+                    </p>
+                </solution>
+            </example>
+
+            <figure xml:id="fig-so4-switch-delay">
+                <caption>
+                    Comparing the effect of switching on a function with
+                    delaying its behavior.
+                </caption>
+
+                <interactive label="so4-switch-delay" platform="doenetml" width="90%" aspect="3:2">
+                    <slate surface="doenetml"><xi:include href="img/so4-switch-delay.doenetml" parse="text"/></slate>
+                </interactive>
+            </figure>
+
+            <p>
+                This distinction will become particularly important when we
+                compute Laplace transforms involving unit step functions.
+            </p>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-finite-duration">
+            <title>Turning an Influence On and Off</title>
+
+            <p>
+                Suppose an external influence begins at time <m>a</m> and ends
+                at time <m>b</m>, where <m>0\leq a\lt b</m>.
+            </p>
+
+            <p>
+                A single unit step function allows us to represent the beginning
+                of this influence.
+            </p>
+
+            <p>
+                To represent its end, we can subtract another unit step
+                function.
+            </p>
+
+            <p>
+                Consider the expression
+                <md>
+                    u(t-a)-u(t-b).
+                </md>
+            </p>
+
+            <p>
+                Investigating the values of the two unit step functions on the
+                three relevant time intervals gives
+            </p>
+
+            <table xml:id="table-so4-window-function">
+                <caption>Constructing a finite-duration switch.</caption>
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Time interval</cell>
+                        <cell><m>u(t-a)</m></cell>
+                        <cell><m>u(t-b)</m></cell>
+                        <cell>Difference</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>t\lt a</m></cell>
+                        <cell>0</cell>
+                        <cell>0</cell>
+                        <cell>0</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>a\leq t\lt b</m></cell>
+                        <cell>1</cell>
+                        <cell>0</cell>
+                        <cell>1</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>t\geq b</m></cell>
+                        <cell>1</cell>
+                        <cell>1</cell>
+                        <cell>0</cell>
+                    </row>
+                </tabular>
+            </table>
+
+            <definition xml:id="def-so4-window-function">
+                <title>Window Function</title>
+
+                <statement>
+                    <p>
+                        For <m>a\lt b</m>, the function
+                        <md>
+                            w(t)=u(t-a)-u(t-b)
+                        </md>
+                        is called a <term>window function</term> for the
+                        interval <m>[a,b)</m>.
+                    </p>
+
+                    <p>
+                        Equivalently,
+                        <md>
+                            w(t)=
+                            \begin{cases}
+                                0, \amp t\lt a,\\
+                                1, \amp a\leq t\lt b,\\
+                                0, \amp t\geq b.
+                            \end{cases}
+                        </md>
+                    </p>
+                </statement>
+            </definition>
+
+            <p>
+                Multiplying a function by a window function restricts its
+                contribution to a particular time interval.
+            </p>
+
+            <example>
+                <title>Constructing a Finite-Duration Force</title>
+
+                <statement>
+                    <p>
+                        A constant force of magnitude <m>6</m> is applied to a
+                        system at time <m>t=1</m> and removed at time
+                        <m>t=4</m>.
+                    </p>
+
+                    <p>
+                        Represent the forcing function using unit step
+                        functions.
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        The force begins at time one, so we introduce the term
+                        <md>
+                            6u(t-1).
+                        </md>
+                    </p>
+
+                    <p>
+                        The force is removed at time four, so we subtract
+                        <md>
+                            6u(t-4).
+                        </md>
+                    </p>
+
+                    <p>
+                        Consequently, the forcing function is
+                        <md>
+                            g(t)=6[u(t-1)-u(t-4)].
+                        </md>
+                    </p>
+                </solution>
+            </example>
+
+            <figure xml:id="fig-so4-window-function">
+                <caption>
+                    Investigating the magnitude, starting time, and duration of
+                    a rectangular pulse.
+                </caption>
+
+                <interactive label="so4-window-function" platform="doenetml" width="90%" aspect="3:2">
+                    <slate surface="doenetml"><xi:include href="img/so4-window-function.doenetml" parse="text"/></slate>
+                </interactive>
+            </figure>
+
+            <p>
+                If the pulse has magnitude <m>A</m> and duration <m>b-a</m>,
+                then
+                <md>
+                    \int_0^\infty
+                    A[u(t-a)-u(t-b)]\,dt
+                    =A(b-a).
+                </md>
+            </p>
+
+            <p>
+                The height and duration of the pulse together determine its
+                accumulated contribution.
+            </p>
+
+            <p>
+                We will return to this observation when we investigate impulse
+                functions.
+            </p>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-piecewise-representation">
+            <title>Representing Piecewise-Defined Functions</title>
+
+            <p>
+                Unit step functions can also represent changes between nonzero
+                functions.
+            </p>
+
+            <p>
+                Suppose
+                <md>
+                    g(t)=
+                    \begin{cases}
+                        g_0(t), \amp 0\leq t\lt a,\\
+                        g_1(t), \amp t\geq a.
+                    \end{cases}
+                </md>
+            </p>
+
+            <p>
+                Before time <m>a</m>, we want the function to equal
+                <m>g_0(t)</m>.
+            </p>
+
+            <p>
+                At time <m>a</m>, we want to replace <m>g_0(t)</m> with
+                <m>g_1(t)</m>.
+            </p>
+
+            <p>
+                We can accomplish this by adding the difference between the two
+                expressions at the switching time:
+                <md>
+                    g(t)=g_0(t)
+                    +[g_1(t)-g_0(t)]u(t-a).
+                </md>
+            </p>
+
+            <p>
+                Before the switching time, the second term is zero.
+            </p>
+
+            <p>
+                After the switching time, the expression simplifies to
+                <md>
+                    g_0(t)+g_1(t)-g_0(t)=g_1(t).
+                </md>
+            </p>
+
+            <example>
+                <title>Representing Multiple Changes in Forcing</title>
+
+                <statement>
+                    <p>
+                        Express the function
+                        <md>
+                            g(t)=
+                            \begin{cases}
+                                2, \amp 0\leq t\lt 1,\\
+                                5, \amp 1\leq t\lt 3,\\
+                                1, \amp t\geq 3
+                            \end{cases}
+                        </md>
+                        using unit step functions.
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        The function initially has the value <m>2</m>.
+                    </p>
+
+                    <p>
+                        At time one, its value increases by <m>3</m>.
+                    </p>
+
+                    <p>
+                        At time three, its value decreases by <m>4</m>.
+                    </p>
+
+                    <p>
+                        Consequently,
+                        <md>
+                            g(t)=2+3u(t-1)-4u(t-3).
+                        </md>
+                    </p>
+                </solution>
+            </example>
+
+            <example>
+                <title>Changing Between Nonconstant Functions</title>
+
+                <statement>
+                    <p>
+                        Represent
+                        <md>
+                            g(t)=
+                            \begin{cases}
+                                t, \amp 0\leq t\lt 2,\\
+                                4, \amp t\geq 2
+                            \end{cases}
+                        </md>
+                        using a unit step function.
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        The initial expression is <m>t</m>, and the expression
+                        after the switching time is <m>4</m>.
+                    </p>
+
+                    <p>
+                        Their difference is <m>4-t</m>.
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            g(t)=t+(4-t)u(t-2).
+                        </md>
+                    </p>
+
+                    <p>
+                        Notice that the change in the function is itself a
+                        function of time.
+                    </p>
+                </solution>
+            </example>
+
+            <assemblage xml:id="asm-so4-piecewise-representation">
+                <title>Representing Changes Using Unit Step Functions</title>
+
                 <p>
-                    Consider the differential equation
+                    Suppose a piecewise-defined function is represented by the
+                    expressions <m>g_0,g_1,\ldots,g_n</m>, with successive
+                    switching times <m>a_1,a_2,\ldots,a_n</m>.
+                </p>
+
+                <p>
+                    The function can be written as
                     <md>
-                        y'' + 4y = f(t)
-                    </md>
-                    where 
-                    <md>
-                        f(x) = 
-                        \begin{cases}
-                            0 \amp t \lt 1 \\
-                            1 \amp t \geq 1
-                        \end{cases}
-                    </md>
-                    and <m>f(0) = 0</m>, <m>f'(0) = 0</m>. Transforming gives 
-                    <md>
-                        [s^2Y(s)-s(0) - 0] + 4Y(s) = \dfrac{1}{s}e^{-s}
-                    </md>
-                    so that 
-                    <md>
-                        Y(s) = \dfrac{e^{-s}}{s(s^2+4)}
+                        <mrow>
+                            g(t)\amp=g_0(t)
+                            +[g_1(t)-g_0(t)]u(t-a_1)
+                        </mrow>
+                        <mrow>
+                            \amp\qquad
+                            +[g_2(t)-g_1(t)]u(t-a_2)
+                        </mrow>
+                        <mrow>
+                            \amp\qquad+\cdots
+                            +[g_n(t)-g_{n-1}(t)]u(t-a_n).
+                        </mrow>
                     </md>
                 </p>
+
                 <p>
-                    For decomposition, we want to treat the fraction as
-                    <md>
-                        Y(s) = \dfrac{1}{s(s^2+4)}e^{-s}
-                    </md>
-                    so that we get 
-                    <md>
-                        Y(s) = \lrpar{\dfrac{1/4}{s} - \dfrac{1}{4} \dfrac{s}{s^2 + 4}}e^{-s}
-                    </md>
-                    From the equations above, we get
-                    <md>
-                        y(x) = \dfrac{1}{4}u(t-1)(1-\cos (2(t-1)))
-                    </md>
-                    which can be rewritten in piecewise form as
-                    <md>
-                        y(x) = 
-                        \begin{cases}
-                            0 \amp t \lt 1 \\
-                            \dfrac{1}{4} (1-\cos(2(t-1))) \amp t \geq 1
-                        \end{cases}
-                    </md>
+                    Each additional term represents the change that occurs at
+                    its corresponding switching time.
                 </p>
-                <p>
-                    We can interpret this solution as saying that until <m>t=1</m>, the system is <q>switched off</q>, but at <m>t=1</m>, the system is <q>switched on</q> and begins oscillating. 
-                </p>
-            </statement>
-        </example>
+            </assemblage>
+
+            <p>
+                Rather than treating a piecewise-defined function as a
+                collection of unrelated expressions, we can now represent it as
+                an initial function together with a sequence of changes.
+            </p>
+        </subsubsection>
     </subsection>
+    <!-- ============================================== -->
+    <!-- TRANSFORMS AND DISCONTINUOUS FORCING           -->
+    <!-- ============================================== -->
+    <subsection xml:id="sec-laplace-discontinuous-forcing">
+        <title>Solving Equations with Discontinuous Forcing</title>
 
+        <subsubsection xml:id="sec-so4-transform-unit-step">
+            <title>The Laplace Transform of a Unit Step Function</title>
+
+            <p>
+                We now investigate how switching and delaying functions in the
+                time domain affect their representations in the Laplace domain.
+            </p>
+
+            <p>
+                Let <m>a\geq 0</m>.
+                By definition,
+                <md>
+                    \mathcal{L}(u(t-a))
+                    =\int_0^\infty e^{-st}u(t-a)\,dt.
+                </md>
+            </p>
+
+            <p>
+                Since the unit step function is zero before time <m>a</m> and
+                one afterward, we can split the integral:
+                <md>
+                    <mrow>
+                        \mathcal{L}(u(t-a))
+                        \amp=\int_0^a 0\,dt
+                        +\int_a^\infty e^{-st}\,dt,
+                    </mrow>
+                    <mrow>
+                        \amp=\int_a^\infty e^{-st}\,dt.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Evaluating the improper integral gives
+                <md>
+                    <mrow>
+                        \mathcal{L}(u(t-a))
+                        \amp=\lim_{N\to\infty}
+                        \left[-\frac{1}{s}e^{-st}
+                        \right]_a^N,
+                    </mrow>
+                    <mrow>
+                        \amp=\frac{e^{-as}}{s},
+                    </mrow>
+                </md>
+                provided <m>s\gt 0</m>.
+            </p>
+
+            <p>
+                Consequently,
+                <md>
+                    \mathcal{L}(u(t-a))
+                    =\frac{e^{-as}}{s}.
+                </md>
+            </p>
+
+            <p>
+                Compare this expression with
+                <md>
+                    \mathcal{L}(1)=\frac{1}{s}.
+                </md>
+            </p>
+
+            <p>
+                The effect of delaying the constant function by <m>a</m> time
+                units is represented by multiplication by <m>e^{-as}</m> in the
+                Laplace domain.
+            </p>
+
+            <p>
+                Does this relationship extend to functions other than the
+                constant function?
+            </p>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-second-shifting">
+            <title>The Second Shifting Theorem</title>
+
+            <p>
+                Consider the delayed function
+                <md>
+                    f(t-a)u(t-a).
+                </md>
+            </p>
+
+            <p>
+                Its Laplace transform is
+                <md>
+                    <mrow>
+                        \mathcal{L}(f(t-a)u(t-a))
+                        \amp=\int_0^\infty
+                        e^{-st}f(t-a)u(t-a)\,dt,
+                    </mrow>
+                    <mrow>
+                        \amp=\int_a^\infty
+                        e^{-st}f(t-a)\,dt.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Introduce the substitution
+                <md>
+                    \tau=t-a.
+                </md>
+            </p>
+
+            <p>
+                Then
+                <md>
+                    t=\tau+a,\qquad dt=d\tau.
+                </md>
+            </p>
+
+            <p>
+                The lower limit <m>t=a</m> becomes <m>\tau=0</m>.
+            </p>
+
+            <p>
+                Therefore,
+                <md>
+                    <mrow>
+                        \mathcal{L}(f(t-a)u(t-a))
+                        \amp=\int_0^\infty
+                        e^{-s(\tau+a)}f(\tau)\,d\tau,
+                    </mrow>
+                    <mrow>
+                        \amp=e^{-as}
+                        \int_0^\infty
+                        e^{-s\tau}f(\tau)\,d\tau,
+                    </mrow>
+                    <mrow>
+                        \amp=e^{-as}F(s).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Thus, the relationship observed for the constant function
+                extends to more general functions.
+            </p>
+
+            <theorem xml:id="thm-so4-second-shifting">
+                <title>Second Shifting Theorem</title>
+
+                <statement>
+                    <p>
+                        Suppose <m>f</m> is piecewise continuous and of
+                        exponential order on <m>[0,\infty)</m>, and let
+                        <md>
+                            F(s)=\mathcal{L}(f(t)).
+                        </md>
+                    </p>
+
+                    <p>
+                        For <m>a\geq 0</m> and sufficiently large <m>s</m>,
+                        <md>
+                            \mathcal{L}
+                            (f(t-a)u(t-a))
+                            =e^{-as}F(s).
+                        </md>
+                    </p>
+
+                    <p>
+                        Equivalently,
+                        <md>
+                            \mathcal{L}^{-1}
+                            (e^{-as}F(s))
+                            =f(t-a)u(t-a).
+                        </md>
+                    </p>
+                </statement>
+            </theorem>
+
+            <p>
+                A translation in the time domain corresponds to multiplication
+                by an exponential factor in the Laplace domain.
+            </p>
+
+            <p>
+                This is another example of how the Laplace transform changes the
+                representation of a mathematical operation.
+            </p>
+
+            <table xml:id="table-so4-transform-operations">
+                <caption>
+                    Corresponding operations in the time and Laplace domains.
+                </caption>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Time domain</cell>
+                        <cell>Laplace domain</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>f'(t)</m></cell>
+                        <cell><m>sF(s)-f(0)</m></cell>
+                    </row>
+
+                    <row>
+                        <cell><m>f''(t)</m></cell>
+                        <cell><m>s^2F(s)-sf(0)-f'(0)</m></cell>
+                    </row>
+
+                    <row>
+                        <cell><m>e^{at}f(t)</m></cell>
+                        <cell><m>F(s-a)</m></cell>
+                    </row>
+
+                    <row>
+                        <cell><m>f(t-a)u(t-a)</m></cell>
+                        <cell><m>e^{-as}F(s)</m></cell>
+                    </row>
+                </tabular>
+            </table>
+
+            <p>
+                Notice the distinction between the first and second shifting
+                theorems.
+            </p>
+
+            <p>
+                Multiplication by an exponential in the time domain produces a
+                translation in the Laplace domain.
+            </p>
+
+            <p>
+                A delayed function in the time domain produces multiplication by
+                an exponential in the Laplace domain.
+            </p>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-transform-delayed-functions">
+            <title>Transforming Functions Involving Unit Steps</title>
+
+            <example>
+                <title>Transforming a Delayed Function</title>
+
+                <statement>
+                    <p>
+                        Compute
+                        <md>
+                            \mathcal{L}
+                            ((t-2)^2u(t-2)).
+                        </md>
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        Let <m>f(t)=t^2</m>.
+                        Then
+                        <md>
+                            f(t-2)=(t-2)^2.
+                        </md>
+                    </p>
+
+                    <p>
+                        Since
+                        <md>
+                            F(s)=\frac{2}{s^3},
+                        </md>
+                        the second shifting theorem gives
+                        <md>
+                            \mathcal{L}
+                            ((t-2)^2u(t-2))
+                            =\frac{2e^{-2s}}{s^3}.
+                        </md>
+                    </p>
+                </solution>
+            </example>
+
+            <example>
+                <title>Transforming a Switched Function</title>
+
+                <statement>
+                    <p>
+                        Compute
+                        <md>
+                            \mathcal{L}(tu(t-2)).
+                        </md>
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        The second shifting theorem requires the function
+                        multiplying <m>u(t-2)</m> to be expressed in terms of
+                        <m>t-2</m>.
+                    </p>
+
+                    <p>
+                        Since
+                        <md>
+                            t=(t-2)+2,
+                        </md>
+                        we can rewrite the function as
+                        <md>
+                            tu(t-2)
+                            =[(t-2)+2]u(t-2).
+                        </md>
+                    </p>
+
+                    <p>
+                        Let
+                        <md>
+                            f(t)=t+2.
+                        </md>
+                    </p>
+
+                    <p>
+                        Then
+                        <md>
+                            f(t-2)=(t-2)+2=t.
+                        </md>
+                    </p>
+
+                    <p>
+                        Consequently,
+                        <md>
+                            <mrow>
+                                \mathcal{L}(tu(t-2))
+                                \amp=e^{-2s}
+                                \mathcal{L}(t+2),
+                            </mrow>
+                            <mrow>
+                                \amp=e^{-2s}
+                                \left(
+                                \frac{1}{s^2}
+                                +\frac{2}{s}
+                                \right).
+                            </mrow>
+                        </md>
+                    </p>
+                </solution>
+            </example>
+
+            <p>
+                The preceding examples demonstrate why switching on a function
+                and delaying a function must be distinguished.
+            </p>
+
+            <p>
+                In general,
+                <md>
+                    \mathcal{L}(f(t)u(t-a))
+                    \neq e^{-as}F(s).
+                </md>
+            </p>
+
+            <p>
+                To apply the second shifting theorem to a switched function, we
+                must first express its time dependence relative to the switching
+                time.
+            </p>
+
+            <example>
+                <title>Transforming a Piecewise-Defined Function</title>
+
+                <statement>
+                    <p>
+                        Compute the Laplace transform of
+                        <md>
+                            g(t)=
+                            \begin{cases}
+                                t, \amp 0\leq t\lt 2,\\
+                                4, \amp t\geq 2.
+                            \end{cases}
+                        </md>
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        We previously represented this function as
+                        <md>
+                            g(t)=t+(4-t)u(t-2).
+                        </md>
+                    </p>
+
+                    <p>
+                        To apply the second shifting theorem, rewrite
+                        <md>
+                            4-t=2-(t-2).
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            g(t)=t+[2-(t-2)]u(t-2).
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying linearity and the second shifting theorem gives
+                        <md>
+                            <mrow>
+                                G(s)
+                                \amp=\mathcal{L}(t)
+                                +e^{-2s}\mathcal{L}(2-t),
+                            </mrow>
+                            <mrow>
+                                \amp=\frac{1}{s^2}
+                                +e^{-2s}
+                                \left(
+                                \frac{2}{s}
+                                -\frac{1}{s^2}
+                                \right).
+                            </mrow>
+                        </md>
+                    </p>
+                </solution>
+            </example>
+
+            <example>
+                <title>Inverting a Delayed Transform</title>
+
+                <statement>
+                    <p>
+                        Compute
+                        <md>
+                            \mathcal{L}^{-1}
+                            \left(
+                            \frac{3e^{-4s}}{s^2+9}
+                            \right).
+                        </md>
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        First, separate the exponential factor from the
+                        remaining expression:
+                        <md>
+                            e^{-4s}
+                            \frac{3}{s^2+9}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Since
+                        <md>
+                            \mathcal{L}^{-1}
+                            \left(
+                            \frac{3}{s^2+9}
+                            \right)
+                            =\sin(3t),
+                        </md>
+                        the second shifting theorem gives
+                        <md>
+                            \mathcal{L}^{-1}
+                            \left(
+                            \frac{3e^{-4s}}{s^2+9}
+                            \right)
+                            =u(t-4)\sin(3(t-4)).
+                        </md>
+                    </p>
+                </solution>
+            </example>
+
+            <assemblage xml:id="asm-so4-shifting-process">
+                <title>Working with Delayed Functions</title>
+
+                <p>
+                    When computing a Laplace transform:
+                    <ol>
+                        <li>
+                            <p>
+                                Identify the switching time.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                Express the switched function in terms of
+                                elapsed time since the switching time.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                Transform the corresponding undelayed function.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                Multiply by the appropriate exponential factor.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+
+                <p>
+                    When computing an inverse Laplace transform:
+                    <ol>
+                        <li>
+                            <p>
+                                Separate the exponential delay factor.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                Invert the remaining expression.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                Translate the resulting function in time.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                Multiply by the unit step function.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+            </assemblage>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-delayed-step-response">
+            <title>The Response to Delayed Forcing</title>
+
+            <p>
+                We are now equipped to solve the initial value problem that
+                motivated this section.
+            </p>
+
+            <example>
+                <title>A Force Applied at a Particular Time</title>
+
+                <statement>
+                    <p>
+                        Use the Laplace transform to solve
+                        <md>
+                            <mrow>
+                                y''+4y\amp=8u(t-2),
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        Applying the Laplace transform gives
+                        <md>
+                            (s^2+4)Y(s)
+                            =\frac{8e^{-2s}}{s}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Solving for <m>Y(s)</m> gives
+                        <md>
+                            Y(s)=e^{-2s}
+                            \frac{8}{s(s^2+4)}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Notice that the transformed solution is the product of
+                        an exponential delay factor and a rational function.
+                    </p>
+
+                    <p>
+                        Decomposing the rational function gives
+                        <md>
+                            \frac{8}{s(s^2+4)}
+                            =\frac{2}{s}
+                            -\frac{2s}{s^2+4}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            \mathcal{L}^{-1}
+                            \left(
+                            \frac{8}{s(s^2+4)}
+                            \right)
+                            =2-2\cos(2t).
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying the second shifting theorem gives
+                        <md>
+                            y(t)=
+                            2u(t-2)[1-\cos(2(t-2))].
+                        </md>
+                    </p>
+
+                    <p>
+                        Equivalently,
+                        <md>
+                            y(t)=
+                            \begin{cases}
+                                0, \amp 0\leq t\lt 2,\\
+                                2-2\cos(2(t-2)),
+                                \amp t\geq 2.
+                            \end{cases}
+                        </md>
+                    </p>
+                </solution>
+            </example>
+
+            <p>
+                Before the force is applied, the system remains at its initial
+                equilibrium.
+            </p>
+
+            <p>
+                After the force is applied, the system begins oscillating.
+            </p>
+
+            <p>
+                Importantly, the behavior after time two is precisely the
+                behavior that would have occurred had the force been applied at
+                time zero, delayed by two time units.
+            </p>
+
+            <figure xml:id="fig-so4-step-response">
+                <caption>
+                    Investigating how the magnitude and starting time of a
+                    constant force affect the response of a system.
+                </caption>
+
+                <interactive label="so4-step-response" platform="doenetml" width="90%" aspect="3:2">
+                    <slate surface="doenetml"><xi:include href="img/so4-step-response.doenetml" parse="text"/></slate>
+                </interactive>
+            </figure>
+
+            <p>
+                The magnitude of the forcing function determines the magnitude
+                of the response.
+            </p>
+
+            <p>
+                The switching time determines when that response begins.
+            </p>
+
+            <p>
+                Neither change alters the natural angular frequency associated
+                with the homogeneous differential equation.
+            </p>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-finite-forcing-response">
+            <title>The Response to Finite-Duration Forcing</title>
+
+            <p>
+                We next investigate what happens when an external influence is
+                applied for a finite duration and subsequently removed.
+            </p>
+
+            <example>
+                <title>Applying and Removing a Constant Force</title>
+
+                <statement>
+                    <p>
+                        Solve the initial value problem
+                        <md>
+                            <mrow>
+                                y''+4y\amp=
+                                8[u(t-1)-u(t-3)],
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        Transforming the differential equation gives
+                        <md>
+                            (s^2+4)Y(s)
+                            =\frac{8}{s}
+                            (e^{-s}-e^{-3s}).
+                        </md>
+                    </p>
+
+                    <p>
+                        Consequently,
+                        <md>
+                            Y(s)=
+                            e^{-s}\frac{8}{s(s^2+4)}
+                            -e^{-3s}\frac{8}{s(s^2+4)}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Recall from the previous example that
+                        <md>
+                            \mathcal{L}^{-1}
+                            \left(
+                            \frac{8}{s(s^2+4)}
+                            \right)
+                            =2-2\cos(2t).
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying the second shifting theorem to each term gives
+                        <md>
+                            <mrow>
+                                y(t)\amp=
+                                2u(t-1)[1-\cos(2(t-1))]
+                            </mrow>
+                            <mrow>
+                                \amp\qquad
+                                -2u(t-3)[1-\cos(2(t-3))].
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        The solution is the difference between two delayed step
+                        responses.
+                    </p>
+                </solution>
+            </example>
+
+            <p>
+                Notice that removing the external force does not necessarily
+                return the system to its original state.
+            </p>
+
+            <p>
+                For <m>t\geq 3</m>, the forcing function is zero, but the
+                solution becomes
+                <md>
+                    y(t)=
+                    2\cos(2(t-3))
+                    -2\cos(2(t-1)).
+                </md>
+            </p>
+
+            <p>
+                This expression is generally nonzero.
+                The system continues oscillating according to its homogeneous
+                dynamics.
+            </p>
+
+            <p>
+                The earlier forcing has changed the state of the system.
+            </p>
+
+            <p>
+                Consequently, even though the forcing is no longer present, its
+                effects can persist.
+            </p>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-nonzero-initial-conditions">
+            <title>Combining Delayed Forcing with Initial Conditions</title>
+
+            <p>
+                In the preceding examples, both initial conditions were zero.
+            </p>
+
+            <p>
+                Recall from SO3 that a solution can be decomposed into its
+                zero-input and zero-state responses.
+            </p>
+
+            <p>
+                A delayed forcing function delays the zero-state response, but
+                does not delay the response associated with the initial
+                conditions.
+            </p>
+
+            <example>
+                <title>A System Already in Motion</title>
+
+                <statement>
+                    <p>
+                        Solve
+                        <md>
+                            <mrow>
+                                y''+4y\amp=8u(t-2),
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=1,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        Applying the Laplace transform gives
+                        <md>
+                            (s^2+4)Y(s)
+                            =s+\frac{8e^{-2s}}{s}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            Y(s)=\frac{s}{s^2+4}
+                            +e^{-2s}\frac{8}{s(s^2+4)}.
+                        </md>
+                    </p>
+
+                    <p>
+                        The first term represents the zero-input response.
+                    </p>
+
+                    <p>
+                        The second term represents the delayed zero-state
+                        response.
+                    </p>
+
+                    <p>
+                        Taking the inverse Laplace transform gives
+                        <md>
+                            y(t)=\cos(2t)
+                            +2u(t-2)[1-\cos(2(t-2))].
+                        </md>
+                    </p>
+                </solution>
+            </example>
+
+            <p>
+                Before the force is applied, the system is already oscillating
+                because of its initial conditions.
+            </p>
+
+            <p>
+                At the switching time, the additional response associated with
+                the external force begins.
+            </p>
+
+            <p>
+                Thus, the phrase <q>switching on the system</q> can be
+                misleading.
+            </p>
+
+            <p>
+                The unit step function switches on an external influence, not
+                necessarily the motion of the system itself.
+            </p>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-step-continuity">
+            <title>What Changes Abruptly?</title>
+
+            <p>
+                A discontinuity in the forcing function does not necessarily
+                produce a discontinuity in the solution.
+            </p>
+
+            <p>
+                Consider again
+                <md>
+                    y''+4y=8u(t-2)
+                </md>
+                with zero initial conditions.
+            </p>
+
+            <p>
+                Its solution is
+                <md>
+                    y(t)=
+                    \begin{cases}
+                        0, \amp t\lt 2,\\
+                        2-2\cos(2(t-2)),
+                        \amp t\geq 2.
+                    \end{cases}
+                </md>
+            </p>
+
+            <p>
+                On either side of the switching time, its first derivative is
+                <md>
+                    y'(t)=
+                    \begin{cases}
+                        0, \amp t\lt 2,\\
+                        4\sin(2(t-2)),
+                        \amp t\gt 2.
+                    \end{cases}
+                </md>
+            </p>
+
+            <p>
+                The one-sided limits satisfy
+                <md>
+                    <mrow>
+                        y(2^-)\amp=y(2^+)=0,
+                    </mrow>
+                    <mrow>
+                        y'(2^-)\amp=y'(2^+)=0.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Consequently, both the solution and its first derivative are
+                continuous at the switching time.
+            </p>
+
+            <p>
+                However, away from the switching time, the second derivative is
+                <md>
+                    y''(t)=
+                    \begin{cases}
+                        0, \amp t\lt 2,\\
+                        8\cos(2(t-2)),
+                        \amp t\gt 2.
+                    \end{cases}
+                </md>
+            </p>
+
+            <p>
+                Its one-sided limits satisfy
+                <md>
+                    <mrow>
+                        y''(2^-)\amp=0,
+                    </mrow>
+                    <mrow>
+                        y''(2^+)\amp=8.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Thus, the discontinuity in the forcing function produces a jump
+                in the second derivative.
+            </p>
+
+            <p>
+                More generally, consider
+                <md>
+                    my''+by'+cy=g(t),
+                </md>
+                where <m>m\neq 0</m> and the forcing function has a finite jump
+                at time <m>a</m>.
+            </p>
+
+            <p>
+                Under the usual piecewise-continuity assumptions, the solution
+                and its first derivative remain continuous.
+            </p>
+
+            <p>
+                Taking the difference between the one-sided limits of the
+                differential equation gives
+                <md>
+                    m[y''(a^+)-y''(a^-)]
+                    =g(a^+)-g(a^-).
+                </md>
+            </p>
+
+            <p>
+                Therefore,
+                <md>
+                    y''(a^+)-y''(a^-)
+                    =\frac{g(a^+)-g(a^-)}{m}.
+                </md>
+            </p>
+
+            <p>
+                If the differential equation describes the motion of an object,
+                then a sudden finite change in force produces a sudden change in
+                acceleration, but not in position or velocity.
+            </p>
+
+            <remark>
+                <title>Solutions at Switching Times</title>
+
+                <p>
+                    When a forcing function is discontinuous, a solution need
+                    not possess a second derivative at the switching time
+                    itself.
+                </p>
+
+                <p>
+                    We interpret the differential equation on the intervals
+                    between switching times, together with the appropriate
+                    continuity conditions at those times.
+                </p>
+            </remark>
+        </subsubsection>
+    </subsection>
+    <!-- ============================================== -->
+    <!-- IMPULSE FUNCTIONS                             -->
+    <!-- ============================================== -->
     <subsection xml:id="sec-laplace-impulse-functions">
-        <title>Impulse/Delta Functions</title>
-        
-        <definition xml:id="def-impulse-function">
-            <title>Impulse/Delta Functions</title>
-            <idx><h>impulse function</h></idx>
-            <idx><h>delta function</h></idx>
+        <title>Impulse and Delta Functions</title>
+
+        <subsubsection xml:id="sec-so4-concentrated-forcing">
+            <title>Concentrating an External Influence</title>
+
+            <p>
+                Unit step functions allow us to represent forces that begin or
+                end abruptly.
+            </p>
+
+            <p>
+                However, some external influences occur over such short time
+                intervals that their duration is negligible relative to the time
+                scale of the system being modeled.
+            </p>
+
+            <p>
+                For example, consider a moving object that is struck by another
+                object.
+            </p>
+
+            <p>
+                During the collision, a potentially large force is applied over
+                a relatively short time interval.
+            </p>
+
+            <p>
+                Rather than describing the precise time dependence of this
+                force, we may be more interested in its accumulated effect.
+            </p>
+
+            <p>
+                In mechanics, the integral
+                <md>
+                    J=\int_a^b F(t)\,dt
+                </md>
+                represents the impulse associated with a force applied over the
+                interval <m>[a,b]</m>.
+            </p>
+
+            <p>
+                Consider a family of rectangular pulses beginning at time
+                <m>a</m>:
+                <md>
+                    p_\varepsilon(t)=
+                    \frac{1}{\varepsilon}
+                    [u(t-a)-u(t-a-\varepsilon)],
+                </md>
+                where <m>\varepsilon\gt 0</m>.
+            </p>
+
+            <p>
+                Equivalently,
+                <md>
+                    p_\varepsilon(t)=
+                    \begin{cases}
+                        0, \amp t\lt a,\\
+                        \dfrac{1}{\varepsilon},
+                        \amp a\leq t\lt a+\varepsilon,\\
+                        0, \amp t\geq a+\varepsilon.
+                    \end{cases}
+                </md>
+            </p>
+
+            <p>
+                Each pulse has width <m>\varepsilon</m> and height
+                <m>1/\varepsilon</m>.
+            </p>
+
+            <p>
+                Consequently, for every positive value of <m>\varepsilon</m>,
+                <md>
+                    \int_0^\infty
+                    p_\varepsilon(t)\,dt=1,
+                </md>
+                assuming <m>a\geq 0</m>.
+            </p>
+
+            <p>
+                As <m>\varepsilon</m> approaches zero, the pulse becomes
+                narrower and taller, while its total integral remains unchanged.
+            </p>
+
+            <figure xml:id="fig-so4-impulse-limit">
+                <caption>
+                    Concentrating a unit-area pulse into an increasingly short
+                    time interval.
+                </caption>
+
+                <interactive label="so4-impulse-limit" platform="doenetml" width="90%" aspect="3:2">
+                    <slate surface="doenetml"><xi:include href="img/so4-impulse-limit.doenetml" parse="text"/></slate>
+                </interactive>
+            </figure>
+
+            <p>
+                For any fixed time <m>t\neq a</m>, the pulse eventually becomes
+                zero as <m>\varepsilon\to 0^+</m>.
+            </p>
+
+            <p>
+                Nevertheless, its integral remains equal to one.
+            </p>
+
+            <p>
+                An ordinary function that is zero everywhere except at a single
+                point cannot have this property.
+            </p>
+
+            <p>
+                Consequently, the limiting object cannot be represented by an
+                ordinary function.
+            </p>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-dirac-delta">
+            <title>The Dirac Delta</title>
+
+            <definition xml:id="def-impulse-function">
+                <title>Impulse Function</title>
+
+                <idx><h>impulse function</h></idx>
+                <idx><h>delta function</h></idx>
+                <idx><h>Dirac delta</h></idx>
+                <statement>
+                    <p>
+                        The <term>Dirac delta</term>, also called the
+                        <term>unit impulse</term>, is a generalized function
+                        representing a unit influence concentrated at a single
+                        point.
+                    </p>
+
+                    <p>
+                        The shifted impulse <m>\delta(t-a)</m> is characterized
+                        by the property
+                        <md>
+                            \int_{-\infty}^{\infty}
+                            \phi(t)\delta(t-a)\,dt
+                            =\phi(a)
+                        </md>
+                        for smooth test functions <m>\phi</m> of compact
+                        support.
+                    </p>
+
+                    <p>
+                        This relationship is commonly called the
+                        <term>sifting property</term> of the Dirac delta.
+                    </p>
+                </statement>
+            </definition>
+
+            <p>
+                Informally, the Dirac delta represents an influence that is
+                concentrated entirely at time <m>a</m> and has total integral
+                equal to one.
+            </p>
+
+            <p>
+                We commonly summarize these properties using the notation
+                <md>
+                    <mrow>
+                        \delta(t-a)\amp=0
+                        \quad\text{for }t\neq a,
+                    </mrow>
+                    <mrow>
+                        \int_{-\infty}^{\infty}
+                        \delta(t-a)\,dt\amp=1.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                These expressions must be interpreted in the
+                generalized-function sense.
+            </p>
+
+            <remark>
+                <title>The Dirac Delta Is Not an Ordinary Function</title>
+
+                <p>
+                    It is tempting to describe the Dirac delta as a function
+                    whose value is infinite at one point and zero everywhere
+                    else.
+                </p>
+
+                <p>
+                    However, assigning an infinite value at a single point does
+                    not produce an ordinary function with integral equal to one.
+                </p>
+
+                <p>
+                    The Dirac delta is instead understood through its action
+                    under integration.
+                </p>
+
+                <p>
+                    A rigorous development of generalized functions is beyond
+                    the scope of this course.
+                    The sifting property and the concentrated-pulse
+                    interpretation will provide the mathematical tools we need.
+                </p>
+            </remark>
+
+            <p>
+                More generally,
+                <md>
+                    J\delta(t-a)
+                </md>
+                represents an impulse of magnitude <m>J</m> concentrated at time
+                <m>a</m>.
+            </p>
+
+            <p>
+                The quantity <m>J</m> describes the total accumulated influence,
+                rather than the height of an ordinary forcing function.
+            </p>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-transform-impulse-limit">
+            <title>Developing the Laplace Transform of an Impulse</title>
+
+            <p>
+                We can use the rectangular pulses developed earlier to
+                investigate the Laplace transform of an impulse.
+            </p>
+
+            <p>
+                Recall that
+                <md>
+                    p_\varepsilon(t)=
+                    \frac{1}{\varepsilon}
+                    [u(t-a)-u(t-a-\varepsilon)].
+                </md>
+            </p>
+
+            <p>
+                Applying linearity and the transform of a unit step function
+                gives
+                <md>
+                    <mrow>
+                        \mathcal{L}(p_\varepsilon(t))
+                        \amp=\frac{1}{\varepsilon}
+                        \left(
+                        \frac{e^{-as}}{s}
+                        -\frac{e^{-(a+\varepsilon)s}}{s}
+                        \right),
+                    </mrow>
+                    <mrow>
+                        \amp=e^{-as}
+                        \frac{1-e^{-\varepsilon s}}
+                        {\varepsilon s}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                We now investigate the limiting behavior as the duration of the
+                pulse approaches zero.
+            </p>
+
+            <p>
+                For fixed <m>s\gt 0</m>,
+                <md>
+                    \lim_{\varepsilon\to 0^+}
+                    \frac{1-e^{-\varepsilon s}}
+                    {\varepsilon s}=1.
+                </md>
+            </p>
+
+            <p>
+                Consequently,
+                <md>
+                    \lim_{\varepsilon\to 0^+}
+                    \mathcal{L}(p_\varepsilon(t))
+                    =e^{-as}.
+                </md>
+            </p>
+
+            <p>
+                This suggests the transform pair
+                <md>
+                    \mathcal{L}(\delta(t-a))=e^{-as}.
+                </md>
+            </p>
+
+            <p>
+                The same result follows directly from the sifting property.
+            </p>
+
+            <p>
+                For <m>a\gt 0</m>,
+                <md>
+                    <mrow>
+                        \mathcal{L}(\delta(t-a))
+                        \amp=\int_0^\infty
+                        e^{-st}\delta(t-a)\,dt,
+                    </mrow>
+                    <mrow>
+                        \amp=e^{-as}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                More generally, if <m>f</m> is continuous near <m>a</m>, then
+                <md>
+                    <mrow>
+                        \mathcal{L}
+                        (f(t)\delta(t-a))
+                        \amp=\int_0^\infty
+                        e^{-st}f(t)\delta(t-a)\,dt,
+                    </mrow>
+                    <mrow>
+                        \amp=f(a)e^{-as}.
+                    </mrow>
+                </md>
+            </p>
+
+            <assemblage xml:id="asm-so4-impulse-transforms">
+                <title>Laplace Transforms Involving Impulses</title>
+
+                <p>
+                    For an impulse occurring at time <m>a\gt 0</m>,
+                    <md>
+                        <mrow>
+                            \mathcal{L}(\delta(t-a))
+                            \amp=e^{-as},
+                        </mrow>
+                        <mrow>
+                            \mathcal{L}(J\delta(t-a))
+                            \amp=Je^{-as},
+                        </mrow>
+                        <mrow>
+                            \mathcal{L}
+                            (f(t)\delta(t-a))
+                            \amp=f(a)e^{-as},
+                        </mrow>
+                    </md>
+                    where <m>f</m> is continuous near the impulse time.
+                </p>
+            </assemblage>
+
+            <remark>
+                <title>An Impulse at the Initial Time</title>
+
+                <p>
+                    In applications, we also use the convention
+                    <md>
+                        \mathcal{L}(\delta(t))=1
+                    </md>
+                    for a unit impulse applied at the initial time.
+                </p>
+
+                <p>
+                    This convention treats the impulse as part of the causal
+                    input, with initial conditions interpreted immediately
+                    before its application.
+                </p>
+
+                <p>
+                    Most of our examples will use impulses occurring at positive
+                    times to avoid ambiguity about initial conditions.
+                </p>
+            </remark>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-step-impulse-transforms">
+            <title>Comparing Step and Impulse Functions</title>
+
+            <p>
+                Compare the two transform pairs
+                <md>
+                    <mrow>
+                        \mathcal{L}(u(t-a))
+                        \amp=\frac{e^{-as}}{s},
+                    </mrow>
+                    <mrow>
+                        \mathcal{L}(\delta(t-a))
+                        \amp=e^{-as}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Both expressions contain the exponential factor <m>e^{-as}</m>.
+            </p>
+
+            <p>
+                This factor identifies the time at which the external influence
+                begins or occurs.
+            </p>
+
+            <p>
+                However, the transformed unit step function contains an
+                additional factor of <m>1/s</m>.
+            </p>
+
+            <p>
+                This difference reflects the distinction between a persistent
+                influence and an instantaneous influence.
+            </p>
+
+            <p>
+                In the generalized-function sense, the derivative of the unit
+                step function is the Dirac delta:
+                <md>
+                    \frac{d}{dt}u(t-a)=\delta(t-a).
+                </md>
+            </p>
+
+            <p>
+                The transform pairs are consistent with this relationship, since
+                differentiation corresponds to multiplication by <m>s</m> when
+                the initial-value correction is zero.
+            </p>
+        </subsubsection>
+    </subsection>
+    <!-- ============================================== -->
+    <!-- IMPULSE FORCING                               -->
+    <!-- ============================================== -->
+    <subsection xml:id="sec-laplace-impulse-forcing">
+        <title>Solving Equations with Impulse Forcing</title>
+
+        <subsubsection xml:id="sec-so4-delayed-impulse-response">
+            <title>The Response to an Instantaneous Influence</title>
+
+            <example>
+                <title>An Impulse Applied to a System at Rest</title>
+
+                <statement>
+                    <p>
+                        Use the Laplace transform to solve
+                        <md>
+                            <mrow>
+                                y''+4y\amp=8\delta(t-2),
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        Applying the Laplace transform gives
+                        <md>
+                            (s^2+4)Y(s)=8e^{-2s}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            Y(s)=e^{-2s}\frac{8}{s^2+4}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Since
+                        <md>
+                            \mathcal{L}^{-1}
+                            \left(
+                            \frac{8}{s^2+4}
+                            \right)
+                            =4\sin(2t),
+                        </md>
+                        the second shifting theorem gives
+                        <md>
+                            y(t)=4u(t-2)\sin(2(t-2)).
+                        </md>
+                    </p>
+
+                    <p>
+                        Equivalently,
+                        <md>
+                            y(t)=
+                            \begin{cases}
+                                0, \amp 0\leq t\lt 2,\\
+                                4\sin(2(t-2)),
+                                \amp t\geq 2.
+                            \end{cases}
+                        </md>
+                    </p>
+                </solution>
+            </example>
+
+            <p>
+                Before the impulse occurs, the system remains at rest.
+            </p>
+
+            <p>
+                After the impulse occurs, the system oscillates even though no
+                external force remains present.
+            </p>
+
+            <p>
+                The impulse has changed the state of the system.
+            </p>
+
+            <p>
+                Its subsequent behavior is governed by the associated
+                homogeneous differential equation.
+            </p>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-impulse-initial-conditions">
+            <title>An Impulse Applied to a Moving System</title>
+
+            <example>
+                <statement>
+                    <p>
+                        Solve the initial value problem
+                        <md>
+                            <mrow>
+                                y''+\pi^2y\amp=\delta(t-1),
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=1,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        Applying the Laplace transform gives
+                        <md>
+                            s^2Y(s)-s+\pi^2Y(s)=e^{-s}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Solving for <m>Y(s)</m> gives
+                        <md>
+                            Y(s)=
+                            \frac{s}{s^2+\pi^2}
+                            +e^{-s}\frac{1}{s^2+\pi^2}.
+                        </md>
+                    </p>
+
+                    <p>
+                        The first term represents the zero-input response,
+                        <md>
+                            \cos(\pi t).
+                        </md>
+                    </p>
+
+                    <p>
+                        The second term represents the delayed response to the
+                        impulse.
+                    </p>
+
+                    <p>
+                        Applying the inverse Laplace transform gives
+                        <md>
+                            y(t)=\cos(\pi t)
+                            +\frac{1}{\pi}
+                            u(t-1)\sin(\pi(t-1)).
+                        </md>
+                    </p>
+                </solution>
+            </example>
+
+            <p>
+                Before time one, the system behaves according to its zero-input
+                response.
+            </p>
+
+            <p>
+                At time one, the impulse introduces an additional oscillatory
+                contribution.
+            </p>
+
+            <p>
+                The two contributions combine to determine the subsequent
+                motion.
+            </p>
+
+            <p>
+                This example illustrates that an impulse does not necessarily
+                initiate motion.
+                It can also alter motion that is already occurring.
+            </p>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-impulse-jump">
+            <title>How Does an Impulse Change the State of a System?</title>
+
+            <p>
+                Consider again the solution
+                <md>
+                    y(t)=4u(t-2)\sin(2(t-2)).
+                </md>
+            </p>
+
+            <p>
+                Its one-sided limits at the impulse time satisfy
+                <md>
+                    <mrow>
+                        y(2^-)\amp=0,
+                    </mrow>
+                    <mrow>
+                        y(2^+)\amp=0.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Consequently, the solution is continuous.
+            </p>
+
+            <p>
+                However, away from the impulse time, its derivative is
+                <md>
+                    y'(t)=
+                    \begin{cases}
+                        0, \amp t\lt 2,\\
+                        8\cos(2(t-2)),
+                        \amp t\gt 2.
+                    \end{cases}
+                </md>
+            </p>
+
+            <p>
+                Therefore,
+                <md>
+                    <mrow>
+                        y'(2^-)\amp=0,
+                    </mrow>
+                    <mrow>
+                        y'(2^+)\amp=8.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                The first derivative experiences a jump of magnitude eight.
+            </p>
+
+            <p>
+                Unlike a finite discontinuity in the forcing function, an
+                impulse can produce an instantaneous change in the first
+                derivative of the solution.
+            </p>
+
+            <p>
+                We can develop a general explanation for this phenomenon.
+            </p>
+
+            <p>
+                Consider
+                <md>
+                    my''+by'+cy
+                    =g(t)+J\delta(t-a),
+                </md>
+                where <m>m\neq 0</m> and <m>g</m> is bounded near <m>a</m>.
+            </p>
+
+            <p>
+                Integrate the differential equation over a small interval
+                containing the impulse time:
+                <md>
+                    <mrow>
+                        \int_{a-\varepsilon}^{a+\varepsilon}
+                        (my''+by'+cy)\,dt
+                        \amp=
+                        \int_{a-\varepsilon}^{a+\varepsilon}
+                        g(t)\,dt
+                    </mrow>
+                    <mrow>
+                        \amp\qquad+
+                        J\int_{a-\varepsilon}^{a+\varepsilon}
+                        \delta(t-a)\,dt.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                The integral involving the Dirac delta is equal to one.
+            </p>
+
+            <p>
+                For a continuous solution with piecewise-smooth derivatives, the
+                left-hand side becomes
+                <md>
+                    <mrow>
+                        m[y'(a+\varepsilon)
+                        -y'(a-\varepsilon)]
+                        \amp+
+                        b[y(a+\varepsilon)
+                        -y(a-\varepsilon)]
+                    </mrow>
+                    <mrow>
+                        \amp\qquad+
+                        c\int_{a-\varepsilon}^{a+\varepsilon}
+                        y(t)\,dt.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                As <m>\varepsilon\to 0^+</m>, the integrals involving the
+                bounded functions approach zero.
+            </p>
+
+            <p>
+                Since the solution is continuous, the contribution involving
+                <m>y(a+\varepsilon)-y(a-\varepsilon)</m> also approaches zero.
+            </p>
+
+            <p>
+                Consequently,
+                <md>
+                    m[y'(a^+)-y'(a^-)]=J.
+                </md>
+            </p>
+
+            <p>
+                Solving for the jump in the first derivative gives
+                <md>
+                    y'(a^+)-y'(a^-)=\frac{J}{m}.
+                </md>
+            </p>
+
+            <theorem xml:id="thm-so4-impulse-jump">
+                <title>Jump Condition for an Impulse</title>
+
+                <statement>
+                    <p>
+                        Consider the differential equation
+                        <md>
+                            my''+by'+cy
+                            =g(t)+J\delta(t-a),
+                        </md>
+                        where <m>m\neq 0</m>, <m>a\gt 0</m>, and <m>g</m> is
+                        piecewise continuous and bounded near <m>a</m>.
+                    </p>
+
+                    <p>
+                        The causal solution satisfies the continuity condition
+                        <md>
+                            y(a^+)=y(a^-)
+                        </md>
+                        and the derivative jump condition
+                        <md>
+                            y'(a^+)-y'(a^-)
+                            =\frac{J}{m}.
+                        </md>
+                    </p>
+                </statement>
+            </theorem>
+
+            <p>
+                In the context of mechanical motion, <m>m</m> represents mass
+                and <m>y'</m> represents velocity.
+            </p>
+
+            <p>
+                The jump condition becomes
+                <md>
+                    m\Delta v=J.
+                </md>
+            </p>
+
+            <p>
+                This is the impulse-momentum relationship: the impulse equals
+                the change in momentum.
+            </p>
+
+            <remark>
+                <title>Why Does the Solution Remain Continuous?</title>
+
+                <p>
+                    A jump in the solution itself would introduce a Dirac delta
+                    into its first derivative and a derivative of the Dirac
+                    delta into its second derivative.
+                </p>
+
+                <p>
+                    The forcing function in our differential equation contains
+                    an ordinary Dirac delta, but not its derivative.
+                </p>
+
+                <p>
+                    Consequently, the solution remains continuous while its
+                    first derivative may jump.
+                </p>
+            </remark>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-multiple-impulses">
+            <title>Multiple Instantaneous Influences</title>
+
+            <p>
+                The principle of superposition allows us to represent the
+                effects of multiple impulses.
+            </p>
+
+            <example>
+                <title>Two Successive Impulses</title>
+
+                <statement>
+                    <p>
+                        Solve
+                        <md>
+                            <mrow>
+                                y''+4y\amp=
+                                4\delta(t-1)
+                                -2\delta(t-3),
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        Transforming the equation gives
+                        <md>
+                            (s^2+4)Y(s)
+                            =4e^{-s}-2e^{-3s}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            Y(s)=
+                            e^{-s}\frac{4}{s^2+4}
+                            -e^{-3s}\frac{2}{s^2+4}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying the inverse Laplace transform gives
+                        <md>
+                            <mrow>
+                                y(t)\amp=
+                                2u(t-1)\sin(2(t-1))
+                            </mrow>
+                            <mrow>
+                                \amp\qquad
+                                -u(t-3)\sin(2(t-3)).
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        The first impulse introduces a delayed oscillatory
+                        response.
+                    </p>
+
+                    <p>
+                        The second impulse introduces another response, with a
+                        different magnitude and sign.
+                    </p>
+
+                    <p>
+                        Their sum determines the motion of the system.
+                    </p>
+                </solution>
+            </example>
+
+            <p>
+                The derivative jump conditions are
+                <md>
+                    <mrow>
+                        y'(1^+)-y'(1^-)\amp=4,
+                    </mrow>
+                    <mrow>
+                        y'(3^+)-y'(3^-)\amp=-2.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Notice that the effect of the second impulse is added to the
+                state of the system at time three.
+            </p>
+
+            <p>
+                It does not erase the influence of the first impulse.
+            </p>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-mixed-forcing">
+            <title>Combining Persistent and Instantaneous Influences</title>
+
+            <p>
+                A system may experience both persistent external forcing and
+                instantaneous influences.
+            </p>
+
+            <p>
+                The linearity of the Laplace transform allows us to account for
+                both within a single transformed equation.
+            </p>
+
+            <example>
+                <statement>
+                    <p>
+                        Solve
+                        <md>
+                            <mrow>
+                                y''+4y\amp=
+                                8u(t-1)+4\delta(t-3),
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+                <solution>
+                    <p>
+                        Applying the Laplace transform gives
+                        <md>
+                            (s^2+4)Y(s)
+                            =\frac{8e^{-s}}{s}
+                            +4e^{-3s}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            Y(s)=
+                            e^{-s}\frac{8}{s(s^2+4)}
+                            +e^{-3s}\frac{4}{s^2+4}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Taking the inverse Laplace transform gives
+                        <md>
+                            <mrow>
+                                y(t)\amp=
+                                2u(t-1)[1-\cos(2(t-1))]
+                            </mrow>
+                            <mrow>
+                                \amp\qquad
+                                +2u(t-3)\sin(2(t-3)).
+                            </mrow>
+                        </md>
+                    </p>
+                </solution>
+            </example>
+
+            <p>
+                At time one, a persistent external force begins.
+            </p>
+
+            <p>
+                At time three, an additional instantaneous influence changes the
+                velocity of the system.
+            </p>
+
+            <p>
+                Both effects are incorporated into the solution through
+                superposition.
+            </p>
+        </subsubsection>
+
+        <subsubsection xml:id="sec-so4-response-comparison">
+            <title>Comparing Step and Impulse Responses</title>
+
+            <p>
+                Consider the following two initial value problems, each with
+                zero initial conditions:
+                <md>
+                    <mrow>
+                        y_S''+4y_S\amp=Au(t-a),
+                    </mrow>
+                    <mrow>
+                        y_I''+4y_I\amp=J\delta(t-a).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Their transformed solutions are
+                <md>
+                    <mrow>
+                        Y_S(s)\amp=
+                        \frac{Ae^{-as}}{s(s^2+4)},
+                    </mrow>
+                    <mrow>
+                        Y_I(s)\amp=
+                        \frac{Je^{-as}}{s^2+4}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Consequently, their time-domain solutions are
+                <md>
+                    <mrow>
+                        y_S(t)\amp=
+                        \frac{A}{4}u(t-a)
+                        [1-\cos(2(t-a))],
+                    </mrow>
+                    <mrow>
+                        y_I(t)\amp=
+                        \frac{J}{2}u(t-a)
+                        \sin(2(t-a)).
+                    </mrow>
+                </md>
+            </p>
+
+            <figure xml:id="fig-so4-step-impulse-comparison">
+                <caption>
+                    Comparing the solution and first derivative of a step
+                    response with those of an impulse response.
+                </caption>
+
+                <interactive label="so4-step-impulse-comparison" platform="doenetml" width="90%" aspect="3:2">
+                    <slate surface="doenetml"><xi:include href="img/so4-step-impulse-comparison.doenetml" parse="text"/></slate>
+                </interactive>
+            </figure>
+
+            <p>
+                Both solutions remain continuous at the time the external
+                influence is applied.
+            </p>
+
+            <p>
+                However, their first derivatives behave differently.
+            </p>
+
+            <p>
+                The step response has a continuous first derivative, whereas the
+                impulse response has a jump in its first derivative.
+            </p>
+
+            <table xml:id="table-so4-response-comparison">
+                <caption>
+                    Comparing the effects of finite jumps and impulses in
+                    forcing.
+                </caption>
+
+                <tabular>
+                    <row header="yes" bottom="minor">
+                        <cell>Quantity</cell>
+                        <cell>Finite jump in forcing</cell>
+                        <cell>Impulse in forcing</cell>
+                    </row>
+
+                    <row>
+                        <cell>Solution <m>y</m></cell>
+                        <cell>Continuous</cell>
+                        <cell>Continuous</cell>
+                    </row>
+
+                    <row>
+                        <cell>First derivative <m>y'</m></cell>
+                        <cell>Continuous</cell>
+                        <cell>Jumps</cell>
+                    </row>
+
+                    <row>
+                        <cell>Second derivative <m>y''</m></cell>
+                        <cell>Finite jump</cell>
+                        <cell>Contains an impulse</cell>
+                    </row>
+                </tabular>
+            </table>
+
+            <p>
+                This distinction is central to understanding the physical
+                effects of different types of external influences.
+            </p>
+        </subsubsection>
+    </subsection>
+    <!-- ============================================== -->
+    <!-- SYNTHESIS AND CONNECTION TO SO5               -->
+    <!-- ============================================== -->
+    <subsection xml:id="sec-so4-synthesis">
+        <title>From Individual Influences to Accumulated Influence</title>
+
+        <p>
+            Throughout this section, we have investigated how changes in
+            external forcing are represented in the Laplace domain.
+        </p>
+
+        <p>
+            We have found that delayed functions, finite-duration forces, and
+            instantaneous influences can all be incorporated into a single
+            algebraic representation of an initial value problem.
+        </p>
+
+        <table xml:id="table-so4-forcing-transforms">
+            <caption>
+                Time-domain and Laplace-domain representations of external
+                influences.
+            </caption>
+
+            <tabular>
+                <row header="yes" bottom="minor">
+                    <cell>Influence</cell>
+                    <cell>Time domain</cell>
+                    <cell>Laplace domain</cell>
+                </row>
+
+                <row>
+                    <cell>Delayed constant force</cell>
+                    <cell><m>Au(t-a)</m></cell>
+                    <cell><m>\frac{Ae^{-as}}{s}</m></cell>
+                </row>
+
+                <row>
+                    <cell>Delayed function</cell>
+                    <cell><m>f(t-a)u(t-a)</m></cell>
+                    <cell><m>e^{-as}F(s)</m></cell>
+                </row>
+
+                <row>
+                    <cell>Finite-duration force</cell>
+                    <cell><m>A[u(t-a)-u(t-b)]</m></cell>
+                    <cell>
+                        <m>
+                            \frac{A}{s}
+                            (e^{-as}-e^{-bs})
+                        </m>
+                    </cell>
+                </row>
+
+                <row>
+                    <cell>Instantaneous influence</cell>
+                    <cell><m>J\delta(t-a)</m></cell>
+                    <cell><m>Je^{-as}</m></cell>
+                </row>
+            </tabular>
+        </table>
+
+        <p>
+            There is a particularly important relationship suggested by our
+            investigation of impulses.
+        </p>
+
+        <p>
+            Consider the differential operator associated with
+            <md>
+                ay''+by'+cy=g(t).
+            </md>
+        </p>
+
+        <p>
+            Recall that with zero initial conditions, the transformed solution
+            is
+            <md>
+                Y(s)=\frac{G(s)}{P(s)},
+            </md>
+            where
+            <md>
+                P(s)=as^2+bs+c.
+            </md>
+        </p>
+
+        <p>
+            Define
+            <md>
+                H(s)=\frac{1}{P(s)}
+            </md>
+            and let
+            <md>
+                h(t)=\mathcal{L}^{-1}(H(s)).
+            </md>
+        </p>
+
+        <p>
+            The function <m>h</m> describes the response of the system to a unit
+            impulse applied at the initial time, using our causal impulse
+            convention.
+        </p>
+
+        <definition xml:id="def-so4-unit-impulse-response">
+            <title>Unit Impulse Response</title>
+
             <statement>
                 <p>
-                    The <term>impulse function</term>, also known as the <term>Dirac delta</term>, is a <q>function</q> which describes a force applied at a specific moment in time. <m>\delta</m> has two key properties
+                    The <term>unit impulse response</term> of a linear
+                    constant-coefficient differential operator with
+                    characteristic polynomial <m>P</m> is the causal function
                     <md>
-                        \int_{-\infty}^\infty \delta(t-t_0) = 1
+                        h(t)=\mathcal{L}^{-1}
+                        \left(\frac{1}{P(s)}\right).
                     </md>
-                    and
-                    <md>
-                        \delta(t-t_0) = 0 \text{ when } t\neq t_0
-                    </md>
-                    
-                    
                 </p>
             </statement>
         </definition>
 
-        <remark>
-            <p>
-                An impulse function isn't really a function at all; technically, it is a <em>generalized function</em>, objects which are far beyond the scope of this course. It suffices to say that <m>\delta</m> is an object which models a momentary force applied to the system modeled by the differential equation.
-            </p>
-        </remark>
+        <p>
+            If a unit impulse instead occurs at time <m>\tau\gt 0</m>, then the
+            transformed response is
+            <md>
+                Y(s)=e^{-\tau s}H(s).
+            </md>
+        </p>
 
-        <assemblage>
-            <title>Laplace Transforms Involving Unit Impulse</title>
-            <p>
-                There are two transforms associated with the Dirac delta:
-                <md>
-                    <mrow>\mathcal{L}(\delta (t-t_0)) \amp = e^{-st_0}</mrow>
-                    <mrow>\mathcal{L}(f(t)\delta(t-t_0)) \amp = f(t_0)e^{-st_0} </mrow>
-                </md>
-            </p>
-        </assemblage>
-    </subsection>
+        <p>
+            By the second shifting theorem, the corresponding time-domain
+            response is
+            <md>
+                y(t)=u(t-\tau)h(t-\tau).
+            </md>
+        </p>
 
-    <subsection xml:id="sec-laplace-impulse-forcing">
-        <title>Solving Equations with Impulse-like Forcing</title>
-        
-        <example>
-            <statement>
-                <p>
-                    Consider the equation
-                    <md>
-                        y'' + \pi^2 y = \delta (t-1)
-                    </md>
-                    with <m>y(0) = 1</m> and <m>y'(0) = 0</m>. Transforming the equation gives
-                    <md>
-                        [s^2Y(s) - s] + \pi^2 Y(s) = e^{-s}
-                    </md>
-                    which yields 
-                    <md>
-                        Y(s) = \dfrac{s+e^{-s}}{s^2 + \pi^2}
-                    </md>
-                </p>
-                <p>
-                    Rewrite <m>Y(s)</m> as 
-                    <md>
-                        \dfrac{s}{s^2 + \pi^2} + \dfrac{1}{\pi} \dfrac{\pi}{s^2 + \pi^2}e^{-s}
-                    </md>
-                    Transforming back to the time domain gives 
-                    <md>
-                        y(t) = \cos(\pi t) + \dfrac{1}{\pi}\sin(\pi(t-1))u(t-1)
-                    </md>
-                </p>
-                <p>
-                    The physical interpretation is that the system behaves like <m>\cos (\pi t)</m> for 1 time unit (say, seconds) until the force is applied. After the force is applied, the system never quite recovers, as it behaves like 
-                    <md>
-                        \cos(\pi t) + \dfrac{1}{\pi}\sin(\pi(t-1))
-                    </md>
-                    from that point on.
-                </p>
-            </statement>
-        </example>
+        <p>
+            Thus, an impulse occurring at a later time produces a delayed copy
+            of the unit impulse response.
+        </p>
+
+        <p>
+            An impulse of magnitude <m>J</m> produces a scaled, delayed copy:
+            <md>
+                y(t)=Ju(t-\tau)h(t-\tau).
+            </md>
+        </p>
+
+        <p>
+            If several impulses occur at different times, their responses can be
+            added.
+        </p>
+
+        <p>
+            This suggests a new way to think about a general forcing function.
+        </p>
+
+        <p>
+            Rather than viewing a continuously applied force as a single
+            external influence, we might imagine it as a succession of
+            increasingly small influences applied throughout time.
+        </p>
+
+        <p>
+            Each influence would produce its own scaled and delayed response.
+        </p>
+
+        <p>
+            The complete forcing response would then be obtained by accumulating
+            these individual contributions.
+        </p>
+
+        <p>
+            How can we describe this accumulation mathematically?
+        </p>
+
+        <p>
+            Recall that the zero-state response satisfies
+            <md>
+                Y(s)=H(s)G(s).
+            </md>
+        </p>
+
+        <p>
+            What operation in the time domain corresponds to this product of
+            Laplace transforms?
+        </p>
+
+        <p>
+            These questions motivate the development of convolution in SO5.
+        </p>
     </subsection>
 </section>

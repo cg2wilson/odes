@@ -1,0 +1,89 @@
+<p>
+    Explore the solution
+    <m>
+        \vec{x}(t)=
+        e^{\alpha t}(\cos(\beta t),\sin(\beta t)).
+    </m>
+</p>
+
+<slider name="alpha"
+        from="-0.5" to="0.2"
+        step="0.05"
+        initialValue="-0.25"
+        showValue="true">
+    <label>Real part of eigenvalue</label>
+</slider>
+
+<slider name="beta"
+        from="-3" to="3"
+        step="0.5"
+        initialValue="2"
+        showValue="true">
+    <label>Angular frequency with sign</label>
+</slider>
+
+<slider name="t"
+        from="0" to="6"
+        step="0.05"
+        initialValue="4"
+        showValue="true">
+    <label>Time</label>
+</slider>
+
+<math name="x1" simplify>
+    e^($alpha*$t)*cos($beta*$t)
+</math>
+
+<math name="x2" simplify>
+    e^($alpha*$t)*sin($beta*$t)
+</math>
+
+<graph xmin="-4" xmax="4"
+       ymin="-4" ymax="4">
+
+    <xLabel>x_1</xLabel>
+    <yLabel>x_2</yLabel>
+
+    <curve
+        parMin="0"
+        parMax="$t">
+        (e^($alpha*x)*cos($beta*x),
+         e^($alpha*x)*sin($beta*x))
+    </curve>
+
+    <point fixed="true"
+           styleNumber="2">
+        (1,0)
+    </point>
+
+    <vector tail="(0,0)"
+            head="($x1,$x2)"
+            fixed="true"/>
+
+    <point fixed="true">
+        ($x1,$x2)
+    </point>
+
+</graph>
+
+<p>
+    Current state:
+    <math simplify>($x1,$x2)</math>.
+</p>
+
+<p>
+    Distance from the origin:
+    <math simplify>e^($alpha*$t)</math>.
+</p>
+
+<p>
+    Angular displacement:
+    <math simplify>$beta*$t</math> radians.
+</p>
+
+<p>
+    Hold the imaginary coefficient constant while
+    changing the real part. Then hold the real part
+    constant while changing the imaginary coefficient.
+    Describe the different effects of these parameters.
+</p>

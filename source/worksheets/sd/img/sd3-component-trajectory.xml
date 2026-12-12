@@ -1,0 +1,94 @@
+<prefigure xmlns="https://prefigure.org"
+           label="sd3-wksht-component-trajectory">
+
+    <diagram dimensions="(500,500)" margins="15">
+
+        <definition>f(t)=cos(t)+4</definition>
+        <definition>g(t)=sin(t)+4</definition>
+
+        <coordinates bbox="(-1,-2,7,6)">
+
+            <!-- Component functions -->
+
+            <line endpoints="((0,4),(6.5,4))"
+                  stroke="black"
+                  arrows="1"/>
+
+            <line endpoints="((0,2.7),(0,5.4))"
+                  stroke="black"
+                  arrows="1"/>
+
+            <graph function="f"
+                   domain="(0,2*pi)"
+                   stroke="black"
+                   thickness="2"/>
+
+            <graph function="g"
+                   domain="(0,2*pi)"
+                   stroke="black"
+                   thickness="2"
+                   dash="5 5"/>
+
+            <label p="(6.5,4)" anchor="se">
+                <m>t</m>
+            </label>
+
+            <label p="(0.3,5.3)">
+                <m>x_1(t)</m>
+            </label>
+
+            <label p="(1.8,5.3)">
+                <m>x_2(t)</m>
+            </label>
+
+            <label p="(0,3.7)">0</label>
+
+            <label p="(pi/2,3.7)">
+                <m>\pi/2</m>
+            </label>
+
+            <label p="(pi,3.7)">
+                <m>\pi</m>
+            </label>
+
+            <label p="(3*pi/2,3.7)">
+                <m>3\pi/2</m>
+            </label>
+
+            <label p="(2*pi,3.7)">
+                <m>2\pi</m>
+            </label>
+
+            <!-- Blank state plane centered at (3,0) -->
+
+            <line endpoints="((1.4,0),(4.6,0))"
+                  stroke="black"
+                  arrows="1"/>
+
+            <line endpoints="((3,-1.6),(3,1.6))"
+                  stroke="black"
+                  arrows="1"/>
+
+            <line endpoints="((2,-0.08),(2,0.08))"/>
+            <line endpoints="((4,-0.08),(4,0.08))"/>
+            <line endpoints="((2.92,-1),(3.08,-1))"/>
+            <line endpoints="((2.92,1),(3.08,1))"/>
+
+            <label p="(2,-0.25)">-1</label>
+            <label p="(4,-0.25)">1</label>
+            <label p="(2.75,-1)">-1</label>
+            <label p="(2.75,1)">1</label>
+
+            <label p="(4.7,0)">
+                <m>x_1</m>
+            </label>
+
+            <label p="(3,1.8)">
+                <m>x_2</m>
+            </label>
+
+        </coordinates>
+
+    </diagram>
+
+</prefigure>

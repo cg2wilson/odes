@@ -1,0 +1,70 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so6-wksht-finite-duration-forcing">
+
+    <diagram dimensions="(550,180)" margins="15">
+
+        <definition>
+            f(t)=2+0*t
+        </definition>
+
+        <definition>
+            g(t)=0*t
+        </definition>
+
+        <coordinates bbox="(-0.3,-0.5,6.7,3.5)">
+
+            <axes at="axes"
+                  xlabel="t"
+                  ylabel="F"
+                  xticks="none"/>
+
+            <graph at="active-force"
+                   function="f"
+                   domain="(0,pi)"
+                   stroke="black"
+                   thickness="3"/>
+
+            <graph at="removed-force"
+                   function="g"
+                   domain="(pi,2*pi)"
+                   stroke="black"
+                   thickness="3"/>
+
+            <point p="(0,2)"
+                   fill="black"
+                   stroke="black"
+                   size="4"/>
+
+            <point p="(pi,2)"
+                   fill="white"
+                   stroke="black"
+                   size="4"/>
+
+            <point p="(pi,0)"
+                   fill="black"
+                   stroke="black"
+                   size="4"/>
+
+            <label anchor="(pi,-0.35)">
+                <m>\pi</m>
+            </label>
+
+            <label anchor="(2*pi,-0.35)">
+                <m>2\pi</m>
+            </label>
+
+        </coordinates>
+
+        <annotations>
+
+            <annotation ref="active-force"
+                        text="The external force is two newtons from time zero until pi"/>
+
+            <annotation ref="removed-force"
+                        text="The external force is zero beginning at time pi"/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

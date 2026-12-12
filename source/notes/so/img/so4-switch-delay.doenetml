@@ -1,0 +1,63 @@
+<p>
+    Compare the switched function
+    <m>g(t)=tu(t-a)</m>
+    with the delayed function
+    <m>h(t)=(t-a)u(t-a)</m>.
+</p>
+
+<slider name="a"
+        from="0.5"
+        to="5"
+        step="0.5"
+        initialValue="2"
+        showValue="true">
+    <label>Switching time a</label>
+</slider>
+
+<graph xmin="-0.5"
+       xmax="8"
+       ymin="-1"
+       ymax="9">
+
+    <xLabel>t</xLabel>
+    <yLabel>y</yLabel>
+
+    <function name="switched"
+              styleNumber="2">
+        x*(1+sign(x-$a))/2
+    </function>
+
+    <function name="delayed"
+              styleNumber="3">
+        (x-$a+abs(x-$a))/2
+    </function>
+
+    <legend position="upperleft">
+
+        <label forObject="$switched">
+            Switched function
+        </label>
+
+        <label forObject="$delayed">
+            Delayed function
+        </label>
+
+    </legend>
+
+</graph>
+
+<p>
+    Change the switching time.
+    What happens to each function before
+    and after the switching time?
+</p>
+
+<p>
+    Which function begins with the original
+    function's initial value?
+</p>
+
+<p>
+    Which function experiences a jump at
+    the switching time?
+</p>

@@ -1,0 +1,67 @@
+<p>
+    Investigate the rectangular pulse
+    <m>g(t)=A[u(t-a)-u(t-a-d)]</m>,
+    where <m>a</m> is its starting time
+    and <m>d</m> is its duration.
+</p>
+
+<slider name="a"
+        from="0"
+        to="4"
+        step="0.5"
+        initialValue="1"
+        showValue="true">
+    <label>Starting time a</label>
+</slider>
+
+<slider name="d"
+        from="0.5"
+        to="4"
+        step="0.5"
+        initialValue="3"
+        showValue="true">
+    <label>Duration d</label>
+</slider>
+
+<slider name="A"
+        from="1"
+        to="8"
+        step="1"
+        initialValue="6"
+        showValue="true">
+    <label>Magnitude A</label>
+</slider>
+
+<graph xmin="-0.5"
+       xmax="9"
+       ymin="-1"
+       ymax="10">
+
+    <xLabel>t</xLabel>
+    <yLabel>g(t)</yLabel>
+
+    <function styleNumber="1">
+        $A*(sign(x-$a)-sign(x-$a-$d))/2
+    </function>
+
+</graph>
+
+<p>
+    Ending time:
+    <math simplify>$a+$d</math>
+</p>
+
+<p>
+    Integral of the forcing function:
+    <math simplify>$A*$d</math>
+</p>
+
+<p>
+    Which parameters determine the integral
+    of the forcing function?
+</p>
+
+<p>
+    Can you change the magnitude and duration
+    while keeping the integral unchanged?
+</p>

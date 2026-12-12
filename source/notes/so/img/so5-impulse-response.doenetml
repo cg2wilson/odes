@@ -1,0 +1,60 @@
+<p>
+    Consider the differential equation
+    <m>y''+3y'+2y=g(t)</m>
+    with zero initial conditions.
+</p>
+
+<p>
+    Its impulse response is
+    <m>h(t)=e^{-t}-e^{-2t}</m>
+    for <m>t\geq 0</m>.
+</p>
+
+<slider name="a" from="0" to="4" step="0.25"
+        initialValue="2" showValue="true">
+    <label>Impulse time a</label>
+</slider>
+
+<slider name="j" from="-4" to="4" step="0.5"
+        initialValue="3" showValue="true">
+    <label>Impulse magnitude J</label>
+</slider>
+
+<graph xmin="0" xmax="8" ymin="-1.5" ymax="1.5">
+
+    <xLabel>t</xLabel>
+    <yLabel>Response</yLabel>
+
+    <function name="response" styleNumber="1">
+        $j*(e^(-max(0,x-$a))-e^(-2*max(0,x-$a)))
+    </function>
+
+    <lineSegment endpoints="($a,-1.5) ($a,1.5)"
+                 styleNumber="2" fixed="true"/>
+
+    <point fixed="true">($a,0)</point>
+
+</graph>
+
+<p>
+    The vertical line indicates when the impulse occurs.
+</p>
+
+<p>
+    Adjust the impulse time. Which features of the response
+    change, and which remain unchanged?
+</p>
+
+<p>
+    Adjust the impulse magnitude. How does the magnitude
+    affect the shape and orientation of the response?
+</p>
+
+<p>
+    Explain why the response is zero before the impulse occurs.
+</p>
+
+<p>
+    What do you expect would happen if the system received
+    several impulses at different times?
+</p>

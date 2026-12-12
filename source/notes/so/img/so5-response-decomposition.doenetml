@@ -1,0 +1,84 @@
+<p>
+    Consider the initial-value problem
+    <m>y''+3y'+2y=k</m>,
+    where <m>y(0)=a</m> and <m>y'(0)=b</m>.
+</p>
+
+<slider name="a" from="-4" to="4" step="0.5"
+        initialValue="1" showValue="true">
+    <label>Initial position a</label>
+</slider>
+
+<slider name="b" from="-6" to="6" step="0.5"
+        initialValue="0" showValue="true">
+    <label>Initial velocity b</label>
+</slider>
+
+<slider name="k" from="-8" to="12" step="1"
+        initialValue="6" showValue="true">
+    <label>Forcing magnitude k</label>
+</slider>
+
+<graph xmin="0" xmax="6" ymin="-8" ymax="10">
+
+    <xLabel>t</xLabel>
+    <yLabel>Response</yLabel>
+
+    <function name="zeroInput" styleNumber="2">
+        (2*$a+$b)*e^(-x)-($a+$b)*e^(-2*x)
+    </function>
+
+    <function name="zeroState" styleNumber="3">
+        ($k/2)*(1-e^(-x))^2
+    </function>
+
+    <function name="completeResponse" styleNumber="1">
+        (2*$a+$b)*e^(-x)-($a+$b)*e^(-2*x)
+        +($k/2)*(1-e^(-x))^2
+    </function>
+
+    <legend position="upperright">
+        <label forObject="$zeroInput">
+            Zero-input response
+        </label>
+        <label forObject="$zeroState">
+            Zero-state response
+        </label>
+        <label forObject="$completeResponse">
+            Complete response
+        </label>
+    </legend>
+
+</graph>
+
+<p>
+    The zero-input response describes the influence of the
+    initial conditions in the absence of forcing.
+</p>
+
+<p>
+    The zero-state response describes the accumulated influence
+    of the forcing term and is given by the convolution
+    <m>(g*h)(t)</m>.
+</p>
+
+<p>
+    Hold the forcing magnitude constant while varying the
+    initial conditions. Which responses change?
+</p>
+
+<p>
+    Hold the initial conditions constant while varying the
+    forcing magnitude. Which responses change?
+</p>
+
+<p>
+    Choose initial conditions for which the complete response
+    is identical to the zero-state response.
+</p>
+
+<p>
+    Explain why the long-term behavior of this particular
+    system depends on the forcing magnitude but not on
+    the initial conditions.
+</p>

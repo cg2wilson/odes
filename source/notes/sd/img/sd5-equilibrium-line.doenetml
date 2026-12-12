@@ -1,0 +1,91 @@
+<p>
+    Investigate a system with one eigenvalue
+    equal to zero.
+</p>
+
+<slider name="l" from="-1" to="1" step="0.25"
+        initialValue="-1" showValue="true">
+    <label>Second eigenvalue</label>
+</slider>
+
+<slider name="a" from="-3" to="3" step="0.5"
+        initialValue="2" showValue="true">
+    <label>Initial first component</label>
+</slider>
+
+<slider name="b" from="-3" to="3" step="0.5"
+        initialValue="3" showValue="true">
+    <label>Initial second component</label>
+</slider>
+
+<slider name="t" from="0" to="3" step="0.05"
+        initialValue="1" showValue="true">
+    <label>Time t</label>
+</slider>
+
+<math name="y" simplify>$b*e^($l*$t)</math>
+
+<graph xmin="-4" xmax="4" ymin="-4" ymax="4">
+
+    <xLabel>x_1</xLabel>
+    <yLabel>x_2</yLabel>
+
+    <function styleNumber="3">0</function>
+
+    <curve parMin="0" parMax="4">
+        ($a,$b*e^($l*x))
+    </curve>
+
+    <point fixed="true" styleNumber="2">
+        ($a,$b)
+    </point>
+
+    <point fixed="true" styleNumber="1">
+        ($a,$y)
+    </point>
+
+    <vector tail="($a,$y)"
+            head="($a,$y+0.25*$l*$y)"
+            fixed="true" styleNumber="1"/>
+
+    <vector tail="(-2,2)"
+            head="(-2,2+0.5*$l)"
+            fixed="true" styleNumber="2"/>
+
+    <vector tail="(0,2)"
+            head="(0,2+0.5*$l)"
+            fixed="true" styleNumber="2"/>
+
+    <vector tail="(2,2)"
+            head="(2,2+0.5*$l)"
+            fixed="true" styleNumber="2"/>
+
+    <vector tail="(-2,-2)"
+            head="(-2,-2-0.5*$l)"
+            fixed="true" styleNumber="2"/>
+
+    <vector tail="(0,-2)"
+            head="(0,-2-0.5*$l)"
+            fixed="true" styleNumber="2"/>
+
+    <vector tail="(2,-2)"
+            head="(2,-2-0.5*$l)"
+            fixed="true" styleNumber="2"/>
+
+</graph>
+
+<p>
+    Current state:
+    <math simplify>($a,$y)</math>.
+</p>
+
+<p>
+    When the second eigenvalue is nonzero,
+    every state on the horizontal axis is
+    an equilibrium state.
+</p>
+
+<p>
+    What happens when the second eigenvalue
+    is also zero?
+</p>

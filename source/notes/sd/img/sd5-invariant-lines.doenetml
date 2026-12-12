@@ -1,0 +1,71 @@
+<p>
+    Change the coefficients of the eigenvectors
+    to investigate different initial states.
+</p>
+
+<slider name="c1" from="-1" to="1" step="0.25"
+        initialValue="0.5" showValue="true">
+    <label>Coefficient of (1,1)</label>
+</slider>
+
+<slider name="c2" from="-2" to="2" step="0.25"
+        initialValue="1" showValue="true">
+    <label>Coefficient of (1,-1)</label>
+</slider>
+
+<slider name="t" from="0" to="0.5" step="0.01"
+        initialValue="0" showValue="true">
+    <label>Time t</label>
+</slider>
+
+<math name="a" simplify>$c1*e^(3*$t)</math>
+<math name="b" simplify>$c2*e^(-$t)</math>
+
+<math name="x1" simplify>$a+$b</math>
+<math name="x2" simplify>$a-$b</math>
+
+<graph xmin="-7" xmax="7" ymin="-7" ymax="7">
+
+    <xLabel>x_1</xLabel>
+    <yLabel>x_2</yLabel>
+
+    <function styleNumber="2">x</function>
+
+    <function styleNumber="3">-x</function>
+
+    <curve parMin="0" parMax="0.5"
+           styleNumber="1">
+        ($c1*e^(3*x)+$c2*e^(-x),
+         $c1*e^(3*x)-$c2*e^(-x))
+    </curve>
+
+    <point fixed="true" styleNumber="3">
+        ($c1+$c2,$c1-$c2)
+    </point>
+
+    <point fixed="true" styleNumber="1">
+        ($x1,$x2)
+    </point>
+
+    <vector tail="($x1,$x2)"
+            head="($x1+0.15*($x1+2*$x2),
+                   $x2+0.15*(2*$x1+$x2))"
+            fixed="true"
+            styleNumber="1"/>
+
+</graph>
+
+<p>
+    Initial state:
+    <math simplify>($c1+$c2,$c1-$c2)</math>
+</p>
+
+<p>
+    Current state:
+    <math simplify>($x1,$x2)</math>
+</p>
+
+<p>
+    Set either coefficient equal to zero.
+    What happens to the trajectory?
+</p>

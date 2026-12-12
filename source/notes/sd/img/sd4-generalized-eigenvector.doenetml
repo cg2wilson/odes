@@ -1,0 +1,77 @@
+<p>
+    Consider the matrix
+    <math>
+        A=\begin{pmatrix}2&amp;1\\0&amp;2\end{pmatrix}
+    </math>
+    with eigenvalue <math>2</math> and eigenvector
+    <math>\vec{v}=(1,0)</math>.
+</p>
+
+<p>
+    We seek a vector satisfying
+    <math>(A-2I)\vec{w}=\vec{v}</math>.
+</p>
+
+<slider name="a"
+        from="-3" to="3" step="0.25"
+        initialValue="1" showValue="true">
+    <label>First component of w</label>
+</slider>
+
+<graph xmin="-4" xmax="4" ymin="-4" ymax="4">
+
+    <xLabel>x_1</xLabel>
+    <yLabel>x_2</yLabel>
+
+    <function name="family"
+              styleNumber="2">1</function>
+
+    <vector name="generalizedVector"
+            tail="(0,0)"
+            head="($a,1)"
+            styleNumber="2"
+            fixed="true"/>
+
+    <vector name="eigenvector"
+            tail="(0,0)"
+            head="(1,0)"
+            styleNumber="3"
+            fixed="true"/>
+
+    <legend position="upperright">
+        <label forObject="$generalizedVector">
+            Generalized eigenvector
+        </label>
+        <label forObject="$eigenvector">
+            Eigenvector
+        </label>
+    </legend>
+
+</graph>
+
+<p>
+    <math>
+        \vec{w}=
+        \begin{pmatrix}$a\\1\end{pmatrix}
+    </math>
+</p>
+
+<p>
+    <math>
+        \begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}
+        \begin{pmatrix}$a\\1\end{pmatrix}
+        =
+        \begin{pmatrix}1\\0\end{pmatrix}
+    </math>
+</p>
+
+<p>
+    Does changing the first component of the
+    generalized eigenvector change the result
+    of multiplying by A-2I?
+</p>
+
+<p>
+    Can any vector in this family be a scalar
+    multiple of the eigenvector?
+</p>

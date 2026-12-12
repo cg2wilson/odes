@@ -3,2708 +3,1908 @@
 <worksheet xml:id="worksheet-SO3"
            xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title>SO3: Laplace Transforms and Second-Order Differential Equations</title>
-
-  <objectives>
-    <ul>
-      <li>
-        <p>
-          I can use the Laplace transform to solve
-          second-order, linear differential equations.
-        </p>
-      </li>
-    </ul>
-  </objectives>
-
-  <introduction>
-
-    <p>
-      In SO1 and SO2, we developed techniques for
-      determining solutions to linear homogeneous
-      and nonhomogeneous differential equations
-      with constant coefficients.
-    </p>
-
-    <p>
-      Given that we have already developed these
-      techniques, why might we want another way
-      of solving these differential equations?
-    </p>
-
-    <p>
-      In this worksheet, we will investigate how
-      the Laplace transform changes the mathematical
-      work involved in solving a second-order
-      initial value problem. We will also investigate
-      the relationships between this technique
-      and those we have already developed.
-    </p>
-
-    <p>
-      Throughout these investigations, we will use
-      the notation
-      <md>
-        <mrow>Y(s)=\mathcal{L}\{y(t)\},</mrow>
-        <mrow>F(s)=\mathcal{L}\{f(t)\}.</mrow>
-      </md>
-    </p>
-
-  </introduction>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 1: MOTIVATION                    -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO3-investigation-1">
-
-      <title>Why Develop Another Solution Technique?</title>
-
-      <introduction>
-
-        <p>
-          Consider the initial value problem
-          <md>
-            <mrow>y''+3y'+2y=6e^t,</mrow>
-            <mrow>y(0)=3,\qquad y'(0)=0.</mrow>
-          </md>
-        </p>
-
-      </introduction>
-
-      <task workspace="1.5in">
-
-        <title>Recall</title>
-
-        <statement>
-
-          <p>
-            Use the method of undetermined
-            coefficients to solve the initial
-            value problem.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Analyze</title>
-
-        <statement>
-
-          <p>
-            Identify the different types of
-            mathematical work involved in your
-            solution process.
-          </p>
-
-          <p>
-            In particular, describe how you used
-            the characteristic polynomial, the
-            forcing term, differentiation, and
-            the initial conditions.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Investigate</title>
-
-        <statement>
-
-          <p>
-            Suppose that we replace the forcing
-            term in the original differential
-            equation with each of the following.
-            <md>
-              <mrow>
-                \text{A:}\qquad f(t)=6e^{-t},
-              </mrow>
-              <mrow>
-                \text{B:}\qquad f(t)=6t,
-              </mrow>
-              <mrow>
-                \text{C:}\qquad f(t)=6\cos t,
-              </mrow>
-              <mrow>
-                \text{D:}\qquad
-                f(t)=\frac{e^{-t}}{1+t}.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Without solving the resulting
-            differential equations, determine
-            an appropriate trial particular
-            solution whenever the method of
-            undetermined coefficients applies.
-          </p>
-
-          <p>
-            Explain any difficulties that arise.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Discuss</title>
-
-        <statement>
-
-          <p>
-            A student makes the following claim:
-          </p>
-
-          <blockquote>
-            <p>
-              Since we already know how to solve
-              second-order linear differential
-              equations, there is no reason to
-              develop another solution technique.
-            </p>
-          </blockquote>
-
-          <p>
-            Evaluate this claim using your
-            observations from the preceding tasks.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <page>
-
-    <exercise xml:id="SO3-investigation-1-continued">
-
-      <title>Changing the Nature of the Problem</title>
-
-      <introduction>
-
-        <p>
-          Recall from FO3 that applying the
-          Laplace transform to a first-order
-          linear differential equation can
-          produce an algebraic equation.
-        </p>
-
-        <p>
-          For example, consider the initial
-          value problem
-          <md>
-            <mrow>y'+2y=6,\qquad y(0)=1.</mrow>
-          </md>
-        </p>
-
-      </introduction>
-
-      <task workspace="1in">
-
-        <title>Recall</title>
-
-        <statement>
-
-          <p>
-            Apply the Laplace transform to
-            the initial value problem and
-            determine <m>Y(s)</m>.
-          </p>
-
-          <p>
-            Apply the inverse Laplace transform
-            to determine <m>y(t)</m>.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Compare</title>
-
-        <statement>
-
-          <p>
-            Consider the original differential
-            equation and the algebraic equation
-            obtained by applying the Laplace
-            transform.
-          </p>
-
-          <p>
-            Describe how the nature of the
-            unknown quantity changes between
-            these two equations.
-          </p>
-
-          <p>
-            Which mathematical operations are
-            required to isolate the unknown
-            quantity in the transformed equation?
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Predict</title>
-
-        <statement>
-
-          <p>
-            Suppose that we could similarly
-            transform a second-order linear
-            differential equation into an
-            algebraic equation.
-          </p>
-
-          <p>
-            Which portions of the solution
-            process developed in SO2 might
-            no longer be necessary?
-          </p>
-
-          <p>
-            What new mathematical work might
-            be required instead?
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Identify</title>
-
-        <statement>
-
-          <p>
-            What additional relationship involving
-            the Laplace transform would we need
-            to develop before applying this
-            technique to second-order differential
-            equations?
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 2: SECOND DERIVATIVES            -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO3-investigation-2">
-
-      <title>Transforming Second Derivatives</title>
-
-      <introduction>
-
-        <p>
-          Recall from FO3 that
-          <md>
-            <mrow>
-              \mathcal{L}\{y'(t)\}
-              =sY(s)-y(0).
-            </mrow>
-          </md>
-        </p>
-
-        <p>
-          We will use this relationship to
-          develop an expression for the
-          Laplace transform of a second
-          derivative.
-        </p>
-
-      </introduction>
-
-      <task workspace="1in">
-
-        <title>Develop</title>
-
-        <statement>
-
-          <p>
-            Suppose that <m>g(t)=y'(t)</m>.
-          </p>
-
-          <p>
-            Apply the relationship above to
-            <m>g'(t)</m> to establish that
-            <md>
-              <mrow>
-                \mathcal{L}\{y''(t)\}
-                =s^2Y(s)-sy(0)-y'(0).
-              </mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Verify</title>
-
-        <statement>
-
-          <p>
-            Distribute the following functions
-            among your group members.
-            <md>
-              <mrow>
-                f(t)=t^2,\qquad g(t)=e^{3t},
-              </mrow>
-              <mrow>
-                h(t)=\cos(2t),\qquad
-                k(t)=\sin(2t).
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            For your assigned function, compute
-            the Laplace transform of its second
-            derivative in two ways:
-            <ul>
-
-              <li>
+    <title>SO3: Laplace Transforms and Second-Order Differential Equations</title>
+
+    <objectives>
+        <ul>
+            <li>
                 <p>
-                  Differentiate the function
-                  twice and then compute its
-                  Laplace transform.
+                    I can use the Laplace transform to solve
+                    second-order, linear differential equations.
                 </p>
-              </li>
+            </li>
+        </ul>
+    </objectives>
 
-              <li>
+    <introduction>
+
+        <p>
+            In SO1 and SO2, we developed techniques for
+            solving linear homogeneous and nonhomogeneous
+            differential equations directly in the time
+            domain.
+        </p>
+
+        <p>
+            In this worksheet, we will investigate how
+            changing the representation of an initial
+            value problem changes the mathematical work
+            involved in solving it.
+        </p>
+
+        <p>
+            Throughout these investigations, consider
+            the following question:
+            <em>
+                What can we learn about a solution from
+                its representation in the Laplace domain,
+                even before computing the inverse transform?
+            </em>
+        </p>
+
+        <p>
+            We will use the notation
+            <md>
+                Y(s)=\mathcal{L}(y(t)).
+            </md>
+        </p>
+
+    </introduction>
+
+
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 1: 5 MINUTES               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO3-investigation-2">
+
+            <title>Extending a Familiar Relationship</title>
+
+            <introduction>
+
                 <p>
-                  Apply the relationship developed
-                  in the preceding task.
+                    Recall from FO3 that
+                    <md>
+                        \mathcal{L}(f'(t))
+                        =sF(s)-f(0).
+                    </md>
                 </p>
-              </li>
 
-            </ul>
-          </p>
-
-          <p>
-            Compare your group's results.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Interpret</title>
-
-        <statement>
-
-          <p>
-            Compare the expressions for the
-            Laplace transforms of <m>y(t)</m>,
-            <m>y'(t)</m>, and <m>y''(t)</m>.
-          </p>
-
-          <p>
-            Describe the role that initial
-            values play in these expressions.
-          </p>
-
-          <p>
-            How might this relationship be
-            useful when solving a second-order
-            initial value problem?
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 3: HOMOGENEOUS EQUATIONS         -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO3-investigation-3">
-
-      <title>Solving a Homogeneous Initial Value Problem</title>
-
-      <introduction>
-
-        <p>
-          Consider the initial value problem
-          <md>
-            <mrow>y''-5y'+6y=0,</mrow>
-            <mrow>y(0)=3,\qquad y'(0)=8.</mrow>
-          </md>
-        </p>
-
-      </introduction>
-
-      <task workspace="1in">
-
-        <title>Predict</title>
-
-        <statement>
-
-          <p>
-            Use the techniques developed in SO1
-            to determine the general solution
-            to the differential equation.
-          </p>
-
-          <p>
-            Do not yet use the initial conditions
-            to determine the arbitrary constants.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Transform</title>
-
-        <statement>
-
-          <p>
-            Apply the Laplace transform to
-            both sides of the differential
-            equation.
-          </p>
-
-          <p>
-            Use the given initial conditions
-            to obtain an algebraic equation
-            involving <m>Y(s)</m>.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Isolate</title>
-
-        <statement>
-
-          <p>
-            Solve the resulting algebraic
-            equation for <m>Y(s)</m>.
-          </p>
-
-          <p>
-            Factor the denominator of your
-            expression and compare it with
-            the characteristic polynomial
-            of the differential equation.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Invert</title>
-
-        <statement>
-
-          <p>
-            Use partial fraction decomposition
-            and the inverse Laplace transform
-            to determine <m>y(t)</m>.
-          </p>
-
-          <p>
-            Compare your solution with the
-            general solution determined in
-            the first task.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <page>
-
-    <exercise xml:id="SO3-investigation-3-continued">
-
-      <title>Where Did the Arbitrary Constants Go?</title>
-
-      <task workspace="0.75in">
-
-        <title>Compare</title>
-
-        <statement>
-
-          <p>
-            When using the technique developed
-            in SO1, we first determine a general
-            solution containing arbitrary
-            constants and then use the initial
-            conditions to determine their values.
-          </p>
-
-          <p>
-            Did arbitrary constants appear
-            at any point in your Laplace
-            transform solution process?
-          </p>
-
-          <p>
-            Explain why or why not.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Investigate</title>
-
-        <statement>
-
-          <p>
-            Consider the same differential
-            equation with unspecified initial
-            values:
-            <md>
-              <mrow>y''-5y'+6y=0,</mrow>
-              <mrow>
-                y(0)=y_0,\qquad y'(0)=v_0.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Apply the Laplace transform and
-            determine an expression for
-            <m>Y(s)</m> in terms of
-            <m>y_0</m> and <m>v_0</m>.
-          </p>
-
-          <p>
-            Use partial fraction decomposition
-            to determine <m>y(t)</m>.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Connect</title>
-
-        <statement>
-
-          <p>
-            Compare your resulting expression
-            with the general solution
-            <md>
-              <mrow>
-                y(t)=C_1e^{2t}+C_2e^{3t}.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Express <m>C_1</m> and <m>C_2</m>
-            in terms of the initial values
-            <m>y_0</m> and <m>v_0</m>.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Interpret</title>
-
-        <statement>
-
-          <p>
-            Explain how the Laplace transform
-            incorporates the initial conditions
-            into the process of determining
-            the coefficients of the solution.
-          </p>
-
-          <p>
-            Does the Laplace transform eliminate
-            the need for initial conditions,
-            or does it change how they are used?
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <page>
-
-    <exercise xml:id="SO3-investigation-3-roots">
-
-      <title>Connecting Characteristic Roots and Laplace Transforms</title>
-
-      <introduction>
-
-        <p>
-          Consider the following initial
-          value problems.
-          <md>
-            <mrow>
-              \text{A:}\qquad y''+3y'+2y=0,
-            </mrow>
-            <mrow>
-              y(0)=2,\qquad y'(0)=-3;
-            </mrow>
-            <mrow>
-              \text{B:}\qquad y''+4y'+4y=0,
-            </mrow>
-            <mrow>
-              y(0)=1,\qquad y'(0)=0;
-            </mrow>
-            <mrow>
-              \text{C:}\qquad y''+4y=0,
-            </mrow>
-            <mrow>
-              y(0)=2,\qquad y'(0)=6;
-            </mrow>
-            <mrow>
-              \text{D:}\qquad y''+2y'+5y=0,
-            </mrow>
-            <mrow>
-              y(0)=1,\qquad y'(0)=3.
-            </mrow>
-          </md>
-        </p>
-
-      </introduction>
-
-      <task workspace="1.5in">
-
-        <title>Investigate</title>
-
-        <statement>
-
-          <p>
-            Distribute the initial value
-            problems among your group members.
-          </p>
-
-          <p>
-            Determine the characteristic roots
-            of your assigned differential
-            equation and solve the initial
-            value problem using the Laplace
-            transform.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Compare</title>
-
-        <statement>
-
-          <p>
-            Record your group's collective
-            results in the following table.
-          </p>
-
-          <tabular>
-
-            <row header="yes" bottom="minor">
-              <cell>Case</cell>
-              <cell>Characteristic roots</cell>
-              <cell><m>Y(s)</m></cell>
-              <cell><m>y(t)</m></cell>
-            </row>
-
-            <row>
-              <cell>A</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell>B</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell>C</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell>D</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-          </tabular>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Generalize</title>
-
-        <statement>
-
-          <p>
-            Explain how the different types
-            of characteristic roots are
-            reflected in the expressions
-            for <m>Y(s)</m>.
-          </p>
-
-          <p>
-            How are the factors of the
-            denominator related to the
-            functional forms appearing
-            in the solutions?
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 4: NONHOMOGENEOUS EQUATIONS      -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO3-investigation-4">
-
-      <title>Incorporating a Forcing Term</title>
-
-      <introduction>
-
-        <p>
-          Consider the initial value problem
-          <md>
-            <mrow>y''+3y'+2y=6,</mrow>
-            <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-          </md>
-        </p>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Predict</title>
-
-        <statement>
-
-          <p>
-            Use the techniques developed in
-            SO2 to predict the functional
-            form of the general solution
-            to the differential equation.
-          </p>
-
-          <p>
-            Identify which terms you expect
-            to arise from the characteristic
-            roots and which you expect to
-            arise from the forcing term.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Transform</title>
-
-        <statement>
-
-          <p>
-            Apply the Laplace transform to
-            both sides of the differential
-            equation and incorporate the
-            initial conditions.
-          </p>
-
-          <p>
-            Solve the resulting algebraic
-            equation for <m>Y(s)</m>.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Invert</title>
-
-        <statement>
-
-          <p>
-            Use partial fraction decomposition
-            and the inverse Laplace transform
-            to determine the solution to the
-            initial value problem.
-          </p>
-
-          <p>
-            Compare the functional form of
-            your solution with your prediction.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Compare</title>
-
-        <statement>
-
-          <p>
-            At what point in your solution
-            process did you need to construct
-            a trial particular solution?
-          </p>
-
-          <p>
-            At what point did you need to
-            determine its derivatives?
-          </p>
-
-          <p>
-            Describe the mathematical work
-            that replaced these steps from
-            the method of undetermined
-            coefficients.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <page>
-
-    <exercise xml:id="SO3-investigation-4-continued">
-
-      <title>Changing the Forcing Term</title>
-
-      <introduction>
-
-        <p>
-          Consider the family of initial
-          value problems
-          <md>
-            <mrow>y''+3y'+2y=f(t),</mrow>
-            <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-          </md>
-        </p>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Develop</title>
-
-        <statement>
-
-          <p>
-            Apply the Laplace transform
-            and determine an expression
-            for <m>Y(s)</m> in terms
-            of <m>F(s)</m>.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.5in">
-
-        <title>Investigate</title>
-
-        <statement>
-
-          <p>
-            Distribute the following forcing
-            terms among your group members.
-            <md>
-              <mrow>
-                \text{A:}\qquad f(t)=6,
-              </mrow>
-              <mrow>
-                \text{B:}\qquad f(t)=6e^t,
-              </mrow>
-              <mrow>
-                \text{C:}\qquad f(t)=2t,
-              </mrow>
-              <mrow>
-                \text{D:}\qquad f(t)=5\cos t.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            For your assigned forcing term,
-            <ul>
-
-              <li>
                 <p>
-                  Determine <m>F(s)</m>.
+                    We would like to extend this relationship
+                    to second-order derivatives.
                 </p>
-              </li>
 
-              <li>
+            </introduction>
+
+            <task workspace="0.75in">
+
+                <title>Develop</title>
+
+                <statement>
+
+                    <p>
+                        Let <m>g(t)=f'(t)</m>.
+                        Express <m>\mathcal{L}(g'(t))</m>
+                        in terms of <m>G(s)</m> and
+                        <m>g(0)</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Connect</title>
+
+                <statement>
+
+                    <p>
+                        Rewrite your expression entirely
+                        in terms of <m>F(s)</m>,
+                        <m>f(0)</m>, and <m>f'(0)</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Verify</title>
+
+                <statement>
+
+                    <p>
+                        Let <m>f(t)=t^2+3t+2</m>.
+                        Compute <m>\mathcal{L}(f''(t))</m>
+                        in two ways:
+                        <ul>
+                            <li>
+                                <p>
+                                    By differentiating
+                                    <m>f</m> twice and
+                                    transforming the result.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    By using the relationship
+                                    you developed above.
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Interpret</title>
+
+                <statement>
+
+                    <p>
+                        Why is it mathematically significant
+                        that both <m>f(0)</m> and
+                        <m>f'(0)</m> appear in the
+                        transformed expression?
+                    </p>
+
+                    <p>
+                        Relate your answer to the information
+                        needed to specify a second-order
+                        initial value problem.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 2: 15 MINUTES              -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO3-investigation-1">
+
+            <title>Two Representations of the Same Problem</title>
+
+            <introduction>
+
                 <p>
-                  Determine <m>Y(s)</m>.
+                    Consider the initial value problem
+                    <md>
+                        <mrow>
+                            y''+3y'+2y\amp=6e^t,
+                        </mrow>
+                        <mrow>
+                            y(0)\amp=3,
+                        </mrow>
+                        <mrow>
+                            y'(0)\amp=0.
+                        </mrow>
+                    </md>
                 </p>
-              </li>
 
-              <li>
                 <p>
-                  Predict the functional form
-                  of <m>y(t)</m> by examining
-                  the denominator of <m>Y(s)</m>.
+                    Divide your group into two pairs.
+                    Each pair will solve the same initial
+                    value problem using a different
+                    representation.
                 </p>
-              </li>
 
-              <li>
+            </introduction>
+
+            <task workspace="2in">
+
+                <title>Pair A: Time Domain</title>
+
+                <statement>
+
+                    <p>
+                        Solve the initial value problem
+                        using the methods developed in
+                        SO1 and SO2.
+                    </p>
+
+                    <p>
+                        Identify the homogeneous solution,
+                        the particular solution, and the
+                        role of the initial conditions.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="2in">
+
+                <title>Pair B: Laplace Domain</title>
+
+                <statement>
+
+                    <p>
+                        Solve the same initial value
+                        problem using the Laplace transform.
+                    </p>
+
+                    <p>
+                        Identify where the characteristic
+                        polynomial, forcing function, and
+                        initial conditions appear in your
+                        transformed equation.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Compare your solutions and explain
+                        how the arbitrary constants from
+                        Pair A's solution are related to
+                        the partial fraction coefficients
+                        from Pair B's solution.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Evaluate</title>
+
+                <statement>
+
+                    <p>
+                        What mathematical work was avoided
+                        by using the Laplace transform?
+                        What mathematical work was
+                        introduced instead?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 3: 10 MINUTES              -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO3-investigation-3-roots">
+
+            <title>Where Did the Characteristic Roots Go?</title>
+
+            <introduction>
+
                 <p>
-                  Determine the solution to
-                  the initial value problem.
+                    Consider the following three initial
+                    value problems. Each has initial
+                    conditions
+                    <md>
+                        y(0)=1,\qquad y'(0)=0.
+                    </md>
                 </p>
-              </li>
 
-            </ul>
-          </p>
+                <table>
 
-        </statement>
+                    <caption>
+                        Three homogeneous differential equations.
+                    </caption>
 
-      </task>
+                    <tabular>
 
-      <task workspace="0.75in">
+                        <row header="yes" bottom="minor">
+                            <cell>Problem</cell>
+                            <cell>Differential equation</cell>
+                        </row>
 
-        <title>Compare</title>
+                        <row>
+                            <cell>A</cell>
+                            <cell>
+                                <m>y''+3y'+2y=0</m>
+                            </cell>
+                        </row>
 
-        <statement>
+                        <row>
+                            <cell>B</cell>
+                            <cell>
+                                <m>y''+4y'+4y=0</m>
+                            </cell>
+                        </row>
 
-          <p>
-            Record your group's collective
-            results in the following table.
-          </p>
+                        <row>
+                            <cell>C</cell>
+                            <cell>
+                                <m>y''+2y'+5y=0</m>
+                            </cell>
+                        </row>
 
-          <tabular>
+                    </tabular>
 
-            <row header="yes" bottom="minor">
-              <cell>Case</cell>
-              <cell><m>F(s)</m></cell>
-              <cell><m>Y(s)</m></cell>
-              <cell>Functional form of <m>y(t)</m></cell>
-            </row>
+                </table>
 
-            <row>
-              <cell>A</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
+            </introduction>
 
-            <row>
-              <cell>B</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
+            <task workspace="1in">
 
-            <row>
-              <cell>C</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
+                <title>Predict</title>
 
-            <row>
-              <cell>D</cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
+                <statement>
 
-          </tabular>
+                    <p>
+                        Determine the characteristic
+                        roots associated with each
+                        differential equation.
+                    </p>
 
-        </statement>
+                    <p>
+                        Without determining any arbitrary
+                        constants, describe the form of
+                        each solution.
+                    </p>
 
-      </task>
+                </statement>
 
-      <task workspace="0.75in">
+            </task>
 
-        <title>Generalize</title>
+            <task workspace="1in">
 
-        <statement>
+                <title>Transform</title>
 
-          <p>
-            Which aspects of the Laplace
-            transform solution process
-            remained unchanged as the
-            forcing term changed?
-          </p>
+                <statement>
 
-          <p>
-            Which aspects depended on the
-            particular forcing term?
-          </p>
+                    <p>
+                        Apply the Laplace transform to
+                        each initial value problem and
+                        solve for <m>Y(s)</m>.
+                    </p>
 
-          <p>
-            Compare these observations with
-            the method of undetermined
-            coefficients.
-          </p>
+                    <p>
+                        Factor or complete the square in
+                        each denominator.
+                    </p>
 
-        </statement>
+                </statement>
 
-      </task>
+            </task>
 
-    </exercise>
+            <task workspace="1.25in">
 
-  </page>
+                <title>Investigate</title>
 
+                <statement>
 
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 5: RESONANCE                     -->
-  <!-- ============================================== -->
+                    <p>
+                        Divide the three problems among
+                        members of your group.
+                    </p>
 
-  <page>
+                    <p>
+                        Determine the inverse Laplace
+                        transform of your assigned
+                        expression and share your result.
+                    </p>
 
-    <exercise xml:id="SO3-investigation-5">
+                </statement>
 
-      <title>When the Forcing Term Produces Repeated Factors</title>
+            </task>
 
-      <introduction>
+            <task workspace="0.75in">
 
-        <p>
-          Consider the following initial
-          value problems.
-          <md>
-            <mrow>
-              \text{A:}\qquad y''-3y'+2y=6e^{3t},
-            </mrow>
-            <mrow>
-              y(0)=0,\qquad y'(0)=0;
-            </mrow>
-            <mrow>
-              \text{B:}\qquad y''-3y'+2y=6e^t,
-            </mrow>
-            <mrow>
-              y(0)=0,\qquad y'(0)=0.
-            </mrow>
-          </md>
-        </p>
+                <title>Generalize</title>
 
-      </introduction>
+                <statement>
 
-      <task workspace="0.75in">
+                    <p>
+                        Explain how each of the following
+                        characteristic-root structures
+                        appears in the Laplace domain:
+                        <ul>
+                            <li>
+                                <p>Distinct real roots.</p>
+                            </li>
+                            <li>
+                                <p>Repeated real roots.</p>
+                            </li>
+                            <li>
+                                <p>Complex conjugate roots.</p>
+                            </li>
+                        </ul>
+                    </p>
 
-        <title>Recall</title>
+                </statement>
 
-        <statement>
+            </task>
 
-          <p>
-            Determine the characteristic roots
-            shared by both differential equations.
-          </p>
+        </exercise>
 
-          <p>
-            If you were using the method of
-            undetermined coefficients, what
-            trial particular solution would
-            you use for each differential
-            equation?
-          </p>
+    </page>
 
-          <p>
-            Explain why the two trial forms
-            differ.
-          </p>
 
-        </statement>
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 4: GROUP A                 -->
+    <!-- COMPLETE CONCURRENTLY WITH INVESTIGATION 5    -->
+    <!-- ============================================== -->
 
-      </task>
+    <page>
 
-      <task workspace="1.5in">
+        <exercise xml:id="SO3-investigation-4">
 
-        <title>Investigate</title>
+            <title>Separating the Effects of Initial Conditions and Forcing</title>
 
-        <statement>
+            <introduction>
 
-          <p>
-            Divide your group into two smaller
-            groups and assign one initial value
-            problem to each.
-          </p>
+                <p>
+                    Consider the following three initial
+                    value problems.
+                </p>
 
-          <p>
-            Solve your assigned initial value
-            problem using the Laplace transform.
-          </p>
+                <table>
 
-        </statement>
+                    <caption>
+                        Three related initial value problems.
+                    </caption>
 
-      </task>
+                    <tabular>
 
-      <task workspace="0.75in">
+                        <row header="yes" bottom="minor">
+                            <cell>Problem</cell>
+                            <cell>Differential equation</cell>
+                            <cell><m>y(0)</m></cell>
+                            <cell><m>y'(0)</m></cell>
+                        </row>
 
-        <title>Compare</title>
+                        <row>
+                            <cell>A</cell>
+                            <cell>
+                                <m>y''+3y'+2y=0</m>
+                            </cell>
+                            <cell>1</cell>
+                            <cell>0</cell>
+                        </row>
 
-        <statement>
+                        <row>
+                            <cell>B</cell>
+                            <cell>
+                                <m>y''+3y'+2y=6</m>
+                            </cell>
+                            <cell>0</cell>
+                            <cell>0</cell>
+                        </row>
 
-          <p>
-            Compare the expressions for
-            <m>Y(s)</m> obtained by the
-            two groups.
-          </p>
+                        <row>
+                            <cell>C</cell>
+                            <cell>
+                                <m>y''+3y'+2y=6</m>
+                            </cell>
+                            <cell>1</cell>
+                            <cell>0</cell>
+                        </row>
 
-          <p>
-            Explain why one expression
-            contains a repeated factor
-            in its denominator.
-          </p>
+                    </tabular>
 
-          <p>
-            How does this affect the
-            corresponding partial fraction
-            decomposition?
-          </p>
+                </table>
 
-        </statement>
+            </introduction>
 
-      </task>
+            <task workspace="0.5in">
 
-      <task workspace="0.75in">
+                <title>Predict</title>
 
-        <title>Connect</title>
+                <statement>
 
-        <statement>
+                    <p>
+                        Let <m>y_A</m>, <m>y_B</m>, and
+                        <m>y_C</m> denote the solutions
+                        to Problems A, B, and C.
+                    </p>
 
-          <p>
-            Recall that
-            <md>
-              <mrow>
-                \mathcal{L}\{te^{at}\}
-                =\frac{1}{(s-a)^2}.
-              </mrow>
-            </md>
-          </p>
+                    <p>
+                        Predict a mathematical relationship
+                        among these three functions.
+                    </p>
 
-          <p>
-            Explain how the repeated factor
-            in the denominator accounts for
-            the appearance of <m>te^t</m>
-            in the solution to Initial
-            Value Problem B.
-          </p>
+                </statement>
 
-          <p>
-            Did you need to modify a trial
-            particular solution when using
-            the Laplace transform?
-          </p>
+            </task>
 
-        </statement>
+            <task workspace="1in">
 
-      </task>
+                <title>Transform</title>
 
-    </exercise>
+                <statement>
 
-  </page>
+                    <p>
+                        Transform each initial value
+                        problem and solve for
+                        <m>Y_A(s)</m>, <m>Y_B(s)</m>,
+                        and <m>Y_C(s)</m>.
+                    </p>
 
+                    <p>
+                        Use these expressions to evaluate
+                        your prediction.
+                    </p>
 
-  <page>
+                </statement>
 
-    <exercise xml:id="SO3-investigation-5-continued">
+            </task>
 
-      <title>Investigating the Multiplicity of a Characteristic Root</title>
+            <task workspace="1.25in">
 
-      <introduction>
+                <title>Investigate</title>
 
-        <p>
-          Consider the following initial
-          value problems.
-          <md>
-            <mrow>
-              \text{A:}\qquad y''-4y'+4y=6e^t,
-            </mrow>
-            <mrow>
-              y(0)=0,\qquad y'(0)=0;
-            </mrow>
-            <mrow>
-              \text{B:}\qquad y''-4y'+4y=6e^{2t},
-            </mrow>
-            <mrow>
-              y(0)=0,\qquad y'(0)=0.
-            </mrow>
-          </md>
-        </p>
+                <statement>
 
-      </introduction>
+                    <p>
+                        Determine <m>y_A(t)</m> and
+                        <m>y_B(t)</m> by computing
+                        their inverse Laplace transforms.
+                    </p>
 
-      <task workspace="1in">
+                    <p>
+                        Determine <m>y_C(t)</m> without
+                        performing another partial
+                        fraction decomposition.
+                    </p>
 
-        <title>Investigate</title>
+                </statement>
 
-        <statement>
+            </task>
 
-          <p>
-            Determine the characteristic roots
-            shared by both differential equations.
-          </p>
+            <task workspace="0.5in">
 
-          <p>
-            Apply the Laplace transform to
-            determine <m>Y(s)</m> for each
-            initial value problem.
-          </p>
+                <title>Interpret</title>
 
-          <p>
-            Compare the multiplicities of
-            the factors appearing in the
-            denominators.
-          </p>
+                <statement>
 
-        </statement>
+                    <figure xml:id="fig-wkso3-response-decomposition">
 
-      </task>
+                        <caption>
+                            Three responses associated
+                            with Problems A, B, and C.
+                        </caption>
 
-      <task workspace="1.25in">
+                        <image width="75%">
+                            <xi:include
+                                href="img/so3-response-decomposition.xml"/>
+                        </image>
 
-        <title>Invert</title>
+                    </figure>
 
-        <statement>
+                    <p>
+                        Match each graph to its corresponding
+                        initial value problem. Justify your
+                        choices using initial conditions
+                        and long-term behavior.
+                    </p>
 
-          <p>
-            Determine the solutions to both
-            initial value problems.
-          </p>
+                </statement>
 
-          <p>
-            The following transform relationship
-            may be useful.
-            <md>
-              <mrow>
-                \mathcal{L}\{t^2e^{at}\}
-                =\frac{2}{(s-a)^3}.
-              </mrow>
-            </md>
-          </p>
+            </task>
 
-        </statement>
+            <task workspace="0.5in">
 
-      </task>
+                <title>Communicate</title>
 
-      <task workspace="0.75in">
+                <statement>
 
-        <title>Connect</title>
+                    <p>
+                        Prepare an explanation of how the
+                        Laplace transform allows us to
+                        separate the influence of initial
+                        conditions from the influence of
+                        forcing.
+                    </p>
 
-        <statement>
+                </statement>
 
-          <p>
-            What trial particular solution
-            would be required for Initial
-            Value Problem B if you were
-            using the method of undetermined
-            coefficients?
-          </p>
+            </task>
 
-          <p>
-            Explain how the Laplace transform
-            provides an alternative explanation
-            for the appearance of <m>t^2e^{2t}</m>
-            in the solution.
-          </p>
+        </exercise>
 
-        </statement>
+    </page>
 
-      </task>
 
-      <task workspace="0.75in">
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 5: GROUP B                 -->
+    <!-- COMPLETE CONCURRENTLY WITH INVESTIGATION 4    -->
+    <!-- ============================================== -->
 
-        <title>Evaluate</title>
+    <page>
 
-        <statement>
+        <exercise xml:id="SO3-investigation-cancellation">
 
-          <p>
-            A student claims that a repeated
-            factor in the denominator of
-            <m>Y(s)</m> always indicates
-            resonance between the forcing
-            term and a characteristic root.
-          </p>
+            <title>Can a Characteristic Root Disappear?</title>
 
-          <p>
-            Evaluate this claim using evidence
-            from the two initial value problems.
-          </p>
+            <introduction>
 
-        </statement>
+                <p>
+                    Consider the homogeneous differential
+                    equation
+                    <md>
+                        y''+3y'+2y=0.
+                    </md>
+                </p>
 
-      </task>
+                <p>
+                    Three students investigate this
+                    differential equation using different
+                    initial conditions.
+                </p>
 
-    </exercise>
+                <table>
 
-  </page>
+                    <caption>
+                        Three sets of initial conditions.
+                    </caption>
 
+                    <tabular>
 
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 6: COMPARING TECHNIQUES          -->
-  <!-- ============================================== -->
+                        <row header="yes" bottom="minor">
+                            <cell>Student</cell>
+                            <cell><m>y(0)</m></cell>
+                            <cell><m>y'(0)</m></cell>
+                        </row>
 
-  <page>
+                        <row>
+                            <cell>A</cell>
+                            <cell>1</cell>
+                            <cell><m>-1</m></cell>
+                        </row>
 
-    <exercise xml:id="SO3-investigation-6">
+                        <row>
+                            <cell>B</cell>
+                            <cell>1</cell>
+                            <cell><m>-2</m></cell>
+                        </row>
 
-      <title>Comparing Two Solution Techniques</title>
+                        <row>
+                            <cell>C</cell>
+                            <cell>1</cell>
+                            <cell>0</cell>
+                        </row>
 
-      <introduction>
+                    </tabular>
 
-        <p>
-          Recall the initial value problem
-          from Investigation 1.
-          <md>
-            <mrow>y''+3y'+2y=6e^t,</mrow>
-            <mrow>y(0)=3,\qquad y'(0)=0.</mrow>
-          </md>
-        </p>
+                </table>
 
-        <p>
-          We previously solved this initial
-          value problem using the method
-          of undetermined coefficients.
-          We will now revisit it using
-          the Laplace transform.
-        </p>
+            </introduction>
 
-      </introduction>
+            <task workspace="0.75in">
 
-      <task workspace="1.5in">
+                <title>Predict</title>
 
-        <title>Solve</title>
+                <statement>
 
-        <statement>
+                    <p>
+                        Determine the general solution to
+                        the differential equation.
+                    </p>
 
-          <p>
-            Solve the initial value problem
-            using the Laplace transform.
-          </p>
+                    <p>
+                        Must both exponential functions
+                        appear in every solution satisfying
+                        a set of initial conditions?
+                        Explain your reasoning.
+                    </p>
 
-          <p>
-            Compare your solution with the
-            solution obtained in Investigation 1.
-          </p>
+                </statement>
 
-        </statement>
+            </task>
 
-      </task>
+            <task workspace="1.25in">
 
-      <task workspace="1in">
+                <title>Investigate</title>
 
-        <title>Compare</title>
+                <statement>
 
-        <statement>
+                    <p>
+                        Transform each student's initial
+                        value problem and solve for
+                        <m>Y(s)</m>.
+                    </p>
 
-          <p>
-            Complete the following table
-            describing the mathematical work
-            involved in each solution technique.
-          </p>
+                    <p>
+                        Simplify each expression before
+                        computing its inverse Laplace
+                        transform.
+                    </p>
 
-          <tabular>
+                </statement>
 
-            <row header="yes" bottom="minor">
-              <cell>Feature</cell>
-              <cell>Undetermined coefficients</cell>
-              <cell>Laplace transform</cell>
-            </row>
+            </task>
 
-            <row>
-              <cell>
-                Role of the characteristic
-                polynomial
-              </cell>
-              <cell/>
-              <cell/>
-            </row>
+            <task workspace="1in">
 
-            <row>
-              <cell>
-                Treatment of the forcing term
-              </cell>
-              <cell/>
-              <cell/>
-            </row>
+                <title>Generalize</title>
 
-            <row>
-              <cell>
-                Treatment of initial conditions
-              </cell>
-              <cell/>
-              <cell/>
-            </row>
+                <statement>
 
-            <row>
-              <cell>
-                Differentiation required
-              </cell>
-              <cell/>
-              <cell/>
-            </row>
+                    <p>
+                        Replace the initial conditions with
+                        <md>
+                            y(0)=a,\qquad y'(0)=b.
+                        </md>
+                    </p>
 
-            <row>
-              <cell>
-                Algebraic techniques required
-              </cell>
-              <cell/>
-              <cell/>
-            </row>
+                    <p>
+                        Determine the transformed solution
+                        in terms of <m>a</m> and <m>b</m>.
+                    </p>
 
-          </tabular>
+                    <p>
+                        What relationship between <m>a</m>
+                        and <m>b</m> causes the factor
+                        <m>s+1</m> to cancel?
+                        What relationship causes
+                        <m>s+2</m> to cancel?
+                    </p>
 
-        </statement>
+                </statement>
 
-      </task>
+            </task>
 
-      <task workspace="0.75in">
+            <task workspace="0.75in">
 
-        <title>Evaluate</title>
+                <title>Evaluate</title>
 
-        <statement>
+                <statement>
 
-          <p>
-            Which technique did you find
-            more efficient for this
-            particular initial value problem?
-          </p>
+                    <p>
+                        A student claims:
+                        <q>
+                            Every characteristic root
+                            must be a pole of the
+                            transformed solution.
+                        </q>
+                    </p>
 
-          <p>
-            Justify your answer by comparing
-            the mathematical work required
-            by the two techniques rather
-            than simply stating a preference.
-          </p>
+                    <p>
+                        Evaluate this claim and revise it
+                        to make it mathematically accurate.
+                    </p>
 
-        </statement>
+                </statement>
 
-      </task>
+            </task>
 
-    </exercise>
+            <task workspace="0.5in">
 
-  </page>
+                <title>Communicate</title>
 
+                <statement>
 
-  <page>
+                    <p>
+                        Prepare an explanation of how
+                        cancellation in the Laplace domain
+                        corresponds to the disappearance
+                        of a solution component in the
+                        time domain.
+                    </p>
 
-    <exercise xml:id="SO3-investigation-6-continued">
+                </statement>
 
-      <title>Choosing an Appropriate Solution Technique</title>
+            </task>
 
-      <introduction>
+        </exercise>
 
-        <p>
-          Consider the following initial
-          value problems.
-          <md>
-            <mrow>
-              \text{A:}\qquad y''-4y=0,
-            </mrow>
-            <mrow>
-              y(0)=2,\qquad y'(0)=0;
-            </mrow>
-            <mrow>
-              \text{B:}\qquad y''+4y'+4y=8e^{-2t},
-            </mrow>
-            <mrow>
-              y(0)=0,\qquad y'(0)=0;
-            </mrow>
-            <mrow>
-              \text{C:}\qquad y''+3y'+2y=6t,
-            </mrow>
-            <mrow>
-              y(0)=1,\qquad y'(0)=2.
-            </mrow>
-          </md>
-        </p>
+    </page>
 
-      </introduction>
 
-      <task workspace="1in">
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 6: 10 MINUTES              -->
+    <!-- ============================================== -->
 
-        <title>Predict</title>
+    <page>
 
-        <statement>
+        <exercise xml:id="SO3-investigation-5">
 
-          <p>
-            Without completely solving the
-            initial value problems, discuss
-            which solution technique you
-            would choose for each problem.
-          </p>
+            <title>Why Does Overlap Produce Repeated Factors?</title>
 
-          <p>
-            Identify specific features of
-            each initial value problem
-            that influence your decision.
-          </p>
+            <introduction>
 
-        </statement>
+                <p>
+                    Consider the family of initial value
+                    problems
+                    <md>
+                        <mrow>
+                            y''+3y'+2y\amp=4e^{kt},
+                        </mrow>
+                        <mrow>
+                            y(0)\amp=0,
+                        </mrow>
+                        <mrow>
+                            y'(0)\amp=0.
+                        </mrow>
+                    </md>
+                </p>
 
-      </task>
+                <p>
+                    We will investigate how the value of
+                    <m>k</m> affects the structure of the
+                    solution.
+                </p>
 
-      <task workspace="1.5in">
+            </introduction>
 
-        <title>Investigate</title>
+            <task workspace="0.75in">
 
-        <statement>
+                <title>Predict</title>
 
-          <p>
-            Select one of the initial value
-            problems above.
-          </p>
+                <statement>
 
-          <p>
-            Divide your group into two
-            smaller groups and solve the
-            selected initial value problem
-            using two different techniques.
-          </p>
+                    <p>
+                        For which values of <m>k</m>
+                        would the ordinary particular-solution
+                        candidate
+                        <md>
+                            y_p=Ae^{kt}
+                        </md>
+                        fail?
+                    </p>
 
-        </statement>
+                    <p>
+                        Explain your prediction using the
+                        characteristic polynomial.
+                    </p>
 
-      </task>
+                </statement>
 
-      <task workspace="0.75in">
+            </task>
 
-        <title>Evaluate</title>
+            <task workspace="0.75in">
 
-        <statement>
+                <title>Transform</title>
 
-          <p>
-            Compare the mathematical work
-            required by the two techniques.
-          </p>
+                <statement>
 
-          <p>
-            Does your comparison support
-            your original prediction?
-          </p>
+                    <p>
+                        Apply the Laplace transform to
+                        the initial value problem and
+                        express <m>Y(s)</m> in terms of
+                        <m>k</m>.
+                    </p>
 
-          <p>
-            Explain why the most appropriate
-            solution technique might depend
-            on the structure of the particular
-            initial value problem.
-          </p>
+                </statement>
 
-        </statement>
+            </task>
 
-      </task>
+            <task workspace="1in">
 
-    </exercise>
+                <title>Compare</title>
 
-  </page>
+                <statement>
 
+                    <p>
+                        Substitute each of the following
+                        values of <m>k</m> into your
+                        transformed expression:
+                        <md>
+                            k=1,\qquad k=-1,\qquad k=-2.
+                        </md>
+                    </p>
 
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 7: GENERALIZATION AND SYNTHESIS -->
-  <!-- ============================================== -->
+                    <p>
+                        Write the appropriate partial
+                        fraction decomposition for each
+                        expression without determining
+                        its coefficients.
+                    </p>
 
-  <page>
+                </statement>
 
-    <exercise xml:id="SO3-investigation-7">
+            </task>
 
-      <title>Developing a General Algebraic Representation</title>
+            <task workspace="1.25in">
 
-      <introduction>
+                <title>Investigate</title>
 
-        <p>
-          Consider the general second-order
-          linear initial value problem with
-          constant coefficients.
-          <md>
-            <mrow>ay''+by'+cy=f(t),</mrow>
-            <mrow>
-              y(0)=y_0,\qquad y'(0)=v_0,
-            </mrow>
-          </md>
-          where <m>a\neq 0</m>.
-        </p>
+                <statement>
 
-      </introduction>
+                    <p>
+                        Determine the solution to the
+                        initial value problem when
+                        <m>k=-1</m>.
+                    </p>
 
-      <task workspace="1.25in">
+                    <p>
+                        Identify the component of the
+                        solution that would have required
+                        a modified particular-solution
+                        candidate in SO2.
+                    </p>
 
-        <title>Develop</title>
+                </statement>
 
-        <statement>
+            </task>
 
-          <p>
-            Apply the Laplace transform
-            to both sides of the differential
-            equation.
-          </p>
+            <task workspace="0.75in">
 
-          <p>
-            Incorporate the initial conditions
-            and solve the resulting algebraic
-            equation for <m>Y(s)</m>.
-          </p>
+                <title>Generalize</title>
 
-        </statement>
+                <statement>
 
-      </task>
+                    <p>
+                        Explain why overlap introduces
+                        a factor of <m>t</m> into the
+                        time-domain solution.
+                    </p>
 
-      <task workspace="0.75in">
+                    <p>
+                        Does the presence of this factor
+                        necessarily imply that the
+                        solution grows without bound?
+                        Justify your answer.
+                    </p>
 
-        <title>Interpret</title>
+                </statement>
 
-        <statement>
+            </task>
 
-          <p>
-            Identify the portions of your
-            expression for <m>Y(s)</m>
-            resulting from
-            <ul>
+        </exercise>
 
-              <li>
-                <p>The characteristic polynomial.</p>
-              </li>
+    </page>
 
-              <li>
-                <p>The forcing term.</p>
-              </li>
 
-              <li>
-                <p>The initial value of the function.</p>
-              </li>
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 7: 10 MINUTES              -->
+    <!-- ============================================== -->
 
-              <li>
-                <p>The initial value of its derivative.</p>
-              </li>
+    <page>
 
-            </ul>
-          </p>
+        <exercise xml:id="SO3-investigation-poles">
 
-        </statement>
+            <title>Reading a Solution Without Computing It</title>
 
-      </task>
+            <introduction>
 
-      <task workspace="0.75in">
+                <p>
+                    Suppose the following expressions
+                    represent transformed solutions to
+                    different initial value problems.
+                </p>
 
-        <title>Specialize</title>
+                <table>
 
-        <statement>
+                    <caption>
+                        Six transformed solutions.
+                    </caption>
 
-          <p>
-            Simplify your expression for
-            <m>Y(s)</m> under each of
-            the following conditions.
-            <md>
-              <mrow>
-                \text{A:}\qquad f(t)=0,
-              </mrow>
-              <mrow>
-                \text{B:}\qquad y_0=v_0=0,
-              </mrow>
-              <mrow>
-                \text{C:}\qquad
-                f(t)=0,\quad y_0=v_0=0.
-              </mrow>
-            </md>
-          </p>
+                    <tabular>
 
-          <p>
-            Interpret the resulting expressions
-            in terms of the original initial
-            value problem.
-          </p>
+                        <row header="yes" bottom="minor">
+                            <cell>Problem</cell>
+                            <cell>Transformed solution</cell>
+                        </row>
 
-        </statement>
+                        <row>
+                            <cell>A</cell>
+                            <cell>
+                                <m>
+                                    \frac{1}{(s+1)(s+3)}
+                                </m>
+                            </cell>
+                        </row>
 
-      </task>
+                        <row>
+                            <cell>B</cell>
+                            <cell>
+                                <m>
+                                    \frac{1}{(s-2)(s+1)}
+                                </m>
+                            </cell>
+                        </row>
 
-      <task workspace="0.75in">
+                        <row>
+                            <cell>C</cell>
+                            <cell>
+                                <m>
+                                    \frac{1}{(s+2)^2}
+                                </m>
+                            </cell>
+                        </row>
 
-        <title>Generalize</title>
+                        <row>
+                            <cell>D</cell>
+                            <cell>
+                                <m>
+                                    \frac{1}{s(s^2+4)}
+                                </m>
+                            </cell>
+                        </row>
 
-        <statement>
+                        <row>
+                            <cell>E</cell>
+                            <cell>
+                                <m>
+                                    \frac{s}{(s^2+4)^2}
+                                </m>
+                            </cell>
+                        </row>
 
-          <p>
-            Explain why the same expression
-            for <m>Y(s)</m> can be used
-            for both homogeneous and
-            nonhomogeneous second-order
-            linear differential equations
-            with constant coefficients,
-            whenever the required transforms
-            exist.
-          </p>
+                        <row>
+                            <cell>F</cell>
+                            <cell>
+                                <m>
+                                    \frac{s+1}{(s+1)^2+4}
+                                </m>
+                            </cell>
+                        </row>
 
-        </statement>
+                    </tabular>
 
-      </task>
+                </table>
 
-    </exercise>
+            </introduction>
 
-  </page>
+            <task workspace="1.5in">
 
+                <title>Predict</title>
 
-  <page>
+                <statement>
 
-    <exercise xml:id="SO3-synthesis">
+                    <p>
+                        Without computing any partial
+                        fraction coefficients, describe
+                        the types of functions that
+                        appear in each time-domain solution.
+                    </p>
 
-      <title>Synthesis: Developing a General Solution Strategy</title>
+                    <p>
+                        Identify the poles of each
+                        transformed expression and
+                        their multiplicities.
+                    </p>
 
-      <task workspace="1.25in">
+                </statement>
 
-        <title>Represent</title>
+            </task>
 
-        <statement>
+            <task workspace="1in">
 
-          <p>
-            Develop a graphical representation
-            of the process of solving a
-            second-order initial value problem
-            using the Laplace transform.
-          </p>
+                <title>Classify</title>
 
-          <p>
-            Your representation should
-            communicate the relationships among
-            <ul>
+                <statement>
 
-              <li>
-                <p>The original differential equation.</p>
-              </li>
+                    <p>
+                        Determine which solutions:
+                        <ul>
+                            <li>
+                                <p>Approach zero.</p>
+                            </li>
+                            <li>
+                                <p>Are bounded but do not converge.</p>
+                            </li>
+                            <li>
+                                <p>Are unbounded.</p>
+                            </li>
+                        </ul>
+                    </p>
 
-              <li>
-                <p>The initial conditions.</p>
-              </li>
+                    <p>
+                        Justify each classification using
+                        the transformed expression.
+                    </p>
 
-              <li>
-                <p>The transformed algebraic equation.</p>
-              </li>
+                </statement>
 
-              <li>
-                <p>The expression for <m>Y(s)</m>.</p>
-              </li>
+            </task>
 
-              <li>
-                <p>The inverse Laplace transform.</p>
-              </li>
+            <task workspace="0.75in">
 
-              <li>
-                <p>The solution <m>y(t)</m>.</p>
-              </li>
+                <title>Compare</title>
 
-            </ul>
-          </p>
+                <statement>
 
-        </statement>
+                    <p>
+                        Problems C and E both contain
+                        repeated denominator factors.
+                    </p>
 
-      </task>
+                    <p>
+                        Explain why the corresponding
+                        solutions have fundamentally
+                        different long-term behaviors.
+                    </p>
 
-      <task workspace="0.75in">
+                </statement>
 
-        <title>Connect</title>
+            </task>
 
-        <statement>
+            <task workspace="0.5in">
 
-          <p>
-            Describe how the algebraic structure
-            of <m>Y(s)</m> is related to the
-            functional structure of <m>y(t)</m>.
-          </p>
+                <title>Connect</title>
 
-          <p>
-            Include the roles of characteristic
-            roots, repeated factors, and forcing
-            terms in your explanation.
-          </p>
+                <statement>
 
-        </statement>
+                    <p>
+                        How is this investigation similar
+                        to using a slope field or phase
+                        line to study a differential
+                        equation without explicitly
+                        determining its solution?
+                    </p>
 
-      </task>
+                </statement>
 
-      <task workspace="0.75in">
+            </task>
 
-        <title>Reflect</title>
+        </exercise>
 
-        <statement>
+    </page>
 
-          <p>
-            Return to the question posed at
-            the beginning of this worksheet:
-          </p>
 
-          <blockquote>
-            <p>
-              Given that we already know how
-              to solve second-order linear
-              differential equations, why
-              might we want another solution
-              technique?
-            </p>
-          </blockquote>
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 8: 10 MINUTES              -->
+    <!-- ============================================== -->
 
-          <p>
-            Develop a response supported by
-            mathematical evidence from at
-            least two investigations in
-            this worksheet.
-          </p>
+    <page>
 
-        </statement>
+        <exercise xml:id="SO3-synthesis">
 
-      </task>
+            <title>Collective Synthesis: A Unified Representation</title>
 
-      <task workspace="0.75in">
+            <introduction>
 
-        <title>Evaluate</title>
+                <p>
+                    Consider the general second-order
+                    linear constant-coefficient initial
+                    value problem
+                    <md>
+                        <mrow>
+                            ay''+by'+cy\amp=g(t),
+                        </mrow>
+                        <mrow>
+                            y(0)\amp=y_0,
+                        </mrow>
+                        <mrow>
+                            y'(0)\amp=v_0,
+                        </mrow>
+                    </md>
+                    where <m>a\neq 0</m>.
+                </p>
 
-        <statement>
+            </introduction>
 
-          <p>
-            Does the Laplace transform
-            necessarily reduce the amount
-            of mathematical work involved
-            in solving an initial value
-            problem?
-          </p>
+            <task workspace="1.25in">
 
-          <p>
-            Explain the distinction between
-            reducing the amount of mathematical
-            work and changing the nature of
-            that mathematical work.
-          </p>
+                <title>Develop</title>
 
-        </statement>
+                <statement>
 
-      </task>
+                    <p>
+                        Apply the Laplace transform to
+                        the initial value problem and
+                        solve for <m>Y(s)</m>.
+                    </p>
 
-    </exercise>
+                    <p>
+                        Express your answer in terms of
+                        <m>a</m>, <m>b</m>, <m>c</m>,
+                        <m>y_0</m>, <m>v_0</m>, and
+                        <m>G(s)=\mathcal{L}(g(t))</m>.
+                    </p>
 
-  </page>
+                </statement>
 
+            </task>
 
-  <!-- ============================================== -->
-  <!-- PRACTICE 1: INVERSE LAPLACE TRANSFORMS         -->
-  <!-- ============================================== -->
+            <task workspace="0.75in">
 
-  <page>
+                <title>Interpret</title>
 
-    <exercise xml:id="SO3-practice-inverse">
+                <statement>
 
-      <title>Practice: Inverse Laplace Transforms</title>
+                    <p>
+                        Identify the portions of your
+                        transformed expression that
+                        encode:
+                        <ul>
+                            <li>
+                                <p>The characteristic polynomial.</p>
+                            </li>
+                            <li>
+                                <p>The initial conditions.</p>
+                            </li>
+                            <li>
+                                <p>The forcing function.</p>
+                            </li>
+                        </ul>
+                    </p>
 
-      <introduction>
+                </statement>
 
-        <p>
-          Determine the inverse Laplace
-          transform of each expression.
-          Use partial fraction decomposition
-          or completing the square when
-          appropriate.
-        </p>
+            </task>
 
-      </introduction>
+            <task workspace="0.75in">
 
-      <task workspace="1in">
+                <title>Decompose</title>
 
-        <statement>
+                <statement>
 
-          <p>
-            <md>
-              <mrow>
-                Y(s)=\frac{3s+5}{(s+1)(s+2)}.
-              </mrow>
-            </md>
-          </p>
+                    <p>
+                        Rewrite your transformed solution
+                        as the sum of two expressions:
+                        one depending on the initial
+                        conditions and one depending on
+                        the forcing function.
+                    </p>
 
-        </statement>
+                    <p>
+                        Explain the meaning of each
+                        expression in the time domain.
+                    </p>
 
-      </task>
+                </statement>
 
-      <task workspace="1in">
+            </task>
 
-        <statement>
+            <task workspace="0.75in">
 
-          <p>
-            <md>
-              <mrow>
-                Y(s)=\frac{2s+7}{(s+3)^2}.
-              </mrow>
-            </md>
-          </p>
+                <title>Evaluate</title>
 
-        </statement>
+                <statement>
 
-      </task>
+                    <p>
+                        A student claims that the Laplace
+                        transform eliminates the need to
+                        understand characteristic roots
+                        and homogeneous solutions.
+                    </p>
 
-      <task workspace="1in">
+                    <p>
+                        Evaluate this claim using evidence
+                        from today's investigations.
+                    </p>
 
-        <statement>
+                </statement>
 
-          <p>
-            <md>
-              <mrow>
-                Y(s)=\frac{2s+8}{s^2+4s+13}.
-              </mrow>
-            </md>
-          </p>
+            </task>
 
-        </statement>
+            <task workspace="0.75in">
 
-      </task>
+                <title>Reflect</title>
 
-      <task workspace="1in">
+                <statement>
 
-        <statement>
+                    <p>
+                        Return to our guiding question:
+                    </p>
 
-          <p>
-            <md>
-              <mrow>
-                Y(s)=\frac{6}{s(s+1)(s+2)}.
-              </mrow>
-            </md>
-          </p>
+                    <p>
+                        <em>
+                            What can we learn about a
+                            solution from its representation
+                            in the Laplace domain, even
+                            before computing the inverse
+                            transform?
+                        </em>
+                    </p>
 
-        </statement>
+                    <p>
+                        Construct a response that draws
+                        upon at least three of today's
+                        investigations.
+                    </p>
 
-      </task>
+                </statement>
 
-      <task workspace="1in">
+            </task>
 
-        <statement>
+        </exercise>
 
-          <p>
-            <md>
-              <mrow>
-                Y(s)=\frac{4}{(s-1)^2(s-2)}.
-              </mrow>
-            </md>
-          </p>
+    </page>
 
-        </statement>
 
-      </task>
+    <!-- ============================================== -->
+    <!-- EXTENSION 1: COMPUTATIONAL FLUENCY            -->
+    <!-- ============================================== -->
 
-    </exercise>
+    <page>
 
-  </page>
+        <exercise xml:id="SO3-practice-nonhomogeneous">
 
+            <title>Extension: Changing the Forcing Function</title>
 
-  <!-- ============================================== -->
-  <!-- PRACTICE 2: HOMOGENEOUS EQUATIONS              -->
-  <!-- ============================================== -->
+            <introduction>
 
-  <page>
+                <p>
+                    Consider the family of initial value
+                    problems
+                    <md>
+                        <mrow>
+                            y''+3y'+2y\amp=g(t),
+                        </mrow>
+                        <mrow>
+                            y(0)\amp=0,
+                        </mrow>
+                        <mrow>
+                            y'(0)\amp=0.
+                        </mrow>
+                    </md>
+                </p>
 
-    <exercise xml:id="SO3-practice-homogeneous">
+            </introduction>
 
-      <title>Practice: Homogeneous Differential Equations</title>
+            <task workspace="1.25in">
 
-      <introduction>
+                <title>Constant Forcing</title>
 
-        <p>
-          Solve each initial value problem
-          using the Laplace transform.
-        </p>
+                <statement>
 
-      </introduction>
+                    <p>
+                        Use the Laplace transform to solve
+                        the initial value problem when
+                        <m>g(t)=4</m>.
+                    </p>
 
-      <task workspace="1.5in">
+                </statement>
 
-        <statement>
+            </task>
 
-          <p>
-            <md>
-              <mrow>y''-3y'+2y=0,</mrow>
-              <mrow>y(0)=4,\qquad y'(0)=7.</mrow>
-            </md>
-          </p>
+            <task workspace="1.25in">
 
-        </statement>
+                <title>Exponential Forcing</title>
 
-      </task>
+                <statement>
 
-      <task workspace="1.5in">
+                    <p>
+                        Use the Laplace transform to solve
+                        the initial value problem when
+                        <m>g(t)=12e^{2t}</m>.
+                    </p>
 
-        <statement>
+                </statement>
 
-          <p>
-            <md>
-              <mrow>y''+6y'+9y=0,</mrow>
-              <mrow>y(0)=2,\qquad y'(0)=1.</mrow>
-            </md>
-          </p>
+            </task>
 
-        </statement>
+            <task workspace="1.5in">
 
-      </task>
+                <title>Polynomial Forcing</title>
 
-      <task workspace="1.5in">
+                <statement>
 
-        <statement>
+                    <p>
+                        Use the Laplace transform to solve
+                        the initial value problem when
+                        <m>g(t)=4t</m>.
+                    </p>
 
-          <p>
-            <md>
-              <mrow>y''+4y'+13y=0,</mrow>
-              <mrow>y(0)=2,\qquad y'(0)=2.</mrow>
-            </md>
-          </p>
+                </statement>
 
-        </statement>
+            </task>
 
-      </task>
+            <task workspace="1in">
 
-    </exercise>
+                <title>Sinusoidal Forcing</title>
 
-  </page>
+                <statement>
 
+                    <p>
+                        Write the transformed solution
+                        and its appropriate partial
+                        fraction decomposition when
+                        <m>g(t)=5\cos t</m>.
+                    </p>
 
-  <!-- ============================================== -->
-  <!-- PRACTICE 3: NONHOMOGENEOUS EQUATIONS           -->
-  <!-- ============================================== -->
+                    <p>
+                        Determine the time-domain solution.
+                    </p>
 
-  <page>
+                </statement>
 
-    <exercise xml:id="SO3-practice-nonhomogeneous">
+            </task>
 
-      <title>Practice: Nonhomogeneous Differential Equations</title>
+            <task workspace="0.5in">
 
-      <introduction>
+                <title>Compare</title>
 
-        <p>
-          Solve each initial value problem
-          using the Laplace transform.
-        </p>
+                <statement>
 
-      </introduction>
+                    <p>
+                        Which denominator factors remain
+                        unchanged across all four problems?
+                        Which depend on the forcing function?
+                    </p>
 
-      <task workspace="1.5in">
+                </statement>
 
-        <statement>
+            </task>
 
-          <p>
-            <md>
-              <mrow>y''+5y'+6y=12,</mrow>
-              <mrow>y(0)=1,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+        </exercise>
 
-        </statement>
+    </page>
 
-      </task>
 
-      <task workspace="1.5in">
+    <!-- ============================================== -->
+    <!-- EXTENSION 2: RESONANCE                        -->
+    <!-- ============================================== -->
 
-        <statement>
+    <page>
 
-          <p>
-            <md>
-              <mrow>y''+3y'+2y=6e^t,</mrow>
-              <mrow>y(0)=1,\qquad y'(0)=1.</mrow>
-            </md>
-          </p>
+        <exercise xml:id="SO3-practice-repeated">
 
-        </statement>
+            <title>Extension: Bounded Forcing and Unbounded Responses</title>
 
-      </task>
+            <introduction>
 
-      <task workspace="1.5in">
+                <p>
+                    Consider the two initial value
+                    problems
+                    <md>
+                        <mrow>
+                            y_A''+4y_A\amp=6\cos t,
+                        </mrow>
+                        <mrow>
+                            y_B''+4y_B\amp=6\cos(2t),
+                        </mrow>
+                    </md>
+                    both with zero initial conditions.
+                </p>
 
-        <statement>
+            </introduction>
 
-          <p>
-            <md>
-              <mrow>y''-3y'+2y=6t,</mrow>
-              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+            <task workspace="0.5in">
 
-        </statement>
+                <title>Predict</title>
 
-      </task>
+                <statement>
 
-    </exercise>
+                    <p>
+                        Both forcing functions oscillate
+                        between <m>-6</m> and <m>6</m>.
+                    </p>
 
-  </page>
+                    <p>
+                        Must both solutions also remain
+                        bounded? Explain your prediction.
+                    </p>
 
+                </statement>
 
-  <page>
+            </task>
 
-    <exercise xml:id="SO3-practice-trigonometric">
+            <task workspace="1.25in">
 
-      <title>Practice: Trigonometric Forcing Terms</title>
+                <title>Transform</title>
 
-      <introduction>
+                <statement>
 
-        <p>
-          Solve each initial value problem
-          using the Laplace transform.
-        </p>
+                    <p>
+                        Determine <m>Y_A(s)</m> and
+                        <m>Y_B(s)</m>.
+                    </p>
 
-      </introduction>
+                    <p>
+                        Explain the difference between
+                        their denominator structures.
+                    </p>
 
-      <task workspace="1.5in">
+                </statement>
 
-        <statement>
+            </task>
 
-          <p>
-            <md>
-              <mrow>y''+4y=6\cos t,</mrow>
-              <mrow>y(0)=1,\qquad y'(0)=2.</mrow>
-            </md>
-          </p>
+            <task workspace="1.25in">
 
-        </statement>
+                <title>Invert</title>
 
-      </task>
+                <statement>
 
-      <task workspace="1.5in">
+                    <p>
+                        Determine both time-domain
+                        solutions.
+                    </p>
 
-        <statement>
+                    <p>
+                        You may find the following
+                        relationship useful:
+                        <md>
+                            \mathcal{L}(tf(t))=-F'(s).
+                        </md>
+                    </p>
 
-          <p>
-            <md>
-              <mrow>y''+y=3\sin(2t),</mrow>
-              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+                </statement>
 
-        </statement>
+            </task>
 
-      </task>
+            <task workspace="0.5in">
 
-      <task workspace="1.5in">
+                <title>Represent</title>
 
-        <statement>
+                <statement>
 
-          <p>
-            <md>
-              <mrow>y''+4y=8\cos(2t),</mrow>
-              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+                    <figure xml:id="fig-wkso3-resonance-grid">
 
-          <p>
-            The following transform relationship
-            may be useful.
-            <md>
-              <mrow>
-                \mathcal{L}\{t\sin(at)\}
-                =\frac{2as}{(s^2+a^2)^2}.
-              </mrow>
-            </md>
-          </p>
+                        <caption>
+                            Sketch both responses on the
+                            same coordinate system.
+                        </caption>
 
-        </statement>
+                        <image width="85%">
+                            <xi:include
+                                href="img/so3-resonance-grid.xml"/>
+                        </image>
 
-      </task>
+                    </figure>
 
-    </exercise>
+                    <p>
+                        Sketch both solutions.
+                        Include the envelopes associated
+                        with the resonant response.
+                    </p>
 
-  </page>
+                </statement>
 
+            </task>
 
-  <!-- ============================================== -->
-  <!-- PRACTICE 4: REPEATED FACTORS                   -->
-  <!-- ============================================== -->
+            <task workspace="0.5in">
 
-  <page>
+                <title>Explain</title>
 
-    <exercise xml:id="SO3-practice-repeated">
+                <statement>
 
-      <title>Practice: Repeated Factors and Resonance</title>
+                    <p>
+                        Explain how two bounded forcing
+                        functions can produce solutions
+                        with different boundedness
+                        properties.
+                    </p>
 
-      <introduction>
+                </statement>
 
-        <p>
-          Solve each initial value problem
-          using the Laplace transform.
-        </p>
+            </task>
 
-        <p>
-          Identify the source of any repeated
-          factors appearing in the denominator
-          of <m>Y(s)</m>.
-        </p>
+        </exercise>
 
-      </introduction>
+    </page>
 
-      <task workspace="1.5in">
 
-        <statement>
+    <!-- ============================================== -->
+    <!-- EXTENSION 3: REVERSE ENGINEERING              -->
+    <!-- ============================================== -->
 
-          <p>
-            <md>
-              <mrow>y''+3y'+2y=4e^{-t},</mrow>
-              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+    <page>
 
-        </statement>
+        <exercise xml:id="SO3-practice-construction">
 
-      </task>
+            <title>Extension: Reversing the Solution Process</title>
 
-      <task workspace="1.5in">
+            <introduction>
 
-        <statement>
+                <p>
+                    Rather than beginning with a
+                    differential equation and computing
+                    its transformed solution, we will
+                    begin with a transformed solution
+                    and construct an initial value problem.
+                </p>
 
-          <p>
-            <md>
-              <mrow>y''+6y'+9y=8e^{-3t},</mrow>
-              <mrow>y(0)=1,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+            </introduction>
 
-        </statement>
+            <task workspace="1in">
 
-      </task>
+                <title>Construct</title>
 
-      <task workspace="1.5in">
+                <statement>
 
-        <statement>
+                    <p>
+                        Suppose
+                        <md>
+                            Y(s)=
+                            \frac{6}{s(s+1)(s+2)}.
+                        </md>
+                    </p>
 
-          <p>
-            <md>
-              <mrow>y''-2y'+y=12te^t,</mrow>
-              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+                    <p>
+                        Construct a second-order linear
+                        constant-coefficient initial
+                        value problem with zero initial
+                        conditions whose transformed
+                        solution is <m>Y(s)</m>.
+                    </p>
 
-          <p>
-            Recall that
-            <md>
-              <mrow>
-                \mathcal{L}\{t^3e^{at}\}
-                =\frac{6}{(s-a)^4}.
-              </mrow>
-            </md>
-          </p>
+                </statement>
 
-        </statement>
+            </task>
 
-      </task>
+            <task workspace="1in">
 
-    </exercise>
+                <title>Reconsider</title>
 
-  </page>
+                <statement>
 
+                    <p>
+                        Construct a different second-order
+                        linear constant-coefficient
+                        initial value problem, also with
+                        zero initial conditions, having
+                        the same transformed solution.
+                    </p>
 
-  <!-- ============================================== -->
-  <!-- PRACTICE 5: NONMONIC EQUATIONS                 -->
-  <!-- ============================================== -->
+                    <p>
+                        Is the original differential
+                        equation uniquely determined by
+                        the transformed solution?
+                    </p>
 
-  <page>
+                </statement>
 
-    <exercise xml:id="SO3-practice-nonmonic">
+            </task>
 
-      <title>Practice: Nonmonic Differential Equations</title>
+            <task workspace="1in">
 
-      <introduction>
+                <title>Design</title>
 
-        <p>
-          Solve each initial value problem
-          using the Laplace transform.
-        </p>
+                <statement>
 
-      </introduction>
+                    <p>
+                        Construct an initial value problem
+                        whose solution contains a nonzero
+                        multiple of <m>te^{-3t}</m>.
+                    </p>
 
-      <task workspace="1.5in">
+                    <p>
+                        Your differential equation must
+                        have two distinct characteristic
+                        roots.
+                    </p>
 
-        <statement>
+                    <p>
+                        Explain how your forcing function
+                        produces the desired component.
+                    </p>
 
-          <p>
-            <md>
-              <mrow>2y''+3y'+y=0,</mrow>
-              <mrow>y(0)=2,\qquad y'(0)=-1.</mrow>
-            </md>
-          </p>
+                </statement>
 
-        </statement>
+            </task>
 
-      </task>
+            <task workspace="1in">
 
-      <task workspace="1.5in">
+                <title>Design Again</title>
 
-        <statement>
+                <statement>
 
-          <p>
-            <md>
-              <mrow>4y''+4y'+y=8,</mrow>
-              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+                    <p>
+                        Construct a homogeneous
+                        second-order linear differential
+                        equation with two distinct
+                        characteristic roots, together
+                        with nonzero initial conditions,
+                        such that the transformed
+                        solution has only one pole.
+                    </p>
 
-        </statement>
+                    <p>
+                        Explain how you selected the
+                        initial conditions.
+                    </p>
 
-      </task>
+                </statement>
 
-      <task workspace="1.5in">
+            </task>
 
-        <statement>
+            <task workspace="0.5in">
 
-          <p>
-            <md>
-              <mrow>2y''+8y=12e^t,</mrow>
-              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+                <title>Exchange</title>
 
-        </statement>
+                <statement>
 
-      </task>
+                    <p>
+                        Exchange one of your constructed
+                        problems with another student.
+                        Verify that the problem produces
+                        the intended solution structure.
+                    </p>
 
-      <task workspace="0.5in">
+                </statement>
 
-        <title>Compare</title>
+            </task>
 
-        <statement>
+        </exercise>
 
-          <p>
-            Explain how the leading coefficient
-            of the differential equation affects
-            the transformed algebraic equation.
-          </p>
+    </page>
 
-        </statement>
 
-      </task>
+    <!-- ============================================== -->
+    <!-- EXTENSION 4: TRANSITION TO SO4 AND SO5         -->
+    <!-- ============================================== -->
 
-    </exercise>
+    <page>
 
-  </page>
+        <exercise xml:id="SO3-extension-representation">
 
+            <title>Extension: What Happens When the Forcing Changes?</title>
 
-  <!-- ============================================== -->
-  <!-- PRACTICE 6: ERROR ANALYSIS                    -->
-  <!-- ============================================== -->
+            <introduction>
 
-  <page>
+                <p>
+                    Consider the initial value problem
+                    <md>
+                        <mrow>
+                            y''+4y\amp=g(t),
+                        </mrow>
+                        <mrow>
+                            y(0)\amp=0,
+                        </mrow>
+                        <mrow>
+                            y'(0)\amp=0,
+                        </mrow>
+                    </md>
+                    where
+                    <md>
+                        g(t)=
+                        \begin{cases}
+                            0, \amp 0\leq t\lt 2,\\
+                            8, \amp t\geq 2.
+                        \end{cases}
+                    </md>
+                </p>
 
-    <exercise xml:id="SO3-practice-error-analysis">
+                <figure xml:id="fig-wkso3-changing-forcing">
 
-      <title>Practice: Evaluating Mathematical Reasoning</title>
+                    <caption>
+                        A forcing function that changes
+                        abruptly at <m>t=2</m>.
+                    </caption>
 
-      <task workspace="1in">
+                    <image width="75%">
+                        <xi:include
+                            href="img/so3-changing-forcing.xml"/>
+                    </image>
 
-        <title>Evaluate</title>
+                </figure>
 
-        <statement>
+            </introduction>
 
-          <p>
-            A student claims that
-            <md>
-              <mrow>
-                \mathcal{L}\{y''(t)\}
-                =s^2Y(s)-y(0)-y'(0).
-              </mrow>
-            </md>
-          </p>
+            <task workspace="0.5in">
 
-          <p>
-            Identify the error in the student's
-            expression and justify the correct
-            expression.
-          </p>
+                <title>Predict</title>
 
-        </statement>
+                <statement>
 
-      </task>
+                    <p>
+                        Describe the solution on the
+                        interval <m>0\leq t\lt 2</m>.
+                    </p>
 
-      <task workspace="1in">
+                    <p>
+                        Explain why the solution cannot
+                        remain identically zero after
+                        <m>t=2</m>.
+                    </p>
 
-        <title>Evaluate</title>
+                </statement>
 
-        <statement>
+            </task>
 
-          <p>
-            A student obtains the expression
-            <md>
-              <mrow>
-                Y(s)=\frac{1}{(s-2)(s-3)}
-              </mrow>
-            </md>
-            while solving an initial value
-            problem.
-          </p>
+            <task workspace="1in">
 
-          <p>
-            The student concludes that
-            <md>
-              <mrow>y(t)=e^{2t}e^{3t}=e^{5t}.</mrow>
-            </md>
-          </p>
+                <title>Transform</title>
 
-          <p>
-            Identify the error in the student's
-            reasoning and determine the correct
-            inverse Laplace transform.
-          </p>
+                <statement>
 
-        </statement>
+                    <p>
+                        Use the definition of the Laplace
+                        transform to compute
+                        <md>
+                            G(s)=\int_0^\infty
+                            e^{-st}g(t)\,dt.
+                        </md>
+                    </p>
 
-      </task>
+                    <p>
+                        You do not need any new transform
+                        pairs to complete this computation.
+                    </p>
 
-      <task workspace="1in">
+                </statement>
 
-        <title>Evaluate</title>
+            </task>
 
-        <statement>
+            <task workspace="0.75in">
 
-          <p>
-            A student obtains
-            <md>
-              <mrow>
-                Y(s)=\frac{4}{(s+2)^2}.
-              </mrow>
-            </md>
-          </p>
+                <title>Represent</title>
 
-          <p>
-            The student concludes that
-            <md>
-              <mrow>y(t)=4e^{-2t}.</mrow>
-            </md>
-          </p>
+                <statement>
 
-          <p>
-            Explain how the multiplicity of
-            the factor in the denominator
-            affects the inverse Laplace transform.
-          </p>
+                    <p>
+                        Transform the differential equation
+                        and solve for <m>Y(s)</m>.
+                    </p>
 
-        </statement>
+                    <p>
+                        Identify the factor that represents
+                        the delayed application of the
+                        forcing function.
+                    </p>
 
-      </task>
+                </statement>
 
-      <task workspace="1in">
+            </task>
 
-        <title>Evaluate</title>
+            <task workspace="0.75in">
 
-        <statement>
+                <title>Identify a New Problem</title>
 
-          <p>
-            A student claims that the denominator
-            of <m>Y(s)</m> must always be exactly
-            the characteristic polynomial of
-            the original differential equation.
-          </p>
+                <statement>
 
-          <p>
-            Construct a counterexample and
-            revise the claim to produce a
-            mathematically accurate statement.
-          </p>
+                    <p>
+                        Which portion of your transformed
+                        solution can you invert using
+                        techniques already developed?
+                    </p>
 
-        </statement>
+                    <p>
+                        Which portion suggests that we
+                        need a new Laplace transform
+                        relationship?
+                    </p>
 
-      </task>
+                </statement>
 
-    </exercise>
+            </task>
 
-  </page>
+            <task workspace="0.75in">
 
+                <title>Look Ahead</title>
 
-  <!-- ============================================== -->
-  <!-- PRACTICE 7: REVERSING THE SOLUTION PROCESS     -->
-  <!-- ============================================== -->
+                <statement>
 
-  <page>
+                    <p>
+                        More generally, when the initial
+                        conditions are zero, we have
+                        <md>
+                            Y(s)=\frac{1}{s^2+4}G(s).
+                        </md>
+                    </p>
 
-    <exercise xml:id="SO3-practice-construction">
+                    <p>
+                        We can regard this expression as
+                        the product of two Laplace
+                        transforms.
+                    </p>
 
-      <title>Practice: Reversing the Solution Process</title>
+                    <p>
+                        Why would it be useful to know
+                        which operation in the time
+                        domain corresponds to multiplication
+                        in the Laplace domain?
+                    </p>
 
-      <task workspace="1.25in">
+                </statement>
 
-        <title>Construct</title>
+            </task>
 
-        <statement>
+        </exercise>
 
-          <p>
-            Suppose that solving a homogeneous
-            second-order initial value problem
-            using the Laplace transform produces
-            <md>
-              <mrow>
-                Y(s)=\frac{2s-5}{(s-1)(s-3)}.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Determine a corresponding differential
-            equation and its initial conditions.
-          </p>
-
-          <p>
-            Determine the solution to the
-            initial value problem.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Construct</title>
-
-        <statement>
-
-          <p>
-            Suppose that a nonhomogeneous
-            second-order initial value problem
-            has zero initial conditions and
-            produces
-            <md>
-              <mrow>
-                Y(s)=\frac{6}{s(s+1)(s+2)}.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Construct two different monic
-            second-order linear differential
-            equations with constant coefficients
-            that produce this expression for
-            <m>Y(s)</m> when paired with zero
-            initial conditions.
-          </p>
-
-          <p>
-            Explain why the expression for
-            <m>Y(s)</m> does not uniquely
-            determine the original differential
-            equation.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.5in">
-
-        <title>Create and Exchange</title>
-
-        <statement>
-
-          <p>
-            Construct a second-order linear
-            initial value problem whose
-            solution contains a term of
-            the form <m>te^{at}</m>.
-          </p>
-
-          <p>
-            Solve your initial value problem
-            using the Laplace transform, but
-            provide only the initial value
-            problem to another member of
-            your group.
-          </p>
-
-          <p>
-            Compare your solutions and
-            explain the origin of the
-            term <m>te^{at}</m>.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
+    </page>
 
 </worksheet>

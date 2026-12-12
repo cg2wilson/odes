@@ -3,1581 +3,1767 @@
 <worksheet xml:id="worksheet-SO4"
            xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title>SO4: Unit Step and Impulse Functions</title>
+    <title>SO4: Unit Step and Impulse Functions</title>
 
-  <objectives>
-    <ul>
-      <li>
-        <p>
-          I can use the Laplace transform to solve
-          differential equations involving unit
-          step or impulse functions.
-        </p>
-      </li>
-    </ul>
-  </objectives>
+    <objectives>
+        <ul>
+            <li>
+                <p>
+                    I can use the Laplace transform to solve
+                    differential equations involving unit
+                    step or impulse functions.
+                </p>
+            </li>
+        </ul>
+    </objectives>
 
-  <introduction>
-
-    <p>
-      In SO2 and SO3, we developed techniques for
-      solving linear nonhomogeneous differential
-      equations.
-    </p>
-
-    <p>
-      However, the quantities influencing a system
-      do not necessarily behave in the same way
-      throughout time. A force may be applied
-      after a period of inactivity, removed after
-      a specified amount of time, or applied over
-      an extremely short interval of time.
-    </p>
-
-    <p>
-      How can we represent these changes
-      mathematically, and how can we determine
-      their effects on the solutions to
-      differential equations?
-    </p>
-
-    <p>
-      Throughout this worksheet, we will use
-      the notation
-      <md>
-        <mrow>Y(s)=\mathcal{L}\{y(t)\},</mrow>
-        <mrow>F(s)=\mathcal{L}\{f(t)\}.</mrow>
-      </md>
-    </p>
-
-  </introduction>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 1: MOTIVATION                    -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO4-investigation-1">
-
-      <title>When the Forcing Term Changes</title>
-
-      <introduction>
+    <introduction>
 
         <p>
-          Consider the initial value problem
-          <md>
-            <mrow>y''+4y=f(t),</mrow>
-            <mrow>y(0)=0,\qquad y'(0)=0,</mrow>
-          </md>
-          where
-          <md>
-            <mrow>
-              f(t)=
-              \begin{cases}
-                0, &amp; 0\leq t\lt 2,\\
-                8, &amp; t\geq 2.
-              \end{cases}
-            </mrow>
-          </md>
-        </p>
-
-        <figure>
-          <image width="75%">
-            <xi:include href="img/so4-delayed-forcing.xml"/>
-          </image>
-        </figure>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Interpret</title>
-
-        <statement>
-
-          <p>
-            Describe the behavior of the forcing
-            term before and after <m>t=2</m>.
-          </p>
-
-          <p>
-            Without solving the differential
-            equation, predict the behavior
-            of its solution on the interval
-            <m>0\leq t\lt 2</m>.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Investigate</title>
-
-        <statement>
-
-          <p>
-            Determine the solution to the
-            initial value problem on the
-            interval <m>0\leq t\lt 2</m>
-            using a previously developed
-            solution technique.
-          </p>
-
-          <p>
-            Determine the values that
-            <m>y(2)</m> and <m>y'(2)</m>
-            should have if both quantities
-            remain continuous.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Discuss</title>
-
-        <statement>
-
-          <p>
-            Explain how you could use the method
-            of undetermined coefficients to
-            determine the solution for
-            <m>t\geq 2</m>.
-          </p>
-
-          <p>
-            Why would this approach become
-            increasingly cumbersome if the
-            forcing term changed several
-            times?
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.5in">
-
-        <title>Motivate</title>
-
-        <statement>
-
-          <p>
-            What advantages might there be to
-            representing the entire forcing
-            term with a single mathematical
-            expression rather than treating
-            each interval separately?
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 2: UNIT STEP FUNCTIONS           -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO4-investigation-2">
-
-      <title>Representing Changes Using Unit Step Functions</title>
-
-      <introduction>
-
-        <p>
-          The unit step function, also called
-          the Heaviside function, is defined by
-          <md>
-            <mrow>
-              u(t-a)=
-              \begin{cases}
-                0, &amp; t\lt a,\\
-                1, &amp; t\geq a.
-              \end{cases}
-            </mrow>
-          </md>
+            In SO3, we investigated how the Laplace
+            transform allows us to represent the
+            influences of initial conditions and
+            external forcing algebraically.
         </p>
 
         <p>
-          The parameter <m>a</m> determines
-          when the function changes from
-          zero to one.
-        </p>
-
-        <figure>
-          <image width="75%">
-            <xi:include href="img/so4-unit-step.xml"/>
-          </image>
-        </figure>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Investigate</title>
-
-        <statement>
-
-          <p>
-            Distribute the following functions
-            among your group members.
-            <md>
-              <mrow>
-                \text{A:}\qquad f(t)=3u(t-2),
-              </mrow>
-              <mrow>
-                \text{B:}\qquad f(t)=3-3u(t-2),
-              </mrow>
-              <mrow>
-                \text{C:}\qquad
-                f(t)=3u(t-2)-3u(t-5),
-              </mrow>
-              <mrow>
-                \text{D:}\qquad
-                f(t)=2+3u(t-2)-4u(t-5).
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Express your assigned function
-            as a piecewise-defined function
-            and describe its behavior to
-            your group members.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Connect</title>
-
-        <statement>
-
-          <p>
-            Match each function above to
-            its corresponding graph.
-          </p>
-
-          <figure>
-            <image width="95%">
-              <xi:include href="img/so4-step-comparison.xml"/>
-            </image>
-          </figure>
-
-          <p>
-            Explain how the coefficients of
-            the unit step functions determine
-            the changes in the values of
-            the functions.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Construct</title>
-
-        <statement>
-
-          <p>
-            Use unit step functions to
-            represent the function
-            <md>
-              <mrow>
-                f(t)=
-                \begin{cases}
-                  2, &amp; 0\leq t\lt 1,\\
-                  6, &amp; 1\leq t\lt 4,\\
-                  3, &amp; 4\leq t\lt 6,\\
-                  0, &amp; t\geq 6.
-                \end{cases}
-              </mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.5in">
-
-        <title>Generalize</title>
-
-        <statement>
-
-          <p>
-            Describe a general strategy for
-            representing a piecewise-constant
-            function using unit step functions.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 3: SHIFTING                     -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO4-investigation-3">
-
-      <title>Transforming Delayed Functions</title>
-
-      <task workspace="1in">
-
-        <title>Develop</title>
-
-        <statement>
-
-          <p>
-            Use the definition of the Laplace
-            transform to determine
-            <md>
-              <mrow>
-                \mathcal{L}\{u(t-a)\},
-              </mrow>
-            </md>
-            where <m>a\geq 0</m>.
-          </p>
-
-          <p>
-            Explain how the unit step function
-            affects the interval over which
-            the integral must be evaluated.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Compare</title>
-
-        <statement>
-
-          <p>
-            Consider the following functions.
-            <md>
-              <mrow>f(t)=t,</mrow>
-              <mrow>g(t)=u(t-2)(t-2),</mrow>
-              <mrow>h(t)=u(t-2)t.</mrow>
-            </md>
-          </p>
-
-          <figure>
-            <image width="95%">
-              <xi:include href="img/so4-delayed-functions.xml"/>
-            </image>
-          </figure>
-
-          <p>
-            Determine which graph corresponds
-            to each function.
-          </p>
-
-          <p>
-            Which function represents a
-            horizontal translation of
-            <m>f(t)</m> with zero values
-            before <m>t=2</m>?
-          </p>
-
-          <p>
-            Explain why multiplying a function
-            by <m>u(t-a)</m> is not necessarily
-            equivalent to delaying the function.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Develop</title>
-
-        <statement>
-
-          <p>
-            Suppose that
-            <m>F(s)=\mathcal{L}\{f(t)\}</m>
-            and <m>a\geq 0</m>.
-          </p>
-
-          <p>
-            Begin with the integral
-            <md>
-              <mrow>
-                \mathcal{L}\{u(t-a)f(t-a)\}
-                =\int_a^\infty
-                e^{-st}f(t-a)\,dt.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Use the substitution
-            <m>\tau=t-a</m> to establish
-            the second shifting theorem:
-            <md>
-              <mrow>
-                \mathcal{L}\{u(t-a)f(t-a)\}
-                =e^{-as}F(s).
-              </mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Apply</title>
-
-        <statement>
-
-          <p>
-            Distribute the following functions
-            among your group members and
-            determine their Laplace transforms.
-            <md>
-              <mrow>
-                \text{A:}\qquad
-                u(t-3)(t-3),
-              </mrow>
-              <mrow>
-                \text{B:}\qquad
-                u(t-3)t,
-              </mrow>
-              <mrow>
-                \text{C:}\qquad
-                u(t-3)e^{-2(t-3)},
-              </mrow>
-              <mrow>
-                \text{D:}\qquad
-                u(t-3)\sin(2(t-3)).
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Explain any additional algebraic
-            work required before applying
-            the second shifting theorem.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 4: DIFFERENTIAL EQUATIONS        -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO4-investigation-4">
-
-      <title>Solving Differential Equations with Step Forcing</title>
-
-      <introduction>
-
-        <p>
-          Recall the initial value problem
-          from Investigation 1.
-          <md>
-            <mrow>y''+4y=f(t),</mrow>
-            <mrow>y(0)=0,\qquad y'(0)=0,</mrow>
-          </md>
-          where
-          <md>
-            <mrow>
-              f(t)=
-              \begin{cases}
-                0, &amp; 0\leq t\lt 2,\\
-                8, &amp; t\geq 2.
-              \end{cases}
-            </mrow>
-          </md>
-        </p>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Represent</title>
-
-        <statement>
-
-          <p>
-            Express the forcing term using
-            a unit step function and
-            determine its Laplace transform.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Transform</title>
-
-        <statement>
-
-          <p>
-            Apply the Laplace transform to
-            the differential equation and
-            solve the resulting algebraic
-            equation for <m>Y(s)</m>.
-          </p>
-
-          <p>
-            Express your result in the form
-            <md>
-              <mrow>Y(s)=e^{-2s}G(s).</mrow>
-            </md>
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1.25in">
-
-        <title>Invert</title>
-
-        <statement>
-
-          <p>
-            Use partial fraction decomposition
-            to determine
-            <md>
-              <mrow>
-                g(t)=\mathcal{L}^{-1}\{G(s)\}.
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Apply the second shifting theorem
-            to determine the solution
-            <m>y(t)</m>.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Interpret</title>
-
-        <statement>
-
-          <p>
-            Express your solution as a
-            piecewise-defined function.
-          </p>
-
-          <p>
-            Compare the behavior of
-            <m>y(t)</m> before and after
-            <m>t=2</m>.
-          </p>
-
-          <p>
-            Determine whether <m>y(t)</m>
-            and <m>y'(t)</m> are continuous
-            at <m>t=2</m>.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="0.75in">
-
-        <title>Extend</title>
-
-        <statement>
-
-          <p>
-            Suppose that the forcing term
-            is removed at <m>t=4</m>,
-            so that
-            <md>
-              <mrow>
-                f(t)=8u(t-2)-8u(t-4).
-              </mrow>
-            </md>
-          </p>
-
-          <p>
-            Use your previous computations
-            to determine the solution to
-            this modified initial value
-            problem.
-          </p>
-
-          <p>
-            Explain why it is unnecessary
-            to repeat the entire solution
-            process.
-          </p>
-
-        </statement>
-
-      </task>
-
-    </exercise>
-
-  </page>
-
-
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 5: FROM PULSES TO IMPULSES       -->
-  <!-- ============================================== -->
-
-  <page>
-
-    <exercise xml:id="SO4-investigation-5">
-
-      <title>From Sustained Forcing to Instantaneous Forcing</title>
-
-      <introduction>
-
-        <p>
-          Suppose that a forcing term acts
-          over a short interval of time.
+            We now investigate systems whose external
+            influences change abruptly or act over
+            extremely short intervals of time.
         </p>
 
         <p>
-          Consider the family of functions
-          <md>
-            <mrow>
-              p_h(t)=
-              \frac{1}{h}
-              \left[u(t-2)-u(t-2-h)\right],
-            </mrow>
-          </md>
-          where <m>h\gt 0</m>.
+            Our guiding question is:
+            <em>
+                How can we represent changes in external
+                forcing mathematically, and how do these
+                changes affect the state of a system?
+            </em>
         </p>
 
-        <figure>
-          <image width="95%">
-            <xi:include href="img/so4-pulse-family.xml"/>
-          </image>
-        </figure>
-
-      </introduction>
-
-      <task workspace="0.75in">
-
-        <title>Investigate</title>
-
-        <statement>
-
-          <p>
-            Complete the following table
-            describing the behavior of
-            <m>p_h(t)</m>.
-          </p>
-
-          <tabular>
-
-            <row header="yes" bottom="minor">
-              <cell><m>h</m></cell>
-              <cell>Pulse height</cell>
-              <cell>Pulse width</cell>
-              <cell>Area</cell>
-            </row>
-
-            <row>
-              <cell><m>1</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>0.5</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>0.25</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-            <row>
-              <cell><m>0.1</m></cell>
-              <cell/>
-              <cell/>
-              <cell/>
-            </row>
-
-          </tabular>
-
-          <p>
-            Describe what changes and what
-            remains unchanged as <m>h</m>
-            approaches zero.
-          </p>
-
-        </statement>
-
-      </task>
-
-      <task workspace="1in">
-
-        <title>Transform</title>
-
-        <statement>
-
-          <p>
-            Use your knowledge of unit step
-            functions to establish that
-            <md>
-              <mrow>
-                \mathcal{L}\{p_h(t)\}
-                =e^{-2s}
-                \frac{1-e^{-hs}}{hs}.
-              </mrow>
-            </md>
-          </p>
+    </introduction>
 
-          <p>
-            Evaluate
-            <md>
-              <mrow>
-                \lim_{h\to 0^+}
-                \mathcal{L}\{p_h(t)\}.
-              </mrow>
-            </md>
-          </p>
 
-        </statement>
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 1                          -->
+    <!-- ============================================== -->
 
-      </task>
+    <page>
 
-      <task workspace="0.5in">
+        <exercise xml:id="SO4-investigation-1">
 
-        <title>Formalize</title>
+            <title>Switching Versus Delaying</title>
 
-        <statement>
+            <introduction>
 
-          <p>
-            The limiting behavior of these
-            pulses is modeled using the
-            Dirac delta, denoted by
-            <m>\delta(t-2)</m>.
-          </p>
+                <p>
+                    Consider the function <m>f(t)=t</m>
+                    and the two related functions
+                    <md>
+                        <mrow>g(t)\amp=tu(t-2),</mrow>
+                        <mrow>h(t)\amp=(t-2)u(t-2).</mrow>
+                    </md>
+                </p>
 
-          <p>
-            The Dirac delta is not an ordinary
-            function. It is a generalized
-            function that represents an
-            instantaneous unit impulse.
-          </p>
+            </introduction>
 
-          <p>
-            More generally, for <m>a\gt 0</m>,
-            <md>
-              <mrow>
-                \mathcal{L}\{\delta(t-a)\}
-                =e^{-as}.
-              </mrow>
-            </md>
-          </p>
+            <task workspace="0.5in">
 
-          <p>
-            Explain how this transform
-            relationship is motivated
-            by the preceding investigation.
-          </p>
+                <title>Predict</title>
 
-        </statement>
+                <statement>
 
-      </task>
+                    <p>
+                        Describe what you expect each
+                        function to do before and after
+                        time <m>t=2</m>.
+                    </p>
 
-      <task workspace="0.5in">
+                </statement>
 
-        <title>Interpret</title>
+            </task>
 
-        <statement>
+            <task>
 
-          <p>
-            Explain the distinction between
-            the forcing terms
-            <md>
-              <mrow>5u(t-2)</mrow>
-              <mrow>\text{and}</mrow>
-              <mrow>5\delta(t-2).</mrow>
-            </md>
-          </p>
+                <title>Investigate</title>
 
-          <p>
-            What does the coefficient
-            <m>5</m> represent in each case?
-          </p>
+                <statement>
 
-        </statement>
+                    <p>
+                        Complete the following table.
+                    </p>
 
-      </task>
+                    <tabular>
 
-    </exercise>
+                        <row header="yes" bottom="minor">
+                            <cell><m>t</m></cell>
+                            <cell><m>f(t)</m></cell>
+                            <cell><m>g(t)</m></cell>
+                            <cell><m>h(t)</m></cell>
+                        </row>
 
-  </page>
+                        <row>
+                            <cell>0</cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
 
+                        <row>
+                            <cell>1</cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
 
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 6: IMPULSE FORCING               -->
-  <!-- ============================================== -->
+                        <row>
+                            <cell>2</cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
 
-  <page>
+                        <row>
+                            <cell>3</cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
 
-    <exercise xml:id="SO4-investigation-6">
+                        <row>
+                            <cell>4</cell>
+                            <cell></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
 
-      <title>Solving Differential Equations with Impulse Forcing</title>
+                    </tabular>
 
-      <introduction>
+                    <p>
+                        Sketch all three functions on
+                        the coordinate axes below.
+                        Distinguish the functions using
+                        labels or different line styles.
+                    </p>
 
-        <p>
-          Consider the initial value problem
-          <md>
-            <mrow>y''+4y=8\delta(t-2),</mrow>
-            <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-          </md>
-        </p>
+                    <figure>
+                        <image width="75%">
+                            <xi:include href="img/so4-switch-grid.xml"/>
+                        </image>
+                    </figure>
 
-      </introduction>
+                </statement>
 
-      <task workspace="0.75in">
+            </task>
 
-        <title>Predict</title>
+            <task workspace="0.5in">
 
-        <statement>
+                <title>Discuss</title>
 
-          <p>
-            Describe when the forcing term
-            acts on the system.
-          </p>
+                <statement>
 
-          <p>
-            Predict whether the solution
-            must return to zero immediately
-            after the impulse has acted.
-            Explain your reasoning.
-          </p>
+                    <p>
+                        Which function preserves the
+                        original time dependence of
+                        <m>f</m>?
+                        Which function restarts its
+                        behavior at time two?
+                    </p>
 
-        </statement>
+                </statement>
 
-      </task>
+            </task>
 
-      <task workspace="1in">
+            <task workspace="0.75in">
 
-        <title>Transform</title>
+                <title>Generalize</title>
 
-        <statement>
+                <statement>
 
-          <p>
-            Apply the Laplace transform to
-            the differential equation and
-            solve for <m>Y(s)</m>.
-          </p>
+                    <p>
+                        For an arbitrary function
+                        <m>f</m>, explain the distinction
+                        between
+                        <md>
+                            f(t)u(t-a)
+                            \qquad\text{and}\qquad
+                            f(t-a)u(t-a).
+                        </md>
+                    </p>
 
-          <p>
-            Identify the factor associated
-            with the timing of the impulse.
-          </p>
+                </statement>
 
-        </statement>
+            </task>
 
-      </task>
+        </exercise>
 
-      <task workspace="1in">
+    </page>
 
-        <title>Invert</title>
 
-        <statement>
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 2                          -->
+    <!-- ============================================== -->
 
-          <p>
-            Use the second shifting theorem
-            to determine <m>y(t)</m>.
-          </p>
+    <page>
 
-          <p>
-            Express the solution as a
-            piecewise-defined function.
-          </p>
+        <exercise xml:id="SO4-investigation-2">
 
-        </statement>
+            <title>Constructing External Influences</title>
 
-      </task>
+            <introduction>
 
-      <task workspace="0.75in">
+                <p>
+                    Three systems experience different
+                    external forcing functions, shown
+                    below.
+                </p>
 
-        <title>Investigate</title>
+                <figure>
+                    <image width="95%">
+                        <xi:include href="img/so4-forcing-comparison.xml"/>
+                    </image>
+                </figure>
 
-        <statement>
+            </introduction>
 
-          <p>
-            Determine the one-sided limits
-            <md>
-              <mrow>
-                \lim_{t\to 2^-}y(t),
-                \qquad
-                \lim_{t\to 2^+}y(t),
-              </mrow>
-              <mrow>
-                \lim_{t\to 2^-}y'(t),
-                \qquad
-                \lim_{t\to 2^+}y'(t).
-              </mrow>
-            </md>
-          </p>
+            <task workspace="0.75in">
 
-          <p>
-            Which quantity remains continuous
-            at <m>t=2</m>?
-          </p>
+                <title>Interpret</title>
 
-          <p>
-            Which quantity experiences an
-            instantaneous change?
-          </p>
+                <statement>
 
-        </statement>
+                    <p>
+                        Describe the sequence of changes
+                        in each forcing function.
+                        Identify when each change occurs
+                        and its magnitude.
+                    </p>
 
-      </task>
+                </statement>
 
-      <task workspace="0.75in">
+            </task>
 
-        <title>Compare</title>
+            <task workspace="1in">
 
-        <statement>
+                <title>Represent</title>
 
-          <p>
-            Compare your solution with the
-            solution obtained in Investigation 4
-            for the forcing term <m>8u(t-2)</m>.
-          </p>
+                <statement>
 
-          <figure>
-            <image width="95%">
-              <xi:include href="img/so4-response-comparison.xml"/>
-            </image>
-          </figure>
+                    <p>
+                        Represent each forcing function
+                        using unit step functions.
+                    </p>
 
-          <p>
-            Match each graph to its
-            corresponding initial value problem.
-          </p>
+                </statement>
 
-          <p>
-            Explain how the graphical
-            representations reflect the
-            different types of forcing.
-          </p>
+            </task>
 
-        </statement>
+            <task workspace="0.75in">
 
-      </task>
+                <title>Investigate</title>
 
-    </exercise>
+                <statement>
 
-  </page>
+                    <p>
+                        Compute
+                        <md>
+                            \int_0^6 g(t)\,dt
+                        </md>
+                        for each of the three forcing
+                        functions.
+                    </p>
 
+                    <p>
+                        Which forcing functions have
+                        the same accumulated influence
+                        over this interval?
+                    </p>
 
-  <!-- ============================================== -->
-  <!-- INVESTIGATION 7: SYNTHESIS                    -->
-  <!-- ============================================== -->
+                </statement>
 
-  <page>
+            </task>
 
-    <exercise xml:id="SO4-synthesis">
+            <task workspace="0.75in">
 
-      <title>Connecting Forcing Terms and Their Effects</title>
+                <title>Generalize</title>
 
-      <task workspace="0.75in">
+                <statement>
 
-        <title>Synthesize</title>
+                    <p>
+                        Suppose a forcing function
+                        changes from <m>g_0(t)</m> to
+                        <m>g_1(t)</m> at time <m>a</m>.
+                    </p>
 
-        <statement>
+                    <p>
+                        Construct a single expression
+                        representing this change.
+                        Explain why your expression
+                        works on both time intervals.
+                    </p>
 
-          <p>
-            Complete the following table.
-          </p>
+                </statement>
 
-          <tabular>
+            </task>
 
-            <row header="yes" bottom="minor">
-              <cell>Forcing term</cell>
-              <cell>Description</cell>
-              <cell>Laplace transform</cell>
-            </row>
+        </exercise>
 
-            <row>
-              <cell><m>Ku(t-a)</m></cell>
-              <cell/>
-              <cell/>
-            </row>
+    </page>
 
-            <row>
-              <cell>
-                <m>K[u(t-a)-u(t-b)]</m>
-              </cell>
-              <cell/>
-              <cell/>
-            </row>
 
-            <row>
-              <cell><m>K\delta(t-a)</m></cell>
-              <cell/>
-              <cell/>
-            </row>
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 3                          -->
+    <!-- ============================================== -->
 
-            <row>
-              <cell><m>u(t-a)f(t-a)</m></cell>
-              <cell/>
-              <cell/>
-            </row>
+    <page>
 
-          </tabular>
+        <exercise xml:id="SO4-investigation-3">
 
-        </statement>
+            <title>Representing Delays in the Laplace Domain</title>
 
-      </task>
+            <introduction>
 
-      <task workspace="0.75in">
+                <p>
+                    Consider the functions
+                    <md>
+                        <mrow>f(t)\amp=t,</mrow>
+                        <mrow>g(t)\amp=(t-3)u(t-3),</mrow>
+                        <mrow>h(t)\amp=tu(t-3).</mrow>
+                    </md>
+                </p>
 
-        <title>Evaluate</title>
+            </introduction>
 
-        <statement>
+            <task workspace="0.75in">
 
-          <p>
-            A student claims that whenever
-            a forcing term changes
-            discontinuously, the solution
-            to the differential equation
-            must also change discontinuously.
-          </p>
+                <title>Predict</title>
 
-          <p>
-            Evaluate this claim using
-            evidence from Investigations 4
-            and 6.
-          </p>
+                <statement>
 
-        </statement>
+                    <p>
+                        Two students make the following
+                        claims:
+                    </p>
 
-      </task>
+                    <p>
+                        <em>Student A:</em>
+                        Both <m>g</m> and <m>h</m>
+                        have Laplace transform
+                        <m>e^{-3s}/s^2</m> because
+                        both functions begin at
+                        time three.
+                    </p>
 
-      <task workspace="0.75in">
+                    <p>
+                        <em>Student B:</em>
+                        Only one of these functions
+                        has Laplace transform
+                        <m>e^{-3s}/s^2</m>.
+                    </p>
 
-        <title>Connect</title>
+                    <p>
+                        Which claim do you expect to
+                        be correct? Explain.
+                    </p>
 
-        <statement>
+                </statement>
 
-          <p>
-            Explain the role of the factor
-            <m>e^{-as}</m> in the Laplace
-            transforms of both delayed
-            functions and impulse functions.
-          </p>
+            </task>
 
-          <p>
-            Why does the presence of this
-            factor not necessarily indicate
-            that the original expression
-            represents an impulse?
-          </p>
+            <task workspace="1.25in">
 
-        </statement>
+                <title>Investigate</title>
 
-      </task>
+                <statement>
 
-      <task workspace="1in">
+                    <p>
+                        Compute the Laplace transforms
+                        of <m>f</m>, <m>g</m>, and
+                        <m>h</m>.
+                    </p>
 
-        <title>Reflect</title>
+                    <p>
+                        Use your results to evaluate
+                        the two students' claims.
+                    </p>
 
-        <statement>
+                </statement>
 
-          <p>
-            Return to the motivating question
-            from SO3 concerning the value
-            of developing another solution
-            technique.
-          </p>
+            </task>
 
-          <p>
-            Explain why the Laplace transform
-            is particularly useful when
-            solving differential equations
-            whose forcing terms change
-            abruptly or act instantaneously.
-          </p>
+            <task workspace="1in">
 
-          <p>
-            Support your explanation with
-            mathematical evidence from
-            this worksheet.
-          </p>
+                <title>Reverse the Representation</title>
 
-        </statement>
+                <statement>
 
-      </task>
+                    <p>
+                        Compute the inverse Laplace
+                        transform of each expression.
+                        <md>
+                            <mrow>
+                                A(s)\amp=\frac{e^{-2s}}{s^2},
+                            </mrow>
+                            <mrow>
+                                B(s)\amp=\frac{2e^{-2s}}{s^2+4}.
+                            </mrow>
+                        </md>
+                    </p>
 
-    </exercise>
+                    <p>
+                        Identify the undelayed function
+                        and the delay associated with
+                        each expression.
+                    </p>
 
-  </page>
+                </statement>
 
+            </task>
 
-  <!-- ============================================== -->
-  <!-- ADDITIONAL PRACTICE: REPRESENTATION            -->
-  <!-- ============================================== -->
+            <task workspace="0.75in">
 
-  <page>
+                <title>Generalize</title>
 
-    <exercise xml:id="SO4-practice-representation">
+                <statement>
 
-      <title>Additional Practice: Representing Forcing Terms</title>
+                    <p>
+                        Explain what multiplication by
+                        <m>e^{-as}</m> in the Laplace
+                        domain accomplishes in the
+                        time domain.
+                    </p>
 
-      <task workspace="1in">
+                    <p>
+                        How is this operation different
+                        from replacing <m>s</m> with
+                        <m>s-a</m>?
+                    </p>
 
-        <statement>
+                </statement>
 
-          <p>
-            Express the following function
-            using unit step functions.
-            <md>
-              <mrow>
-                f(t)=
-                \begin{cases}
-                  0, &amp; 0\leq t\lt 2,\\
-                  5, &amp; 2\leq t\lt 4,\\
-                  -2, &amp; 4\leq t\lt 6,\\
-                  0, &amp; t\geq 6.
-                \end{cases}
-              </mrow>
-            </md>
-          </p>
+            </task>
 
-        </statement>
+        </exercise>
 
-      </task>
+    </page>
 
-      <task workspace="1in">
 
-        <statement>
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 4                          -->
+    <!-- ============================================== -->
 
-          <p>
-            Express the following function
-            using unit step functions.
-            <md>
-              <mrow>
-                f(t)=
-                \begin{cases}
-                  t, &amp; 0\leq t\lt 3,\\
-                  3, &amp; t\geq 3.
-                \end{cases}
-              </mrow>
-            </md>
-          </p>
+    <page>
 
-          <p>
-            Determine its Laplace transform.
-          </p>
+        <exercise xml:id="SO4-investigation-4">
 
-        </statement>
+            <title>Does Removing a Force Remove Its Effects?</title>
 
-      </task>
+            <introduction>
 
-      <task workspace="1in">
+                <p>
+                    Consider two systems with zero
+                    initial conditions:
+                    <md>
+                        <mrow>
+                            y_A''+4y_A
+                            \amp=8u(t-1),
+                        </mrow>
+                        <mrow>
+                            y_B''+4y_B
+                            \amp=8[u(t-1)-u(t-3)].
+                        </mrow>
+                    </md>
+                </p>
 
-        <statement>
+                <p>
+                    The first system experiences a
+                    constant force beginning at time
+                    one. The second experiences the
+                    same force, but the force is
+                    removed at time three.
+                </p>
 
-          <p>
-            Express the following function
-            as a piecewise-defined function.
-            <md>
-              <mrow>
-                f(t)=2+4u(t-1)-3u(t-4).
-              </mrow>
-            </md>
-          </p>
+            </introduction>
 
-          <p>
-            Determine its Laplace transform.
-          </p>
+            <task workspace="0.5in">
 
-        </statement>
+                <title>Predict</title>
 
-      </task>
+                <statement>
 
-      <task workspace="1in">
+                    <p>
+                        On which time intervals must
+                        the two solutions agree?
+                    </p>
 
-        <statement>
+                    <p>
+                        What do you expect the second
+                        system to do after time three?
+                    </p>
 
-          <p>
-            A forcing term initially has
-            magnitude zero. At <m>t=2</m>,
-            it increases to magnitude
-            four. At <m>t=5</m>, it begins
-            decreasing at a constant rate
-            of one unit per unit of time.
-            At <m>t=9</m>, it reaches zero
-            and remains there.
-          </p>
+                </statement>
 
-          <p>
-            Construct an expression for
-            this forcing term using unit
-            step functions.
-          </p>
+            </task>
 
-        </statement>
+            <task workspace="1.25in">
 
-      </task>
+                <title>Investigate</title>
 
-    </exercise>
+                <statement>
 
-  </page>
+                    <p>
+                        Use the Laplace transform to
+                        determine <m>y_A(t)</m>.
+                    </p>
 
+                </statement>
 
-  <!-- ============================================== -->
-  <!-- ADDITIONAL PRACTICE: TRANSFORMS                -->
-  <!-- ============================================== -->
+            </task>
 
-  <page>
+            <task workspace="1in">
 
-    <exercise xml:id="SO4-practice-transforms">
+                <title>Use Structure</title>
 
-      <title>Additional Practice: Laplace and Inverse Laplace Transforms</title>
+                <statement>
 
-      <task workspace="0.75in">
+                    <p>
+                        Without performing another
+                        partial fraction decomposition,
+                        use your solution for
+                        <m>y_A</m> to determine
+                        <m>y_B(t)</m>.
+                    </p>
 
-        <statement>
+                    <p>
+                        Explain how linearity and the
+                        second shifting theorem allow
+                        you to do this.
+                    </p>
 
-          <p>
-            Determine
-            <md>
-              <mrow>
-                \mathcal{L}\{u(t-2)t^2\}.
-              </mrow>
-            </md>
-          </p>
+                </statement>
 
-        </statement>
+            </task>
 
-      </task>
+            <task workspace="0.75in">
 
-      <task workspace="0.75in">
+                <title>Interpret</title>
 
-        <statement>
+                <statement>
 
-          <p>
-            Determine
-            <md>
-              <mrow>
-                \mathcal{L}
-                \{u(t-3)e^{-2(t-3)}\}.
-              </mrow>
-            </md>
-          </p>
+                    <p>
+                        Simplify your expression for
+                        <m>y_B(t)</m> on the interval
+                        <m>t\geq 3</m>.
+                    </p>
 
-        </statement>
+                    <p>
+                        Which differential equation
+                        governs the system on this
+                        interval?
+                    </p>
 
-      </task>
+                </statement>
 
-      <task workspace="0.75in">
+            </task>
 
-        <statement>
+            <task workspace="0.5in">
 
-          <p>
-            Determine
-            <md>
-              <mrow>
-                \mathcal{L}
-                \{4\delta(t-1)-2\delta(t-4)\}.
-              </mrow>
-            </md>
-          </p>
+                <title>Discuss</title>
 
-        </statement>
+                <statement>
 
-      </task>
+                    <p>
+                        Evaluate the following claim:
+                    </p>
 
-      <task workspace="1in">
+                    <p>
+                        <q>
+                            Once the external force is
+                            removed, the system returns
+                            immediately to its original
+                            state.
+                        </q>
+                    </p>
 
-        <statement>
+                </statement>
 
-          <p>
-            Determine
-            <md>
-              <mrow>
-                \mathcal{L}^{-1}
-                \left\{\frac{e^{-3s}}{s^2+4}\right\}.
-              </mrow>
-            </md>
-          </p>
+            </task>
 
-        </statement>
+        </exercise>
 
-      </task>
+    </page>
 
-      <task workspace="1in">
 
-        <statement>
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 5                          -->
+    <!-- ============================================== -->
 
-          <p>
-            Determine
-            <md>
-              <mrow>
-                \mathcal{L}^{-1}
-                \left\{
-                  \frac{e^{-2s}}{(s+1)(s+2)}
-                \right\}.
-              </mrow>
-            </md>
-          </p>
+    <page>
 
-        </statement>
+        <exercise xml:id="SO4-investigation-5">
 
-      </task>
+            <title>Concentrating an External Influence</title>
 
-    </exercise>
+            <introduction>
 
-  </page>
+                <p>
+                    Consider the family of rectangular
+                    pulses
+                    <md>
+                        p_\varepsilon(t)=
+                        \frac{1}{\varepsilon}
+                        [u(t-2)-u(t-2-\varepsilon)],
+                    </md>
+                    where <m>\varepsilon\gt 0</m>.
+                </p>
 
+                <figure>
+                    <image width="95%">
+                        <xi:include href="img/so4-unit-area-pulses.xml"/>
+                    </image>
+                </figure>
 
-  <!-- ============================================== -->
-  <!-- ADDITIONAL PRACTICE: STEP FORCING              -->
-  <!-- ============================================== -->
+            </introduction>
 
-  <page>
+            <task>
 
-    <exercise xml:id="SO4-practice-step">
+                <title>Investigate</title>
 
-      <title>Additional Practice: Differential Equations with Step Forcing</title>
+                <statement>
 
-      <introduction>
+                    <p>
+                        Complete the table below.
+                    </p>
 
-        <p>
-          Solve each initial value problem
-          using the Laplace transform.
-        </p>
+                    <tabular>
 
-      </introduction>
+                        <row header="yes" bottom="minor">
+                            <cell>Duration</cell>
+                            <cell>Height</cell>
+                            <cell>Integral</cell>
+                        </row>
 
-      <task workspace="1.25in">
+                        <row>
+                            <cell>1</cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
 
-        <statement>
+                        <row>
+                            <cell><m>1/2</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
 
-          <p>
-            <md>
-              <mrow>y'+2y=6u(t-3),</mrow>
-              <mrow>y(0)=0.</mrow>
-            </md>
-          </p>
+                        <row>
+                            <cell><m>1/4</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
 
-        </statement>
+                        <row>
+                            <cell><m>1/10</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
 
-      </task>
+                        <row>
+                            <cell><m>\varepsilon</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
 
-      <task workspace="1.25in">
+                    </tabular>
 
-        <statement>
+                </statement>
 
-          <p>
-            <md>
-              <mrow>y''+9y=18u(t-1),</mrow>
-              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+            </task>
 
-        </statement>
+            <task workspace="0.5in">
 
-      </task>
+                <title>Conjecture</title>
 
-      <task workspace="1.5in">
+                <statement>
 
-        <statement>
+                    <p>
+                        Describe what happens to the
+                        pulse as
+                        <m>\varepsilon\to 0^+</m>.
+                        Which quantities change?
+                        Which quantity remains invariant?
+                    </p>
 
-          <p>
-            <md>
-              <mrow>
-                y''+3y'+2y=6u(t-2),
-              </mrow>
-              <mrow>y(0)=1,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+                </statement>
 
-        </statement>
+            </task>
 
-      </task>
+            <task workspace="1in">
 
-      <task workspace="1.5in">
+                <title>Investigate in the Laplace Domain</title>
 
-        <statement>
+                <statement>
 
-          <p>
-            <md>
-              <mrow>
-                y''+4y=8[u(t-1)-u(t-3)],
-              </mrow>
-              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+                    <p>
+                        Compute
+                        <md>
+                            P_\varepsilon(s)=
+                            \mathcal{L}(p_\varepsilon(t)).
+                        </md>
+                    </p>
 
-        </statement>
+                    <p>
+                        Determine
+                        <md>
+                            \lim_{\varepsilon\to 0^+}
+                            P_\varepsilon(s).
+                        </md>
+                    </p>
 
-      </task>
+                </statement>
 
-    </exercise>
+            </task>
 
-  </page>
+            <task workspace="0.75in">
 
+                <title>Discuss</title>
 
-  <!-- ============================================== -->
-  <!-- ADDITIONAL PRACTICE: IMPULSE FORCING           -->
-  <!-- ============================================== -->
+                <statement>
 
-  <page>
+                    <p>
+                        Why can the limiting object
+                        not be represented by an
+                        ordinary function that is
+                        zero everywhere except at
+                        <m>t=2</m>?
+                    </p>
 
-    <exercise xml:id="SO4-practice-impulse">
+                    <p>
+                        Explain how the Dirac delta
+                        addresses this difficulty.
+                    </p>
 
-      <title>Additional Practice: Differential Equations with Impulse Forcing</title>
+                </statement>
 
-      <introduction>
+            </task>
 
-        <p>
-          Solve each initial value problem
-          using the Laplace transform.
-        </p>
+        </exercise>
 
-      </introduction>
+    </page>
 
-      <task workspace="1.25in">
 
-        <statement>
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 6                          -->
+    <!-- ============================================== -->
 
-          <p>
-            <md>
-              <mrow>y'+3y=6\delta(t-2),</mrow>
-              <mrow>y(0)=0.</mrow>
-            </md>
-          </p>
+    <page>
 
-          <p>
-            Determine the change in
-            <m>y(t)</m> at <m>t=2</m>.
-          </p>
+        <exercise xml:id="SO4-investigation-6">
 
-        </statement>
+            <title>An Instantaneous Change in State</title>
 
-      </task>
+            <introduction>
 
-      <task workspace="1.25in">
+                <p>
+                    Consider the initial value problem
+                    <md>
+                        <mrow>
+                            y''+4y\amp=8\delta(t-2),
+                        </mrow>
+                        <mrow>
+                            y(0)\amp=0,
+                        </mrow>
+                        <mrow>
+                            y'(0)\amp=0.
+                        </mrow>
+                    </md>
+                </p>
 
-        <statement>
+                <p>
+                    Interpret this equation as a model
+                    for the position of an object
+                    experiencing an instantaneous
+                    external influence at time two.
+                </p>
 
-          <p>
-            <md>
-              <mrow>y''+9y=6\delta(t-1),</mrow>
-              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+            </introduction>
 
-          <p>
-            Determine the change in
-            <m>y'(t)</m> at <m>t=1</m>.
-          </p>
+            <task workspace="0.5in">
 
-        </statement>
+                <title>Predict</title>
 
-      </task>
+                <statement>
 
-      <task workspace="1.5in">
+                    <p>
+                        Predict the position and
+                        velocity of the object
+                        immediately before the impulse.
+                    </p>
 
-        <statement>
+                    <p>
+                        Which quantity do you expect
+                        to change instantaneously:
+                        position, velocity, or both?
+                    </p>
 
-          <p>
-            <md>
-              <mrow>
-                y''+3y'+2y=4\delta(t-2),
-              </mrow>
-              <mrow>y(0)=1,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+                </statement>
 
-        </statement>
+            </task>
 
-      </task>
+            <task workspace="1.25in">
 
-      <task workspace="1.5in">
+                <title>Investigate</title>
 
-        <statement>
+                <statement>
 
-          <p>
-            <md>
-              <mrow>
-                y''+4y=
-                8\delta(t-1)-8\delta(t-3),
-              </mrow>
-              <mrow>y(0)=0,\qquad y'(0)=0.</mrow>
-            </md>
-          </p>
+                    <p>
+                        Use the Laplace transform to
+                        solve the initial value problem.
+                    </p>
 
-          <p>
-            Describe the effects of the two
-            impulses on the behavior of
-            the solution.
-          </p>
+                </statement>
 
-        </statement>
+            </task>
 
-      </task>
+            <task>
 
-    </exercise>
+                <title>Examine the State</title>
 
-  </page>
+                <statement>
+
+                    <p>
+                        Complete the following table
+                        using one-sided limits.
+                    </p>
+
+                    <tabular>
+
+                        <row header="yes" bottom="minor">
+                            <cell>Quantity</cell>
+                            <cell>Before the impulse</cell>
+                            <cell>After the impulse</cell>
+                            <cell>Change</cell>
+                        </row>
+
+                        <row>
+                            <cell>Position</cell>
+                            <cell><m>y(2^-)=</m></cell>
+                            <cell><m>y(2^+)=</m></cell>
+                            <cell></cell>
+                        </row>
+
+                        <row>
+                            <cell>Velocity</cell>
+                            <cell><m>y'(2^-)=</m></cell>
+                            <cell><m>y'(2^+)=</m></cell>
+                            <cell></cell>
+                        </row>
+
+                    </tabular>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Reinterpret the Problem</title>
+
+                <statement>
+
+                    <p>
+                        For <m>t\gt 2</m>, the external
+                        forcing is absent.
+                    </p>
+
+                    <p>
+                        Construct a homogeneous initial
+                        value problem beginning at
+                        time two whose solution agrees
+                        with your solution after the
+                        impulse.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Suppose the forcing function
+                        were instead
+                        <m>J\delta(t-a)</m>.
+                    </p>
+
+                    <p>
+                        How would changing <m>J</m>
+                        affect the solution?
+                        How would changing <m>a</m>
+                        affect the solution?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- CORE INVESTIGATION 7                          -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO4-investigation-7">
+
+            <title>Comparing Two Types of External Influence</title>
+
+            <introduction>
+
+                <p>
+                    Two systems have zero initial
+                    conditions and satisfy
+                    <md>
+                        <mrow>
+                            y_S''+4y_S
+                            \amp=8u(t-2),
+                        </mrow>
+                        <mrow>
+                            y_I''+4y_I
+                            \amp=8\delta(t-2).
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Their solutions are
+                    <md>
+                        <mrow>
+                            y_S(t)\amp=
+                            2u(t-2)[1-\cos(2(t-2))],
+                        </mrow>
+                        <mrow>
+                            y_I(t)\amp=
+                            4u(t-2)\sin(2(t-2)).
+                        </mrow>
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task>
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Sketch both solutions and
+                        their first derivatives on
+                        the coordinate axes below.
+                    </p>
+
+                    <figure>
+                        <image width="95%">
+                            <xi:include href="img/so4-state-comparison-grid.xml"/>
+                        </image>
+                    </figure>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Investigate Continuity</title>
+
+                <statement>
+
+                    <p>
+                        Complete the table using the
+                        one-sided limits at time two.
+                    </p>
+
+                    <tabular>
+
+                        <row header="yes" bottom="minor">
+                            <cell>Quantity</cell>
+                            <cell>Step response</cell>
+                            <cell>Impulse response</cell>
+                        </row>
+
+                        <row>
+                            <cell><m>y(2^-)</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+
+                        <row>
+                            <cell><m>y(2^+)</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+
+                        <row>
+                            <cell><m>y'(2^-)</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+
+                        <row>
+                            <cell><m>y'(2^+)</m></cell>
+                            <cell></cell>
+                            <cell></cell>
+                        </row>
+
+                    </tabular>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Explain</title>
+
+                <statement>
+
+                    <p>
+                        Which response has a continuous
+                        first derivative?
+                        Which response does not?
+                    </p>
+
+                    <p>
+                        How does this distinction
+                        reflect the different types
+                        of forcing?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.5in">
+
+                <title>Connect</title>
+
+                <statement>
+
+                    <p>
+                        For the step response,
+                        determine the one-sided limits
+                        of <m>y_S''</m> at time two.
+                    </p>
+
+                    <p>
+                        What changes abruptly when a
+                        finite external force is
+                        applied?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- CORE SYNTHESIS                                -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO4-synthesis">
+
+            <title>Building Responses from Individual Influences</title>
+
+            <introduction>
+
+                <p>
+                    Consider the differential equation
+                    <md>
+                        y''+4y=g(t)
+                    </md>
+                    with zero initial conditions.
+                </p>
+
+                <p>
+                    Define
+                    <md>
+                        h(t)=\frac{1}{2}\sin(2t),
+                        \qquad t\geq 0.
+                    </md>
+                </p>
+
+                <p>
+                    This function describes the
+                    response to a unit impulse
+                    applied at the initial time.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.75in">
+
+                <title>Use Structure</title>
+
+                <statement>
+
+                    <p>
+                        Without solving a new
+                        differential equation,
+                        express the response to each
+                        of the following forcing
+                        functions in terms of <m>h</m>.
+                        <md>
+                            <mrow>
+                                g_1(t)\amp=\delta(t-1),
+                            </mrow>
+                            <mrow>
+                                g_2(t)\amp=3\delta(t-2),
+                            </mrow>
+                            <mrow>
+                                g_3(t)\amp=-2\delta(t-4).
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Combine Influences</title>
+
+                <statement>
+
+                    <p>
+                        Determine the response to
+                        <md>
+                            g(t)=g_1(t)+g_2(t)+g_3(t).
+                        </md>
+                    </p>
+
+                    <p>
+                        Explain why the individual
+                        responses can be combined
+                        in this way.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Suppose a system experiences
+                        impulses of magnitudes
+                        <m>J_1,J_2,\ldots,J_n</m>
+                        at times
+                        <m>a_1,a_2,\ldots,a_n</m>.
+                    </p>
+
+                    <p>
+                        Construct an expression for
+                        the complete response in
+                        terms of <m>h</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Synthesize</title>
+
+                <statement>
+
+                    <p>
+                        Explain how each of the
+                        following mathematical
+                        operations contributes to
+                        your expression:
+                        <ul>
+                            <li>
+                                <p>Scaling.</p>
+                            </li>
+                            <li>
+                                <p>Translation.</p>
+                            </li>
+                            <li>
+                                <p>Superposition.</p>
+                            </li>
+                        </ul>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Look Ahead</title>
+
+                <statement>
+
+                    <p>
+                        Imagine replacing the finite
+                        collection of impulses with
+                        an external force that acts
+                        continuously throughout time.
+                    </p>
+
+                    <p>
+                        How might the idea of adding
+                        individual responses be
+                        extended to account for this
+                        continuously distributed
+                        influence?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- EXTENSION 1                                   -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO4-extension-1">
+
+            <title>Extension: A System Already in Motion</title>
+
+            <introduction>
+
+                <p>
+                    Consider the initial value problem
+                    <md>
+                        <mrow>
+                            y''+4y\amp=8u(t-2),
+                        </mrow>
+                        <mrow>
+                            y(0)\amp=1,
+                        </mrow>
+                        <mrow>
+                            y'(0)\amp=0.
+                        </mrow>
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.75in">
+
+                <title>Predict</title>
+
+                <statement>
+
+                    <p>
+                        How does the behavior before
+                        time two differ from the
+                        corresponding problem with
+                        zero initial conditions?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.25in">
+
+                <title>Solve</title>
+
+                <statement>
+
+                    <p>
+                        Use the Laplace transform to
+                        solve the initial value problem.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Decompose</title>
+
+                <statement>
+
+                    <p>
+                        Identify the zero-input
+                        response and the zero-state
+                        response.
+                    </p>
+
+                    <p>
+                        Which contribution is affected
+                        by the switching time?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.25in">
+
+                <title>Extend</title>
+
+                <statement>
+
+                    <p>
+                        Replace the forcing function
+                        with <m>8\delta(t-2)</m>.
+                    </p>
+
+                    <p>
+                        Use the structure of your
+                        previous solution to determine
+                        the new solution.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Determine the change in
+                        velocity at time two for
+                        each forcing function.
+                    </p>
+
+                    <p>
+                        Does the presence of nonzero
+                        initial conditions alter the
+                        jump caused by the impulse?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- EXTENSION 2                                   -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO4-extension-2">
+
+            <title>Extension: Nonconstant External Forcing</title>
+
+            <introduction>
+
+                <p>
+                    Consider the forcing function
+                    <md>
+                        g(t)=
+                        \begin{cases}
+                            0, \amp 0\leq t\lt 1,\\
+                            4(t-1), \amp 1\leq t\lt 3,\\
+                            8, \amp t\geq 3.
+                        \end{cases}
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.75in">
+
+                <title>Represent</title>
+
+                <statement>
+
+                    <p>
+                        Express <m>g(t)</m> using unit
+                        step functions.
+                    </p>
+
+                    <p>
+                        Verify that your expression
+                        agrees with the given function
+                        on all three time intervals.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Transform</title>
+
+                <statement>
+
+                    <p>
+                        Compute the Laplace transform
+                        of <m>g(t)</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.75in">
+
+                <title>Solve</title>
+
+                <statement>
+
+                    <p>
+                        Use the Laplace transform to
+                        solve
+                        <md>
+                            <mrow>
+                                y''+4y\amp=g(t),
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Interpret</title>
+
+                <statement>
+
+                    <p>
+                        Unlike the step forcing
+                        functions considered earlier,
+                        this forcing function is
+                        continuous at both switching
+                        times.
+                    </p>
+
+                    <p>
+                        What does this suggest about
+                        the continuity of <m>y''</m>
+                        at those times?
+                        Justify your conclusion using
+                        the differential equation.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- EXTENSION 3                                   -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO4-extension-3">
+
+            <title>Extension: Can a Second Impulse Stop a System?</title>
+
+            <introduction>
+
+                <p>
+                    Consider a system initially at
+                    rest satisfying
+                    <md>
+                        y''+4y=4\delta(t-1).
+                    </md>
+                </p>
+
+                <p>
+                    We would like to apply a second
+                    impulse that returns the system
+                    to rest.
+                </p>
+
+            </introduction>
+
+            <task workspace="1in">
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Determine the solution and
+                        its first derivative after
+                        time one.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Predict</title>
+
+                <statement>
+
+                    <p>
+                        Suppose a second impulse is
+                        applied at time <m>b\gt 1</m>.
+                    </p>
+
+                    <p>
+                        Can this impulse change the
+                        position of the system
+                        instantaneously?
+                    </p>
+
+                    <p>
+                        What must be true about
+                        <m>y(b)</m> if the second
+                        impulse is to return the
+                        system to its equilibrium
+                        state?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Determine the Timing</title>
+
+                <statement>
+
+                    <p>
+                        Determine the earliest time
+                        <m>b\gt 1</m> at which a
+                        second impulse could return
+                        the system to equilibrium.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Determine the Magnitude</title>
+
+                <statement>
+
+                    <p>
+                        Determine the impulse
+                        magnitude <m>J</m> needed
+                        at this time.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Verify</title>
+
+                <statement>
+
+                    <p>
+                        Solve the initial value
+                        problem with forcing
+                        <md>
+                            g(t)=4\delta(t-1)
+                            +J\delta(t-b).
+                        </md>
+                    </p>
+
+                    <p>
+                        Verify that the solution
+                        remains zero for
+                        <m>t\geq b</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- EXTENSION 4                                   -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO4-extension-4">
+
+            <title>Extension: Reverse-Engineering External Influences</title>
+
+            <introduction>
+
+                <p>
+                    Each graph below represents the
+                    position of a system satisfying
+                    an equation of the form
+                    <md>
+                        y''+4y=g(t).
+                    </md>
+                </p>
+
+                <p>
+                    The systems are initially at rest.
+                </p>
+
+                <figure>
+                    <image width="95%">
+                        <xi:include href="img/so4-reverse-engineering.xml"/>
+                    </image>
+                </figure>
+
+            </introduction>
+
+            <task workspace="0.75in">
+
+                <title>Interpret</title>
+
+                <statement>
+
+                    <p>
+                        Identify the time at which
+                        an external influence first
+                        acts on each system.
+                    </p>
+
+                    <p>
+                        Which graph appears to
+                        represent a step response?
+                        Which appears to represent
+                        an impulse response?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Justify</title>
+
+                <statement>
+
+                    <p>
+                        Explain how the behavior of
+                        each graph near the application
+                        time supports your conclusion.
+                    </p>
+
+                    <p>
+                        Your explanation should
+                        address the behavior of both
+                        position and velocity.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Reconstruct</title>
+
+                <statement>
+
+                    <p>
+                        Assume one forcing function
+                        has the form
+                        <m>Au(t-a)</m> and the other
+                        has the form
+                        <m>J\delta(t-a)</m>.
+                    </p>
+
+                    <p>
+                        Use the graphs to determine
+                        the parameters in each
+                        forcing function.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Suppose a solution to
+                        <md>
+                            my''+by'+cy=g(t)
+                        </md>
+                        is continuous at time <m>a</m>,
+                        but its first derivative
+                        experiences a jump of
+                        magnitude <m>K</m>.
+                    </p>
+
+                    <p>
+                        What can you conclude about
+                        the external influence acting
+                        on the system at that time?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
 
 </worksheet>

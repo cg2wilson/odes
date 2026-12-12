@@ -1,0 +1,67 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so6-wksht-forced-response">
+
+    <diagram dimensions="(600,260)" margins="15">
+
+        <definition>
+            f(t)=-5*exp(-t)+4*exp(-2*t)
+        </definition>
+
+        <definition>
+            g(t)=cos(t)+3*sin(t)
+        </definition>
+
+        <definition>
+            h(t)=f(t)+g(t)
+        </definition>
+
+        <coordinates bbox="(-0.3,-4,10.5,4)">
+
+            <grid at="grid"/>
+
+            <axes at="axes"
+                  xlabel="t"
+                  ylabel="y"/>
+
+            <graph at="curve-a"
+                   function="f"
+                   domain="(0,10)"
+                   stroke="black"
+                   thickness="2"/>
+
+            <graph at="curve-b"
+                   function="g"
+                   domain="(0,10)"
+                   stroke="gray"
+                   thickness="3"/>
+
+            <graph at="curve-c"
+                   function="h"
+                   domain="(0,10)"
+                   stroke="black"
+                   thickness="2"/>
+
+            <label anchor="(1,-2)">A</label>
+
+            <label anchor="(0.65,3)">B</label>
+
+            <label anchor="(1.2,1.3)">C</label>
+
+        </coordinates>
+
+        <annotations>
+
+            <annotation ref="curve-a"
+                        text="Curve A begins at negative one and approaches zero"/>
+
+            <annotation ref="curve-b"
+                        text="Curve B begins at one and oscillates with constant amplitude"/>
+
+            <annotation ref="curve-c"
+                        text="Curve C begins at zero with zero slope and approaches curve B"/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

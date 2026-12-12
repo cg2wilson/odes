@@ -1,0 +1,71 @@
+<p>
+    Consider the initial value problem
+    <m>y''+4y=Au(t-a)</m>,
+    with <m>y(0)=y'(0)=0</m>.
+</p>
+
+<slider name="a"
+        from="0"
+        to="5"
+        step="0.5"
+        initialValue="2"
+        showValue="true">
+    <label>Switching time a</label>
+</slider>
+
+<slider name="A"
+        from="0"
+        to="8"
+        step="1"
+        initialValue="4"
+        showValue="true">
+    <label>Force magnitude A</label>
+</slider>
+
+<p>Forcing function</p>
+
+<graph xmin="-0.5"
+       xmax="12"
+       ymin="-1"
+       ymax="8.5">
+
+    <xLabel>t</xLabel>
+    <yLabel>g(t)</yLabel>
+
+    <function styleNumber="2">
+        $A*(1+sign(x-$a))/2
+    </function>
+
+</graph>
+
+<p>System response</p>
+
+<graph xmin="-0.5"
+       xmax="12"
+       ymin="-1"
+       ymax="4">
+
+    <xLabel>t</xLabel>
+    <yLabel>y(t)</yLabel>
+
+    <function styleNumber="1">
+        ($A/4)*(1+sign(x-$a))/2
+        *(1-cos(2*(x-$a)))
+    </function>
+
+</graph>
+
+<p>
+    Change the switching time while keeping
+    the magnitude of the force fixed.
+</p>
+
+<p>
+    Does changing the switching time affect
+    the amplitude or frequency of the response?
+</p>
+
+<p>
+    Change the magnitude of the force.
+    Which characteristics of the response change?
+</p>

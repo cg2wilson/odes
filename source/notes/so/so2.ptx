@@ -62,9 +62,9 @@
         <p>
             From our previous work, we know that the general solution
             to the first equation is
-            <me>
+            <md>
                 y=c_1e^{-x}+c_2e^{-2x}.
-            </me>
+            </md>
             Every member of this solution family approaches zero
             as <m>x\to\infty</m>.
         </p>
@@ -72,18 +72,18 @@
         <p>
             Now consider the constant function <m>y=3</m>. Since
             <m>y'=0</m> and <m>y''=0</m>, we have
-            <me>
+            <md>
                 y''+3y'+2y=0+0+6=6.
-            </me>
+            </md>
             Thus, <m>y=3</m> is a solution to the second equation.
         </p>
 
         <p>
             What happens if we add this constant function to a
             solution of the homogeneous equation? Consider
-            <me>
+            <md>
                 y=3+c_1e^{-x}+c_2e^{-2x}.
-            </me>
+            </md>
             Differentiating gives
             <md>
                 <mrow>y' \amp=-c_1e^{-x}-2c_2e^{-2x}</mrow>
@@ -106,9 +106,9 @@
 
         <p>
             Consequently, every function of the form
-            <me>
+            <md>
                 y=3+c_1e^{-x}+c_2e^{-2x}
-            </me>
+            </md>
             satisfies the nonhomogeneous equation.
         </p>
 
@@ -124,10 +124,10 @@
             <statement>
                 <p>
                     In a linear differential equation of the form
-                    <me>
+                    <md>
                         a_ny^{(n)}+a_{n-1}y^{(n-1)}
                         +\cdots+a_1y'+a_0y=g(x),
-                    </me>
+                    </md>
                     where <m>a_n\neq 0</m>, the function <m>g(x)</m>
                     is called the <term>forcing term</term>.
                 </p>
@@ -144,14 +144,14 @@
             <statement>
                 <p>
                     Given a linear nonhomogeneous differential equation
-                    <me>
+                    <md>
                         a_ny^{(n)}+\cdots+a_1y'+a_0y=g(x),
-                    </me>
+                    </md>
                     its <term>associated homogeneous equation</term>
                     is the equation
-                    <me>
+                    <md>
                         a_ny^{(n)}+\cdots+a_1y'+a_0y=0.
-                    </me>
+                    </md>
                 </p>
             </statement>
         </definition>
@@ -177,9 +177,9 @@
 
         <p>
             For example, define
-            <me>
+            <md>
                 L[y]=y''+3y'+2y.
-            </me>
+            </md>
             Then the equations
             <md>
                 <mrow>L[y]\amp=0</mrow>
@@ -195,13 +195,13 @@
                 <p>
                     A constant-coefficient <term>linear differential
                     operator</term> is an operation of the form
-                    <me>
+                    <md>
                         L[y]=a_ny^{(n)}+\cdots+a_1y'+a_0y.
-                    </me>
+                    </md>
                     Such an operator satisfies
-                    <me>
+                    <md>
                         L[c_1u+c_2v]=c_1L[u]+c_2L[v]
-                    </me>
+                    </md>
                     for constants <m>c_1</m> and <m>c_2</m> and
                     sufficiently differentiable functions <m>u</m>
                     and <m>v</m>.
@@ -221,13 +221,13 @@
                 <p>
                     A <term>particular solution</term> to a
                     nonhomogeneous differential equation
-                    <me>
+                    <md>
                         L[y]=g(x)
-                    </me>
+                    </md>
                     is any individual function <m>y_p</m> satisfying
-                    <me>
+                    <md>
                         L[y_p]=g(x).
-                    </me>
+                    </md>
                 </p>
             </statement>
         </definition>
@@ -244,19 +244,19 @@
                 <p>
                     Let <m>L</m> be a linear differential operator,
                     let <m>y_p</m> be a particular solution to
-                    <me>
+                    <md>
                         L[y]=g(x),
-                    </me>
+                    </md>
                     and let <m>y_h</m> represent the general solution
                     to the associated homogeneous equation
-                    <me>
+                    <md>
                         L[y]=0.
-                    </me>
+                    </md>
                     Then the general solution to the nonhomogeneous
                     equation is given by
-                    <me>
+                    <md>
                         y=y_h+y_p.
-                    </me>
+                    </md>
                 </p>
             </statement>
             <proof>
@@ -294,9 +294,9 @@
                     </md>
                     Hence, <m>y-y_p</m> is a solution to the associated
                     homogeneous equation. Consequently,
-                    <me>
+                    <md>
                         y=y_h+y_p
-                    </me>
+                    </md>
                     for some homogeneous solution <m>y_h</m>.
                 </p>
             </proof>
@@ -323,9 +323,9 @@
             <statement>
                 <p>
                     Consider the differential equation
-                    <me>
+                    <md>
                         y''+3y'+2y=6.
-                    </me>
+                    </md>
                     Explain why both
                     <md>
                         <mrow>y_{p,1}\amp=3</mrow>
@@ -343,17 +343,17 @@
                 <p>
                     Since <m>e^{-x}</m> satisfies the associated
                     homogeneous equation, linearity gives
-                    <me>
+                    <md>
                         L[3+e^{-x}]=6+0=6.
-                    </me>
+                    </md>
                     Thus, <m>y_{p,2}</m> also satisfies the
                     nonhomogeneous equation.
                 </p>
                 <p>
                     Using the first particular solution gives
-                    <me>
+                    <md>
                         y=c_1e^{-x}+c_2e^{-2x}+3.
-                    </me>
+                    </md>
                     Using the second particular solution gives
                     <md>
                         <mrow>
@@ -450,21 +450,21 @@
 
         <p>
             Suppose we wish to solve
-            <me>
+            <md>
                 y''-4y=x+1.
-            </me>
+            </md>
             The associated homogeneous equation is
-            <me>
+            <md>
                 y''-4y=0,
-            </me>
+            </md>
             whose characteristic equation is
-            <me>
+            <md>
                 r^2-4=0.
-            </me>
+            </md>
             Consequently, the homogeneous solution is
-            <me>
+            <md>
                 y_h=c_1e^{2x}+c_2e^{-2x}.
-            </me>
+            </md>
         </p>
 
         <p>
@@ -482,9 +482,9 @@
 
         <p>
             Suppose
-            <me>
+            <md>
                 y_p=Ax+B,
-            </me>
+            </md>
             where <m>A</m> and <m>B</m> are constants whose values
             have not yet been determined. Then
             <md>
@@ -511,21 +511,21 @@
                 <mrow>-4B\amp=1.</mrow>
             </md>
             Thus,
-            <me>
+            <md>
                 A=-\frac14,\qquad B=-\frac14.
-            </me>
+            </md>
         </p>
 
         <p>
             We have obtained the particular solution
-            <me>
+            <md>
                 y_p=-\frac14x-\frac14.
-            </me>
+            </md>
             Combining this with the homogeneous solution gives
-            <me>
+            <md>
                 y=c_1e^{2x}+c_2e^{-2x}
                 -\frac14x-\frac14.
-            </me>
+            </md>
         </p>
 
         <p>
@@ -590,37 +590,37 @@
                 <statement>
                     <p>
                         Determine the general solution to
-                        <me>
+                        <md>
                             y''+y'+y=x^2.
-                        </me>
+                        </md>
                     </p>
                 </statement>
                 <solution>
                     <p>
                         The characteristic equation associated
                         with the homogeneous equation is
-                        <me>
+                        <md>
                             r^2+r+1=0.
-                        </me>
+                        </md>
                         Its roots are
-                        <me>
+                        <md>
                             r=-\frac12\pm\frac{\sqrt3}{2}i.
-                        </me>
+                        </md>
                         Hence,
-                        <me>
+                        <md>
                             y_h=e^{-x/2}
                             \left(
                             c_1\cos\frac{\sqrt3x}{2}
                             +c_2\sin\frac{\sqrt3x}{2}
                             \right).
-                        </me>
+                        </md>
                     </p>
                     <p>
                         Since the forcing term is a polynomial
                         of degree two, suppose
-                        <me>
+                        <md>
                             y_p=Ax^2+Bx+C.
-                        </me>
+                        </md>
                         Then
                         <md>
                             <mrow>y_p'\amp=2Ax+B</mrow>
@@ -644,23 +644,23 @@
                             <mrow>2A+B+C\amp=0.</mrow>
                         </md>
                         Solving this system yields
-                        <me>
+                        <md>
                             A=1,\qquad B=-2,\qquad C=0.
-                        </me>
+                        </md>
                     </p>
                     <p>
                         Therefore,
-                        <me>
+                        <md>
                             y_p=x^2-2x
-                        </me>
+                        </md>
                         and the general solution is
-                        <me>
+                        <md>
                             y=e^{-x/2}
                             \left(
                             c_1\cos\frac{\sqrt3x}{2}
                             +c_2\sin\frac{\sqrt3x}{2}
                             \right)+x^2-2x.
-                        </me>
+                        </md>
                     </p>
                 </solution>
             </example>
@@ -681,9 +681,9 @@
             <p>
                 Exponential functions have a particularly useful
                 relationship with differentiation:
-                <me>
+                <md>
                     \frac{d}{dx}e^{kx}=ke^{kx}.
-                </me>
+                </md>
                 Repeated differentiation changes only the
                 coefficient of the exponential function.
             </p>
@@ -691,9 +691,9 @@
             <p>
                 For a second-order constant-coefficient differential
                 operator
-                <me>
+                <md>
                     L[y]=ay''+by'+cy,
-                </me>
+                </md>
                 we obtain
                 <md>
                     <mrow>
@@ -716,21 +716,21 @@
                 <statement>
                     <p>
                         Determine the general solution to
-                        <me>
+                        <md>
                             y''-3y'-4y=6e^{2x}.
-                        </me>
+                        </md>
                     </p>
                 </statement>
                 <solution>
                     <p>
                         The associated characteristic equation is
-                        <me>
+                        <md>
                             r^2-3r-4=(r-4)(r+1)=0.
-                        </me>
+                        </md>
                         Thus,
-                        <me>
+                        <md>
                             y_h=c_1e^{4x}+c_2e^{-x}.
-                        </me>
+                        </md>
                     </p>
                     <p>
                         Suppose <m>y_p=Ae^{2x}</m>. Then
@@ -752,9 +752,9 @@
                     </p>
                     <p>
                         The general solution is
-                        <me>
+                        <md>
                             y=c_1e^{4x}+c_2e^{-x}-e^{2x}.
-                        </me>
+                        </md>
                     </p>
                 </solution>
             </example>
@@ -767,22 +767,22 @@
 
             <p>
                 More generally, if
-                <me>
+                <md>
                     P(r)=a_nr^n+\cdots+a_1r+a_0
-                </me>
+                </md>
                 is the characteristic polynomial of <m>L</m>, then
-                <me>
+                <md>
                     L[e^{kx}]=P(k)e^{kx}.
-                </me>
+                </md>
                 Consequently, provided <m>P(k)\neq 0</m>, a
                 particular solution to
-                <me>
+                <md>
                     L[y]=Be^{kx}
-                </me>
+                </md>
                 is given by
-                <me>
+                <md>
                     y_p=\frac{B}{P(k)}e^{kx}.
-                </me>
+                </md>
             </p>
 
             <p>
@@ -819,9 +819,9 @@
             <p>
                 Consequently, differentiation preserves the family
                 of functions
-                <me>
+                <md>
                     A\cos(kx)+B\sin(kx).
-                </me>
+                </md>
                 Even if a forcing term contains only a sine
                 or only a cosine function, its particular
                 solution may require both.
@@ -831,27 +831,27 @@
                 <statement>
                     <p>
                         Determine the general solution to
-                        <me>
+                        <md>
                             y''+2y'+2y=\cos x.
-                        </me>
+                        </md>
                     </p>
                 </statement>
                 <solution>
                     <p>
                         The associated characteristic equation
-                        <me>
+                        <md>
                             r^2+2r+2=0
-                        </me>
+                        </md>
                         has roots <m>r=-1\pm i</m>. Thus,
-                        <me>
+                        <md>
                             y_h=e^{-x}(c_1\cos x+c_2\sin x).
-                        </me>
+                        </md>
                     </p>
                     <p>
                         Suppose
-                        <me>
+                        <md>
                             y_p=A\cos x+B\sin x.
-                        </me>
+                        </md>
                         Then
                         <md>
                             <mrow>
@@ -863,10 +863,10 @@
                         </md>
                         Substitution into the differential
                         equation gives
-                        <me>
+                        <md>
                             (A+2B)\cos x+(B-2A)\sin x
                             =\cos x.
-                        </me>
+                        </md>
                         Since sine and cosine are linearly
                         independent, we obtain
                         <md>
@@ -874,16 +874,16 @@
                             <mrow>B-2A\amp=0.</mrow>
                         </md>
                         Solving gives
-                        <me>
+                        <md>
                             A=\frac15,\qquad B=\frac25.
-                        </me>
+                        </md>
                     </p>
                     <p>
                         Consequently,
-                        <me>
+                        <md>
                             y=e^{-x}(c_1\cos x+c_2\sin x)
                             +\frac15\cos x+\frac25\sin x.
-                        </me>
+                        </md>
                     </p>
                 </solution>
             </example>
@@ -908,9 +908,9 @@
 
             <p>
                 For example, consider
-                <me>
+                <md>
                     y=(Ax+B)e^{kx}.
-                </me>
+                </md>
                 By the product rule,
                 <md>
                     <mrow>
@@ -940,17 +940,17 @@
                 <statement>
                     <p>
                         Determine a particular solution to
-                        <me>
+                        <md>
                             y''-y=xe^{2x}.
-                        </me>
+                        </md>
                     </p>
                 </statement>
                 <solution>
                     <p>
                         Suppose
-                        <me>
+                        <md>
                             y_p=(Ax+B)e^{2x}.
-                        </me>
+                        </md>
                         Differentiating gives
                         <md>
                             <mrow>
@@ -961,9 +961,9 @@
                             </mrow>
                         </md>
                         Substitution yields
-                        <me>
+                        <md>
                             (3Ax+4A+3B)e^{2x}=xe^{2x}.
-                        </me>
+                        </md>
                         Dividing by <m>e^{2x}</m> and equating
                         coefficients gives
                         <md>
@@ -971,16 +971,16 @@
                             <mrow>4A+3B\amp=0.</mrow>
                         </md>
                         Thus,
-                        <me>
+                        <md>
                             A=\frac13,\qquad B=-\frac49.
-                        </me>
+                        </md>
                     </p>
                     <p>
                         A particular solution is therefore
-                        <me>
+                        <md>
                             y_p=\left(\frac{x}{3}
                             -\frac49\right)e^{2x}.
-                        </me>
+                        </md>
                     </p>
                 </solution>
             </example>
@@ -1082,34 +1082,34 @@
 
         <p>
             Consider the differential equation
-            <me>
+            <md>
                 y''-3y'-4y=e^{4x}.
-            </me>
+            </md>
             Its associated characteristic equation is
-            <me>
+            <md>
                 (r-4)(r+1)=0,
-            </me>
+            </md>
             so the homogeneous solution is
-            <me>
+            <md>
                 y_h=c_1e^{4x}+c_2e^{-x}.
-            </me>
+            </md>
         </p>
 
         <p>
             Based on the forcing term, we might initially
             propose the candidate
-            <me>
+            <md>
                 y_p=Ae^{4x}.
-            </me>
+            </md>
             However, this candidate is already a homogeneous
             solution.
         </p>
 
         <p>
             In particular, regardless of the value of <m>A</m>,
-            <me>
+            <md>
                 L[Ae^{4x}]=0.
-            </me>
+            </md>
             It is therefore impossible for this candidate to
             produce the nonzero forcing term <m>e^{4x}</m>.
         </p>
@@ -1149,32 +1149,32 @@
         <p>
             A similar modification is useful here. Instead of
             proposing <m>Ae^{4x}</m>, suppose
-            <me>
+            <md>
                 y_p=Axe^{4x}.
-            </me>
+            </md>
         </p>
 
         <example>
             <statement>
                 <p>
                     Determine the general solution to
-                    <me>
+                    <md>
                         y''-3y'-4y=e^{4x}.
-                    </me>
+                    </md>
                 </p>
             </statement>
             <solution>
                 <p>
                     The homogeneous solution is
-                    <me>
+                    <md>
                         y_h=c_1e^{4x}+c_2e^{-x}.
-                    </me>
+                    </md>
                     Since the ordinary exponential candidate
                     overlaps with the homogeneous solution,
                     suppose
-                    <me>
+                    <md>
                         y_p=Axe^{4x}.
-                    </me>
+                    </md>
                 </p>
                 <p>
                     Differentiating gives
@@ -1200,17 +1200,17 @@
                         </mrow>
                     </md>
                     Consequently,
-                    <me>
+                    <md>
                         5Ae^{4x}=e^{4x}
-                    </me>
+                    </md>
                     and <m>A=\frac15</m>.
                 </p>
                 <p>
                     The general solution is
-                    <me>
+                    <md>
                         y=c_1e^{4x}+c_2e^{-x}
                         +\frac15xe^{4x}.
-                    </me>
+                    </md>
                 </p>
             </solution>
         </example>
@@ -1222,9 +1222,9 @@
                 Let <m>D</m> denote differentiation. We can
                 express a constant-coefficient differential
                 operator as
-                <me>
+                <md>
                     L=P(D)=a_nD^n+\cdots+a_1D+a_0,
-                </me>
+                </md>
                 where <m>P</m> is the characteristic polynomial.
             </p>
 
@@ -1241,35 +1241,35 @@
                     </mrow>
                 </md>
                 Consequently, applying <m>D-k</m> repeatedly gives
-                <me>
+                <md>
                     (D-k)^m[e^{kx}v(x)]=e^{kx}v^{(m)}(x).
-                </me>
+                </md>
             </p>
 
             <p>
                 Suppose <m>k</m> is a root of multiplicity
                 <m>m</m> of the characteristic polynomial.
                 We can then factor the differential operator as
-                <me>
+                <md>
                     P(D)=Q(D)(D-k)^m,
-                </me>
+                </md>
                 where <m>Q(k)\neq 0</m>.
             </p>
 
             <p>
                 If <m>v(x)=x^j</m> for <m>j\lt m</m>, then
                 <m>v^{(m)}(x)=0</m>. This explains why the functions
-                <me>
+                <md>
                     e^{kx},xe^{kx},\ldots,x^{m-1}e^{kx}
-                </me>
+                </md>
                 belong to the homogeneous solution family.
             </p>
 
             <p>
                 However, if <m>v(x)=x^m</m>, then
-                <me>
+                <md>
                     v^{(m)}(x)=m!.
-                </me>
+                </md>
                 Consequently,
                 <md>
                     <mrow>
@@ -1307,30 +1307,30 @@
                 <statement>
                     <p>
                         Determine the general solution to
-                        <me>
+                        <md>
                             y''-4y'+4y=6e^{2x}.
-                        </me>
+                        </md>
                     </p>
                 </statement>
                 <solution>
                     <p>
                         The characteristic equation is
-                        <me>
+                        <md>
                             (r-2)^2=0.
-                        </me>
+                        </md>
                         Therefore,
-                        <me>
+                        <md>
                             y_h=c_1e^{2x}+c_2xe^{2x}.
-                        </me>
+                        </md>
                     </p>
                     <p>
                         Both <m>Ae^{2x}</m> and <m>Axe^{2x}</m>
                         belong to the homogeneous solution family.
                         Since the characteristic root <m>r=2</m>
                         has multiplicity two, we instead suppose
-                        <me>
+                        <md>
                             y_p=Ax^2e^{2x}.
-                        </me>
+                        </md>
                     </p>
                     <p>
                         Differentiating gives
@@ -1344,17 +1344,17 @@
                         </md>
                         Substituting into the differential equation
                         gives
-                        <me>
+                        <md>
                             2Ae^{2x}=6e^{2x}.
-                        </me>
+                        </md>
                         Thus, <m>A=3</m>.
                     </p>
                     <p>
                         The general solution is
-                        <me>
+                        <md>
                             y=c_1e^{2x}+c_2xe^{2x}
                             +3x^2e^{2x}.
-                        </me>
+                        </md>
                     </p>
                 </solution>
             </example>
@@ -1374,9 +1374,9 @@
             <p>
                 The same idea applies to polynomial forcing
                 terms. Since
-                <me>
+                <md>
                     e^{0x}=1,
-                </me>
+                </md>
                 a polynomial can be viewed as a polynomial
                 multiplied by an exponential function whose
                 exponential rate is zero.
@@ -1392,21 +1392,21 @@
                 <statement>
                     <p>
                         Determine the general solution to
-                        <me>
+                        <md>
                             y''+2y'=x.
-                        </me>
+                        </md>
                     </p>
                 </statement>
                 <solution>
                     <p>
                         The characteristic equation is
-                        <me>
+                        <md>
                             r(r+2)=0.
-                        </me>
+                        </md>
                         Thus,
-                        <me>
+                        <md>
                             y_h=c_1+c_2e^{-2x}.
-                        </me>
+                        </md>
                     </p>
                     <p>
                         An ordinary polynomial candidate would
@@ -1418,9 +1418,9 @@
                         Since zero is a characteristic root of
                         multiplicity one, multiply the entire
                         polynomial candidate by <m>x</m>:
-                        <me>
+                        <md>
                             y_p=x(Ax+B)=Ax^2+Bx.
-                        </me>
+                        </md>
                     </p>
                     <p>
                         Differentiating and substituting gives
@@ -1433,16 +1433,16 @@
                             </mrow>
                         </md>
                         Equating coefficients yields
-                        <me>
+                        <md>
                             A=\frac14,\qquad B=-\frac14.
-                        </me>
+                        </md>
                     </p>
                     <p>
                         Consequently,
-                        <me>
+                        <md>
                             y=c_1+c_2e^{-2x}
                             +\frac14x^2-\frac14x.
-                        </me>
+                        </md>
                     </p>
                 </solution>
             </example>
@@ -1455,9 +1455,9 @@
             <p>
                 Recall from our study of complex characteristic
                 roots that
-                <me>
+                <md>
                     e^{i\beta x}=\cos(\beta x)+i\sin(\beta x).
-                </me>
+                </md>
                 Consequently, sinusoidal forcing can be
                 understood in terms of complex exponential
                 functions.
@@ -1476,22 +1476,22 @@
                 <statement>
                     <p>
                         Determine the general solution to
-                        <me>
+                        <md>
                             y''+4y=8\cos(2x).
-                        </me>
+                        </md>
                     </p>
                 </statement>
                 <solution>
                     <p>
                         The characteristic equation is
-                        <me>
+                        <md>
                             r^2+4=0,
-                        </me>
+                        </md>
                         so the characteristic roots are
                         <m>r=\pm 2i</m>. Hence,
-                        <me>
+                        <md>
                             y_h=c_1\cos(2x)+c_2\sin(2x).
-                        </me>
+                        </md>
                     </p>
                     <p>
                         Both components of the ordinary
@@ -1499,9 +1499,9 @@
                         homogeneous solution family. Since the
                         corresponding characteristic roots each
                         have multiplicity one, suppose
-                        <me>
+                        <md>
                             y_p=x(A\cos(2x)+B\sin(2x)).
-                        </me>
+                        </md>
                     </p>
                     <p>
                         Differentiating gives
@@ -1523,21 +1523,21 @@
                             </mrow>
                         </md>
                         Substituting gives
-                        <me>
+                        <md>
                             -4A\sin(2x)+4B\cos(2x)
                             =8\cos(2x).
-                        </me>
+                        </md>
                         Thus,
-                        <me>
+                        <md>
                             A=0,\qquad B=2.
-                        </me>
+                        </md>
                     </p>
                     <p>
                         The general solution is
-                        <me>
+                        <md>
                             y=c_1\cos(2x)+c_2\sin(2x)
                             +2x\sin(2x).
-                        </me>
+                        </md>
                     </p>
                 </solution>
             </example>
@@ -1563,13 +1563,13 @@
             <p>
                 The preceding examples can be unified by
                 considering forcing terms of the form
-                <me>
+                <md>
                     g(x)=e^{\alpha x}
                     \left(
                         P_n(x)\cos(\beta x)
                         +R_n(x)\sin(\beta x)
                     \right),
-                </me>
+                </md>
                 where the polynomials have degree at most
                 <m>n</m>.
             </p>
@@ -1586,13 +1586,13 @@
                         Consider a linear nonhomogeneous
                         constant-coefficient differential equation
                         whose forcing term is
-                        <me>
+                        <md>
                             g(x)=e^{\alpha x}
                             \left(
                                 P_n(x)\cos(\beta x)
                                 +R_n(x)\sin(\beta x)
                             \right),
-                        </me>
+                        </md>
                         where <m>\beta\neq 0</m>.
                     </p>
                     <p>
@@ -1604,13 +1604,13 @@
                     <p>
                         A suitable particular-solution candidate
                         is
-                        <me>
+                        <md>
                             y_p=x^me^{\alpha x}
                             \left(
                                 Q_n(x)\cos(\beta x)
                                 +S_n(x)\sin(\beta x)
                             \right),
-                        </me>
+                        </md>
                         where <m>Q_n</m> and <m>S_n</m> are general
                         polynomials of degree at most <m>n</m>.
                     </p>
@@ -1618,9 +1618,9 @@
                         For a forcing term of the form
                         <m>P_n(x)e^{\alpha x}</m>, the corresponding
                         candidate is
-                        <me>
+                        <md>
                             y_p=x^me^{\alpha x}Q_n(x),
-                        </me>
+                        </md>
                         where <m>m</m> is the multiplicity of
                         the real characteristic root <m>\alpha</m>,
                         or zero when it is not a root.
@@ -1697,9 +1697,9 @@
                                     corresponds to the simple root
                                     <m>1</m>, so a suitable candidate
                                     is
-                                    <me>
+                                    <md>
                                         y_p=x(Ax+B)e^x.
-                                    </me>
+                                    </md>
                                 </p>
                             </li>
                             <li>
@@ -1708,12 +1708,12 @@
                                     <m>\pm3i</m>. Since these roots
                                     are simple, a suitable candidate
                                     is
-                                    <me>
+                                    <md>
                                         y_p=x\left(
                                         (Ax+B)\cos(3x)
                                         +(Cx+D)\sin(3x)
                                         \right).
-                                    </me>
+                                    </md>
                                 </p>
                             </li>
                             <li>
@@ -1725,9 +1725,9 @@
                                     roots <m>1\pm i</m>, neither
                                     of which is a characteristic
                                     root. Thus,
-                                    <me>
+                                    <md>
                                         y_p=e^x(A\cos x+B\sin x).
-                                    </me>
+                                    </md>
                                 </p>
                             </li>
                             <li>
@@ -1735,9 +1735,9 @@
                                     The characteristic polynomial
                                     is <m>r^2(r-2)</m>. Zero is a
                                     root of multiplicity two, so
-                                    <me>
+                                    <md>
                                         y_p=x^2(Ax^2+Bx+C).
-                                    </me>
+                                    </md>
                                 </p>
                             </li>
                         </ol>
@@ -1765,9 +1765,9 @@
             Linearity provides another useful way of simplifying
             nonhomogeneous differential equations. Suppose the
             forcing term consists of a sum of functions:
-            <me>
+            <md>
                 L[y]=g_1(x)+g_2(x).
-            </me>
+            </md>
             Rather than determining a particular solution to the
             entire equation at once, we can consider the two
             forcing terms separately.
@@ -1784,13 +1784,13 @@
                         <mrow>L[y_{p,2}]\amp=g_2(x).</mrow>
                     </md>
                     Then
-                    <me>
+                    <md>
                         y_p=c_1y_{p,1}+c_2y_{p,2}
-                    </me>
+                    </md>
                     is a particular solution to
-                    <me>
+                    <md>
                         L[y]=c_1g_1(x)+c_2g_2(x)
-                    </me>
+                    </md>
                     for constants <m>c_1</m> and <m>c_2</m>.
                 </p>
             </statement>
@@ -1821,89 +1821,89 @@
             <statement>
                 <p>
                     Determine the general solution to
-                    <me>
+                    <md>
                         y''-y=2x+4e^x+5\cos x.
-                    </me>
+                    </md>
                 </p>
             </statement>
             <solution>
                 <p>
                     The associated characteristic equation is
-                    <me>
+                    <md>
                         r^2-1=0,
-                    </me>
+                    </md>
                     so
-                    <me>
+                    <md>
                         y_h=c_1e^x+c_2e^{-x}.
-                    </me>
+                    </md>
                 </p>
 
                 <p>
                     First, consider
-                    <me>
+                    <md>
                         y''-y=2x.
-                    </me>
+                    </md>
                     Suppose <m>y_{p,1}=Ax+B</m>. Substitution
                     gives
-                    <me>
+                    <md>
                         -Ax-B=2x,
-                    </me>
+                    </md>
                     so
-                    <me>
+                    <md>
                         y_{p,1}=-2x.
-                    </me>
+                    </md>
                 </p>
 
                 <p>
                     Next, consider
-                    <me>
+                    <md>
                         y''-y=4e^x.
-                    </me>
+                    </md>
                     Since <m>1</m> is a simple characteristic
                     root, suppose
-                    <me>
+                    <md>
                         y_{p,2}=Axe^x.
-                    </me>
+                    </md>
                     Substitution gives
-                    <me>
+                    <md>
                         2Ae^x=4e^x,
-                    </me>
+                    </md>
                     so
-                    <me>
+                    <md>
                         y_{p,2}=2xe^x.
-                    </me>
+                    </md>
                 </p>
 
                 <p>
                     Finally, consider
-                    <me>
+                    <md>
                         y''-y=5\cos x.
-                    </me>
+                    </md>
                     Suppose
-                    <me>
+                    <md>
                         y_{p,3}=A\cos x+B\sin x.
-                    </me>
+                    </md>
                     Substitution gives
-                    <me>
+                    <md>
                         -2A\cos x-2B\sin x=5\cos x.
-                    </me>
+                    </md>
                     Hence,
-                    <me>
+                    <md>
                         y_{p,3}=-\frac52\cos x.
-                    </me>
+                    </md>
                 </p>
 
                 <p>
                     By superposition, a particular solution to
                     the original differential equation is
-                    <me>
+                    <md>
                         y_p=-2x+2xe^x-\frac52\cos x.
-                    </me>
+                    </md>
                     Therefore, the general solution is
-                    <me>
+                    <md>
                         y=c_1e^x+c_2e^{-x}
                         -2x+2xe^x-\frac52\cos x.
-                    </me>
+                    </md>
                 </p>
             </solution>
         </example>
@@ -1938,9 +1938,9 @@
             Initial conditions determine the values of these
             constants. However, the initial conditions must be
             imposed on the complete solution
-            <me>
+            <md>
                 y=y_h+y_p,
-            </me>
+            </md>
             rather than on the homogeneous solution alone.
         </p>
 
@@ -1948,22 +1948,22 @@
             <statement>
                 <p>
                     Solve the initial value problem
-                    <me>
+                    <md>
                         y''+3y'+2y=6,
                         \qquad y(0)=0,\qquad y'(0)=0.
-                    </me>
+                    </md>
                 </p>
             </statement>
             <solution>
                 <p>
                     From our earlier work, the general solution is
-                    <me>
+                    <md>
                         y=3+c_1e^{-x}+c_2e^{-2x}.
-                    </me>
+                    </md>
                     Differentiating gives
-                    <me>
+                    <md>
                         y'=-c_1e^{-x}-2c_2e^{-2x}.
-                    </me>
+                    </md>
                 </p>
                 <p>
                     Applying the initial conditions gives
@@ -1972,37 +1972,37 @@
                         <mrow>-c_1-2c_2\amp=0.</mrow>
                     </md>
                     Solving this system yields
-                    <me>
+                    <md>
                         c_1=-6,\qquad c_2=3.
-                    </me>
+                    </md>
                     Consequently,
-                    <me>
+                    <md>
                         y=3-6e^{-x}+3e^{-2x}.
-                    </me>
+                    </md>
                 </p>
                 <p>
                     This solution can also be written as
-                    <me>
+                    <md>
                         y=3(1-e^{-x})^2.
-                    </me>
+                    </md>
                 </p>
                 <p>
                     Although the initial value and initial rate
                     of change are both zero, the solution does
                     not remain zero. Indeed, the differential
                     equation implies
-                    <me>
+                    <md>
                         y''(0)=6.
-                    </me>
+                    </md>
                     The forcing term causes the solution to
                     depart from its initial state.
                 </p>
                 <p>
                     As <m>x\to\infty</m>, the exponential terms
                     approach zero, so
-                    <me>
+                    <md>
                         \lim_{x\to\infty}y(x)=3.
-                    </me>
+                    </md>
                 </p>
             </solution>
         </example>
@@ -2019,9 +2019,9 @@
             <statement>
                 <p>
                     Consider a linear initial value problem
-                    <me>
+                    <md>
                         L[y]=g(x)
-                    </me>
+                    </md>
                     with specified initial conditions.
                 </p>
                 <p>
@@ -2047,32 +2047,32 @@
             <statement>
                 <p>
                     Decompose the solution to
-                    <me>
+                    <md>
                         y''+3y'+2y=6,
                         \qquad y(0)=1,\qquad y'(0)=0
-                    </me>
+                    </md>
                     into its zero-input and zero-state responses.
                 </p>
             </statement>
             <solution>
                 <p>
                     The zero-input response satisfies
-                    <me>
+                    <md>
                         y''+3y'+2y=0,
                         \qquad y(0)=1,\qquad y'(0)=0.
-                    </me>
+                    </md>
                     Applying these initial conditions to
                     <m>c_1e^{-x}+c_2e^{-2x}</m> gives
-                    <me>
+                    <md>
                         y_{\mathrm{zi}}=2e^{-x}-e^{-2x}.
-                    </me>
+                    </md>
                 </p>
                 <p>
                     From the previous example, the zero-state
                     response is
-                    <me>
+                    <md>
                         y_{\mathrm{zs}}=3-6e^{-x}+3e^{-2x}.
-                    </me>
+                    </md>
                 </p>
                 <p>
                     Adding these responses gives
@@ -2116,18 +2116,18 @@
         <p>
             To investigate this phenomenon further, consider
             the family of initial value problems
-            <me>
+            <md>
                 y''+4y=F\cos(\omega x),
                 \qquad y(0)=0,\qquad y'(0)=0,
-            </me>
+            </md>
             where <m>F\gt0</m> and <m>\omega\gt0</m>.
         </p>
 
         <p>
             The associated homogeneous solution is
-            <me>
+            <md>
                 y_h=c_1\cos(2x)+c_2\sin(2x).
-            </me>
+            </md>
             Thus, the unforced system oscillates with angular
             frequency <m>2</m>.
         </p>
@@ -2144,33 +2144,33 @@
             <p>
                 Suppose <m>\omega\neq2</m>. A suitable
                 particular-solution candidate is
-                <me>
+                <md>
                     y_p=A\cos(\omega x)+B\sin(\omega x).
-                </me>
+                </md>
                 Substitution gives
-                <me>
+                <md>
                     (4-\omega^2)
                     (A\cos(\omega x)+B\sin(\omega x))
                     =F\cos(\omega x).
-                </me>
+                </md>
                 Consequently,
-                <me>
+                <md>
                     A=\frac{F}{4-\omega^2},
                     \qquad B=0.
-                </me>
+                </md>
             </p>
 
             <p>
                 The general solution is
-                <me>
+                <md>
                     y=c_1\cos(2x)+c_2\sin(2x)
                     +\frac{F}{4-\omega^2}\cos(\omega x).
-                </me>
+                </md>
                 Applying the zero initial conditions yields
-                <me>
+                <md>
                     y=\frac{F}{4-\omega^2}
                     \left(\cos(\omega x)-\cos(2x)\right).
-                </me>
+                </md>
             </p>
 
             <p>
@@ -2187,47 +2187,47 @@
             <p>
                 Now suppose <m>\omega=2</m>. The differential
                 equation becomes
-                <me>
+                <md>
                     y''+4y=F\cos(2x).
-                </me>
+                </md>
                 The forcing function overlaps with the
                 homogeneous solution family, so the candidate
                 must be modified to
-                <me>
+                <md>
                     y_p=x(A\cos(2x)+B\sin(2x)).
-                </me>
+                </md>
             </p>
 
             <p>
                 Substitution gives
-                <me>
+                <md>
                     -4A\sin(2x)+4B\cos(2x)=F\cos(2x).
-                </me>
+                </md>
                 Hence,
-                <me>
+                <md>
                     A=0,\qquad B=\frac F4.
-                </me>
+                </md>
                 The general solution is
-                <me>
+                <md>
                     y=c_1\cos(2x)+c_2\sin(2x)
                     +\frac F4x\sin(2x).
-                </me>
+                </md>
             </p>
 
             <p>
                 Applying the zero initial conditions gives
-                <me>
+                <md>
                     y=\frac F4x\sin(2x).
-                </me>
+                </md>
             </p>
 
             <p>
                 Unlike the preceding nonresonant solutions,
                 this solution is unbounded. Its oscillations
                 occur within the envelopes
-                <me>
+                <md>
                     y=\pm\frac F4x.
-                </me>
+                </md>
             </p>
 
             <definition xml:id="def-so2-resonance">
@@ -2299,23 +2299,23 @@
         <p>
             For an <m>n</m>th-order linear constant-coefficient
             differential equation
-            <me>
+            <md>
                 a_ny^{(n)}+a_{n-1}y^{(n-1)}
                 +\cdots+a_1y'+a_0y=g(x),
-            </me>
+            </md>
             we still have
-            <me>
+            <md>
                 y=y_h+y_p.
-            </me>
+            </md>
         </p>
 
         <p>
             The associated homogeneous solution is determined
             by the roots of the characteristic polynomial
-            <me>
+            <md>
                 P(r)=a_nr^n+a_{n-1}r^{n-1}
                 +\cdots+a_1r+a_0.
-            </me>
+            </md>
             The particular solution can be determined using
             the same candidate-selection and modification
             principles developed for second-order equations.
@@ -2325,31 +2325,31 @@
             <statement>
                 <p>
                     Determine the general solution to
-                    <me>
+                    <md>
                         y'''-y'=6e^x+2.
-                    </me>
+                    </md>
                 </p>
             </statement>
             <solution>
                 <p>
                     The associated characteristic equation is
-                    <me>
+                    <md>
                         r^3-r=r(r-1)(r+1)=0.
-                    </me>
+                    </md>
                     Its roots are <m>0</m>, <m>1</m>, and
                     <m>-1</m>. Consequently,
-                    <me>
+                    <md>
                         y_h=c_1+c_2e^x+c_3e^{-x}.
-                    </me>
+                    </md>
                 </p>
 
                 <p>
                     Consider the exponential forcing term
                     <m>6e^x</m>. Since <m>1</m> is a simple
                     characteristic root, suppose
-                    <me>
+                    <md>
                         y_{p,1}=Axe^x.
-                    </me>
+                    </md>
                     Differentiating gives
                     <md>
                         <mrow>y_{p,1}'\amp=A(x+1)e^x</mrow>
@@ -2357,9 +2357,9 @@
                         <mrow>y_{p,1}'''\amp=A(x+3)e^x.</mrow>
                     </md>
                     Thus,
-                    <me>
+                    <md>
                         y_{p,1}'''-y_{p,1}'=2Ae^x.
-                    </me>
+                    </md>
                     Equating this expression with <m>6e^x</m>
                     gives <m>A=3</m>.
                 </p>
@@ -2368,26 +2368,26 @@
                     Now consider the constant forcing term
                     <m>2</m>. Since zero is a simple
                     characteristic root, suppose
-                    <me>
+                    <md>
                         y_{p,2}=Bx.
-                    </me>
+                    </md>
                     Substitution gives
-                    <me>
+                    <md>
                         -B=2,
-                    </me>
+                    </md>
                     so <m>B=-2</m>.
                 </p>
 
                 <p>
                     Combining the particular solutions gives
-                    <me>
+                    <md>
                         y_p=3xe^x-2x.
-                    </me>
+                    </md>
                     Therefore, the general solution is
-                    <me>
+                    <md>
                         y=c_1+c_2e^x+c_3e^{-x}
                         +3xe^x-2x.
-                    </me>
+                    </md>
                 </p>
             </solution>
         </example>
@@ -2470,9 +2470,9 @@
                     <p>
                         Combine the homogeneous and particular
                         solutions to obtain
-                        <me>
+                        <md>
                             y=y_h+y_p.
-                        </me>
+                        </md>
                     </p>
                 </li>
                 <li>

@@ -1,124 +1,5133 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<section xml:id="so5" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="so5"
+         xmlns:xi="http://www.w3.org/2001/XInclude">
+
     <title>SO5: The Laplace Transform (Convolutions)</title>
+
     <objectives>
         <ul>
             <li>
                 <p>
-                    I can use the Laplace transform to compute the convolution of two functions.
+                    I can use the Laplace transform to compute
+                    the convolution of two functions.
                 </p>
             </li>
         </ul>
     </objectives>
-   
-    <subsection xml:id="sec-convolution">
-        <title>Convolutions</title>
-        <definition xml:id="def-convolution">
-            <title>Convolution</title>
-            <idx><h>convolution</h></idx>
+
+    <introduction>
+
+        <p>
+            Throughout our investigation of linear differential
+            equations, we have developed several ways of
+            understanding how external influences affect
+            the behavior of a system.
+        </p>
+
+        <p>
+            In SO2, we established that the solution to a
+            linear nonhomogeneous differential equation
+            consists of a homogeneous contribution and
+            a particular contribution.
+            In SO3, we used the Laplace transform to
+            represent the influences of initial conditions
+            and external forcing algebraically.
+            In SO4, we investigated how systems respond
+            to influences that begin abruptly or act
+            instantaneously.
+        </p>
+
+        <p>
+            In particular, we observed that the response
+            to a collection of impulses can be constructed
+            by adding together appropriately scaled and
+            delayed copies of a single response function.
+        </p>
+
+        <p>
+            We now extend this idea to influences that
+            act continuously throughout time.
+            Our guiding question is:
+            <em>
+                How can we determine the accumulated effect
+                of an external influence on a system?
+            </em>
+        </p>
+
+        <p>
+            Answering this question leads us to a new
+            operation on functions called convolution.
+        </p>
+
+    </introduction>
+
+
+    <!-- ================================================== -->
+    <!-- FROM DISCRETE TO CONTINUOUS INFLUENCES              -->
+    <!-- ================================================== -->
+
+    <subsection xml:id="sec-so5-accumulated-influences">
+
+        <title>From Discrete to Continuous Influences</title>
+
+        <p>
+            Consider the differential equation
+            <md>
+                y''+4y=g(t),
+            </md>
+            with initial conditions
+            <m>y(0)=0</m> and <m>y'(0)=0</m>.
+            The function <m>g</m> describes the external
+            influence acting on the system.
+        </p>
+
+        <p>
+            Recall from SO4 that if the system experiences
+            an impulse of magnitude <m>J</m> at time
+            <m>a\gt 0</m>, then the corresponding initial
+            value problem is
+            <md>
+                <mrow>
+                    y''+4y\amp=J\delta(t-a),
+                </mrow>
+                <mrow>
+                    y(0)\amp=0,
+                </mrow>
+                <mrow>
+                    y'(0)\amp=0.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            Applying the Laplace transform gives
+            <md>
+                <mrow>
+                    (s^2+4)Y(s)\amp=Je^{-as},
+                </mrow>
+                <mrow>
+                    Y(s)\amp=Je^{-as}\frac{1}{s^2+4}.
+                </mrow>
+            </md>
+            Consequently,
+            <md>
+                y(t)=\frac{J}{2}u(t-a)\sin(2(t-a)).
+            </md>
+        </p>
+
+        <p>
+            Define the function
+            <md>
+                h(t)=\frac{1}{2}\sin(2t),
+                \qquad t\geq 0.
+            </md>
+            We can then express the solution more
+            compactly as
+            <md>
+                y(t)=Ju(t-a)h(t-a).
+            </md>
+        </p>
+
+        <p>
+            The function <m>h</m> describes how the system
+            responds to a unit impulse, measured in terms
+            of the time that has elapsed since the impulse
+            was applied.
+        </p>
+
+        <definition xml:id="def-so5-impulse-response">
+
+            <title>Impulse Response</title>
+
+            <idx><h>impulse response</h></idx>
+
             <statement>
+
                 <p>
-                    Given two functions <m>f(t)</m> and <m>g(t)</m>, we define the <term>convolution</term> of <m>f(t)</m> and <m>g(t)</m> to be the integral
-                    <md>
-                        (f*g)(t) = \int_0^t f(t-\tau)g(\tau)\, d\tau
-                    </md>
-                    for <m>t \gt 0</m>
+                    The <term>impulse response</term> of a
+                    linear time-invariant system is the
+                    zero-state response of the system to
+                    a unit impulse applied at the initial
+                    time.
                 </p>
+
+                <p>
+                    We will generally denote the impulse
+                    response by <m>h(t)</m>, where
+                    <m>t\geq 0</m> represents the elapsed
+                    time since the application of the
+                    impulse.
+                </p>
+
             </statement>
+
         </definition>
+
         <remark>
+
             <p>
-                A few words about the convolution:
+                When an impulse is applied at the initial
+                time, the zero initial conditions are
+                understood to describe the state immediately
+                before the impulse acts.
+            </p>
+
+            <p>
+                For example, the impulse response
+                <m>h(t)=\frac{1}{2}\sin(2t)</m> satisfies
+                <m>h(0^+)=0</m> and <m>h'(0^+)=1</m>.
+                The impulse has produced an instantaneous
+                change in the velocity of the system.
+            </p>
+
+        </remark>
+
+        <p>
+            Suppose instead that the system experiences
+            several impulses.
+            If the impulses have magnitudes
+            <m>J_1,J_2,\ldots,J_n</m> and occur at times
+            <m>a_1,a_2,\ldots,a_n</m>, respectively,
+            then the external forcing is
+            <md>
+                g(t)=\sum_{i=1}^n J_i\delta(t-a_i).
+            </md>
+        </p>
+
+        <p>
+            By linearity, the corresponding response is
+            the sum of the individual responses:
+            <md>
+                y(t)=\sum_{i=1}^n
+                J_i u(t-a_i)h(t-a_i).
+            </md>
+        </p>
+
+        <figure xml:id="fig-so5-discrete-influences">
+
+            <caption>
+                The response to several impulses is the
+                sum of appropriately scaled and delayed
+                copies of the impulse response.
+            </caption>
+
+            <image width="95%">
+                <xi:include href="img/so5-discrete-influences.xml"/>
+            </image>
+
+        </figure>
+
+        <p>
+            Notice that each contribution depends on
+            two quantities:
+            <ul>
+                <li>
+                    <p>
+                        The magnitude <m>J_i</m> of the
+                        influence when it acts.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        The elapsed time <m>t-a_i</m>
+                        between the application of the
+                        influence and the observation
+                        of the system.
+                    </p>
+                </li>
+            </ul>
+        </p>
+
+        <p>
+            Moreover, only impulses that have already
+            occurred contribute to the current state
+            of the system.
+            We can therefore express the response at
+            time <m>t</m> as
+            <md>
+                y(t)=\sum_{a_i\leq t}J_i h(t-a_i).
+            </md>
+        </p>
+
+        <p>
+            What happens if the external influence does
+            not consist of a finite collection of impulses,
+            but instead acts continuously?
+        </p>
+
+
+        <!-- ============================================== -->
+        <!-- RIEMANN SUM MOTIVATION                         -->
+        <!-- ============================================== -->
+
+        <subsubsection xml:id="sec-so5-riemann-sum">
+
+            <title>Accumulating Continuously Distributed Influences</title>
+
+            <p>
+                Suppose a continuous forcing function
+                <m>g</m> acts on the system throughout
+                the time interval <m>[0,t]</m>.
+            </p>
+
+            <p>
+                Partition this interval into <m>n</m>
+                subintervals of equal length
+                <md>
+                    \Delta\tau=\frac{t}{n}.
+                </md>
+                Choose a representative time
+                <m>\tau_i</m> in each subinterval.
+            </p>
+
+            <p>
+                Over a sufficiently short subinterval,
+                we can approximate the accumulated
+                external influence by
+                <md>
+                    g(\tau_i)\Delta\tau.
+                </md>
+            </p>
+
+            <p>
+                We can think of this quantity as the
+                magnitude of an impulse that approximates
+                the influence of the forcing function
+                over that subinterval.
+            </p>
+
+            <p>
+                The contribution of this approximate
+                impulse to the state of the system at
+                time <m>t</m> is
+                <md>
+                    g(\tau_i)\Delta\tau\,h(t-\tau_i).
+                </md>
+            </p>
+
+            <p>
+                Adding together the contributions from
+                all subintervals gives the approximation
+                <md>
+                    y(t)\approx
+                    \sum_{i=1}^n
+                    g(\tau_i)h(t-\tau_i)\Delta\tau.
+                </md>
+            </p>
+
+            <figure xml:id="fig-so5-continuous-influence">
+
+                <caption>
+                    A continuously acting forcing function
+                    can be approximated by a collection
+                    of increasingly small impulses.
+                    Each impulse contributes a scaled
+                    and delayed response.
+                </caption>
+
+                <image width="95%">
+                    <xi:include href="img/so5-continuous-influence.xml"/>
+                </image>
+
+            </figure>
+
+            <p>
+                The expression on the right is a
+                Riemann sum.
+                As the partition becomes increasingly
+                fine, we obtain
+                <md>
+                    <mrow>
+                        y(t)\amp=
+                        \lim_{n\to\infty}
+                        \sum_{i=1}^n
+                        g(\tau_i)h(t-\tau_i)\Delta\tau
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        \int_0^t g(\tau)h(t-\tau)\,d\tau.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                This integral accounts for the influence
+                of the forcing function at every earlier
+                time, weighted according to how the system
+                responds to an influence after a given
+                amount of elapsed time.
+            </p>
+
+            <assemblage>
+
+                <title>Accumulating Influences</title>
+
+                <p>
+                    A finite collection of impulses
+                    produces a response of the form
+                    <md>
+                        y(t)=
+                        \sum_{a_i\leq t}
+                        J_i h(t-a_i).
+                    </md>
+                </p>
+
+                <p>
+                    A continuously distributed external
+                    influence produces a response of
+                    the form
+                    <md>
+                        y(t)=
+                        \int_0^t g(\tau)h(t-\tau)\,d\tau.
+                    </md>
+                </p>
+
+                <p>
+                    Both expressions describe the
+                    accumulation of earlier influences.
+                    The distinction is whether those
+                    influences are distributed discretely
+                    or continuously.
+                </p>
+
+            </assemblage>
+
+            <p>
+                The integral appearing in this second
+                expression is an example of a more
+                general mathematical operation called
+                convolution.
+                We now investigate this operation
+                independently of its differential
+                equation interpretation.
+            </p>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ================================================== -->
+    <!-- DEFINITION AND INTERPRETATION                      -->
+    <!-- ================================================== -->
+
+    <subsection xml:id="sec-convolution">
+
+        <title>Convolutions</title>
+
+        <definition xml:id="def-convolution">
+
+            <title>Convolution</title>
+
+            <idx><h>convolution</h></idx>
+
+            <statement>
+
+                <p>
+                    Given two locally piecewise continuous
+                    functions <m>f</m> and <m>g</m> defined
+                    for nonnegative inputs, the
+                    <term>convolution</term> of <m>f</m>
+                    and <m>g</m> is the function defined by
+                    <md>
+                        (f*g)(t)=
+                        \int_0^t f(t-\tau)g(\tau)\,d\tau,
+                    </md>
+                    for <m>t\geq 0</m>.
+                </p>
+
+                <p>
+                    The symbol <m>*</m> denotes the
+                    convolution operation.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <p>
+            Convolution is an operation that combines
+            two functions to produce a new function.
+            However, unlike ordinary multiplication,
+            convolution does not combine the values
+            of the two functions at a single input.
+        </p>
+
+        <p>
+            The product
+            <md>
+                (fg)(t)=f(t)g(t)
+            </md>
+            depends only on the values of <m>f</m>
+            and <m>g</m> at time <m>t</m>.
+        </p>
+
+        <p>
+            In contrast, the convolution
+            <md>
+                (f*g)(t)=
+                \int_0^t f(t-\tau)g(\tau)\,d\tau
+            </md>
+            combines information from the entire
+            interval <m>[0,t]</m>.
+        </p>
+
+        <remark>
+
+            <title>The Roles of the Variables</title>
+
+            <p>
+                The variables <m>t</m> and <m>\tau</m>
+                play different roles in the definition
+                of convolution.
                 <ul>
                     <li>
                         <p>
-                            The convolution of two functions (of <m>t</m>) is again a function of <m>t</m>. 
+                            The variable <m>t</m> is the
+                            input to the resulting
+                            convolution function.
+                            It determines the time at
+                            which we evaluate the
+                            accumulated influence.
                         </p>
                     </li>
                     <li>
                         <p>
-                            The convolution of two functions intuitively tells us how one function <q>changes the shape</q> of another. 
+                            The variable <m>\tau</m> is
+                            the variable of integration.
+                            It represents an earlier time
+                            at which an individual
+                            contribution originates.
                         </p>
                     </li>
                     <li>
                         <p>
-                            The Laplace transform of a convolution is the product of Laplace transforms, which is an unusual (but helpful!) property to have.
+                            The expression <m>t-\tau</m>
+                            represents the elapsed time
+                            between the earlier influence
+                            and the current observation.
                         </p>
                     </li>
-                </ul> 
+                </ul>
             </p>
+
+            <p>
+                When computing the integral, we treat
+                <m>t</m> as a constant with respect
+                to <m>\tau</m>.
+                After integration, the result is a
+                function of <m>t</m>.
+            </p>
+
         </remark>
 
-        <example>
-            <statement>
+        <p>
+            This distinction is important because the
+            convolution integral is not simply an
+            integral of the product <m>f(\tau)g(\tau)</m>.
+            One of the functions is evaluated at
+            <m>t-\tau</m>, rather than at <m>\tau</m>.
+        </p>
+
+
+        <!-- ============================================== -->
+        <!-- GEOMETRIC INTERPRETATION                       -->
+        <!-- ============================================== -->
+
+        <subsubsection xml:id="sec-so5-geometric-interpretation">
+
+            <title>A Geometric Interpretation of Convolution</title>
+
+            <p>
+                We can understand convolution geometrically
+                by examining how the integrand
+                <md>
+                    f(t-\tau)g(\tau)
+                </md>
+                is constructed.
+            </p>
+
+            <p>
+                For this discussion, extend both functions
+                to negative inputs by defining their
+                values to be zero whenever the input
+                is negative.
+            </p>
+
+            <p>
+                Fix a value of <m>t</m>.
+                Beginning with the graphs of
+                <m>f(\tau)</m> and <m>g(\tau)</m>,
+                we construct the convolution integrand
+                through the following operations.
+            </p>
+
+            <p>
+                <ol>
+                    <li>
+                        <p>
+                            Reflect the graph of
+                            <m>f(\tau)</m> horizontally
+                            to obtain <m>f(-\tau)</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Translate the reflected
+                            graph horizontally by
+                            <m>t</m> units to obtain
+                            <md>
+                                f(-(\tau-t))=f(t-\tau).
+                            </md>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Multiply the translated
+                            function by <m>g(\tau)</m>
+                            to obtain
+                            <md>
+                                f(t-\tau)g(\tau).
+                            </md>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Integrate the product with
+                            respect to <m>\tau</m>
+                            to determine the value
+                            of the convolution at
+                            the selected input <m>t</m>.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+
+            <figure xml:id="fig-so5-convolution-process">
+
+                <caption>
+                    Convolution can be constructed
+                    geometrically by reflecting one
+                    function, translating it, multiplying
+                    it by the other function, and
+                    integrating the resulting product.
+                </caption>
+
+                <image width="95%">
+                    <xi:include href="img/so5-convolution-process.xml"/>
+                </image>
+
+            </figure>
+
+            <p>
+                Because both functions have been
+                extended to be zero for negative
+                inputs, the product can only be
+                nonzero when
+                <md>
+                    <mrow>
+                        \tau\amp\geq 0,
+                    </mrow>
+                    <mrow>
+                        t-\tau\amp\geq 0.
+                    </mrow>
+                </md>
+                These inequalities are equivalent to
+                <md>
+                    0\leq\tau\leq t.
+                </md>
+            </p>
+
+            <p>
+                This explains why the convolution
+                integral has lower bound zero and
+                upper bound <m>t</m>.
+            </p>
+
+            <p>
+                If we change the value of <m>t</m>,
+                then we change the horizontal position
+                of the reflected function.
+                Consequently, the product of the two
+                functions changes, as does the value
+                of its integral.
+            </p>
+
+            <p>
+                The convolution function records
+                how this integral changes as the
+                relative positions of the two functions
+                change.
+            </p>
+
+            <remark>
+
                 <p>
-                    The convolution of the functions <m>f(t) = t</m> and <m>g(t) = k</m> (for constant <m>k</m>) is given by 
+                    Convolution is sometimes described
+                    informally as measuring the overlap
+                    between two functions.
+                </p>
+
+                <p>
+                    More precisely, convolution measures
+                    the integral of the product of one
+                    function with a reflected and
+                    translated copy of the other.
+                </p>
+
+                <p>
+                    For nonnegative functions, this
+                    integral can be interpreted as an
+                    area.
+                    When the functions take negative
+                    values, however, positive and negative
+                    contributions can cancel.
+                    Thus, convolution measures a
+                    weighted, signed overlap rather
+                    than simply the length of an
+                    overlapping interval.
+                </p>
+
+            </remark>
+
+        </subsubsection>
+
+
+        <!-- ============================================== -->
+        <!-- RECTANGULAR PULSES                             -->
+        <!-- ============================================== -->
+
+        <subsubsection xml:id="sec-so5-rectangular-pulses">
+
+            <title>Convolution of Rectangular Pulses</title>
+
+            <p>
+                Rectangular pulses provide a particularly
+                useful setting in which to investigate
+                the geometric interpretation of
+                convolution.
+            </p>
+
+            <example xml:id="ex-so5-rectangular-pulses">
+
+                <title>Two Rectangular Pulses</title>
+
+                <statement>
+
+                    <p>
+                        Consider the functions
+                        <md>
+                            <mrow>
+                                f(t)\amp=u(t)-u(t-2),
+                            </mrow>
+                            <mrow>
+                                g(t)\amp=u(t)-u(t-3).
+                            </mrow>
+                        </md>
+                        Determine the convolution
+                        <m>(f*g)(t)</m>.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The function <m>f</m> is a
+                        rectangular pulse of height one
+                        and duration two.
+                        The function <m>g</m> is a
+                        rectangular pulse of height one
+                        and duration three.
+                    </p>
+
+                    <p>
+                        By definition,
+                        <md>
+                            (f*g)(t)=
+                            \int_0^t f(t-\tau)g(\tau)\,d\tau.
+                        </md>
+                    </p>
+
+                    <p>
+                        The function <m>g(\tau)</m> is
+                        equal to one whenever
+                        <md>
+                            0\leq\tau\lt 3.
+                        </md>
+                    </p>
+
+                    <p>
+                        Similarly, the function
+                        <m>f(t-\tau)</m> is equal to
+                        one whenever
+                        <md>
+                            0\leq t-\tau\lt 2.
+                        </md>
+                        Rearranging this inequality
+                        gives
+                        <md>
+                            t-2\lt\tau\leq t.
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore, the product
+                        <m>f(t-\tau)g(\tau)</m>
+                        is equal to one wherever the
+                        intervals
+                        <md>
+                            (t-2,t]
+                            \qquad\text{and}\qquad
+                            [0,3)
+                        </md>
+                        overlap, and zero elsewhere.
+                    </p>
+
+                    <p>
+                        Because the height of the
+                        product is one, its integral
+                        is simply the length of the
+                        overlapping interval.
+                    </p>
+
+                    <figure xml:id="fig-so5-pulse-overlap">
+
+                        <caption>
+                            Adjust the value of
+                            <m>t</m> to investigate
+                            how the overlap between
+                            the two pulses changes.
+                        </caption>
+
+                        <interactive
+                            label="so5-pulse-overlap"
+                            platform="doenetml"
+                            width="95%"
+                            aspect="3:2">
+
+                            <slate surface="doenetml">
+                                <xi:include
+                                    href="img/so5-pulse-overlap.doenetml"
+                                    parse="text"/>
+                            </slate>
+
+                        </interactive>
+
+                    </figure>
+
+                    <p>
+                        We can distinguish four
+                        different behaviors.
+                    </p>
+
+                    <p>
+                        <ol>
+                            <li>
+                                <p>
+                                    When
+                                    <m>0\leq t\leq 2</m>,
+                                    the overlapping
+                                    interval grows from
+                                    length zero to
+                                    length two.
+                                    Its length is
+                                    <m>t</m>.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    When
+                                    <m>2\leq t\leq 3</m>,
+                                    the shorter pulse
+                                    lies entirely within
+                                    the longer pulse.
+                                    The overlap has
+                                    constant length two.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    When
+                                    <m>3\leq t\leq 5</m>,
+                                    the overlap decreases
+                                    from length two to
+                                    length zero.
+                                    Its length is
+                                    <m>5-t</m>.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    When <m>t\geq 5</m>,
+                                    the pulses have no
+                                    overlap of positive
+                                    length.
+                                    The integral is zero.
+                                </p>
+                            </li>
+                        </ol>
+                    </p>
+
+                    <p>
+                        Consequently,
+                        <md>
+                            (f*g)(t)=
+                            \begin{cases}
+                                t,
+                                \amp 0\leq t\lt 2,\\
+                                2,
+                                \amp 2\leq t\lt 3,\\
+                                5-t,
+                                \amp 3\leq t\lt 5,\\
+                                0,
+                                \amp t\geq 5.
+                            \end{cases}
+                        </md>
+                    </p>
+
+                    <p>
+                        Although the original functions
+                        are discontinuous, their
+                        convolution is a continuous
+                        piecewise linear function.
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                This example illustrates how convolution
+                can produce a function with a substantially
+                different shape from either of its
+                constituent functions.
+            </p>
+
+            <p>
+                Neither of the original pulses has a
+                gradually increasing or decreasing
+                portion.
+                Those features arise from the changing
+                relationship between the two pulses
+                as one moves relative to the other.
+            </p>
+
+            <exercise xml:id="exer-so5-pulse-prediction">
+
+                <statement>
+
+                    <p>
+                        Suppose
+                        <md>
+                            <mrow>
+                                f(t)\amp=u(t)-u(t-2),
+                            </mrow>
+                            <mrow>
+                                g(t)\amp=u(t)-u(t-2).
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Without computing a Laplace
+                        transform, predict the shape
+                        of <m>(f*g)(t)</m>.
+                    </p>
+
+                    <p>
+                        Determine when the convolution
+                        attains its maximum value and
+                        when it becomes zero again.
+                    </p>
+
+                </statement>
+
+                <answer>
+
+                    <p>
+                        The convolution is
+                        <md>
+                            (f*g)(t)=
+                            \begin{cases}
+                                t,
+                                \amp 0\leq t\lt 2,\\
+                                4-t,
+                                \amp 2\leq t\lt 4,\\
+                                0,
+                                \amp t\geq 4.
+                            \end{cases}
+                        </md>
+                    </p>
+
+                    <p>
+                        Its graph is triangular.
+                        It attains its maximum value
+                        of two at <m>t=2</m> and is
+                        zero for <m>t\geq 4</m>.
+                    </p>
+
+                </answer>
+
+            </exercise>
+
+            <remark>
+
+                <title>Duration of a Convolution</title>
+
+                <p>
+                    Suppose <m>f(t)=0</m> for
+                    <m>t\gt a</m> and <m>g(t)=0</m>
+                    for <m>t\gt b</m>.
+                    Then
                     <md>
-                        <mrow>(t*k)(t) \amp = \int_0^t k(t-\tau)\, d\tau</mrow>
-                        <mrow> \amp = k\int_0^t t-\tau \, d\tau </mrow>
-                        <mrow> \amp = k \left[t\tau - \dfrac{1}{2}\tau^2\right]_0^t </mrow>
-                        <mrow> \amp = k \left[(t^2 - \dfrac{1}{2}t^2) - 0\right] </mrow>
-                        <mrow> \amp = \dfrac{k}{2}t^2 </mrow>
+                        (f*g)(t)=0
+                        \qquad\text{for }t\gt a+b.
                     </md>
                 </p>
+
+                <p>
+                    Indeed, for the integrand
+                    <m>f(t-\tau)g(\tau)</m> to be
+                    nonzero, both
+                    <md>
+                        t-\tau\leq a
+                        \qquad\text{and}\qquad
+                        \tau\leq b
+                    </md>
+                    must hold.
+                    Adding these inequalities gives
+                    <md>
+                        t\leq a+b.
+                    </md>
+                </p>
+
+                <p>
+                    Thus, the convolution of two
+                    finite-duration functions cannot
+                    persist beyond the sum of their
+                    durations.
+                </p>
+
+            </remark>
+
+        </subsubsection>
+
+
+        <!-- ============================================== -->
+        <!-- NONCONSTANT FUNCTIONS                          -->
+        <!-- ============================================== -->
+
+        <subsubsection xml:id="sec-so5-weighted-overlap">
+
+            <title>From Overlap to Weighted Accumulation</title>
+
+            <p>
+                In the preceding examples, the convolution
+                was particularly easy to interpret because
+                the integrand was either zero or one.
+                The value of the integral was therefore
+                the length of an overlapping interval.
+            </p>
+
+            <p>
+                For more general functions, the values
+                of the functions throughout the
+                overlapping interval also matter.
+            </p>
+
+            <p>
+                Consider the functions
+                <md>
+                    f(t)=t
+                    \qquad\text{and}\qquad
+                    g(t)=1,
+                </md>
+                for <m>t\geq 0</m>.
+                Their convolution is
+                <md>
+                    (f*g)(t)=
+                    \int_0^t(t-\tau)\,d\tau.
+                </md>
+            </p>
+
+            <p>
+                For a fixed value of <m>t</m>, the
+                integrand is a decreasing linear
+                function of <m>\tau</m>.
+                Its graph on the interval
+                <m>[0,t]</m> forms a triangle with
+                base <m>t</m> and height <m>t</m>.
+            </p>
+
+            <p>
+                Consequently,
+                <md>
+                    (f*g)(t)=\frac{1}{2}t^2.
+                </md>
+            </p>
+
+            <figure xml:id="fig-so5-convolution-accumulation">
+
+                <caption>
+                    The value of a convolution at a
+                    particular input is the signed
+                    area associated with its integrand.
+                    As the input changes, the integrand
+                    and its accumulated area change.
+                </caption>
+
+                <interactive
+                    label="so5-convolution-accumulation"
+                    platform="doenetml"
+                    width="95%"
+                    aspect="3:2">
+
+                    <slate surface="doenetml">
+                        <xi:include
+                            href="img/so5-convolution-accumulation.doenetml"
+                            parse="text"/>
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+            <p>
+                Notice the distinction between the
+                two graphs in the interactive.
+                One graph represents the integrand
+                as a function of <m>\tau</m> for
+                a fixed value of <m>t</m>.
+                The other represents the accumulated
+                integral as a function of <m>t</m>.
+            </p>
+
+            <p>
+                Although the integrand is linear
+                with respect to <m>\tau</m>, its
+                accumulated area is quadratic with
+                respect to <m>t</m>.
+            </p>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ================================================== -->
+    <!-- DIRECT COMPUTATION                                 -->
+    <!-- ================================================== -->
+
+    <subsection xml:id="sec-so5-computing-convolutions">
+
+        <title>Computing Convolutions Directly</title>
+
+        <p>
+            The geometric interpretation provides a
+            useful way of understanding convolution.
+            However, we can also compute convolutions
+            directly from their defining integral.
+        </p>
+
+        <p>
+            When doing so, we must distinguish the
+            variable of integration from the input
+            to the resulting function.
+        </p>
+
+        <assemblage>
+
+            <title>Computing a Convolution</title>
+
+            <p>
+                To compute <m>(f*g)(t)</m> directly:
+                <ol>
+                    <li>
+                        <p>
+                            Determine the expressions
+                            for <m>f(t-\tau)</m> and
+                            <m>g(\tau)</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Construct the product
+                            <m>f(t-\tau)g(\tau)</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Integrate the product with
+                            respect to <m>\tau</m>,
+                            treating <m>t</m> as a
+                            constant.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Evaluate the integral
+                            between <m>0</m> and
+                            <m>t</m> and simplify
+                            the resulting function.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+
+        </assemblage>
+
+        <example xml:id="ex-so5-linear-constant">
+
+            <title>Convolution with a Constant Function</title>
+
+            <statement>
+
+                <p>
+                    Determine the convolution of
+                    <m>f(t)=t</m> and <m>g(t)=k</m>,
+                    where <m>k</m> is a constant.
+                </p>
+
             </statement>
+
+            <solution>
+
+                <p>
+                    We have
+                    <md>
+                        f(t-\tau)=t-\tau
+                        \qquad\text{and}\qquad
+                        g(\tau)=k.
+                    </md>
+                </p>
+
+                <p>
+                    Therefore,
+                    <md>
+                        <mrow>
+                            (f*g)(t)
+                            \amp=
+                            \int_0^t k(t-\tau)\,d\tau
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            k\int_0^t(t-\tau)\,d\tau
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            k\left[
+                                t\tau-\frac{1}{2}\tau^2
+                            \right]_0^t
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            k\left(t^2-\frac{1}{2}t^2\right)
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{k}{2}t^2.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    When <m>k=1</m>, this agrees with
+                    the geometric computation from
+                    the preceding subsection.
+                </p>
+
+            </solution>
+
         </example>
 
-        <exercise>
+        <example xml:id="ex-so5-polynomial-convolution">
+
+            <title>Convolution of Two Linear Functions</title>
+
             <statement>
+
                 <p>
-                    Find the convolution of <m>f(t) = e^t</m> and <m>g(t) = t</m>. 
+                    Determine the convolution of
+                    <m>f(t)=t</m> and <m>g(t)=t</m>.
                 </p>
+
             </statement>
+
+            <solution>
+
+                <p>
+                    By definition,
+                    <md>
+                        <mrow>
+                            (f*g)(t)
+                            \amp=
+                            \int_0^t(t-\tau)\tau\,d\tau
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \int_0^t(t\tau-\tau^2)\,d\tau
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \left[
+                                \frac{t}{2}\tau^2
+                                -\frac{1}{3}\tau^3
+                            \right]_0^t
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{t^3}{2}-\frac{t^3}{3}
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{t^3}{6}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Notice that the convolution of
+                    two linear functions has produced
+                    a cubic function.
+                    This differs from their ordinary
+                    product, which is quadratic.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <example xml:id="ex-so5-exponential-convolution">
+
+            <title>Convolution of Exponential Functions</title>
+
+            <statement>
+
+                <p>
+                    Let <m>f(t)=e^{at}</m> and
+                    <m>g(t)=e^{bt}</m>.
+                    Determine their convolution.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    Substituting into the definition
+                    gives
+                    <md>
+                        <mrow>
+                            (f*g)(t)
+                            \amp=
+                            \int_0^t
+                            e^{a(t-\tau)}e^{b\tau}\,d\tau
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \int_0^t
+                            e^{at}e^{(b-a)\tau}\,d\tau
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            e^{at}\int_0^t
+                            e^{(b-a)\tau}\,d\tau.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    The evaluation of this integral
+                    depends on whether <m>a</m> and
+                    <m>b</m> are distinct.
+                </p>
+
+                <p>
+                    If <m>a\neq b</m>, then
+                    <md>
+                        <mrow>
+                            (f*g)(t)
+                            \amp=
+                            e^{at}\left[
+                                \frac{e^{(b-a)\tau}}{b-a}
+                            \right]_0^t
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{e^{at}}{b-a}
+                            \left(e^{(b-a)t}-1\right)
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{e^{bt}-e^{at}}{b-a}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    If <m>a=b</m>, then the integrand
+                    simplifies to a constant with
+                    respect to <m>\tau</m>.
+                    Consequently,
+                    <md>
+                        <mrow>
+                            (f*g)(t)
+                            \amp=
+                            e^{at}\int_0^t 1\,d\tau
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            te^{at}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Combining these results gives
+                    <md>
+                        (f*g)(t)=
+                        \begin{cases}
+                            \dfrac{e^{bt}-e^{at}}{b-a},
+                            \amp a\neq b,\\[6pt]
+                            te^{at},
+                            \amp a=b.
+                        \end{cases}
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+        <remark>
+
+            <p>
+                The appearance of the function
+                <m>te^{at}</m> in the case
+                <m>a=b</m> is worth noting.
+            </p>
+
+            <p>
+                We encountered this same type of
+                function in SO1 when investigating
+                repeated characteristic roots,
+                and again in SO2 when investigating
+                overlap between homogeneous and
+                particular solution candidates.
+            </p>
+
+            <p>
+                Convolution provides another way of
+                understanding why repeated exponential
+                structures give rise to additional
+                polynomial factors.
+            </p>
+
+        </remark>
+
+        <example xml:id="ex-so5-sinusoidal-convolution">
+
+            <title>Convolution of a Sine and a Cosine</title>
+
+            <statement>
+
+                <p>
+                    Determine the convolution of
+                    <m>f(t)=\sin(t)</m> and
+                    <m>g(t)=\cos(t)</m>.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The defining integral is
+                    <md>
+                        (f*g)(t)=
+                        \int_0^t
+                        \sin(t-\tau)\cos(\tau)\,d\tau.
+                    </md>
+                </p>
+
+                <p>
+                    Using the product-to-sum identity
+                    <md>
+                        \sin(A)\cos(B)=
+                        \frac{1}{2}
+                        [\sin(A+B)+\sin(A-B)],
+                    </md>
+                    we can rewrite the integrand as
+                    <md>
+                        \sin(t-\tau)\cos(\tau)
+                        =
+                        \frac{1}{2}
+                        [\sin(t)+\sin(t-2\tau)].
+                    </md>
+                </p>
+
+                <p>
+                    Therefore,
+                    <md>
+                        <mrow>
+                            (f*g)(t)
+                            \amp=
+                            \frac{1}{2}
+                            \int_0^t
+                            [\sin(t)+\sin(t-2\tau)]\,d\tau
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{1}{2}t\sin(t)
+                            +
+                            \frac{1}{4}
+                            \left[
+                                \cos(t-2\tau)
+                            \right]_0^t
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{1}{2}t\sin(t)
+                            +
+                            \frac{1}{4}
+                            [\cos(-t)-\cos(t)]
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{1}{2}t\sin(t).
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Although both original functions
+                    are bounded, their convolution
+                    has an oscillatory amplitude that
+                    grows with time.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <exercise xml:id="exer-so5-exponential-linear">
+
+            <statement>
+
+                <p>
+                    Determine the convolution of
+                    <m>f(t)=e^t</m> and <m>g(t)=t</m>.
+                </p>
+
+            </statement>
+
+            <hint>
+
+                <p>
+                    After factoring out <m>e^t</m>,
+                    use integration by parts to
+                    evaluate the remaining integral.
+                </p>
+
+            </hint>
+
+            <answer>
+
+                <p>
+                    <md>
+                        (f*g)(t)=e^t-t-1.
+                    </md>
+                </p>
+
+            </answer>
+
+        </exercise>
+
+        <exercise xml:id="exer-so5-direct-computation">
+
+            <statement>
+
+                <p>
+                    Compute each of the following
+                    convolutions directly from
+                    the definition.
+                </p>
+
+                <p>
+                    <ol>
+                        <li>
+                            <p>
+                                <m>f(t)=1</m> and
+                                <m>g(t)=1</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>f(t)=1</m> and
+                                <m>g(t)=t^2</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>f(t)=e^{-t}</m> and
+                                <m>g(t)=1</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>f(t)=e^{-t}</m> and
+                                <m>g(t)=e^{-t}</m>.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+
+            </statement>
+
+            <answer>
+
+                <p>
+                    <ol>
+                        <li>
+                            <p><m>t</m>.</p>
+                        </li>
+                        <li>
+                            <p><m>t^3/3</m>.</p>
+                        </li>
+                        <li>
+                            <p><m>1-e^{-t}</m>.</p>
+                        </li>
+                        <li>
+                            <p><m>te^{-t}</m>.</p>
+                        </li>
+                    </ol>
+                </p>
+
+            </answer>
+
         </exercise>
 
     </subsection>
 
+
+    <!-- ================================================== -->
+    <!-- ALGEBRAIC PROPERTIES                               -->
+    <!-- ================================================== -->
+
+    <subsection xml:id="sec-so5-convolution-properties">
+
+        <title>Properties of Convolution</title>
+
+        <p>
+            Convolution is distinct from ordinary
+            multiplication, but it shares several
+            familiar algebraic properties with
+            multiplication.
+        </p>
+
+        <p>
+            These properties allow us to reorganize
+            convolution expressions without computing
+            every integral individually.
+            They also help explain why convolution
+            is particularly well suited to the study
+            of linear differential equations.
+        </p>
+
+        <theorem xml:id="thm-so5-convolution-properties">
+
+            <title>Algebraic Properties of Convolution</title>
+
+            <statement>
+
+                <p>
+                    Suppose <m>f</m>, <m>g</m>, and
+                    <m>h</m> are locally piecewise
+                    continuous functions defined for
+                    nonnegative inputs, and suppose
+                    <m>c</m> is a constant.
+                    Then convolution satisfies the
+                    following properties.
+                </p>
+
+                <p>
+                    <ul>
+                        <li>
+                            <p>
+                                <em>Commutativity:</em>
+                                <md>
+                                    f*g=g*f.
+                                </md>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <em>Associativity:</em>
+                                <md>
+                                    (f*g)*h=f*(g*h).
+                                </md>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <em>Distributivity:</em>
+                                <md>
+                                    f*(g+h)=f*g+f*h.
+                                </md>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <em>Compatibility with
+                                scalar multiplication:</em>
+                                <md>
+                                    (cf)*g=c(f*g)=f*(cg).
+                                </md>
+                            </p>
+                        </li>
+                    </ul>
+                </p>
+
+            </statement>
+
+        </theorem>
+
+        <p>
+            Commutativity is perhaps the least obvious
+            of these properties when examining the
+            definition.
+            The two functions appear to play different
+            roles in the integral because one function
+            is evaluated at <m>t-\tau</m> while the
+            other is evaluated at <m>\tau</m>.
+        </p>
+
+        <p>
+            Nevertheless, interchanging the two
+            functions does not change the value
+            of the convolution.
+        </p>
+
+
+        <!-- ============================================== -->
+        <!-- COMMUTATIVITY                                  -->
+        <!-- ============================================== -->
+
+        <subsubsection xml:id="sec-so5-commutativity">
+
+            <title>Why Convolution Is Commutative</title>
+
+            <p>
+                Begin with the defining integral
+                <md>
+                    (f*g)(t)=
+                    \int_0^t f(t-\tau)g(\tau)\,d\tau.
+                </md>
+            </p>
+
+            <p>
+                Make the substitution
+                <md>
+                    v=t-\tau.
+                </md>
+                Then
+                <md>
+                    \tau=t-v
+                    \qquad\text{and}\qquad
+                    d\tau=-dv.
+                </md>
+            </p>
+
+            <p>
+                The integration bounds become
+                <md>
+                    <mrow>
+                        \tau=0\amp\implies v=t,
+                    </mrow>
+                    <mrow>
+                        \tau=t\amp\implies v=0.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Therefore,
+                <md>
+                    <mrow>
+                        (f*g)(t)
+                        \amp=
+                        \int_t^0
+                        f(v)g(t-v)(-dv)
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        \int_0^t
+                        f(v)g(t-v)\,dv
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        \int_0^t
+                        g(t-v)f(v)\,dv
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        (g*f)(t).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Consequently, we may express a
+                convolution in either of the forms
+                <md>
+                    (f*g)(t)=
+                    \int_0^t f(t-\tau)g(\tau)\,d\tau
+                </md>
+                or
+                <md>
+                    (f*g)(t)=
+                    \int_0^t f(\tau)g(t-\tau)\,d\tau.
+                </md>
+            </p>
+
+            <p>
+                When computing a convolution, we
+                can choose whichever representation
+                produces the more convenient integral.
+            </p>
+
+            <example xml:id="ex-so5-commutativity">
+
+                <statement>
+
+                    <p>
+                        Use commutativity to compute
+                        the convolution of
+                        <m>f(t)=e^{-t}</m> and
+                        <m>g(t)=1</m>.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        One representation of the
+                        convolution is
+                        <md>
+                            (f*g)(t)=
+                            \int_0^t e^{-(t-\tau)}\,d\tau.
+                        </md>
+                    </p>
+
+                    <p>
+                        By commutativity, we may
+                        instead write
+                        <md>
+                            <mrow>
+                                (f*g)(t)
+                                \amp=
+                                \int_0^t e^{-\tau}\,d\tau
+                            </mrow>
+                            <mrow>
+                                \amp=
+                                [-e^{-\tau}]_0^t
+                            </mrow>
+                            <mrow>
+                                \amp=
+                                1-e^{-t}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+        </subsubsection>
+
+
+        <!-- ============================================== -->
+        <!-- LINEARITY                                      -->
+        <!-- ============================================== -->
+
+        <subsubsection xml:id="sec-so5-linearity">
+
+            <title>Convolution and Superposition</title>
+
+            <p>
+                The distributive property of
+                convolution follows directly
+                from the linearity of integration.
+            </p>
+
+            <p>
+                Indeed,
+                <md>
+                    <mrow>
+                        [f*(g+h)](t)
+                        \amp=
+                        \int_0^t
+                        f(t-\tau)[g(\tau)+h(\tau)]\,d\tau
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        \int_0^t
+                        f(t-\tau)g(\tau)\,d\tau
+                    </mrow>
+                    <mrow>
+                        \amp\qquad+
+                        \int_0^t
+                        f(t-\tau)h(\tau)\,d\tau
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        (f*g)(t)+(f*h)(t).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Similarly, constants can be factored
+                out of the convolution integral.
+            </p>
+
+            <p>
+                Combining these properties gives
+                <md>
+                    f*(ag+bh)=a(f*g)+b(f*h).
+                </md>
+            </p>
+
+            <p>
+                This property has an important
+                interpretation in the context of
+                differential equations.
+            </p>
+
+            <p>
+                Suppose <m>h</m> is the impulse
+                response of a linear system.
+                If two external forcing functions
+                <m>g_1</m> and <m>g_2</m> produce
+                zero-state responses
+                <md>
+                    <mrow>
+                        y_1\amp=h*g_1,
+                    </mrow>
+                    <mrow>
+                        y_2\amp=h*g_2,
+                    </mrow>
+                </md>
+                then the combined forcing
+                <md>
+                    g=ag_1+bg_2
+                </md>
+                produces the response
+                <md>
+                    <mrow>
+                        y\amp=h*(ag_1+bg_2)
+                    </mrow>
+                    <mrow>
+                        \amp=a(h*g_1)+b(h*g_2)
+                    </mrow>
+                    <mrow>
+                        \amp=ay_1+by_2.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Thus, the linearity of convolution
+                is consistent with the principle
+                of superposition developed in SO1
+                and SO2.
+            </p>
+
+        </subsubsection>
+
+
+        <!-- ============================================== -->
+        <!-- CONVOLUTION WITH ONE                           -->
+        <!-- ============================================== -->
+
+        <subsubsection xml:id="sec-so5-convolution-with-one">
+
+            <title>Convolution and Integration</title>
+
+            <p>
+                Although convolution shares several
+                algebraic properties with ordinary
+                multiplication, the constant function
+                one does not play the same role
+                in the two operations.
+            </p>
+
+            <p>
+                Under ordinary multiplication,
+                <md>
+                    f(t)\cdot 1=f(t).
+                </md>
+            </p>
+
+            <p>
+                Under convolution, however,
+                <md>
+                    <mrow>
+                        (f*1)(t)
+                        \amp=
+                        \int_0^t f(\tau)\cdot 1\,d\tau
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        \int_0^t f(\tau)\,d\tau.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Convolution with the constant function
+                one produces an accumulation function.
+            </p>
+
+            <assemblage>
+
+                <title>Integration as Convolution</title>
+
+                <p>
+                    If <m>\mathbf{1}(t)=1</m> for
+                    <m>t\geq 0</m>, then
+                    <md>
+                        (f*\mathbf{1})(t)=
+                        \int_0^t f(\tau)\,d\tau.
+                    </md>
+                </p>
+
+                <p>
+                    Thus, ordinary accumulation by
+                    integration is a special case
+                    of convolution.
+                </p>
+
+            </assemblage>
+
+            <example xml:id="ex-so5-repeated-integration">
+
+                <title>Repeated Accumulation</title>
+
+                <statement>
+
+                    <p>
+                        Determine
+                        <m>\mathbf{1}*\mathbf{1}</m>
+                        and
+                        <m>\mathbf{1}*\mathbf{1}*
+                        \mathbf{1}</m>.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        First,
+                        <md>
+                            <mrow>
+                                (\mathbf{1}*\mathbf{1})(t)
+                                \amp=
+                                \int_0^t 1\,d\tau
+                            </mrow>
+                            <mrow>
+                                \amp=t.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying convolution with
+                        <m>\mathbf{1}</m> again gives
+                        <md>
+                            <mrow>
+                                (\mathbf{1}*\mathbf{1}*
+                                \mathbf{1})(t)
+                                \amp=
+                                \int_0^t \tau\,d\tau
+                            </mrow>
+                            <mrow>
+                                \amp=\frac{t^2}{2}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Each additional convolution
+                        with <m>\mathbf{1}</m> performs
+                        another accumulation.
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <exercise xml:id="exer-so5-repeated-convolution">
+
+                <statement>
+
+                    <p>
+                        Determine the result of
+                        convolving the constant
+                        function one with itself
+                        four times.
+                    </p>
+
+                    <p>
+                        Conjecture a formula for
+                        the convolution of
+                        <m>n</m> copies of the
+                        constant function one.
+                    </p>
+
+                </statement>
+
+                <answer>
+
+                    <p>
+                        The convolution of four
+                        copies is <m>t^3/6</m>.
+                        More generally,
+                        <md>
+                            \underbrace{
+                                \mathbf{1}*\cdots*\mathbf{1}
+                            }_{n\text{ copies}}(t)
+                            =
+                            \frac{t^{n-1}}{(n-1)!}.
+                        </md>
+                    </p>
+
+                </answer>
+
+            </exercise>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ================================================== -->
+    <!-- CONVOLUTION THEOREM                                -->
+    <!-- ================================================== -->
+
     <subsection xml:id="sec-convolution-laplace">
-        <title>Convolutions &amp; The Laplace Transform</title>
-        
+
+        <title>Convolutions and the Laplace Transform</title>
+
+        <p>
+            Thus far, we have investigated convolution
+            through its geometric interpretation and
+            its defining integral.
+            We now investigate its relationship with
+            the Laplace transform.
+        </p>
+
+        <p>
+            Recall that one of the primary advantages
+            of the Laplace transform is its ability
+            to convert operations involving functions
+            into algebraic operations involving their
+            transforms.
+        </p>
+
+        <p>
+            For example, differentiation in the time
+            domain corresponds to multiplication by
+            <m>s</m> in the Laplace domain, together
+            with terms accounting for initial conditions.
+        </p>
+
+        <p>
+            Similarly, delaying a function in the
+            time domain corresponds to multiplication
+            by an exponential factor in the Laplace
+            domain.
+        </p>
+
+        <p>
+            Convolution has a particularly simple
+            representation in the Laplace domain.
+        </p>
+
+        <theorem xml:id="thm-so5-convolution">
+
+            <title>Convolution Theorem</title>
+
+            <idx><h>convolution theorem</h></idx>
+
+            <statement>
+
+                <p>
+                    Suppose <m>f</m> and <m>g</m> are
+                    locally piecewise continuous functions
+                    of exponential order, and let
+                    <md>
+                        <mrow>
+                            F(s)\amp=\mathcal{L}(f(t)),
+                        </mrow>
+                        <mrow>
+                            G(s)\amp=\mathcal{L}(g(t)).
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Then, for sufficiently large
+                    values of <m>s</m>,
+                    <md>
+                        \mathcal{L}((f*g)(t))
+                        =
+                        F(s)G(s).
+                    </md>
+                </p>
+
+            </statement>
+
+        </theorem>
+
+        <p>
+            The convolution theorem establishes that
+            convolution in the time domain corresponds
+            to ordinary multiplication in the Laplace
+            domain.
+        </p>
+
+        <figure xml:id="fig-so5-convolution-theorem">
+
+            <caption>
+                The Laplace transform converts convolution
+                in the time domain into multiplication
+                in the Laplace domain.
+                The inverse Laplace transform reverses
+                this correspondence.
+            </caption>
+
+            <image width="90%">
+                <xi:include href="img/so5-convolution-theorem.xml"/>
+            </image>
+
+        </figure>
+
+        <p>
+            This is a particularly useful property
+            because it allows us to replace the
+            potentially complicated operation of
+            convolution with the comparatively simple
+            operation of multiplication.
+        </p>
+
+
+        <!-- ============================================== -->
+        <!-- DERIVATION OF THE THEOREM                      -->
+        <!-- ============================================== -->
+
+        <subsubsection xml:id="sec-so5-convolution-theorem-proof">
+
+            <title>Why the Convolution Theorem Works</title>
+
+            <p>
+                To understand why the convolution
+                theorem holds, begin by applying the
+                definition of the Laplace transform
+                to the convolution.
+            </p>
+
+            <p>
+                We obtain
+                <md>
+                    <mrow>
+                        \mathcal{L}((f*g)(t))
+                        \amp=
+                        \int_0^\infty
+                        e^{-st}(f*g)(t)\,dt
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        \int_0^\infty
+                        e^{-st}
+                        \left[
+                            \int_0^t
+                            f(t-\tau)g(\tau)\,d\tau
+                        \right]dt.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                The resulting expression is an
+                iterated integral over the region
+                described by
+                <md>
+                    0\leq\tau\leq t\lt\infty.
+                </md>
+            </p>
+
+            <p>
+                We can describe the same region
+                by first choosing a nonnegative
+                value of <m>\tau</m> and then
+                allowing <m>t</m> to range from
+                <m>\tau</m> to infinity.
+            </p>
+
+            <p>
+                Under the hypotheses of the theorem,
+                the integrand is absolutely integrable
+                for sufficiently large <m>s</m>.
+                Therefore, we may interchange the
+                order of integration to obtain
+                <md>
+                    <mrow>
+                        \mathcal{L}((f*g)(t))
+                        \amp=
+                        \int_0^\infty
+                        \int_\tau^\infty
+                        e^{-st}f(t-\tau)g(\tau)
+                        \,dt\,d\tau
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        \int_0^\infty
+                        g(\tau)
+                        \left[
+                            \int_\tau^\infty
+                            e^{-st}f(t-\tau)\,dt
+                        \right]d\tau.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                In the inner integral, make the
+                substitution
+                <md>
+                    v=t-\tau.
+                </md>
+                Then
+                <md>
+                    t=v+\tau
+                    \qquad\text{and}\qquad
+                    dt=dv.
+                </md>
+            </p>
+
+            <p>
+                Consequently,
+                <md>
+                    <mrow>
+                        \int_\tau^\infty
+                        e^{-st}f(t-\tau)\,dt
+                        \amp=
+                        \int_0^\infty
+                        e^{-s(v+\tau)}f(v)\,dv
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        e^{-s\tau}
+                        \int_0^\infty
+                        e^{-sv}f(v)\,dv
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        e^{-s\tau}F(s).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Substituting this expression into
+                the original integral gives
+                <md>
+                    <mrow>
+                        \mathcal{L}((f*g)(t))
+                        \amp=
+                        \int_0^\infty
+                        g(\tau)e^{-s\tau}F(s)\,d\tau
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        F(s)
+                        \int_0^\infty
+                        e^{-s\tau}g(\tau)\,d\tau
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        F(s)G(s).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                This establishes the desired
+                relationship.
+            </p>
+
+            <remark>
+
+                <p>
+                    The crucial step in this
+                    derivation is the separation
+                    of the exponential factor:
+                    <md>
+                        e^{-s(v+\tau)}
+                        =
+                        e^{-sv}e^{-s\tau}.
+                    </md>
+                </p>
+
+                <p>
+                    This property allows the
+                    contribution involving elapsed
+                    time <m>v</m> to be separated
+                    from the contribution involving
+                    the earlier time <m>\tau</m>.
+                </p>
+
+                <p>
+                    The resulting expression is a
+                    product of two independent
+                    Laplace transforms.
+                </p>
+
+            </remark>
+
+        </subsubsection>
+
+
+        <!-- ============================================== -->
+        <!-- CONSEQUENCES                                   -->
+        <!-- ============================================== -->
+
+        <subsubsection xml:id="sec-so5-transform-consequences">
+
+            <title>Consequences of the Convolution Theorem</title>
+
+            <p>
+                Applying the inverse Laplace transform
+                to both sides of the convolution
+                theorem gives
+                <md>
+                    (f*g)(t)=
+                    \inv{\mathcal{L}}(F(s)G(s)).
+                </md>
+            </p>
+
+            <p>
+                This relationship provides us with
+                two complementary computational
+                approaches.
+            </p>
+
+            <p>
+                <ul>
+                    <li>
+                        <p>
+                            If we are given two functions
+                            in the time domain, we can
+                            compute their convolution
+                            by transforming the functions,
+                            multiplying their transforms,
+                            and applying the inverse
+                            Laplace transform.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            If we are given a product
+                            in the Laplace domain, we
+                            can compute its inverse
+                            Laplace transform by
+                            convolving the inverse
+                            transforms of its factors.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+
+            <assemblage>
+
+                <title>Two Directions of the Convolution Theorem</title>
+
+                <p>
+                    From the time domain to the
+                    Laplace domain:
+                    <md>
+                        \mathcal{L}(f*g)=FG.
+                    </md>
+                </p>
+
+                <p>
+                    From the Laplace domain to the
+                    time domain:
+                    <md>
+                        \inv{\mathcal{L}}(FG)=f*g.
+                    </md>
+                </p>
+
+            </assemblage>
+
+            <warning>
+
+                <p>
+                    The convolution theorem does
+                    not state that the Laplace
+                    transform of an ordinary
+                    product is the product of
+                    the individual Laplace
+                    transforms.
+                </p>
+
+                <p>
+                    In general,
+                    <md>
+                        \mathcal{L}(f(t)g(t))
+                        \neq
+                        F(s)G(s).
+                    </md>
+                </p>
+
+                <p>
+                    Rather, the product
+                    <m>F(s)G(s)</m> corresponds
+                    to the convolution
+                    <m>(f*g)(t)</m>.
+                </p>
+
+            </warning>
+
+            <example xml:id="ex-so5-product-versus-convolution">
+
+                <statement>
+
+                    <p>
+                        Let <m>f(t)=g(t)=1</m>.
+                        Compare the Laplace transforms
+                        of their ordinary product
+                        and their convolution.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The ordinary product is
+                        <md>
+                            f(t)g(t)=1,
+                        </md>
+                        so
+                        <md>
+                            \mathcal{L}(f(t)g(t))
+                            =
+                            \frac{1}{s}.
+                        </md>
+                    </p>
+
+                    <p>
+                        On the other hand,
+                        <md>
+                            (f*g)(t)=t,
+                        </md>
+                        so
+                        <md>
+                            \mathcal{L}((f*g)(t))
+                            =
+                            \frac{1}{s^2}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Notice that
+                        <md>
+                            F(s)G(s)=
+                            \frac{1}{s}\cdot\frac{1}{s}
+                            =
+                            \frac{1}{s^2}.
+                        </md>
+                    </p>
+
+                    <p>
+                        This agrees with the transform
+                        of the convolution, rather
+                        than the transform of the
+                        ordinary product.
+                    </p>
+
+                </solution>
+
+            </example>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ================================================== -->
+    <!-- COMPUTING CONVOLUTIONS USING LAPLACE               -->
+    <!-- ================================================== -->
+
+    <subsection xml:id="sec-so5-laplace-computation">
+
+        <title>Computing Convolutions Using the Laplace Transform</title>
+
+        <p>
+            The convolution theorem provides an
+            alternative to computing the convolution
+            integral directly.
+        </p>
+
+        <p>
+            Instead of evaluating
+            <md>
+                \int_0^t f(t-\tau)g(\tau)\,d\tau,
+            </md>
+            we may compute
+            <md>
+                \inv{\mathcal{L}}(F(s)G(s)).
+            </md>
+        </p>
+
+        <p>
+            This approach is particularly useful
+            when the original convolution integral
+            would require extensive algebra,
+            integration by parts, or trigonometric
+            identities.
+        </p>
+
+        <example xml:id="ex-so5-laplace-exponential-cosine">
+
+            <title>Convolution of an Exponential and a Cosine</title>
+
+            <statement>
+
+                <p>
+                    Use the Laplace transform to
+                    determine the convolution of
+                    <m>f(t)=e^t</m> and
+                    <m>g(t)=\cos(t)</m>.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The Laplace transforms of the
+                    two functions are
+                    <md>
+                        <mrow>
+                            F(s)\amp=\frac{1}{s-1},
+                        </mrow>
+                        <mrow>
+                            G(s)\amp=\frac{s}{s^2+1}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    By the convolution theorem,
+                    <md>
+                        <mrow>
+                            \mathcal{L}(f*g)
+                            \amp=F(s)G(s)
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{s}{(s-1)(s^2+1)}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    To apply the inverse Laplace
+                    transform, perform a partial
+                    fraction decomposition:
+                    <md>
+                        \frac{s}{(s-1)(s^2+1)}
+                        =
+                        \frac{A}{s-1}
+                        +
+                        \frac{Bs+C}{s^2+1}.
+                    </md>
+                </p>
+
+                <p>
+                    Multiplying by the common
+                    denominator gives
+                    <md>
+                        <mrow>
+                            s\amp=
+                            A(s^2+1)+(Bs+C)(s-1)
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            (A+B)s^2+(C-B)s+(A-C).
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Equating coefficients produces
+                    the system
+                    <md>
+                        <mrow>
+                            A+B\amp=0,
+                        </mrow>
+                        <mrow>
+                            C-B\amp=1,
+                        </mrow>
+                        <mrow>
+                            A-C\amp=0.
+                        </mrow>
+                    </md>
+                    Solving gives
+                    <md>
+                        A=\frac{1}{2},
+                        \qquad
+                        B=-\frac{1}{2},
+                        \qquad
+                        C=\frac{1}{2}.
+                    </md>
+                </p>
+
+                <p>
+                    Therefore,
+                    <md>
+                        F(s)G(s)
+                        =
+                        \frac{1}{2}\frac{1}{s-1}
+                        -
+                        \frac{1}{2}\frac{s}{s^2+1}
+                        +
+                        \frac{1}{2}\frac{1}{s^2+1}.
+                    </md>
+                </p>
+
+                <p>
+                    Applying the inverse Laplace
+                    transform gives
+                    <md>
+                        <mrow>
+                            (f*g)(t)
+                            \amp=
+                            \frac{1}{2}e^t
+                            -\frac{1}{2}\cos(t)
+                            +\frac{1}{2}\sin(t)
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{1}{2}
+                            [e^t-\cos(t)+\sin(t)].
+                        </mrow>
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+        <example xml:id="ex-so5-laplace-repeated-exponential">
+
+            <title>Convolution of Identical Exponentials</title>
+
+            <statement>
+
+                <p>
+                    Use the Laplace transform to
+                    determine the convolution of
+                    <m>f(t)=e^{at}</m> with itself.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    Since
+                    <md>
+                        F(s)=\frac{1}{s-a},
+                    </md>
+                    the convolution theorem gives
+                    <md>
+                        \mathcal{L}(f*f)
+                        =
+                        \frac{1}{(s-a)^2}.
+                    </md>
+                </p>
+
+                <p>
+                    Recall that
+                    <md>
+                        \mathcal{L}(te^{at})
+                        =
+                        \frac{1}{(s-a)^2}.
+                    </md>
+                </p>
+
+                <p>
+                    Consequently,
+                    <md>
+                        (f*f)(t)=te^{at}.
+                    </md>
+                </p>
+
+                <p>
+                    This agrees with the result
+                    obtained earlier by direct
+                    integration.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <p>
+            This example also illustrates the
+            relationship between repeated factors
+            in the Laplace domain and polynomial
+            factors in the time domain.
+        </p>
+
+        <example xml:id="ex-so5-laplace-pulses">
+
+            <title>Revisiting Rectangular Pulses</title>
+
+            <statement>
+
+                <p>
+                    Use the Laplace transform to
+                    compute the convolution of
+                    <md>
+                        <mrow>
+                            f(t)\amp=u(t)-u(t-2),
+                        </mrow>
+                        <mrow>
+                            g(t)\amp=u(t)-u(t-3).
+                        </mrow>
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    Using the Laplace transform
+                    of the unit step function,
+                    we obtain
+                    <md>
+                        <mrow>
+                            F(s)\amp=
+                            \frac{1-e^{-2s}}{s},
+                        </mrow>
+                        <mrow>
+                            G(s)\amp=
+                            \frac{1-e^{-3s}}{s}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Therefore,
+                    <md>
+                        <mrow>
+                            \mathcal{L}(f*g)
+                            \amp=
+                            \frac{(1-e^{-2s})(1-e^{-3s})}{s^2}
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{
+                                1-e^{-2s}-e^{-3s}+e^{-5s}
+                            }{s^2}
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{1}{s^2}
+                            -
+                            \frac{e^{-2s}}{s^2}
+                            -
+                            \frac{e^{-3s}}{s^2}
+                            +
+                            \frac{e^{-5s}}{s^2}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Applying the inverse Laplace
+                    transform and the second
+                    shifting theorem gives
+                    <md>
+                        <mrow>
+                            (f*g)(t)
+                            \amp=
+                            t-(t-2)u(t-2)
+                        </mrow>
+                        <mrow>
+                            \amp\qquad
+                            -(t-3)u(t-3)
+                            +(t-5)u(t-5).
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Evaluating this expression on
+                    the intervals determined by
+                    the switching times gives
+                    <md>
+                        (f*g)(t)=
+                        \begin{cases}
+                            t,
+                            \amp 0\leq t\lt 2,\\
+                            2,
+                            \amp 2\leq t\lt 3,\\
+                            5-t,
+                            \amp 3\leq t\lt 5,\\
+                            0,
+                            \amp t\geq 5.
+                        \end{cases}
+                    </md>
+                </p>
+
+                <p>
+                    This is precisely the function
+                    we obtained through geometric
+                    reasoning.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <p>
+            The preceding example illustrates how
+            the convolution theorem and the second
+            shifting theorem work together.
+            The exponential factors in the Laplace
+            domain encode the times at which the
+            behavior of the convolution changes.
+        </p>
+
+        <exercise xml:id="exer-so5-laplace-computation">
+
+            <statement>
+
+                <p>
+                    Use the Laplace transform to
+                    determine each of the following
+                    convolutions.
+                </p>
+
+                <p>
+                    <ol>
+                        <li>
+                            <p>
+                                <m>f(t)=t</m> and
+                                <m>g(t)=1</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>f(t)=e^{-t}</m> and
+                                <m>g(t)=e^{-2t}</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>f(t)=1</m> and
+                                <m>g(t)=\cos(3t)</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>f(t)=\sin(t)</m> and
+                                <m>g(t)=\cos(t)</m>.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+
+            </statement>
+
+            <answer>
+
+                <p>
+                    <ol>
+                        <li>
+                            <p><m>t^2/2</m>.</p>
+                        </li>
+                        <li>
+                            <p><m>e^{-t}-e^{-2t}</m>.</p>
+                        </li>
+                        <li>
+                            <p><m>\sin(3t)/3</m>.</p>
+                        </li>
+                        <li>
+                            <p><m>t\sin(t)/2</m>.</p>
+                        </li>
+                    </ol>
+                </p>
+
+            </answer>
+
+        </exercise>
+
+    </subsection>
+
+
+    <!-- ================================================== -->
+    <!-- INVERSE LAPLACE TRANSFORMS                         -->
+    <!-- ================================================== -->
+
+    <subsection xml:id="sec-so5-inverse-laplace">
+
+        <title>Using Convolution to Compute Inverse Laplace Transforms</title>
+
+        <p>
+            We can also use the convolution theorem
+            in the opposite direction.
+        </p>
+
+        <p>
+            Suppose we wish to determine the inverse
+            Laplace transform of an expression that
+            can be written as a product
+            <md>
+                Y(s)=F(s)G(s).
+            </md>
+        </p>
+
+        <p>
+            If we can identify the inverse Laplace
+            transforms
+            <md>
+                <mrow>
+                    f(t)\amp=\inv{\mathcal{L}}(F(s)),
+                </mrow>
+                <mrow>
+                    g(t)\amp=\inv{\mathcal{L}}(G(s)),
+                </mrow>
+            </md>
+            then the convolution theorem allows us
+            to write
+            <md>
+                <mrow>
+                    y(t)
+                    \amp=
+                    \inv{\mathcal{L}}(F(s)G(s))
+                </mrow>
+                <mrow>
+                    \amp=
+                    (f*g)(t)
+                </mrow>
+                <mrow>
+                    \amp=
+                    \int_0^t f(t-\tau)g(\tau)\,d\tau.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            This approach can be useful even when
+            partial fraction decomposition is
+            available.
+            In some situations, the convolution
+            integral is easier to evaluate than
+            the algebra required by partial
+            fractions.
+        </p>
+
+        <example xml:id="ex-so5-inverse-laplace-constant-sine">
+
+            <title>An Alternative to Partial Fractions</title>
+
+            <statement>
+
+                <p>
+                    Use convolution to compute
+                    <md>
+                        \inv{\mathcal{L}}
+                        \left(
+                            \frac{1}{s(s^2+4)}
+                        \right).
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    Factor the expression as
+                    <md>
+                        \frac{1}{s(s^2+4)}
+                        =
+                        \frac{1}{s}
+                        \cdot
+                        \frac{1}{s^2+4}.
+                    </md>
+                </p>
+
+                <p>
+                    The inverse Laplace transforms
+                    of the two factors are
+                    <md>
+                        <mrow>
+                            f(t)\amp=1,
+                        </mrow>
+                        <mrow>
+                            g(t)\amp=\frac{1}{2}\sin(2t).
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Therefore,
+                    <md>
+                        <mrow>
+                            \inv{\mathcal{L}}
+                            \left(
+                                \frac{1}{s(s^2+4)}
+                            \right)
+                            \amp=
+                            (f*g)(t)
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{1}{2}
+                            \int_0^t\sin(2\tau)\,d\tau
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            -\frac{1}{4}
+                            [\cos(2\tau)]_0^t
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{1}{4}[1-\cos(2t)].
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    We have obtained the inverse
+                    Laplace transform without
+                    performing a partial fraction
+                    decomposition.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <example xml:id="ex-so5-inverse-laplace-repeated-quadratic">
+
+            <title>A Repeated Quadratic Factor</title>
+
+            <statement>
+
+                <p>
+                    Use convolution to determine
+                    <md>
+                        \inv{\mathcal{L}}
+                        \left(
+                            \frac{1}{(s^2+1)^2}
+                        \right).
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    Observe that
+                    <md>
+                        \frac{1}{(s^2+1)^2}
+                        =
+                        \frac{1}{s^2+1}
+                        \cdot
+                        \frac{1}{s^2+1}.
+                    </md>
+                </p>
+
+                <p>
+                    Each factor is the Laplace
+                    transform of <m>\sin(t)</m>.
+                    Therefore,
+                    <md>
+                        <mrow>
+                            \inv{\mathcal{L}}
+                            \left(
+                                \frac{1}{(s^2+1)^2}
+                            \right)
+                            \amp=
+                            (\sin*\sin)(t)
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \int_0^t
+                            \sin(t-\tau)\sin(\tau)\,d\tau.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Using the product-to-sum identity
+                    <md>
+                        \sin(A)\sin(B)
+                        =
+                        \frac{1}{2}
+                        [\cos(A-B)-\cos(A+B)],
+                    </md>
+                    we obtain
+                    <md>
+                        <mrow>
+                            (\sin*\sin)(t)
+                            \amp=
+                            \frac{1}{2}
+                            \int_0^t
+                            [\cos(t-2\tau)-\cos(t)]
+                            \,d\tau
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            -\frac{1}{4}
+                            [\sin(t-2\tau)]_0^t
+                            -\frac{1}{2}t\cos(t)
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{1}{2}\sin(t)
+                            -\frac{1}{2}t\cos(t).
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Consequently,
+                    <md>
+                        \inv{\mathcal{L}}
+                        \left(
+                            \frac{1}{(s^2+1)^2}
+                        \right)
+                        =
+                        \frac{1}{2}
+                        [\sin(t)-t\cos(t)].
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+        <example xml:id="ex-so5-inverse-laplace-delay">
+
+            <title>Combining Convolution and a Time Delay</title>
+
+            <statement>
+
+                <p>
+                    Determine
+                    <md>
+                        \inv{\mathcal{L}}
+                        \left(
+                            \frac{e^{-3s}}{s(s^2+4)}
+                        \right).
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    From an earlier example,
+                    <md>
+                        q(t)=
+                        \inv{\mathcal{L}}
+                        \left(
+                            \frac{1}{s(s^2+4)}
+                        \right)
+                        =
+                        \frac{1}{4}[1-\cos(2t)].
+                    </md>
+                </p>
+
+                <p>
+                    The additional factor
+                    <m>e^{-3s}</m> corresponds
+                    to a delay of three time units.
+                </p>
+
+                <p>
+                    Applying the second shifting
+                    theorem gives
+                    <md>
+                        <mrow>
+                            \inv{\mathcal{L}}
+                            \left(
+                                \frac{e^{-3s}}{s(s^2+4)}
+                            \right)
+                            \amp=
+                            u(t-3)q(t-3)
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{1}{4}
+                            u(t-3)[1-\cos(2(t-3))].
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Notice that convolution determines
+                    the shape of the undelayed
+                    response, while the exponential
+                    factor determines when that
+                    response begins.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <remark>
+
+            <title>Choosing a Computational Approach</title>
+
+            <p>
+                The convolution theorem does not
+                guarantee that every inverse Laplace
+                transform becomes easier to compute.
+            </p>
+
+            <p>
+                In some cases, partial fraction
+                decomposition produces a simpler
+                computation.
+                In other cases, convolution produces
+                a simpler integral.
+            </p>
+
+            <p>
+                We should therefore view convolution
+                as an additional tool for choosing
+                an appropriate representation,
+                rather than as a replacement for
+                every previously developed method.
+            </p>
+
+        </remark>
+
+        <exercise xml:id="exer-so5-inverse-laplace">
+
+            <statement>
+
+                <p>
+                    Use convolution to determine
+                    each of the following inverse
+                    Laplace transforms.
+                </p>
+
+                <p>
+                    <ol>
+                        <li>
+                            <p>
+                                <m>
+                                    \inv{\mathcal{L}}
+                                    \left(
+                                        \frac{1}{s^2(s+1)}
+                                    \right)
+                                </m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>
+                                    \inv{\mathcal{L}}
+                                    \left(
+                                        \frac{1}{(s+2)^2}
+                                    \right)
+                                </m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>
+                                    \inv{\mathcal{L}}
+                                    \left(
+                                        \frac{s}{(s^2+9)^2}
+                                    \right)
+                                </m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>
+                                    \inv{\mathcal{L}}
+                                    \left(
+                                        \frac{e^{-2s}}{s(s+1)}
+                                    \right)
+                                </m>.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+
+            </statement>
+
+            <answer>
+
+                <p>
+                    <ol>
+                        <li>
+                            <p>
+                                <m>t-1+e^{-t}</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>te^{-2t}</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>t\sin(3t)/6</m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>
+                                    u(t-2)[1-e^{-(t-2)}]
+                                </m>.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+
+            </answer>
+
+        </exercise>
+
+    </subsection>
+
+
+    <!-- ================================================== -->
+    <!-- DIFFERENTIAL EQUATIONS                             -->
+    <!-- ================================================== -->
+
+    <subsection xml:id="sec-so5-differential-equations">
+
+        <title>Convolution and Differential Equations</title>
+
+        <p>
+            We began our investigation of convolution
+            by considering how a system responds to
+            a continuously distributed external
+            influence.
+        </p>
+
+        <p>
+            We now return to this question using
+            the convolution theorem.
+            In doing so, we will see that convolution
+            is not merely a technique for evaluating
+            inverse Laplace transforms.
+            It provides a general representation
+            of the response of a linear system.
+        </p>
+
+
+        <!-- ============================================== -->
+        <!-- ZERO INITIAL CONDITIONS                        -->
+        <!-- ============================================== -->
+
+        <subsubsection xml:id="sec-so5-zero-state-response">
+
+            <title>Responding to an Arbitrary Forcing Function</title>
+
+            <p>
+                Consider the linear second-order
+                initial value problem
+                <md>
+                    <mrow>
+                        ay''+by'+cy\amp=g(t),
+                    </mrow>
+                    <mrow>
+                        y(0)\amp=0,
+                    </mrow>
+                    <mrow>
+                        y'(0)\amp=0,
+                    </mrow>
+                </md>
+                where <m>a</m>, <m>b</m>, and
+                <m>c</m> are constants and
+                <m>a\neq 0</m>.
+            </p>
+
+            <p>
+                Assume that the forcing function
+                <m>g</m> is locally piecewise
+                continuous and of exponential order.
+            </p>
+
+            <p>
+                Applying the Laplace transform gives
+                <md>
+                    <mrow>
+                        as^2Y(s)+bsY(s)+cY(s)
+                        \amp=G(s),
+                    </mrow>
+                    <mrow>
+                        (as^2+bs+c)Y(s)
+                        \amp=G(s).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Solving for <m>Y(s)</m> gives
+                <md>
+                    Y(s)=
+                    \frac{G(s)}{as^2+bs+c}.
+                </md>
+            </p>
+
+            <p>
+                Rather than treating this expression
+                as a single fraction, write it
+                as the product
+                <md>
+                    Y(s)=
+                    \frac{1}{as^2+bs+c}G(s).
+                </md>
+            </p>
+
+            <p>
+                Define
+                <md>
+                    H(s)=\frac{1}{as^2+bs+c}.
+                </md>
+            </p>
+
+            <p>
+                The function <m>H</m> depends only
+                on the coefficients of the
+                differential equation.
+                It does not depend on the
+                external forcing function.
+            </p>
+
+            <definition xml:id="def-so5-transfer-function">
+
+                <title>Transfer Function</title>
+
+                <idx><h>transfer function</h></idx>
+
+                <statement>
+
+                    <p>
+                        For the linear constant-coefficient
+                        differential equation
+                        <md>
+                            ay''+by'+cy=g(t),
+                        </md>
+                        the function
+                        <md>
+                            H(s)=\frac{1}{as^2+bs+c}
+                        </md>
+                        is called the
+                        <term>transfer function</term>
+                        associated with the input
+                        <m>g</m> and output <m>y</m>.
+                    </p>
+
+                    <p>
+                        Under zero initial conditions,
+                        the transfer function relates
+                        the Laplace transform of the
+                        input to the Laplace transform
+                        of the output through
+                        <md>
+                            Y(s)=H(s)G(s).
+                        </md>
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                Recall that the Laplace transform
+                of a unit impulse applied at the
+                initial time is one, using our
+                causal impulse convention.
+            </p>
+
+            <p>
+                Therefore, the transfer function
+                <m>H(s)</m> is precisely the Laplace
+                transform of the impulse response
+                of the system.
+            </p>
+
+            <p>
+                Let
+                <md>
+                    h(t)=\inv{\mathcal{L}}(H(s)).
+                </md>
+                Applying the convolution theorem
+                gives
+                <md>
+                    <mrow>
+                        y(t)
+                        \amp=
+                        \inv{\mathcal{L}}(H(s)G(s))
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        (h*g)(t)
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        \int_0^t
+                        h(t-\tau)g(\tau)\,d\tau.
+                    </mrow>
+                </md>
+            </p>
+
+            <theorem xml:id="thm-so5-zero-state-response">
+
+                <title>Convolution Representation of the Zero-State Response</title>
+
+                <statement>
+
+                    <p>
+                        Consider the initial value
+                        problem
+                        <md>
+                            <mrow>
+                                ay''+by'+cy\amp=g(t),
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0,
+                            </mrow>
+                        </md>
+                        where the coefficients are
+                        constant, <m>a\neq 0</m>,
+                        and <m>g</m> is locally
+                        piecewise continuous and
+                        of exponential order.
+                    </p>
+
+                    <p>
+                        If
+                        <md>
+                            h(t)=
+                            \inv{\mathcal{L}}
+                            \left(
+                                \frac{1}{as^2+bs+c}
+                            \right),
+                        </md>
+                        then the zero-state solution
+                        is
+                        <md>
+                            y(t)=(h*g)(t)
+                            =
+                            \int_0^t
+                            h(t-\tau)g(\tau)\,d\tau.
+                        </md>
+                    </p>
+
+                </statement>
+
+            </theorem>
+
+            <p>
+                This is the same expression that
+                we obtained earlier through our
+                Riemann sum argument.
+                The convolution theorem provides
+                an algebraic justification of
+                that representation.
+            </p>
+
+            <p>
+                Once we know the impulse response
+                of a system, we can express its
+                response to an arbitrary admissible
+                forcing function without solving
+                the differential equation again
+                from the beginning.
+            </p>
+
+        </subsubsection>
+
+
+        <!-- ============================================== -->
+        <!-- UNDAMPED OSCILLATORY RESPONSE                  -->
+        <!-- ============================================== -->
+
+        <subsubsection xml:id="sec-so5-oscillatory-response">
+
+            <title>Accumulating Influences in an Oscillatory System</title>
+
+            <example xml:id="ex-so5-arbitrary-oscillatory-forcing">
+
+                <statement>
+
+                    <p>
+                        Determine a general expression
+                        for the solution to
+                        <md>
+                            <mrow>
+                                y''+4y\amp=g(t),
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Applying the Laplace
+                        transform gives
+                        <md>
+                            Y(s)=
+                            \frac{1}{s^2+4}G(s).
+                        </md>
+                    </p>
+
+                    <p>
+                        The impulse response is
+                        <md>
+                            <mrow>
+                                h(t)
+                                \amp=
+                                \inv{\mathcal{L}}
+                                \left(
+                                    \frac{1}{s^2+4}
+                                \right)
+                            </mrow>
+                            <mrow>
+                                \amp=
+                                \frac{1}{2}\sin(2t).
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Consequently,
+                        <md>
+                            y(t)=
+                            \frac{1}{2}
+                            \int_0^t
+                            \sin(2(t-\tau))g(\tau)\,d\tau.
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                This expression separates two
+                distinct mathematical objects:
+                <ul>
+                    <li>
+                        <p>
+                            The forcing function
+                            <m>g(\tau)</m>, which
+                            describes the external
+                            influence at time
+                            <m>\tau</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The impulse response
+                            <m>h(t-\tau)</m>, which
+                            describes how an influence
+                            applied at time <m>\tau</m>
+                            contributes to the system
+                            at time <m>t</m>.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+
+            <p>
+                Their product determines the
+                contribution associated with an
+                earlier time.
+                Integrating these products determines
+                the accumulated response.
+            </p>
+
+            <figure xml:id="fig-so5-impulse-response">
+
+                <caption>
+                    The response of an oscillatory
+                    system is obtained by accumulating
+                    the products of earlier forcing
+                    values and the corresponding
+                    delayed impulse responses.
+                </caption>
+
+                <interactive
+                    label="so5-impulse-response"
+                    platform="doenetml"
+                    width="95%"
+                    aspect="3:2">
+
+                    <slate surface="doenetml">
+                        <xi:include
+                            href="img/so5-impulse-response.doenetml"
+                            parse="text"/>
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+            <p>
+                Notice that the impulse response
+                can take both positive and negative
+                values.
+                Consequently, earlier influences
+                do not necessarily contribute to
+                the current state in the same
+                direction.
+            </p>
+
+            <p>
+                Even when the forcing function
+                is always nonnegative, some of
+                its earlier contributions may
+                reinforce one another while others
+                may partially cancel.
+            </p>
+
+            <example xml:id="ex-so5-constant-oscillatory-forcing">
+
+                <title>Constant External Forcing</title>
+
+                <statement>
+
+                    <p>
+                        Use convolution to solve
+                        <md>
+                            <mrow>
+                                y''+4y\amp=8,
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Using the impulse response
+                        from the preceding example,
+                        <md>
+                            <mrow>
+                                y(t)
+                                \amp=
+                                \frac{1}{2}
+                                \int_0^t
+                                8\sin(2(t-\tau))\,d\tau
+                            </mrow>
+                            <mrow>
+                                \amp=
+                                4\int_0^t
+                                \sin(2(t-\tau))\,d\tau.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Equivalently, by commutativity,
+                        <md>
+                            <mrow>
+                                y(t)
+                                \amp=
+                                4\int_0^t\sin(2\tau)\,d\tau
+                            </mrow>
+                            <mrow>
+                                \amp=
+                                -2[\cos(2\tau)]_0^t
+                            </mrow>
+                            <mrow>
+                                \amp=
+                                2[1-\cos(2t)].
+                            </mrow>
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <example xml:id="ex-so5-finite-duration-forcing">
+
+                <title>Forcing That Acts for a Finite Duration</title>
+
+                <statement>
+
+                    <p>
+                        Use convolution to solve
+                        <md>
+                            <mrow>
+                                y''+4y
+                                \amp=
+                                8[u(t-1)-u(t-3)],
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The forcing function is
+                        equal to eight between
+                        times one and three,
+                        and zero elsewhere.
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            y(t)=
+                            \frac{1}{2}
+                            \int_0^t
+                            \sin(2(t-\tau))
+                            g(\tau)\,d\tau.
+                        </md>
+                    </p>
+
+                    <p>
+                        The portion of the integration
+                        interval that contributes
+                        to the response depends on
+                        the value of <m>t</m>.
+                    </p>
+
+                    <p>
+                        If <m>0\leq t\lt 1</m>,
+                        then the forcing has not
+                        yet acted, so
+                        <md>
+                            y(t)=0.
+                        </md>
+                    </p>
+
+                    <p>
+                        If <m>1\leq t\lt 3</m>,
+                        then
+                        <md>
+                            <mrow>
+                                y(t)
+                                \amp=
+                                4\int_1^t
+                                \sin(2(t-\tau))\,d\tau
+                            </mrow>
+                            <mrow>
+                                \amp=
+                                2[1-\cos(2(t-1))].
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        If <m>t\geq 3</m>, then
+                        <md>
+                            <mrow>
+                                y(t)
+                                \amp=
+                                4\int_1^3
+                                \sin(2(t-\tau))\,d\tau
+                            </mrow>
+                            <mrow>
+                                \amp=
+                                2[
+                                    \cos(2(t-3))
+                                    -\cos(2(t-1))
+                                ].
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Combining these expressions,
+                        we obtain
+                        <md>
+                            y(t)=
+                            \begin{cases}
+                                0,
+                                \amp 0\leq t\lt 1,\\
+                                2[1-\cos(2(t-1))],
+                                \amp 1\leq t\lt 3,\\
+                                2[\cos(2(t-3))-\cos(2(t-1))],
+                                \amp t\geq 3.
+                            \end{cases}
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                This example provides another
+                explanation of an observation
+                from SO4:
+                removing an external influence
+                does not necessarily remove its
+                effects.
+            </p>
+
+            <p>
+                For <m>t\geq 3</m>, the convolution
+                integral still includes the
+                contributions of the forcing
+                function between times one and
+                three.
+                Those earlier contributions continue
+                to affect the current state through
+                the impulse response.
+            </p>
+
+        </subsubsection>
+
+
+        <!-- ============================================== -->
+        <!-- RESONANCE                                      -->
+        <!-- ============================================== -->
+
+        <subsubsection xml:id="sec-so5-convolution-resonance">
+
+            <title>Convolution and Resonance</title>
+
+            <p>
+                In SO2, we investigated the behavior
+                that occurs when the frequency of
+                an external forcing function matches
+                the natural frequency of an
+                undamped oscillatory system.
+            </p>
+
+            <p>
+                Convolution provides another way
+                of understanding this behavior.
+            </p>
+
+            <example xml:id="ex-so5-resonance">
+
+                <statement>
+
+                    <p>
+                        Use convolution to solve
+                        <md>
+                            <mrow>
+                                y''+4y\amp=8\cos(2t),
+                            </mrow>
+                            <mrow>
+                                y(0)\amp=0,
+                            </mrow>
+                            <mrow>
+                                y'(0)\amp=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The impulse response is
+                        <md>
+                            h(t)=\frac{1}{2}\sin(2t).
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            <mrow>
+                                y(t)
+                                \amp=
+                                \frac{1}{2}
+                                \int_0^t
+                                8\sin(2(t-\tau))
+                                \cos(2\tau)\,d\tau
+                            </mrow>
+                            <mrow>
+                                \amp=
+                                4\int_0^t
+                                \sin(2(t-\tau))
+                                \cos(2\tau)\,d\tau.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying a product-to-sum
+                        identity gives
+                        <md>
+                            \sin(2(t-\tau))\cos(2\tau)
+                            =
+                            \frac{1}{2}
+                            [\sin(2t)+\sin(2t-4\tau)].
+                        </md>
+                    </p>
+
+                    <p>
+                        Consequently,
+                        <md>
+                            <mrow>
+                                y(t)
+                                \amp=
+                                2\int_0^t
+                                [\sin(2t)+\sin(2t-4\tau)]
+                                \,d\tau
+                            </mrow>
+                            <mrow>
+                                \amp=
+                                2t\sin(2t)
+                                +
+                                \frac{1}{2}
+                                [\cos(2t-4\tau)]_0^t
+                            </mrow>
+                            <mrow>
+                                \amp=
+                                2t\sin(2t).
+                            </mrow>
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                The growing amplitude of the
+                solution can be understood through
+                the structure of the convolution
+                integral.
+            </p>
+
+            <p>
+                The product of the forcing function
+                and the delayed impulse response
+                contains a term that is constant
+                with respect to the integration
+                variable:
+                <md>
+                    \frac{1}{2}\sin(2t).
+                </md>
+            </p>
+
+            <p>
+                Integrating this term over an
+                interval of length <m>t</m>
+                produces a factor of <m>t</m>.
+                The resulting oscillations therefore
+                have an amplitude that grows
+                linearly with time.
+            </p>
+
+            <p>
+                From the perspective of convolution,
+                resonance arises here because the
+                matching frequencies produce a
+                contribution that accumulates without
+                the cancellation present in the
+                other oscillatory term.
+            </p>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ================================================== -->
+    <!-- NONZERO INITIAL CONDITIONS                         -->
+    <!-- ================================================== -->
+
+    <subsection xml:id="sec-so5-response-decomposition">
+
+        <title>Separating Initial Conditions and External Influences</title>
+
+        <p>
+            Our convolution representation has
+            thus far assumed zero initial conditions.
+            We now consider how this representation
+            changes when the system is already
+            in a nonzero state.
+        </p>
+
+        <p>
+            Consider the initial value problem
+            <md>
+                <mrow>
+                    ay''+by'+cy\amp=g(t),
+                </mrow>
+                <mrow>
+                    y(0)\amp=y_0,
+                </mrow>
+                <mrow>
+                    y'(0)\amp=v_0,
+                </mrow>
+            </md>
+            where the coefficients are constant
+            and <m>a\neq 0</m>.
+        </p>
+
+        <p>
+            Applying the Laplace transform gives
+            <md>
+                <mrow>
+                    a[s^2Y(s)-sy_0-v_0]
+                    \amp+
+                    b[sY(s)-y_0]+cY(s)
+                    =
+                    G(s).
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            Collecting the terms involving
+            <m>Y(s)</m> gives
+            <md>
+                (as^2+bs+c)Y(s)
+                =
+                G(s)+asy_0+av_0+by_0.
+            </md>
+        </p>
+
+        <p>
+            Consequently,
+            <md>
+                <mrow>
+                    Y(s)
+                    \amp=
+                    \frac{asy_0+av_0+by_0}{as^2+bs+c}
+                </mrow>
+                <mrow>
+                    \amp\qquad+
+                    \frac{G(s)}{as^2+bs+c}.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            The first term depends on the initial
+            conditions, while the second term
+            depends on the external forcing.
+        </p>
+
+        <p>
+            Let
+            <md>
+                <mrow>
+                    Y_{\mathrm{zi}}(s)
+                    \amp=
+                    \frac{asy_0+av_0+by_0}{as^2+bs+c},
+                </mrow>
+                <mrow>
+                    H(s)
+                    \amp=
+                    \frac{1}{as^2+bs+c}.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            We can then express the transformed
+            solution as
+            <md>
+                Y(s)=Y_{\mathrm{zi}}(s)+H(s)G(s).
+            </md>
+        </p>
+
+        <p>
+            Applying the inverse Laplace transform
+            gives
+            <md>
+                y(t)=y_{\mathrm{zi}}(t)+(h*g)(t).
+            </md>
+        </p>
+
         <assemblage>
-            <title>Laplace Transform of a Convolution</title>
+
+            <title>Decomposing the Response of a Linear System</title>
+
             <p>
-                For piecewise continuous functions <m>f(t)</m> and <m>g(t)</m>, 
+                The complete response of a linear
+                constant-coefficient system can be
+                expressed as
                 <md>
-                    \mathcal{L}(f(t)*g(t)) = \mathcal{L}(f(t))\mathcal{L}(g(t)) = F(s)G(s)
+                    y(t)=
+                    y_{\mathrm{zi}}(t)+y_{\mathrm{zs}}(t),
+                </md>
+                where
+                <ul>
+                    <li>
+                        <p>
+                            The zero-input response
+                            <m>y_{\mathrm{zi}}</m>
+                            describes the evolution
+                            of the system due to its
+                            initial conditions alone.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The zero-state response
+                            <m>y_{\mathrm{zs}}</m>
+                            describes the evolution
+                            of the system due to the
+                            external forcing alone.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+
+            <p>
+                If <m>h</m> is the impulse response
+                of the system and <m>g</m> is the
+                forcing function, then
+                <md>
+                    y_{\mathrm{zs}}(t)
+                    =
+                    (h*g)(t).
                 </md>
             </p>
+
             <p>
-                This directly implies another characterization of the convolution, namely that 
+                Consequently,
                 <md>
-                    f(t)*g(t) = \inv{\mathcal{L}}(F(s)G(s))
+                    y(t)=
+                    y_{\mathrm{zi}}(t)
+                    +
+                    \int_0^t
+                    h(t-\tau)g(\tau)\,d\tau.
                 </md>
-                provided that <m>f,g</m> are of exponential order.
             </p>
+
         </assemblage>
 
-        <example>
+        <p>
+            This representation makes explicit the
+            distinction between the influence of
+            the initial state and the accumulated
+            influence of external forcing.
+        </p>
+
+        <example xml:id="ex-so5-damped-response-decomposition">
+
+            <title>Initial State and Constant External Forcing</title>
+
             <statement>
+
                 <p>
-                    We can compute <m>e^t*\cos(t)</m> by using the above statement.                  
+                    Use convolution to solve
+                    <md>
+                        <mrow>
+                            y''+3y'+2y\amp=6,
+                        </mrow>
+                        <mrow>
+                            y(0)\amp=1,
+                        </mrow>
+                        <mrow>
+                            y'(0)\amp=0.
+                        </mrow>
+                    </md>
+                    Identify the zero-input and
+                    zero-state responses.
                 </p>
-                <p>
-                    <m>\mathcal{L}(e^t) = \dfrac{1}{s-1}</m> and <m>\mathcal{L}(\cos (t)) = \dfrac{s}{s^2+1}</m>, so
-                    <md>
-                        F(s)G(s) = \dfrac{s}{(s-1)(s^2+1)}
-                    </md>
-                    After partial fraction decomposition, we get
-                    <md>
-                        F(s)G(s) = \dfrac{1/2}{s-1} - \dfrac{(1/2)s}{s^2+1} + \dfrac{1/2}{s^2+1}
-                    </md>
-                    so that
-                    <md>
-                        f*g = \inv{\mathcal{L}}\lrpar{\dfrac{1/2}{s-1} - \dfrac{(1/2)s}{s^2+1} + \dfrac{1/2}{s^2+1}}
-                    </md>
-                    which is given by
-                    <md>
-                        f*g = \dfrac{1}{2}(e^t - \cos (t) + \sin (t))
-                    </md>
-                </p>
+
             </statement>
+
+            <solution>
+
+                <p>
+                    We begin by determining the
+                    zero-input response.
+                    This is the solution to
+                    <md>
+                        <mrow>
+                            y_{\mathrm{zi}}''
+                            +3y_{\mathrm{zi}}'
+                            +2y_{\mathrm{zi}}
+                            \amp=0,
+                        </mrow>
+                        <mrow>
+                            y_{\mathrm{zi}}(0)\amp=1,
+                        </mrow>
+                        <mrow>
+                            y_{\mathrm{zi}}'(0)\amp=0.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    The characteristic polynomial is
+                    <md>
+                        r^2+3r+2=(r+1)(r+2),
+                    </md>
+                    so
+                    <md>
+                        y_{\mathrm{zi}}(t)
+                        =
+                        c_1e^{-t}+c_2e^{-2t}.
+                    </md>
+                </p>
+
+                <p>
+                    Applying the initial conditions
+                    gives
+                    <md>
+                        <mrow>
+                            c_1+c_2\amp=1,
+                        </mrow>
+                        <mrow>
+                            -c_1-2c_2\amp=0.
+                        </mrow>
+                    </md>
+                    Hence,
+                    <md>
+                        y_{\mathrm{zi}}(t)
+                        =
+                        2e^{-t}-e^{-2t}.
+                    </md>
+                </p>
+
+                <p>
+                    Next, determine the impulse
+                    response of the system.
+                    The transfer function is
+                    <md>
+                        <mrow>
+                            H(s)
+                            \amp=
+                            \frac{1}{s^2+3s+2}
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{1}{(s+1)(s+2)}
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{1}{s+1}
+                            -
+                            \frac{1}{s+2}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Therefore,
+                    <md>
+                        h(t)=e^{-t}-e^{-2t}.
+                    </md>
+                </p>
+
+                <p>
+                    Since the forcing function
+                    is <m>g(t)=6</m>, the zero-state
+                    response is
+                    <md>
+                        <mrow>
+                            y_{\mathrm{zs}}(t)
+                            \amp=
+                            (h*g)(t)
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            6\int_0^t
+                            (e^{-\tau}-e^{-2\tau})\,d\tau
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            6\left[
+                                -e^{-\tau}
+                                +\frac{1}{2}e^{-2\tau}
+                            \right]_0^t
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            3-6e^{-t}+3e^{-2t}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Combining the two responses gives
+                    <md>
+                        <mrow>
+                            y(t)
+                            \amp=
+                            y_{\mathrm{zi}}(t)
+                            +y_{\mathrm{zs}}(t)
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            (2e^{-t}-e^{-2t})
+                            +(3-6e^{-t}+3e^{-2t})
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            3-4e^{-t}+2e^{-2t}.
+                        </mrow>
+                    </md>
+                </p>
+
+            </solution>
+
         </example>
+
+        <figure xml:id="fig-so5-response-decomposition">
+
+            <caption>
+                The complete response of a linear
+                system is the sum of its zero-input
+                response and its zero-state response.
+                The latter is determined by convolving
+                the external forcing with the impulse
+                response of the system.
+            </caption>
+
+            <interactive
+                label="so5-response-decomposition"
+                platform="doenetml"
+                width="95%"
+                aspect="3:2">
+
+                <slate surface="doenetml">
+                    <xi:include
+                        href="img/so5-response-decomposition.doenetml"
+                        parse="text"/>
+                </slate>
+
+            </interactive>
+
+        </figure>
+
+        <p>
+            Notice that, in this example, the
+            zero-input response approaches zero:
+            <md>
+                \lim_{t\to\infty}
+                y_{\mathrm{zi}}(t)=0.
+            </md>
+        </p>
+
+        <p>
+            The zero-state response approaches
+            a nonzero constant:
+            <md>
+                \lim_{t\to\infty}
+                y_{\mathrm{zs}}(t)=3.
+            </md>
+        </p>
+
+        <p>
+            Consequently, the long-term behavior
+            of the complete solution is determined
+            by the external forcing rather than
+            by the initial conditions.
+        </p>
+
+        <p>
+            This is not true for every linear
+            differential equation.
+            Whether the influence of the initial
+            conditions disappears depends on the
+            structure of the homogeneous solutions.
+        </p>
+
+        <p>
+            In particular, if the characteristic
+            roots have strictly negative real parts,
+            then the zero-input response decays
+            to zero.
+            If the characteristic roots have zero
+            or positive real parts, some contributions
+            from the initial conditions may persist
+            or grow.
+        </p>
+
+        <exercise xml:id="exer-so5-response-decomposition">
+
+            <statement>
+
+                <p>
+                    Consider the initial value problem
+                    <md>
+                        <mrow>
+                            y''+3y'+2y\amp=4,
+                        </mrow>
+                        <mrow>
+                            y(0)\amp=2,
+                        </mrow>
+                        <mrow>
+                            y'(0)\amp=-1.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Determine the following.
+                    <ol>
+                        <li>
+                            <p>
+                                The zero-input response.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                The impulse response.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                The zero-state response,
+                                using convolution.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                The complete solution.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                The long-term behavior
+                                of the solution.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+
+            </statement>
+
+            <answer>
+
+                <p>
+                    <ol>
+                        <li>
+                            <p>
+                                <m>
+                                    y_{\mathrm{zi}}(t)
+                                    =
+                                    3e^{-t}-e^{-2t}
+                                </m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>
+                                    h(t)=e^{-t}-e^{-2t}
+                                </m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>
+                                    y_{\mathrm{zs}}(t)
+                                    =
+                                    2-4e^{-t}+2e^{-2t}
+                                </m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>
+                                    y(t)=2-e^{-t}+e^{-2t}
+                                </m>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>
+                                    \displaystyle
+                                    \lim_{t\to\infty}y(t)=2
+                                </m>.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+
+            </answer>
+
+        </exercise>
+
     </subsection>
+
+
+    <!-- ================================================== -->
+    <!-- CONNECTION TO HIGHER-ORDER EQUATIONS               -->
+    <!-- ================================================== -->
+
+    <subsection xml:id="sec-so5-higher-order">
+
+        <title>Extending the Representation to Higher-Order Equations</title>
+
+        <p>
+            Although our examples have primarily
+            involved second-order differential
+            equations, the relationship between
+            convolution and external forcing is
+            not restricted to second-order systems.
+        </p>
+
+        <p>
+            Consider a linear constant-coefficient
+            differential equation of order <m>n</m>:
+            <md>
+                a_ny^{(n)}
+                +a_{n-1}y^{(n-1)}
+                +\cdots
+                +a_1y'
+                +a_0y
+                =
+                g(t),
+            </md>
+            where <m>a_n\neq 0</m> and
+            <m>n\geq 1</m>.
+        </p>
+
+        <p>
+            Suppose all initial conditions are zero.
+            Applying the Laplace transform gives
+            <md>
+                (a_ns^n+a_{n-1}s^{n-1}
+                +\cdots+a_1s+a_0)Y(s)
+                =
+                G(s).
+            </md>
+        </p>
+
+        <p>
+            Define the polynomial
+            <md>
+                P(s)=
+                a_ns^n+a_{n-1}s^{n-1}
+                +\cdots+a_1s+a_0.
+            </md>
+        </p>
+
+        <p>
+            Then
+            <md>
+                Y(s)=\frac{1}{P(s)}G(s).
+            </md>
+        </p>
+
+        <p>
+            Consequently, if
+            <md>
+                h(t)=
+                \inv{\mathcal{L}}
+                \left(
+                    \frac{1}{P(s)}
+                \right),
+            </md>
+            then
+            <md>
+                y(t)=(h*g)(t).
+            </md>
+        </p>
+
+        <p>
+            Notice that the polynomial <m>P</m>
+            is the same polynomial that we would
+            obtain by constructing the characteristic
+            equation of the associated homogeneous
+            differential equation.
+        </p>
+
+        <p>
+            Thus, the characteristic polynomial
+            determines not only the structure of
+            the homogeneous solutions, but also
+            the impulse response through which
+            external influences accumulate.
+        </p>
+
+        <example xml:id="ex-so5-third-order">
+
+            <title>A Third-Order Differential Equation</title>
+
+            <statement>
+
+                <p>
+                    Determine the impulse response
+                    associated with
+                    <md>
+                        y'''+3y''+3y'+y=g(t).
+                    </md>
+                    Express the zero-state response
+                    in terms of the forcing function.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The transfer function is
+                    <md>
+                        <mrow>
+                            H(s)
+                            \amp=
+                            \frac{1}{s^3+3s^2+3s+1}
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \frac{1}{(s+1)^3}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Recall that
+                    <md>
+                        \mathcal{L}(t^2e^{-t})
+                        =
+                        \frac{2}{(s+1)^3}.
+                    </md>
+                </p>
+
+                <p>
+                    Therefore,
+                    <md>
+                        h(t)=\frac{1}{2}t^2e^{-t}.
+                    </md>
+                </p>
+
+                <p>
+                    The zero-state response is
+                    consequently
+                    <md>
+                        y(t)=
+                        \frac{1}{2}
+                        \int_0^t
+                        (t-\tau)^2e^{-(t-\tau)}
+                        g(\tau)\,d\tau.
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+        <p>
+            The repeated characteristic root
+            <m>r=-1</m> of multiplicity three
+            produces the polynomial factor
+            <m>t^2</m> in the impulse response.
+        </p>
+
+        <p>
+            This is consistent with the structure
+            of repeated-root solutions that we
+            developed in SO1.
+        </p>
+
+    </subsection>
+
+
+    <!-- ================================================== -->
+    <!-- SYNTHESIS                                          -->
+    <!-- ================================================== -->
+
+    <subsection xml:id="sec-so5-synthesis">
+
+        <title>Synthesis: Understanding Accumulated Influence</title>
+
+        <p>
+            Convolution provides a mathematical
+            representation of how continuously
+            distributed influences combine.
+        </p>
+
+        <p>
+            We motivated convolution by considering
+            the response of a system to a collection
+            of discrete impulses:
+            <md>
+                y(t)=
+                \sum_{a_i\leq t}
+                J_i h(t-a_i).
+            </md>
+        </p>
+
+        <p>
+            By approximating a continuously acting
+            forcing function with increasingly
+            small impulses, we obtained the
+            Riemann sum
+            <md>
+                \sum_{i=1}^n
+                g(\tau_i)h(t-\tau_i)\Delta\tau.
+            </md>
+        </p>
+
+        <p>
+            Taking the limit of these approximations
+            led to the convolution integral
+            <md>
+                (h*g)(t)=
+                \int_0^t
+                h(t-\tau)g(\tau)\,d\tau.
+            </md>
+        </p>
+
+        <p>
+            We subsequently investigated convolution
+            as an operation on functions, independently
+            of its original differential equation
+            motivation.
+        </p>
+
+        <p>
+            The geometric interpretation of
+            convolution emphasized the changing
+            relationship between two functions
+            as one is reflected and translated
+            relative to the other.
+            The algebraic properties of convolution
+            emphasized its compatibility with
+            linearity and superposition.
+        </p>
+
+        <p>
+            The convolution theorem established
+            the correspondence
+            <md>
+                \mathcal{L}(f*g)=FG.
+            </md>
+            This relationship allows us to move
+            between an integral representation
+            in the time domain and a multiplicative
+            representation in the Laplace domain.
+        </p>
+
+        <table xml:id="table-so5-representations">
+
+            <caption>
+                Corresponding representations of
+                external influences and system responses.
+            </caption>
+
+            <tabular>
+
+                <row header="yes" bottom="minor">
+                    <cell>Mathematical object</cell>
+                    <cell>Time domain</cell>
+                    <cell>Laplace domain</cell>
+                </row>
+
+                <row>
+                    <cell>External forcing</cell>
+                    <cell><m>g(t)</m></cell>
+                    <cell><m>G(s)</m></cell>
+                </row>
+
+                <row>
+                    <cell>Impulse response</cell>
+                    <cell><m>h(t)</m></cell>
+                    <cell><m>H(s)</m></cell>
+                </row>
+
+                <row>
+                    <cell>Zero-state response</cell>
+                    <cell><m>(h*g)(t)</m></cell>
+                    <cell><m>H(s)G(s)</m></cell>
+                </row>
+
+                <row>
+                    <cell>Delayed unit impulse</cell>
+                    <cell><m>\delta(t-a)</m></cell>
+                    <cell><m>e^{-as}</m></cell>
+                </row>
+
+                <row>
+                    <cell>Delayed impulse response</cell>
+                    <cell><m>u(t-a)h(t-a)</m></cell>
+                    <cell><m>e^{-as}H(s)</m></cell>
+                </row>
+
+            </tabular>
+
+        </table>
+
+        <p>
+            Returning to differential equations,
+            we found that the complete response
+            of a linear constant-coefficient system
+            can be expressed as
+            <md>
+                y(t)=
+                y_{\mathrm{zi}}(t)
+                +
+                \int_0^t
+                h(t-\tau)g(\tau)\,d\tau.
+            </md>
+        </p>
+
+        <p>
+            This expression brings together several
+            ideas developed throughout the
+            second-order module.
+        </p>
+
+        <p>
+            <ul>
+                <li>
+                    <p>
+                        The characteristic polynomial
+                        determines the structure of
+                        the homogeneous solutions
+                        and the impulse response.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        The initial conditions
+                        determine the zero-input
+                        response.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        The external forcing
+                        determines the influences
+                        acting on the system
+                        throughout time.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        The convolution of the
+                        forcing function with the
+                        impulse response determines
+                        how those influences
+                        accumulate.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Superposition combines the
+                        contributions of the initial
+                        conditions and the external
+                        forcing.
+                    </p>
+                </li>
+            </ul>
+        </p>
+
+        <assemblage>
+
+            <title>The Central Idea of SO5</title>
+
+            <p>
+                Convolution combines the history
+                of an external influence with
+                the manner in which a system
+                responds to that influence.
+            </p>
+
+            <p>
+                The convolution theorem allows
+                this accumulation to be represented
+                algebraically in the Laplace domain.
+            </p>
+
+            <p>
+                Once the impulse response of a
+                linear time-invariant system is
+                known, its zero-state response
+                to an admissible forcing function
+                can be represented by a convolution.
+            </p>
+
+        </assemblage>
+
+        <p>
+            The mathematical structure of the
+            differential equation therefore tells
+            us more than how to construct an
+            individual solution.
+            It tells us how the system responds
+            to an entire class of external
+            influences.
+        </p>
+
+        <p>
+            In SO6, we will investigate how these
+            mathematical structures arise in
+            physical systems.
+            In particular, we will examine how
+            the parameters of mechanical and
+            electrical systems determine their
+            characteristic roots, their impulse
+            responses, and their responses to
+            external forcing.
+        </p>
+
+        <p>
+            The question will no longer be simply
+            whether we can solve the differential
+            equation.
+            Instead, we will investigate how the
+            mathematical properties of its solutions
+            explain the behavior of the system
+            being modeled.
+        </p>
+
+    </subsection>
+
 </section>

@@ -1,0 +1,73 @@
+<p>
+    Consider the homogeneous differential equation
+    <m>y''+by'+cy=0</m>.
+</p>
+
+<p>
+    Its characteristic polynomial is
+    <m>P(r)=r^2+br+c</m>.
+</p>
+
+<slider name="b"
+        from="-4"
+        to="4"
+        step="0.5"
+        initialValue="3"
+        showValue="true">
+    <label>Coefficient b</label>
+</slider>
+
+<slider name="c"
+        from="-4"
+        to="6"
+        step="0.5"
+        initialValue="2"
+        showValue="true">
+    <label>Coefficient c</label>
+</slider>
+
+<graph xmin="-6"
+       xmax="6"
+       ymin="-10"
+       ymax="25">
+
+    <xLabel>r</xLabel>
+    <yLabel>P(r)</yLabel>
+
+    <function>
+        x^2+$b*x+$c
+    </function>
+
+</graph>
+
+<p>
+    The discriminant is
+    <m>\Delta=b^2-4c</m>.
+</p>
+
+<p>
+    Current discriminant:
+    <math simplify>$b^2-4*$c</math>
+</p>
+
+<p>
+    Investigate combinations of the coefficients
+    for which the characteristic polynomial has:
+</p>
+
+<ul>
+    <li>Two distinct real roots.</li>
+    <li>One repeated real root.</li>
+    <li>No real roots.</li>
+</ul>
+
+<p>
+    How does each case affect the denominator
+    of the transformed solution?
+</p>
+
+<p>
+    What types of functions would you expect
+    to appear after applying the inverse
+    Laplace transform?
+</p>

@@ -1,0 +1,86 @@
+<p>
+    Consider the periodically forced system
+    <m>y''+3y'+2y=P\cos t</m>,
+    with initial conditions
+    <m>y(0)=a</m> and <m>y'(0)=b</m>.
+</p>
+
+<slider name="a" from="-3" to="3" step="0.5"
+        initialValue="0" showValue="true">
+    <label>Initial displacement a</label>
+</slider>
+
+<slider name="b" from="-4" to="4" step="0.5"
+        initialValue="0" showValue="true">
+    <label>Initial velocity b</label>
+</slider>
+
+<slider name="p" from="0" to="15" step="1"
+        initialValue="10" showValue="true">
+    <label>Forcing amplitude P</label>
+</slider>
+
+<graph xmin="0" xmax="12" ymin="-8" ymax="8">
+
+    <xLabel>t</xLabel>
+    <yLabel>Displacement</yLabel>
+
+    <function name="transient" styleNumber="2">
+        (2*$a+$b-$p/2)*e^(-x)
+        +(2*$p/5-$a-$b)*e^(-2*x)
+    </function>
+
+    <function name="steady" styleNumber="3">
+        ($p/10)*cos(x)+(3*$p/10)*sin(x)
+    </function>
+
+    <function name="complete" styleNumber="1">
+        (2*$a+$b-$p/2)*e^(-x)
+        +(2*$p/5-$a-$b)*e^(-2*x)
+        +($p/10)*cos(x)+(3*$p/10)*sin(x)
+    </function>
+
+    <legend position="upperright">
+
+        <label forObject="$transient">
+            Transient response
+        </label>
+
+        <label forObject="$steady">
+            Steady-state response
+        </label>
+
+        <label forObject="$complete">
+            Complete response
+        </label>
+
+    </legend>
+
+</graph>
+
+<p>
+    Steady-state amplitude:
+    <math simplify>$p/sqrt(10)</math>
+</p>
+
+<p>
+    Change the initial conditions while holding
+    the forcing amplitude constant.
+    Which response remains unchanged?
+</p>
+
+<p>
+    Explain why the complete response approaches
+    the steady-state response as time increases.
+</p>
+
+<p>
+    Set the forcing amplitude equal to 10.
+    Find initial conditions for which there is
+    no transient response.
+</p>
+
+<p>
+    Set the forcing amplitude equal to zero.
+    Interpret the resulting motion.
+</p>

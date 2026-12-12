@@ -81,10 +81,10 @@
             A linear differential equation of order
             <m>n</m> with constant coefficients can be
             written in the form
-            <me>
+            <md>
                 a_ny^{(n)}+a_{n-1}y^{(n-1)}
                 +\cdots+a_1y'+a_0y=f(x),
-            </me>
+            </md>
             where <m>a_0,a_1,\ldots,a_n</m> are constants
             and <m>a_n\neq 0</m>.
         </p>
@@ -105,11 +105,11 @@
                     A constant-coefficient linear differential
                     operator of order <m>n</m> is an operator
                     of the form
-                    <me>
+                    <md>
                         L[y]=a_ny^{(n)}
                         +a_{n-1}y^{(n-1)}
                         +\cdots+a_1y'+a_0y,
-                    </me>
+                    </md>
                     where the coefficients are constants
                     and <m>a_n\neq 0</m>.
                 </p>
@@ -129,14 +129,14 @@
             The operator notation allows us to represent
             a linear differential equation more compactly
             as
-            <me>L[y]=f(x).</me>
+            <md>L[y]=f(x).</md>
         </p>
 
         <p>
             When <m>f(x)=0</m>, the equation is
             <term>homogeneous</term>. Thus, a linear
             homogeneous differential equation has the form
-            <me>L[y]=0.</me>
+            <md>L[y]=0.</md>
         </p>
 
         <example>
@@ -145,7 +145,7 @@
 
                 <p>
                     Consider the differential operator
-                    <me>L[y]=y''-3y'+2y.</me>
+                    <md>L[y]=y''-3y'+2y.</md>
                 </p>
 
                 <p>
@@ -222,10 +222,10 @@
                     be sufficiently differentiable functions,
                     and let <m>c_1,c_2</m> be constants.
                     Then
-                    <me>
+                    <md>
                         L[c_1u+c_2v]
                         =c_1L[u]+c_2L[v].
-                    </me>
+                    </md>
                 </p>
 
             </statement>
@@ -236,10 +236,10 @@
                     Differentiation distributes over sums
                     and commutes with multiplication by
                     constants. In particular,
-                    <me>
+                    <md>
                         (c_1u+c_2v)^{(k)}
                         =c_1u^{(k)}+c_2v^{(k)}.
-                    </me>
+                    </md>
                 </p>
 
                 <p>
@@ -296,7 +296,7 @@
 
         <p>
             Then
-            <me>L[y_1]=0\qquad\text{and}\qquad L[y_2]=0.</me>
+            <md>L[y_1]=0\qquad\text{and}\qquad L[y_2]=0.</md>
         </p>
 
         <p>
@@ -331,9 +331,9 @@
                     solutions to a linear homogeneous
                     differential equation
                     <m>L[y]=0</m>, then
-                    <me>
+                    <md>
                         y=c_1y_1+c_2y_2+\cdots+c_ky_k
-                    </me>
+                    </md>
                     is also a solution for every choice
                     of constants <m>c_1,c_2,\ldots,c_k</m>.
                 </p>
@@ -367,11 +367,11 @@
 
                 <p>
                     Show that every function of the form
-                    <me>
+                    <md>
                         y=c_1\cos x+c_2\sin x
-                    </me>
+                    </md>
                     satisfies
-                    <me>y''+y=0.</me>
+                    <md>y''+y=0.</md>
                 </p>
 
             </statement>
@@ -398,7 +398,7 @@
                 <p>
                     By the principle of superposition,
                     every linear combination
-                    <me>y=c_1\cos x+c_2\sin x</me>
+                    <md>y=c_1\cos x+c_2\sin x</md>
                     also satisfies the equation.
                 </p>
 
@@ -452,9 +452,9 @@
                 <p>
                     In operator notation, the solution
                     space is the collection
-                    <me>
+                    <md>
                         \mathcal{S}=\{y:L[y]=0\}.
-                    </me>
+                    </md>
                 </p>
 
             </statement>
@@ -512,7 +512,7 @@
                     superposition cannot be applied
                     directly to the nonlinear differential
                     equation
-                    <me>y'=y^2.</me>
+                    <md>y'=y^2.</md>
                 </p>
 
             </statement>
@@ -522,13 +522,13 @@
                 <p>
                     On the interval <m>(0,\infty)</m>,
                     the function
-                    <me>y_1=-\frac{1}{x}</me>
+                    <md>y_1=-\frac{1}{x}</md>
                     satisfies the differential equation.
                 </p>
 
                 <p>
                     However, its constant multiple
-                    <me>y_2=-\frac{2}{x}</me>
+                    <md>y_2=-\frac{2}{x}</md>
                     satisfies
                     <md>
                         <mrow>
@@ -576,12 +576,12 @@
 
         <p>
             Consider the first-order differential equation
-            <me>y'+y=0.</me>
+            <md>y'+y=0.</md>
         </p>
 
         <p>
             Its general solution is
-            <me>y=ce^{-x}.</me>
+            <md>y=ce^{-x}.</md>
         </p>
 
         <p>
@@ -594,38 +594,38 @@
         <p>
             Now consider the second-order differential
             equation
-            <me>y''+y=0.</me>
+            <md>y''+y=0.</md>
         </p>
 
         <p>
             We have already established that every
             function of the form
-            <me>y=c_1\cos x+c_2\sin x</me>
+            <md>y=c_1\cos x+c_2\sin x</md>
             satisfies the equation.
         </p>
 
         <p>
             If we impose the initial condition
             <m>y(0)=2</m>, then
-            <me>c_1=2.</me>
+            <md>c_1=2.</md>
         </p>
 
         <p>
             However, this condition places no restriction
             on <m>c_2</m>. Every function of the form
-            <me>y=2\cos x+c_2\sin x</me>
+            <md>y=2\cos x+c_2\sin x</md>
             satisfies both the differential equation
             and the initial condition.
         </p>
 
         <p>
             Differentiating the general solution gives
-            <me>y'=-c_1\sin x+c_2\cos x.</me>
+            <md>y'=-c_1\sin x+c_2\cos x.</md>
         </p>
 
         <p>
             Therefore,
-            <me>y'(0)=c_2.</me>
+            <md>y'(0)=c_2.</md>
         </p>
 
         <p>
@@ -680,10 +680,10 @@
 
                 <p>
                     Consider the linear differential equation
-                    <me>
+                    <md>
                         a_ny^{(n)}+a_{n-1}y^{(n-1)}
                         +\cdots+a_1y'+a_0y=f(x),
-                    </me>
+                    </md>
                     where the coefficients are constants,
                     <m>a_n\neq 0</m>, and <m>f</m>
                     is continuous on an interval <m>I</m>.
@@ -736,7 +736,7 @@
 
                 <p>
                     Consider the family
-                    <me>y=c_1e^x+c_2(3e^x).</me>
+                    <md>y=c_1e^x+c_2(3e^x).</md>
                 </p>
 
                 <p>
@@ -751,14 +751,14 @@
                 <p>
                     Factoring the common exponential
                     function gives
-                    <me>y=(c_1+3c_2)e^x.</me>
+                    <md>y=(c_1+3c_2)e^x.</md>
                 </p>
 
                 <p>
                     Since <m>c_1+3c_2</m> can be
                     represented by a single constant,
                     the family can be rewritten as
-                    <me>y=ce^x.</me>
+                    <md>y=ce^x.</md>
                 </p>
 
                 <p>
@@ -782,12 +782,12 @@
                     defined on a common interval are
                     <term>linearly independent</term>
                     if the equation
-                    <me>
+                    <md>
                         c_1y_1+c_2y_2+\cdots+c_ky_k=0
-                    </me>
+                    </md>
                     holds identically on that interval
                     only when
-                    <me>c_1=c_2=\cdots=c_k=0.</me>
+                    <md>c_1=c_2=\cdots=c_k=0.</md>
                 </p>
 
                 <p>
@@ -824,18 +824,18 @@
 
                 <p>
                     Suppose that
-                    <me>c_1\cos x+c_2\sin x=0</me>
+                    <md>c_1\cos x+c_2\sin x=0</md>
                     for every <m>x\in\R</m>.
                 </p>
 
                 <p>
                     Evaluating at <m>x=0</m> gives
-                    <me>c_1=0.</me>
+                    <md>c_1=0.</md>
                 </p>
 
                 <p>
                     Evaluating at <m>x=\pi/2</m> gives
-                    <me>c_2=0.</me>
+                    <md>c_2=0.</md>
                 </p>
 
                 <p>
@@ -865,10 +865,10 @@
                     differentiable functions
                     <m>y_1</m> and <m>y_2</m> is
                     the function
-                    <me>
+                    <md>
                         W[y_1,y_2](x)
                         =y_1(x)y_2'(x)-y_2(x)y_1'(x).
-                    </me>
+                    </md>
                 </p>
 
             </statement>
@@ -883,7 +883,7 @@
 
                 <p>
                     If
-                    <me>W[y_1,y_2](x_0)\neq 0</me>
+                    <md>W[y_1,y_2](x_0)\neq 0</md>
                     at some point <m>x_0</m> in a
                     common interval of definition,
                     then <m>y_1</m> and <m>y_2</m>
@@ -970,9 +970,9 @@
                     <m>n</m> linearly independent solutions,
                     then every solution can be expressed
                     uniquely in the form
-                    <me>
+                    <md>
                         y=c_1y_1+c_2y_2+\cdots+c_ny_n.
-                    </me>
+                    </md>
                 </p>
 
             </statement>
@@ -1029,7 +1029,7 @@
 
         <p>
             Consider an equation of the form
-            <me>ay''+by'+cy=0,</me>
+            <md>ay''+by'+cy=0,</md>
             where <m>a,b,c</m> are constants and
             <m>a\neq 0</m>.
         </p>
@@ -1045,7 +1045,7 @@
         <p>
             Exponential functions have precisely this
             property. If
-            <me>y=e^{rx},</me>
+            <md>y=e^{rx},</md>
             then
             <md>
                 <mrow>y'\amp=re^{rx},</mrow>
@@ -1081,7 +1081,7 @@
             Since <m>e^{rx}\neq 0</m>, the exponential
             function satisfies the differential equation
             precisely when
-            <me>ar^2+br+c=0.</me>
+            <md>ar^2+br+c=0.</md>
         </p>
 
         <definition xml:id="def-so1-characteristic-polynomial">
@@ -1092,20 +1092,20 @@
 
                 <p>
                     Associated with the differential operator
-                    <me>
+                    <md>
                         L[y]=a_ny^{(n)}+a_{n-1}y^{(n-1)}
                         +\cdots+a_1y'+a_0y
-                    </me>
+                    </md>
                     is the <term>characteristic polynomial</term>
-                    <me>
+                    <md>
                         P(r)=a_nr^n+a_{n-1}r^{n-1}
                         +\cdots+a_1r+a_0.
-                    </me>
+                    </md>
                 </p>
 
                 <p>
                     The equation
-                    <me>P(r)=0</me>
+                    <md>P(r)=0</md>
                     is called the
                     <term>characteristic equation</term>.
                 </p>
@@ -1118,7 +1118,7 @@
             The characteristic polynomial describes
             the action of the differential operator
             on exponential functions:
-            <me>L[e^{rx}]=P(r)e^{rx}.</me>
+            <md>L[e^{rx}]=P(r)e^{rx}.</md>
         </p>
 
         <p>
@@ -1157,7 +1157,7 @@
                 <p>
                     Determine the characteristic equation
                     associated with
-                    <me>y''-5y'+6y=0.</me>
+                    <md>y''-5y'+6y=0.</md>
                 </p>
 
                 <p>
@@ -1185,8 +1185,8 @@
                     The characteristic roots are
                     <m>r=2</m> and <m>r=3</m>.
                     Consequently,
-                    <me>y_1=e^{2x}\qquad\text{and}\qquad
-                        y_2=e^{3x}</me>
+                    <md>y_1=e^{2x}\qquad\text{and}\qquad
+                        y_2=e^{3x}</md>
                     satisfy the differential equation.
                 </p>
 
@@ -1197,9 +1197,9 @@
         <p>
             For a second-order equation, the characteristic
             roots are given by the quadratic formula:
-            <me>
+            <md>
                 r=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.
-            </me>
+            </md>
         </p>
 
         <p>
@@ -1253,11 +1253,11 @@
 
         <p>
             Then the functions
-            <me>
+            <md>
                 y_1=e^{r_1x}
                 \qquad\text{and}\qquad
                 y_2=e^{r_2x}
-            </me>
+            </md>
             both satisfy the differential equation.
         </p>
 
@@ -1299,9 +1299,9 @@
                     differential equation has distinct
                     real roots <m>r_1</m> and <m>r_2</m>,
                     then its general solution is
-                    <me>
+                    <md>
                         y=c_1e^{r_1x}+c_2e^{r_2x}.
-                    </me>
+                    </md>
                 </p>
 
             </statement>
@@ -1314,7 +1314,7 @@
 
                 <p>
                     Determine the general solution to
-                    <me>y''-6y'+5y=0.</me>
+                    <md>y''-6y'+5y=0.</md>
                 </p>
 
             </statement>
@@ -1337,7 +1337,7 @@
                     The characteristic roots are
                     <m>r=1</m> and <m>r=5</m>.
                     Therefore, the general solution is
-                    <me>y=c_1e^x+c_2e^{5x}.</me>
+                    <md>y=c_1e^x+c_2e^{5x}.</md>
                 </p>
 
             </solution>
@@ -1381,12 +1381,12 @@
 
                 <p>
                     Consequently, the general solution is
-                    <me>y=c_1e^{-x}+c_2e^{-2x}.</me>
+                    <md>y=c_1e^{-x}+c_2e^{-2x}.</md>
                 </p>
 
                 <p>
                     Differentiating gives
-                    <me>y'=-c_1e^{-x}-2c_2e^{-2x}.</me>
+                    <md>y'=-c_1e^{-x}-2c_2e^{-2x}.</md>
                 </p>
 
                 <p>
@@ -1402,7 +1402,7 @@
                     Solving the system gives
                     <m>c_1=2</m> and <m>c_2=1</m>.
                     Therefore, the solution is
-                    <me>y=2e^{-x}+e^{-2x}.</me>
+                    <md>y=2e^{-x}+e^{-2x}.</md>
                 </p>
 
             </solution>
@@ -1494,7 +1494,7 @@
                 <p>
                     Describe the long-term behavior of
                     the solutions to
-                    <me>y''-y=0.</me>
+                    <md>y''-y=0.</md>
                 </p>
 
             </statement>
@@ -1504,7 +1504,7 @@
                 <p>
                     The characteristic roots are
                     <m>-1</m> and <m>1</m>, so
-                    <me>y=c_1e^{-x}+c_2e^x.</me>
+                    <md>y=c_1e^{-x}+c_2e^x.</md>
                 </p>
 
                 <p>
@@ -1557,10 +1557,10 @@
             Repeating the same exponential function
             does not produce a second independent
             solution, since
-            <me>
+            <md>
                 c_1e^{rx}+c_2e^{rx}
                 =(c_1+c_2)e^{rx}.
-            </me>
+            </md>
         </p>
 
         <p>
@@ -1571,14 +1571,14 @@
 
         <p>
             Let
-            <me>L[y]=ay''+by'+cy</me>
+            <md>L[y]=ay''+by'+cy</md>
             and
-            <me>P(r)=ar^2+br+c.</me>
+            <md>P(r)=ar^2+br+c.</md>
         </p>
 
         <p>
             Consider the function
-            <me>y=xe^{rx}.</me>
+            <md>y=xe^{rx}.</md>
         </p>
 
         <p>
@@ -1617,12 +1617,12 @@
         <p>
             If <m>r</m> is a repeated root of the
             characteristic polynomial, then
-            <me>P(r)=0\qquad\text{and}\qquad P'(r)=0.</me>
+            <md>P(r)=0\qquad\text{and}\qquad P'(r)=0.</md>
         </p>
 
         <p>
             Consequently,
-            <me>L[xe^{rx}]=0.</me>
+            <md>L[xe^{rx}]=0.</md>
         </p>
 
         <p>
@@ -1662,14 +1662,14 @@
                     differential equation has a repeated
                     real root <m>r</m>, then its general
                     solution is
-                    <me>
+                    <md>
                         y=c_1e^{rx}+c_2xe^{rx}.
-                    </me>
+                    </md>
                 </p>
 
                 <p>
                     Equivalently,
-                    <me>y=(c_1+c_2x)e^{rx}.</me>
+                    <md>y=(c_1+c_2x)e^{rx}.</md>
                 </p>
 
             </statement>
@@ -1700,7 +1700,7 @@
 
                 <p>
                     Determine the general solution to
-                    <me>y''+2y'+y=0.</me>
+                    <md>y''+2y'+y=0.</md>
                 </p>
 
             </statement>
@@ -1726,7 +1726,7 @@
 
                 <p>
                     Therefore, the general solution is
-                    <me>y=(c_1+c_2x)e^{-x}.</me>
+                    <md>y=(c_1+c_2x)e^{-x}.</md>
                 </p>
 
             </solution>
@@ -1803,12 +1803,12 @@
 
                 <p>
                     The characteristic equation is
-                    <me>(r+2)^2=0.</me>
+                    <md>(r+2)^2=0.</md>
                 </p>
 
                 <p>
                     Therefore,
-                    <me>y=(c_1+c_2x)e^{-2x}.</me>
+                    <md>y=(c_1+c_2x)e^{-2x}.</md>
                 </p>
 
                 <p>
@@ -1835,7 +1835,7 @@
                 <p>
                     Thus, <m>c_2=5</m> and the
                     solution is
-                    <me>y=(2+5x)e^{-2x}.</me>
+                    <md>y=(2+5x)e^{-2x}.</md>
                 </p>
 
             </solution>
@@ -1868,7 +1868,7 @@
         <p>
             For a second-order differential equation,
             such roots occur as a complex conjugate pair
-            <me>r=\alpha\pm i\beta,</me>
+            <md>r=\alpha\pm i\beta,</md>
             where <m>\alpha,\beta\in\R</m> and
             <m>\beta\gt 0</m>.
         </p>
@@ -1902,10 +1902,10 @@
 
                 <p>
                     For every real number <m>\theta</m>,
-                    <me>
+                    <md>
                         e^{i\theta}
                         =\cos\theta+i\sin\theta.
-                    </me>
+                    </md>
                 </p>
 
             </statement>
@@ -1955,7 +1955,7 @@
 
         <p>
             Then
-            <me>e^{(\alpha+i\beta)x}=u(x)+iv(x).</me>
+            <md>e^{(\alpha+i\beta)x}=u(x)+iv(x).</md>
         </p>
 
         <p>
@@ -1980,7 +1980,7 @@
         <p>
             The real and imaginary parts must therefore
             vanish separately:
-            <me>L[u]=0\qquad\text{and}\qquad L[v]=0.</me>
+            <md>L[u]=0\qquad\text{and}\qquad L[v]=0.</md>
         </p>
 
         <p>
@@ -1992,7 +1992,7 @@
 
         <p>
             Their Wronskian is
-            <me>W[u,v](x)=\beta e^{2\alpha x}.</me>
+            <md>W[u,v](x)=\beta e^{2\alpha x}.</md>
         </p>
 
         <p>
@@ -2012,13 +2012,13 @@
                     a second-order linear homogeneous
                     differential equation with real
                     coefficients has roots
-                    <me>r=\alpha\pm i\beta,</me>
+                    <md>r=\alpha\pm i\beta,</md>
                     where <m>\beta\gt 0</m>, then
                     its general real-valued solution is
-                    <me>
+                    <md>
                         y=e^{\alpha x}
                         (c_1\cos(\beta x)+c_2\sin(\beta x)).
-                    </me>
+                    </md>
                 </p>
 
             </statement>
@@ -2031,7 +2031,7 @@
 
                 <p>
                     Determine the general solution to
-                    <me>y''+y'+y=0.</me>
+                    <md>y''+y'+y=0.</md>
                 </p>
 
             </statement>
@@ -2040,7 +2040,7 @@
 
                 <p>
                     The characteristic equation is
-                    <me>r^2+r+1=0.</me>
+                    <md>r^2+r+1=0.</md>
                 </p>
 
                 <p>
@@ -2058,13 +2058,13 @@
 
                 <p>
                     Therefore, the general solution is
-                    <me>
+                    <md>
                         y=e^{-x/2}
                         \left(
                         c_1\cos\left(\frac{\sqrt{3}}{2}x\right)
                         +c_2\sin\left(\frac{\sqrt{3}}{2}x\right)
                         \right).
-                    </me>
+                    </md>
                 </p>
 
             </solution>
@@ -2113,7 +2113,7 @@
 
         <p>
             The period of the trigonometric factor is
-            <me>T=\frac{2\pi}{\beta}.</me>
+            <md>T=\frac{2\pi}{\beta}.</md>
         </p>
 
         <p>
@@ -2195,19 +2195,19 @@
 
                 <p>
                     The characteristic equation is
-                    <me>r^2+2r+5=0.</me>
+                    <md>r^2+2r+5=0.</md>
                 </p>
 
                 <p>
                     Its roots are
-                    <me>r=-1\pm 2i.</me>
+                    <md>r=-1\pm 2i.</md>
                 </p>
 
                 <p>
                     Consequently,
-                    <me>
+                    <md>
                         y=e^{-x}(c_1\cos(2x)+c_2\sin(2x)).
-                    </me>
+                    </md>
                 </p>
 
                 <p>
@@ -2235,9 +2235,9 @@
                 <p>
                     Thus, <m>c_2=1</m> and the
                     solution is
-                    <me>
+                    <md>
                         y=e^{-x}(2\cos(2x)+\sin(2x)).
-                    </me>
+                    </md>
                 </p>
 
                 <p>
@@ -2286,7 +2286,7 @@
 
         <p>
             Consider the trigonometric expression
-            <me>c_1\cos(\beta x)+c_2\sin(\beta x).</me>
+            <md>c_1\cos(\beta x)+c_2\sin(\beta x).</md>
         </p>
 
         <p>
@@ -2304,11 +2304,11 @@
 
         <p>
             Therefore, the two expressions agree when
-            <me>
+            <md>
                 c_1=A\cos\phi
                 \qquad\text{and}\qquad
                 c_2=A\sin\phi.
-            </me>
+            </md>
         </p>
 
         <p>
@@ -2326,18 +2326,18 @@
 
         <p>
             Thus,
-            <me>A=\sqrt{c_1^2+c_2^2}.</me>
+            <md>A=\sqrt{c_1^2+c_2^2}.</md>
         </p>
 
         <p>
             When <m>A\neq 0</m>, the angle
             <m>\phi</m> is determined, up to integer
             multiples of <m>2\pi</m>, by
-            <me>
+            <md>
                 \cos\phi=\frac{c_1}{A}
                 \qquad\text{and}\qquad
                 \sin\phi=\frac{c_2}{A}.
-            </me>
+            </md>
         </p>
 
         <assemblage>
@@ -2346,16 +2346,16 @@
 
             <p>
                 A nonzero solution of the form
-                <me>
+                <md>
                     y=e^{\alpha x}
                     (c_1\cos(\beta x)+c_2\sin(\beta x))
-                </me>
+                </md>
                 can equivalently be expressed as
-                <me>
+                <md>
                     y=Ae^{\alpha x}\cos(\beta x-\phi),
-                </me>
+                </md>
                 where
-                <me>A=\sqrt{c_1^2+c_2^2}.</me>
+                <md>A=\sqrt{c_1^2+c_2^2}.</md>
             </p>
 
             <p>
@@ -2367,11 +2367,11 @@
             <p>
                 The solution is bounded between the
                 exponential envelopes
-                <me>
+                <md>
                     y=-Ae^{\alpha x}
                     \qquad\text{and}\qquad
                     y=Ae^{\alpha x}.
-                </me>
+                </md>
             </p>
 
         </assemblage>
@@ -2382,9 +2382,9 @@
 
                 <p>
                     Express
-                    <me>
+                    <md>
                         y=e^{-x}(3\cos(2x)+3\sin(2x))
-                    </me>
+                    </md>
                     in amplitude-phase form.
                 </p>
 
@@ -2395,31 +2395,31 @@
                 <p>
                     The amplitude of the trigonometric
                     factor is
-                    <me>
+                    <md>
                         A=\sqrt{3^2+3^2}=3\sqrt{2}.
-                    </me>
+                    </md>
                 </p>
 
                 <p>
                     The phase angle satisfies
-                    <me>
+                    <md>
                         \cos\phi=\frac{1}{\sqrt{2}}
                         \qquad\text{and}\qquad
                         \sin\phi=\frac{1}{\sqrt{2}}.
-                    </me>
+                    </md>
                 </p>
 
                 <p>
                     Taking <m>\phi=\pi/4</m>, we obtain
-                    <me>
+                    <md>
                         y=3\sqrt{2}e^{-x}
                         \cos\left(2x-\frac{\pi}{4}\right).
-                    </me>
+                    </md>
                 </p>
 
                 <p>
                     The exponential envelopes are
-                    <me>y=\pm3\sqrt{2}e^{-x}.</me>
+                    <md>y=\pm3\sqrt{2}e^{-x}.</md>
                 </p>
 
             </solution>
@@ -2453,30 +2453,30 @@
         <p>
             Consider the <m>n</m>th-order linear
             homogeneous differential equation
-            <me>
+            <md>
                 a_ny^{(n)}+a_{n-1}y^{(n-1)}
                 +\cdots+a_1y'+a_0y=0,
-            </me>
+            </md>
             where <m>a_n\neq 0</m> and all coefficients
             are real constants.
         </p>
 
         <p>
             Substituting <m>y=e^{rx}</m> gives
-            <me>
+            <md>
                 L[e^{rx}]
                 =(a_nr^n+a_{n-1}r^{n-1}
                 +\cdots+a_1r+a_0)e^{rx}.
-            </me>
+            </md>
         </p>
 
         <p>
             Consequently, the associated characteristic
             equation is
-            <me>
+            <md>
                 a_nr^n+a_{n-1}r^{n-1}
                 +\cdots+a_1r+a_0=0.
-            </me>
+            </md>
         </p>
 
         <p>
@@ -2500,9 +2500,9 @@
                 distinct real roots
                 <m>r_1,r_2,\ldots,r_n</m>, then the
                 corresponding exponential functions
-                <me>
+                <md>
                     e^{r_1x},e^{r_2x},\ldots,e^{r_nx}
-                </me>
+                </md>
                 form a fundamental set of solutions.
             </p>
 
@@ -2512,7 +2512,7 @@
 
                     <p>
                         Determine the general solution to
-                        <me>y'''-2y''-y'+2y=0.</me>
+                        <md>y'''-2y''-y'+2y=0.</md>
                     </p>
 
                 </statement>
@@ -2541,9 +2541,9 @@
 
                     <p>
                         Therefore,
-                        <me>
+                        <md>
                             y=c_1e^{2x}+c_2e^x+c_3e^{-x}.
-                        </me>
+                        </md>
                     </p>
 
                 </solution>
@@ -2574,26 +2574,26 @@
                 These identities can be understood by
                 treating <m>r</m> as a parameter.
                 Since
-                <me>
+                <md>
                     \frac{\partial}{\partial r}e^{rx}
                     =xe^{rx},
-                </me>
+                </md>
                 differentiating the identity
                 <m>L[e^{rx}]=P(r)e^{rx}</m> with
                 respect to <m>r</m> gives
-                <me>
+                <md>
                     L[xe^{rx}]
                     =P'(r)e^{rx}+P(r)xe^{rx}.
-                </me>
+                </md>
             </p>
 
             <p>
                 Differentiating a second time gives
-                <me>
+                <md>
                     L[x^2e^{rx}]
                     =e^{rx}
                     (P''(r)+2xP'(r)+x^2P(r)).
-                </me>
+                </md>
             </p>
 
             <p>
@@ -2605,18 +2605,18 @@
             <p>
                 If <m>r_0</m> is a root of multiplicity
                 <m>m</m>, then
-                <me>
+                <md>
                     P(r_0)=P'(r_0)=\cdots
                     =P^{(m-1)}(r_0)=0.
-                </me>
+                </md>
             </p>
 
             <p>
                 Consequently,
-                <me>
+                <md>
                     e^{r_0x},xe^{r_0x},\ldots,
                     x^{m-1}e^{r_0x}
-                </me>
+                </md>
                 all satisfy the homogeneous differential
                 equation.
             </p>
@@ -2640,19 +2640,19 @@
                         <m>r</m> of multiplicity
                         <m>m</m> contributes the
                         <m>m</m> independent solutions
-                        <me>
+                        <md>
                             e^{rx},xe^{rx},\ldots,
                             x^{m-1}e^{rx}.
-                        </me>
+                        </md>
                     </p>
 
                     <p>
                         The corresponding contribution
                         to the general solution is
-                        <me>
+                        <md>
                             e^{rx}
                             (c_1+c_2x+\cdots+c_mx^{m-1}).
-                        </me>
+                        </md>
                     </p>
 
                 </statement>
@@ -2665,9 +2665,9 @@
 
                     <p>
                         Determine the general solution to
-                        <me>
+                        <md>
                             y'''+3y''+3y'+y=0.
-                        </me>
+                        </md>
                     </p>
 
                 </statement>
@@ -2693,9 +2693,9 @@
 
                     <p>
                         Therefore, the general solution is
-                        <me>
+                        <md>
                             y=(c_1+c_2x+c_3x^2)e^{-x}.
-                        </me>
+                        </md>
                     </p>
 
                 </solution>
@@ -2708,7 +2708,7 @@
 
                     <p>
                         Determine the general solution to
-                        <me>y^{(4)}-2y'''+y''=0.</me>
+                        <md>y^{(4)}-2y'''+y''=0.</md>
                     </p>
 
                 </statement>
@@ -2742,9 +2742,9 @@
 
                     <p>
                         Consequently,
-                        <me>
+                        <md>
                             y=c_1+c_2x+(c_3+c_4x)e^x.
-                        </me>
+                        </md>
                     </p>
 
                 </solution>
@@ -2765,14 +2765,14 @@
 
             <p>
                 Suppose that
-                <me>r=\alpha+i\beta</me>
+                <md>r=\alpha+i\beta</md>
                 is a root of multiplicity <m>m</m>.
             </p>
 
             <p>
                 Since the characteristic polynomial
                 has real coefficients, its conjugate
-                <me>r=\alpha-i\beta</me>
+                <md>r=\alpha-i\beta</md>
                 also has multiplicity <m>m</m>.
             </p>
 
@@ -2834,7 +2834,7 @@
 
                     <p>
                         Determine the general solution to
-                        <me>y^{(4)}+2y''+y=0.</me>
+                        <md>y^{(4)}+2y''+y=0.</md>
                     </p>
 
                 </statement>
@@ -2862,17 +2862,17 @@
                     <p>
                         Consequently, a fundamental
                         set of real-valued solutions is
-                        <me>
+                        <md>
                             \cos x,\sin x,x\cos x,x\sin x.
-                        </me>
+                        </md>
                     </p>
 
                     <p>
                         The general solution is
-                        <me>
+                        <md>
                             y=(c_1+c_2x)\cos x
                             +(c_3+c_4x)\sin x.
-                        </me>
+                        </md>
                     </p>
 
                 </solution>
@@ -2933,9 +2933,9 @@
                         Suppose that a fifth-order linear
                         homogeneous differential equation
                         has characteristic polynomial
-                        <me>
+                        <md>
                             P(r)=(r+2)^2(r-1)(r^2+4).
-                        </me>
+                        </md>
                     </p>
 
                     <p>
@@ -3040,7 +3040,7 @@
 
                     <p>
                         Therefore, the general solution is
-                        <me>y=c_1+c_2e^x+c_3e^{-x}.</me>
+                        <md>y=c_1+c_2e^x+c_3e^{-x}.</md>
                     </p>
 
                     <p>
@@ -3073,14 +3073,14 @@
 
                     <p>
                         Solving the system gives
-                        <me>
+                        <md>
                             c_1=-1,\qquad c_2=2,\qquad c_3=1.
-                        </me>
+                        </md>
                     </p>
 
                     <p>
                         Therefore, the solution is
-                        <me>y=-1+2e^x+e^{-x}.</me>
+                        <md>y=-1+2e^x+e^{-x}.</md>
                     </p>
 
                 </solution>
@@ -3229,9 +3229,9 @@
         <p>
             In particular, for any nonnegative integer
             <m>k</m> and any <m>\alpha\lt 0</m>,
-            <me>
+            <md>
                 \lim_{x\to\infty}x^ke^{\alpha x}=0.
-            </me>
+            </md>
         </p>
 
         <p>
@@ -3259,9 +3259,9 @@
                     long-term behavior of solutions
                     associated with the characteristic
                     polynomial
-                    <me>
+                    <md>
                         P(r)=(r+1)^2(r^2+2r+5).
-                    </me>
+                    </md>
                 </p>
 
             </statement>
@@ -3322,7 +3322,7 @@
                 <p>
                     The first polynomial produces
                     solutions of the form
-                    <me>y_A=c_1\cos x+c_2\sin x.</me>
+                    <md>y_A=c_1\cos x+c_2\sin x.</md>
                 </p>
 
                 <p>
@@ -3332,10 +3332,10 @@
                 <p>
                     The second polynomial produces
                     solutions of the form
-                    <me>
+                    <md>
                         y_B=(c_1+c_2x)\cos x
                         +(c_3+c_4x)\sin x.
-                    </me>
+                    </md>
                 </p>
 
                 <p>
@@ -3516,7 +3516,7 @@
             In SO2, we will investigate what happens
             when the differential equation instead
             has the form
-            <me>L[y]=f(x),</me>
+            <md>L[y]=f(x),</md>
             where <m>f</m> is not identically zero.
         </p>
 

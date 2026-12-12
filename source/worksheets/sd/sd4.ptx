@@ -1,0 +1,2188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<worksheet xml:id="worksheet-SD4"
+           xmlns:xi="http://www.w3.org/2001/XInclude">
+
+    <title>SD4: Repeated Eigenvalues</title>
+
+    <objectives>
+        <ul>
+            <li>
+                <p>
+                    I can solve a system of differential
+                    equations with repeated real eigenvalues.
+                </p>
+            </li>
+        </ul>
+    </objectives>
+
+    <introduction>
+
+        <p>
+            In SD3, we constructed general solutions
+            to systems of differential equations by
+            finding two linearly independent solutions
+            associated with the eigenstructure of
+            the coefficient matrix.
+        </p>
+
+        <p>
+            However, a matrix with a repeated eigenvalue
+            may not provide two linearly independent
+            eigenvectors.
+        </p>
+
+        <p>
+            <em>
+                How can we construct a complete solution
+                when a matrix does not provide enough
+                linearly independent eigenvectors?
+            </em>
+        </p>
+
+    </introduction>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 1                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD4-investigation-1">
+
+            <title>Same Eigenvalues, Different Eigenspaces</title>
+
+            <introduction>
+
+                <p>
+                    Consider the matrices
+                    <md>
+                        <mrow>
+                            A=
+                            \begin{pmatrix}
+                                2 \amp 0\\
+                                0 \amp 2
+                            \end{pmatrix},
+                            \qquad
+                            B=
+                            \begin{pmatrix}
+                                2 \amp 1\\
+                                0 \amp 2
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.75in">
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Determine the characteristic
+                        polynomial and eigenvalues
+                        of each matrix.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Determine the eigenspace
+                        associated with the repeated
+                        eigenvalue of each matrix.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Represent</title>
+
+                <statement>
+
+                    <p>
+                        Represent the eigenspace of
+                        each matrix on its corresponding
+                        coordinate plane.
+                    </p>
+
+                    <figure>
+
+                        <image width="85%">
+
+                            <xi:include
+                                href="img/sd4-eigenspace-comparison.xml"/>
+
+                        </image>
+
+                    </figure>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Distinguish</title>
+
+                <statement>
+
+                    <p>
+                        Complete the following table.
+                    </p>
+
+                    <table>
+
+                        <tabular>
+
+                            <row header="yes" bottom="minor">
+                                <cell>Property</cell>
+                                <cell>Matrix A</cell>
+                                <cell>Matrix B</cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>Algebraic multiplicity</cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>Geometric multiplicity</cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>Defective?</cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                        </tabular>
+
+                    </table>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Is knowing that a matrix has
+                        a repeated eigenvalue sufficient
+                        to determine how many independent
+                        eigenvectors it has? Explain.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 2                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD4-investigation-2">
+
+            <title>When the Eigenvector Method Is Insufficient</title>
+
+            <introduction>
+
+                <p>
+                    Consider the two systems
+                    <md>
+                        <mrow>
+                            \text{System A:}\qquad
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                2 \amp 0\\
+                                0 \amp 2
+                            \end{pmatrix}
+                            \vec{x}
+                        </mrow>
+                        <mrow>
+                            \text{System B:}\qquad
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                2 \amp 1\\
+                                0 \amp 2
+                            \end{pmatrix}
+                            \vec{x}.
+                        </mrow>
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.9in">
+
+                <title>Construct</title>
+
+                <statement>
+
+                    <p>
+                        Use the eigenvectors obtained
+                        in the previous investigation
+                        to construct as many independent
+                        solutions as possible for
+                        each system.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        For each initial state, determine
+                        whether the solutions you have
+                        constructed can be combined to
+                        satisfy that initial condition.
+                    </p>
+
+                    <table>
+
+                        <tabular>
+
+                            <row header="yes" bottom="minor">
+                                <cell>Initial state</cell>
+                                <cell>System A</cell>
+                                <cell>System B</cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>(1,0)</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>(0,1)</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>(2,3)</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>(-2,0)</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                        </tabular>
+
+                    </table>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Discuss</title>
+
+                <statement>
+
+                    <p>
+                        A student claims that System B
+                        has no solution satisfying
+                        <m>\vec{x}(0)=(0,1)</m>.
+                    </p>
+
+                    <p>
+                        Is this conclusion justified
+                        by the computations above?
+                        Explain the distinction between
+                        an initial-value problem having
+                        no solution and a solution
+                        family being incomplete.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Identify the Need</title>
+
+                <statement>
+
+                    <p>
+                        What property must an additional
+                        solution to System B have so
+                        that we can represent every
+                        possible initial state?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 3                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD4-investigation-3">
+
+            <title>Discovering the Missing Solution</title>
+
+            <introduction>
+
+                <p>
+                    Return to the system
+                    <md>
+                        <mrow>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                2 \amp 1\\
+                                0 \amp 2
+                            \end{pmatrix}
+                            \vec{x}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Instead of using eigenvectors,
+                    we will investigate the individual
+                    differential equations.
+                </p>
+
+            </introduction>
+
+            <task workspace="0.6in">
+
+                <title>Represent</title>
+
+                <statement>
+
+                    <p>
+                        Express the system as two
+                        scalar differential equations
+                        involving <m>x_1</m> and
+                        <m>x_2</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Which differential equation
+                        can be solved independently
+                        of the other?
+                    </p>
+
+                    <p>
+                        Solve that differential
+                        equation, using <m>c_2</m>
+                        as your arbitrary constant.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.2in">
+
+                <title>Connect</title>
+
+                <statement>
+
+                    <p>
+                        Substitute your result into
+                        the remaining differential
+                        equation.
+                    </p>
+
+                    <p>
+                        Multiply the resulting equation
+                        by <m>e^{-2t}</m> and use the
+                        product rule in reverse to
+                        express its left-hand side
+                        as a derivative.
+                    </p>
+
+                    <p>
+                        Integrate to determine
+                        <m>x_1(t)</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Construct</title>
+
+                <statement>
+
+                    <p>
+                        Combine your component
+                        functions to write the
+                        general solution in the form
+                        <md>
+                            <mrow>
+                                \vec{x}(t)=
+                                c_1\vec{u}(t)
+                                +c_2\vec{z}(t).
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Which of your independent
+                        solutions was already available
+                        through the eigenvector method?
+                        What new factor appears in
+                        the other solution?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Evaluate <m>\vec{u}(0)</m>
+                        and <m>\vec{z}(0)</m>.
+                        Explain why the solution
+                        family you have now constructed
+                        can represent every initial
+                        state.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 4                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD4-investigation-4">
+
+            <title>Constructing an Additional Solution</title>
+
+            <introduction>
+
+                <p>
+                    In the previous investigation,
+                    the additional solution had the form
+                    <md>
+                        <mrow>
+                            \vec{z}(t)=
+                            e^{2t}
+                            \left[
+                                t\begin{pmatrix}1\\0\end{pmatrix}
+                                +
+                                \begin{pmatrix}0\\1\end{pmatrix}
+                            \right].
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Suppose more generally that
+                    <m>A</m> has repeated eigenvalue
+                    <m>\lambda</m> with corresponding
+                    eigenvector <m>\vec{v}</m>.
+                </p>
+
+                <p>
+                    Motivated by our previous result,
+                    we seek an additional solution
+                    of the form
+                    <md>
+                        <mrow>
+                            \vec{z}(t)=
+                            e^{\lambda t}
+                            (t\vec{v}+\vec{w}),
+                        </mrow>
+                    </md>
+                    where <m>\vec{w}</m> is a constant
+                    vector yet to be determined.
+                </p>
+
+            </introduction>
+
+            <task workspace="1in">
+
+                <title>Differentiate</title>
+
+                <statement>
+
+                    <p>
+                        Compute <m>\vec{z}'(t)</m>
+                        using the product rule.
+                        Factor out <m>e^{\lambda t}</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Compute <m>A\vec{z}(t)</m>.
+                        Use the eigenvector relationship
+                        <m>A\vec{v}=\lambda\vec{v}</m>
+                        to simplify your expression.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Derive</title>
+
+                <statement>
+
+                    <p>
+                        Equate your expressions for
+                        <m>\vec{z}'(t)</m> and
+                        <m>A\vec{z}(t)</m>.
+                    </p>
+
+                    <p>
+                        Simplify the resulting equation
+                        to determine the relationship
+                        that <m>\vec{w}</m> must
+                        satisfy.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Distinguish</title>
+
+                <statement>
+
+                    <p>
+                        Compare the equation you
+                        obtained with the ordinary
+                        eigenvector equation
+                        <md>
+                            <mrow>
+                                (A-\lambda I)\vec{v}
+                                =\vec{0}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        How do the actions of
+                        <m>A-\lambda I</m> on
+                        <m>\vec{v}</m> and
+                        <m>\vec{w}</m> differ?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Justify</title>
+
+                <statement>
+
+                    <p>
+                        Explain why
+                        <m>\vec{w}</m> cannot be
+                        a scalar multiple of
+                        <m>\vec{v}</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 5                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD4-investigation-5">
+
+            <title>Constructing a Generalized Eigenvector</title>
+
+            <introduction>
+
+                <p>
+                    Consider the matrix
+                    <md>
+                        <mrow>
+                            A=
+                            \begin{pmatrix}
+                                2 \amp 1\\
+                                0 \amp 2
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    The repeated eigenvalue is
+                    <m>\lambda=2</m>, and an
+                    associated eigenvector is
+                    <m>\vec{v}=(1,0)</m>.
+                </p>
+
+                <p>
+                    We seek a generalized eigenvector
+                    satisfying
+                    <md>
+                        <mrow>
+                            (A-2I)\vec{w}=\vec{v}.
+                        </mrow>
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.8in">
+
+                <title>Determine</title>
+
+                <statement>
+
+                    <p>
+                        Let <m>\vec{w}=(w_1,w_2)</m>.
+                        Construct and solve the
+                        corresponding matrix equation.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Represent</title>
+
+                <statement>
+
+                    <p>
+                        Draw three distinct generalized
+                        eigenvectors satisfying your
+                        result.
+                    </p>
+
+                    <p>
+                        Describe the set of all possible
+                        endpoints of these vectors.
+                    </p>
+
+                    <figure>
+
+                        <image width="45%">
+
+                            <xi:include
+                                href="img/sd4-generalized-eigenvectors.xml"/>
+
+                        </image>
+
+                    </figure>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Select two different generalized
+                        eigenvectors from your family
+                        and compute their difference.
+                    </p>
+
+                    <p>
+                        How is their difference related
+                        to the eigenvector <m>\vec{v}</m>?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Suppose <m>\vec{w}</m> satisfies
+                        <m>(A-\lambda I)\vec{w}=\vec{v}</m>.
+                    </p>
+
+                    <p>
+                        Explain why
+                        <m>\vec{w}+a\vec{v}</m>
+                        also satisfies this equation
+                        for every real number <m>a</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 6                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD4-investigation-6">
+
+            <title>Solving an Initial-Value Problem</title>
+
+            <introduction>
+
+                <p>
+                    Consider the initial-value problem
+                    <md>
+                        <mrow>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                -1 \amp 1\\
+                                -1 \amp -3
+                            \end{pmatrix}
+                            \vec{x},
+                            \qquad
+                            \vec{x}(0)=
+                            \begin{pmatrix}3\\-1\end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.8in">
+
+                <title>Determine the Eigenvalues</title>
+
+                <statement>
+
+                    <p>
+                        Determine the characteristic
+                        polynomial and eigenvalues
+                        of the coefficient matrix.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Determine the Eigenspace</title>
+
+                <statement>
+
+                    <p>
+                        Determine the corresponding
+                        eigenspace and decide whether
+                        the coefficient matrix
+                        is defective.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.9in">
+
+                <title>Construct a Generalized Eigenvector</title>
+
+                <statement>
+
+                    <p>
+                        Select an eigenvector and
+                        determine a corresponding
+                        generalized eigenvector.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Construct the General Solution</title>
+
+                <statement>
+
+                    <p>
+                        Use your eigenvector and
+                        generalized eigenvector to
+                        construct two independent
+                        solutions and write the
+                        general solution.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.9in">
+
+                <title>Apply the Initial Condition</title>
+
+                <statement>
+
+                    <p>
+                        Determine the coefficients
+                        of the independent solutions
+                        and solve the initial-value
+                        problem.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Interpret</title>
+
+                <statement>
+
+                    <p>
+                        Describe the long-term behavior
+                        of the solution.
+                    </p>
+
+                    <p>
+                        What feature of the solution
+                        distinguishes it from a
+                        solution associated with
+                        two independent eigenvectors?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 7                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD4-investigation-7">
+
+            <title>Polynomial and Exponential Contributions</title>
+
+            <introduction>
+
+                <p>
+                    A system with a defective coefficient
+                    matrix and repeated eigenvalue
+                    <m>\lambda</m> has general solution
+                    <md>
+                        <mrow>
+                            \vec{x}(t)=
+                            e^{\lambda t}
+                            \left[
+                                (c_1+c_2t)\vec{v}
+                                +c_2\vec{w}
+                            \right].
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    We investigate how the exponential
+                    and polynomial contributions
+                    interact.
+                </p>
+
+            </introduction>
+
+            <task>
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Consider the functions
+                        <m>f(t)=e^{-t}</m> and
+                        <m>g(t)=te^{-t}</m>.
+                    </p>
+
+                    <figure>
+
+                        <caption>
+                            An exponential function and
+                            a polynomial-exponential
+                            function.
+                        </caption>
+
+                        <image width="75%">
+
+                            <xi:include
+                                href="img/sd4-polynomial-exponential.xml"/>
+
+                        </image>
+
+                    </figure>
+
+                    <p>
+                        Identify intervals on which
+                        each function appears to
+                        increase or decrease.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Justify</title>
+
+                <statement>
+
+                    <p>
+                        Compute <m>g'(t)</m> and
+                        determine the exact time
+                        at which <m>g(t)</m> reaches
+                        its maximum on <m>t\geq0</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Determine the limits
+                        <md>
+                            <mrow>
+                                \lim_{t\to\infty}e^{-t},
+                                \qquad
+                                \lim_{t\to\infty}te^{-t}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Complete the table by describing
+                        the long-term behavior of each
+                        scalar factor.
+                    </p>
+
+                    <table>
+
+                        <tabular>
+
+                            <row header="yes" bottom="minor">
+                                <cell>Eigenvalue</cell>
+                                <cell><m>e^{\lambda t}</m></cell>
+                                <cell><m>te^{\lambda t}</m></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>\lambda&lt;0</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>\lambda=0</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell><m>\lambda&gt;0</m></cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                        </tabular>
+
+                    </table>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Discuss</title>
+
+                <statement>
+
+                    <p>
+                        Explain why a negative repeated
+                        eigenvalue guarantees that
+                        every solution approaches
+                        the origin, but does not
+                        guarantee that every component
+                        decreases in magnitude at
+                        every instant.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- INVESTIGATION 8                               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD4-investigation-8">
+
+            <title>Synthesizing the Eigenvalue Methods</title>
+
+            <introduction>
+
+                <p>
+                    In SD3 and SD4, we have investigated
+                    four possible eigenvalue structures
+                    for real <m>2\times2</m> matrices.
+                </p>
+
+            </introduction>
+
+            <task>
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Complete the following table.
+                        For each eigenvalue structure,
+                        identify the vectors needed
+                        and the form of two independent
+                        real-valued solutions.
+                    </p>
+
+                    <table>
+
+                        <tabular>
+
+                            <row header="yes" bottom="minor">
+                                <cell>Eigenvalue structure</cell>
+                                <cell>Vectors needed</cell>
+                                <cell>Independent solutions</cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>Distinct real</cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>Complex conjugate</cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>
+                                    Repeated real,
+                                    nondefective
+                                </cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>
+                                    Repeated real,
+                                    defective
+                                </cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                        </tabular>
+
+                    </table>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Evaluate a Claim</title>
+
+                <statement>
+
+                    <p>
+                        A student claims that whenever
+                        a matrix has a repeated
+                        eigenvalue, one of the
+                        independent solutions must
+                        contain a factor of <m>t</m>.
+                    </p>
+
+                    <p>
+                        Explain why this claim is
+                        incorrect and describe when
+                        the polynomial factor is
+                        actually necessary.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Explain</title>
+
+                <statement>
+
+                    <p>
+                        Why is an arbitrary vector
+                        that is linearly independent
+                        of an eigenvector not
+                        necessarily a suitable
+                        generalized eigenvector?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Despite the differences between
+                        the four cases, what underlying
+                        principle allows us to construct
+                        the general solution in every
+                        case?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Look Ahead</title>
+
+                <statement>
+
+                    <p>
+                        Suppose we know the eigenvalues
+                        and eigenvectors of a matrix
+                        but have not explicitly solved
+                        its corresponding system.
+                    </p>
+
+                    <p>
+                        What information about the
+                        behavior of solutions might
+                        already be available to us?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE 1                         -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD4-extension-1">
+
+            <title>Additional Practice: General Solutions</title>
+
+            <introduction>
+
+                <p>
+                    For each system, determine the
+                    eigenvalues and eigenspaces.
+                    Determine whether the coefficient
+                    matrix is defective and construct
+                    the general solution.
+                </p>
+
+            </introduction>
+
+            <task workspace="1.3in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    -2 \amp 0\\
+                                    0 \amp -2
+                                \end{pmatrix}
+                                \vec{x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.6in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    4 \amp 2\\
+                                    0 \amp 4
+                                \end{pmatrix}
+                                \vec{x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.6in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    1 \amp -4\\
+                                    1 \amp -3
+                                \end{pmatrix}
+                                \vec{x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Which systems require a
+                        generalized eigenvector?
+                        How can you determine this
+                        before constructing the
+                        general solution?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE 2                         -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD4-extension-2">
+
+            <title>Additional Practice: Initial-Value Problems</title>
+
+            <introduction>
+
+                <p>
+                    Solve each initial-value problem.
+                    Verify that your solution satisfies
+                    the prescribed initial condition.
+                </p>
+
+            </introduction>
+
+            <task workspace="1.8in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    3 \amp -1\\
+                                    1 \amp 1
+                                \end{pmatrix}
+                                \vec{x},
+                                \qquad
+                                \vec{x}(0)=
+                                \begin{pmatrix}4\\1\end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.8in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    -2 \amp 3\\
+                                    0 \amp -2
+                                \end{pmatrix}
+                                \vec{x},
+                                \qquad
+                                \vec{x}(0)=
+                                \begin{pmatrix}1\\2\end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <statement>
+
+                    <p>
+                        <md>
+                            <mrow>
+                                \vec{x}'=
+                                \begin{pmatrix}
+                                    1 \amp -4\\
+                                    1 \amp -3
+                                \end{pmatrix}
+                                \vec{x},
+                                \qquad
+                                \vec{x}(0)=
+                                \begin{pmatrix}4\\2\end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Interpret</title>
+
+                <statement>
+
+                    <p>
+                        Which initial-value problem
+                        has a solution that remains
+                        along a fixed eigenvector
+                        direction?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE 3                         -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD4-extension-3">
+
+            <title>Additional Practice: Nonuniqueness of Generalized Eigenvectors</title>
+
+            <introduction>
+
+                <p>
+                    Consider the system
+                    <md>
+                        <mrow>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                2 \amp 1\\
+                                0 \amp 2
+                            \end{pmatrix}
+                            \vec{x}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    The repeated eigenvalue is
+                    <m>\lambda=2</m>.
+                    Consider the vectors
+                    <md>
+                        <mrow>
+                            \vec{v}=
+                            \begin{pmatrix}1\\0\end{pmatrix},
+                            \qquad
+                            \vec{w}_1=
+                            \begin{pmatrix}0\\1\end{pmatrix},
+                            \qquad
+                            \vec{w}_2=
+                            \begin{pmatrix}3\\1\end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.9in">
+
+                <title>Verify</title>
+
+                <statement>
+
+                    <p>
+                        Verify that both
+                        <m>\vec{w}_1</m> and
+                        <m>\vec{w}_2</m> are
+                        generalized eigenvectors
+                        associated with <m>\vec{v}</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Construct</title>
+
+                <statement>
+
+                    <p>
+                        Construct the general solution
+                        using <m>\vec{v}</m> and
+                        <m>\vec{w}_1</m>.
+                    </p>
+
+                    <p>
+                        Construct another representation
+                        of the general solution using
+                        <m>\vec{v}</m> and
+                        <m>\vec{w}_2</m>.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.2in">
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Use each representation to
+                        solve the initial-value problem
+                        satisfying
+                        <md>
+                            <mrow>
+                                \vec{x}(0)=
+                                \begin{pmatrix}2\\1\end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Explain</title>
+
+                <statement>
+
+                    <p>
+                        Are the coefficients of the
+                        independent solutions the same
+                        in both representations?
+                        Are the resulting solutions
+                        to the initial-value problem
+                        the same?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Explain why changing the
+                        generalized eigenvector
+                        changes the representation
+                        of the general solution
+                        but does not change the
+                        family of solutions itself.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE 4                         -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD4-extension-4">
+
+            <title>Additional Practice: Repeated Zero Eigenvalues</title>
+
+            <introduction>
+
+                <p>
+                    Consider the matrices
+                    <md>
+                        <mrow>
+                            A=
+                            \begin{pmatrix}
+                                0 \amp 0\\
+                                0 \amp 0
+                            \end{pmatrix},
+                            \qquad
+                            B=
+                            \begin{pmatrix}
+                                0 \amp 1\\
+                                0 \amp 0
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.8in">
+
+                <title>Compare</title>
+
+                <statement>
+
+                    <p>
+                        Determine the eigenvalues and
+                        eigenspaces of each matrix.
+                        Determine whether each matrix
+                        is defective.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.1in">
+
+                <title>Construct</title>
+
+                <statement>
+
+                    <p>
+                        Determine the general solution
+                        to each of the systems
+                        <md>
+                            <mrow>
+                                \vec{x}'=A\vec{x},
+                                \qquad
+                                \vec{x}'=B\vec{x}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        For each system, determine
+                        the solution satisfying
+                        <m>\vec{x}(0)=(1,2)</m>.
+                    </p>
+
+                    <p>
+                        Compare the long-term behavior
+                        of these solutions.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Identify Equilibrium States</title>
+
+                <statement>
+
+                    <p>
+                        An equilibrium state is an
+                        initial state for which the
+                        solution remains constant.
+                    </p>
+
+                    <p>
+                        Determine all equilibrium
+                        states for each system.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Generalize</title>
+
+                <statement>
+
+                    <p>
+                        Both matrices have exactly
+                        the same eigenvalues.
+                    </p>
+
+                    <p>
+                        Explain why knowing the
+                        eigenvalues alone is not
+                        sufficient to determine
+                        whether every solution
+                        remains constant.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE 5                         -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD4-extension-5">
+
+            <title>Connecting Repeated Eigenvalues and Repeated Roots</title>
+
+            <introduction>
+
+                <p>
+                    Consider the second-order
+                    initial-value problem
+                    <md>
+                        <mrow>
+                            y''+6y'+9y=0,
+                            \qquad
+                            y(0)=1,
+                            \qquad
+                            y'(0)=2.
+                        </mrow>
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task workspace="0.9in">
+
+                <title>Recall</title>
+
+                <statement>
+
+                    <p>
+                        Solve the initial-value problem
+                        using the characteristic
+                        equation method developed
+                        in SO1.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Represent</title>
+
+                <statement>
+
+                    <p>
+                        Let <m>x_1=y</m> and
+                        <m>x_2=y'</m>.
+                        Express the initial-value
+                        problem as a system of
+                        first-order differential
+                        equations in matrix form.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.8in">
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Determine the eigenvalues
+                        and eigenspace of the
+                        coefficient matrix.
+                        Explain why a generalized
+                        eigenvector is needed.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="1.1in">
+
+                <title>Construct</title>
+
+                <statement>
+
+                    <p>
+                        Determine a generalized
+                        eigenvector and construct
+                        the general solution to
+                        the system.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.9in">
+
+                <title>Solve</title>
+
+                <statement>
+
+                    <p>
+                        Apply the initial condition
+                        to determine the particular
+                        solution to the system.
+                    </p>
+
+                    <p>
+                        Identify the solution to the
+                        original second-order
+                        differential equation.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Connect</title>
+
+                <statement>
+
+                    <p>
+                        Compare the solutions obtained
+                        using the two methods.
+                        Explain the role of the
+                        polynomial-exponential factor
+                        in both methods.
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- SYNTHESIS AND CONNECTION TO SD5                -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SD4-synthesis">
+
+            <title>From Solutions to Trajectories</title>
+
+            <introduction>
+
+                <p>
+                    Consider the system
+                    <md>
+                        <mrow>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                -1 \amp 1\\
+                                0 \amp -1
+                            \end{pmatrix}
+                            \vec{x}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    The solution satisfying
+                    <m>\vec{x}(0)=(0,1)</m> is
+                    <md>
+                        <mrow>
+                            \vec{x}(t)=
+                            e^{-t}
+                            \begin{pmatrix}t\\1\end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+            </introduction>
+
+            <task>
+
+                <title>Investigate</title>
+
+                <statement>
+
+                    <p>
+                        Complete the following table.
+                        Round numerical values to
+                        three decimal places.
+                    </p>
+
+                    <table>
+
+                        <tabular>
+
+                            <row header="yes" bottom="minor">
+                                <cell><m>t</m></cell>
+                                <cell><m>x_1(t)</m></cell>
+                                <cell><m>x_2(t)</m></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>0</cell>
+                                <cell>0</cell>
+                                <cell>1</cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>0.5</cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>1</cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>2</cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>3</cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                            <row bottom="minor">
+                                <cell>5</cell>
+                                <cell></cell>
+                                <cell></cell>
+                            </row>
+
+                        </tabular>
+
+                    </table>
+
+                </statement>
+
+            </task>
+
+            <task>
+
+                <title>Represent</title>
+
+                <statement>
+
+                    <p>
+                        Plot the states from your table.
+                        Connect the points with a
+                        smooth curve and indicate
+                        the direction of motion.
+                    </p>
+
+                    <figure>
+
+                        <image width="45%">
+
+                            <xi:include
+                                href="img/sd4-state-evolution.xml"/>
+
+                        </image>
+
+                    </figure>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Interpret</title>
+
+                <statement>
+
+                    <p>
+                        Does the solution remain along
+                        a fixed line? Along which
+                        direction does it appear to
+                        approach the origin?
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.7in">
+
+                <title>Justify</title>
+
+                <statement>
+
+                    <p>
+                        For <m>t&gt;0</m>, compute
+                        <md>
+                            <mrow>
+                                \frac{x_2(t)}{x_1(t)}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Determine its limit as
+                        <m>t\to\infty</m> and relate
+                        your result to the eigenvector
+                        direction.
+                    </p>
+
+                </statement>
+
+            </task>
+
+            <task workspace="0.6in">
+
+                <title>Look Ahead</title>
+
+                <statement>
+
+                    <p>
+                        How might a graph containing
+                        trajectories associated with
+                        many different initial states
+                        help us understand the behavior
+                        of the entire system?
+                    </p>
+
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+</worksheet>

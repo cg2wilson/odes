@@ -1,0 +1,60 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so4-wksht-reverse-engineering">
+
+    <diagram dimensions="(720,280)" margins="10">
+
+        <coordinates bbox="(0,0,14,6)">
+
+            <label p="(3.5,5.6)" alignment="c">
+                System A
+            </label>
+
+            <label p="(10.5,5.6)" alignment="c">
+                System B
+            </label>
+
+            <coordinates bbox="(-0.5,-4.5,8.5,4.5)"
+                         destination="(0.2,0.2,6.8,5)">
+
+                <grid-axes xlabel="t" ylabel="y(t)"/>
+
+                <definition>
+                    fA(t)=2*(1-cos(2*(t-1)))
+                </definition>
+
+                <line endpoints="((0,0),(1,0))"
+                      stroke="black"
+                      thickness="3"/>
+
+                <graph function="fA"
+                       domain="(1,8)"
+                       stroke="black"
+                       thickness="3"/>
+
+            </coordinates>
+
+            <coordinates bbox="(-0.5,-4.5,8.5,4.5)"
+                         destination="(7.2,0.2,13.8,5)">
+
+                <grid-axes xlabel="t" ylabel="y(t)"/>
+
+                <definition>
+                    fB(t)=3*sin(2*(t-2))
+                </definition>
+
+                <line endpoints="((0,0),(2,0))"
+                      stroke="black"
+                      thickness="3"/>
+
+                <graph function="fB"
+                       domain="(2,8)"
+                       stroke="black"
+                       thickness="3"/>
+
+            </coordinates>
+
+        </coordinates>
+
+    </diagram>
+
+</prefigure>

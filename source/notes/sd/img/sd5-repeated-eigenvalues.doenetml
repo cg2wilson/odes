@@ -1,0 +1,95 @@
+<p>
+    Both eigenvalues of the coefficient matrix
+    are equal to lambda.
+    Change k to investigate the effect of
+    having fewer independent eigenvectors.
+</p>
+
+<slider name="l" from="-1.5" to="1.5" step="0.25"
+        initialValue="-1" showValue="true">
+    <label>Repeated eigenvalue</label>
+</slider>
+
+<slider name="k" from="-2" to="2" step="0.25"
+        initialValue="1" showValue="true">
+    <label>Off-diagonal entry k</label>
+</slider>
+
+<graph xmin="-4" xmax="4" ymin="-4" ymax="4">
+
+    <xLabel>x_1</xLabel>
+    <yLabel>x_2</yLabel>
+
+    <curve parMin="-4" parMax="4">
+        (e^($l*x)*(1+$k*x),e^($l*x))
+    </curve>
+
+    <curve parMin="-4" parMax="4">
+        (e^($l*x)*(-1+$k*x),e^($l*x))
+    </curve>
+
+    <curve parMin="-4" parMax="4">
+        (e^($l*x)*$k*x,e^($l*x))
+    </curve>
+
+    <curve parMin="-4" parMax="4">
+        (e^($l*x)*(1-$k*x),-e^($l*x))
+    </curve>
+
+    <curve parMin="-4" parMax="4">
+        (e^($l*x)*(-1-$k*x),-e^($l*x))
+    </curve>
+
+    <curve parMin="-4" parMax="4">
+        (-e^($l*x)*$k*x,-e^($l*x))
+    </curve>
+
+    <curve parMin="-4" parMax="4">
+        (e^($l*x),0)
+    </curve>
+
+    <curve parMin="-4" parMax="4">
+        (-e^($l*x),0)
+    </curve>
+
+    <vector tail="(1,1)"
+            head="(1+0.25*($l+$k),1+0.25*$l)"
+            fixed="true" styleNumber="2"/>
+
+    <vector tail="(-1,1)"
+            head="(-1+0.25*(-$l+$k),1+0.25*$l)"
+            fixed="true" styleNumber="2"/>
+
+    <vector tail="(0,1)"
+            head="(0.25*$k,1+0.25*$l)"
+            fixed="true" styleNumber="2"/>
+
+    <vector tail="(1,-1)"
+            head="(1+0.25*($l-$k),-1-0.25*$l)"
+            fixed="true" styleNumber="2"/>
+
+    <vector tail="(-1,-1)"
+            head="(-1+0.25*(-$l-$k),-1-0.25*$l)"
+            fixed="true" styleNumber="2"/>
+
+    <vector tail="(0,-1)"
+            head="(-0.25*$k,-1-0.25*$l)"
+            fixed="true" styleNumber="2"/>
+
+    <vector tail="(1,0)"
+            head="(1+0.25*$l,0)"
+            fixed="true" styleNumber="2"/>
+
+    <vector tail="(-1,0)"
+            head="(-1-0.25*$l,0)"
+            fixed="true" styleNumber="2"/>
+
+    <point fixed="true">(0,0)</point>
+
+</graph>
+
+<p>
+    Set k equal to zero.
+    Compare the trajectories with those obtained
+    when k is nonzero.
+</p>

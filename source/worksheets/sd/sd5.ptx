@@ -1,0 +1,1624 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<worksheet xml:id="worksheet-SD5"
+           xmlns:xi="http://www.w3.org/2001/XInclude">
+
+    <title>SD5: Phase Plane Analysis</title>
+
+    <objectives>
+        <ul>
+            <li>
+                <p>
+                    I can describe the qualitative behavior of a system
+                    of differential equations by analyzing its phase plane.
+                </p>
+            </li>
+        </ul>
+    </objectives>
+
+    <introduction>
+        <p>
+            <em>Guiding Question:</em>
+            How can we describe the behavior of an entire family of
+            solutions without explicitly solving every initial-value problem?
+        </p>
+        <p>
+            Throughout this module, we have developed algebraic methods
+            for constructing solutions to systems of differential equations.
+            In this investigation, we will use those same algebraic
+            structures to reason about the geometry and long-term
+            behavior of solutions.
+        </p>
+    </introduction>
+
+    <!-- ============================================================ -->
+    <!-- CORE INVESTIGATION 1                                         -->
+    <!-- ============================================================ -->
+
+    <page>
+        <exercise xml:id="SD5-phase-lines-to-phase-planes">
+            <title>From Phase Lines to Phase Planes</title>
+
+            <introduction>
+                <p>
+                    Recall the autonomous differential equation
+                    <md>
+                        <mrow>y'=-y.</mrow>
+                    </md>
+                    Its phase line describes the behavior of solutions
+                    without requiring us to construct an explicit solution
+                    to each initial-value problem.
+                </p>
+
+                <p>
+                    Now consider the system
+                    <md>
+                        <mrow>
+                            x_1'=-x_1,
+                        </mrow>
+                        <mrow>
+                            x_2'=-x_2.
+                        </mrow>
+                    </md>
+                </p>
+
+                <figure>
+                    <caption>
+                        A phase line for the scalar equation and a phase
+                        plane for the system.
+                    </caption>
+                    <image width="95%">
+                        <xi:include href="img/sd5-phase-line-comparison.xml"/>
+                    </image>
+                </figure>
+            </introduction>
+
+            <task workspace="0.65in">
+                <title>Recall</title>
+                <statement>
+                    <p>
+                        What does the phase line tell us about the
+                        behavior of solutions to <m>y'=-y</m>?
+                        Describe the equilibrium solution using the
+                        terminology developed in FO5.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.65in">
+                <title>Extend</title>
+                <statement>
+                    <p>
+                        Determine the equilibrium state of the system.
+                        What conditions must both components of the
+                        state satisfy?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Investigate</title>
+                <statement>
+                    <p>
+                        Determine the instantaneous rate of change
+                        of the system at each of the states
+                        <m>(2,1)</m>, <m>(-2,1)</m>,
+                        <m>(-2,-1)</m>, and <m>(2,-1)</m>.
+                        Draw arrows representing these rates in the
+                        phase plane.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.65in">
+                <title>Conjecture</title>
+                <statement>
+                    <p>
+                        Describe the long-term behavior you expect
+                        from solutions beginning at different initial
+                        states. How is this behavior related to the
+                        behavior represented by the phase line?
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <!-- ============================================================ -->
+    <!-- CORE INVESTIGATION 2                                         -->
+    <!-- ============================================================ -->
+
+    <page>
+        <exercise xml:id="SD5-constructing-vector-fields">
+            <title>Constructing a Vector Field</title>
+
+            <introduction>
+                <p>
+                    Consider the system
+                    <md>
+                        <mrow>
+                            \mathbf{x}'=
+                            \begin{pmatrix}
+                                0&amp;-1\\
+                                1&amp;0
+                            \end{pmatrix}
+                            \mathbf{x}.
+                        </mrow>
+                    </md>
+                    At each state, the matrix determines a vector
+                    describing the instantaneous rate of change
+                    of the system.
+                </p>
+            </introduction>
+
+            <task workspace="0.1in">
+                <title>Compute</title>
+                <statement>
+                    <p>
+                        Complete the following table.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>State</cell>
+                            <cell>Instantaneous Rate</cell>
+                            <cell>Direction of Motion</cell>
+                        </row>
+                        <row>
+                            <cell><m>(1,0)</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>(0,1)</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>(-1,0)</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>(0,-1)</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>(1,1)</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>(-1,1)</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>(-1,-1)</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>(1,-1)</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.1in">
+                <title>Represent</title>
+                <statement>
+                    <p>
+                        Draw a short arrow at each indicated state
+                        representing the direction of its instantaneous
+                        rate of change. Sketch the trajectory of a
+                        solution beginning at <m>(1,0)</m>.
+                    </p>
+
+                    <figure>
+                        <caption>
+                            Selected states at which to construct
+                            the vector field.
+                        </caption>
+                        <image width="48%">
+                            <xi:include href="img/sd5-vector-field-grid.xml"/>
+                        </image>
+                    </figure>
+                </statement>
+            </task>
+
+            <task workspace="0.65in">
+                <title>Justify</title>
+                <statement>
+                    <p>
+                        Let <m>R=x_1^2+x_2^2</m>. Compute
+                        <m>R'</m> along a solution of the system.
+                        What does this tell us about the shape
+                        of its trajectories?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.5in">
+                <title>Discuss</title>
+                <statement>
+                    <p>
+                        Explain the difference between an arrow in
+                        a vector field and a trajectory in a phase
+                        portrait.
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <!-- ============================================================ -->
+    <!-- CORE INVESTIGATION 3                                         -->
+    <!-- ============================================================ -->
+
+    <page>
+        <exercise xml:id="SD5-distinct-real-eigenvalues">
+            <title>Distinct Real Eigenvalues</title>
+
+            <introduction>
+                <p>
+                    Consider the three systems
+                    <md>
+                        <mrow>
+                            A=
+                            \begin{pmatrix}
+                                -1&amp;0\\
+                                0&amp;-2
+                            \end{pmatrix},
+                            \qquad
+                            B=
+                            \begin{pmatrix}
+                                1&amp;0\\
+                                0&amp;2
+                            \end{pmatrix},
+                            \qquad
+                            C=
+                            \begin{pmatrix}
+                                1&amp;0\\
+                                0&amp;-2
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                    In each case, the system has the form
+                    <m>\mathbf{x}'=M\mathbf{x}</m>, where
+                    <m>M</m> is the indicated matrix.
+                </p>
+            </introduction>
+
+            <task workspace="0.75in">
+                <title>Identify</title>
+                <statement>
+                    <p>
+                        Determine the eigenvalues and corresponding
+                        eigendirections for each matrix.
+                        What features do the three matrices share?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.65in">
+                <title>Predict</title>
+                <statement>
+                    <p>
+                        Recall that a solution beginning along an
+                        eigendirection has the form
+                        <md>
+                            <mrow>
+                                \mathbf{x}(t)
+                                =ce^{\lambda t}\mathbf{v}.
+                            </mrow>
+                        </md>
+                        Determine whether solutions along each
+                        eigendirection move toward or away from
+                        the origin.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.1in">
+                <title>Construct</title>
+                <statement>
+                    <p>
+                        Draw directional arrows along the eigendirections
+                        in each phase plane. Then sketch several
+                        trajectories beginning away from those
+                        eigendirections.
+                    </p>
+
+                    <figure>
+                        <caption>
+                            Phase planes for the three systems with
+                            distinct real eigenvalues.
+                        </caption>
+                        <image width="100%">
+                            <xi:include href="img/sd5-real-eigenvalue-grid.xml"/>
+                        </image>
+                    </figure>
+                </statement>
+            </task>
+
+            <task workspace="0.65in">
+                <title>Classify</title>
+                <statement>
+                    <p>
+                        Match each system with one of the following
+                        classifications: stable node, unstable node,
+                        or saddle.
+                        Explain the geometric basis for each
+                        classification.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.65in">
+                <title>Generalize</title>
+                <statement>
+                    <p>
+                        Suppose a real <m>2\times 2</m> matrix has
+                        two distinct, nonzero real eigenvalues.
+                        How can the signs of those eigenvalues be
+                        used to classify the equilibrium at the origin?
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <!-- ============================================================ -->
+    <!-- CORE INVESTIGATION 4                                         -->
+    <!-- ============================================================ -->
+
+    <page>
+        <exercise xml:id="SD5-repeated-real-eigenvalues">
+            <title>Repeated Real Eigenvalues</title>
+
+            <introduction>
+                <p>
+                    Consider the systems associated with
+                    <md>
+                        <mrow>
+                            A=
+                            \begin{pmatrix}
+                                -1&amp;0\\
+                                0&amp;-1
+                            \end{pmatrix},
+                            \qquad
+                            B=
+                            \begin{pmatrix}
+                                -1&amp;1\\
+                                0&amp;-1
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                    Both matrices have the same characteristic
+                    polynomial.
+                </p>
+            </introduction>
+
+            <task workspace="0.65in">
+                <title>Compare</title>
+                <statement>
+                    <p>
+                        Determine the eigenvalues of each matrix.
+                        Compare the dimensions of their eigenspaces.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.65in">
+                <title>Investigate</title>
+                <statement>
+                    <p>
+                        For each system, determine the instantaneous
+                        rate of change at the state <m>(1,1)</m>.
+                        Is the rate vector parallel to the state vector?
+                        Explain the geometric significance of your answer.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.65in">
+                <title>Connect</title>
+                <statement>
+                    <p>
+                        Using the methods developed in SD4, explain
+                        why the general solutions of the two systems
+                        have the respective forms
+                        <md>
+                            <mrow>
+                                \mathbf{x}_A(t)
+                                =e^{-t}
+                                \begin{pmatrix}
+                                    c_1\\c_2
+                                \end{pmatrix},
+                            </mrow>
+                            <mrow>
+                                \mathbf{x}_B(t)
+                                =e^{-t}
+                                \begin{pmatrix}
+                                    c_1+c_2t\\c_2
+                                \end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.1in">
+                <title>Represent</title>
+                <statement>
+                    <p>
+                        Sketch trajectories through the indicated
+                        initial states for each system. Include
+                        arrows indicating increasing time.
+                    </p>
+
+                    <figure>
+                        <caption>
+                            Phase planes for systems having a
+                            repeated eigenvalue.
+                        </caption>
+                        <image width="90%">
+                            <xi:include href="img/sd5-repeated-eigenvalue-grid.xml"/>
+                        </image>
+                    </figure>
+                </statement>
+            </task>
+
+            <task workspace="0.65in">
+                <title>Generalize</title>
+                <statement>
+                    <p>
+                        System A is an example of a star node, while
+                        System B is an example of an improper node.
+                        Explain why knowing only the repeated
+                        eigenvalue is insufficient to distinguish
+                        these two types of phase portraits.
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <!-- ============================================================ -->
+    <!-- CORE INVESTIGATION 5                                         -->
+    <!-- ============================================================ -->
+
+    <page>
+        <exercise xml:id="SD5-complex-eigenvalues">
+            <title>Complex Eigenvalues</title>
+
+            <introduction>
+                <p>
+                    Consider the family of systems
+                    <md>
+                        <mrow>
+                            \mathbf{x}'=
+                            \begin{pmatrix}
+                                \alpha&amp;-1\\
+                                1&amp;\alpha
+                            \end{pmatrix}
+                            \mathbf{x}.
+                        </mrow>
+                    </md>
+                    We will investigate how changing the value
+                    of <m>\alpha</m> changes the phase portrait.
+                </p>
+            </introduction>
+
+            <task workspace="0.65in">
+                <title>Identify</title>
+                <statement>
+                    <p>
+                        Determine the eigenvalues of the matrix
+                        in terms of <m>\alpha</m>.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.65in">
+                <title>Connect</title>
+                <statement>
+                    <p>
+                        Verify that the solution beginning at
+                        <m>\mathbf{x}(0)=(1,0)</m> is
+                        <md>
+                            <mrow>
+                                \mathbf{x}(t)
+                                =e^{\alpha t}
+                                \begin{pmatrix}
+                                    \cos t\\
+                                    \sin t
+                                \end{pmatrix}.
+                            </mrow>
+                        </md>
+                        Determine the distance of this state from
+                        the origin at time <m>t</m>.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.1in">
+                <title>Investigate</title>
+                <statement>
+                    <p>
+                        Complete the following table.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>System</cell>
+                            <cell><m>\alpha</m></cell>
+                            <cell>Eigenvalues</cell>
+                            <cell>Distance as <m>t\to\infty</m></cell>
+                        </row>
+                        <row>
+                            <cell>A</cell>
+                            <cell><m>-1</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>B</cell>
+                            <cell><m>0</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>C</cell>
+                            <cell><m>1</m></cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.1in">
+                <title>Construct</title>
+                <statement>
+                    <p>
+                        Sketch the trajectory beginning at
+                        <m>(1,0)</m> for each system.
+                        Determine the direction of rotation by
+                        examining the instantaneous rate of change
+                        at the initial state.
+                    </p>
+
+                    <figure>
+                        <caption>
+                            Phase planes for three systems with
+                            complex conjugate eigenvalues.
+                        </caption>
+                        <image width="100%">
+                            <xi:include href="img/sd5-complex-eigenvalue-grid.xml"/>
+                        </image>
+                    </figure>
+                </statement>
+            </task>
+
+            <task workspace="0.65in">
+                <title>Generalize</title>
+                <statement>
+                    <p>
+                        Suppose a real <m>2\times 2</m> matrix has
+                        eigenvalues <m>\alpha\pm i\beta</m>,
+                        where <m>\beta\neq 0</m>.
+                        Explain how the real part determines whether
+                        the origin is a stable spiral, a center,
+                        or an unstable spiral.
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <!-- ============================================================ -->
+    <!-- CORE INVESTIGATION 6                                         -->
+    <!-- ============================================================ -->
+
+    <page>
+        <exercise xml:id="SD5-stability">
+            <title>Understanding Stability</title>
+
+            <introduction>
+                <p>
+                    In FO5, we used the behavior of nearby solutions
+                    to describe the stability of equilibrium solutions.
+                    We can extend these ideas to equilibrium states
+                    in a phase plane.
+                </p>
+
+                <p>
+                    An equilibrium is <em>stable</em> if solutions
+                    beginning sufficiently close to it remain close
+                    to it for all future time.
+                    An equilibrium is <em>asymptotically stable</em>
+                    if it is stable and solutions beginning sufficiently
+                    close to it also approach it as time increases.
+                    An equilibrium that is not stable is
+                    <em>unstable</em>.
+                </p>
+            </introduction>
+
+            <task workspace="0.1in">
+                <title>Classify</title>
+                <statement>
+                    <p>
+                        Use the phase portraits developed in the
+                        previous investigations to complete the
+                        following table.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Equilibrium Type</cell>
+                            <cell>Stable?</cell>
+                            <cell>Asymptotically Stable?</cell>
+                        </row>
+                        <row>
+                            <cell>Stable node</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Unstable node</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Saddle</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Stable star node</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Stable improper node</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Stable spiral</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Center</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Unstable spiral</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <title>Distinguish</title>
+                <statement>
+                    <p>
+                        Explain why a center is stable but not
+                        asymptotically stable.
+                        What feature of its trajectories distinguishes
+                        it from a stable spiral?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <title>Challenge a Claim</title>
+                <statement>
+                    <p>
+                        A student claims that a saddle is stable
+                        because some solutions approach the origin
+                        as time increases.
+                        Explain why this reasoning is incorrect.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <title>Generalize</title>
+                <statement>
+                    <p>
+                        Describe a condition on the real parts of
+                        both eigenvalues that guarantees asymptotic
+                        stability for a real, two-dimensional
+                        homogeneous linear system.
+                        Explain why this condition also works when
+                        the eigenvalue is repeated and there is only
+                        one independent eigenvector.
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <!-- ============================================================ -->
+    <!-- CORE INVESTIGATION 7                                         -->
+    <!-- ============================================================ -->
+
+    <page>
+        <exercise xml:id="SD5-trace-determinant-analysis">
+            <title>Classification Without Computing Eigenvalues</title>
+
+            <introduction>
+                <p>
+                    Recall from SD2 that the characteristic polynomial
+                    of a <m>2\times 2</m> matrix can be expressed as
+                    <md>
+                        <mrow>
+                            p(\lambda)=\lambda^2-T\lambda+D,
+                        </mrow>
+                    </md>
+                    where <m>T=\operatorname{tr}(A)</m> and
+                    <m>D=\det(A)</m>.
+                </p>
+            </introduction>
+
+            <task workspace="0.65in">
+                <title>Develop</title>
+                <statement>
+                    <p>
+                        Use the quadratic formula to express the
+                        eigenvalues in terms of <m>T</m> and <m>D</m>.
+                        Determine the discriminant of the
+                        characteristic polynomial.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.1in">
+                <title>Investigate</title>
+                <statement>
+                    <p>
+                        Complete the following table using the
+                        discriminant.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Condition</cell>
+                            <cell>Type of Eigenvalues</cell>
+                        </row>
+                        <row>
+                            <cell><m>T^2-4D&gt;0</m></cell>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>T^2-4D=0</m></cell>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>T^2-4D&lt;0</m></cell>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Reason</title>
+                <statement>
+                    <p>
+                        Recall that
+                        <md>
+                            <mrow>
+                                \lambda_1+\lambda_2=T,
+                                \qquad
+                                \lambda_1\lambda_2=D.
+                            </mrow>
+                        </md>
+                        Explain why <m>D&lt;0</m> guarantees a saddle.
+                        If the eigenvalues are real and
+                        <m>D&gt;0</m>, explain how the sign of
+                        <m>T</m> determines their signs.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.1in">
+                <title>Construct</title>
+                <statement>
+                    <p>
+                        Label the regions of the trace-determinant
+                        plane corresponding to stable nodes,
+                        unstable nodes, saddles, stable spirals,
+                        and unstable spirals.
+                        Identify where centers and repeated
+                        eigenvalues occur.
+                    </p>
+
+                    <figure>
+                        <caption>
+                            The trace-determinant plane with the
+                            discriminant-zero boundary.
+                        </caption>
+                        <image width="65%">
+                            <xi:include href="img/sd5-trace-determinant.xml"/>
+                        </image>
+                    </figure>
+                </statement>
+            </task>
+
+            <task workspace="0.65in">
+                <title>Recognize a Limitation</title>
+                <statement>
+                    <p>
+                        What does <m>D=0</m> tell us about the
+                        eigenvalues of the matrix?
+                        Explain why this boundary requires
+                        additional consideration.
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <!-- ============================================================ -->
+    <!-- CORE INVESTIGATION 8                                         -->
+    <!-- ============================================================ -->
+
+    <page>
+        <exercise xml:id="SD5-synthesis">
+            <title>Connecting Algebra and Geometry</title>
+
+            <introduction>
+                <p>
+                    We can now use several different kinds of
+                    information to reason about the behavior of
+                    a system: its matrix, its eigenvalues and
+                    eigenvectors, its explicit solutions, and
+                    its phase portrait.
+                </p>
+            </introduction>
+
+            <task workspace="0.1in">
+                <title>Synthesize</title>
+                <statement>
+                    <p>
+                        Complete the following table without
+                        explicitly solving any of the systems.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Matrix</cell>
+                            <cell>Trace</cell>
+                            <cell>Determinant</cell>
+                            <cell>Classification</cell>
+                            <cell>Stability</cell>
+                        </row>
+                        <row>
+                            <cell>
+                                <m>
+                                    \begin{pmatrix}
+                                        -3&amp;1\\
+                                        0&amp;-2
+                                    \end{pmatrix}
+                                </m>
+                            </cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>
+                                <m>
+                                    \begin{pmatrix}
+                                        1&amp;2\\
+                                        2&amp;1
+                                    \end{pmatrix}
+                                </m>
+                            </cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>
+                                <m>
+                                    \begin{pmatrix}
+                                        1&amp;-3\\
+                                        3&amp;1
+                                    \end{pmatrix}
+                                </m>
+                            </cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>
+                                <m>
+                                    \begin{pmatrix}
+                                        0&amp;-2\\
+                                        2&amp;0
+                                    \end{pmatrix}
+                                </m>
+                            </cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>
+                                <m>
+                                    \begin{pmatrix}
+                                        -2&amp;1\\
+                                        0&amp;-2
+                                    \end{pmatrix}
+                                </m>
+                            </cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.85in">
+                <title>Distinguish</title>
+                <statement>
+                    <p>
+                        Which features of a phase portrait can be
+                        determined from the eigenvalues alone?
+                        Which features require additional information
+                        about the matrix or its eigenvectors?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.85in">
+                <title>Connect</title>
+                <statement>
+                    <p>
+                        Explain how each of the following mathematical
+                        tools contributes to our understanding of
+                        a system of differential equations.
+                        <ul>
+                            <li>
+                                <p>Matrix algebra</p>
+                            </li>
+                            <li>
+                                <p>Eigenvalues and eigenvectors</p>
+                            </li>
+                            <li>
+                                <p>Explicit solution families</p>
+                            </li>
+                            <li>
+                                <p>Phase portraits</p>
+                            </li>
+                        </ul>
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.85in">
+                <title>Reflect</title>
+                <statement>
+                    <p>
+                        Return to the guiding question for this
+                        worksheet.
+                        Explain how we can describe the behavior
+                        of an entire family of solutions without
+                        explicitly solving every initial-value problem.
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <!-- ============================================================ -->
+    <!-- ADDITIONAL PRACTICE                                          -->
+    <!-- ============================================================ -->
+
+    <page>
+        <exercise xml:id="SD5-practice-classification">
+            <title>Additional Practice: Classifying Equilibria</title>
+
+            <introduction>
+                <p>
+                    For each of the following matrices, consider
+                    the corresponding system
+                    <m>\mathbf{x}'=A\mathbf{x}</m>.
+                    Determine the trace, determinant, and
+                    discriminant of the characteristic polynomial.
+                    Classify the equilibrium at the origin and
+                    describe its stability.
+                </p>
+            </introduction>
+
+            <task workspace="1.1in">
+                <statement>
+                    <p>
+                        <m>
+                            A=
+                            \begin{pmatrix}
+                                -4&amp;2\\
+                                1&amp;-3
+                            \end{pmatrix}
+                        </m>
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.1in">
+                <statement>
+                    <p>
+                        <m>
+                            A=
+                            \begin{pmatrix}
+                                2&amp;3\\
+                                1&amp;2
+                            \end{pmatrix}
+                        </m>
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.1in">
+                <statement>
+                    <p>
+                        <m>
+                            A=
+                            \begin{pmatrix}
+                                1&amp;4\\
+                                2&amp;-1
+                            \end{pmatrix}
+                        </m>
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.1in">
+                <statement>
+                    <p>
+                        <m>
+                            A=
+                            \begin{pmatrix}
+                                -2&amp;-5\\
+                                1&amp;0
+                            \end{pmatrix}
+                        </m>
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.1in">
+                <statement>
+                    <p>
+                        <m>
+                            A=
+                            \begin{pmatrix}
+                                1&amp;-4\\
+                                1&amp;-1
+                            \end{pmatrix}
+                        </m>
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <page>
+        <exercise xml:id="SD5-practice-phase-portraits">
+            <title>Additional Practice: Constructing Phase Portraits</title>
+
+            <introduction>
+                <p>
+                    For each system, determine its eigenvalues and
+                    corresponding eigenvectors.
+                    Classify the equilibrium at the origin and
+                    sketch a representative phase portrait.
+                    Include arrows indicating the direction
+                    of increasing time.
+                </p>
+            </introduction>
+
+            <task workspace="2in">
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>
+                                \mathbf{x}'=
+                                \begin{pmatrix}
+                                    -2&amp;1\\
+                                    1&amp;-2
+                                \end{pmatrix}
+                                \mathbf{x}
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="2in">
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>
+                                \mathbf{x}'=
+                                \begin{pmatrix}
+                                    0&amp;2\\
+                                    2&amp;0
+                                \end{pmatrix}
+                                \mathbf{x}
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="2in">
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>
+                                \mathbf{x}'=
+                                \begin{pmatrix}
+                                    -1&amp;3\\
+                                    -3&amp;-1
+                                \end{pmatrix}
+                                \mathbf{x}
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <page>
+        <exercise xml:id="SD5-practice-reconstructing-systems">
+            <title>Additional Practice: Reconstructing Systems</title>
+
+            <introduction>
+                <p>
+                    Thus far, we have used information about a
+                    matrix to determine the behavior of a system.
+                    We will now reverse that process by constructing
+                    matrices associated with specified behaviors.
+                </p>
+            </introduction>
+
+            <task workspace="1in">
+                <statement>
+                    <p>
+                        Construct a matrix for which the origin
+                        is an asymptotically stable node with
+                        two distinct eigenvalues.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <statement>
+                    <p>
+                        Construct a matrix for which the origin
+                        is a saddle, the horizontal axis is an
+                        attracting eigendirection, and the
+                        vertical axis is a repelling eigendirection.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <statement>
+                    <p>
+                        Construct a matrix for which the origin
+                        is a stable spiral and solutions rotate
+                        counterclockwise.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <statement>
+                    <p>
+                        Construct a different matrix having the
+                        same eigenvalues as your matrix in the
+                        previous task, but for which solutions
+                        rotate clockwise.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <statement>
+                    <p>
+                        Construct two matrices with the same
+                        repeated negative eigenvalue such that
+                        one produces a star node and the other
+                        produces an improper node.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.75in">
+                <title>Reflect</title>
+                <statement>
+                    <p>
+                        Explain how the preceding tasks illustrate
+                        both the usefulness and the limitations
+                        of classifying systems using eigenvalues.
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <page>
+        <exercise xml:id="SD5-practice-parameter-dependent-systems">
+            <title>Additional Practice: Changing a Parameter</title>
+
+            <introduction>
+                <p>
+                    Consider the family of systems
+                    <md>
+                        <mrow>
+                            \mathbf{x}'=
+                            \begin{pmatrix}
+                                a&amp;-1\\
+                                1&amp;0
+                            \end{pmatrix}
+                            \mathbf{x},
+                        </mrow>
+                    </md>
+                    where <m>a</m> is a real parameter.
+                </p>
+            </introduction>
+
+            <task workspace="0.75in">
+                <statement>
+                    <p>
+                        Determine the trace and determinant of
+                        the matrix in terms of <m>a</m>.
+                        Determine the discriminant of its
+                        characteristic polynomial.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.1in">
+                <statement>
+                    <p>
+                        Complete the following table.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell><m>a</m></cell>
+                            <cell>Eigenvalue Type</cell>
+                            <cell>Classification</cell>
+                            <cell>Stability</cell>
+                        </row>
+                        <row>
+                            <cell><m>-3</m></cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>-2</m></cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>-1</m></cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>0</m></cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>1</m></cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>2</m></cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell><m>3</m></cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.85in">
+                <statement>
+                    <p>
+                        Identify every value of <m>a</m> at which
+                        the classification of the equilibrium
+                        changes.
+                        Explain the algebraic significance of
+                        each value.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.85in">
+                <statement>
+                    <p>
+                        Describe the path traced by the point
+                        <m>(T,D)</m> in the trace-determinant
+                        plane as <m>a</m> increases.
+                        Explain how this path accounts for the
+                        classifications in your table.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.85in">
+                <statement>
+                    <p>
+                        Is there any value of <m>a</m> for which
+                        the origin is a saddle?
+                        Justify your answer without computing
+                        the eigenvalues.
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <page>
+        <exercise xml:id="SD5-practice-nonisolated-equilibria">
+            <title>Additional Practice: Nonisolated Equilibria</title>
+
+            <introduction>
+                <p>
+                    The trace-determinant diagram identifies
+                    <m>D=0</m> as a boundary requiring additional
+                    consideration.
+                    Consider the matrices
+                    <md>
+                        <mrow>
+                            A=
+                            \begin{pmatrix}
+                                0&amp;0\\
+                                0&amp;-1
+                            \end{pmatrix},
+                            \qquad
+                            B=
+                            \begin{pmatrix}
+                                0&amp;0\\
+                                0&amp;1
+                            \end{pmatrix},
+                            \qquad
+                            C=
+                            \begin{pmatrix}
+                                0&amp;1\\
+                                0&amp;0
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+            </introduction>
+
+            <task workspace="1in">
+                <statement>
+                    <p>
+                        Determine the eigenvalues of each matrix.
+                        What feature do all three systems share?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1in">
+                <statement>
+                    <p>
+                        Determine the complete set of equilibrium
+                        states for each system by solving
+                        <m>M\mathbf{x}=\mathbf{0}</m>.
+                        Is the origin an isolated equilibrium?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.5in">
+                <statement>
+                    <p>
+                        Sketch the phase portraits associated
+                        with Systems A and B.
+                        Describe the behavior of solutions
+                        beginning away from the equilibrium line.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="1.5in">
+                <statement>
+                    <p>
+                        Sketch the phase portrait associated
+                        with System C.
+                        Explain why solutions beginning away
+                        from the equilibrium line move
+                        horizontally.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.85in">
+                <statement>
+                    <p>
+                        Classify the stability of the origin in
+                        each system.
+                        Can an equilibrium be asymptotically
+                        stable if other equilibrium states are
+                        arbitrarily close to it?
+                        Explain.
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <page>
+        <exercise xml:id="SD5-practice-second-order-synthesis">
+            <title>Additional Practice: Connecting the Course</title>
+
+            <introduction>
+                <p>
+                    Recall the unforced mass-spring-damper model
+                    from SO6:
+                    <md>
+                        <mrow>
+                            my''+cy'+ky=0,
+                        </mrow>
+                    </md>
+                    where <m>m&gt;0</m>, <m>k&gt;0</m>,
+                    and <m>c\geq 0</m>.
+                </p>
+            </introduction>
+
+            <task workspace="0.85in">
+                <title>Represent</title>
+                <statement>
+                    <p>
+                        Introduce the state variables
+                        <m>x_1=y</m> and <m>x_2=y'</m>.
+                        Express the second-order differential
+                        equation as a first-order system in
+                        matrix form.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.85in">
+                <title>Analyze</title>
+                <statement>
+                    <p>
+                        Determine the trace, determinant, and
+                        discriminant of the system matrix in
+                        terms of <m>m</m>, <m>c</m>, and <m>k</m>.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.1in">
+                <title>Connect</title>
+                <statement>
+                    <p>
+                        Complete the following table by connecting
+                        the terminology developed in SO6 with
+                        the terminology developed in SD5.
+                    </p>
+
+                    <tabular>
+                        <row header="yes" bottom="minor">
+                            <cell>Physical Behavior</cell>
+                            <cell>Condition</cell>
+                            <cell>Phase Portrait</cell>
+                        </row>
+                        <row>
+                            <cell>Undamped</cell>
+                            <cell><m>c=0</m></cell>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Underdamped</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Critically damped</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                        <row>
+                            <cell>Overdamped</cell>
+                            <cell/>
+                            <cell/>
+                        </row>
+                    </tabular>
+                </statement>
+            </task>
+
+            <task workspace="0.85in">
+                <title>Interpret</title>
+                <statement>
+                    <p>
+                        Explain the physical significance of
+                        asymptotic stability for the mass-spring
+                        system.
+                        What does approaching the origin in
+                        the phase plane tell us about both the
+                        displacement and the velocity?
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.85in">
+                <title>Justify</title>
+                <statement>
+                    <p>
+                        The mechanical energy of the system is
+                        given by
+                        <md>
+                            <mrow>
+                                E=\frac{1}{2}mx_2^2+
+                                \frac{1}{2}kx_1^2.
+                            </mrow>
+                        </md>
+                        Compute <m>E'</m> along a solution.
+                        Explain how the result is consistent
+                        with the phase portraits of the undamped
+                        and damped systems.
+                    </p>
+                </statement>
+            </task>
+
+            <task workspace="0.85in">
+                <title>Synthesize</title>
+                <statement>
+                    <p>
+                        Explain how the same physical system can
+                        be understood through a second-order
+                        differential equation, a first-order
+                        system, an explicit solution, and a
+                        phase portrait.
+                        What information does each representation
+                        make particularly accessible?
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+</worksheet>

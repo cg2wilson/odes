@@ -1,0 +1,132 @@
+<p>
+    Compare the responses to the forcing functions
+    <m>Au(t-a)</m> and <m>J\delta(t-a)</m>
+    for the differential equation
+    <m>y''+4y=g(t)</m>,
+    with zero initial conditions.
+</p>
+
+<slider name="a"
+        from="0.5"
+        to="4"
+        step="0.5"
+        initialValue="2"
+        showValue="true">
+    <label>Application time a</label>
+</slider>
+
+<slider name="A"
+        from="0"
+        to="12"
+        step="1"
+        initialValue="8"
+        showValue="true">
+    <label>Step magnitude A</label>
+</slider>
+
+<slider name="J"
+        from="0"
+        to="8"
+        step="1"
+        initialValue="4"
+        showValue="true">
+    <label>Impulse magnitude J</label>
+</slider>
+
+<p>Solutions</p>
+
+<graph xmin="-0.5"
+       xmax="10"
+       ymin="-6"
+       ymax="7">
+
+    <xLabel>t</xLabel>
+    <yLabel>y(t)</yLabel>
+
+    <function name="stepResponse"
+              styleNumber="2">
+        ($A/4)*(1+sign(x-$a))/2
+        *(1-cos(2*(x-$a)))
+    </function>
+
+    <function name="impulseResponse"
+              styleNumber="3">
+        ($J/2)*(1+sign(x-$a))/2
+        *sin(2*(x-$a))
+    </function>
+
+    <legend position="upperright">
+
+        <label forObject="$stepResponse">
+            Step response
+        </label>
+
+        <label forObject="$impulseResponse">
+            Impulse response
+        </label>
+
+    </legend>
+
+</graph>
+
+<p>First derivatives</p>
+
+<graph xmin="-0.5"
+       xmax="10"
+       ymin="-9"
+       ymax="9">
+
+    <xLabel>t</xLabel>
+    <yLabel>y'(t)</yLabel>
+
+    <function name="stepVelocity"
+              styleNumber="2">
+        ($A/2)*(1+sign(x-$a))/2
+        *sin(2*(x-$a))
+    </function>
+
+    <function name="impulseVelocity"
+              styleNumber="3">
+        $J*(1+sign(x-$a))/2
+        *cos(2*(x-$a))
+    </function>
+
+    <legend position="upperright">
+
+        <label forObject="$stepVelocity">
+            Step response derivative
+        </label>
+
+        <label forObject="$impulseVelocity">
+            Impulse response derivative
+        </label>
+
+    </legend>
+
+</graph>
+
+<p>
+    Compare the solutions at the time
+    the external influence is applied.
+</p>
+
+<p>
+    Are both solutions continuous?
+</p>
+
+<p>
+    Compare their first derivatives.
+    Which first derivative experiences a jump?
+</p>
+
+<p>
+    Change the magnitude of the impulse.
+    How does this affect the jump in the
+    first derivative?
+</p>
+
+<p>
+    The first derivative of the impulse response
+    is interpreted using its one-sided limits
+    at the impulse time.
+</p>

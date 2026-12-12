@@ -1,18 +1,3195 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<section xml:id="sd3" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="sd3"
+         xmlns:xi="http://www.w3.org/2001/XInclude">
+
     <title>SD3: Complex &amp; Real Eigenvalues</title>
+
     <objectives>
         <ul>
             <li>
                 <p>
-                    I can solve a system of differential equations with complex or distinct real eigenvalues.
+                    I can solve a system of differential
+                    equations with complex or distinct
+                    real eigenvalues.
                 </p>
             </li>
         </ul>
     </objectives>
-    
-    <p>
-        
-    </p>
+
+    <introduction>
+
+        <p>
+            In SD1, we developed the algebra necessary
+            to represent relationships among several
+            quantities simultaneously. In SD2, we
+            investigated particular vectors for which
+            the action of a matrix becomes especially
+            simple.
+        </p>
+
+        <p>
+            We now bring these ideas together to
+            investigate how systems of differential
+            equations describe the evolution of
+            interrelated quantities.
+        </p>
+
+        <p>
+            Our central question is the following:
+        </p>
+
+        <p>
+            <em>
+                How can the eigenstructure of a matrix
+                help us determine how a system evolves
+                over time?
+            </em>
+        </p>
+
+        <p>
+            We will discover that eigenvectors provide
+            components with which to describe a state,
+            while eigenvalues determine how those
+            components evolve.
+        </p>
+
+    </introduction>
+
+
+    <!-- ============================================== -->
+    <!-- LINEAR HOMOGENEOUS SYSTEMS                     -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd3-linear-systems">
+
+        <title>Linear Homogeneous Systems</title>
+
+        <p>
+            Throughout this section, we will investigate
+            systems of two first-order differential
+            equations of the form
+            <md>
+                <mrow>
+                    x_1' \amp= ax_1+bx_2,
+                </mrow>
+                <mrow>
+                    x_2' \amp= cx_1+dx_2,
+                </mrow>
+            </md>
+            where the coefficients are constants.
+        </p>
+
+        <p>
+            Each equation describes the rate of change
+            of one quantity in terms of the current
+            values of both quantities.
+        </p>
+
+        <p>
+            Using the matrix notation developed in SD1,
+            we can represent the system as
+            <md>
+                \vec{x}'=A\vec{x},
+            </md>
+            where
+            <md>
+                \vec{x}=
+                \begin{pmatrix}
+                    x_1\\
+                    x_2
+                \end{pmatrix},
+                \qquad
+                A=
+                \begin{pmatrix}
+                    a \amp b\\
+                    c \amp d
+                \end{pmatrix}.
+            </md>
+        </p>
+
+        <definition xml:id="def-sd3-linear-homogeneous-system">
+
+            <statement>
+
+                <p>
+                    A <term>linear homogeneous system
+                    of differential equations with
+                    constant coefficients</term> is
+                    a system of the form
+                    <md>
+                        \vec{x}'=A\vec{x},
+                    </md>
+                    where <m>A</m> is a constant
+                    square matrix.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <p>
+            The vector <m>\vec{x}(t)</m> describes
+            the state of the system at time <m>t</m>.
+            The vector <m>\vec{x}'(t)</m> describes
+            how that state is changing.
+        </p>
+
+        <p>
+            The coefficient matrix <m>A</m> therefore
+            determines the rate of change associated
+            with each possible state.
+        </p>
+
+        <definition xml:id="def-sd3-system-solution">
+
+            <statement>
+
+                <p>
+                    A <term>solution</term> to the system
+                    <m>\vec{x}'=A\vec{x}</m> is a
+                    differentiable vector-valued function
+                    <md>
+                        \vec{x}(t)=
+                        \begin{pmatrix}
+                            x_1(t)\\
+                            x_2(t)
+                        \end{pmatrix}
+                    </md>
+                    that satisfies
+                    <md>
+                        \vec{x}'(t)=A\vec{x}(t)
+                    </md>
+                    for every <m>t</m> in an interval.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <example xml:id="ex-sd3-verifying-solution">
+
+            <statement>
+
+                <p>
+                    Determine whether
+                    <md>
+                        \vec{x}(t)=
+                        \begin{pmatrix}
+                            2e^{-t}\\
+                            -e^{-t}
+                        \end{pmatrix}
+                    </md>
+                    is a solution to the system
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            0 \amp 2\\
+                            1 \amp 1
+                        \end{pmatrix}
+                        \vec{x}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    Differentiating each component gives
+                    <md>
+                        \vec{x}'(t)=
+                        \begin{pmatrix}
+                            -2e^{-t}\\
+                            e^{-t}
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Multiplying the state vector by the
+                    coefficient matrix gives
+                    <md>
+                        <mrow>
+                            A\vec{x}(t)
+                            \amp=
+                            \begin{pmatrix}
+                                0 \amp 2\\
+                                1 \amp 1
+                            \end{pmatrix}
+                            \begin{pmatrix}
+                                2e^{-t}\\
+                                -e^{-t}
+                            \end{pmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            \begin{pmatrix}
+                                -2e^{-t}\\
+                                e^{-t}
+                            \end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Since
+                    <m>\vec{x}'(t)=A\vec{x}(t)</m>,
+                    the proposed function is a solution.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <p>
+            As in FO1, determining whether a function
+            is a solution is different from determining
+            how to construct a solution.
+        </p>
+
+        <p>
+            Our next objective is to develop a method
+            for constructing solutions systematically.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- CONSTRUCTING SOLUTIONS FROM EIGENPAIRS         -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd3-eigenpair-solutions">
+
+        <title>Constructing Solutions from Eigenpairs</title>
+
+        <p>
+            In SD2, we discovered that an eigenvector
+            of a matrix satisfies
+            <md>
+                A\vec{v}=\lambda\vec{v}.
+            </md>
+            Thus, multiplication by the matrix has
+            the same effect on this vector as
+            multiplication by a scalar.
+        </p>
+
+        <p>
+            Suppose that a solution to the system
+            <m>\vec{x}'=A\vec{x}</m> remains along
+            an eigenvector direction.
+        </p>
+
+        <p>
+            We can express such a solution as
+            <md>
+                \vec{x}(t)=f(t)\vec{v},
+            </md>
+            where <m>\vec{v}</m> is a fixed
+            eigenvector and <m>f</m> is an unknown
+            scalar-valued function.
+        </p>
+
+        <p>
+            Differentiating gives
+            <md>
+                \vec{x}'(t)=f'(t)\vec{v}.
+            </md>
+            Multiplying by the coefficient matrix gives
+            <md>
+                <mrow>
+                    A\vec{x}(t)
+                    \amp=A(f(t)\vec{v})
+                </mrow>
+                <mrow>
+                    \amp=f(t)A\vec{v}
+                </mrow>
+                <mrow>
+                    \amp=\lambda f(t)\vec{v}.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            Therefore, the system is satisfied whenever
+            <md>
+                f'(t)\vec{v}
+                =\lambda f(t)\vec{v}.
+            </md>
+            Since <m>\vec{v}\ne\vec{0}</m>, this
+            equation reduces to
+            <md>
+                f'(t)=\lambda f(t).
+            </md>
+        </p>
+
+        <p>
+            This is a first-order differential equation
+            of the type we investigated in Module FO.
+            Its general solution is
+            <md>
+                f(t)=Ce^{\lambda t}.
+            </md>
+        </p>
+
+        <p>
+            Consequently,
+            <md>
+                \vec{x}(t)=Ce^{\lambda t}\vec{v}
+            </md>
+            is a solution to the original system.
+        </p>
+
+        <theorem xml:id="thm-sd3-eigenpair-solution">
+
+            <statement>
+
+                <p>
+                    Suppose <m>\lambda</m> is an
+                    eigenvalue of <m>A</m> with
+                    corresponding eigenvector
+                    <m>\vec{v}</m>.
+                </p>
+
+                <p>
+                    Then
+                    <md>
+                        \vec{x}(t)=e^{\lambda t}\vec{v}
+                    </md>
+                    is a solution to the system
+                    <md>
+                        \vec{x}'=A\vec{x}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <proof>
+
+                <p>
+                    Let
+                    <m>\vec{x}(t)=e^{\lambda t}\vec{v}</m>.
+                    Then
+                    <md>
+                        <mrow>
+                            \vec{x}'(t)
+                            \amp=\lambda e^{\lambda t}
+                            \vec{v}
+                        </mrow>
+                        <mrow>
+                            \amp=e^{\lambda t}
+                            A\vec{v}
+                        </mrow>
+                        <mrow>
+                            \amp=A(e^{\lambda t}\vec{v})
+                        </mrow>
+                        <mrow>
+                            \amp=A\vec{x}(t).
+                        </mrow>
+                    </md>
+                </p>
+
+            </proof>
+
+        </theorem>
+
+        <p>
+            We will refer to a solution of this form
+            as an <term>exponential mode</term>
+            associated with an eigenpair.
+        </p>
+
+        <p>
+            For a real eigenpair, the eigenvector
+            determines the line along which the state
+            evolves. The eigenvalue determines how
+            the magnitude of the state changes.
+        </p>
+
+        <table>
+
+            <title>
+                Evolution along a real eigenvector direction
+            </title>
+
+            <tabular>
+
+                <row header="yes" bottom="minor">
+                    <cell>Eigenvalue</cell>
+                    <cell>Exponential factor</cell>
+                    <cell>Behavior of a nonzero state</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell><m>\lambda&lt;0</m></cell>
+                    <cell>Decreases toward zero</cell>
+                    <cell>Approaches the origin</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell><m>\lambda=0</m></cell>
+                    <cell>Remains constant</cell>
+                    <cell>Remains at its initial state</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell><m>\lambda&gt;0</m></cell>
+                    <cell>Increases without bound</cell>
+                    <cell>Moves away from the origin</cell>
+                </row>
+
+            </tabular>
+
+        </table>
+
+        <figure xml:id="fig-sd3-eigenvector-evolution">
+
+            <caption>
+                The evolution of a state along a fixed
+                eigenvector direction.
+            </caption>
+
+            <interactive label="sd3-eigenvector-evolution"
+                         platform="doenetml"
+                         width="90%"
+                         aspect="3:4">
+
+                <slate surface="doenetml">
+
+                    <xi:include
+                        href="img/sd3-eigenvector-evolution.doenetml"
+                        parse="text"/>
+
+                </slate>
+
+            </interactive>
+
+        </figure>
+
+        <p>
+            Notice that an eigenvector allows us to
+            reduce a system of differential equations
+            to a single scalar differential equation.
+        </p>
+
+        <p>
+            This is the primary reason eigenvalues and
+            eigenvectors are useful in the study of
+            systems of differential equations.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- SUPERPOSITION AND GENERAL SOLUTIONS            -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd3-superposition">
+
+        <title>Combining Solutions</title>
+
+        <p>
+            In SO1, we discovered that linear
+            combinations of solutions to a linear
+            homogeneous differential equation are
+            themselves solutions.
+        </p>
+
+        <p>
+            The same property holds for linear
+            homogeneous systems.
+        </p>
+
+        <theorem xml:id="thm-sd3-superposition">
+
+            <title>Principle of Superposition</title>
+
+            <statement>
+
+                <p>
+                    Suppose <m>\vec{u}(t)</m> and
+                    <m>\vec{v}(t)</m> are solutions to
+                    <m>\vec{x}'=A\vec{x}</m>.
+                </p>
+
+                <p>
+                    Then, for any constants
+                    <m>c_1</m> and <m>c_2</m>,
+                    <md>
+                        \vec{x}(t)=
+                        c_1\vec{u}(t)+c_2\vec{v}(t)
+                    </md>
+                    is also a solution.
+                </p>
+
+            </statement>
+
+            <proof>
+
+                <p>
+                    Differentiating the proposed solution
+                    gives
+                    <md>
+                        <mrow>
+                            \vec{x}'(t)
+                            \amp=
+                            c_1\vec{u}'(t)
+                            +c_2\vec{v}'(t)
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            c_1A\vec{u}(t)
+                            +c_2A\vec{v}(t)
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            A(c_1\vec{u}(t)
+                            +c_2\vec{v}(t))
+                        </mrow>
+                        <mrow>
+                            \amp=A\vec{x}(t).
+                        </mrow>
+                    </md>
+                </p>
+
+            </proof>
+
+        </theorem>
+
+        <p>
+            Superposition allows us to construct new
+            solutions from known solutions. However,
+            it does not guarantee that every solution
+            can be constructed from any two solutions.
+        </p>
+
+        <p>
+            For example, suppose we have found the
+            solutions
+            <md>
+                \vec{u}(t)=e^{2t}
+                \begin{pmatrix}
+                    1\\
+                    1
+                \end{pmatrix}
+            </md>
+            and
+            <md>
+                \vec{v}(t)=e^{2t}
+                \begin{pmatrix}
+                    2\\
+                    2
+                \end{pmatrix}.
+            </md>
+        </p>
+
+        <p>
+            Every linear combination of these solutions
+            has the form
+            <md>
+                \vec{x}(t)=
+                (c_1+2c_2)e^{2t}
+                \begin{pmatrix}
+                    1\\
+                    1
+                \end{pmatrix}.
+            </md>
+        </p>
+
+        <p>
+            These solutions can only describe states
+            along one line through the origin. They
+            cannot represent arbitrary initial states.
+        </p>
+
+        <p>
+            We therefore need two solutions that
+            provide independent contributions to the
+            state of the system.
+        </p>
+
+        <definition xml:id="def-sd3-independent-solutions">
+
+            <statement>
+
+                <p>
+                    Two vector-valued solutions
+                    <m>\vec{u}(t)</m> and
+                    <m>\vec{v}(t)</m> are
+                    <term>linearly independent</term>
+                    on an interval if the equation
+                    <md>
+                        c_1\vec{u}(t)+c_2\vec{v}(t)
+                        =\vec{0}
+                    </md>
+                    holds for every <m>t</m> in the
+                    interval only when
+                    <m>c_1=c_2=0</m>.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <p>
+            Notice that this definition concerns
+            vector-valued functions rather than
+            individual vectors.
+        </p>
+
+        <p>
+            For solutions to the same linear homogeneous
+            system, independence can be established by
+            evaluating the solutions at a single time.
+        </p>
+
+        <theorem xml:id="thm-sd3-independent-solutions">
+
+            <statement>
+
+                <p>
+                    Suppose <m>\vec{u}(t)</m> and
+                    <m>\vec{v}(t)</m> are solutions
+                    to the same linear homogeneous
+                    system of two differential equations.
+                </p>
+
+                <p>
+                    If, for some time <m>t_0</m>,
+                    <md>
+                        \det
+                        \begin{pmatrix}
+                            \vec{u}(t_0) \amp
+                            \vec{v}(t_0)
+                        \end{pmatrix}
+                        \ne0,
+                    </md>
+                    then the solutions are linearly
+                    independent and
+                    <md>
+                        \vec{x}(t)=
+                        c_1\vec{u}(t)+c_2\vec{v}(t)
+                    </md>
+                    is the general solution.
+                </p>
+
+            </statement>
+
+        </theorem>
+
+        <p>
+            To understand this result, consider an
+            arbitrary initial state
+            <m>\vec{x}(t_0)=\vec{x}_0</m>.
+        </p>
+
+        <p>
+            Since the vectors <m>\vec{u}(t_0)</m>
+            and <m>\vec{v}(t_0)</m> are linearly
+            independent, there exist unique constants
+            <m>c_1</m> and <m>c_2</m> satisfying
+            <md>
+                \vec{x}_0=
+                c_1\vec{u}(t_0)+c_2\vec{v}(t_0).
+            </md>
+        </p>
+
+        <p>
+            By superposition, the function
+            <md>
+                \vec{x}(t)=
+                c_1\vec{u}(t)+c_2\vec{v}(t)
+            </md>
+            satisfies the differential equation and
+            the prescribed initial condition.
+        </p>
+
+        <p>
+            The existence and uniqueness theorem for
+            linear systems guarantees that this is
+            the unique solution satisfying that
+            initial condition.
+        </p>
+
+        <p>
+            Since the initial state was arbitrary,
+            the linear combination can represent
+            every solution to the system.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- DISTINCT REAL EIGENVALUES                      -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd3-distinct-real-eigenvalues">
+
+        <title>Systems with Distinct Real Eigenvalues</title>
+
+        <p>
+            Suppose a matrix <m>A</m> has two distinct
+            real eigenvalues <m>\lambda_1</m> and
+            <m>\lambda_2</m> with corresponding
+            eigenvectors <m>\vec{v}_1</m> and
+            <m>\vec{v}_2</m>.
+        </p>
+
+        <p>
+            Each eigenpair provides a solution to the
+            system:
+            <md>
+                \vec{x}_1(t)=
+                e^{\lambda_1t}\vec{v}_1,
+                \qquad
+                \vec{x}_2(t)=
+                e^{\lambda_2t}\vec{v}_2.
+            </md>
+        </p>
+
+        <p>
+            We must determine whether these two
+            solutions are linearly independent.
+        </p>
+
+        <p>
+            At <m>t=0</m>, we have
+            <md>
+                \vec{x}_1(0)=\vec{v}_1,
+                \qquad
+                \vec{x}_2(0)=\vec{v}_2.
+            </md>
+        </p>
+
+        <p>
+            Eigenvectors corresponding to distinct
+            eigenvalues are linearly independent.
+            Consequently, the two exponential modes
+            are linearly independent solutions.
+        </p>
+
+        <theorem xml:id="thm-sd3-distinct-real">
+
+            <statement>
+
+                <p>
+                    Suppose a real <m>2\times2</m>
+                    matrix <m>A</m> has distinct real
+                    eigenvalues <m>\lambda_1</m> and
+                    <m>\lambda_2</m> with corresponding
+                    eigenvectors <m>\vec{v}_1</m> and
+                    <m>\vec{v}_2</m>.
+                </p>
+
+                <p>
+                    Then the general solution to
+                    <m>\vec{x}'=A\vec{x}</m> is
+                    <md>
+                        \vec{x}(t)=
+                        c_1e^{\lambda_1t}\vec{v}_1
+                        +c_2e^{\lambda_2t}\vec{v}_2,
+                    </md>
+                    where <m>c_1,c_2\in\mathbb{R}</m>.
+                </p>
+
+            </statement>
+
+        </theorem>
+
+        <example xml:id="ex-sd3-distinct-real">
+
+            <statement>
+
+                <p>
+                    Find the general solution to
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            1 \amp 2\\
+                            2 \amp 1
+                        \end{pmatrix}
+                        \vec{x}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    We first determine the eigenvalues
+                    of the coefficient matrix.
+                    <md>
+                        <mrow>
+                            \det(A-\lambda I)
+                            \amp=
+                            \begin{vmatrix}
+                                1-\lambda \amp 2\\
+                                2 \amp 1-\lambda
+                            \end{vmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp=(1-\lambda)^2-4
+                        </mrow>
+                        <mrow>
+                            \amp=\lambda^2-2\lambda-3
+                        </mrow>
+                        <mrow>
+                            \amp=(\lambda-3)(\lambda+1).
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Setting the determinant equal to
+                    zero gives
+                    <md>
+                        \lambda_1=3,
+                        \qquad
+                        \lambda_2=-1.
+                    </md>
+                </p>
+
+                <p>
+                    For <m>\lambda_1=3</m>, we solve
+                    <md>
+                        \begin{pmatrix}
+                            -2 \amp 2\\
+                            2 \amp -2
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            v_1\\
+                            v_2
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            0\\
+                            0
+                        \end{pmatrix}.
+                    </md>
+                    We obtain <m>v_1=v_2</m>, so
+                    we may choose
+                    <md>
+                        \vec{v}_1=
+                        \begin{pmatrix}
+                            1\\
+                            1
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    For <m>\lambda_2=-1</m>, we solve
+                    <md>
+                        \begin{pmatrix}
+                            2 \amp 2\\
+                            2 \amp 2
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            v_1\\
+                            v_2
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix}
+                            0\\
+                            0
+                        \end{pmatrix}.
+                    </md>
+                    We obtain <m>v_1=-v_2</m>, so
+                    we may choose
+                    <md>
+                        \vec{v}_2=
+                        \begin{pmatrix}
+                            1\\
+                            -1
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Since the eigenvalues are distinct,
+                    the corresponding eigenvectors
+                    are linearly independent.
+                </p>
+
+                <p>
+                    Therefore, the general solution is
+                    <md>
+                        \boxed{
+                        \vec{x}(t)=
+                        c_1e^{3t}
+                        \begin{pmatrix}
+                            1\\
+                            1
+                        \end{pmatrix}
+                        +
+                        c_2e^{-t}
+                        \begin{pmatrix}
+                            1\\
+                            -1
+                        \end{pmatrix}
+                        }.
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+        <p>
+            The solution consists of two components.
+            One grows exponentially along the line
+            <m>x_2=x_1</m>, while the other decays
+            exponentially along the line
+            <m>x_2=-x_1</m>.
+        </p>
+
+        <p>
+            At every time, the state of the system
+            is the vector sum of these components.
+        </p>
+
+        <figure xml:id="fig-sd3-real-modes">
+
+            <caption>
+                A solution constructed as the
+                superposition of two exponential modes.
+            </caption>
+
+            <interactive label="sd3-real-modes"
+                         platform="doenetml"
+                         width="90%"
+                         aspect="3:5">
+
+                <slate surface="doenetml">
+
+                    <xi:include
+                        href="img/sd3-real-modes.doenetml"
+                        parse="text"/>
+
+                </slate>
+
+            </interactive>
+
+        </figure>
+
+        <remark>
+
+            <p>
+                The complete solution does not generally
+                remain along either eigenvector direction.
+                Instead, its direction changes as the
+                relative magnitudes of its components
+                change.
+            </p>
+
+        </remark>
+
+        <example xml:id="ex-sd3-two-decaying-modes">
+
+            <statement>
+
+                <p>
+                    Find the general solution to
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            -2 \amp 1\\
+                            0 \amp -1
+                        \end{pmatrix}
+                        \vec{x}.
+                    </md>
+                </p>
+
+                <p>
+                    Describe what happens to the state
+                    as <m>t\to\infty</m>.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The characteristic equation is
+                    <md>
+                        (-2-\lambda)(-1-\lambda)=0.
+                    </md>
+                    Thus,
+                    <md>
+                        \lambda_1=-2,
+                        \qquad
+                        \lambda_2=-1.
+                    </md>
+                </p>
+
+                <p>
+                    For <m>\lambda_1=-2</m>, the
+                    eigenvector equation becomes
+                    <md>
+                        \begin{pmatrix}
+                            0 \amp 1\\
+                            0 \amp 1
+                        \end{pmatrix}
+                        \vec{v}=\vec{0}.
+                    </md>
+                    We may choose
+                    <md>
+                        \vec{v}_1=
+                        \begin{pmatrix}
+                            1\\
+                            0
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    For <m>\lambda_2=-1</m>, the
+                    eigenvector equation becomes
+                    <md>
+                        \begin{pmatrix}
+                            -1 \amp 1\\
+                            0 \amp 0
+                        \end{pmatrix}
+                        \vec{v}=\vec{0}.
+                    </md>
+                    We may choose
+                    <md>
+                        \vec{v}_2=
+                        \begin{pmatrix}
+                            1\\
+                            1
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    The general solution is
+                    <md>
+                        \vec{x}(t)=
+                        c_1e^{-2t}
+                        \begin{pmatrix}
+                            1\\
+                            0
+                        \end{pmatrix}
+                        +
+                        c_2e^{-t}
+                        \begin{pmatrix}
+                            1\\
+                            1
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Both exponential factors approach
+                    zero as <m>t\to\infty</m>.
+                    Consequently,
+                    <md>
+                        \lim_{t\to\infty}\vec{x}(t)
+                        =\vec{0}
+                    </md>
+                    for every choice of the constants.
+                </p>
+
+                <p>
+                    If <m>c_2\ne0</m>, the second
+                    mode eventually dominates because
+                    <m>e^{-t}</m> decays more slowly
+                    than <m>e^{-2t}</m>.
+                </p>
+
+            </solution>
+
+        </example>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- INITIAL VALUE PROBLEMS                         -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd3-initial-value-problems">
+
+        <title>Initial Conditions and Solution Components</title>
+
+        <p>
+            The eigenvalues and eigenvectors of a
+            coefficient matrix determine the available
+            solution components.
+        </p>
+
+        <p>
+            The initial condition determines how
+            much of each component is present in
+            a particular solution.
+        </p>
+
+        <p>
+            Suppose
+            <md>
+                \vec{x}(t)=
+                c_1e^{\lambda_1t}\vec{v}_1+
+                c_2e^{\lambda_2t}\vec{v}_2
+            </md>
+            is the general solution to a system
+            and we are given the initial condition
+            <m>\vec{x}(0)=\vec{x}_0</m>.
+        </p>
+
+        <p>
+            Evaluating the general solution at
+            <m>t=0</m> gives
+            <md>
+                \vec{x}_0=
+                c_1\vec{v}_1+c_2\vec{v}_2.
+            </md>
+        </p>
+
+        <p>
+            Thus, solving the initial-value problem
+            requires us to express the initial state
+            as a linear combination of the two
+            eigenvectors.
+        </p>
+
+        <p>
+            We can express this equation as
+            <md>
+                \begin{pmatrix}
+                    \vec{v}_1 \amp \vec{v}_2
+                \end{pmatrix}
+                \begin{pmatrix}
+                    c_1\\
+                    c_2
+                \end{pmatrix}
+                =\vec{x}_0.
+            </md>
+        </p>
+
+        <p>
+            Since the eigenvectors are linearly
+            independent, the coefficient matrix of
+            this algebraic system is invertible.
+            Therefore, the coefficients are uniquely
+            determined.
+        </p>
+
+        <p>
+            If we let
+            <md>
+                P=
+                \begin{pmatrix}
+                    \vec{v}_1 \amp \vec{v}_2
+                \end{pmatrix},
+            </md>
+            then
+            <md>
+                \begin{pmatrix}
+                    c_1\\
+                    c_2
+                \end{pmatrix}
+                =P^{-1}\vec{x}_0.
+            </md>
+        </p>
+
+        <p>
+            This provides another connection to
+            the matrix inverses and singularity
+            investigated in SD1.
+        </p>
+
+        <example xml:id="ex-sd3-real-ivp">
+
+            <statement>
+
+                <p>
+                    Solve the initial-value problem
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            1 \amp 2\\
+                            2 \amp 1
+                        \end{pmatrix}
+                        \vec{x},
+                        \qquad
+                        \vec{x}(0)=
+                        \begin{pmatrix}
+                            3\\
+                            1
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    We previously determined that
+                    the general solution is
+                    <md>
+                        \vec{x}(t)=
+                        c_1e^{3t}
+                        \begin{pmatrix}
+                            1\\
+                            1
+                        \end{pmatrix}
+                        +
+                        c_2e^{-t}
+                        \begin{pmatrix}
+                            1\\
+                            -1
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Applying the initial condition gives
+                    <md>
+                        \begin{pmatrix}
+                            3\\
+                            1
+                        \end{pmatrix}
+                        =
+                        c_1
+                        \begin{pmatrix}
+                            1\\
+                            1
+                        \end{pmatrix}
+                        +
+                        c_2
+                        \begin{pmatrix}
+                            1\\
+                            -1
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Equating the corresponding components
+                    gives
+                    <md>
+                        <mrow>
+                            c_1+c_2\amp=3,
+                        </mrow>
+                        <mrow>
+                            c_1-c_2\amp=1.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Solving this algebraic system gives
+                    <m>c_1=2</m> and <m>c_2=1</m>.
+                </p>
+
+                <p>
+                    Therefore,
+                    <md>
+                        \boxed{
+                        \vec{x}(t)=
+                        2e^{3t}
+                        \begin{pmatrix}
+                            1\\
+                            1
+                        \end{pmatrix}
+                        +
+                        e^{-t}
+                        \begin{pmatrix}
+                            1\\
+                            -1
+                        \end{pmatrix}
+                        }.
+                    </md>
+                </p>
+
+                <p>
+                    Equivalently, the component
+                    functions are
+                    <md>
+                        <mrow>
+                            x_1(t)\amp=2e^{3t}+e^{-t},
+                        </mrow>
+                        <mrow>
+                            x_2(t)\amp=2e^{3t}-e^{-t}.
+                        </mrow>
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+        <figure xml:id="fig-sd3-initial-state">
+
+            <caption>
+                Decomposing an initial state into
+                contributions along independent
+                eigenvector directions.
+            </caption>
+
+            <interactive label="sd3-initial-state"
+                         platform="doenetml"
+                         width="90%"
+                         aspect="3:4">
+
+                <slate surface="doenetml">
+
+                    <xi:include
+                        href="img/sd3-initial-state.doenetml"
+                        parse="text"/>
+
+                </slate>
+
+            </interactive>
+
+        </figure>
+
+        <p>
+            Changing the initial condition does not
+            change the eigenvalues or eigenvectors
+            of the coefficient matrix.
+        </p>
+
+        <p>
+            Instead, it changes the relative
+            contributions of the available modes.
+        </p>
+
+        <remark>
+
+            <p>
+                If the initial state lies along a
+                single eigenvector direction, then
+                the coefficient of the other mode
+                is zero.
+            </p>
+
+            <p>
+                Consequently, the entire solution
+                remains along that eigenvector line.
+            </p>
+
+        </remark>
+
+        <example xml:id="ex-sd3-single-mode-ivp">
+
+            <statement>
+
+                <p>
+                    Solve
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            1 \amp 2\\
+                            2 \amp 1
+                        \end{pmatrix}
+                        \vec{x},
+                        \qquad
+                        \vec{x}(0)=
+                        \begin{pmatrix}
+                            2\\
+                            -2
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Compare the long-term behavior
+                    of this solution with the solution
+                    in the previous example.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The initial state satisfies
+                    <md>
+                        \begin{pmatrix}
+                            2\\
+                            -2
+                        \end{pmatrix}
+                        =
+                        0
+                        \begin{pmatrix}
+                            1\\
+                            1
+                        \end{pmatrix}
+                        +
+                        2
+                        \begin{pmatrix}
+                            1\\
+                            -1
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Therefore, <m>c_1=0</m> and
+                    <m>c_2=2</m>, giving
+                    <md>
+                        \vec{x}(t)=
+                        2e^{-t}
+                        \begin{pmatrix}
+                            1\\
+                            -1
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    This solution approaches the origin,
+                    whereas the solution in the previous
+                    example grows without bound.
+                </p>
+
+                <p>
+                    Both solutions satisfy the same
+                    system. Their different behaviors
+                    result from their different initial
+                    conditions.
+                </p>
+
+            </solution>
+
+        </example>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- COMPLEX EIGENVALUES                            -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd3-complex-eigenvalues">
+
+        <title>Systems with Complex Eigenvalues</title>
+
+        <p>
+            The preceding method relied on finding
+            two independent eigenvectors.
+        </p>
+
+        <p>
+            However, a real matrix may have no real
+            eigenvalues and, consequently, no real
+            eigenvectors.
+        </p>
+
+        <p>
+            Consider the system
+            <md>
+                \vec{x}'=
+                \begin{pmatrix}
+                    -1 \amp -2\\
+                    2 \amp -1
+                \end{pmatrix}
+                \vec{x}.
+            </md>
+        </p>
+
+        <p>
+            Its characteristic equation is
+            <md>
+                <mrow>
+                    \det(A-\lambda I)
+                    \amp=(-1-\lambda)^2+4
+                </mrow>
+                <mrow>
+                    \amp=\lambda^2+2\lambda+5
+                </mrow>
+                <mrow>
+                    \amp=0.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            The eigenvalues are
+            <md>
+                \lambda_1=-1+2i,
+                \qquad
+                \lambda_2=-1-2i.
+            </md>
+        </p>
+
+        <p>
+            Although these eigenvalues are not real,
+            the relationship
+            <md>
+                A\vec{v}=\lambda\vec{v}
+            </md>
+            still allows us to construct solutions
+            of the form
+            <md>
+                \vec{x}(t)=e^{\lambda t}\vec{v}.
+            </md>
+        </p>
+
+        <p>
+            Our difficulty is that these solutions
+            are complex-valued, whereas we are
+            interested in real-valued states.
+        </p>
+
+        <p>
+            We encountered a similar situation in SO1
+            when solving second-order differential
+            equations whose characteristic equations
+            had complex roots.
+        </p>
+
+
+        <subsubsection xml:id="sec-sd3-real-imaginary-parts">
+
+            <title>Constructing Real-Valued Solutions</title>
+
+            <p>
+                Suppose <m>A</m> is a real matrix and
+                <m>\vec{z}(t)</m> is a complex-valued
+                solution to
+                <md>
+                    \vec{z}'=A\vec{z}.
+                </md>
+            </p>
+
+            <p>
+                Write the solution in terms of its
+                real and imaginary parts:
+                <md>
+                    \vec{z}(t)=
+                    \vec{u}(t)+i\vec{w}(t),
+                </md>
+                where <m>\vec{u}(t)</m> and
+                <m>\vec{w}(t)</m> are real-valued
+                vector functions.
+            </p>
+
+            <p>
+                Substituting into the system gives
+                <md>
+                    <mrow>
+                        \vec{u}'(t)+i\vec{w}'(t)
+                        \amp=
+                        A(\vec{u}(t)+i\vec{w}(t))
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        A\vec{u}(t)+iA\vec{w}(t).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Equating real and imaginary parts
+                gives
+                <md>
+                    <mrow>
+                        \vec{u}'(t)\amp=A\vec{u}(t),
+                    </mrow>
+                    <mrow>
+                        \vec{w}'(t)\amp=A\vec{w}(t).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Therefore, both the real and imaginary
+                parts of a complex-valued solution
+                are themselves real-valued solutions.
+            </p>
+
+            <theorem xml:id="thm-sd3-real-imaginary-solutions">
+
+                <statement>
+
+                    <p>
+                        Suppose <m>A</m> is a real
+                        matrix and <m>\vec{z}(t)</m>
+                        is a complex-valued solution
+                        to <m>\vec{x}'=A\vec{x}</m>.
+                    </p>
+
+                    <p>
+                        Then
+                        <md>
+                            \operatorname{Re}(\vec{z}(t))
+                            \qquad\text{and}\qquad
+                            \operatorname{Im}(\vec{z}(t))
+                        </md>
+                        are real-valued solutions
+                        to the system.
+                    </p>
+
+                </statement>
+
+            </theorem>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd3-complex-general-solution">
+
+            <title>The General Solution</title>
+
+            <p>
+                Suppose a real matrix <m>A</m> has
+                the complex eigenvalue
+                <md>
+                    \lambda=\alpha+\beta i,
+                    \qquad \beta\ne0,
+                </md>
+                with corresponding complex eigenvector
+                <md>
+                    \vec{v}=\vec{p}+i\vec{q},
+                </md>
+                where <m>\vec{p}</m> and
+                <m>\vec{q}</m> are real vectors.
+            </p>
+
+            <p>
+                The associated complex-valued
+                solution is
+                <md>
+                    \vec{z}(t)=
+                    e^{(\alpha+\beta i)t}
+                    (\vec{p}+i\vec{q}).
+                </md>
+            </p>
+
+            <p>
+                Using Euler's formula,
+                <md>
+                    e^{i\beta t}
+                    =\cos(\beta t)+i\sin(\beta t),
+                </md>
+                we obtain
+                <md>
+                    \vec{z}(t)=
+                    e^{\alpha t}
+                    (\cos(\beta t)+i\sin(\beta t))
+                    (\vec{p}+i\vec{q}).
+                </md>
+            </p>
+
+            <p>
+                Expanding and collecting real and
+                imaginary parts gives
+                <md>
+                    <mrow>
+                        \vec{z}(t)
+                        \amp=
+                        e^{\alpha t}
+                        (\vec{p}\cos(\beta t)
+                        -\vec{q}\sin(\beta t))
+                    </mrow>
+                    <mrow>
+                        \amp\quad+
+                        ie^{\alpha t}
+                        (\vec{p}\sin(\beta t)
+                        +\vec{q}\cos(\beta t)).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Consequently, we obtain the two
+                real-valued solutions
+                <md>
+                    <mrow>
+                        \vec{u}(t)
+                        \amp=
+                        e^{\alpha t}
+                        (\vec{p}\cos(\beta t)
+                        -\vec{q}\sin(\beta t)),
+                    </mrow>
+                    <mrow>
+                        \vec{w}(t)
+                        \amp=
+                        e^{\alpha t}
+                        (\vec{p}\sin(\beta t)
+                        +\vec{q}\cos(\beta t)).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                At <m>t=0</m>, these solutions satisfy
+                <md>
+                    \vec{u}(0)=\vec{p},
+                    \qquad
+                    \vec{w}(0)=\vec{q}.
+                </md>
+            </p>
+
+            <p>
+                The real and imaginary parts of an
+                eigenvector corresponding to a
+                nonreal eigenvalue of a real matrix
+                are linearly independent over
+                <m>\mathbb{R}</m>.
+            </p>
+
+            <p>
+                To see why, suppose instead that
+                <m>\vec{p}</m> and <m>\vec{q}</m>
+                were linearly dependent. Then
+                <m>\vec{v}</m> would be a nonzero
+                complex scalar multiple of a nonzero
+                real vector.
+            </p>
+
+            <p>
+                That real vector would also be an
+                eigenvector corresponding to the
+                nonreal eigenvalue <m>\lambda</m>.
+                This is impossible because multiplication
+                of a real vector by a real matrix
+                produces a real vector.
+            </p>
+
+            <p>
+                Therefore, the two real-valued
+                solutions are linearly independent.
+            </p>
+
+            <theorem xml:id="thm-sd3-complex-general-solution">
+
+                <statement>
+
+                    <p>
+                        Suppose a real <m>2\times2</m>
+                        matrix <m>A</m> has a complex
+                        eigenvalue
+                        <md>
+                            \lambda=\alpha+\beta i,
+                            \qquad \beta\ne0,
+                        </md>
+                        with corresponding eigenvector
+                        <md>
+                            \vec{v}=\vec{p}+i\vec{q}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Then the general real-valued
+                        solution to
+                        <m>\vec{x}'=A\vec{x}</m> is
+                        <md>
+                            <mrow>
+                                \vec{x}(t)
+                                \amp=
+                                c_1e^{\alpha t}
+                                (\vec{p}\cos(\beta t)
+                                -\vec{q}\sin(\beta t))
+                            </mrow>
+                            <mrow>
+                                \amp\quad+
+                                c_2e^{\alpha t}
+                                (\vec{p}\sin(\beta t)
+                                +\vec{q}\cos(\beta t)),
+                            </mrow>
+                        </md>
+                        where
+                        <m>c_1,c_2\in\mathbb{R}</m>.
+                    </p>
+
+                </statement>
+
+            </theorem>
+
+            <remark>
+
+                <p>
+                    It is not necessary to memorize
+                    the expanded general solution.
+                </p>
+
+                <p>
+                    Instead, we can construct the
+                    complex-valued solution
+                    <m>e^{\lambda t}\vec{v}</m>,
+                    use Euler's formula, and separate
+                    its real and imaginary parts.
+                </p>
+
+            </remark>
+
+            <example xml:id="ex-sd3-complex-eigenvalues">
+
+                <statement>
+
+                    <p>
+                        Find the general real-valued
+                        solution to
+                        <md>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                -1 \amp -2\\
+                                2 \amp -1
+                            \end{pmatrix}
+                            \vec{x}.
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The eigenvalues are
+                        <md>
+                            \lambda_1=-1+2i,
+                            \qquad
+                            \lambda_2=-1-2i.
+                        </md>
+                    </p>
+
+                    <p>
+                        For <m>\lambda_1=-1+2i</m>,
+                        the eigenvector equation is
+                        <md>
+                            \begin{pmatrix}
+                                -2i \amp -2\\
+                                2 \amp -2i
+                            \end{pmatrix}
+                            \begin{pmatrix}
+                                v_1\\
+                                v_2
+                            \end{pmatrix}
+                            =
+                            \begin{pmatrix}
+                                0\\
+                                0
+                            \end{pmatrix}.
+                        </md>
+                    </p>
+
+                    <p>
+                        From the first equation,
+                        <md>
+                            -2iv_1-2v_2=0,
+                        </md>
+                        so <m>v_2=-iv_1</m>.
+                        We may choose
+                        <md>
+                            \vec{v}=
+                            \begin{pmatrix}
+                                1\\
+                                -i
+                            \end{pmatrix}.
+                        </md>
+                    </p>
+
+                    <p>
+                        The corresponding complex
+                        solution is
+                        <md>
+                            <mrow>
+                                \vec{z}(t)
+                                \amp=
+                                e^{(-1+2i)t}
+                                \begin{pmatrix}
+                                    1\\
+                                    -i
+                                \end{pmatrix}
+                            </mrow>
+                            <mrow>
+                                \amp=
+                                e^{-t}
+                                (\cos(2t)+i\sin(2t))
+                                \begin{pmatrix}
+                                    1\\
+                                    -i
+                                \end{pmatrix}
+                            </mrow>
+                            <mrow>
+                                \amp=
+                                e^{-t}
+                                \begin{pmatrix}
+                                    \cos(2t)+i\sin(2t)\\
+                                    \sin(2t)-i\cos(2t)
+                                \end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Separating real and imaginary
+                        parts gives
+                        <md>
+                            \vec{u}(t)=
+                            e^{-t}
+                            \begin{pmatrix}
+                                \cos(2t)\\
+                                \sin(2t)
+                            \end{pmatrix}
+                        </md>
+                        and
+                        <md>
+                            \vec{w}(t)=
+                            e^{-t}
+                            \begin{pmatrix}
+                                \sin(2t)\\
+                                -\cos(2t)
+                            \end{pmatrix}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore, the general
+                        real-valued solution is
+                        <md>
+                            \boxed{
+                            \vec{x}(t)=
+                            c_1e^{-t}
+                            \begin{pmatrix}
+                                \cos(2t)\\
+                                \sin(2t)
+                            \end{pmatrix}
+                            +
+                            c_2e^{-t}
+                            \begin{pmatrix}
+                                \sin(2t)\\
+                                -\cos(2t)
+                            \end{pmatrix}
+                            }.
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd3-complex-ivp">
+
+            <title>Initial-Value Problems</title>
+
+            <p>
+                Once we have constructed two
+                independent real-valued solutions,
+                applying an initial condition
+                proceeds exactly as it did in
+                the case of distinct real eigenvalues.
+            </p>
+
+            <example xml:id="ex-sd3-complex-ivp">
+
+                <statement>
+
+                    <p>
+                        Solve the initial-value problem
+                        <md>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                -1 \amp -2\\
+                                2 \amp -1
+                            \end{pmatrix}
+                            \vec{x},
+                            \qquad
+                            \vec{x}(0)=
+                            \begin{pmatrix}
+                                2\\
+                                3
+                            \end{pmatrix}.
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The general solution is
+                        <md>
+                            \vec{x}(t)=
+                            c_1e^{-t}
+                            \begin{pmatrix}
+                                \cos(2t)\\
+                                \sin(2t)
+                            \end{pmatrix}
+                            +
+                            c_2e^{-t}
+                            \begin{pmatrix}
+                                \sin(2t)\\
+                                -\cos(2t)
+                            \end{pmatrix}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying the initial condition
+                        gives
+                        <md>
+                            \begin{pmatrix}
+                                2\\
+                                3
+                            \end{pmatrix}
+                            =
+                            c_1
+                            \begin{pmatrix}
+                                1\\
+                                0
+                            \end{pmatrix}
+                            +
+                            c_2
+                            \begin{pmatrix}
+                                0\\
+                                -1
+                            \end{pmatrix}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Thus,
+                        <m>c_1=2</m> and
+                        <m>c_2=-3</m>.
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            \boxed{
+                            \vec{x}(t)=
+                            e^{-t}
+                            \begin{pmatrix}
+                                2\cos(2t)-3\sin(2t)\\
+                                2\sin(2t)+3\cos(2t)
+                            \end{pmatrix}
+                            }.
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                In general, the two real-valued
+                solutions obtained from a complex
+                eigenpair satisfy
+                <md>
+                    \vec{u}(0)=\vec{p},
+                    \qquad
+                    \vec{w}(0)=\vec{q}.
+                </md>
+            </p>
+
+            <p>
+                Consequently, applying an initial
+                condition amounts to solving
+                <md>
+                    \vec{x}_0=
+                    c_1\vec{p}+c_2\vec{q}.
+                </md>
+            </p>
+
+            <p>
+                This is the same mathematical problem
+                of representing an initial state
+                using two independent vectors.
+            </p>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd3-general-complex-example">
+
+            <title>A More General Complex Eigenpair</title>
+
+            <p>
+                The real and imaginary parts of a
+                complex eigenvector need not coincide
+                with the coordinate axes.
+            </p>
+
+            <example xml:id="ex-sd3-general-complex">
+
+                <statement>
+
+                    <p>
+                        Find the general real-valued
+                        solution to
+                        <md>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                1 \amp -2\\
+                                4 \amp -3
+                            \end{pmatrix}
+                            \vec{x}.
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The characteristic polynomial is
+                        <md>
+                            <mrow>
+                                \det(A-\lambda I)
+                                \amp=
+                                (1-\lambda)(-3-\lambda)+8
+                            </mrow>
+                            <mrow>
+                                \amp=\lambda^2+2\lambda+5.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Thus,
+                        <md>
+                            \lambda=-1\pm2i.
+                        </md>
+                    </p>
+
+                    <p>
+                        For <m>\lambda=-1+2i</m>,
+                        we solve
+                        <md>
+                            \begin{pmatrix}
+                                2-2i \amp -2\\
+                                4 \amp -2-2i
+                            \end{pmatrix}
+                            \vec{v}=\vec{0}.
+                        </md>
+                    </p>
+
+                    <p>
+                        The first equation gives
+                        <md>
+                            (2-2i)v_1-2v_2=0,
+                        </md>
+                        so
+                        <m>v_2=(1-i)v_1</m>.
+                    </p>
+
+                    <p>
+                        We may choose
+                        <md>
+                            \vec{v}=
+                            \begin{pmatrix}
+                                1\\
+                                1-i
+                            \end{pmatrix}
+                            =
+                            \begin{pmatrix}
+                                1\\
+                                1
+                            \end{pmatrix}
+                            +
+                            i
+                            \begin{pmatrix}
+                                0\\
+                                -1
+                            \end{pmatrix}.
+                        </md>
+                    </p>
+
+                    <p>
+                        The complex-valued solution is
+                        <md>
+                            \vec{z}(t)=
+                            e^{-t}
+                            (\cos(2t)+i\sin(2t))
+                            \begin{pmatrix}
+                                1\\
+                                1-i
+                            \end{pmatrix}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Expanding and collecting
+                        real and imaginary parts gives
+                        <md>
+                            <mrow>
+                                \vec{z}(t)
+                                \amp=
+                                e^{-t}
+                                \begin{pmatrix}
+                                    \cos(2t)\\
+                                    \cos(2t)+\sin(2t)
+                                \end{pmatrix}
+                            </mrow>
+                            <mrow>
+                                \amp\quad+
+                                ie^{-t}
+                                \begin{pmatrix}
+                                    \sin(2t)\\
+                                    \sin(2t)-\cos(2t)
+                                \end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore, the general
+                        real-valued solution is
+                        <md>
+                            <mrow>
+                                \vec{x}(t)
+                                \amp=
+                                c_1e^{-t}
+                                \begin{pmatrix}
+                                    \cos(2t)\\
+                                    \cos(2t)+\sin(2t)
+                                \end{pmatrix}
+                            </mrow>
+                            <mrow>
+                                \amp\quad+
+                                c_2e^{-t}
+                                \begin{pmatrix}
+                                    \sin(2t)\\
+                                    \sin(2t)-\cos(2t)
+                                \end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                Notice that this system has the same
+                eigenvalues as the previous system,
+                but different eigenvectors.
+            </p>
+
+            <p>
+                Both systems exhibit exponential
+                decay combined with oscillation.
+                However, the relationships between
+                their component functions differ.
+            </p>
+
+            <p>
+                Thus, the eigenvalues provide important
+                information about the temporal behavior
+                of a solution, but the eigenvectors
+                remain essential to its construction
+                and geometric representation.
+            </p>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- INTERPRETING COMPLEX EIGENVALUES               -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd3-interpreting-complex">
+
+        <title>Interpreting Complex Eigenvalues</title>
+
+        <p>
+            Suppose a real matrix has complex
+            eigenvalues
+            <md>
+                \lambda=\alpha\pm\beta i.
+            </md>
+        </p>
+
+        <p>
+            The general real-valued solution consists
+            of expressions involving
+            <md>
+                e^{\alpha t}\cos(\beta t)
+                \qquad\text{and}\qquad
+                e^{\alpha t}\sin(\beta t).
+            </md>
+        </p>
+
+        <p>
+            These expressions contain two distinct
+            mathematical contributions:
+            <ul>
+                <li>
+                    <p>
+                        The exponential factor
+                        <m>e^{\alpha t}</m> determines
+                        the growth or decay of the
+                        oscillatory envelope.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        The trigonometric factors
+                        determine the oscillatory
+                        behavior, with angular
+                        frequency <m>|\beta|</m>.
+                    </p>
+                </li>
+            </ul>
+        </p>
+
+        <p>
+            The real and imaginary parts of a
+            complex eigenvalue therefore provide
+            different information about the evolution
+            of the system.
+        </p>
+
+        <table>
+
+            <title>
+                The role of the real part of a
+                complex eigenvalue
+            </title>
+
+            <tabular>
+
+                <row header="yes" bottom="minor">
+                    <cell>Real part</cell>
+                    <cell>Exponential factor</cell>
+                    <cell>Behavior of nonzero solutions</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell><m>\alpha&lt;0</m></cell>
+                    <cell>Exponential decay</cell>
+                    <cell>Oscillations decay toward zero</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell><m>\alpha=0</m></cell>
+                    <cell>Constant</cell>
+                    <cell>Persistent periodic oscillations</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell><m>\alpha&gt;0</m></cell>
+                    <cell>Exponential growth</cell>
+                    <cell>Oscillatory envelopes grow</cell>
+                </row>
+
+            </tabular>
+
+        </table>
+
+        <p>
+            The imaginary part determines the angular
+            frequency of the oscillatory factors:
+            <md>
+                \omega=|\beta|.
+            </md>
+        </p>
+
+        <p>
+            The period of the trigonometric factors is
+            <md>
+                T=\frac{2\pi}{|\beta|}.
+            </md>
+            When <m>\alpha\ne0</m>, the complete
+            nonzero solution is not periodic because
+            its exponential factor changes with time.
+        </p>
+
+
+        <subsubsection xml:id="sec-sd3-rotation-scaling">
+
+            <title>Rotation and Scaling</title>
+
+            <p>
+                To isolate the contributions of the
+                real and imaginary parts, consider
+                the family of matrices
+                <md>
+                    A=
+                    \begin{pmatrix}
+                        \alpha \amp -\beta\\
+                        \beta \amp \alpha
+                    \end{pmatrix}.
+                </md>
+            </p>
+
+            <p>
+                This matrix can be expressed as
+                <md>
+                    A=
+                    \alpha
+                    \begin{pmatrix}
+                        1 \amp 0\\
+                        0 \amp 1
+                    \end{pmatrix}
+                    +
+                    \beta
+                    \begin{pmatrix}
+                        0 \amp -1\\
+                        1 \amp 0
+                    \end{pmatrix}.
+                </md>
+            </p>
+
+            <p>
+                The first matrix is the identity
+                matrix. The second matrix rotates
+                a vector counterclockwise by
+                <m>\pi/2</m> radians.
+            </p>
+
+            <p>
+                Therefore, the rate vector associated
+                with a state consists of two
+                contributions:
+                <ul>
+                    <li>
+                        <p>
+                            A contribution parallel
+                            to the state vector.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            A contribution perpendicular
+                            to the state vector.
+                        </p>
+                    </li>
+                </ul>
+            </p>
+
+            <p>
+                For <m>\beta\ne0</m>, the eigenvalues
+                of this matrix are
+                <m>\alpha\pm\beta i</m>.
+            </p>
+
+            <p>
+                The solution satisfying
+                <md>
+                    \vec{x}(0)=
+                    \begin{pmatrix}
+                        1\\
+                        0
+                    \end{pmatrix}
+                </md>
+                is
+                <md>
+                    \vec{x}(t)=
+                    e^{\alpha t}
+                    \begin{pmatrix}
+                        \cos(\beta t)\\
+                        \sin(\beta t)
+                    \end{pmatrix}.
+                </md>
+            </p>
+
+            <p>
+                The distance of the state from the
+                origin is
+                <md>
+                    <mrow>
+                        \|\vec{x}(t)\|
+                        \amp=
+                        \sqrt{
+                        e^{2\alpha t}\cos^2(\beta t)
+                        +
+                        e^{2\alpha t}\sin^2(\beta t)
+                        }
+                    </mrow>
+                    <mrow>
+                        \amp=e^{\alpha t}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Its angular displacement from the
+                initial direction is <m>\beta t</m>.
+            </p>
+
+            <p>
+                Thus, for this particular matrix
+                family, the real part controls
+                radial growth or decay, while
+                <m>\beta</m> controls the rate and
+                direction of rotation.
+            </p>
+
+            <figure xml:id="fig-sd3-complex-evolution">
+
+                <caption>
+                    Investigating exponential scaling
+                    and rotation in a system with
+                    complex eigenvalues.
+                </caption>
+
+                <interactive label="sd3-complex-evolution"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="3:5">
+
+                    <slate surface="doenetml">
+
+                        <xi:include
+                            href="img/sd3-complex-evolution.doenetml"
+                            parse="text"/>
+
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+            <remark>
+
+                <p>
+                    For a general real matrix with
+                    complex eigenvalues, the trajectory
+                    need not be circular when
+                    <m>\alpha=0</m>, and its distance
+                    from the origin need not be a
+                    simple exponential function.
+                </p>
+
+                <p>
+                    The eigenvectors determine how
+                    the oscillatory components are
+                    represented in the original
+                    coordinate system.
+                </p>
+
+                <p>
+                    Nevertheless, the real part
+                    determines the overall exponential
+                    growth or decay, and the magnitude
+                    of the imaginary part determines
+                    the frequency of the underlying
+                    oscillations.
+                </p>
+
+                <p>
+                    The direction of rotation cannot
+                    be determined from the unordered
+                    pair of eigenvalues alone.
+                </p>
+
+            </remark>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-sd3-representing-solutions">
+
+            <title>Representations of a Solution</title>
+
+            <p>
+                A solution to a system of differential
+                equations can be represented in several
+                ways.
+            </p>
+
+            <p>
+                Consider
+                <md>
+                    \vec{x}(t)=
+                    e^{-t}
+                    \begin{pmatrix}
+                        \cos(2t)\\
+                        \sin(2t)
+                    \end{pmatrix}.
+                </md>
+            </p>
+
+            <p>
+                We can investigate the individual
+                component functions
+                <md>
+                    <mrow>
+                        x_1(t)\amp=e^{-t}\cos(2t),
+                    </mrow>
+                    <mrow>
+                        x_2(t)\amp=e^{-t}\sin(2t),
+                    </mrow>
+                </md>
+                by graphing each function against time.
+            </p>
+
+            <p>
+                Alternatively, we can investigate
+                the collection of states
+                <md>
+                    (x_1(t),x_2(t))
+                </md>
+                by graphing the corresponding
+                parametric curve.
+            </p>
+
+            <definition xml:id="def-sd3-state-plane">
+
+                <statement>
+
+                    <p>
+                        The <term>state plane</term>,
+                        also called the
+                        <term>phase plane</term>,
+                        is the coordinate plane in
+                        which each point represents
+                        a possible state
+                        <m>(x_1,x_2)</m> of a system
+                        of two differential equations.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <definition xml:id="def-sd3-trajectory">
+
+                <statement>
+
+                    <p>
+                        A <term>trajectory</term>
+                        is the curve traced by a
+                        solution <m>\vec{x}(t)</m>
+                        in the state plane as time
+                        varies.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <figure xml:id="fig-sd3-complex-components">
+
+                <caption>
+                    Component functions and the
+                    corresponding trajectory of a
+                    solution in the state plane.
+                </caption>
+
+                <interactive label="sd3-complex-components"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="2:5">
+
+                    <slate surface="doenetml">
+
+                        <xi:include
+                            href="img/sd3-complex-components.doenetml"
+                            parse="text"/>
+
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+            <p>
+                Graphs of the component functions
+                emphasize how individual quantities
+                change over time.
+            </p>
+
+            <p>
+                A trajectory emphasizes how the
+                quantities change in relation to
+                one another.
+            </p>
+
+            <p>
+                These representations describe
+                the same solution, but emphasize
+                different aspects of its behavior.
+            </p>
+
+            <p>
+                We will investigate trajectories
+                and the qualitative behavior of
+                systems more extensively in SD5.
+            </p>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- CONNECTION TO SECOND-ORDER EQUATIONS           -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd3-second-order-connection">
+
+        <title>Connections to Second-Order Differential Equations</title>
+
+        <p>
+            In Module SO, we investigated second-order
+            differential equations of the form
+            <md>
+                y''+by'+cy=0.
+            </md>
+        </p>
+
+        <p>
+            Such an equation can be represented as
+            a system of two first-order differential
+            equations.
+        </p>
+
+        <p>
+            Let
+            <md>
+                x_1=y,
+                \qquad
+                x_2=y'.
+            </md>
+        </p>
+
+        <p>
+            Then
+            <md>
+                <mrow>
+                    x_1'\amp=x_2,
+                </mrow>
+                <mrow>
+                    x_2'\amp=-cx_1-bx_2.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            In matrix form, this becomes
+            <md>
+                \vec{x}'=
+                \begin{pmatrix}
+                    0 \amp 1\\
+                    -c \amp -b
+                \end{pmatrix}
+                \vec{x}.
+            </md>
+        </p>
+
+        <p>
+            The characteristic polynomial of the
+            coefficient matrix is
+            <md>
+                <mrow>
+                    \det(A-\lambda I)
+                    \amp=
+                    \begin{vmatrix}
+                        -\lambda \amp 1\\
+                        -c \amp -b-\lambda
+                    \end{vmatrix}
+                </mrow>
+                <mrow>
+                    \amp=\lambda^2+b\lambda+c.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            This is precisely the characteristic
+            polynomial associated with the original
+            second-order differential equation.
+        </p>
+
+        <p>
+            Thus, the characteristic roots we
+            investigated in SO1 are the eigenvalues
+            of the corresponding coefficient matrix.
+        </p>
+
+        <example xml:id="ex-sd3-second-order-connection">
+
+            <statement>
+
+                <p>
+                    Solve
+                    <md>
+                        y''+2y'+5y=0,
+                        \qquad
+                        y(0)=1,
+                        \qquad
+                        y'(0)=0,
+                    </md>
+                    by expressing it as a system
+                    of differential equations.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    Let <m>x_1=y</m> and
+                    <m>x_2=y'</m>. Then
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            0 \amp 1\\
+                            -5 \amp -2
+                        \end{pmatrix}
+                        \vec{x},
+                        \qquad
+                        \vec{x}(0)=
+                        \begin{pmatrix}
+                            1\\
+                            0
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    The characteristic equation is
+                    <md>
+                        \lambda^2+2\lambda+5=0,
+                    </md>
+                    giving
+                    <m>\lambda=-1\pm2i</m>.
+                </p>
+
+                <p>
+                    For <m>\lambda=-1+2i</m>,
+                    the eigenvector equation gives
+                    <md>
+                        (1-2i)v_1+v_2=0.
+                    </md>
+                </p>
+
+                <p>
+                    We may choose
+                    <md>
+                        \vec{v}=
+                        \begin{pmatrix}
+                            1\\
+                            -1+2i
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    The real and imaginary parts of
+                    <m>e^{(-1+2i)t}\vec{v}</m>
+                    give the independent solutions
+                    <md>
+                        \vec{u}(t)=
+                        e^{-t}
+                        \begin{pmatrix}
+                            \cos(2t)\\
+                            -\cos(2t)-2\sin(2t)
+                        \end{pmatrix}
+                    </md>
+                    and
+                    <md>
+                        \vec{w}(t)=
+                        e^{-t}
+                        \begin{pmatrix}
+                            \sin(2t)\\
+                            -\sin(2t)+2\cos(2t)
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    The general solution to the
+                    system is
+                    <md>
+                        \vec{x}(t)=
+                        c_1\vec{u}(t)+c_2\vec{w}(t).
+                    </md>
+                </p>
+
+                <p>
+                    Applying the initial condition gives
+                    <md>
+                        \begin{pmatrix}
+                            1\\
+                            0
+                        \end{pmatrix}
+                        =
+                        c_1
+                        \begin{pmatrix}
+                            1\\
+                            -1
+                        \end{pmatrix}
+                        +
+                        c_2
+                        \begin{pmatrix}
+                            0\\
+                            2
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Therefore,
+                    <m>c_1=1</m> and
+                    <m>c_2=\frac12</m>.
+                </p>
+
+                <p>
+                    The solution to the system is
+                    <md>
+                        \vec{x}(t)=
+                        e^{-t}
+                        \begin{pmatrix}
+                            \cos(2t)+\frac12\sin(2t)\\
+                            -\frac52\sin(2t)
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Since <m>y=x_1</m>, the solution
+                    to the original second-order
+                    differential equation is
+                    <md>
+                        \boxed{
+                        y(t)=
+                        e^{-t}
+                        \left(
+                            \cos(2t)+\frac12\sin(2t)
+                        \right)
+                        }.
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+        <p>
+            The methods developed in Module SO
+            and those developed in Module SD are
+            therefore not unrelated methods.
+        </p>
+
+        <p>
+            Both rely on the same underlying
+            exponential and oscillatory structures.
+            The matrix representation additionally
+            allows us to investigate the relationships
+            among the quantities that constitute
+            the state of a system.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- SYNTHESIS                                      -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd3-synthesis">
+
+        <title>Synthesis</title>
+
+        <p>
+            The methods developed in this section
+            follow from three fundamental mathematical
+            ideas:
+            <ul>
+                <li>
+                    <p>
+                        An eigenpair allows us to
+                        construct an individual
+                        exponential solution.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Linearity allows us to
+                        combine solutions through
+                        superposition.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Linear independence allows
+                        us to represent arbitrary
+                        initial states and therefore
+                        construct the general solution.
+                    </p>
+                </li>
+            </ul>
+        </p>
+
+        <p>
+            These ideas provide a common framework
+            for solving systems with distinct real
+            eigenvalues and systems with complex
+            eigenvalues.
+        </p>
+
+        <table>
+
+            <title>
+                Constructing general solutions
+                from eigenpairs
+            </title>
+
+            <tabular>
+
+                <row header="yes" bottom="minor">
+                    <cell>Property</cell>
+                    <cell>Distinct real eigenvalues</cell>
+                    <cell>Complex eigenvalues</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Eigenvalues</cell>
+                    <cell>
+                        <m>\lambda_1,\lambda_2</m>
+                    </cell>
+                    <cell>
+                        <m>\alpha\pm\beta i</m>
+                    </cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Required eigenvectors</cell>
+                    <cell>
+                        One for each eigenvalue
+                    </cell>
+                    <cell>
+                        One complex eigenvector
+                    </cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Individual solutions</cell>
+                    <cell>
+                        Real exponential modes
+                    </cell>
+                    <cell>
+                        Real and imaginary parts
+                        of a complex mode
+                    </cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Temporal behavior</cell>
+                    <cell>
+                        Exponential growth, decay,
+                        or constant behavior
+                    </cell>
+                    <cell>
+                        Oscillation with an
+                        exponential envelope
+                    </cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>General solution</cell>
+                    <cell>
+                        Linear combination of two
+                        independent solutions
+                    </cell>
+                    <cell>
+                        Linear combination of two
+                        independent real solutions
+                    </cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Initial condition</cell>
+                    <cell>
+                        Determines the coefficients
+                    </cell>
+                    <cell>
+                        Determines the coefficients
+                    </cell>
+                </row>
+
+            </tabular>
+
+        </table>
+
+        <p>
+            We can summarize the process of solving
+            a system <m>\vec{x}'=A\vec{x}</m>
+            as follows:
+            <ol>
+                <li>
+                    <p>
+                        Determine the eigenvalues
+                        by solving
+                        <m>\det(A-\lambda I)=0</m>.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Determine the corresponding
+                        eigenvectors by solving
+                        <m>(A-\lambda I)\vec{v}
+                        =\vec{0}</m>.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Construct two linearly
+                        independent real-valued
+                        solutions.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Use superposition to
+                        construct the general solution.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        If an initial condition is
+                        given, determine the coefficients
+                        of the solution components.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Interpret the resulting
+                        solution in terms of its
+                        component behaviors.
+                    </p>
+                </li>
+            </ol>
+        </p>
+
+        <p>
+            In both cases investigated in this section,
+            the eigenstructure of the coefficient
+            matrix provided enough information to
+            construct two independent solutions.
+        </p>
+
+        <p>
+            However, recall from SD2 that a matrix
+            with a repeated eigenvalue may have
+            only one independent eigenvector.
+        </p>
+
+        <p>
+            This raises our next question:
+        </p>
+
+        <p>
+            <em>
+                How can we construct a complete
+                solution when the coefficient matrix
+                does not provide enough independent
+                eigenvectors?
+            </em>
+        </p>
+
+        <p>
+            We will investigate this question in SD4.
+        </p>
+
+    </subsection>
+
 </section>

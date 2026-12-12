@@ -1,0 +1,67 @@
+<p>
+    The matrix
+    <m>
+        A_\lambda=
+        \frac{1}{2}
+        \begin{pmatrix}
+            \lambda+1 &amp; \lambda-1\\
+            \lambda-1 &amp; \lambda+1
+        \end{pmatrix}
+    </m>
+    has the eigenvector
+    <m>\mathbf{v}=(1,1)</m>
+    for every value of <m>\lambda</m>.
+</p>
+
+<slider name="lambda"
+        from="-3"
+        to="3"
+        step="0.25"
+        initialValue="-2"
+        showValue="true">
+    <label>Eigenvalue</label>
+</slider>
+
+<graph xmin="-4" xmax="4" ymin="-4" ymax="4">
+
+    <xLabel>x</xLabel>
+    <yLabel>y</yLabel>
+
+    <function styleNumber="3">
+        x
+    </function>
+
+    <vector name="outputVector"
+            tail="(0,0)"
+            head="($lambda,$lambda)"
+            styleNumber="2"
+            fixed="true"/>
+
+    <vector name="inputVector"
+            tail="(0,0)"
+            head="(1,1)"
+            styleNumber="1"
+            fixed="true"/>
+
+    <legend position="upperright">
+        <label forObject="$inputVector">Eigenvector</label>
+        <label forObject="$outputVector">Transformed vector</label>
+    </legend>
+
+</graph>
+
+<p>
+    Transformed vector:
+    <math simplify>($lambda,$lambda)</math>
+</p>
+
+<p>
+    Investigate what happens when the eigenvalue is
+    positive, negative, zero, or has magnitude less
+    than one.
+</p>
+
+<p>
+    Does the eigenvector itself ever become the zero
+    vector?
+</p>

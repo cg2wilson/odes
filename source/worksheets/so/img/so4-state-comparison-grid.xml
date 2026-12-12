@@ -1,0 +1,44 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so4-wksht-state-comparison-grid">
+
+    <diagram dimensions="(720,280)" margins="10">
+
+        <coordinates bbox="(0,0,14,6)">
+
+            <label p="(3.5,5.6)" alignment="c">
+                Position
+            </label>
+
+            <label p="(10.5,5.6)" alignment="c">
+                Velocity
+            </label>
+
+            <coordinates bbox="(-0.5,-5,6.5,5)"
+                         destination="(0.2,0.2,6.8,5)">
+
+                <grid-axes xlabel="t" ylabel="y(t)"/>
+
+                <line endpoints="((2,-5),(2,5))"
+                      stroke="black"
+                      thickness="1"
+                      dash="4 4"/>
+
+            </coordinates>
+
+            <coordinates bbox="(-0.5,-9,6.5,9)"
+                         destination="(7.2,0.2,13.8,5)">
+
+                <grid-axes xlabel="t" ylabel="y'(t)"/>
+
+                <line endpoints="((2,-9),(2,9))"
+                      stroke="black"
+                      thickness="1"
+                      dash="4 4"/>
+
+            </coordinates>
+
+        </coordinates>
+
+    </diagram>
+
+</prefigure>

@@ -1,0 +1,87 @@
+<p>
+    Investigate the effects of the real and imaginary
+    parts of the eigenvalues on the trajectories.
+</p>
+
+<slider name="alpha" from="-0.6" to="0.6" step="0.05"
+        initialValue="-0.25" showValue="true">
+    <label>Real part</label>
+</slider>
+
+<slider name="beta" from="-3" to="3" step="0.5"
+        initialValue="2" showValue="true">
+    <label>Rotation parameter</label>
+</slider>
+
+<graph xmin="-4" xmax="4" ymin="-4" ymax="4">
+
+    <xLabel>x_1</xLabel>
+    <yLabel>x_2</yLabel>
+
+    <curve parMin="-8" parMax="8">
+        (e^($alpha*x)*cos($beta*x),
+         e^($alpha*x)*sin($beta*x))
+    </curve>
+
+    <curve parMin="-8" parMax="8">
+        (e^($alpha*x)*cos($beta*x+pi/2),
+         e^($alpha*x)*sin($beta*x+pi/2))
+    </curve>
+
+    <curve parMin="-8" parMax="8">
+        (e^($alpha*x)*cos($beta*x+pi),
+         e^($alpha*x)*sin($beta*x+pi))
+    </curve>
+
+    <curve parMin="-8" parMax="8">
+        (e^($alpha*x)*cos($beta*x+3*pi/2),
+         e^($alpha*x)*sin($beta*x+3*pi/2))
+    </curve>
+
+    <curve parMin="-8" parMax="8"
+           styleNumber="2">
+        (2*e^($alpha*x)*cos($beta*x),
+         2*e^($alpha*x)*sin($beta*x))
+    </curve>
+
+    <curve parMin="-8" parMax="8"
+           styleNumber="3">
+        (3*e^($alpha*x)*cos($beta*x),
+         3*e^($alpha*x)*sin($beta*x))
+    </curve>
+
+    <vector tail="(1,0)"
+            head="(1+0.2*$alpha,0.2*$beta)"
+            fixed="true" styleNumber="1"/>
+
+    <vector tail="(0,1)"
+            head="(-0.2*$beta,1+0.2*$alpha)"
+            fixed="true" styleNumber="1"/>
+
+    <vector tail="(-1,0)"
+            head="(-1-0.2*$alpha,-0.2*$beta)"
+            fixed="true" styleNumber="1"/>
+
+    <vector tail="(0,-1)"
+            head="(0.2*$beta,-1-0.2*$alpha)"
+            fixed="true" styleNumber="1"/>
+
+    <point fixed="true">(0,0)</point>
+
+</graph>
+
+<p>
+    Real part:
+    <math simplify>$alpha</math>.
+</p>
+
+<p>
+    Magnitude of the imaginary part:
+    <math simplify>abs($beta)</math>.
+</p>
+
+<p>
+    Investigate what happens when the real part
+    is negative, zero, and positive.
+    Then change the sign of the rotation parameter.
+</p>

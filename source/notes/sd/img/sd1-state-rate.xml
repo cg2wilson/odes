@@ -1,0 +1,57 @@
+<prefigure xmlns="https://prefigure.org"
+           label="sd1-state-rate">
+
+    <diagram dimensions="(500,350)" margins="20">
+
+        <coordinates bbox="(-2.5,-3,3.5,2.5)">
+
+            <grid at="grid"/>
+
+            <axes at="axes"
+                  xlabel="y"
+                  ylabel="v"/>
+
+            <line at="state-vector"
+                  endpoints="((0,0),(1,0))"
+                  stroke="blue"
+                  thickness="3"
+                  arrows="1"/>
+
+            <line at="rate-vector"
+                  endpoints="((1,0),(1,-2))"
+                  stroke="black"
+                  thickness="3"
+                  arrows="1"/>
+
+            <point at="current-state"
+                   p="(1,0)"
+                   fill="black"
+                   stroke="black"/>
+
+            <label anchor="(0.5,0.3)">
+                <m>\mathbf{x}</m>
+            </label>
+
+            <label anchor="(1.65,-1)">
+                <m>A\mathbf{x}</m>
+            </label>
+
+            <label anchor="(1.45,0.4)">
+                <m>(1,0)</m>
+            </label>
+
+        </coordinates>
+
+        <annotations text="State and instantaneous rate of change">
+
+            <annotation ref="state-vector"
+                        text="The state vector extends from the origin to the point one comma zero"/>
+
+            <annotation ref="rate-vector"
+                        text="The rate vector points downward from the current state, indicating zero displacement rate and negative velocity rate"/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

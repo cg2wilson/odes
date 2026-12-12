@@ -1,0 +1,67 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so6-wksht-damping-comparison">
+
+    <diagram dimensions="(600,260)" margins="15">
+
+        <definition>
+            f(t)=(4*exp(-t)-exp(-4*t))/3
+        </definition>
+
+        <definition>
+            g(t)=exp(-t)*(cos(sqrt(3)*t)+sin(sqrt(3)*t)/sqrt(3))
+        </definition>
+
+        <definition>
+            h(t)=(1+2*t)*exp(-2*t)
+        </definition>
+
+        <coordinates bbox="(-0.3,-0.35,6.5,1.2)">
+
+            <grid at="grid"/>
+
+            <axes at="axes"
+                  xlabel="t"
+                  ylabel="y"/>
+
+            <graph at="curve-a"
+                   function="f"
+                   domain="(0,6)"
+                   stroke="black"
+                   thickness="2"/>
+
+            <graph at="curve-b"
+                   function="g"
+                   domain="(0,6)"
+                   stroke="black"
+                   thickness="2"/>
+
+            <graph at="curve-c"
+                   function="h"
+                   domain="(0,6)"
+                   stroke="black"
+                   thickness="2"/>
+
+            <label anchor="(1.5,0.45)">A</label>
+
+            <label anchor="(1.6,-0.25)">B</label>
+
+            <label anchor="(1.25,0.17)">C</label>
+
+        </coordinates>
+
+        <annotations>
+
+            <annotation ref="curve-a"
+                        text="Curve A decreases monotonically toward zero"/>
+
+            <annotation ref="curve-b"
+                        text="Curve B crosses zero and exhibits decaying oscillations"/>
+
+            <annotation ref="curve-c"
+                        text="Curve C decreases monotonically toward zero, initially faster than curve A after they separate"/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

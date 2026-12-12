@@ -1,0 +1,58 @@
+<p>
+    Investigate the relationship between
+    <math>e^{\lambda t}</math> and
+    <math>te^{\lambda t}</math>.
+</p>
+
+<slider name="lambda"
+        from="-2" to="1" step="0.1"
+        initialValue="-1" showValue="true">
+    <label>Repeated eigenvalue</label>
+</slider>
+
+<graph xmin="0" xmax="5" ymin="0" ymax="10">
+
+    <xLabel>t</xLabel>
+    <yLabel>y</yLabel>
+
+    <function name="exponential"
+              styleNumber="2">
+        e^($lambda*x)
+    </function>
+
+    <function name="polynomialExponential"
+              styleNumber="3">
+        x*e^($lambda*x)
+    </function>
+
+    <legend position="upperright">
+
+        <label forObject="$exponential">
+            <math>e^{\lambda t}</math>
+        </label>
+
+        <label forObject="$polynomialExponential">
+            <math>te^{\lambda t}</math>
+        </label>
+
+    </legend>
+
+</graph>
+
+<p>
+    When the eigenvalue is negative, does
+    multiplication by t prevent the exponential
+    from eventually approaching zero?
+</p>
+
+<p>
+    What happens to each function when the
+    eigenvalue is zero?
+</p>
+
+<p>
+    For negative eigenvalues, can the
+    polynomial-exponential factor initially
+    increase even though it eventually
+    approaches zero?
+</p>

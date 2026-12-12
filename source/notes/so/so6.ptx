@@ -1,701 +1,3198 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<section xml:id="so6" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="so6"
+         xmlns:xi="http://www.w3.org/2001/XInclude">
+
     <title>SO6: Applications of Second-Order Differential Equations</title>
 
     <objectives>
         <ul>
             <li>
                 <p>
-                    I can solve applied problems resulting from second-order
-                    differential equations.
+                    I can solve applied problems resulting from
+                    second-order differential equations.
                 </p>
             </li>
         </ul>
     </objectives>
 
+    <introduction>
+
+        <p>
+            Throughout our study of second-order differential
+            equations, we have investigated the structure of
+            solutions, the influence of initial conditions,
+            and the effects of external forcing.
+        </p>
+
+        <p>
+            We now turn our attention to physical systems
+            whose behavior can be described by these equations.
+            Although the quantities involved in different
+            physical systems may have very different meanings,
+            the mathematical relationships among those
+            quantities can be remarkably similar.
+        </p>
+
+        <p>
+            Our guiding question is:
+        </p>
+
+        <p>
+            <em>
+                How does the mathematical structure of a
+                differential equation explain the behavior
+                of a physical system?
+            </em>
+        </p>
+
+    </introduction>
+
+
+    <!-- ============================================== -->
+    <!-- MECHANICAL SYSTEMS                             -->
+    <!-- ============================================== -->
+
     <subsection xml:id="sec-second-order-apps-harmonic">
+
         <title>Harmonic Motion</title>
 
-        <example>
-            <statement>
-                <p>
-                    In this example, we will develop the equation for free
-                    damped motion in a mass-spring-damper system.
-                </p>
+        <p>
+            Consider an object attached to a spring and
+            constrained to move along a straight line.
+            Suppose that the object is also attached to a
+            device that resists its motion, such as a shock
+            absorber.
+        </p>
 
-                <p>
-                    Suppose that we have a mass attached to a spring (with
-                    sprint constant <m>k</m>) which moves in a straight line.
-                    Further suppose that the mass is connected to some sort of
-                    shock absorber, called a damper, which has coefficient
-                    <m>c</m>.
-                </p>
+        <figure xml:id="fig-so6-mass-spring-damper">
 
-                <p>
-                    Newton's second law of motion tells us that
-                    <md>
-                        F = ma
-                    </md>
-                    If we consider a position function <m>y(x)</m>, then we can
-                    recast Newton's second law as
-                    <md>
-                        F = my''
-                    </md>
-                    In the spring system, we also must consider Hooke's law:
-                    <md>
-                        F = ky
-                    </md>
-                    Since the spring force opposes the displacement from equilibrium, we
-                    have
-                    <md>
-                        my'' = -ky
-                    </md>
-                    If we further assume that the damping constant is nonzero,
-                    and that damping is proportional to velocity, we have that
-                    <md>
-                        my'' = -ky - cy'
-                    </md>
-                    or
-                    <md>
-                        my'' + cy' + ky = 0
-                    </md>
-                </p>
+            <caption>
+                A mass attached to a spring and a damper,
+                with an external force acting on the mass.
+            </caption>
 
-                <p>
-                    The equation <m>my'' + cy' + ky = 0</m> can be rewritten as
-                    <md>
-                        y'' + 2\lambda y' + \omega^2 y = 0
-                    </md>
-                    where <m>\lambda = \dfrac{c}{2m}</m> and
-                    <m>\omega = \sqrt{k/m}</m>.
-                </p>
+            <image width="90%">
+                <xi:include href="img/so6-mass-spring-damper.xml"/>
+            </image>
 
-                <p>
-                    The equation represents <em>free</em> motion because we
-                    assume no forcing term; <term>forced harmonic motion</term>
-                    occurs when we have a forcing term on the right hand side
-                    (generally in terms of cosine).
-                </p>
-            </statement>
-        </example>
+        </figure>
 
-        <definition xml:id="def-over-critical-under-damped">
-            <title>Overdamped/Critically Damped/Underdamped Systems</title>
+        <p>
+            We describe the position of the object using
+            a function <m>y(t)</m>, where <m>y=0</m>
+            represents the equilibrium position of the
+            system in the absence of external forcing.
+        </p>
 
-            <idx><h>overdamped system</h></idx>
-            <idx><h>critically damped system</h></idx>
-            <idx><h>underdamped system</h></idx>
-            <statement>
-                <p>
-                    Consider a mass-spring-damper system with mass <m>m</m>,
-                    damping coefficient <m>c</m>, and spring constant <m>k</m>,
-                    modeled by the equation
-                    <md>
-                        y'' + 2\lambda y' +\omega^2 y = 0
-                    </md>
-                    with <m>\lambda = \dfrac{c}{2m}</m> and
-                    <m>\omega = \sqrt{k/m}</m>.
-                </p>
+        <p>
+            The quantities
+            <md>
+                y(t),\qquad y'(t),\qquad y''(t)
+            </md>
+            represent the displacement, velocity, and
+            acceleration of the object, respectively.
+        </p>
 
-                <p>
-                    The system is said to be <term>overdamped</term> if
-                    <m>\lambda^2 \gt \omega^2</m>,
-                    <term>critically damped</term> if
-                    <m>\lambda^2 = \omega^2</m>, and <term>underdamped</term> if
-                    <m>\lambda^2 \lt \omega^2</m>.
-                </p>
-            </statement>
-        </definition>
+        <subsubsection xml:id="sec-so6-developing-mechanical-model">
 
-        <remark>
+            <title>Developing a Mathematical Model</title>
+
             <p>
-                To understand the distinction between overdamped, critically
-                damped, and underdamped systems, consider the characteristic
-                equation associated with the differential equation
-                <m>y'' + 2\lambda y' + \omega^2y = 0</m>:
+                Newton's second law of motion relates the
+                net force acting on an object to its
+                acceleration:
                 <md>
-                    r^2 + 2\lambda r + \omega^2 = 0.
+                    F_{\text{net}}=ma.
                 </md>
-                By the quadratic formula, the roots of the characteristic
-                equation are given by
+                Consequently, if the object has mass
+                <m>m</m>, then
                 <md>
-                    r = -\lambda \pm \sqrt{\lambda^2 - \omega^2}.
+                    F_{\text{net}}=my''(t).
                 </md>
-                Notice that our classification of the system depends on the
-                nature of the roots of the characteristic equation.
             </p>
 
             <p>
-                Assuming that the damping coefficient is positive, we have the
-                following:
-                <ul>
-                    <li>
-                        <p>
-                            If the system is overdamped, then the characteristic
-                            equation has two distinct negative real roots.
-                            The mass returns to its equilibrium position without
-                            oscillating about that position.
-                        </p>
-                    </li>
-
-                    <li>
-                        <p>
-                            If the system is critically damped, then the
-                            characteristic equation has a repeated negative real
-                            root.
-                            Critical damping represents the boundary between
-                            oscillatory and nonoscillatory motion.
-                        </p>
-                    </li>
-
-                    <li>
-                        <p>
-                            If the system is underdamped, then the
-                            characteristic equation has two complex conjugate
-                            roots with negative real parts.
-                            The mass oscillates about its equilibrium position,
-                            but the amplitude of the oscillations decreases as
-                            time increases.
-                        </p>
-                    </li>
-                </ul>
-                In each of these cases, the position of the mass approaches its
-                equilibrium position as <m>t\to\infty</m>.
-                The distinction between the three cases lies in the manner in
-                which the mass approaches that position.
+                To develop a differential equation for
+                the motion of the object, we must identify
+                the forces acting on it.
             </p>
-        </remark>
 
-        <example>
-            <statement>
+            <definition xml:id="def-so6-hookes-law">
+
+                <title>Hooke's Law</title>
+
+                <statement>
+
+                    <p>
+                        For an ideal linear spring, the
+                        restoring force exerted by the
+                        spring is proportional to the
+                        displacement from equilibrium:
+                        <md>
+                            F_{\text{spring}}=-ky,
+                        </md>
+                        where <m>k&gt;0</m> is the
+                        <term>spring constant</term>.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                The negative sign indicates that the
+                spring force acts in the direction
+                opposite the displacement.
+            </p>
+
+            <p>
+                When <m>y&gt;0</m>, the spring exerts
+                a force in the negative direction.
+                When <m>y&lt;0</m>, the spring exerts
+                a force in the positive direction.
+            </p>
+
+            <remark>
+
                 <p>
-                    Suppose that we have a mass-spring-damper system with a mass
-                    of 1 kilogram and a spring constant of 4 newtons per meter.
-                    The mass is initially displaced 1 meter from its equilibrium
-                    position and is released from rest.
-                    Further suppose that there is no external force acting on
+                    The spring force opposes displacement,
+                    not necessarily motion.
+                    An object moving toward equilibrium
+                    may have a spring force acting in the
+                    same direction as its velocity.
+                </p>
+
+            </remark>
+
+            <definition xml:id="def-so6-viscous-damping">
+
+                <title>Viscous Damping</title>
+
+                <statement>
+
+                    <p>
+                        In a system with linear viscous
+                        damping, the damping force is
+                        proportional to the velocity:
+                        <md>
+                            F_{\text{damping}}=-cy',
+                        </md>
+                        where <m>c\geq0</m> is the
+                        <term>damping coefficient</term>.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                Unlike the spring force, the damping force
+                acts in the direction opposite the velocity.
+                Its effect is to resist motion.
+            </p>
+
+            <p>
+                Finally, suppose that an external force
+                <m>F(t)</m> acts on the object.
+                This force may depend on time.
+            </p>
+
+            <figure xml:id="fig-so6-force-diagram">
+
+                <caption>
+                    Forces acting on a mass displaced to
+                    the right of equilibrium and moving
+                    in the positive direction, with a
+                    positive external force.
+                </caption>
+
+                <image width="85%">
+                    <xi:include href="img/so6-force-diagram.xml"/>
+                </image>
+
+            </figure>
+
+            <p>
+                Combining the forces using Newton's
+                second law gives
+                <md>
+                    <mrow>
+                        my'' \amp= -ky-cy'+F(t).
+                    </mrow>
+                </md>
+                Rearranging the equation, we obtain
+                <md>
+                    my''+cy'+ky=F(t).
+                </md>
+            </p>
+
+            <assemblage xml:id="asm-so6-mechanical-model">
+
+                <title>The Mass-Spring-Damper Equation</title>
+
+                <p>
+                    The motion of a mass-spring-damper
+                    system with linear restoring and
+                    damping forces is modeled by
+                    <md>
+                        my''+cy'+ky=F(t),
+                    </md>
+                    where
+                    <ul>
+                        <li>
+                            <p>
+                                <m>m&gt;0</m> is the mass,
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>c\geq0</m> is the
+                                damping coefficient,
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>k&gt;0</m> is the
+                                spring constant, and
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                <m>F(t)</m> is the
+                                external force.
+                            </p>
+                        </li>
+                    </ul>
+                </p>
+
+                <p>
+                    The initial conditions
+                    <md>
+                        y(0)=y_0,\qquad y'(0)=v_0
+                    </md>
+                    specify the initial displacement
+                    and velocity.
+                </p>
+
+            </assemblage>
+
+            <table xml:id="table-so6-mechanical-quantities">
+
+                <caption>
+                    Quantities appearing in the mechanical
+                    model when using SI units.
+                </caption>
+
+                <tabular>
+
+                    <row header="yes" bottom="minor">
+                        <cell>Quantity</cell>
+                        <cell>Meaning</cell>
+                        <cell>Units</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>t</m></cell>
+                        <cell>Time</cell>
+                        <cell>s</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>y</m></cell>
+                        <cell>Displacement</cell>
+                        <cell>m</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>y'</m></cell>
+                        <cell>Velocity</cell>
+                        <cell>m/s</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>y''</m></cell>
+                        <cell>Acceleration</cell>
+                        <cell><m>\text{m}/\text{s}^2</m></cell>
+                    </row>
+
+                    <row>
+                        <cell><m>m</m></cell>
+                        <cell>Mass</cell>
+                        <cell>kg</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>c</m></cell>
+                        <cell>Damping coefficient</cell>
+                        <cell><m>\text{N}\cdot\text{s}/\text{m}</m></cell>
+                    </row>
+
+                    <row>
+                        <cell><m>k</m></cell>
+                        <cell>Spring constant</cell>
+                        <cell>N/m</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>F</m></cell>
+                        <cell>External force</cell>
+                        <cell>N</cell>
+                    </row>
+
+                </tabular>
+
+            </table>
+
+            <remark>
+
+                <p>
+                    Each term in the differential equation
+                    <md>
+                        my''+cy'+ky=F(t)
+                    </md>
+                    has units of force.
+                    Checking units provides one way to
+                    evaluate the consistency of a
+                    mathematical model.
+                </p>
+
+            </remark>
+
+            <example xml:id="ex-so6-develop-mechanical-model">
+
+                <statement>
+
+                    <p>
+                        A mass of <m>2</m> kg is attached
+                        to a spring with spring constant
+                        <m>8</m> N/m and a damper with
+                        damping coefficient
+                        <m>6</m> N s/m.
+                    </p>
+
+                    <p>
+                        The mass is displaced
+                        <m>0.3</m> m in the positive
+                        direction and released from rest.
+                        An external force of
+                        <m>10\cos(3t)</m> N acts on
+                        the mass.
+                    </p>
+
+                    <p>
+                        Develop an initial-value problem
+                        describing the motion of the mass.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Substituting the physical
+                        parameters into the mechanical
+                        model gives
+                        <md>
+                            2y''+6y'+8y=10\cos(3t).
+                        </md>
+                    </p>
+
+                    <p>
+                        The initial displacement is
+                        <m>0.3</m> m.
+                        Since the mass is released from
+                        rest, its initial velocity is zero.
+                    </p>
+
+                    <p>
+                        Therefore, the initial-value
+                        problem is
+                        <md>
+                            2y''+6y'+8y=10\cos(3t),
+                            \qquad
+                            y(0)=0.3,
+                            \qquad
+                            y'(0)=0.
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+        </subsubsection>
+
+
+        <!-- ========================================== -->
+        <!-- FREE UNDAMPED MOTION                       -->
+        <!-- ========================================== -->
+
+        <subsubsection xml:id="sec-so6-free-undamped-motion">
+
+            <title>Free Undamped Motion</title>
+
+            <p>
+                We begin by considering a system in which
+                there is neither damping nor external
+                forcing.
+            </p>
+
+            <p>
+                Setting <m>c=0</m> and <m>F(t)=0</m>
+                in the mechanical model gives
+                <md>
+                    my''+ky=0.
+                </md>
+                Dividing by the mass, we obtain
+                <md>
+                    y''+\frac{k}{m}y=0.
+                </md>
+            </p>
+
+            <definition xml:id="def-so6-natural-frequency">
+
+                <title>Natural Angular Frequency</title>
+
+                <statement>
+
+                    <p>
+                        The <term>natural angular frequency</term>
+                        of an undamped mass-spring system is
+                        <md>
+                            \omega_0=\sqrt{\frac{k}{m}}.
+                        </md>
+                    </p>
+
+                    <p>
+                        The corresponding natural period is
+                        <md>
+                            T=\frac{2\pi}{\omega_0}
+                            =2\pi\sqrt{\frac{m}{k}}.
+                        </md>
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                The differential equation can now be
+                expressed as
+                <md>
+                    y''+\omega_0^2y=0.
+                </md>
+            </p>
+
+            <p>
+                Its characteristic equation is
+                <md>
+                    r^2+\omega_0^2=0,
+                </md>
+                with roots
+                <md>
+                    r=\pm i\omega_0.
+                </md>
+                Using the solution structure developed
+                in SO1, we obtain
+                <md>
+                    y(t)=C_1\cos(\omega_0t)
+                    +C_2\sin(\omega_0t).
+                </md>
+            </p>
+
+            <p>
+                Applying the initial conditions
+                <m>y(0)=y_0</m> and
+                <m>y'(0)=v_0</m> gives
+                <md>
+                    y(t)=y_0\cos(\omega_0t)
+                    +\frac{v_0}{\omega_0}
+                    \sin(\omega_0t).
+                </md>
+            </p>
+
+            <p>
+                Notice that the physical parameters
+                determine the frequency of oscillation,
+                while the initial conditions determine
+                the particular oscillation that occurs.
+            </p>
+
+            <definition xml:id="def-so6-amplitude-phase">
+
+                <title>Amplitude and Phase</title>
+
+                <statement>
+
+                    <p>
+                        A nonzero solution of
+                        <m>y''+\omega_0^2y=0</m>
+                        can be expressed in the form
+                        <md>
+                            y(t)=A\cos(\omega_0t-\phi),
+                        </md>
+                        where
+                        <md>
+                            A=\sqrt{
+                                y_0^2+
+                                \left(
+                                    \frac{v_0}{\omega_0}
+                                \right)^2
+                            }
+                        </md>
+                        is the <term>amplitude</term>
+                        and <m>\phi</m> is the
+                        <term>phase angle</term>.
+                    </p>
+
+                    <p>
+                        The phase angle satisfies
+                        <md>
+                            A\cos\phi=y_0,
+                            \qquad
+                            A\sin\phi=
+                            \frac{v_0}{\omega_0}.
+                        </md>
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <figure xml:id="fig-so6-free-motion">
+
+                <caption>
+                    Investigating how initial conditions
+                    and physical parameters influence
+                    free undamped motion.
+                </caption>
+
+                <interactive label="so6-free-motion"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="3:2">
+
+                    <slate surface="doenetml">
+                        <xi:include href="img/so6-free-motion.doenetml"
+                                    parse="text"/>
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+            <example xml:id="ex-so6-undamped-motion">
+
+                <statement>
+
+                    <p>
+                        A mass of <m>1</m> kg is attached
+                        to a spring with spring constant
+                        <m>4</m> N/m.
+                        The mass is initially displaced
+                        <m>0.3</m> m in the positive
+                        direction and has an initial
+                        velocity of <m>-0.8</m> m/s.
+                    </p>
+
+                    <p>
+                        Assuming no damping or external
+                        forcing, determine the displacement,
+                        amplitude, and period of motion.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The initial-value problem is
+                        <md>
+                            y''+4y=0,
+                            \qquad
+                            y(0)=0.3,
+                            \qquad
+                            y'(0)=-0.8.
+                        </md>
+                    </p>
+
+                    <p>
+                        Since the characteristic roots
+                        are <m>\pm2i</m>, the general
+                        solution is
+                        <md>
+                            y(t)=C_1\cos(2t)
+                            +C_2\sin(2t).
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying the initial conditions
+                        gives
+                        <md>
+                            C_1=0.3,\qquad C_2=-0.4.
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            y(t)=0.3\cos(2t)
+                            -0.4\sin(2t).
+                        </md>
+                    </p>
+
+                    <p>
+                        The amplitude is
+                        <md>
+                            A=\sqrt{0.3^2+(-0.4)^2}
+                            =0.5
+                        </md>
+                        meters, and the period is
+                        <md>
+                            T=\frac{2\pi}{2}=\pi
+                        </md>
+                        seconds.
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <exploration>
+
+                <statement>
+
+                    <p>
+                        Suppose the mass in the preceding
+                        example is doubled while the
+                        spring constant remains unchanged.
+                    </p>
+
+                    <p>
+                        Without solving the new differential
+                        equation, determine how the natural
+                        frequency and period change.
+                    </p>
+
+                </statement>
+
+            </exploration>
+
+        </subsubsection>
+
+
+        <!-- ========================================== -->
+        <!-- FREE DAMPED MOTION                         -->
+        <!-- ========================================== -->
+
+        <subsubsection xml:id="sec-so6-free-damped-motion">
+
+            <title>Free Damped Motion</title>
+
+            <p>
+                We now allow the system to experience
+                damping while continuing to assume
+                that no external force acts on it.
+            </p>
+
+            <p>
+                The differential equation is
+                <md>
+                    my''+cy'+ky=0.
+                </md>
+            </p>
+
+            <p>
+                Dividing by the mass and introducing
+                the parameters
+                <md>
+                    \lambda=\frac{c}{2m},
+                    \qquad
+                    \omega_0=\sqrt{\frac{k}{m}},
+                </md>
+                we obtain
+                <md>
+                    y''+2\lambda y'+\omega_0^2y=0.
+                </md>
+            </p>
+
+            <p>
+                The characteristic equation is
+                <md>
+                    r^2+2\lambda r+\omega_0^2=0,
+                </md>
+                whose roots are
+                <md>
+                    r=-\lambda
+                    \pm\sqrt{\lambda^2-\omega_0^2}.
+                </md>
+            </p>
+
+            <p>
+                The expression
+                <m>\lambda^2-\omega_0^2</m>
+                determines the nature of the
+                characteristic roots and, consequently,
+                the form of the system response.
+            </p>
+
+            <definition xml:id="def-over-critical-under-damped">
+
+                <title>Overdamped, Critically Damped,
+                       and Underdamped Systems</title>
+
+                <idx><h>overdamped system</h></idx>
+                <idx><h>critically damped system</h></idx>
+                <idx><h>underdamped system</h></idx>
+
+                <statement>
+
+                    <p>
+                        Consider a free mass-spring-damper
+                        system with <m>m,k,c&gt;0</m>.
+                        <ul>
+                            <li>
+                                <p>
+                                    The system is
+                                    <term>overdamped</term>
+                                    if
+                                    <md>
+                                        \lambda^2&gt;\omega_0^2.
+                                    </md>
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    The system is
+                                    <term>critically damped</term>
+                                    if
+                                    <md>
+                                        \lambda^2=\omega_0^2.
+                                    </md>
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    The system is
+                                    <term>underdamped</term>
+                                    if
+                                    <md>
+                                        \lambda^2&lt;\omega_0^2.
+                                    </md>
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+
+                    <p>
+                        Equivalently, the three cases
+                        correspond to
+                        <md>
+                            c^2&gt;4mk,\qquad
+                            c^2=4mk,\qquad
+                            c^2&lt;4mk,
+                        </md>
+                        respectively.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                These classifications are physical
+                interpretations of the three cases of
+                characteristic roots studied in SO1.
+            </p>
+
+            <table xml:id="table-so6-damping-classification">
+
+                <caption>
+                    Connections between characteristic
+                    roots and physical behavior.
+                </caption>
+
+                <tabular>
+
+                    <row header="yes" bottom="minor">
+                        <cell>Damping regime</cell>
+                        <cell>Characteristic roots</cell>
+                        <cell>Behavior</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell>Overdamped</cell>
+                        <cell>Distinct negative real</cell>
+                        <cell>Nonoscillatory decay</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell>Critically damped</cell>
+                        <cell>Repeated negative real</cell>
+                        <cell>Nonoscillatory decay</cell>
+                    </row>
+
+                    <row>
+                        <cell>Underdamped</cell>
+                        <cell>Complex conjugate</cell>
+                        <cell>Decaying oscillations</cell>
+                    </row>
+
+                </tabular>
+
+            </table>
+
+            <paragraphs>
+
+                <title>Overdamped Motion</title>
+
+                <p>
+                    When <m>c^2&gt;4mk</m>, the
+                    characteristic roots are distinct
+                    negative real numbers.
+                    The general solution has the form
+                    <md>
+                        y(t)=C_1e^{r_1t}+C_2e^{r_2t}.
+                    </md>
+                </p>
+
+                <p>
+                    Both exponential functions decay
+                    toward zero.
+                    The system approaches equilibrium
+                    without sustained oscillation.
+                </p>
+
+            </paragraphs>
+
+            <paragraphs>
+
+                <title>Critically Damped Motion</title>
+
+                <p>
+                    When <m>c^2=4mk</m>, the
+                    characteristic equation has the
+                    repeated root <m>r=-\lambda</m>.
+                    The general solution is
+                    <md>
+                        y(t)=(C_1+C_2t)e^{-\lambda t}.
+                    </md>
+                </p>
+
+                <p>
+                    Critical damping represents the
+                    boundary between oscillatory and
+                    nonoscillatory free motion.
+                </p>
+
+                <p>
+                    For a fixed mass and spring constant,
+                    critical damping gives the fastest
+                    asymptotic decay rate among the
+                    nonoscillatory damping regimes,
+                    considering their slowest natural modes.
+                </p>
+
+            </paragraphs>
+
+            <paragraphs>
+
+                <title>Underdamped Motion</title>
+
+                <p>
+                    When <m>c^2&lt;4mk</m>, the
+                    characteristic roots are
+                    <md>
+                        r=-\lambda\pm i\omega_d,
+                    </md>
+                    where
+                    <md>
+                        \omega_d=
+                        \sqrt{\omega_0^2-\lambda^2}.
+                    </md>
+                </p>
+
+                <p>
+                    The general solution is
+                    <md>
+                        y(t)=e^{-\lambda t}
+                        \left(
+                            C_1\cos(\omega_dt)
+                            +C_2\sin(\omega_dt)
+                        \right).
+                    </md>
+                </p>
+
+                <p>
+                    The trigonometric functions describe
+                    the oscillation, while the exponential
+                    factor describes its decreasing
+                    amplitude.
+                </p>
+
+                <p>
+                    The quantity <m>\omega_d</m> is
+                    called the <term>damped angular frequency</term>.
+                    Since <m>\omega_d&lt;\omega_0</m>,
+                    damping decreases the frequency
+                    of free oscillation.
+                </p>
+
+            </paragraphs>
+
+            <example xml:id="ex-so6-damping-comparison">
+
+                <statement>
+
+                    <p>
+                        Consider a mass-spring-damper
+                        system with
+                        <md>
+                            m=1,\qquad k=4,
+                        </md>
+                        and initial conditions
+                        <md>
+                            y(0)=1,\qquad y'(0)=0.
+                        </md>
+                    </p>
+
+                    <p>
+                        Determine and compare the responses
+                        when <m>c=2</m>, <m>c=4</m>,
+                        and <m>c=5</m>.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The differential equation is
+                        <md>
+                            y''+cy'+4y=0.
+                        </md>
+                    </p>
+
+                    <p>
+                        When <m>c=2</m>, the
+                        characteristic roots are
+                        <md>
+                            r=-1\pm i\sqrt{3}.
+                        </md>
+                        The system is underdamped, and
+                        applying the initial conditions
+                        gives
+                        <md>
+                            y(t)=e^{-t}
+                            \left(
+                                \cos(\sqrt{3}t)
+                                +\frac{1}{\sqrt{3}}
+                                \sin(\sqrt{3}t)
+                            \right).
+                        </md>
+                    </p>
+
+                    <p>
+                        When <m>c=4</m>, the
+                        characteristic equation has the
+                        repeated root <m>r=-2</m>.
+                        The system is critically damped,
+                        and the solution is
+                        <md>
+                            y(t)=(1+2t)e^{-2t}.
+                        </md>
+                    </p>
+
+                    <p>
+                        When <m>c=5</m>, the
+                        characteristic roots are
+                        <m>-1</m> and <m>-4</m>.
+                        The system is overdamped, and
+                        the solution is
+                        <md>
+                            y(t)=\frac{4}{3}e^{-t}
+                            -\frac{1}{3}e^{-4t}.
+                        </md>
+                    </p>
+
+                    <p>
+                        All three solutions approach
+                        equilibrium as <m>t\to\infty</m>,
+                        but they do so in different ways.
+                        Only the underdamped solution
+                        oscillates.
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <figure xml:id="fig-so6-damping-comparison">
+
+                <caption>
+                    Comparing underdamped, critically
+                    damped, and overdamped responses
+                    with identical initial conditions.
+                </caption>
+
+                <interactive label="so6-damping-comparison"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="3:2">
+
+                    <slate surface="doenetml">
+                        <xi:include href="img/so6-damping-comparison.doenetml"
+                                    parse="text"/>
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+            <remark>
+
+                <p>
+                    Increasing the damping coefficient
+                    does not necessarily cause a system
+                    to return to equilibrium more quickly.
+                </p>
+
+                <p>
+                    Excessive damping can produce a
+                    slowly decaying exponential mode.
+                    Thus, the relationship between
+                    damping and the speed of return
+                    to equilibrium is not simply
+                    proportional.
+                </p>
+
+            </remark>
+
+        </subsubsection>
+
+
+        <!-- ========================================== -->
+        <!-- ENERGY                                     -->
+        <!-- ========================================== -->
+
+        <subsubsection xml:id="sec-so6-mechanical-energy">
+
+            <title>Interpreting Motion Through Energy</title>
+
+            <p>
+                The behavior of a mechanical system
+                can also be understood by examining
+                its energy.
+            </p>
+
+            <p>
+                The kinetic energy of the mass is
+                <md>
+                    K(t)=\frac12m(y'(t))^2,
+                </md>
+                while the potential energy stored
+                in the spring is
+                <md>
+                    U(t)=\frac12k(y(t))^2.
+                </md>
+            </p>
+
+            <p>
+                Consequently, the total mechanical
+                energy is
+                <md>
+                    E(t)=\frac12m(y'(t))^2
+                    +\frac12k(y(t))^2.
+                </md>
+            </p>
+
+            <p>
+                Differentiating with respect to time,
+                we obtain
+                <md>
+                    <mrow>
+                        E'(t)
+                        \amp=my'y''+kyy',
+                    </mrow>
+                    <mrow>
+                        \amp=y'(my''+ky).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Using the differential equation
+                <md>
+                    my''+cy'+ky=F(t),
+                </md>
+                we can rewrite this expression as
+                <md>
+                    E'(t)=F(t)y'(t)-c(y'(t))^2.
+                </md>
+            </p>
+
+            <assemblage xml:id="asm-so6-energy-balance">
+
+                <title>Energy Balance</title>
+
+                <p>
+                    The mechanical energy of a
+                    mass-spring-damper system satisfies
+                    <md>
+                        E'(t)=F(t)y'(t)-c(y'(t))^2.
+                    </md>
+                </p>
+
+                <p>
+                    The term <m>F(t)y'(t)</m> describes
+                    the rate at which the external
+                    force transfers energy to or from
                     the system.
                 </p>
 
                 <p>
-                    We will investigate how changing the damping coefficient
-                    affects the motion of the mass.
-                    Since <m>m = 1</m> and <m>k = 4</m>, our initial value
-                    problem is given by
-                    <md>
-                        <mrow>y'' + cy' + 4y \amp = 0</mrow>
-                        <mrow>y(0) \amp = 1</mrow>
-                        <mrow>y'(0) \amp = 0.</mrow>
-                    </md>
-                    Notice that <m>\lambda = c/2</m> and <m>\omega = 2</m>.
-                    Thus, the classification of the system depends on whether
-                    <m>c^2/4</m> is greater than, equal to, or less than 4.
+                    The term <m>-c(y'(t))^2</m>
+                    describes the rate at which
+                    energy is dissipated by damping.
                 </p>
 
-                <p>
-                    First, suppose that the damping coefficient is given by
-                    <m>c = 2</m>.
-                    Our differential equation is given by
-                    <md>
-                        y'' + 2y' + 4y = 0.
-                    </md>
-                    Since <m>\lambda^2 = 1 \lt 4 = \omega^2</m>, the system is
-                    underdamped.
-                    The characteristic equation is given by
-                    <md>
-                        r^2 + 2r + 4 = 0
-                    </md>
-                    which has roots <m>r = -1 \pm \sqrt{3}i</m>.
-                    As a result, the general solution to the differential
-                    equation is given by
-                    <md>
-                        y(t) = e^{-t}\left(c_1\cos(\sqrt{3}t)
-                + c_2\sin(\sqrt{3}t)\right).
-                    </md>
-                    Applying our initial conditions gives
-                    <md>
-                        <mrow>c_1 \amp = 1</mrow>
-                        <mrow>-c_1 + \sqrt{3}c_2 \amp = 0.</mrow>
-                    </md>
-                    Thus, the position of the mass at time <m>t</m> is given by
-                    <md>
-                        y(t) = e^{-t}\left(\cos(\sqrt{3}t)
-                + \dfrac{1}{\sqrt{3}}\sin(\sqrt{3}t)\right).
-                    </md>
-                    Notice that the solution consists of a periodic function
-                    multiplied by a decreasing exponential function.
-                    As a result, the mass oscillates about its equilibrium
-                    position with decreasing amplitude.
-                </p>
+            </assemblage>
 
-                <p>
-                    Now suppose that the damping coefficient is given by
-                    <m>c = 4</m>.
-                    Our differential equation is given by
-                    <md>
-                        y'' + 4y' + 4y = 0.
-                    </md>
-                    Since <m>\lambda^2 = 4 = \omega^2</m>, the system is
-                    critically damped.
-                    The characteristic equation is given by
-                    <md>
-                        r^2 + 4r + 4 = (r+2)^2 = 0
-                    </md>
-                    which has a repeated root of <m>r = -2</m>.
-                    As a result, the general solution to the differential
-                    equation is given by
-                    <md>
-                        y(t) = c_1e^{-2t} + c_2te^{-2t}.
-                    </md>
-                    Applying our initial conditions gives
-                    <md>
-                        <mrow>c_1 \amp = 1</mrow>
-                        <mrow>-2c_1 + c_2 \amp = 0.</mrow>
-                    </md>
-                    Thus, the position of the mass at time <m>t</m> is given by
-                    <md>
-                        y(t) = (1+2t)e^{-2t}.
-                    </md>
-                    In contrast to the previous case, the mass approaches its
-                    equilibrium position without oscillating about that
-                    position.
-                </p>
+            <p>
+                For free undamped motion,
+                <m>F(t)=0</m> and <m>c=0</m>.
+                Therefore,
+                <md>
+                    E'(t)=0.
+                </md>
+                Mechanical energy is conserved.
+            </p>
 
-                <p>
-                    Finally, suppose that the damping coefficient is given by
-                    <m>c = 5</m>.
-                    Our differential equation is given by
-                    <md>
-                        y'' + 5y' + 4y = 0.
-                    </md>
-                    Since <m>\lambda^2 = 25/4 \gt 4 = \omega^2</m>, the system
-                    is overdamped.
-                    The characteristic equation is given by
-                    <md>
-                        r^2 + 5r + 4 = (r+1)(r+4) = 0
-                    </md>
-                    which has roots <m>r = -1</m> and <m>r = -4</m>.
-                    As a result, the general solution to the differential
-                    equation is given by
-                    <md>
-                        y(t) = c_1e^{-t} + c_2e^{-4t}.
-                    </md>
-                    Applying our initial conditions gives
-                    <md>
-                        <mrow>c_1 + c_2 \amp = 1</mrow>
-                        <mrow>-c_1 - 4c_2 \amp = 0.</mrow>
-                    </md>
-                    Solving the system of equations gives <m>c_1 = 4/3</m> and
-                    <m>c_2 = -1/3</m>.
-                    Thus, the position of the mass at time <m>t</m> is given by
-                    <md>
-                        y(t) = \dfrac{4}{3}e^{-t}
-                - \dfrac{1}{3}e^{-4t}.
-                    </md>
-                    As in the critically damped case, the mass approaches its
-                    equilibrium position without oscillating about that
-                    position.
-                </p>
+            <p>
+                For free damped motion,
+                <m>F(t)=0</m> and <m>c&gt;0</m>.
+                Therefore,
+                <md>
+                    E'(t)=-c(y'(t))^2\leq0.
+                </md>
+                The mechanical energy is nonincreasing.
+            </p>
 
-                <p>
-                    Comparing the three solutions, notice that increasing the
-                    damping coefficient does not necessarily cause the mass to
-                    return to its equilibrium position more quickly.
-                    In this example, the critically damped system approaches its
-                    equilibrium position more quickly than the overdamped
-                    system, despite having a smaller damping coefficient.
-                </p>
-            </statement>
-        </example>
+            <p>
+                This provides a physical interpretation
+                of the exponential decay appearing
+                in the solutions of damped systems.
+            </p>
+
+            <exploration>
+
+                <statement>
+
+                    <p>
+                        Suppose a damped system is
+                        momentarily at rest but is not
+                        at its equilibrium position.
+                    </p>
+
+                    <p>
+                        Determine <m>E'(t)</m> at that
+                        instant.
+                        Does this imply that the system
+                        has reached equilibrium?
+                        Explain.
+                    </p>
+
+                </statement>
+
+            </exploration>
+
+        </subsubsection>
+
     </subsection>
 
-    <subsection xml:id="sec-second-order-apps-circuits">
-        <title>Circuits</title>
 
-        <example>
-            <statement>
-                <p>
-                    In this example, we will develop the differential equation
-                    which models the behavior of an electrical circuit
-                    containing a resistor, an inductor, and a capacitor
-                    connected in series.
-                    Such a circuit is referred to as an
-                    <term>RLC circuit</term>.
-                </p>
+    <!-- ============================================== -->
+    <!-- FORCED MOTION                                  -->
+    <!-- ============================================== -->
 
-                <p>
-                    Let <m>q(t)</m> denote the charge on the capacitor at time
-                    <m>t</m>, measured in coulombs.
-                    The current in the circuit, <m>I(t)</m>, is given by the
-                    rate of change of charge with respect to time, so that
-                    <md>
-                        I(t) = \dfrac{dq}{dt} = q'(t).
-                    </md>
-                    Current is measured in amperes (coulombs per second).
-                </p>
+    <subsection xml:id="sec-so6-forced-motion">
 
-                <p>
-                    Suppose that our circuit consists of the following:
-                    <ul>
-                        <li>
-                            <p>
-                                A resistor with resistance <m>R</m>, measured in
-                                ohms (<m>\Omega</m>).
-                            </p>
-                        </li>
+        <title>Forced Motion</title>
 
-                        <li>
-                            <p>
-                                An inductor with inductance <m>L</m>, measured
-                                in henries (H).
-                            </p>
-                        </li>
+        <p>
+            We now consider the complete mechanical model
+            <md>
+                my''+cy'+ky=F(t).
+            </md>
+        </p>
 
-                        <li>
-                            <p>
-                                A capacitor with capacitance <m>C</m>, measured
-                                in farads (F).
-                            </p>
-                        </li>
+        <p>
+            When the external force is not identically
+            zero, the system experiences
+            <term>forced motion</term>.
+        </p>
 
-                        <li>
-                            <p>
-                                A voltage source which supplies a voltage
-                                <m>E(t)</m>, measured in volts (V).
-                            </p>
-                        </li>
-                    </ul>
-                    Each of the three components of the circuit contributes a
-                    voltage drop.
-                    By Ohm's law, the voltage drop across the resistor is
-                    proportional to the current in the circuit, so that
-                    <md>
-                        V_R = RI.
-                    </md>
-                    The voltage drop across the inductor is proportional to the
-                    rate of change of current with respect to time, so that
-                    <md>
-                        V_L = L\dfrac{dI}{dt}.
-                    </md>
-                    Finally, the voltage drop across the capacitor is
-                    proportional to the charge on the capacitor, so that
-                    <md>
-                        V_C = \dfrac{q}{C}.
-                    </md>
-                </p>
+        <p>
+            The solution structure developed in SO2
+            tells us that a solution can be expressed as
+            <md>
+                y=y_h+y_p,
+            </md>
+            where <m>y_h</m> solves the associated
+            homogeneous equation and <m>y_p</m>
+            is a particular solution of the
+            nonhomogeneous equation.
+        </p>
 
-                <p>
-                    Since the components of our circuit are connected in series,
-                    the same current passes through each of the components.
-                    Kirchhoff's voltage law tells us that the sum of the voltage
-                    drops across the components is equal to the voltage supplied
-                    to the circuit.
-                    That is,
-                    <md>
-                        V_L + V_R + V_C = E(t).
-                    </md>
-                    Substituting our expressions for the voltage drops gives
-                    <md>
-                        L\dfrac{dI}{dt} + RI + \dfrac{q}{C} = E(t).
-                    </md>
-                    Since <m>I = q'</m> and <m>I' = q''</m>, we have
-                    <md>
-                        Lq'' + Rq' + \dfrac{1}{C}q = E(t).
-                    </md>
-                </p>
-            </statement>
-        </example>
-
-        <definition xml:id="def-rlc-circuit">
-            <title>RLC Circuit</title>
-
-            <idx><h>RLC circuit</h></idx>
-            <statement>
-                <p>
-                    Consider a series circuit with inductance <m>L</m>,
-                    resistance <m>R</m>, capacitance <m>C</m>, and applied
-                    voltage <m>E(t)</m>.
-                    The charge on the capacitor is modeled by the second-order
-                    differential equation
-                    <md>
-                        Lq'' + Rq' + \dfrac{1}{C}q = E(t).
-                    </md>
-                    The current in the circuit is given by <m>I(t) = q'(t)</m>.
-                </p>
-
-                <p>
-                    The initial conditions associated with the differential
-                    equation are the initial charge on the capacitor,
-                    <m>q(0)</m>, and the initial current in the circuit,
-                    <m>q'(0) = I(0)</m>.
-                </p>
-            </statement>
-        </definition>
+        <p>
+            For an initial-value problem, another
+            useful decomposition is
+            <md>
+                y=y_{\text{ZI}}+y_{\text{ZS}},
+            </md>
+            where the zero-input response describes
+            the influence of the initial conditions
+            and the zero-state response describes
+            the influence of the external force.
+        </p>
 
         <remark>
+
             <p>
-                Notice the similarity between the differential equation which
-                models an RLC circuit and the differential equation which models
-                a mass-spring-damper system:
-                <md>
-                    <mrow>
-                    Lq'' + Rq' + \dfrac{1}{C}q \amp = E(t)
-                </mrow>
-                    <mrow>
-                    my'' + cy' + ky \amp = F(t).
-                </mrow>
-                </md>
-                The inductance plays a role similar to that of the mass, the
-                resistance plays a role similar to that of the damping
-                coefficient, and the reciprocal of the capacitance plays a role
-                similar to that of the spring constant.
+                These two decompositions are related,
+                but they are not necessarily identical.
             </p>
 
             <p>
-                If we assume that there is no applied voltage, then the equation
-                for the charge on the capacitor can be rewritten as
+                A particular solution need not satisfy
+                zero initial conditions.
+                The zero-state response must satisfy
+                zero initial conditions.
+            </p>
+
+        </remark>
+
+        <subsubsection xml:id="sec-so6-constant-forcing">
+
+            <title>Constant External Forcing</title>
+
+            <p>
+                Suppose a constant external force
+                <m>F_0</m> acts on the system.
+                The differential equation becomes
                 <md>
-                    q'' + 2\lambda q' + \omega^2q = 0
+                    my''+cy'+ky=F_0.
                 </md>
-                where <m>\lambda = \dfrac{R}{2L}</m> and
-                <m>\omega = \dfrac{1}{\sqrt{LC}}</m>.
-                As a result, we can classify the behavior of an RLC circuit in
-                much the same way as we classify the behavior of a
-                mass-spring-damper system
-                (<xref ref="def-over-critical-under-damped"/>).
             </p>
 
             <p>
-                In particular, for a circuit with positive resistance,
+                A constant solution must satisfy
+                <md>
+                    ky=F_0.
+                </md>
+                Therefore, the equilibrium displacement
+                associated with the constant force is
+                <md>
+                    y_{\text{eq}}=\frac{F_0}{k}.
+                </md>
+            </p>
+
+            <p>
+                If the system is damped, its homogeneous
+                solutions decay toward zero.
+                Consequently, every solution approaches
+                this new equilibrium displacement.
+            </p>
+
+            <example xml:id="ex-so6-constant-forcing">
+
+                <statement>
+
+                    <p>
+                        Determine the response of the
+                        system
+                        <md>
+                            y''+3y'+2y=6,
+                            \qquad
+                            y(0)=1,
+                            \qquad
+                            y'(0)=0.
+                        </md>
+                    </p>
+
+                    <p>
+                        Interpret the long-term behavior
+                        of the solution.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The associated homogeneous
+                        equation has characteristic
+                        roots <m>-1</m> and <m>-2</m>.
+                        A constant particular solution
+                        is <m>y_p=3</m>.
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            y(t)=C_1e^{-t}
+                            +C_2e^{-2t}+3.
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying the initial conditions
+                        gives
+                        <md>
+                            C_1=-4,\qquad C_2=2.
+                        </md>
+                    </p>
+
+                    <p>
+                        Thus,
+                        <md>
+                            y(t)=3-4e^{-t}+2e^{-2t}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Since both exponential terms
+                        approach zero,
+                        <md>
+                            \lim_{t\to\infty}y(t)=3.
+                        </md>
+                    </p>
+
+                    <p>
+                        The constant external force
+                        shifts the equilibrium displacement
+                        from zero to three.
+                    </p>
+
+                </solution>
+
+            </example>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-so6-periodic-forcing">
+
+            <title>Periodic External Forcing</title>
+
+            <p>
+                Many mechanical systems experience
+                external forces that vary periodically.
+                Consider a forcing function of the form
+                <md>
+                    F(t)=F_0\cos(\Omega t),
+                </md>
+                where <m>F_0&gt;0</m> is the forcing
+                amplitude and <m>\Omega&gt;0</m> is
+                the forcing angular frequency.
+            </p>
+
+            <p>
+                The resulting differential equation is
+                <md>
+                    my''+cy'+ky=F_0\cos(\Omega t).
+                </md>
+            </p>
+
+            <p>
+                Notice that two different frequencies
+                now appear in our model:
                 <ul>
                     <li>
                         <p>
-                            If <m>R^2 \gt \dfrac{4L}{C}</m>, the circuit is
-                            overdamped.
+                            The natural angular frequency
+                            <m>\omega_0=\sqrt{k/m}</m>,
+                            determined by the physical
+                            parameters.
                         </p>
                     </li>
-
                     <li>
                         <p>
-                            If <m>R^2 = \dfrac{4L}{C}</m>, the circuit is
-                            critically damped.
-                        </p>
-                    </li>
-
-                    <li>
-                        <p>
-                            If <m>R^2 \lt \dfrac{4L}{C}</m>, the circuit is
-                            underdamped.
+                            The forcing angular frequency
+                            <m>\Omega</m>, determined by
+                            the external influence.
                         </p>
                     </li>
                 </ul>
-                Just as the damper in a mass-spring-damper system dissipates
-                mechanical energy, the resistor in an RLC circuit dissipates
-                electrical energy.
-            </p>
-        </remark>
-
-        <example>
-            <statement>
-                <p>
-                    Suppose that we have a circuit with an inductance of 1
-                    henry, a resistance of 2 ohms, and a capacitance of
-                    <m>\dfrac{1}{5}</m> farads.
-                    The initial charge on the capacitor is 2 coulombs, and the
-                    initial current in the circuit is 0 amperes.
-                    If there is no applied voltage, determine the charge on the
-                    capacitor and the current in the circuit at time <m>t</m>.
-                </p>
-
-                <p>
-                    Since <m>L = 1</m>, <m>R = 2</m>, <m>C = \dfrac{1}{5}</m>,
-                    and <m>E(t) = 0</m>, our initial value problem is given by
-                    <md>
-                        <mrow>q'' + 2q' + 5q \amp = 0</mrow>
-                        <mrow>q(0) \amp = 2</mrow>
-                        <mrow>q'(0) \amp = 0.</mrow>
-                    </md>
-                    The characteristic equation is given by
-                    <md>
-                        r^2 + 2r + 5 = 0
-                    </md>
-                    which has roots <m>r = -1 \pm 2i</m>.
-                    As a result, the general solution to the differential
-                    equation is given by
-                    <md>
-                        q(t) = e^{-t}(c_1\cos(2t) + c_2\sin(2t)).
-                    </md>
-                </p>
-
-                <p>
-                    To determine the values of <m>c_1</m> and <m>c_2</m>, we
-                    need to consider our initial conditions.
-                    Since <m>q(0) = 2</m>, we have that <m>c_1 = 2</m>.
-                    Differentiating our general solution gives
-                    <md>
-                        <mrow>
-                        q'(t) \amp =
-                        -e^{-t}(c_1\cos(2t) + c_2\sin(2t))
-                    </mrow>
-                        <mrow>
-                        \amp \quad
-                        + e^{-t}(-2c_1\sin(2t) + 2c_2\cos(2t)).
-                    </mrow>
-                    </md>
-                    Since <m>q'(0) = 0</m>, we have that
-                    <md>
-                        -c_1 + 2c_2 = 0
-                    </md>
-                    so that <m>c_2 = 1</m>.
-                    Thus, the charge on the capacitor is given by
-                    <md>
-                        q(t) = e^{-t}(2\cos(2t) + \sin(2t))
-                    </md>
-                    and the current in the circuit is given by
-                    <md>
-                        I(t) = q'(t) = -5e^{-t}\sin(2t).
-                    </md>
-                </p>
-
-                <p>
-                    Notice that both the charge on the capacitor and the current
-                    in the circuit oscillate, but the amplitudes of the
-                    oscillations decrease as time increases.
-                    This is an example of an underdamped circuit.
-                    In the absence of an applied voltage, both the charge and
-                    the current approach zero as <m>t\to\infty</m>.
-                </p>
-            </statement>
-        </example>
-
-        <example>
-            <statement>
-                <p>
-                    Suppose that we have a circuit with an inductance of 1
-                    henry, a resistance of 3 ohms, and a capacitance of
-                    <m>\dfrac{1}{2}</m> farads.
-                    A constant voltage of 6 volts is applied to the circuit.
-                    If the initial charge on the capacitor and the initial
-                    current in the circuit are both zero, determine the charge
-                    on the capacitor and the current in the circuit at time
-                    <m>t</m>.
-                </p>
-
-                <p>
-                    Our initial value problem is given by
-                    <md>
-                        <mrow>q'' + 3q' + 2q \amp = 6</mrow>
-                        <mrow>q(0) \amp = 0</mrow>
-                        <mrow>q'(0) \amp = 0.</mrow>
-                    </md>
-                    The characteristic equation associated with the homogeneous
-                    equation is given by
-                    <md>
-                        r^2 + 3r + 2 = 0
-                    </md>
-                    which has roots <m>r = -1</m> and <m>r = -2</m>.
-                    Thus, the complementary solution is given by
-                    <md>
-                        q_h = c_1e^{-t} + c_2e^{-2t}.
-                    </md>
-                    Since our forcing term is constant, we will suppose that our
-                    particular solution is given by <m>q_p = A</m>.
-                    Plugging into the differential equation gives
-                    <md>
-                        2A = 6
-                    </md>
-                    so that <m>A = 3</m>.
-                    As a result, the general solution is given by
-                    <md>
-                        q(t) = c_1e^{-t} + c_2e^{-2t} + 3.
-                    </md>
-                </p>
-
-                <p>
-                    Differentiating our general solution gives
-                    <md>
-                        q'(t) = -c_1e^{-t} - 2c_2e^{-2t}.
-                    </md>
-                    From our initial conditions, we have the system
-                    <md>
-                        <mrow>c_1 + c_2 + 3 \amp = 0</mrow>
-                        <mrow>-c_1 - 2c_2 \amp = 0.</mrow>
-                    </md>
-                    Solving the system gives <m>c_1 = -6</m> and <m>c_2 = 3</m>.
-                    Thus, the charge on the capacitor is given by
-                    <md>
-                        q(t) = 3 - 6e^{-t} + 3e^{-2t}
-                    </md>
-                    and the current in the circuit is given by
-                    <md>
-                        I(t) = 6e^{-t} - 6e^{-2t}.
-                    </md>
-                </p>
-
-                <p>
-                    What happens to the charge on the capacitor and the current
-                    in the circuit as <m>t\to\infty</m>?
-                    Notice that
-                    <md>
-                        <mrow>
-                        \lim_{t\to\infty}q(t) \amp = 3
-                    </mrow>
-                        <mrow>
-                        \lim_{t\to\infty}I(t) \amp = 0.
-                    </mrow>
-                    </md>
-                    That is, the charge on the capacitor approaches 3 coulombs,
-                    while the current in the circuit approaches zero, despite
-                    the fact that a constant voltage is being applied to the
-                    circuit.
-                </p>
-
-                <p>
-                    We could have anticipated this behavior by considering the
-                    differential equation itself.
-                    If the charge on the capacitor is constant, then
-                    <m>q' = q'' = 0</m>, so that
-                    <md>
-                        \dfrac{q}{C} = E.
-                    </md>
-                    Thus, the equilibrium charge on the capacitor is given by
-                    <m>q = CE</m>.
-                    In this example, that charge is
-                    <m>q = \dfrac{1}{2}(6) = 3</m> coulombs.
-                </p>
-            </statement>
-        </example>
-
-        <remark>
-            <p>
-                In the preceding example, the solution can be separated into two
-                components:
-                <md>
-                    q(t) =
-                \underbrace{-6e^{-t} + 3e^{-2t}}_{\text{transient solution}}
-                + \underbrace{3}_{\text{steady-state solution}}.
-                </md>
-                The <term>transient solution</term> is the portion of the
-                solution which approaches zero as <m>t\to\infty</m>.
-                The <term>steady-state solution</term> describes the behavior of
-                the circuit after the effects of the transient solution have
-                become negligible.
             </p>
 
             <p>
-                If the applied voltage is periodic rather than constant, the
-                steady-state solution may also be periodic.
-                For example, an applied voltage of the form
-                <m>E(t) = E_0\cos(\alpha t)</m> results in the differential
-                equation
+                For a damped system, the method of
+                undetermined coefficients suggests
+                a particular solution of the form
                 <md>
-                    Lq'' + Rq' + \dfrac{1}{C}q = E_0\cos(\alpha t)
+                    y_p(t)=A\cos(\Omega t)
+                    +B\sin(\Omega t).
                 </md>
-                which can be solved using the techniques developed for
-                nonhomogeneous differential equations in <xref ref="so2"/> or
-                using the Laplace transform in <xref ref="so3"/>.
             </p>
-        </remark>
+
+            <p>
+                Substituting this expression into
+                the differential equation and comparing
+                coefficients gives
+                <md>
+                    <mrow>
+                        (k-m\Omega^2)A+c\Omega B
+                        \amp=F_0,
+                    </mrow>
+                    <mrow>
+                        -c\Omega A+(k-m\Omega^2)B
+                        \amp=0.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Solving these equations gives
+                <md>
+                    <mrow>
+                        A
+                        \amp=
+                        \frac{
+                            F_0(k-m\Omega^2)
+                        }{
+                            (k-m\Omega^2)^2+c^2\Omega^2
+                        },
+                    </mrow>
+                    <mrow>
+                        B
+                        \amp=
+                        \frac{
+                            F_0c\Omega
+                        }{
+                            (k-m\Omega^2)^2+c^2\Omega^2
+                        }.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                We can express the particular solution
+                in amplitude-phase form:
+                <md>
+                    y_p(t)=R\cos(\Omega t-\phi),
+                </md>
+                where
+                <md>
+                    R=\sqrt{A^2+B^2}
+                    =
+                    \frac{F_0}{
+                        \sqrt{
+                            (k-m\Omega^2)^2+c^2\Omega^2
+                        }
+                    }.
+                </md>
+            </p>
+
+            <p>
+                The phase angle is determined by
+                <md>
+                    R\cos\phi=A,\qquad
+                    R\sin\phi=B.
+                </md>
+            </p>
+
+            <definition xml:id="def-so6-transient-steady-state">
+
+                <title>Transient and Steady-State Responses</title>
+
+                <statement>
+
+                    <p>
+                        For a damped mass-spring-damper
+                        system subjected to periodic
+                        forcing, the solution can be
+                        expressed as
+                        <md>
+                            y(t)=y_{\text{tr}}(t)
+                            +y_{\text{ss}}(t).
+                        </md>
+                    </p>
+
+                    <p>
+                        The <term>transient response</term>
+                        satisfies
+                        <md>
+                            \lim_{t\to\infty}
+                            y_{\text{tr}}(t)=0.
+                        </md>
+                    </p>
+
+                    <p>
+                        The <term>steady-state response</term>
+                        is the periodic particular
+                        solution that remains after
+                        the transient response decays.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <remark>
+
+                <p>
+                    A steady-state response need not
+                    be constant.
+                    In a periodically forced system,
+                    the steady-state response continues
+                    to oscillate.
+                </p>
+
+                <p>
+                    The steady-state frequency is
+                    determined by the forcing frequency,
+                    while its amplitude and phase depend
+                    on both the forcing and the physical
+                    parameters of the system.
+                </p>
+
+            </remark>
+
+            <example xml:id="ex-so6-periodic-forcing">
+
+                <statement>
+
+                    <p>
+                        Determine the solution of
+                        <md>
+                            y''+3y'+2y=10\cos t,
+                            \qquad
+                            y(0)=0,
+                            \qquad
+                            y'(0)=0.
+                        </md>
+                    </p>
+
+                    <p>
+                        Identify the transient and
+                        steady-state responses.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The homogeneous solution is
+                        <md>
+                            y_h(t)=C_1e^{-t}+C_2e^{-2t}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Assume a particular solution
+                        of the form
+                        <md>
+                            y_p(t)=A\cos t+B\sin t.
+                        </md>
+                    </p>
+
+                    <p>
+                        Substitution into the differential
+                        equation gives
+                        <md>
+                            (A+3B)\cos t
+                            +(B-3A)\sin t
+                            =10\cos t.
+                        </md>
+                    </p>
+
+                    <p>
+                        Comparing coefficients gives
+                        <md>
+                            A+3B=10,\qquad B-3A=0.
+                        </md>
+                        Therefore,
+                        <md>
+                            A=1,\qquad B=3.
+                        </md>
+                    </p>
+
+                    <p>
+                        The general solution is
+                        <md>
+                            y(t)=C_1e^{-t}+C_2e^{-2t}
+                            +\cos t+3\sin t.
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying the initial conditions
+                        gives
+                        <md>
+                            C_1=-5,\qquad C_2=4.
+                        </md>
+                    </p>
+
+                    <p>
+                        Consequently,
+                        <md>
+                            y(t)=-5e^{-t}+4e^{-2t}
+                            +\cos t+3\sin t.
+                        </md>
+                    </p>
+
+                    <p>
+                        The transient response is
+                        <md>
+                            y_{\text{tr}}(t)
+                            =-5e^{-t}+4e^{-2t},
+                        </md>
+                        and the steady-state response is
+                        <md>
+                            y_{\text{ss}}(t)
+                            =\cos t+3\sin t.
+                        </md>
+                    </p>
+
+                    <p>
+                        The amplitude of the steady-state
+                        response is
+                        <md>
+                            R=\sqrt{1^2+3^2}=\sqrt{10}.
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <figure xml:id="fig-so6-forced-response">
+
+                <caption>
+                    Comparing transient, steady-state,
+                    and complete responses as the initial
+                    conditions and forcing amplitude vary.
+                </caption>
+
+                <interactive label="so6-forced-response"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="3:2">
+
+                    <slate surface="doenetml">
+                        <xi:include href="img/so6-forced-response.doenetml"
+                                    parse="text"/>
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+        </subsubsection>
+
+
+        <!-- ========================================== -->
+        <!-- RESONANCE                                  -->
+        <!-- ========================================== -->
+
+        <subsubsection xml:id="sec-so6-resonance">
+
+            <title>Resonance</title>
+
+            <p>
+                Consider an undamped system subjected
+                to a periodic external force:
+                <md>
+                    my''+ky=F_0\cos(\Omega t).
+                </md>
+            </p>
+
+            <p>
+                Dividing by the mass gives
+                <md>
+                    y''+\omega_0^2y
+                    =\frac{F_0}{m}\cos(\Omega t).
+                </md>
+            </p>
+
+            <p>
+                When <m>\Omega\neq\omega_0</m>,
+                a particular solution is
+                <md>
+                    y_p(t)=
+                    \frac{F_0}{
+                        m(\omega_0^2-\Omega^2)
+                    }\cos(\Omega t).
+                </md>
+            </p>
+
+            <p>
+                With zero initial conditions, the
+                complete response is
+                <md>
+                    y(t)=
+                    \frac{F_0}{
+                        m(\omega_0^2-\Omega^2)
+                    }
+                    \left(
+                        \cos(\Omega t)
+                        -\cos(\omega_0t)
+                    \right).
+                </md>
+            </p>
+
+            <p>
+                When the forcing frequency is close
+                to the natural frequency, the response
+                may exhibit oscillations whose amplitude
+                increases and decreases over time.
+                This phenomenon is called
+                <term>beating</term>.
+            </p>
+
+            <p>
+                What happens when the forcing frequency
+                is exactly equal to the natural frequency?
+            </p>
+
+            <p>
+                If <m>\Omega=\omega_0</m>, then the
+                forcing function belongs to the solution
+                space of the associated homogeneous
+                equation.
+            </p>
+
+            <p>
+                This is precisely the characteristic
+                overlap encountered in SO2.
+                The method of undetermined coefficients
+                requires a modified trial solution:
+                <md>
+                    y_p(t)=Ct\sin(\omega_0t).
+                </md>
+            </p>
+
+            <p>
+                Substitution into the differential
+                equation gives
+                <md>
+                    C=\frac{F_0}{2m\omega_0}.
+                </md>
+            </p>
+
+            <definition xml:id="def-so6-resonance">
+
+                <title>Resonance in an Undamped System</title>
+
+                <statement>
+
+                    <p>
+                        An undamped mass-spring system
+                        experiences <term>resonance</term>
+                        when a nonzero periodic external
+                        force acts at the natural
+                        angular frequency of the system.
+                    </p>
+
+                    <p>
+                        For the initial-value problem
+                        <md>
+                            my''+ky=F_0\cos(\omega_0t),
+                            \qquad
+                            y(0)=0,
+                            \qquad
+                            y'(0)=0,
+                        </md>
+                        the response is
+                        <md>
+                            y(t)=
+                            \frac{F_0}{2m\omega_0}
+                            t\sin(\omega_0t).
+                        </md>
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <p>
+                The factor of <m>t</m> causes the
+                oscillation envelope to grow without
+                bound in the ideal mathematical model.
+            </p>
+
+            <p>
+                From an energy perspective, resonance
+                allows the external force to transfer
+                energy into the undamped system
+                repeatedly without a corresponding
+                mechanism for dissipating that energy.
+            </p>
+
+            <example xml:id="ex-so6-resonance">
+
+                <statement>
+
+                    <p>
+                        Compare the responses of
+                        <md>
+                            <mrow>
+                                y_A''+4y_A
+                                \amp=8\cos t,
+                            </mrow>
+                            <mrow>
+                                y_B''+4y_B
+                                \amp=8\cos(2t),
+                            </mrow>
+                        </md>
+                        assuming zero initial conditions
+                        in both cases.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Both systems have natural
+                        angular frequency
+                        <m>\omega_0=2</m>.
+                    </p>
+
+                    <p>
+                        The forcing frequency in
+                        system A differs from the
+                        natural frequency.
+                        Therefore,
+                        <md>
+                            y_A(t)=\frac83
+                            \left(
+                                \cos t-\cos(2t)
+                            \right).
+                        </md>
+                    </p>
+
+                    <p>
+                        This response remains bounded.
+                    </p>
+
+                    <p>
+                        In system B, the forcing
+                        frequency equals the natural
+                        frequency.
+                        Therefore,
+                        <md>
+                            y_B(t)=2t\sin(2t).
+                        </md>
+                    </p>
+
+                    <p>
+                        The response of system B has
+                        an envelope that grows linearly
+                        with time.
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <figure xml:id="fig-so6-resonance">
+
+                <caption>
+                    Comparing nonresonant, near-resonant,
+                    and resonant responses of an
+                    undamped system.
+                </caption>
+
+                <interactive label="so6-resonance"
+                             platform="doenetml"
+                             width="90%"
+                             aspect="3:2">
+
+                    <slate surface="doenetml">
+                        <xi:include href="img/so6-resonance.doenetml"
+                                    parse="text"/>
+                    </slate>
+
+                </interactive>
+
+            </figure>
+
+            <paragraphs>
+
+                <title>The Effect of Damping on Resonance</title>
+
+                <p>
+                    For a damped system subjected to
+                    sinusoidal forcing, the steady-state
+                    amplitude is
+                    <md>
+                        R(\Omega)=
+                        \frac{F_0}{
+                            \sqrt{
+                                (k-m\Omega^2)^2
+                                +c^2\Omega^2
+                            }
+                        }.
+                    </md>
+                </p>
+
+                <p>
+                    When <m>c&gt;0</m>, the denominator
+                    is nonzero for all positive
+                    forcing frequencies.
+                    Consequently, the steady-state
+                    amplitude remains finite.
+                </p>
+
+                <p>
+                    If the damping is sufficiently
+                    small, the amplitude has a maximum
+                    at a positive forcing frequency.
+                    Specifically, when
+                    <md>
+                        c^2&lt;2mk,
+                    </md>
+                    the maximum occurs at
+                    <md>
+                        \Omega_r=
+                        \sqrt{
+                            \frac{k}{m}
+                            -\frac{c^2}{2m^2}
+                        }.
+                    </md>
+                </p>
+
+                <p>
+                    Thus, in a damped system, the
+                    frequency producing the greatest
+                    steady-state displacement amplitude
+                    need not equal the undamped natural
+                    frequency.
+                </p>
+
+            </paragraphs>
+
+            <remark>
+
+                <p>
+                    Unbounded resonant growth is a
+                    prediction of the ideal undamped
+                    linear model.
+                    Real mechanical systems have
+                    damping and may cease to behave
+                    linearly when their displacements
+                    become sufficiently large.
+                </p>
+
+            </remark>
+
+        </subsubsection>
+
     </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- GENERAL EXTERNAL INFLUENCES                    -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-so6-general-forcing">
+
+        <title>Responding to General External Influences</title>
+
+        <p>
+            The external forces acting on a physical
+            system need not be constant or periodic.
+            They may begin abruptly, act for a finite
+            duration, or occur over very short intervals
+            of time.
+        </p>
+
+        <p>
+            The techniques developed in SO3, SO4,
+            and SO5 allow us to analyze these more
+            general situations.
+        </p>
+
+        <subsubsection xml:id="sec-so6-finite-duration-forcing">
+
+            <title>Forces Acting for a Finite Duration</title>
+
+            <example xml:id="ex-so6-finite-duration-forcing">
+
+                <statement>
+
+                    <p>
+                        An undamped mass-spring system
+                        has mass <m>1</m> kg and spring
+                        constant <m>1</m> N/m.
+                    </p>
+
+                    <p>
+                        The mass is initially at rest
+                        at its equilibrium position.
+                        A constant force of <m>2</m> N
+                        acts from time zero until
+                        <m>t=\pi</m>.
+                        The force is then removed.
+                    </p>
+
+                    <p>
+                        Determine the displacement
+                        of the mass.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        Using the unit step function,
+                        the external force is
+                        <md>
+                            F(t)=2-2u(t-\pi),
+                            \qquad t\geq0.
+                        </md>
+                    </p>
+
+                    <p>
+                        The initial-value problem is
+                        <md>
+                            y''+y=2-2u(t-\pi),
+                            \qquad
+                            y(0)=0,
+                            \qquad
+                            y'(0)=0.
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying the Laplace transform
+                        gives
+                        <md>
+                            (s^2+1)Y(s)
+                            =\frac2s-\frac{2e^{-\pi s}}s.
+                        </md>
+                    </p>
+
+                    <p>
+                        Solving for <m>Y(s)</m>,
+                        we obtain
+                        <md>
+                            Y(s)=
+                            \frac{2}{s(s^2+1)}
+                            -e^{-\pi s}
+                            \frac{2}{s(s^2+1)}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Since
+                        <md>
+                            \mathcal{L}^{-1}
+                            \left\{
+                                \frac{2}{s(s^2+1)}
+                            \right\}
+                            =2(1-\cos t),
+                        </md>
+                        the second shifting theorem
+                        gives
+                        <md>
+                            y(t)=2(1-\cos t)
+                            -2u(t-\pi)
+                            (1-\cos(t-\pi)).
+                        </md>
+                    </p>
+
+                    <p>
+                        Equivalently,
+                        <md>
+                            y(t)=
+                            \begin{cases}
+                                2(1-\cos t)
+                                \amp 0\leq t&lt;\pi,\\
+                                -4\cos t
+                                \amp t\geq\pi.
+                            \end{cases}
+                        </md>
+                    </p>
+
+                    <p>
+                        Although the external force
+                        vanishes after <m>t=\pi</m>,
+                        the mass continues to oscillate.
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                The removal of the external force
+                does not erase its previous influence.
+                At the moment the force is removed,
+                the system has a displacement and
+                velocity that determine its subsequent
+                free motion.
+            </p>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-so6-impulsive-forcing">
+
+            <title>Impulsive Forces</title>
+
+            <p>
+                An external force acting over a very
+                short interval of time may produce a
+                significant change in the velocity
+                of a mass.
+            </p>
+
+            <p>
+                The impulse associated with a force
+                acting over an interval <m>[a,b]</m> is
+                <md>
+                    J=\int_a^b F(t)\,dt.
+                </md>
+            </p>
+
+            <p>
+                In SI units, impulse is measured
+                in newton-seconds, equivalently
+                kilogram-meters per second.
+            </p>
+
+            <p>
+                An ideal instantaneous impulse of
+                magnitude <m>J</m> occurring at
+                time <m>a</m> can be represented
+                by
+                <md>
+                    F(t)=J\delta(t-a).
+                </md>
+            </p>
+
+            <p>
+                Integrating the mechanical equation
+                across the impulse gives the
+                relationship developed in SO4:
+                <md>
+                    m\left(
+                        y'(a^+)-y'(a^-)
+                    \right)=J.
+                </md>
+            </p>
+
+            <p>
+                Thus, the impulse produces an
+                instantaneous change in momentum.
+                The displacement remains continuous.
+            </p>
+
+            <example xml:id="ex-so6-impulsive-forcing">
+
+                <statement>
+
+                    <p>
+                        A mass of <m>2</m> kg is attached
+                        to a spring with spring constant
+                        <m>8</m> N/m.
+                        The system is undamped and
+                        initially at rest at equilibrium.
+                    </p>
+
+                    <p>
+                        An impulse of <m>6</m> N s acts
+                        in the positive direction at
+                        time <m>t=1</m>.
+                        Determine the subsequent motion.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The initial-value problem is
+                        <md>
+                            2y''+8y=6\delta(t-1),
+                            \qquad
+                            y(0)=0,
+                            \qquad
+                            y'(0)=0.
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying the Laplace transform
+                        gives
+                        <md>
+                            (2s^2+8)Y(s)=6e^{-s}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            Y(s)=e^{-s}\frac{3}{s^2+4}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Applying the inverse Laplace
+                        transform gives
+                        <md>
+                            y(t)=\frac32u(t-1)
+                            \sin(2(t-1)).
+                        </md>
+                    </p>
+
+                    <p>
+                        The velocity immediately before
+                        the impulse is zero.
+                        The velocity immediately after
+                        the impulse is
+                        <md>
+                            y'(1^+)=3.
+                        </md>
+                    </p>
+
+                    <p>
+                        This agrees with the
+                        impulse-momentum relationship
+                        <md>
+                            \Delta v=\frac{J}{m}
+                            =\frac62=3.
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-so6-convolution-response">
+
+            <title>Continuous Forcing and Convolution</title>
+
+            <p>
+                Consider the mechanical system
+                <md>
+                    my''+cy'+ky=F(t),
+                </md>
+                with zero initial conditions.
+            </p>
+
+            <p>
+                Applying the Laplace transform gives
+                <md>
+                    (ms^2+cs+k)Y(s)
+                    =\mathcal{L}\{F(t)\}.
+                </md>
+            </p>
+
+            <p>
+                Define
+                <md>
+                    H(s)=\frac{1}{ms^2+cs+k}.
+                </md>
+            </p>
+
+            <p>
+                The inverse Laplace transform
+                <md>
+                    h(t)=\mathcal{L}^{-1}\{H(s)\}
+                </md>
+                is the impulse response of the
+                mechanical system.
+            </p>
+
+            <p>
+                Using the convolution theorem
+                developed in SO5, we obtain
+                <md>
+                    y(t)=\int_0^t
+                    F(\tau)h(t-\tau)\,d\tau.
+                </md>
+            </p>
+
+            <p>
+                Each infinitesimal contribution
+                <md>
+                    F(\tau)h(t-\tau)\,d\tau
+                </md>
+                represents the influence at time
+                <m>t</m> of a small amount of
+                impulse delivered near time
+                <m>\tau</m>.
+            </p>
+
+            <p>
+                The convolution accumulates these
+                contributions over the history
+                of the system.
+            </p>
+
+            <assemblage xml:id="asm-so6-general-response">
+
+                <title>The Complete Mechanical Response</title>
+
+                <p>
+                    For a linear mass-spring-damper
+                    system, the complete response
+                    can be expressed as
+                    <md>
+                        y(t)=y_{\text{ZI}}(t)
+                        +\int_0^t
+                        F(\tau)h(t-\tau)\,d\tau.
+                    </md>
+                </p>
+
+                <p>
+                    The first term describes the
+                    influence of the initial state.
+                    The second term describes the
+                    accumulated influence of the
+                    external force.
+                </p>
+
+            </assemblage>
+
+            <example xml:id="ex-so6-convolution-response">
+
+                <statement>
+
+                    <p>
+                        Determine the response of
+                        an undamped system satisfying
+                        <md>
+                            y''+4y=t,
+                            \qquad
+                            y(0)=0,
+                            \qquad
+                            y'(0)=0.
+                        </md>
+                        Interpret the solution as
+                        an accumulated response.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The impulse response is
+                        <md>
+                            h(t)=
+                            \mathcal{L}^{-1}
+                            \left\{
+                                \frac{1}{s^2+4}
+                            \right\}
+                            =\frac12\sin(2t).
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore,
+                        <md>
+                            y(t)=\frac12
+                            \int_0^t
+                            \tau\sin(2(t-\tau))\,d\tau.
+                        </md>
+                    </p>
+
+                    <p>
+                        Substituting <m>r=t-\tau</m>
+                        gives
+                        <md>
+                            <mrow>
+                                y(t)
+                                \amp=\frac12
+                                \int_0^t
+                                (t-r)\sin(2r)\,dr,
+                            </mrow>
+                            <mrow>
+                                \amp=\frac{t}{4}
+                                -\frac18\sin(2t).
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        The displacement at any time
+                        is determined by the accumulated
+                        influence of the continuously
+                        increasing external force.
+                    </p>
+
+                </solution>
+
+            </example>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- ELECTRICAL SYSTEMS                             -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-second-order-apps-circuits">
+
+        <title>Electrical Circuits</title>
+
+        <p>
+            Although our discussion thus far has focused
+            on mechanical systems, the same mathematical
+            structures arise in other physical settings.
+        </p>
+
+        <p>
+            Consider an electrical circuit containing
+            an inductor, a resistor, a capacitor, and
+            an external voltage source connected in series.
+        </p>
+
+        <figure xml:id="fig-so6-rlc-circuit">
+
+            <caption>
+                A series RLC circuit containing an
+                inductor, a resistor, a capacitor,
+                and an external voltage source.
+            </caption>
+
+            <image width="85%">
+                <xi:include href="img/so6-rlc-circuit.xml"/>
+            </image>
+
+        </figure>
+
+        <subsubsection xml:id="sec-so6-developing-circuit-model">
+
+            <title>Developing a Mathematical Model</title>
+
+            <p>
+                Let <m>q(t)</m> represent the charge
+                on a designated plate of the capacitor.
+                The current in the circuit is
+                <md>
+                    I(t)=q'(t).
+                </md>
+            </p>
+
+            <p>
+                Consequently,
+                <md>
+                    I'(t)=q''(t)
+                </md>
+                describes the rate at which the
+                current changes.
+            </p>
+
+            <p>
+                The voltage drops across the
+                components of the circuit are
+                determined by the following
+                relationships.
+            </p>
+
+            <table xml:id="table-so6-circuit-components">
+
+                <caption>
+                    Voltage drops across ideal
+                    electrical components.
+                </caption>
+
+                <tabular>
+
+                    <row header="yes" bottom="minor">
+                        <cell>Component</cell>
+                        <cell>Parameter</cell>
+                        <cell>Voltage drop</cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell>Inductor</cell>
+                        <cell>Inductance <m>L</m></cell>
+                        <cell><m>LI'=Lq''</m></cell>
+                    </row>
+
+                    <row bottom="minor">
+                        <cell>Resistor</cell>
+                        <cell>Resistance <m>R</m></cell>
+                        <cell><m>RI=Rq'</m></cell>
+                    </row>
+
+                    <row>
+                        <cell>Capacitor</cell>
+                        <cell>Capacitance <m>C</m></cell>
+                        <cell><m>q/C</m></cell>
+                    </row>
+
+                </tabular>
+
+            </table>
+
+            <p>
+                Kirchhoff's voltage law states that
+                the algebraic sum of the voltage
+                changes around a closed circuit
+                is zero.
+            </p>
+
+            <p>
+                If <m>E(t)</m> represents the voltage
+                supplied by the external source,
+                then
+                <md>
+                    Lq''+Rq'+\frac1Cq=E(t).
+                </md>
+            </p>
+
+            <definition xml:id="def-rlc-circuit">
+
+                <title>Series RLC Circuit</title>
+
+                <statement>
+
+                    <p>
+                        The charge on the capacitor
+                        in an ideal series RLC circuit
+                        satisfies
+                        <md>
+                            Lq''+Rq'+\frac1Cq=E(t),
+                        </md>
+                        where
+                        <ul>
+                            <li>
+                                <p>
+                                    <m>L&gt;0</m> is
+                                    the inductance,
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    <m>R\geq0</m> is
+                                    the resistance,
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    <m>C&gt;0</m> is
+                                    the capacitance, and
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    <m>E(t)</m> is the
+                                    external voltage.
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+
+                    <p>
+                        The initial conditions
+                        <md>
+                            q(0)=q_0,\qquad
+                            q'(0)=I_0
+                        </md>
+                        specify the initial charge
+                        and current.
+                    </p>
+
+                </statement>
+
+            </definition>
+
+            <table xml:id="table-so6-circuit-units">
+
+                <caption>
+                    Electrical quantities and their
+                    SI units.
+                </caption>
+
+                <tabular>
+
+                    <row header="yes" bottom="minor">
+                        <cell>Quantity</cell>
+                        <cell>Meaning</cell>
+                        <cell>Units</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>q</m></cell>
+                        <cell>Charge</cell>
+                        <cell>Coulombs</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>I</m></cell>
+                        <cell>Current</cell>
+                        <cell>Amperes</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>L</m></cell>
+                        <cell>Inductance</cell>
+                        <cell>Henries</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>R</m></cell>
+                        <cell>Resistance</cell>
+                        <cell>Ohms</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>C</m></cell>
+                        <cell>Capacitance</cell>
+                        <cell>Farads</cell>
+                    </row>
+
+                    <row>
+                        <cell><m>E</m></cell>
+                        <cell>Voltage</cell>
+                        <cell>Volts</cell>
+                    </row>
+
+                </tabular>
+
+            </table>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-so6-mechanical-electrical-analogy">
+
+            <title>Recognizing a Shared Mathematical Structure</title>
+
+            <p>
+                Compare the equations
+                <md>
+                    <mrow>
+                        my''+cy'+ky
+                        \amp=F(t),
+                    </mrow>
+                    <mrow>
+                        Lq''+Rq'+\frac1Cq
+                        \amp=E(t).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Although the physical meanings of the
+                quantities differ, the relationships
+                among them have the same mathematical
+                structure.
+            </p>
+
+            <table xml:id="table-so6-system-correspondence">
+
+                <caption>
+                    Corresponding quantities in
+                    mechanical and electrical systems.
+                </caption>
+
+                <tabular>
+
+                    <row header="yes" bottom="minor">
+                        <cell>Mechanical system</cell>
+                        <cell>Electrical system</cell>
+                    </row>
+
+                    <row>
+                        <cell>Displacement <m>y</m></cell>
+                        <cell>Charge <m>q</m></cell>
+                    </row>
+
+                    <row>
+                        <cell>Velocity <m>y'</m></cell>
+                        <cell>Current <m>I=q'</m></cell>
+                    </row>
+
+                    <row>
+                        <cell>Mass <m>m</m></cell>
+                        <cell>Inductance <m>L</m></cell>
+                    </row>
+
+                    <row>
+                        <cell>Damping <m>c</m></cell>
+                        <cell>Resistance <m>R</m></cell>
+                    </row>
+
+                    <row>
+                        <cell>Spring constant <m>k</m></cell>
+                        <cell>Reciprocal capacitance <m>1/C</m></cell>
+                    </row>
+
+                    <row>
+                        <cell>External force <m>F(t)</m></cell>
+                        <cell>External voltage <m>E(t)</m></cell>
+                    </row>
+
+                </tabular>
+
+            </table>
+
+            <p>
+                In particular, the classifications
+                introduced in
+                <xref ref="def-over-critical-under-damped"/>
+                can also be applied to electrical circuits.
+            </p>
+
+            <p>
+                For an unforced RLC circuit,
+                <md>
+                    q''+\frac RLq'
+                    +\frac1{LC}q=0.
+                </md>
+            </p>
+
+            <p>
+                The corresponding parameters are
+                <md>
+                    \lambda=\frac{R}{2L},
+                    \qquad
+                    \omega_0=\frac1{\sqrt{LC}}.
+                </md>
+            </p>
+
+            <p>
+                Therefore, for positive resistance,
+                the circuit is overdamped,
+                critically damped, or underdamped
+                according to whether
+                <md>
+                    R^2&gt;\frac{4L}{C},
+                    \qquad
+                    R^2=\frac{4L}{C},
+                    \qquad
+                    R^2&lt;\frac{4L}{C},
+                </md>
+                respectively.
+            </p>
+
+            <example xml:id="ex-so6-free-rlc-circuit">
+
+                <statement>
+
+                    <p>
+                        Consider an unforced series
+                        RLC circuit with
+                        <md>
+                            L=1,\qquad
+                            R=2,\qquad
+                            C=\frac15.
+                        </md>
+                    </p>
+
+                    <p>
+                        Suppose the initial charge
+                        is <m>2</m> coulombs and the
+                        initial current is zero.
+                        Determine the charge and
+                        current as functions of time.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The initial-value problem is
+                        <md>
+                            q''+2q'+5q=0,
+                            \qquad
+                            q(0)=2,
+                            \qquad
+                            q'(0)=0.
+                        </md>
+                    </p>
+
+                    <p>
+                        The characteristic roots are
+                        <md>
+                            r=-1\pm2i.
+                        </md>
+                        Therefore, the circuit is
+                        underdamped.
+                    </p>
+
+                    <p>
+                        Applying the initial conditions
+                        to the general solution gives
+                        <md>
+                            q(t)=e^{-t}
+                            \left(
+                                2\cos(2t)+\sin(2t)
+                            \right).
+                        </md>
+                    </p>
+
+                    <p>
+                        Since current is the rate
+                        of change of charge,
+                        <md>
+                            <mrow>
+                                I(t)
+                                \amp=q'(t),
+                            </mrow>
+                            <mrow>
+                                \amp=-5e^{-t}\sin(2t).
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Both charge and current
+                        oscillate with decreasing
+                        amplitude.
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <example xml:id="ex-so6-forced-rlc-circuit">
+
+                <statement>
+
+                    <p>
+                        Consider a series RLC circuit
+                        with
+                        <md>
+                            L=1,\qquad
+                            R=3,\qquad
+                            C=\frac12.
+                        </md>
+                    </p>
+
+                    <p>
+                        A constant voltage of
+                        <m>6</m> volts is applied
+                        beginning at time zero.
+                        Assume the initial charge
+                        and current are both zero.
+                    </p>
+
+                    <p>
+                        Determine the charge and
+                        current and interpret their
+                        long-term behavior.
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The initial-value problem is
+                        <md>
+                            q''+3q'+2q=6,
+                            \qquad
+                            q(0)=0,
+                            \qquad
+                            q'(0)=0.
+                        </md>
+                    </p>
+
+                    <p>
+                        Solving the initial-value
+                        problem gives
+                        <md>
+                            q(t)=3-6e^{-t}+3e^{-2t}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Differentiating the charge
+                        function gives
+                        <md>
+                            I(t)=6e^{-t}-6e^{-2t}.
+                        </md>
+                    </p>
+
+                    <p>
+                        The long-term behavior is
+                        described by
+                        <md>
+                            \lim_{t\to\infty}q(t)=3,
+                            \qquad
+                            \lim_{t\to\infty}I(t)=0.
+                        </md>
+                    </p>
+
+                    <p>
+                        The capacitor approaches
+                        a charge of <m>3</m> coulombs,
+                        while the current approaches
+                        zero.
+                    </p>
+
+                    <p>
+                        This is consistent with the
+                        equilibrium relationship
+                        <md>
+                            \frac{q}{C}=E,
+                        </md>
+                        which gives
+                        <md>
+                            q=CE=\frac12(6)=3.
+                        </md>
+                    </p>
+
+                </solution>
+
+            </example>
+
+        </subsubsection>
+
+
+        <subsubsection xml:id="sec-so6-electrical-energy">
+
+            <title>Energy in Electrical Systems</title>
+
+            <p>
+                The analogy between mechanical and
+                electrical systems extends beyond
+                their differential equations.
+            </p>
+
+            <p>
+                The energy stored in the inductor is
+                <md>
+                    W_L(t)=\frac12LI(t)^2,
+                </md>
+                while the energy stored in the
+                capacitor is
+                <md>
+                    W_C(t)=\frac{q(t)^2}{2C}.
+                </md>
+            </p>
+
+            <p>
+                The total stored energy is
+                <md>
+                    W(t)=\frac12L(q'(t))^2
+                    +\frac1{2C}(q(t))^2.
+                </md>
+            </p>
+
+            <p>
+                Differentiating and using the
+                circuit equation gives
+                <md>
+                    <mrow>
+                        W'(t)
+                        \amp=q'
+                        \left(
+                            Lq''+\frac1Cq
+                        \right),
+                    </mrow>
+                    <mrow>
+                        \amp=E(t)q'-R(q')^2,
+                    </mrow>
+                    <mrow>
+                        \amp=E(t)I(t)-RI(t)^2.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                The voltage source transfers energy
+                to or from the circuit, while the
+                resistor dissipates energy.
+            </p>
+
+            <p>
+                Compare this relationship with the
+                mechanical energy balance:
+                <md>
+                    <mrow>
+                        E_{\text{mech}}'(t)
+                        \amp=F(t)y'(t)-c(y'(t))^2,
+                    </mrow>
+                    <mrow>
+                        W'(t)
+                        \amp=E(t)I(t)-RI(t)^2.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                The correspondence between these
+                systems reflects not only a shared
+                differential equation, but also a
+                shared mathematical description of
+                energy storage, transfer, and
+                dissipation.
+            </p>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- SYNTHESIS                                      -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-so6-synthesis">
+
+        <title>Mathematical Structure and Physical Behavior</title>
+
+        <p>
+            Throughout this section, we have studied
+            physical systems described by equations
+            of the form
+            <md>
+                ax''+bx'+cx=g(t).
+            </md>
+        </p>
+
+        <p>
+            The coefficients describe the intrinsic
+            properties of the system.
+            The initial conditions describe its
+            initial state.
+            The forcing function describes the
+            external influences acting on it.
+        </p>
+
+        <p>
+            These three sources of information play
+            different roles in determining the
+            behavior of the solution.
+        </p>
+
+        <table xml:id="table-so6-mathematical-physical-structure">
+
+            <caption>
+                Interpreting mathematical structures
+                in physical systems.
+            </caption>
+
+            <tabular>
+
+                <row header="yes" bottom="minor">
+                    <cell>Mathematical structure</cell>
+                    <cell>Physical interpretation</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Coefficients</cell>
+                    <cell>Intrinsic system properties</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Initial conditions</cell>
+                    <cell>Initial state</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Characteristic roots</cell>
+                    <cell>Natural modes of behavior</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Forcing function</cell>
+                    <cell>External influence</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Zero-input response</cell>
+                    <cell>Influence of the initial state</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Zero-state response</cell>
+                    <cell>Influence of external forcing</cell>
+                </row>
+
+                <row bottom="minor">
+                    <cell>Impulse response</cell>
+                    <cell>Response to a unit instantaneous input</cell>
+                </row>
+
+                <row>
+                    <cell>Convolution</cell>
+                    <cell>Accumulated influence of external inputs</cell>
+                </row>
+
+            </tabular>
+
+        </table>
+
+        <p>
+            Our study of second-order differential
+            equations has therefore been about more
+            than developing methods for finding
+            solutions.
+        </p>
+
+        <p>
+            The mathematical structure of a differential
+            equation allows us to explain why a system
+            oscillates, why its motion decays, how
+            it responds to external influences, and
+            how its past influences its present state.
+        </p>
+
+        <p>
+            Moreover, different physical systems may
+            exhibit similar behavior because they
+            share the same underlying mathematical
+            structure.
+        </p>
+
+        <p>
+            In the next module, we will extend these
+            ideas by studying systems of differential
+            equations, in which several quantities
+            evolve together.
+        </p>
+
+        <p>
+            For example, the second-order mechanical
+            equation
+            <md>
+                my''+cy'+ky=F(t)
+            </md>
+            can be represented using the displacement
+            <m>y</m> and velocity <m>v=y'</m> as
+            two related quantities:
+            <md>
+                <mrow>
+                    y' \amp=v,
+                </mrow>
+                <mrow>
+                    v' \amp=
+                    -\frac{k}{m}y
+                    -\frac{c}{m}v
+                    +\frac{F(t)}m.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            This representation provides a bridge
+            between the second-order equations we
+            have studied and the systems of
+            differential equations that follow.
+        </p>
+
+    </subsection>
+
 </section>

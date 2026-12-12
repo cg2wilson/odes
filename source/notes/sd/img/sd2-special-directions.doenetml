@@ -1,0 +1,87 @@
+<p>
+    Consider the transformation described by the matrix
+    <m>
+        A=\begin{pmatrix}
+            2 &amp; 1\\
+            1 &amp; 2
+        \end{pmatrix}.
+    </m>
+    Rotate the input vector and observe the output vector.
+</p>
+
+<slider name="theta"
+        from="0"
+        to="360"
+        step="5"
+        initialValue="20"
+        showValue="true">
+    <label>Input vector angle in degrees</label>
+</slider>
+
+<math name="vx" simplify>
+    cos($theta*pi/180)
+</math>
+
+<math name="vy" simplify>
+    sin($theta*pi/180)
+</math>
+
+<math name="wx" simplify>
+    2*$vx+$vy
+</math>
+
+<math name="wy" simplify>
+    $vx+2*$vy
+</math>
+
+<graph xmin="-4" xmax="4" ymin="-4" ymax="4">
+
+    <xLabel>x</xLabel>
+    <yLabel>y</yLabel>
+
+    <vector name="inputVector"
+            tail="(0,0)"
+            head="($vx,$vy)"
+            styleNumber="1"
+            fixed="true"/>
+
+    <vector name="outputVector"
+            tail="(0,0)"
+            head="($wx,$wy)"
+            styleNumber="2"
+            fixed="true"/>
+
+    <legend position="upperright">
+        <label forObject="$inputVector">Input vector</label>
+        <label forObject="$outputVector">Output vector</label>
+    </legend>
+
+</graph>
+
+<p>
+    Input vector:
+    <math simplify>($vx,$vy)</math>
+</p>
+
+<p>
+    Output vector:
+    <math simplify>($wx,$wy)</math>
+</p>
+
+<p>
+    Investigate the following questions:
+</p>
+
+<ul>
+    <li>
+        For which angles do the input and output vectors
+        lie on the same line?
+    </li>
+    <li>
+        How does the length of the output vector compare
+        with the length of the input vector at these angles?
+    </li>
+    <li>
+        How many distinct lines have this property?
+    </li>
+</ul>

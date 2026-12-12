@@ -1,0 +1,65 @@
+<prefigure xmlns="https://prefigure.org" label="so5-convolution-theorem">
+    <diagram dimensions="(640,400)" margins="10">
+        <coordinates bbox="(0,0,16,10)">
+
+            <label anchor="(3.5,9.5)">Time domain</label>
+            <label anchor="(12.5,9.5)">Transform domain</label>
+
+            <polygon points="((0.5,6.5),(6.5,6.5),(6.5,8.5),(0.5,8.5))"
+                     closed="yes" fill="white"
+                     stroke="black" thickness="2"/>
+
+            <polygon points="((9.5,6.5),(15.5,6.5),(15.5,8.5),(9.5,8.5))"
+                     closed="yes" fill="white"
+                     stroke="black" thickness="2"/>
+
+            <polygon points="((0.5,1),(6.5,1),(6.5,3),(0.5,3))"
+                     closed="yes" fill="white"
+                     stroke="black" thickness="2"/>
+
+            <polygon points="((9.5,1),(15.5,1),(15.5,3),(9.5,3))"
+                     closed="yes" fill="white"
+                     stroke="black" thickness="2"/>
+
+            <label anchor="(3.5,7.5)">
+                <m>f(t),\quad g(t)</m>
+            </label>
+
+            <label anchor="(12.5,7.5)">
+                <m>F(s),\quad G(s)</m>
+            </label>
+
+            <label anchor="(3.5,2)">
+                <m>(f*g)(t)</m>
+            </label>
+
+            <label anchor="(12.5,2)">
+                <m>F(s)G(s)</m>
+            </label>
+
+            <line endpoints="((6.5,7.5),(9.5,7.5))"
+                  stroke="black" thickness="2" arrows="1"/>
+
+            <line endpoints="((6.5,2),(9.5,2))"
+                  stroke="black" thickness="2" arrows="1"/>
+
+            <label anchor="(8,8)">
+                <m>\mathcal{L}</m>
+            </label>
+
+            <label anchor="(8,2.5)">
+                <m>\mathcal{L}</m>
+            </label>
+
+            <line endpoints="((3.5,6.5),(3.5,3))"
+                  stroke="black" thickness="2" arrows="1"/>
+
+            <line endpoints="((12.5,6.5),(12.5,3))"
+                  stroke="black" thickness="2" arrows="1"/>
+
+            <label anchor="(5.3,4.8)">Convolution</label>
+            <label anchor="(10.3,4.8)">Multiplication</label>
+
+        </coordinates>
+    </diagram>
+</prefigure>

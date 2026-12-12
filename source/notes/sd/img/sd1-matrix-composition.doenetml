@@ -1,0 +1,92 @@
+<p>
+    Matrix A doubles the horizontal component of a vector.
+    Matrix B rotates a vector counterclockwise by 90 degrees.
+</p>
+
+<slider name="x"
+        from="-3"
+        to="3"
+        step="0.5"
+        initialValue="2"
+        showValue="true">
+    <label>Horizontal component</label>
+</slider>
+
+<slider name="y"
+        from="-3"
+        to="3"
+        step="0.5"
+        initialValue="1"
+        showValue="true">
+    <label>Vertical component</label>
+</slider>
+
+<math name="abX" simplify>
+    -2*$y
+</math>
+
+<math name="abY" simplify>
+    $x
+</math>
+
+<math name="baX" simplify>
+    -$y
+</math>
+
+<math name="baY" simplify>
+    2*$x
+</math>
+
+<graph xmin="-7" xmax="7"
+       ymin="-7" ymax="7">
+
+    <xLabel>x</xLabel>
+    <yLabel>y</yLabel>
+
+    <vector name="original"
+            tail="(0,0)"
+            head="($x,$y)"
+            styleNumber="2"
+            fixed="true"/>
+
+    <vector name="abVector"
+            tail="(0,0)"
+            head="($abX,$abY)"
+            styleNumber="3"
+            fixed="true"/>
+
+    <vector name="baVector"
+            tail="(0,0)"
+            head="($baX,$baY)"
+            styleNumber="4"
+            fixed="true"/>
+
+    <legend position="upperleft">
+        <label forObject="$original">Original vector</label>
+        <label forObject="$abVector">Rotate, then stretch</label>
+        <label forObject="$baVector">Stretch, then rotate</label>
+    </legend>
+
+</graph>
+
+<p>
+    Original vector: ($x, $y).
+</p>
+
+<p>
+    Rotate, then stretch: ($abX, $abY).
+</p>
+
+<p>
+    Stretch, then rotate: ($baX, $baY).
+</p>
+
+<p>
+    Does changing the order of the transformations
+    change the resulting vector?
+</p>
+
+<p>
+    Is there a nonzero input vector for which these
+    two compositions produce the same result?
+</p>

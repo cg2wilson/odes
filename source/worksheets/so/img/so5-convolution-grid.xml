@@ -1,25 +1,23 @@
 <prefigure xmlns="https://prefigure.org"
-           label="so5-convolution-grid">
+           label="so5-wksht-convolution-grid">
 
-  <diagram dimensions="(450,220)" margins="10">
+    <diagram dimensions="(550,260)" margins="15">
 
-    <coordinates bbox="(-0.5,-0.5,6.5,3.5)">
+        <coordinates bbox="(-0.5,-0.5,6.5,3.5)">
 
-      <grid at="grid"/>
+            <grid at="grid"/>
 
-      <axes at="axes"
-            xlabel="t"
-            ylabel="(f*g)(t)"/>
+            <axes at="axes" xlabel="t" ylabel="y"/>
 
-    </coordinates>
+        </coordinates>
 
-    <annotations text="A blank coordinate grid for constructing the convolution">
+        <annotations>
+            <annotation ref="axes">
+                Coordinate axes for constructing the convolution
+                as a function of observation time.
+            </annotation>
+        </annotations>
 
-      <annotation ref="axes"
-                  text="The horizontal axis represents t and the vertical axis represents the convolution of f and g."/>
-
-    </annotations>
-
-  </diagram>
+    </diagram>
 
 </prefigure>

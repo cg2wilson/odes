@@ -1,0 +1,119 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so3-resonant-response">
+
+    <diagram dimensions="(640,540)" margins="15">
+
+        <!-- Nonresonant response -->
+
+        <coordinates bbox="(0,-20,10,20)"
+                     destination="(45,295,615,505)">
+
+            <definition>
+                f(t)=2*cos(t)-2*cos(2*t)
+            </definition>
+
+            <grid at="nonresonant-grid"
+                  spacings="((0,2,10),(-20,10,20))"/>
+
+            <axes at="nonresonant-axes"
+                  xlabel="t"
+                  ylabel="y"/>
+
+            <graph at="nonresonant-upper-bound"
+                   function="4"
+                   stroke="black"
+                   dash="6 4"
+                   thickness="1"/>
+
+            <graph at="nonresonant-lower-bound"
+                   function="-4"
+                   stroke="black"
+                   dash="6 4"
+                   thickness="1"/>
+
+            <graph at="nonresonant-solution"
+                   function="f"
+                   stroke="darkblue"
+                   thickness="3"/>
+
+        </coordinates>
+
+
+        <!-- Resonant response -->
+
+        <coordinates bbox="(0,-20,10,20)"
+                     destination="(45,25,615,235)">
+
+            <definition>
+                g(t)=2*t*sin(2*t)
+            </definition>
+
+            <definition>
+                upper(t)=2*t
+            </definition>
+
+            <definition>
+                lower(t)=-2*t
+            </definition>
+
+            <grid at="resonant-grid"
+                  spacings="((0,2,10),(-20,10,20))"/>
+
+            <axes at="resonant-axes"
+                  xlabel="t"
+                  ylabel="y"/>
+
+            <graph at="resonant-upper-envelope"
+                   function="upper"
+                   stroke="black"
+                   dash="6 4"
+                   thickness="1"/>
+
+            <graph at="resonant-lower-envelope"
+                   function="lower"
+                   stroke="black"
+                   dash="6 4"
+                   thickness="1"/>
+
+            <graph at="resonant-solution"
+                   function="g"
+                   stroke="darkred"
+                   thickness="3"/>
+
+        </coordinates>
+
+
+        <label anchor="(320,525)" color="black">
+            Nonresonant response
+        </label>
+
+        <label anchor="(320,255)" color="black">
+            Resonant response
+        </label>
+
+
+        <annotations text="Two graphs comparing nonresonant and resonant responses on identical coordinate scales.">
+
+            <annotation ref="nonresonant-solution"
+                        text="The function two cosine t minus two cosine two t oscillates and remains bounded."/>
+
+            <annotation ref="nonresonant-upper-bound"
+                        text="Horizontal upper bound y equals four."/>
+
+            <annotation ref="nonresonant-lower-bound"
+                        text="Horizontal lower bound y equals negative four."/>
+
+            <annotation ref="resonant-solution"
+                        text="The function two t sine two t oscillates with increasing amplitude."/>
+
+            <annotation ref="resonant-upper-envelope"
+                        text="Increasing upper envelope y equals two t."/>
+
+            <annotation ref="resonant-lower-envelope"
+                        text="Decreasing lower envelope y equals negative two t."/>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

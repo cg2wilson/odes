@@ -1,0 +1,98 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so6-mass-spring-damper">
+
+    <diagram dimensions="(640,330)" margins="15">
+
+        <coordinates bbox="(0,0,16,9)">
+
+            <!-- Fixed wall -->
+
+            <polygon points="((0.5,1.5),(1,1.5),(1,8),(0.5,8))"
+                     closed="yes"
+                     fill="lightgray"
+                     stroke="black"
+                     thickness="2"/>
+
+            <!-- Spring -->
+
+            <line endpoints="((1,6.5),(2,6.5))"
+                  stroke="black" thickness="2"/>
+
+            <polygon points="((2,6.5),(2.5,7.2),(3,5.8),
+                              (3.5,7.2),(4,5.8),(4.5,7.2),
+                              (5,5.8),(5.5,7.2),(6,5.8),
+                              (6.5,7.2),(7,6.5))"
+                     closed="no"
+                     fill="none"
+                     stroke="black"
+                     thickness="2"/>
+
+            <line endpoints="((7,6.5),(9,6.5))"
+                  stroke="black" thickness="2"/>
+
+            <label anchor="(4.5,7.8)">
+                Spring: <m>k</m>
+            </label>
+
+            <!-- Damper -->
+
+            <line endpoints="((1,3.5),(3,3.5))"
+                  stroke="black" thickness="2"/>
+
+            <polygon points="((6.5,4.3),(3,4.3),
+                              (3,2.7),(6.5,2.7))"
+                     closed="no"
+                     fill="none"
+                     stroke="black"
+                     thickness="2"/>
+
+            <line endpoints="((5.5,2.9),(5.5,4.1))"
+                  stroke="black" thickness="3"/>
+
+            <line endpoints="((5.5,3.5),(9,3.5))"
+                  stroke="black" thickness="2"/>
+
+            <label anchor="(4.5,2)">
+                Damper: <m>c</m>
+            </label>
+
+            <!-- Mass -->
+
+            <polygon points="((9,2.5),(12.5,2.5),
+                              (12.5,7.5),(9,7.5))"
+                     closed="yes"
+                     fill="lightgray"
+                     stroke="black"
+                     thickness="2"/>
+
+            <label anchor="(10.75,5)">
+                <m>m</m>
+            </label>
+
+            <!-- External force -->
+
+            <line endpoints="((12.5,5),(15.5,5))"
+                  stroke="black"
+                  thickness="3"
+                  arrows="1"/>
+
+            <label anchor="(14,5.6)">
+                <m>F(t)</m>
+            </label>
+
+            <!-- Positive direction -->
+
+            <line endpoints="((9,1),(15.5,1))"
+                  stroke="black"
+                  thickness="2"
+                  arrows="1"/>
+
+            <label anchor="(12.25,0.4)">
+                Positive displacement
+            </label>
+
+        </coordinates>
+
+    </diagram>
+
+</prefigure>

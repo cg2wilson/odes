@@ -1,0 +1,72 @@
+<p>
+    Consider the matrix
+    <m>
+        A=\begin{pmatrix}
+            2 &amp; 1\\
+            1 &amp; 2
+        \end{pmatrix}.
+    </m>
+</p>
+
+<slider name="lambda"
+        from="-1"
+        to="5"
+        step="0.25"
+        initialValue="2"
+        showValue="true">
+    <label>Trial value of lambda</label>
+</slider>
+
+<math name="diagonalEntry" simplify>
+    2-$lambda
+</math>
+
+<math name="determinant" simplify>
+    (2-$lambda)^2-1
+</math>
+
+<graph xmin="-1.5" xmax="5.5" ymin="-2" ymax="10">
+
+    <xLabel>lambda</xLabel>
+    <yLabel>determinant</yLabel>
+
+    <function styleNumber="1">
+        x^2-4*x+3
+    </function>
+
+    <lineSegment endpoints="($lambda,0) ($lambda,$determinant)"
+                 styleNumber="2"
+                 fixed="true"/>
+
+    <point name="trialPoint"
+           styleNumber="2"
+           fixed="true">
+        ($lambda,$determinant)
+    </point>
+
+</graph>
+
+<p>
+    Diagonal entries of the shifted matrix:
+    <math simplify>$diagonalEntry</math>
+</p>
+
+<p>
+    Off-diagonal entries of the shifted matrix:
+    <m>1</m>.
+</p>
+
+<p>
+    Determinant of the shifted matrix:
+    <math simplify>$determinant</math>
+</p>
+
+<p>
+    Find all values of <m>\lambda</m> for which
+    the shifted matrix is singular.
+</p>
+
+<p>
+    Explain why these values are precisely the
+    eigenvalues of the original matrix.
+</p>

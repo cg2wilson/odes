@@ -1,0 +1,79 @@
+<p>
+    Explore linear combinations of the vectors
+    u = (2,1) and v = (-1,2).
+</p>
+
+<slider name="a"
+        from="-2"
+        to="2"
+        step="0.5"
+        initialValue="1"
+        showValue="true">
+    <label>Coefficient a</label>
+</slider>
+
+<slider name="b"
+        from="-2"
+        to="2"
+        step="0.5"
+        initialValue="1"
+        showValue="true">
+    <label>Coefficient b</label>
+</slider>
+
+<math name="resultX" simplify>
+    2*$a-$b
+</math>
+
+<math name="resultY" simplify>
+    $a+2*$b
+</math>
+
+<graph xmin="-7" xmax="7"
+       ymin="-7" ymax="7">
+
+    <xLabel>x</xLabel>
+    <yLabel>y</yLabel>
+
+    <vector name="scaledU"
+            tail="(0,0)"
+            head="(2*$a,$a)"
+            styleNumber="2"
+            fixed="true"/>
+
+    <vector name="scaledV"
+            tail="(0,0)"
+            head="(-$b,2*$b)"
+            styleNumber="3"
+            fixed="true"/>
+
+    <lineSegment endpoints="(2*$a,$a) ($resultX,$resultY)"
+                 fixed="true"/>
+
+    <lineSegment endpoints="(-$b,2*$b) ($resultX,$resultY)"
+                 fixed="true"/>
+
+    <vector name="result"
+            tail="(0,0)"
+            head="($resultX,$resultY)"
+            styleNumber="4"
+            fixed="true"/>
+
+    <legend position="upperleft">
+        <label forObject="$scaledU">au</label>
+        <label forObject="$scaledV">bv</label>
+        <label forObject="$result">au + bv</label>
+    </legend>
+
+</graph>
+
+<p>
+    The resulting vector has components
+    ($resultX, $resultY).
+</p>
+
+<p>
+    What happens when one coefficient is zero?
+    What happens when a coefficient is negative?
+    Can you construct the vector (3,-1)?
+</p>

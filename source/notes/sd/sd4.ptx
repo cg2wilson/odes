@@ -1,18 +1,2373 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<section xml:id="sd4" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="sd4"
+         xmlns:xi="http://www.w3.org/2001/XInclude">
+
     <title>SD4: Repeated Eigenvalues</title>
+
     <objectives>
         <ul>
             <li>
                 <p>
-                   I can solve a system of differential equations with repeated real eigenvalues.
+                    I can solve a system of differential
+                    equations with repeated real eigenvalues.
                 </p>
             </li>
         </ul>
     </objectives>
-    
-    <p>
-        
-    </p>
+
+    <introduction>
+
+        <p>
+            In SD3, we constructed solutions to systems
+            of differential equations of the form
+            <md>
+                \vec{x}'=A\vec{x}
+            </md>
+            by identifying eigenvalues and corresponding
+            eigenvectors of the coefficient matrix.
+            Each eigenpair provided a solution of the form
+            <md>
+                \vec{x}(t)=e^{\lambda t}\vec{v}.
+            </md>
+        </p>
+
+        <p>
+            When the coefficient matrix has two distinct
+            real eigenvalues, their corresponding
+            eigenvectors are linearly independent.
+            Consequently, the solutions associated with
+            these eigenpairs can be combined to represent
+            every possible initial state.
+        </p>
+
+        <p>
+            When a matrix has a repeated eigenvalue,
+            however, it may not provide two linearly
+            independent eigenvectors.
+        </p>
+
+        <p>
+            This presents us with a new question:
+            <em>
+                How can we construct a complete solution
+                when a matrix does not provide enough
+                linearly independent eigenvectors?
+            </em>
+        </p>
+
+    </introduction>
+
+
+    <!-- ============================================== -->
+    <!-- REPEATED EIGENVALUES AND EIGENSPACES            -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-repeated-eigenvalues">
+
+        <title>Repeated Eigenvalues and Eigenspaces</title>
+
+        <p>
+            A repeated eigenvalue occurs when an
+            eigenvalue appears more than once as a
+            root of the characteristic polynomial.
+        </p>
+
+        <p>
+            For a <m>2\times2</m> matrix with a
+            repeated eigenvalue <m>\lambda</m>,
+            the characteristic polynomial has the form
+            <md>
+                p(r)=(r-\lambda)^2.
+            </md>
+        </p>
+
+        <p>
+            The repetition of an eigenvalue does not,
+            by itself, tell us how many linearly
+            independent eigenvectors are available.
+        </p>
+
+        <example xml:id="ex-sd4-eigenspace-comparison">
+
+            <title>Same Eigenvalues, Different Eigenspaces</title>
+
+            <statement>
+
+                <p>
+                    Consider the matrices
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            2 \amp 0\\
+                            0 \amp 2
+                        \end{pmatrix},
+                        \qquad
+                        B=
+                        \begin{pmatrix}
+                            2 \amp 1\\
+                            0 \amp 2
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Determine the eigenvalues and
+                    eigenspaces of each matrix.
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    Both matrices have characteristic
+                    polynomial
+                    <md>
+                        p(r)=(r-2)^2.
+                    </md>
+                    Thus, each matrix has the repeated
+                    eigenvalue <m>\lambda=2</m>.
+                </p>
+
+                <p>
+                    For matrix <m>A</m>, we have
+                    <md>
+                        A-2I=
+                        \begin{pmatrix}
+                            0 \amp 0\\
+                            0 \amp 0
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Every vector satisfies
+                    <md>
+                        (A-2I)\vec{v}=\vec{0}.
+                    </md>
+                    Therefore, the eigenspace associated
+                    with <m>\lambda=2</m> is
+                    <md>
+                        E_2=\mathbb{R}^2.
+                    </md>
+                </p>
+
+                <p>
+                    In particular, we may choose the
+                    linearly independent eigenvectors
+                    <md>
+                        \vec{v}_1=
+                        \begin{pmatrix}1\\0\end{pmatrix},
+                        \qquad
+                        \vec{v}_2=
+                        \begin{pmatrix}0\\1\end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    For matrix <m>B</m>, however,
+                    <md>
+                        B-2I=
+                        \begin{pmatrix}
+                            0 \amp 1\\
+                            0 \amp 0
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Consequently,
+                    <md>
+                        \begin{pmatrix}
+                            0 \amp 1\\
+                            0 \amp 0
+                        \end{pmatrix}
+                        \begin{pmatrix}v_1\\v_2\end{pmatrix}
+                        =
+                        \begin{pmatrix}0\\0\end{pmatrix}
+                    </md>
+                    requires <m>v_2=0</m>.
+                </p>
+
+                <p>
+                    The eigenspace associated with
+                    <m>\lambda=2</m> is therefore
+                    <md>
+                        E_2=
+                        \operatorname{span}
+                        \left\{
+                            \begin{pmatrix}1\\0\end{pmatrix}
+                        \right\}.
+                    </md>
+                </p>
+
+                <p>
+                    Although there are infinitely many
+                    eigenvectors associated with this
+                    eigenvalue, all of them are scalar
+                    multiples of a single vector.
+                    Thus, matrix <m>B</m> has only one
+                    linearly independent eigenvector.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <figure xml:id="fig-sd4-eigenspace-comparison">
+
+            <caption>
+                Comparing the actions of two matrices
+                with the same repeated eigenvalue but
+                different eigenspaces.
+            </caption>
+
+            <interactive
+                label="sd4-eigenspace-comparison"
+                platform="doenetml"
+                width="90%"
+                aspect="2:3">
+
+                <slate surface="doenetml">
+
+                    <xi:include
+                        href="img/sd4-eigenspace-comparison.doenetml"
+                        parse="text"/>
+
+                </slate>
+
+            </interactive>
+
+        </figure>
+
+        <p>
+            The preceding example motivates distinguishing
+            between the number of times an eigenvalue
+            appears in the characteristic polynomial
+            and the number of independent eigenvectors
+            associated with that eigenvalue.
+        </p>
+
+        <definition xml:id="def-eigenvalue-multiplicities">
+
+            <title>Algebraic and Geometric Multiplicity</title>
+
+            <statement>
+
+                <p>
+                    The <term>algebraic multiplicity</term>
+                    of an eigenvalue is its multiplicity
+                    as a root of the characteristic
+                    polynomial.
+                </p>
+
+                <p>
+                    The <term>geometric multiplicity</term>
+                    of an eigenvalue is the dimension
+                    of its corresponding eigenspace.
+                    Equivalently, it is the maximum
+                    number of linearly independent
+                    eigenvectors associated with that
+                    eigenvalue.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <p>
+            For an eigenvalue of a matrix, its geometric
+            multiplicity is at least one and cannot
+            exceed its algebraic multiplicity.
+        </p>
+
+        <p>
+            Thus, a repeated eigenvalue of a
+            <m>2\times2</m> matrix has algebraic
+            multiplicity two and geometric multiplicity
+            either one or two.
+        </p>
+
+        <definition xml:id="def-defective-matrix">
+
+            <title>Defective Matrix</title>
+
+            <statement>
+
+                <p>
+                    An <m>n\times n</m> matrix is called
+                    <term>defective</term> if it does not
+                    have <m>n</m> linearly independent
+                    eigenvectors over the complex numbers.
+                </p>
+
+            </statement>
+
+        </definition>
+
+        <p>
+            For a <m>2\times2</m> matrix with a repeated
+            real eigenvalue, being defective means that
+            the eigenvalue has geometric multiplicity
+            one rather than two.
+        </p>
+
+        <p>
+            Returning to our example, matrix <m>A</m>
+            is not defective, while matrix <m>B</m>
+            is defective.
+        </p>
+
+        <remark>
+
+            <p>
+                A repeated eigenvalue does not necessarily
+                require a new method for solving a system.
+                A new method is needed when there are not
+                enough linearly independent eigenvectors
+                to construct a complete solution.
+            </p>
+
+        </remark>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- TWO INDEPENDENT EIGENVECTORS                   -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-repeated-independent-eigenvectors">
+
+        <title>Repeated Eigenvalues with Two Independent Eigenvectors</title>
+
+        <p>
+            Suppose a <m>2\times2</m> matrix <m>A</m>
+            has a repeated eigenvalue <m>\lambda</m>
+            with two linearly independent eigenvectors
+            <m>\vec{v}_1</m> and <m>\vec{v}_2</m>.
+        </p>
+
+        <p>
+            The method developed in SD3 produces
+            the solutions
+            <md>
+                \vec{x}_1(t)=e^{\lambda t}\vec{v}_1,
+                \qquad
+                \vec{x}_2(t)=e^{\lambda t}\vec{v}_2.
+            </md>
+        </p>
+
+        <p>
+            Since their initial values are linearly
+            independent, these two solutions are
+            linearly independent.
+        </p>
+
+        <p>
+            Consequently, the general solution is
+            <md>
+                \vec{x}(t)=
+                c_1e^{\lambda t}\vec{v}_1+
+                c_2e^{\lambda t}\vec{v}_2.
+            </md>
+        </p>
+
+        <p>
+            Factoring the common exponential gives
+            <md>
+                \vec{x}(t)=
+                e^{\lambda t}
+                (c_1\vec{v}_1+c_2\vec{v}_2).
+            </md>
+        </p>
+
+        <p>
+            Thus, every solution remains along the
+            line determined by its initial state.
+        </p>
+
+        <example xml:id="ex-sd4-two-independent-eigenvectors">
+
+            <statement>
+
+                <p>
+                    Solve the initial-value problem
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            -3 \amp 0\\
+                            0 \amp -3
+                        \end{pmatrix}
+                        \vec{x},
+                        \qquad
+                        \vec{x}(0)=
+                        \begin{pmatrix}2\\-1\end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The coefficient matrix has
+                    characteristic polynomial
+                    <md>
+                        p(r)=(r+3)^2.
+                    </md>
+                </p>
+
+                <p>
+                    The repeated eigenvalue is
+                    <m>\lambda=-3</m>.
+                    Since
+                    <md>
+                        A+3I=
+                        \begin{pmatrix}
+                            0 \amp 0\\
+                            0 \amp 0
+                        \end{pmatrix},
+                    </md>
+                    every nonzero vector is an
+                    eigenvector.
+                </p>
+
+                <p>
+                    Choosing the standard basis vectors,
+                    the general solution is
+                    <md>
+                        \vec{x}(t)=
+                        c_1e^{-3t}
+                        \begin{pmatrix}1\\0\end{pmatrix}
+                        +
+                        c_2e^{-3t}
+                        \begin{pmatrix}0\\1\end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Applying the initial condition gives
+                    <md>
+                        \begin{pmatrix}2\\-1\end{pmatrix}
+                        =
+                        \begin{pmatrix}c_1\\c_2\end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Therefore,
+                    <md>
+                        \boxed{
+                            \vec{x}(t)=
+                            e^{-3t}
+                            \begin{pmatrix}2\\-1\end{pmatrix}
+                        }.
+                    </md>
+                </p>
+
+                <p>
+                    The state approaches the origin
+                    exponentially while remaining along
+                    the line determined by its initial
+                    state.
+                </p>
+
+            </solution>
+
+        </example>
+
+        <remark>
+
+            <p>
+                For a <m>2\times2</m> matrix, having
+                two linearly independent eigenvectors
+                associated with the same eigenvalue
+                <m>\lambda</m> implies
+                <m>A=\lambda I</m>.
+            </p>
+
+            <p>
+                To see why, suppose
+                <m>\vec{v}_1</m> and
+                <m>\vec{v}_2</m> are two such
+                eigenvectors.
+                Every vector in <m>\mathbb{R}^2</m>
+                can be written as
+                <md>
+                    \vec{u}=c_1\vec{v}_1+c_2\vec{v}_2.
+                </md>
+            </p>
+
+            <p>
+                By linearity,
+                <md>
+                    <mrow>
+                        A\vec{u}
+                        \amp=
+                        c_1A\vec{v}_1+c_2A\vec{v}_2
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        \lambda(c_1\vec{v}_1+c_2\vec{v}_2)
+                    </mrow>
+                    <mrow>
+                        \amp=\lambda\vec{u}.
+                    </mrow>
+                </md>
+                Hence, <m>A</m> acts on every vector
+                exactly as <m>\lambda I</m> does.
+            </p>
+
+        </remark>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- THE NEED FOR AN ADDITIONAL SOLUTION            -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-defective-system-solutions">
+
+        <title>When an Eigenvector Is Missing</title>
+
+        <p>
+            Consider the system
+            <md>
+                \vec{x}'=
+                \begin{pmatrix}
+                    2 \amp 1\\
+                    0 \amp 2
+                \end{pmatrix}
+                \vec{x}.
+            </md>
+        </p>
+
+        <p>
+            As we established previously, the
+            coefficient matrix has repeated eigenvalue
+            <m>\lambda=2</m> with only one linearly
+            independent eigenvector.
+        </p>
+
+        <p>
+            Choosing
+            <md>
+                \vec{v}=
+                \begin{pmatrix}1\\0\end{pmatrix},
+            </md>
+            the ordinary eigenvector method gives
+            <md>
+                \vec{x}(t)=
+                ce^{2t}\begin{pmatrix}1\\0\end{pmatrix}.
+            </md>
+        </p>
+
+        <p>
+            Every solution in this family satisfies
+            <md>
+                \vec{x}(0)=
+                \begin{pmatrix}c\\0\end{pmatrix}.
+            </md>
+        </p>
+
+        <p>
+            Consequently, there is no choice of
+            <m>c</m> that allows this family to satisfy
+            an initial condition such as
+            <md>
+                \vec{x}(0)=
+                \begin{pmatrix}0\\1\end{pmatrix}.
+            </md>
+        </p>
+
+        <p>
+            This does not mean that the initial-value
+            problem has no solution. Rather, it means
+            that the family of solutions we have
+            constructed is incomplete.
+        </p>
+
+        <subsubsection xml:id="sec-sd4-component-investigation">
+
+            <title>Investigating the Component Equations</title>
+
+            <p>
+                To understand what the missing solution
+                might look like, express the system
+                in terms of its component equations:
+                <md>
+                    <mrow>
+                        x_1'\amp=2x_1+x_2
+                    </mrow>
+                    <mrow>
+                        x_2'\amp=2x_2.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                The second equation is a first-order
+                homogeneous differential equation.
+                Its general solution is
+                <md>
+                    x_2(t)=c_2e^{2t}.
+                </md>
+            </p>
+
+            <p>
+                Substituting this expression into
+                the first equation gives
+                <md>
+                    x_1'-2x_1=c_2e^{2t}.
+                </md>
+            </p>
+
+            <p>
+                Multiplying by <m>e^{-2t}</m> and
+                applying the product rule in reverse,
+                we obtain
+                <md>
+                    \frac{d}{dt}
+                    \left(e^{-2t}x_1\right)=c_2.
+                </md>
+            </p>
+
+            <p>
+                Integrating gives
+                <md>
+                    e^{-2t}x_1=c_1+c_2t.
+                </md>
+                Therefore,
+                <md>
+                    x_1(t)=c_1e^{2t}+c_2te^{2t}.
+                </md>
+            </p>
+
+            <p>
+                Combining the component functions,
+                the general solution is
+                <md>
+                    <mrow>
+                        \vec{x}(t)
+                        \amp=
+                        \begin{pmatrix}
+                            c_1e^{2t}+c_2te^{2t}\\
+                            c_2e^{2t}
+                        \end{pmatrix}
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        c_1e^{2t}
+                        \begin{pmatrix}1\\0\end{pmatrix}
+                        +
+                        c_2e^{2t}
+                        \begin{pmatrix}t\\1\end{pmatrix}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                The first solution is precisely the
+                solution obtained using the ordinary
+                eigenvector method.
+            </p>
+
+            <p>
+                The second solution contains something
+                new: a polynomial factor multiplying
+                the exponential.
+            </p>
+
+            <p>
+                In particular, the second solution
+                can be written as
+                <md>
+                    \vec{x}_2(t)=
+                    e^{2t}
+                    \left[
+                        t\begin{pmatrix}1\\0\end{pmatrix}
+                        +
+                        \begin{pmatrix}0\\1\end{pmatrix}
+                    \right].
+                </md>
+            </p>
+
+            <p>
+                This suggests that the additional
+                solution might have the general form
+                <md>
+                    \vec{x}_2(t)=
+                    e^{\lambda t}(t\vec{v}+\vec{w}),
+                </md>
+                where <m>\vec{v}</m> is an eigenvector
+                and <m>\vec{w}</m> is a constant vector
+                yet to be determined.
+            </p>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-sd4-additional-solution-derivation">
+
+            <title>Constructing the Additional Solution</title>
+
+            <p>
+                Suppose <m>\lambda</m> is an eigenvalue
+                of <m>A</m> with corresponding
+                eigenvector <m>\vec{v}</m>.
+                We seek a solution of the form
+                <md>
+                    \vec{x}_2(t)=
+                    e^{\lambda t}(t\vec{v}+\vec{w}).
+                </md>
+            </p>
+
+            <p>
+                Differentiating gives
+                <md>
+                    <mrow>
+                        \vec{x}_2'(t)
+                        \amp=
+                        \lambda e^{\lambda t}
+                        (t\vec{v}+\vec{w})
+                        +e^{\lambda t}\vec{v}
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        e^{\lambda t}
+                        (\lambda t\vec{v}
+                        +\lambda\vec{w}
+                        +\vec{v}).
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Multiplying the proposed solution by
+                <m>A</m> gives
+                <md>
+                    <mrow>
+                        A\vec{x}_2(t)
+                        \amp=
+                        e^{\lambda t}
+                        (tA\vec{v}+A\vec{w})
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        e^{\lambda t}
+                        (\lambda t\vec{v}+A\vec{w}),
+                    </mrow>
+                </md>
+                where we have used
+                <m>A\vec{v}=\lambda\vec{v}</m>.
+            </p>
+
+            <p>
+                For the proposed function to satisfy
+                <m>\vec{x}_2'=A\vec{x}_2</m>,
+                we require
+                <md>
+                    \lambda t\vec{v}
+                    +\lambda\vec{w}
+                    +\vec{v}
+                    =
+                    \lambda t\vec{v}
+                    +A\vec{w}.
+                </md>
+            </p>
+
+            <p>
+                Simplifying,
+                <md>
+                    A\vec{w}-\lambda\vec{w}
+                    =\vec{v}.
+                </md>
+            </p>
+
+            <p>
+                Therefore, the vector <m>\vec{w}</m>
+                must satisfy
+                <md>
+                    \boxed{
+                        (A-\lambda I)\vec{w}=\vec{v}
+                    }.
+                </md>
+            </p>
+
+            <p>
+                Notice how this relationship differs
+                from the ordinary eigenvector equation
+                <md>
+                    (A-\lambda I)\vec{v}=\vec{0}.
+                </md>
+            </p>
+
+            <p>
+                Rather than being mapped to the zero
+                vector by <m>A-\lambda I</m>, the
+                new vector is mapped to an eigenvector.
+            </p>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- GENERALIZED EIGENVECTORS                       -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-generalized-eigenvectors">
+
+        <title>Generalized Eigenvectors</title>
+
+        <definition xml:id="def-generalized-eigenvector">
+
+    <title>Generalized Eigenvector</title>
+
+    <statement>
+
+        <p>
+            Let <m>\lambda</m> be an eigenvalue of
+            a matrix <m>A</m> with corresponding
+            eigenvector <m>\vec{v}</m>.
+        </p>
+
+        <p>
+            A vector <m>\vec{w}</m> satisfying
+            <md>
+                (A-\lambda I)\vec{w}=\vec{v}
+            </md>
+            is called a
+            <term>generalized eigenvector</term>
+            associated with <m>\vec{v}</m>.
+        </p>
+
+    </statement>
+
+</definition>
+
+        <p>
+    A generalized eigenvector provides a way to
+    construct an additional solution when a matrix
+    does not have enough linearly independent
+    eigenvectors.
+</p>
+
+<p>
+    The relationship between a generalized
+    eigenvector and its associated eigenvector
+    can be summarized as follows:
+    <md>
+        \vec{w}
+        \xrightarrow{A-\lambda I}
+        \vec{v}
+        \xrightarrow{A-\lambda I}
+        \vec{0}.
+    </md>
+</p>
+
+<p>
+    Notice that applying <m>A-\lambda I</m> to
+    the generalized eigenvector produces an
+    eigenvector, while applying the same matrix
+    to the eigenvector produces the zero vector.
+</p>
+
+        <example xml:id="ex-sd4-generalized-eigenvector">
+
+            <statement>
+
+                <p>
+                    Consider the matrix
+                    <md>
+                        A=
+                        \begin{pmatrix}
+                            2 \amp 1\\
+                            0 \amp 2
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Find a generalized eigenvector
+                    associated with the eigenpair
+                    <md>
+                        \lambda=2,
+                        \qquad
+                        \vec{v}=
+                        \begin{pmatrix}1\\0\end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    We seek a vector
+                    <md>
+                        \vec{w}=
+                        \begin{pmatrix}w_1\\w_2\end{pmatrix}
+                    </md>
+                    satisfying
+                    <md>
+                        (A-2I)\vec{w}=\vec{v}.
+                    </md>
+                </p>
+
+                <p>
+                    Substituting gives
+                    <md>
+                        \begin{pmatrix}
+                            0 \amp 1\\
+                            0 \amp 0
+                        \end{pmatrix}
+                        \begin{pmatrix}w_1\\w_2\end{pmatrix}
+                        =
+                        \begin{pmatrix}1\\0\end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Therefore, <m>w_2=1</m>, while
+                    <m>w_1</m> is unrestricted.
+                </p>
+
+                <p>
+                    Every vector of the form
+                    <md>
+                        \vec{w}=
+                        \begin{pmatrix}a\\1\end{pmatrix},
+                        \qquad a\in\mathbb{R},
+                    </md>
+                    satisfies the required relationship.
+                </p>
+
+                <p>
+                    For simplicity, choose <m>a=0</m>,
+                    giving
+                    <md>
+                        \boxed{
+                            \vec{w}=
+                            \begin{pmatrix}0\\1\end{pmatrix}
+                        }.
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+        <figure xml:id="fig-sd4-generalized-eigenvector">
+
+            <caption>
+                A family of generalized eigenvectors
+                associated with the same eigenvector.
+            </caption>
+
+            <interactive
+                label="sd4-generalized-eigenvector"
+                platform="doenetml"
+                width="90%"
+                aspect="3:4">
+
+                <slate surface="doenetml">
+
+                    <xi:include
+                        href="img/sd4-generalized-eigenvector.doenetml"
+                        parse="text"/>
+
+                </slate>
+
+            </interactive>
+
+        </figure>
+
+        <p>
+            Just as eigenvectors are not unique,
+            generalized eigenvectors are not unique.
+        </p>
+
+        <p>
+            If <m>\vec{w}</m> satisfies
+            <m>(A-\lambda I)\vec{w}=\vec{v}</m>,
+            then so does
+            <m>\vec{w}+a\vec{v}</m> for any scalar
+            <m>a</m>.
+        </p>
+
+        <p>
+            Indeed,
+            <md>
+                <mrow>
+                    (A-\lambda I)(\vec{w}+a\vec{v})
+                    \amp=
+                    (A-\lambda I)\vec{w}
+                    +a(A-\lambda I)\vec{v}
+                </mrow>
+                <mrow>
+                    \amp=\vec{v}+a\vec{0}
+                </mrow>
+                <mrow>
+                    \amp=\vec{v}.
+                </mrow>
+            </md>
+        </p>
+
+        <theorem xml:id="thm-generalized-eigenvector-independence">
+
+            <title>Independence of a Jordan Chain</title>
+
+            <statement>
+
+                <p>
+                    Suppose <m>\vec{v}</m> is an
+                    eigenvector of <m>A</m> associated
+                    with eigenvalue <m>\lambda</m>
+                    and <m>\vec{w}</m> satisfies
+                    <md>
+                        (A-\lambda I)\vec{w}=\vec{v}.
+                    </md>
+                </p>
+
+                <p>
+                    Then <m>\vec{v}</m> and
+                    <m>\vec{w}</m> are linearly
+                    independent.
+                </p>
+
+            </statement>
+
+            <proof>
+
+                <p>
+                    Suppose, for contradiction, that
+                    <m>\vec{w}=c\vec{v}</m> for some
+                    scalar <m>c</m>.
+                </p>
+
+                <p>
+                    Then
+                    <md>
+                        <mrow>
+                            (A-\lambda I)\vec{w}
+                            \amp=
+                            c(A-\lambda I)\vec{v}
+                        </mrow>
+                        <mrow>
+                            \amp=\vec{0}.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    However, by assumption,
+                    <md>
+                        (A-\lambda I)\vec{w}=\vec{v},
+                    </md>
+                    where <m>\vec{v}\ne\vec{0}</m>.
+                </p>
+
+                <p>
+                    This is a contradiction.
+                    Therefore, <m>\vec{w}</m> cannot
+                    be a scalar multiple of
+                    <m>\vec{v}</m>, and the two
+                    vectors are linearly independent.
+                </p>
+
+            </proof>
+
+        </theorem>
+
+        <p>
+            This is precisely the property we need.
+            Although a defective matrix does not
+            provide two independent eigenvectors,
+            an eigenvector and an associated generalized
+            eigenvector provide two independent vectors.
+        </p>
+
+        <remark>
+
+            <title>Existence of the Generalized Eigenvector</title>
+
+            <p>
+                For a defective <m>2\times2</m> matrix
+                with repeated eigenvalue <m>\lambda</m>,
+                the equation
+                <md>
+                    (A-\lambda I)\vec{w}=\vec{v}
+                </md>
+                is consistent for every eigenvector
+                <m>\vec{v}</m> associated with
+                <m>\lambda</m>.
+            </p>
+
+            <p>
+                Thus, the method developed here always
+                provides the additional solution needed
+                for such a system.
+            </p>
+
+        </remark>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- GENERAL SOLUTION                               -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd4-general-solution">
+
+        <title>The General Solution for a Defective Matrix</title>
+
+        <p>
+            Let <m>A</m> be a defective
+            <m>2\times2</m> matrix with repeated
+            eigenvalue <m>\lambda</m>.
+        </p>
+
+        <p>
+            We have constructed the two solutions
+            <md>
+                \vec{x}_1(t)=e^{\lambda t}\vec{v}
+            </md>
+            and
+            <md>
+                \vec{x}_2(t)=
+                e^{\lambda t}(t\vec{v}+\vec{w}),
+            </md>
+            where
+            <md>
+                (A-\lambda I)\vec{v}=\vec{0}
+            </md>
+            and
+            <md>
+                (A-\lambda I)\vec{w}=\vec{v}.
+            </md>
+        </p>
+
+        <p>
+            Evaluating the solutions at <m>t=0</m>
+            gives
+            <md>
+                \vec{x}_1(0)=\vec{v},
+                \qquad
+                \vec{x}_2(0)=\vec{w}.
+            </md>
+        </p>
+
+        <p>
+            Since these vectors are linearly independent,
+            the two solutions are linearly independent.
+            Consequently, their linear combinations
+            can represent every possible initial state.
+        </p>
+
+        <theorem xml:id="thm-repeated-eigenvalue-solution">
+
+            <title>General Solution with One Independent Eigenvector</title>
+
+            <statement>
+
+                <p>
+                    Suppose <m>A</m> is a
+                    <m>2\times2</m> matrix with a
+                    repeated real eigenvalue
+                    <m>\lambda</m> and only one
+                    linearly independent eigenvector
+                    <m>\vec{v}</m>.
+                </p>
+
+                <p>
+                    If <m>\vec{w}</m> satisfies
+                    <md>
+                        (A-\lambda I)\vec{w}=\vec{v},
+                    </md>
+                    then the general solution to
+                    <m>\vec{x}'=A\vec{x}</m> is
+                    <md>
+                        \boxed{
+                            \vec{x}(t)=
+                            c_1e^{\lambda t}\vec{v}
+                            +
+                            c_2e^{\lambda t}
+                            (t\vec{v}+\vec{w})
+                        }.
+                    </md>
+                </p>
+
+            </statement>
+
+        </theorem>
+
+        <p>
+            Notice that the generalized eigenvector
+            does not simply produce a solution of
+            the form <m>e^{\lambda t}\vec{w}</m>.
+        </p>
+
+        <p>
+            The additional term
+            <m>te^{\lambda t}\vec{v}</m> is necessary
+            to account for the relationship
+            <md>
+                A\vec{w}=\lambda\vec{w}+\vec{v}.
+            </md>
+        </p>
+
+        <example xml:id="ex-sd4-defective-general-solution">
+
+            <title>Constructing the General Solution</title>
+
+            <statement>
+
+                <p>
+                    Determine the general solution
+                    to the system
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            3 \amp -1\\
+                            1 \amp 1
+                        \end{pmatrix}
+                        \vec{x}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    First, determine the characteristic
+                    polynomial:
+                    <md>
+                        <mrow>
+                            p(r)
+                            \amp=
+                            \begin{vmatrix}
+                                3-r \amp -1\\
+                                1 \amp 1-r
+                            \end{vmatrix}
+                        </mrow>
+                        <mrow>
+                            \amp=(3-r)(1-r)+1
+                        </mrow>
+                        <mrow>
+                            \amp=r^2-4r+4
+                        </mrow>
+                        <mrow>
+                            \amp=(r-2)^2.
+                        </mrow>
+                    </md>
+                </p>
+
+                <p>
+                    Thus, the coefficient matrix has
+                    repeated eigenvalue <m>\lambda=2</m>.
+                </p>
+
+                <p>
+                    To determine the corresponding
+                    eigenspace, solve
+                    <md>
+                        (A-2I)\vec{v}=\vec{0}.
+                    </md>
+                </p>
+
+                <p>
+                    This gives
+                    <md>
+                        \begin{pmatrix}
+                            1 \amp -1\\
+                            1 \amp -1
+                        \end{pmatrix}
+                        \begin{pmatrix}v_1\\v_2\end{pmatrix}
+                        =
+                        \begin{pmatrix}0\\0\end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Therefore, <m>v_1=v_2</m>.
+                    The eigenspace is one-dimensional,
+                    and we may choose
+                    <md>
+                        \vec{v}=
+                        \begin{pmatrix}1\\1\end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Since there is only one independent
+                    eigenvector, we seek a generalized
+                    eigenvector satisfying
+                    <md>
+                        (A-2I)\vec{w}=\vec{v}.
+                    </md>
+                </p>
+
+                <p>
+                    Substituting gives
+                    <md>
+                        \begin{pmatrix}
+                            1 \amp -1\\
+                            1 \amp -1
+                        \end{pmatrix}
+                        \begin{pmatrix}w_1\\w_2\end{pmatrix}
+                        =
+                        \begin{pmatrix}1\\1\end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Both equations reduce to
+                    <md>
+                        w_1-w_2=1.
+                    </md>
+                </p>
+
+                <p>
+                    Choosing <m>w_2=0</m> gives
+                    <md>
+                        \vec{w}=
+                        \begin{pmatrix}1\\0\end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Consequently, the general solution is
+                    <md>
+                        <mrow>
+                            \vec{x}(t)
+                            \amp=
+                            c_1e^{2t}
+                            \begin{pmatrix}1\\1\end{pmatrix}
+                            +
+                            c_2e^{2t}
+                            \left[
+                                t\begin{pmatrix}1\\1\end{pmatrix}
+                                +
+                                \begin{pmatrix}1\\0\end{pmatrix}
+                            \right]
+                        </mrow>
+                        <mrow>
+                            \amp=
+                            c_1e^{2t}
+                            \begin{pmatrix}1\\1\end{pmatrix}
+                            +
+                            c_2e^{2t}
+                            \begin{pmatrix}t+1\\t\end{pmatrix}.
+                        </mrow>
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+        <exercise xml:id="ex-sd4-general-solution-practice">
+
+            <statement>
+
+                <p>
+                    Determine the general solution
+                    to the system
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            -1 \amp 1\\
+                            -1 \amp -3
+                        \end{pmatrix}
+                        \vec{x}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <answer>
+
+                <p>
+                    <md>
+                        \vec{x}(t)=
+                        c_1e^{-2t}
+                        \begin{pmatrix}1\\-1\end{pmatrix}
+                        +
+                        c_2e^{-2t}
+                        \begin{pmatrix}t+1\\-t\end{pmatrix}.
+                    </md>
+                </p>
+
+            </answer>
+
+        </exercise>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- INITIAL-VALUE PROBLEMS                         -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd4-initial-value-problems">
+
+        <title>Initial-Value Problems</title>
+
+        <p>
+            As in SD3, the initial condition determines
+            the coefficients of the independent
+            solution components.
+        </p>
+
+        <p>
+            For a defective matrix, the general solution
+            has the form
+            <md>
+                \vec{x}(t)=
+                c_1e^{\lambda t}\vec{v}
+                +
+                c_2e^{\lambda t}(t\vec{v}+\vec{w}).
+            </md>
+        </p>
+
+        <p>
+            Evaluating at <m>t=0</m> gives
+            <md>
+                \vec{x}(0)=c_1\vec{v}+c_2\vec{w}.
+            </md>
+        </p>
+
+        <p>
+            Therefore, determining the constants
+            amounts to expressing the initial state
+            as a linear combination of the eigenvector
+            and generalized eigenvector.
+        </p>
+
+        <example xml:id="ex-sd4-initial-value-problem">
+
+            <statement>
+
+                <p>
+                    Solve the initial-value problem
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            -1 \amp 1\\
+                            0 \amp -1
+                        \end{pmatrix}
+                        \vec{x},
+                        \qquad
+                        \vec{x}(0)=
+                        \begin{pmatrix}2\\3\end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <solution>
+
+                <p>
+                    The characteristic polynomial is
+                    <md>
+                        p(r)=(r+1)^2.
+                    </md>
+                    Hence, the repeated eigenvalue is
+                    <m>\lambda=-1</m>.
+                </p>
+
+                <p>
+                    Solving
+                    <md>
+                        \begin{pmatrix}
+                            0 \amp 1\\
+                            0 \amp 0
+                        \end{pmatrix}
+                        \vec{v}=\vec{0}
+                    </md>
+                    gives the eigenvector
+                    <md>
+                        \vec{v}=
+                        \begin{pmatrix}1\\0\end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    A generalized eigenvector satisfying
+                    <m>(A+I)\vec{w}=\vec{v}</m> is
+                    <md>
+                        \vec{w}=
+                        \begin{pmatrix}0\\1\end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Therefore, the general solution is
+                    <md>
+                        \vec{x}(t)=
+                        c_1e^{-t}
+                        \begin{pmatrix}1\\0\end{pmatrix}
+                        +
+                        c_2e^{-t}
+                        \begin{pmatrix}t\\1\end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Applying the initial condition gives
+                    <md>
+                        \begin{pmatrix}2\\3\end{pmatrix}
+                        =
+                        c_1\begin{pmatrix}1\\0\end{pmatrix}
+                        +
+                        c_2\begin{pmatrix}0\\1\end{pmatrix}.
+                    </md>
+                </p>
+
+                <p>
+                    Thus, <m>c_1=2</m> and <m>c_2=3</m>.
+                    The solution is
+                    <md>
+                        \boxed{
+                            \vec{x}(t)=
+                            e^{-t}
+                            \begin{pmatrix}2+3t\\3\end{pmatrix}
+                        }.
+                    </md>
+                </p>
+
+            </solution>
+
+        </example>
+
+        <figure xml:id="fig-sd4-solution-construction">
+
+            <caption>
+                Constructing a state as the sum of
+                an eigenvector mode and a generalized
+                eigenvector mode.
+            </caption>
+
+            <interactive
+                label="sd4-solution-construction"
+                platform="doenetml"
+                width="90%"
+                aspect="3:4">
+
+                <slate surface="doenetml">
+
+                    <xi:include
+                        href="img/sd4-solution-construction.doenetml"
+                        parse="text"/>
+
+                </slate>
+
+            </interactive>
+
+        </figure>
+
+        <p>
+            The eigenvector mode remains along a fixed
+            line. The generalized eigenvector mode,
+            however, changes its direction over time.
+        </p>
+
+        <p>
+            In particular, the generalized mode has
+            initial state <m>\vec{w}</m>, but its
+            state at later times is a linear combination
+            of both <m>\vec{v}</m> and <m>\vec{w}</m>.
+        </p>
+
+        <p>
+            This is a geometric consequence of the
+            relationship
+            <md>
+                A\vec{w}=\lambda\vec{w}+\vec{v}.
+            </md>
+            The action of the matrix on the generalized
+            eigenvector introduces a contribution in
+            the eigenvector direction.
+        </p>
+
+        <exercise xml:id="ex-sd4-ivp-practice">
+
+            <statement>
+
+                <p>
+                    Solve the initial-value problem
+                    <md>
+                        \vec{x}'=
+                        \begin{pmatrix}
+                            3 \amp -1\\
+                            1 \amp 1
+                        \end{pmatrix}
+                        \vec{x},
+                        \qquad
+                        \vec{x}(0)=
+                        \begin{pmatrix}4\\1\end{pmatrix}.
+                    </md>
+                </p>
+
+            </statement>
+
+            <answer>
+
+                <p>
+                    <md>
+                        \vec{x}(t)=
+                        e^{2t}
+                        \begin{pmatrix}
+                            4+3t\\
+                            1+3t
+                        \end{pmatrix}.
+                    </md>
+                </p>
+
+            </answer>
+
+        </exercise>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- INTERPRETING REPEATED EIGENVALUES              -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd4-interpreting-solutions">
+
+        <title>Interpreting Solutions with Repeated Eigenvalues</title>
+
+        <p>
+            For a defective matrix, the general solution
+            can be rearranged as
+            <md>
+                \vec{x}(t)=
+                e^{\lambda t}
+                \left[
+                    (c_1+c_2t)\vec{v}+c_2\vec{w}
+                \right].
+            </md>
+        </p>
+
+        <p>
+            Two types of scalar factors appear in
+            this expression:
+            <ul>
+                <li>
+                    <p>
+                        The exponential factor
+                        <m>e^{\lambda t}</m>.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        The polynomial-exponential
+                        factor <m>te^{\lambda t}</m>.
+                    </p>
+                </li>
+            </ul>
+        </p>
+
+        <p>
+            Understanding the behavior of these factors
+            helps us understand the evolution of
+            solutions.
+        </p>
+
+        <figure xml:id="fig-sd4-polynomial-exponential">
+
+            <caption>
+                Comparing exponential and
+                polynomial-exponential factors for
+                different repeated eigenvalues.
+            </caption>
+
+            <interactive
+                label="sd4-polynomial-exponential"
+                platform="doenetml"
+                width="90%"
+                aspect="3:2">
+
+                <slate surface="doenetml">
+
+                    <xi:include
+                        href="img/sd4-polynomial-exponential.doenetml"
+                        parse="text"/>
+
+                </slate>
+
+            </interactive>
+
+        </figure>
+
+        <subsubsection xml:id="sec-sd4-negative-eigenvalue">
+
+            <title>Negative Repeated Eigenvalues</title>
+
+            <p>
+                Suppose <m>\lambda&lt;0</m>.
+                Then
+                <md>
+                    \lim_{t\to\infty}e^{\lambda t}=0.
+                </md>
+            </p>
+
+            <p>
+                Although the factor <m>t</m> increases
+                without bound, exponential decay
+                eventually dominates linear growth.
+                Consequently,
+                <md>
+                    \lim_{t\to\infty}te^{\lambda t}=0.
+                </md>
+            </p>
+
+            <p>
+                Therefore, every solution approaches
+                the origin:
+                <md>
+                    \lim_{t\to\infty}\vec{x}(t)=\vec{0}.
+                </md>
+            </p>
+
+            <p>
+                However, approaching the origin does
+                not imply that the magnitude of every
+                solution decreases monotonically.
+            </p>
+
+            <p>
+                The polynomial contribution may cause
+                a component of a solution to increase
+                initially before eventually decaying.
+            </p>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-sd4-positive-eigenvalue">
+
+            <title>Positive Repeated Eigenvalues</title>
+
+            <p>
+                Suppose <m>\lambda&gt;0</m>.
+                Both scalar factors satisfy
+                <md>
+                    \lim_{t\to\infty}e^{\lambda t}
+                    =\infty
+                </md>
+                and
+                <md>
+                    \lim_{t\to\infty}te^{\lambda t}
+                    =\infty.
+                </md>
+            </p>
+
+            <p>
+                Consequently, every nonzero solution
+                grows without bound in magnitude.
+            </p>
+
+            <p>
+                If <m>c_2\ne0</m>, the
+                polynomial-exponential contribution
+                eventually dominates the ordinary
+                exponential contribution.
+            </p>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-sd4-zero-eigenvalue">
+
+            <title>A Repeated Eigenvalue of Zero</title>
+
+            <p>
+                When <m>\lambda=0</m>, the exponential
+                factor becomes
+                <md>
+                    e^{0t}=1.
+                </md>
+            </p>
+
+            <p>
+                If the coefficient matrix has two
+                independent eigenvectors associated
+                with this eigenvalue, then
+                <m>A=0</m>, and every solution is
+                constant.
+            </p>
+
+            <p>
+                If the coefficient matrix is defective,
+                however, the general solution becomes
+                <md>
+                    <mrow>
+                        \vec{x}(t)
+                        \amp=
+                        c_1\vec{v}
+                        +c_2(t\vec{v}+\vec{w})
+                    </mrow>
+                    <mrow>
+                        \amp=
+                        (c_1+c_2t)\vec{v}
+                        +c_2\vec{w}.
+                    </mrow>
+                </md>
+            </p>
+
+            <p>
+                Thus, solutions may change linearly
+                with time even though the only
+                eigenvalue is zero.
+            </p>
+
+            <example xml:id="ex-sd4-zero-repeated-eigenvalue">
+
+                <statement>
+
+                    <p>
+                        Determine the general solution
+                        to the system
+                        <md>
+                            \vec{x}'=
+                            \begin{pmatrix}
+                                0 \amp 1\\
+                                0 \amp 0
+                            \end{pmatrix}
+                            \vec{x}.
+                        </md>
+                    </p>
+
+                </statement>
+
+                <solution>
+
+                    <p>
+                        The repeated eigenvalue is
+                        <m>\lambda=0</m>.
+                        An eigenvector and corresponding
+                        generalized eigenvector are
+                        <md>
+                            \vec{v}=
+                            \begin{pmatrix}1\\0\end{pmatrix},
+                            \qquad
+                            \vec{w}=
+                            \begin{pmatrix}0\\1\end{pmatrix}.
+                        </md>
+                    </p>
+
+                    <p>
+                        Therefore, the general solution is
+                        <md>
+                            <mrow>
+                                \vec{x}(t)
+                                \amp=
+                                c_1\begin{pmatrix}1\\0\end{pmatrix}
+                                +
+                                c_2\begin{pmatrix}t\\1\end{pmatrix}
+                            </mrow>
+                            <mrow>
+                                \amp=
+                                \begin{pmatrix}
+                                    c_1+c_2t\\
+                                    c_2
+                                \end{pmatrix}.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        When <m>c_2=0</m>, the solution
+                        is constant. Otherwise, the
+                        first component changes linearly
+                        with time while the second
+                        component remains constant.
+                    </p>
+
+                </solution>
+
+            </example>
+
+            <p>
+                This example demonstrates that knowing
+                the eigenvalues alone may not be enough
+                to completely characterize the behavior
+                of a system.
+            </p>
+
+        </subsubsection>
+
+        <subsubsection xml:id="sec-sd4-asymptotic-directions">
+
+            <title>Long-Term Direction of Solutions</title>
+
+            <p>
+                Consider again the general solution
+                for a defective matrix:
+                <md>
+                    \vec{x}(t)=
+                    e^{\lambda t}
+                    \left[
+                        (c_1+c_2t)\vec{v}+c_2\vec{w}
+                    \right].
+                </md>
+            </p>
+
+            <p>
+                When <m>c_2=0</m>, the solution remains
+                along the eigenvector direction for
+                all time.
+            </p>
+
+            <p>
+                When <m>c_2\ne0</m>, the contribution
+                in the eigenvector direction becomes
+                dominant relative to the contribution
+                in the generalized eigenvector direction.
+            </p>
+
+            <p>
+                To see why, divide the solution by
+                <m>te^{\lambda t}</m>:
+                <md>
+                    \frac{\vec{x}(t)}{te^{\lambda t}}
+                    =
+                    \left(\frac{c_1}{t}+c_2\right)\vec{v}
+                    +
+                    \frac{c_2}{t}\vec{w}.
+                </md>
+            </p>
+
+            <p>
+                As <m>t\to\infty</m>, the right-hand
+                side approaches <m>c_2\vec{v}</m>.
+            </p>
+
+            <p>
+                Consequently, the direction of the
+                state approaches the line determined
+                by the eigenvector, even though the
+                solution generally does not remain
+                along that line.
+            </p>
+
+            <p>
+                We will use this observation when
+                interpreting phase portraits of
+                systems with repeated eigenvalues.
+            </p>
+
+        </subsubsection>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- CONNECTION TO SECOND-ORDER EQUATIONS           -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd4-second-order-connection">
+
+        <title>Connecting Repeated Eigenvalues and Repeated Characteristic Roots</title>
+
+        <p>
+            The appearance of the factor
+            <m>te^{\lambda t}</m> should be familiar
+            from our study of second-order homogeneous
+            differential equations in SO1.
+        </p>
+
+        <p>
+            Consider the differential equation
+            <md>
+                y''+4y'+4y=0.
+            </md>
+        </p>
+
+        <p>
+            Its characteristic equation is
+            <md>
+                r^2+4r+4=(r+2)^2=0.
+            </md>
+        </p>
+
+        <p>
+            Since the characteristic root is repeated,
+            the general solution is
+            <md>
+                y(t)=c_1e^{-2t}+c_2te^{-2t}.
+            </md>
+        </p>
+
+        <p>
+            We can also represent the differential
+            equation as a system of first-order
+            differential equations.
+        </p>
+
+        <p>
+            Let
+            <md>
+                x_1=y,\qquad x_2=y'.
+            </md>
+        </p>
+
+        <p>
+            Then
+            <md>
+                <mrow>
+                    x_1'\amp=x_2
+                </mrow>
+                <mrow>
+                    x_2'\amp=-4x_1-4x_2,
+                </mrow>
+            </md>
+            or, equivalently,
+            <md>
+                \vec{x}'=
+                \begin{pmatrix}
+                    0 \amp 1\\
+                    -4 \amp -4
+                \end{pmatrix}
+                \vec{x}.
+            </md>
+        </p>
+
+        <p>
+            The characteristic polynomial of the
+            coefficient matrix is
+            <md>
+                p(r)=r^2+4r+4=(r+2)^2.
+            </md>
+        </p>
+
+        <p>
+            Thus, the repeated characteristic root
+            of the original differential equation
+            becomes the repeated eigenvalue of the
+            coefficient matrix.
+        </p>
+
+        <p>
+            To find an eigenvector, solve
+            <md>
+                \begin{pmatrix}
+                    2 \amp 1\\
+                    -4 \amp -2
+                \end{pmatrix}
+                \vec{v}=\vec{0}.
+            </md>
+        </p>
+
+        <p>
+            The eigenspace is one-dimensional,
+            and we may choose
+            <md>
+                \vec{v}=
+                \begin{pmatrix}1\\-2\end{pmatrix}.
+            </md>
+        </p>
+
+        <p>
+            To determine a generalized eigenvector,
+            solve
+            <md>
+                \begin{pmatrix}
+                    2 \amp 1\\
+                    -4 \amp -2
+                \end{pmatrix}
+                \vec{w}
+                =
+                \begin{pmatrix}1\\-2\end{pmatrix}.
+            </md>
+        </p>
+
+        <p>
+            Choosing
+            <md>
+                \vec{w}=
+                \begin{pmatrix}0\\1\end{pmatrix}
+            </md>
+            satisfies the required relationship.
+        </p>
+
+        <p>
+            Consequently, the general solution to
+            the system is
+            <md>
+                <mrow>
+                    \vec{x}(t)
+                    \amp=
+                    c_1e^{-2t}
+                    \begin{pmatrix}1\\-2\end{pmatrix}
+                    +
+                    c_2e^{-2t}
+                    \left[
+                        t\begin{pmatrix}1\\-2\end{pmatrix}
+                        +
+                        \begin{pmatrix}0\\1\end{pmatrix}
+                    \right]
+                </mrow>
+                <mrow>
+                    \amp=
+                    c_1e^{-2t}
+                    \begin{pmatrix}1\\-2\end{pmatrix}
+                    +
+                    c_2e^{-2t}
+                    \begin{pmatrix}t\\1-2t\end{pmatrix}.
+                </mrow>
+            </md>
+        </p>
+
+        <p>
+            Since <m>x_1=y</m>, the first component
+            of the solution gives
+            <md>
+                y(t)=c_1e^{-2t}+c_2te^{-2t}.
+            </md>
+        </p>
+
+        <p>
+            This is precisely the solution obtained
+            using the characteristic equation method
+            developed in SO1.
+        </p>
+
+        <p>
+            In both settings, the polynomial factor
+            provides an additional independent solution
+            when an ordinary exponential solution is
+            insufficient.
+        </p>
+
+        <p>
+            From the perspective of systems, this
+            additional solution arises from the
+            relationship between an eigenvector and
+            a generalized eigenvector.
+        </p>
+
+    </subsection>
+
+
+    <!-- ============================================== -->
+    <!-- SYNTHESIS                                      -->
+    <!-- ============================================== -->
+
+    <subsection xml:id="sec-sd4-synthesis">
+
+        <title>Synthesizing the Eigenvalue Methods</title>
+
+        <p>
+            Throughout SD3 and SD4, our goal has been
+            to construct enough independent real-valued
+            solutions to represent every possible
+            initial state.
+        </p>
+
+        <p>
+            The eigenvalues and eigenvectors of the
+            coefficient matrix determine how those
+            independent solutions are constructed.
+        </p>
+
+        <table xml:id="tab-sd-eigenvalue-solution-methods">
+
+            <title>
+                Constructing Solutions to
+                <m>2\times2</m> Linear Systems
+            </title>
+
+            <tabular>
+
+                <row header="yes" bottom="minor">
+                    <cell>Eigenvalue structure</cell>
+                    <cell>Independent solutions</cell>
+                </row>
+
+                <row bottom="minor">
+
+                    <cell>
+                        Distinct real eigenvalues
+                    </cell>
+
+                    <cell>
+                        <m>e^{\lambda_1t}\vec{v}_1</m>
+                        and
+                        <m>e^{\lambda_2t}\vec{v}_2</m>
+                    </cell>
+
+                </row>
+
+                <row bottom="minor">
+
+                    <cell>
+                        Complex conjugate eigenvalues
+                    </cell>
+
+                    <cell>
+                        Real and imaginary parts of
+                        <m>e^{\lambda t}\vec{v}</m>
+                    </cell>
+
+                </row>
+
+                <row bottom="minor">
+
+                    <cell>
+                        Repeated real eigenvalue,
+                        two independent eigenvectors
+                    </cell>
+
+                    <cell>
+                        <m>e^{\lambda t}\vec{v}_1</m>
+                        and
+                        <m>e^{\lambda t}\vec{v}_2</m>
+                    </cell>
+
+                </row>
+
+                <row bottom="minor">
+
+                    <cell>
+                        Repeated real eigenvalue,
+                        one independent eigenvector
+                    </cell>
+
+                    <cell>
+                        <m>e^{\lambda t}\vec{v}</m>
+                        and
+                        <m>e^{\lambda t}(t\vec{v}+\vec{w})</m>
+                    </cell>
+
+                </row>
+
+            </tabular>
+
+        </table>
+
+        <p>
+            In every case, the general solution is
+            constructed as a linear combination of
+            two independent real-valued solutions.
+        </p>
+
+        <p>
+            The differences between the methods arise
+            from differences in the eigenstructure of
+            the coefficient matrix, rather than from
+            differences in the underlying principle
+            of superposition.
+        </p>
+
+        <assemblage xml:id="alg-sd4-repeated-eigenvalue-method">
+
+            <title>Solving Systems with Repeated Real Eigenvalues</title>
+
+            <p>
+                <ol>
+                    <li>
+                        <p>
+                            Determine the characteristic
+                            polynomial and identify
+                            the repeated eigenvalue.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Solve
+                            <m>(A-\lambda I)\vec{v}=\vec{0}</m>
+                            to determine the corresponding
+                            eigenspace.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Determine the number of
+                            linearly independent
+                            eigenvectors.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            If two independent
+                            eigenvectors are available,
+                            construct the general solution
+                            using
+                            <md>
+                                \vec{x}(t)=
+                                c_1e^{\lambda t}\vec{v}_1+
+                                c_2e^{\lambda t}\vec{v}_2.
+                            </md>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            If only one independent
+                            eigenvector is available,
+                            determine a generalized
+                            eigenvector satisfying
+                            <md>
+                                (A-\lambda I)\vec{w}
+                                =\vec{v}.
+                            </md>
+                            Then construct the general
+                            solution
+                            <md>
+                                \vec{x}(t)=
+                                c_1e^{\lambda t}\vec{v}
+                                +
+                                c_2e^{\lambda t}
+                                (t\vec{v}+\vec{w}).
+                            </md>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            If an initial condition is
+                            provided, use it to determine
+                            the constants.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+
+        </assemblage>
+
+        <p>
+            We now have methods for constructing
+            solutions to homogeneous linear systems
+            of two differential equations with
+            constant coefficients, regardless of
+            their eigenvalue structure.
+        </p>
+
+        <p>
+            However, explicitly solving a system is
+            not always necessary to understand its
+            behavior.
+        </p>
+
+        <p>
+            The eigenvalues and eigenvectors already
+            provide information about invariant
+            directions, growth, decay, oscillation,
+            and long-term behavior.
+        </p>
+
+        <p>
+            In SD5, we will use this information to
+            investigate how an entire family of
+            solutions evolves in the state plane.
+        </p>
+
+    </subsection>
+
 </section>

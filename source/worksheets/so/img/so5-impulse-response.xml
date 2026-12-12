@@ -1,0 +1,40 @@
+<prefigure xmlns="https://prefigure.org"
+           label="so5-wksht-impulse-response">
+
+    <diagram dimensions="(550,260)" margins="15">
+
+        <definition>h(t)=exp(-t)-exp(-2*t)</definition>
+
+        <coordinates bbox="(-0.3,-0.05,6.5,0.35)">
+
+            <axes at="axes" xlabel="t" ylabel="y"/>
+
+            <graph at="impulse-response"
+                   function="h"
+                   domain="(0,6)"
+                   stroke="black"
+                   thickness="3"/>
+
+            <label anchor="(2,0.26)">
+                <m>h(t)=e^{-t}-e^{-2t}</m>
+            </label>
+
+        </coordinates>
+
+        <annotations>
+
+            <annotation ref="axes">
+                Time and response axes.
+            </annotation>
+
+            <annotation ref="impulse-response">
+                The impulse response begins at zero,
+                increases to a positive maximum,
+                and then decays toward zero.
+            </annotation>
+
+        </annotations>
+
+    </diagram>
+
+</prefigure>

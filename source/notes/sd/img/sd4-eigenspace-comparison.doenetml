@@ -1,0 +1,96 @@
+<p>
+    Both matrices have the repeated eigenvalue
+    <m>\lambda=2</m>. Investigate how each matrix
+    acts on the same vector.
+</p>
+
+<slider name="x"
+        from="-2" to="2" step="0.5"
+        initialValue="1" showValue="true">
+    <label>First component</label>
+</slider>
+
+<slider name="y"
+        from="-2" to="2" step="0.5"
+        initialValue="2" showValue="true">
+    <label>Second component</label>
+</slider>
+
+<p>
+    <math>
+        \vec{u}=
+        \begin{pmatrix}$x\\$y\end{pmatrix}
+    </math>
+</p>
+
+<p>
+    Matrix A:
+    <math>
+        A=\begin{pmatrix}2&amp;0\\0&amp;2\end{pmatrix}
+    </math>
+</p>
+
+<graph xmin="-7" xmax="7" ymin="-7" ymax="7">
+
+    <xLabel>x_1</xLabel>
+    <yLabel>x_2</yLabel>
+
+    <vector name="inputA"
+            tail="(0,0)"
+            head="($x,$y)"
+            styleNumber="2"
+            fixed="true"/>
+
+    <vector name="outputA"
+            tail="(0,0)"
+            head="(2*$x,2*$y)"
+            styleNumber="3"
+            fixed="true"/>
+
+    <legend position="upperright">
+        <label forObject="$inputA">Input vector</label>
+        <label forObject="$outputA">Transformed vector</label>
+    </legend>
+
+</graph>
+
+<p>
+    Matrix B:
+    <math>
+        B=\begin{pmatrix}2&amp;1\\0&amp;2\end{pmatrix}
+    </math>
+</p>
+
+<graph xmin="-7" xmax="7" ymin="-7" ymax="7">
+
+    <xLabel>x_1</xLabel>
+    <yLabel>x_2</yLabel>
+
+    <vector name="inputB"
+            tail="(0,0)"
+            head="($x,$y)"
+            styleNumber="2"
+            fixed="true"/>
+
+    <vector name="outputB"
+            tail="(0,0)"
+            head="(2*$x+$y,2*$y)"
+            styleNumber="3"
+            fixed="true"/>
+
+    <legend position="upperright">
+        <label forObject="$inputB">Input vector</label>
+        <label forObject="$outputB">Transformed vector</label>
+    </legend>
+
+</graph>
+
+<p>
+    For which nonzero vectors is the transformed vector
+    twice the original vector in both graphs?
+</p>
+
+<p>
+    Can you find two linearly independent eigenvectors
+    for each matrix?
+</p>

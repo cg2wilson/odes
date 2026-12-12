@@ -1,0 +1,70 @@
+<p>
+    Explore a solution of the form
+    <m>\vec{x}(t)=ce^{\lambda t}(1,1)</m>.
+</p>
+
+<slider name="lambda"
+        from="-1" to="0.5"
+        step="0.25"
+        initialValue="-0.5"
+        showValue="true">
+    <label>Eigenvalue</label>
+</slider>
+
+<slider name="c"
+        from="-1" to="1"
+        step="0.25"
+        initialValue="1"
+        showValue="true">
+    <label>Initial coefficient</label>
+</slider>
+
+<slider name="t"
+        from="0" to="3"
+        step="0.05"
+        initialValue="0"
+        showValue="true">
+    <label>Time</label>
+</slider>
+
+<math name="a" simplify>
+    $c*e^($lambda*$t)
+</math>
+
+<graph xmin="-5" xmax="5"
+       ymin="-5" ymax="5">
+
+    <xLabel>x_1</xLabel>
+    <yLabel>x_2</yLabel>
+
+    <function styleNumber="2">
+        x
+    </function>
+
+    <point name="initial"
+           fixed="true"
+           styleNumber="3">
+        ($c,$c)
+    </point>
+
+    <vector tail="(0,0)"
+            head="($a,$a)"
+            fixed="true"/>
+
+    <point name="state"
+           fixed="true">
+        ($a,$a)
+    </point>
+
+</graph>
+
+<p>
+    Current state:
+    <math simplify>($a,$a)</math>.
+</p>
+
+<p>
+    Investigate positive, negative, and zero eigenvalues.
+    Which properties of the solution change?
+    Which properties remain unchanged?
+</p>

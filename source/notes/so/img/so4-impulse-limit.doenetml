@@ -1,0 +1,60 @@
+<p>
+    Investigate the family of rectangular pulses
+    <m>
+        p_\varepsilon(t)=
+        \frac{1}{\varepsilon}
+        [u(t-2)-u(t-2-\varepsilon)]
+    </m>.
+</p>
+
+<slider name="eps"
+        from="0.1"
+        to="2"
+        step="0.1"
+        initialValue="1"
+        showValue="true">
+    <label>Pulse duration</label>
+</slider>
+
+<graph xmin="-0.5"
+       xmax="5"
+       ymin="-1"
+       ymax="11">
+
+    <xLabel>t</xLabel>
+    <yLabel>p(t)</yLabel>
+
+    <function styleNumber="1">
+        (sign(x-2)-sign(x-2-$eps))/(2*$eps)
+    </function>
+
+</graph>
+
+<p>
+    Pulse duration:
+    <math simplify>$eps</math>
+</p>
+
+<p>
+    Pulse height:
+    <math simplify>1/$eps</math>
+</p>
+
+<p>
+    Integral of the pulse:
+    <math simplify>$eps*(1/$eps)</math>
+</p>
+
+<p>
+    Decrease the duration of the pulse.
+    What happens to its height?
+</p>
+
+<p>
+    What happens to the integral of the pulse?
+</p>
+
+<p>
+    Can the limiting object be represented
+    by an ordinary function?
+</p>
