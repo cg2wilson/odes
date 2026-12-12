@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+</style>
+<script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
+startMathJax({
+hasWebworkReps: false,
+hasSage: false,
+isReact: false,
+htmlPresentation: false,
+lang: "en-US",
+});
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/style.css">
+<script onload="onLoad()" type="module" src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/doenet-standalone.js"></script><script>function onLoad() {window.renderDoenetViewerToContainer(document.querySelector(".doenetml-applet"))}</script>
+</head>
+<body class="ptx-content ignore-math">
+<div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lrbrace}[1]{\left\lbrace #1 \right\rbrace}
+\newcommand{\lrpar}[1]{\left( #1 \right)}
+\newcommand{\lrangle}[1]{\left\langle #1 \right\rangle}
+\newcommand{\inv}[1]{#1^{-1}}
+\newcommand{\ds}{\displaystyle}
+\renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div style="aspect-ratio: 0.6;"><div class="doenetml-applet" data-doenet-add-virtual-keyboard="false" data-doenet-send-resize-events="true">
+<div class="doenetml-loading" style="text-align:center">
+<p><img src="https://www.doenet.org/Doenet_Logo_Frontpage.png"></p>
+<p>Waiting on the page to load...</p>
+</div>
+<script type="text/doenetml">
+
+                    <p>
+    Change the coefficients of the eigenvectors
+    to investigate different initial states.
+</p>
+
+<slider name="c1" from="-1" to="1" step="0.25"
+        initialValue="0.5" showValue="true">
+    <label>Coefficient of (1,1)</label>
+</slider>
+
+<slider name="c2" from="-2" to="2" step="0.25"
+        initialValue="1" showValue="true">
+    <label>Coefficient of (1,-1)</label>
+</slider>
+
+<slider name="t" from="0" to="0.5" step="0.01"
+        initialValue="0" showValue="true">
+    <label>Time t</label>
+</slider>
+
+<math name="a" simplify>$c1*e^(3*$t)</math>
+<math name="b" simplify>$c2*e^(-$t)</math>
+
+<math name="x1" simplify>$a+$b</math>
+<math name="x2" simplify>$a-$b</math>
+
+<graph xmin="-7" xmax="7" ymin="-7" ymax="7">
+
+    <xLabel>x_1</xLabel>
+    <yLabel>x_2</yLabel>
+
+    <function styleNumber="2">x</function>
+
+    <function styleNumber="3">-x</function>
+
+    <curve parMin="0" parMax="0.5"
+           styleNumber="1">
+        ($c1*e^(3*x)+$c2*e^(-x),
+         $c1*e^(3*x)-$c2*e^(-x))
+    </curve>
+
+    <point fixed="true" styleNumber="3">
+        ($c1+$c2,$c1-$c2)
+    </point>
+
+    <point fixed="true" styleNumber="1">
+        ($x1,$x2)
+    </point>
+
+    <vector tail="($x1,$x2)"
+            head="($x1+0.15*($x1+2*$x2),
+                   $x2+0.15*(2*$x1+$x2))"
+            fixed="true"
+            styleNumber="1"/>
+
+</graph>
+
+<p>
+    Initial state:
+    <math simplify>($c1+$c2,$c1-$c2)</math>
+</p>
+
+<p>
+    Current state:
+    <math simplify>($x1,$x2)</math>
+</p>
+
+<p>
+    Set either coefficient equal to zero.
+    What happens to the trajectory?
+</p>
+
+                </script>
+</div></div>
+</body>
+</html>

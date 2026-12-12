@@ -19,22 +19,64 @@
 </head>
 <body class="ignore-math">
 <article class="definition definition-like"><h2 class="heading">
-<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.6.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Overdamped/Critically Damped/Underdamped Systems.</span>
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.6.14</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Overdamped, Critically Damped, and Underdamped Systems.</span>
 </h2>
 <div class="para logical">
-<div class="para">Consider a mass-spring-damper system with mass <span class="process-math">\(m\text{,}\)</span> damping coefficient <span class="process-math">\(c\text{,}\)</span> and spring constant <span class="process-math">\(k\text{,}\)</span> modeled by the equation</div>
+<div class="para">Consider a free mass-spring-damper system with <span class="process-math">\(m,k,c&gt;0\text{.}\)</span>
+</div>
+<ul class="disc" id="def-over-critical-under-damped-5-1-2">
+<li>
+<div class="para logical">
+<div class="para">The system is <dfn class="terminology">overdamped</dfn> if</div>
 <div class="displaymath process-math">
 \begin{equation*}
-y'' + 2\lambda y' +\omega^2 y = 0
+\lambda^2&gt;\omega_0^2.
 \end{equation*}
 </div>
-<div class="para">with <span class="process-math">\(\lambda = \dfrac{c}{2m}\)</span> and <span class="process-math">\(\omega = \sqrt{k/m}\text{.}\)</span>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#def-over-critical-under-damped-5-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#def-over-critical-under-damped-5-1-2-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li>
+<div class="para logical">
+<div class="para">The system is <dfn class="terminology">critically damped</dfn> if</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\lambda^2=\omega_0^2.
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#def-over-critical-under-damped-5-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#def-over-critical-under-damped-5-1-2-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li>
+<div class="para logical">
+<div class="para">The system is <dfn class="terminology">underdamped</dfn> if</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\lambda^2&lt;\omega_0^2.
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#def-over-critical-under-damped-5-1-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#def-over-critical-under-damped-5-1-2-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#def-over-critical-under-damped-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para">The system is said to be <dfn class="terminology">overdamped</dfn> if <span class="process-math">\(\lambda^2 \gt \omega^2\text{,}\)</span> <dfn class="terminology">critically damped</dfn> if <span class="process-math">\(\lambda^2 = \omega^2\text{,}\)</span> and <dfn class="terminology">underdamped</dfn> if <span class="process-math">\(\lambda^2 \lt \omega^2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#def-over-critical-under-damped-5-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para logical">
+<div class="para">Equivalently, the three cases correspond to</div>
+<div class="displaymath process-math">
+\begin{equation*}
+c^2&gt;4mk,\qquad
+c^2=4mk,\qquad
+c^2&lt;4mk,
+\end{equation*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Definition 3.6.2: Overdamped/Critically Damped/Underdamped Systems"><a tabindex="-1" href="#def-over-critical-under-damped" title="Copy heading and permalink for Definition 3.6.2: Overdamped/Critically Damped/Underdamped Systems" aria-label="Copy heading and permalink for Definition 3.6.2: Overdamped/Critically Damped/Underdamped Systems">🔗</a></div>
+<div class="para">respectively.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#def-over-critical-under-damped-5-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Definition 3.6.14: Overdamped, Critically Damped, and Underdamped Systems"><a tabindex="-1" href="#def-over-critical-under-damped" title="Copy heading and permalink for Definition 3.6.14: Overdamped, Critically Damped, and Underdamped Systems" aria-label="Copy heading and permalink for Definition 3.6.14: Overdamped, Critically Damped, and Underdamped Systems">🔗</a></div>
 </article><span class="incontext"><a class="internal" href="so6.html#def-over-critical-under-damped">In Context</a></span>
 </body>
 </html>

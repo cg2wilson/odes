@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+</style>
+<script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
+startMathJax({
+hasWebworkReps: false,
+hasSage: false,
+isReact: false,
+htmlPresentation: false,
+lang: "en-US",
+});
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/style.css">
+<script onload="onLoad()" type="module" src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/doenet-standalone.js"></script><script>function onLoad() {window.renderDoenetViewerToContainer(document.querySelector(".doenetml-applet"))}</script>
+</head>
+<body class="ptx-content ignore-math">
+<div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lrbrace}[1]{\left\lbrace #1 \right\rbrace}
+\newcommand{\lrpar}[1]{\left( #1 \right)}
+\newcommand{\lrangle}[1]{\left\langle #1 \right\rangle}
+\newcommand{\inv}[1]{#1^{-1}}
+\newcommand{\ds}{\displaystyle}
+\renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div style="aspect-ratio: 0.75;"><div class="doenetml-applet" data-doenet-add-virtual-keyboard="false" data-doenet-send-resize-events="true">
+<div class="doenetml-loading" style="text-align:center">
+<p><img src="https://www.doenet.org/Doenet_Logo_Frontpage.png"></p>
+<p>Waiting on the page to load...</p>
+</div>
+<script type="text/doenetml">
+
+                    <p>
+    Consider the general solution
+    <math>
+        \vec{x}(t)=
+        c_1e^{-t}\begin{pmatrix}1\\0\end{pmatrix}
+        +
+        c_2e^{-t}\begin{pmatrix}t\\1\end{pmatrix}.
+    </math>
+</p>
+
+<slider name="c1"
+        from="-3" to="3" step="0.5"
+        initialValue="1" showValue="true">
+    <label>Coefficient c1</label>
+</slider>
+
+<slider name="c2"
+        from="-3" to="3" step="0.5"
+        initialValue="2" showValue="true">
+    <label>Coefficient c2</label>
+</slider>
+
+<slider name="t"
+        from="0" to="5" step="0.1"
+        initialValue="0.5" showValue="true">
+    <label>Time</label>
+</slider>
+
+<math name="mode1X" simplify>
+    $c1*e^(-$t)
+</math>
+
+<math name="mode2X" simplify>
+    $c2*$t*e^(-$t)
+</math>
+
+<math name="mode2Y" simplify>
+    $c2*e^(-$t)
+</math>
+
+<math name="totalX" simplify>
+    $mode1X+$mode2X
+</math>
+
+<graph xmin="-4" xmax="4" ymin="-4" ymax="4">
+
+    <xLabel>x_1</xLabel>
+    <yLabel>x_2</yLabel>
+
+    <vector name="mode1"
+            tail="(0,0)"
+            head="($mode1X,0)"
+            styleNumber="2"
+            fixed="true"/>
+
+    <vector name="mode2"
+            tail="(0,0)"
+            head="($mode2X,$mode2Y)"
+            styleNumber="3"
+            fixed="true"/>
+
+    <lineSegment
+        endpoints="($mode1X,0) ($totalX,$mode2Y)"
+        styleNumber="3"
+        fixed="true"/>
+
+    <lineSegment
+        endpoints="($mode2X,$mode2Y) ($totalX,$mode2Y)"
+        styleNumber="2"
+        fixed="true"/>
+
+    <vector name="total"
+            tail="(0,0)"
+            head="($totalX,$mode2Y)"
+            styleNumber="4"
+            fixed="true"/>
+
+    <legend position="upperright">
+        <label forObject="$mode1">
+            Eigenvector mode
+        </label>
+        <label forObject="$mode2">
+            Generalized mode
+        </label>
+        <label forObject="$total">
+            Complete state
+        </label>
+    </legend>
+
+</graph>
+
+<p>
+    Set c2 equal to zero. How does the direction
+    of the state change as time increases?
+</p>
+
+<p>
+    Now set c1 equal to zero and c2 equal to one.
+    Does the state remain along a fixed line?
+</p>
+
+<p>
+    For arbitrary choices of c1 and c2, what
+    happens to the state as time increases?
+</p>
+
+                </script>
+</div></div>
+</body>
+</html>

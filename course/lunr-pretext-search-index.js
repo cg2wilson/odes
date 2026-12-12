@@ -4273,7 +4273,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "3.3",
   "title": "SO3: The Laplace Transform (Second-Order Equations)",
-  "body": " SO3: The Laplace Transform (Second-Order Equations)     I can use the Laplace transform to solve second-order, linear differential equations.      The Laplace Transform for Second-Order Derivatives   Laplace Transform of a Second Derivative  Using the techniques developed in , it can be shown that, given a function ,      We'll use the Laplace transform to solve the equation with and .  Transform each component:  and so that we have and   Decomposing and working the algebra gives which, after comparing to , gives the solution      "
+  "body": " SO3: The Laplace Transform (Second-Order Equations)     I can use the Laplace transform to solve second-order, linear differential equations.         In SO1, we investigated how the characteristic polynomial associated with a linear homogeneous differential equation determines the structure of its solution family.  In SO2, we extended this investigation to nonhomogeneous differential equations by decomposing their general solutions into homogeneous and particular components.  Both approaches allow us to solve initial value problems. However, the initial conditions are typically incorporated only after we have determined the general solution.  Consider, for example, the initial value problem   Using the methods developed in SO1 and SO2, we would first determine the characteristic roots and construct the homogeneous solution   We would then determine a particular solution, and combine these components to obtain the general solution   Finally, we would use the initial conditions to determine the values of the arbitrary constants.  This approach is effective, but it treats the differential equation, forcing term, and initial conditions in separate stages.  Recall that in FO3 we developed an alternative approach to solving first-order linear differential equations: the Laplace transform. By changing the representation of a differential equation, we were able to transform an initial value problem into an algebraic equation.  We now extend that approach to second-order linear differential equations.   Two approaches to solving a linear nonhomogeneous initial value problem.        Initial value problem    Construct homogeneous  and particular solutions   Construct the  general solution   Apply the  initial conditions    Apply the  Laplace transform   Solve the  algebraic equation   Apply the inverse  Laplace transform    Solution to the IVP                             Our guiding question throughout this section is: What becomes easier when we change the representation of a second-order initial value problem?        The Laplace Transform for Second-Order Derivatives  Recall that the Laplace transform of a function is defined by whenever the integral converges.  In , we developed the relationship   This relationship is particularly important because differentiation in the time domain becomes multiplication by in the Laplace domain, together with a correction involving the initial value of the function.   Extending the First-Derivative Formula  A second derivative is itself the derivative of a first derivative. Consequently, we can apply the first-derivative transform formula to the function .  Doing so gives   Substituting the formula for the Laplace transform of the first derivative gives    Laplace Transform of a Second Derivative   Suppose and are continuous and of exponential order on , and is piecewise continuous on every bounded interval.  For sufficiently large , where .    Notice that both initial values, and , appear naturally in the transformed expression.  This is not an additional step imposed upon the solution process. Rather, the initial values arise directly from the relationship between differentiation and the Laplace transform.   Transforming a Second Derivative   Suppose   Express the Laplace transform of in terms of .    Applying the second-derivative transform formula gives   Although we do not know the function , we can express the transform of its second derivative using the transform of the original function and its initial values.      Recognizing a General Pattern  The same reasoning can be applied to higher-order derivatives.  For example,   More generally, under appropriate regularity and growth assumptions,   There are two important features of this relationship.   An th derivative introduces the factor multiplying .    The initial values of the function and its first derivatives appear in the transformed expression.     Thus, the information needed to specify an initial value problem is precisely the information that appears when its derivatives are transformed.  Although our primary focus in this section is second-order differential equations, this pattern explains why the Laplace transform approach extends naturally to higher-order linear equations.        Transforming an Entire Initial Value Problem  Consider the general second-order linear constant-coefficient initial value problem where .  We will use   Applying the Laplace transform to both sides of the differential equation and using linearity gives   Applying the derivative transform formulas produces   Collecting the terms involving , we obtain   Solving this algebraic equation for gives    The Transformed Second-Order Initial Value Problem  Given the initial value problem its Laplace transform satisfies provided the relevant transforms exist.  The solution to the original initial value problem is obtained by computing    Notice that the transformed equation simultaneously incorporates three sources of information.   Information contained in the transformed initial value problem.    Information  Transformed expression    Differential equation coefficients     Initial conditions     Forcing term      Rather than constructing a general solution and subsequently imposing initial conditions, we have incorporated all the information defining the initial value problem into a single algebraic equation.       Recognizing the Characteristic Polynomial  In SO1, we associated the differential equation with the characteristic polynomial   Now consider the transformed initial value problem developed in the previous subsection:   The denominator contains precisely the characteristic polynomial associated with the differential equation, evaluated at rather than .  Consequently, we can rewrite the transformed equation as   The algebraic structure that determined the form of the homogeneous solution in SO1 has not disappeared. It is now encoded in the denominator of the transformed equation.   Distinct Real Characteristic Roots    Use the Laplace transform to solve the initial value problem     Transforming the differential equation gives   Collecting terms and solving for gives   Using partial fraction decomposition, we obtain   Applying the inverse Laplace transform gives   The factors and correspond to the characteristic roots and .    Recall that in SO1, distinct real characteristic roots and produced solutions of the form   In the Laplace domain, the corresponding partial fraction decomposition has the form   Taking the inverse transform recovers the same exponential functions.    Repeated Real Characteristic Roots  When a characteristic root repeats, the transformed equation contains a repeated denominator factor.    Use the Laplace transform to solve the initial value problem     Transforming the equation gives   Factoring the denominator gives   Rewriting the numerator,   Recall the transform pairs   Consequently,     The additional factor of that appeared in SO1 when a characteristic root repeated now arises from the repeated denominator factor in the Laplace domain.  More generally, recall that   Thus, higher powers of a denominator factor correspond to higher powers of multiplying an exponential function.    Complex Characteristic Roots    Use the Laplace transform to solve the initial value problem     Transforming the differential equation and incorporating the initial conditions gives   Completing the square in the denominator produces   Rewriting the numerator gives   Recall the transform pairs   Taking the inverse Laplace transform gives     The characteristic roots associated with this differential equation are   The real part of these roots appears in the exponential factor of the solution, while the imaginary part determines the angular frequency of its oscillations.  These same quantities are visible in the completed-square representation of the denominator.    Two Representations of the Same Structure  The characteristic-root approach and the Laplace transform approach are not unrelated methods.  They reveal the same underlying mathematical structure through different representations.   Correspondence between characteristic roots, transformed expressions, and time-domain functions.    Root structure  Laplace domain  Time domain    Simple real root           Repeated real root           Complex roots           Complex roots            The following interactive allows us to investigate how the characteristic polynomial changes as the coefficients of a differential equation change.   Investigating the characteristic polynomial associated with a second-order differential equation.     Cancellation of Denominator Factors  A characteristic root identifies a possible component of a homogeneous solution. It does not guarantee that the component appears in every solution.  For example, consider   Transforming gives   Consequently,   The characteristic root remains a root of the characteristic polynomial, but the corresponding exponential component is absent from this particular solution.  In the Laplace domain, this absence is represented by cancellation of the corresponding denominator factor.         Separating the Effects of Initial Conditions and Forcing  In SO2, we developed the decomposition where is a solution to the associated homogeneous equation and is a particular solution to the nonhomogeneous equation.  We also investigated a more specific decomposition of an initial value problem: separating the influence of its initial conditions from the influence of its forcing term.  The Laplace transform makes this second decomposition especially transparent.  Recall that   Separating the terms in the numerator gives   The first term depends on the initial conditions but not on the forcing function. The second term depends on the forcing function but not on the initial conditions.  By linearity of the inverse Laplace transform, we can write where   The function is the zero-input response: the solution to the associated homogeneous equation with the original initial conditions.  The function is the zero-state response: the solution to the nonhomogeneous equation with zero initial conditions.   Separating the Two Contributions   Solve the initial value problem and identify its zero-input and zero-state responses.    Applying the Laplace transform gives   Therefore,   The first term can be decomposed as   Consequently, the zero-input response is   The second term can be decomposed as   Consequently, the zero-state response is   Combining the two contributions gives     Notice that the zero-state response is not simply the constant particular solution .  The zero-state response must also satisfy the zero initial conditions. Its exponential components ensure that these conditions are satisfied.  Thus, the decomposition into zero-input and zero-state responses is related to, but distinct from, the decomposition into homogeneous and particular solutions.   Investigating how initial conditions and constant forcing independently contribute to the solution of a second-order initial value problem.    For the differential equation represented in the interactive, the influence of the initial conditions eventually disappears, while the influence of the constant forcing term persists.  This behavior follows from the negative characteristic roots of the associated homogeneous equation.  It is not a universal property of nonhomogeneous differential equations. If the associated homogeneous equation contains growing or persistent oscillatory solutions, the influence of the initial conditions need not disappear.       Solving Nonhomogeneous Initial Value Problems  We now investigate how different forcing functions appear in the transformed initial value problem.  In SO2, the forcing function suggested the form of a particular-solution candidate.  In the Laplace transform approach, we instead determine the transform of the forcing function and investigate the resulting algebraic expression.   Constant Forcing    Use the Laplace transform to solve the initial value problem     Transforming each derivative gives   The transform of the forcing function is   Therefore,   Solving for gives   To decompose the second term, write   Multiplying through by the common denominator gives   Comparing coefficients produces   Substituting these values into the transformed solution gives   Using the transform pairs in , we obtain     The constant component of this solution corresponds to the forcing function, while the exponentially growing oscillatory components reflect the characteristic roots   Unlike the previous example, the homogeneous contributions do not decay over time.    Exponential Forcing    Use the Laplace transform to solve the initial value problem     Since both initial conditions are zero, transforming the equation gives   Solving for gives   Using partial fraction decomposition,   Applying the inverse transform gives     Notice that the denominator of the transformed solution contains factors originating from two different sources.  The factors and originate from the characteristic polynomial, while the factor originates from the transform of the forcing function.  These factors correspond to the three exponential functions appearing in the solution.    Polynomial Forcing    Use the Laplace transform to solve the initial value problem     Recall that   Transforming the differential equation and solving for gives   Because the denominator contains the repeated factor , the partial fraction decomposition must have the form   Multiplying through by the common denominator and determining the coefficients gives   Taking the inverse transform gives     The polynomial component of the solution originates from the powers of in the transformed forcing function.  The exponential components originate from the characteristic polynomial.  Their coefficients ensure that the complete solution satisfies the prescribed initial conditions.    Sinusoidal Forcing    Use the Laplace transform to solve the initial value problem     Transforming the differential equation gives   Therefore,   Decomposing this expression gives   Taking the inverse transform produces     The solution contains oscillations at two different angular frequencies.  The angular frequency originates from the forcing function, while the angular frequency originates from the characteristic roots of the associated homogeneous equation.  Both contributions are bounded, so the complete solution is also bounded.        Reinterpreting Overlap and Resonance  In SO2, we encountered situations in which an ordinary particular-solution candidate was already a solution to the associated homogeneous equation.  We addressed this difficulty by multiplying the candidate by an appropriate power of the independent variable.  The Laplace transform provides another way to understand why this modification is necessary.   Overlap with Exponential Forcing    Use the Laplace transform to solve the initial value problem     Transforming the differential equation gives   Consequently,   Notice that the factor originates from both the characteristic polynomial and the transformed forcing function.  Their product produces a repeated denominator factor.  Using partial fraction decomposition gives   Taking the inverse transform gives     In the method of undetermined coefficients, we would have recognized the overlap between the forcing function and the homogeneous solution family.  This overlap would have required us to replace the ordinary candidate with the modified candidate .  In the Laplace transform approach, the factor of arises naturally from the repeated denominator factor .  The two methods therefore reveal the same mathematical phenomenon.   Overlap Does Not Always Produce Growth  Although overlap introduces a factor of in this example, the resulting function still approaches zero as .  The appearance of a repeated factor does not, by itself, imply that the solution is unbounded.  Long-term behavior depends on both the polynomial and exponential components of the solution.     Resonant Sinusoidal Forcing  Consider again the differential equation   We previously found that its solution with zero initial conditions is   We now change the forcing function so that its angular frequency matches the natural angular frequency of the associated homogeneous equation.    Use the Laplace transform to solve the initial value problem     Transforming the differential equation gives   Solving for gives   Unlike the preceding sinusoidal example, the transformed forcing function and characteristic polynomial contribute the same quadratic factor.  To invert this expression, recall that differentiating a Laplace transform with respect to gives under appropriate convergence conditions.  Since it follows that   Therefore, and the solution is     The factor of multiplying the sinusoidal function causes the amplitude of the oscillations to grow without bound.   Comparing a bounded nonresonant response with an unbounded resonant response.       f(t)=2*cos(t)-2*cos(2*t)          g(t)=2*t*sin(2*t)  upper(t)=2*t  lower(t)=-2*t        Nonresonant response  Resonant response              Both forcing functions are bounded. However, the corresponding solutions have fundamentally different long-term behaviors.  The difference is explained by the relationship between the transformed forcing function and the characteristic polynomial.  When their denominator factors coincide, the transformed solution acquires a repeated factor, which in this case produces an oscillation with growing amplitude.        Reading the Structure of a Transformed Solution  We have used partial fraction decomposition to rewrite transformed solutions in forms that can be inverted using known transform pairs.  However, the denominator of a transformed solution often provides useful information before the partial fraction decomposition is performed.   Pole   For a rational function written with all common polynomial factors canceled, a root of the denominator is called a pole of the function.  The multiplicity of the corresponding denominator factor determines the order of the pole.    Poles of a rational transformed solution determine the types of functions that appear in its inverse Laplace transform.   Predicting Solution Structure   Suppose the transformed solution to an initial value problem is   Without computing the partial fraction coefficients, determine the form of the corresponding time-domain solution.    The denominator contains the factors   Therefore, the partial fraction decomposition has the form   Applying the inverse transform to each term gives   Although we have not determined the coefficients, we have identified the types of functions appearing in the solution.  We can also conclude that the solution is bounded for .    This provides a connection to our earlier qualitative investigations.  Just as a slope field allowed us to investigate solution behavior without explicitly determining the solution, the algebraic structure of a transformed equation can reveal aspects of solution behavior before we complete the inverse transform.  For rational transformed solutions of the types considered here:   Negative real poles correspond to decaying exponential components.    Positive real poles correspond to growing exponential components.    Nonreal poles correspond to oscillatory components whose exponential behavior depends on their real parts.    Repeated poles introduce polynomial factors multiplying the corresponding exponential or oscillatory components.     These conclusions concern poles of the reduced transformed solution, not simply roots of an uncanceled denominator.       Organizing the Solution Process  Our investigations suggest the following general approach to solving a second-order linear constant-coefficient initial value problem using the Laplace transform.   Solving an Initial Value Problem Using the Laplace Transform      Transform the differential equation.   Apply the Laplace transform to both sides, using linearity and the derivative transform formulas.     Incorporate the initial conditions.   Substitute the prescribed initial values into the transformed equation.     Solve the algebraic equation.   Collect the terms involving and solve for the transformed solution.     Investigate the algebraic structure.   Factor the denominator when possible, identify repeated factors, complete the square when appropriate, and simplify the transformed expression.     Compute the inverse Laplace transform.   Rewrite the expression using known transform pairs and apply the inverse transform to recover the time-domain solution.     Interpret and verify.   Check the initial conditions and differential equation, and interpret the components of the resulting solution.      The algebraic work required in this process depends on the characteristic polynomial and the transform of the forcing function.  Unlike the method of undetermined coefficients, we do not need to select and modify a particular-solution candidate.  Instead, the appropriate functions emerge from the structure of the transformed solution and its inverse transform.       What Is Gained by Changing Representations?  We now have two approaches to solving linear nonhomogeneous constant-coefficient initial value problems.  The methods developed in SO1 and SO2 construct solutions directly in the time domain.  The Laplace transform approach changes the representation of the problem, solves an algebraic equation, and then returns to the time domain.   Comparing time-domain and Laplace-domain approaches.    Feature  Time-domain approach  Laplace transform approach    Characteristic polynomial  Determines homogeneous solutions.  Appears in the denominator.    Forcing term  Suggests a particular-solution candidate.  Contributes its Laplace transform.    Initial conditions  Determine arbitrary constants after constructing the general solution.  Appear during transformation of the differential equation.    Overlap  Requires modification of a particular-solution candidate.  Produces repeated denominator factors in the forcing response.    Primary computational work  Differentiation and determining coefficients.  Algebraic manipulation and inverse transformation.     Neither approach is necessarily more efficient for every initial value problem.  For a simple homogeneous equation, the characteristic-root approach may require substantially less computation.  For other problems, incorporating the initial conditions and forcing function directly into an algebraic equation may be advantageous.  The most important advantage of the Laplace transform, however, becomes apparent when we consider forcing functions that are not conveniently represented by a single elementary expression.  For example, suppose a system experiences no external forcing until time , at which point a constant external force is applied.  Such a system might be modeled by where   The forcing function changes abruptly at a particular moment in time.  How can we represent this change mathematically? Can we solve the entire initial value problem without separately solving differential equations on different time intervals?  These questions motivate our development of the unit step function and the Laplace transform techniques in SO4.  There is also another question suggested by our transformed solution   The forcing response is represented by the product   We know that addition in the Laplace domain corresponds to addition in the time domain.  What operation in the time domain corresponds to multiplication in the Laplace domain?  This question will motivate our study of convolution in SO5.   "
 },
 {
   "id": "so3-2",
@@ -4285,13 +4285,211 @@ var ptx_lunr_docs = [
   "body": "   I can use the Laplace transform to solve second-order, linear differential equations.    "
 },
 {
-  "id": "sec-laplace-second-order-deriv-3",
+  "id": "fig-so3-transform-process",
   "level": "2",
-  "url": "so3.html#sec-laplace-second-order-deriv-3",
-  "type": "Example",
+  "url": "so3.html#fig-so3-transform-process",
+  "type": "Figure",
   "number": "3.3.1",
   "title": "",
-  "body": "  We'll use the Laplace transform to solve the equation with and .  Transform each component:  and so that we have and   Decomposing and working the algebra gives which, after comparing to , gives the solution    "
+  "body": " Two approaches to solving a linear nonhomogeneous initial value problem.        Initial value problem    Construct homogeneous  and particular solutions   Construct the  general solution   Apply the  initial conditions    Apply the  Laplace transform   Solve the  algebraic equation   Apply the inverse  Laplace transform    Solution to the IVP                            "
+},
+{
+  "id": "thm-so3-second-derivative-transform",
+  "level": "2",
+  "url": "so3.html#thm-so3-second-derivative-transform",
+  "type": "Theorem",
+  "number": "3.3.2",
+  "title": "Laplace Transform of a Second Derivative.",
+  "body": " Laplace Transform of a Second Derivative   Suppose and are continuous and of exponential order on , and is piecewise continuous on every bounded interval.  For sufficiently large , where .   "
+},
+{
+  "id": "sec-so3-second-derivative-development-8",
+  "level": "2",
+  "url": "so3.html#sec-so3-second-derivative-development-8",
+  "type": "Example",
+  "number": "3.3.3",
+  "title": "Transforming a Second Derivative.",
+  "body": " Transforming a Second Derivative   Suppose   Express the Laplace transform of in terms of .    Applying the second-derivative transform formula gives   Although we do not know the function , we can express the transform of its second derivative using the transform of the original function and its initial values.   "
+},
+{
+  "id": "table-so3-transformed-information",
+  "level": "2",
+  "url": "so3.html#table-so3-transformed-information",
+  "type": "Table",
+  "number": "3.3.4",
+  "title": "",
+  "body": " Information contained in the transformed initial value problem.    Information  Transformed expression    Differential equation coefficients     Initial conditions     Forcing term     "
+},
+{
+  "id": "sec-so3-distinct-real-roots-2",
+  "level": "2",
+  "url": "so3.html#sec-so3-distinct-real-roots-2",
+  "type": "Example",
+  "number": "3.3.5",
+  "title": "",
+  "body": "  Use the Laplace transform to solve the initial value problem     Transforming the differential equation gives   Collecting terms and solving for gives   Using partial fraction decomposition, we obtain   Applying the inverse Laplace transform gives   The factors and correspond to the characteristic roots and .   "
+},
+{
+  "id": "sec-so3-repeated-real-roots-3",
+  "level": "2",
+  "url": "so3.html#sec-so3-repeated-real-roots-3",
+  "type": "Example",
+  "number": "3.3.6",
+  "title": "",
+  "body": "  Use the Laplace transform to solve the initial value problem     Transforming the equation gives   Factoring the denominator gives   Rewriting the numerator,   Recall the transform pairs   Consequently,    "
+},
+{
+  "id": "sec-so3-complex-roots-2",
+  "level": "2",
+  "url": "so3.html#sec-so3-complex-roots-2",
+  "type": "Example",
+  "number": "3.3.7",
+  "title": "",
+  "body": "  Use the Laplace transform to solve the initial value problem     Transforming the differential equation and incorporating the initial conditions gives   Completing the square in the denominator produces   Rewriting the numerator gives   Recall the transform pairs   Taking the inverse Laplace transform gives    "
+},
+{
+  "id": "table-so3-root-correspondence",
+  "level": "2",
+  "url": "so3.html#table-so3-root-correspondence",
+  "type": "Table",
+  "number": "3.3.8",
+  "title": "",
+  "body": " Correspondence between characteristic roots, transformed expressions, and time-domain functions.    Root structure  Laplace domain  Time domain    Simple real root           Repeated real root           Complex roots           Complex roots           "
+},
+{
+  "id": "fig-so3-characteristic-roots",
+  "level": "2",
+  "url": "so3.html#fig-so3-characteristic-roots",
+  "type": "Figure",
+  "number": "3.3.9",
+  "title": "",
+  "body": " Investigating the characteristic polynomial associated with a second-order differential equation.   "
+},
+{
+  "id": "sec-so3-root-structure-synthesis-7",
+  "level": "2",
+  "url": "so3.html#sec-so3-root-structure-synthesis-7",
+  "type": "Remark",
+  "number": "3.3.10",
+  "title": "Cancellation of Denominator Factors.",
+  "body": " Cancellation of Denominator Factors  A characteristic root identifies a possible component of a homogeneous solution. It does not guarantee that the component appears in every solution.  For example, consider   Transforming gives   Consequently,   The characteristic root remains a root of the characteristic polynomial, but the corresponding exponential component is absent from this particular solution.  In the Laplace domain, this absence is represented by cancellation of the corresponding denominator factor.  "
+},
+{
+  "id": "sec-so3-initial-forced-contributions-11",
+  "level": "2",
+  "url": "so3.html#sec-so3-initial-forced-contributions-11",
+  "type": "Example",
+  "number": "3.3.11",
+  "title": "Separating the Two Contributions.",
+  "body": " Separating the Two Contributions   Solve the initial value problem and identify its zero-input and zero-state responses.    Applying the Laplace transform gives   Therefore,   The first term can be decomposed as   Consequently, the zero-input response is   The second term can be decomposed as   Consequently, the zero-state response is   Combining the two contributions gives    "
+},
+{
+  "id": "fig-so3-solution-contributions",
+  "level": "2",
+  "url": "so3.html#fig-so3-solution-contributions",
+  "type": "Figure",
+  "number": "3.3.12",
+  "title": "",
+  "body": " Investigating how initial conditions and constant forcing independently contribute to the solution of a second-order initial value problem.   "
+},
+{
+  "id": "sec-so3-constant-forcing-2",
+  "level": "2",
+  "url": "so3.html#sec-so3-constant-forcing-2",
+  "type": "Example",
+  "number": "3.3.13",
+  "title": "",
+  "body": "  Use the Laplace transform to solve the initial value problem     Transforming each derivative gives   The transform of the forcing function is   Therefore,   Solving for gives   To decompose the second term, write   Multiplying through by the common denominator gives   Comparing coefficients produces   Substituting these values into the transformed solution gives   Using the transform pairs in , we obtain    "
+},
+{
+  "id": "sec-so3-exponential-forcing-2",
+  "level": "2",
+  "url": "so3.html#sec-so3-exponential-forcing-2",
+  "type": "Example",
+  "number": "3.3.14",
+  "title": "",
+  "body": "  Use the Laplace transform to solve the initial value problem     Since both initial conditions are zero, transforming the equation gives   Solving for gives   Using partial fraction decomposition,   Applying the inverse transform gives    "
+},
+{
+  "id": "sec-so3-polynomial-forcing-2",
+  "level": "2",
+  "url": "so3.html#sec-so3-polynomial-forcing-2",
+  "type": "Example",
+  "number": "3.3.15",
+  "title": "",
+  "body": "  Use the Laplace transform to solve the initial value problem     Recall that   Transforming the differential equation and solving for gives   Because the denominator contains the repeated factor , the partial fraction decomposition must have the form   Multiplying through by the common denominator and determining the coefficients gives   Taking the inverse transform gives    "
+},
+{
+  "id": "sec-so3-sinusoidal-forcing-2",
+  "level": "2",
+  "url": "so3.html#sec-so3-sinusoidal-forcing-2",
+  "type": "Example",
+  "number": "3.3.16",
+  "title": "",
+  "body": "  Use the Laplace transform to solve the initial value problem     Transforming the differential equation gives   Therefore,   Decomposing this expression gives   Taking the inverse transform produces    "
+},
+{
+  "id": "sec-so3-exponential-overlap-2",
+  "level": "2",
+  "url": "so3.html#sec-so3-exponential-overlap-2",
+  "type": "Example",
+  "number": "3.3.17",
+  "title": "",
+  "body": "  Use the Laplace transform to solve the initial value problem     Transforming the differential equation gives   Consequently,   Notice that the factor originates from both the characteristic polynomial and the transformed forcing function.  Their product produces a repeated denominator factor.  Using partial fraction decomposition gives   Taking the inverse transform gives    "
+},
+{
+  "id": "sec-so3-exponential-overlap-7",
+  "level": "2",
+  "url": "so3.html#sec-so3-exponential-overlap-7",
+  "type": "Remark",
+  "number": "3.3.18",
+  "title": "Overlap Does Not Always Produce Growth.",
+  "body": " Overlap Does Not Always Produce Growth  Although overlap introduces a factor of in this example, the resulting function still approaches zero as .  The appearance of a repeated factor does not, by itself, imply that the solution is unbounded.  Long-term behavior depends on both the polynomial and exponential components of the solution.  "
+},
+{
+  "id": "sec-so3-sinusoidal-resonance-5",
+  "level": "2",
+  "url": "so3.html#sec-so3-sinusoidal-resonance-5",
+  "type": "Example",
+  "number": "3.3.19",
+  "title": "",
+  "body": "  Use the Laplace transform to solve the initial value problem     Transforming the differential equation gives   Solving for gives   Unlike the preceding sinusoidal example, the transformed forcing function and characteristic polynomial contribute the same quadratic factor.  To invert this expression, recall that differentiating a Laplace transform with respect to gives under appropriate convergence conditions.  Since it follows that   Therefore, and the solution is    "
+},
+{
+  "id": "fig-so3-resonant-response",
+  "level": "2",
+  "url": "so3.html#fig-so3-resonant-response",
+  "type": "Figure",
+  "number": "3.3.20",
+  "title": "",
+  "body": " Comparing a bounded nonresonant response with an unbounded resonant response.       f(t)=2*cos(t)-2*cos(2*t)          g(t)=2*t*sin(2*t)  upper(t)=2*t  lower(t)=-2*t        Nonresonant response  Resonant response             "
+},
+{
+  "id": "def-so3-pole",
+  "level": "2",
+  "url": "so3.html#def-so3-pole",
+  "type": "Definition",
+  "number": "3.3.21",
+  "title": "Pole.",
+  "body": " Pole   For a rational function written with all common polynomial factors canceled, a root of the denominator is called a pole of the function.  The multiplicity of the corresponding denominator factor determines the order of the pole.   "
+},
+{
+  "id": "sec-so3-reading-transformed-solutions-6",
+  "level": "2",
+  "url": "so3.html#sec-so3-reading-transformed-solutions-6",
+  "type": "Example",
+  "number": "3.3.22",
+  "title": "Predicting Solution Structure.",
+  "body": " Predicting Solution Structure   Suppose the transformed solution to an initial value problem is   Without computing the partial fraction coefficients, determine the form of the corresponding time-domain solution.    The denominator contains the factors   Therefore, the partial fraction decomposition has the form   Applying the inverse transform to each term gives   Although we have not determined the coefficients, we have identified the types of functions appearing in the solution.  We can also conclude that the solution is bounded for .   "
+},
+{
+  "id": "table-so3-method-comparison",
+  "level": "2",
+  "url": "so3.html#table-so3-method-comparison",
+  "type": "Table",
+  "number": "3.3.23",
+  "title": "",
+  "body": " Comparing time-domain and Laplace-domain approaches.    Feature  Time-domain approach  Laplace transform approach    Characteristic polynomial  Determines homogeneous solutions.  Appears in the denominator.    Forcing term  Suggests a particular-solution candidate.  Contributes its Laplace transform.    Initial conditions  Determine arbitrary constants after constructing the general solution.  Appear during transformation of the differential equation.    Overlap  Requires modification of a particular-solution candidate.  Produces repeated denominator factors in the forcing response.    Primary computational work  Differentiation and determining coefficients.  Algebraic manipulation and inverse transformation.    "
 },
 {
   "id": "so4",
@@ -4300,7 +4498,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "3.4",
   "title": "SO4: The Laplace Transform (Unit Step and Impulse Functions)",
-  "body": " SO4: The Laplace Transform (Unit Step and Impulse Functions)     I can use the Laplace transform to solve differential equations involving unit step or impulse functions.      Unit Step\/Heaviside Functions   Unit Step Function  unit step function  Heaviside function   The unit step function , also called the Heaviside function , is the piecewise function This can be generalized as   Other notations for are or .      f(x) = 1  g(x) = 0       p0 = 1  p1 = f(1)   t    y    a           The graph of a general Heaviside function,      The Heaviside function can be thought of as turning an object on at the input .     We can write functions in terms of the Heaviside function. Consider the function The graph of the function is given below.      f(x) = x  g(x) = 0       p0 = 1  p1 = f(1)   t    y    a           The graph of   The first part of the function behaves like , but we must contend with the second part of the definition. Since , we can write       Suppose a capacitor takes two seconds to charge, discharges immediately, and does not charge again. Graphically, we have the image below.      f(x) = x        t    y    2           The graph of a charging and discharging capacitor   Let be the function describing the charge of the capacitor at time . Since we want to be equal to on , we have We can start by writing , whose graph is given below:      f(x) = x        t    y    2           The graph of   Now, we can write in terms of the Heaviside function: .      Write the graph of below in terms of the unit step function.      f(x) = x        t    y    2           The graph of       Solving Equations with Discontinuous Forcing    One of the advantages of the Laplace transform is that it allows us to more easily solve differential equations whose forcing terms are discontinuous  The Laplace transform of the Heaviside function itself is not particularly difficult; since We have So .  A similar computation shows that for a function like , we get where is the Laplace transform of . Note : the definition of this transform requires that we use rather than simply .     Laplace Transforms Involving Unit Step Functions  The above example gives rise to two new transform rules:        Consider the differential equation where and , . Transforming gives so that   For decomposition, we want to treat the fraction as so that we get From the equations above, we get which can be rewritten in piecewise form as   We can interpret this solution as saying that until , the system is switched off , but at , the system is switched on and begins oscillating.      Impulse\/Delta Functions   Impulse\/Delta Functions  impulse function  delta function   The impulse function , also known as the Dirac delta , is a function which describes a force applied at a specific moment in time. has two key properties and      An impulse function isn't really a function at all; technically, it is a generalized function , objects which are far beyond the scope of this course. It suffices to say that is an object which models a momentary force applied to the system modeled by the differential equation.    Laplace Transforms Involving Unit Impulse  There are two transforms associated with the Dirac delta:      Solving Equations with Impulse-like Forcing    Consider the equation with and . Transforming the equation gives which yields   Rewrite as Transforming back to the time domain gives   The physical interpretation is that the system behaves like for 1 time unit (say, seconds) until the force is applied. After the force is applied, the system never quite recovers, as it behaves like from that point on.     "
+  "body": " SO4: The Laplace Transform (Unit Step and Impulse Functions)     I can use the Laplace transform to solve differential equations involving unit step or impulse functions.         Throughout SO2 and SO3, we investigated how external forcing influences the solutions to linear differential equations.  In particular, we found that the solution to the initial value problem can be represented in the Laplace domain as where   This representation separates the influence of the initial conditions from the influence of the forcing function.  Until now, most of our forcing functions have been represented by a single elementary expression.  However, many systems experience external influences that change abruptly.  For example:   A motor is turned on at a particular moment.    An external force is applied for a finite duration and then removed.    A voltage source changes from one value to another.    An object receives a sudden impact.     At the conclusion of SO3, we considered the initial value problem where   Before time , the system experiences no external forcing. At time , a constant external force is applied.  We could solve this problem by solving separate differential equations on different time intervals and determining how their solutions must connect.  However, the Laplace transform provides another possibility: representing the change in forcing within a single mathematical expression.  Our guiding question throughout this section is: How can we represent and analyze systems that experience abrupt changes or nearly instantaneous external influences?        Unit Step and Heaviside Functions   A Mathematical Switch  Suppose an external influence is absent before a particular time and present afterward.  We would like to construct a function that represents the transition between these two states.   Unit Step Function  unit step function  Heaviside function   The unit step function , also called the Heaviside function , is defined by   More generally, the unit step function with switching time is   Alternative notations include and .     The unit step function with switching time .    f(x) = 1  g(x) = 0       p0 = 1  p1 = f(1)   t    y    a           We can interpret the unit step function as a mathematical switch.  Before time , the switch is off. At and after time , the switch is on.  Multiplying a function by this switch allows us to control when that function contributes to a mathematical model.   The Value at the Switching Time  Different conventions assign different values to the unit step function at its point of discontinuity.  In this course, we use .  Changing the value of an ordinary piecewise-continuous function at a single point does not change its Laplace transform.     Switching On a Function Versus Delaying a Function  There are two closely related, but mathematically distinct, ways in which we can use the unit step function.  First, consider the product   By the definition of the unit step function,   The function is suppressed before time , but its original time dependence is preserved afterward.  We can think of this as switching on the function at time .  Now consider the product   In this case,   The original function is not merely switched on. Its behavior is delayed by time units.  At time , the delayed function begins with the value , rather than the value .   Switching and Delaying a Linear Function   Compare the functions     Writing each function in piecewise form gives   Both functions are zero before time .  However, at the switching time,   The first function begins at the value the original function would have attained at time two.  The second function begins at the original function's initial value.     Comparing the effect of switching on a function with delaying its behavior.    This distinction will become particularly important when we compute Laplace transforms involving unit step functions.    Turning an Influence On and Off  Suppose an external influence begins at time and ends at time , where .  A single unit step function allows us to represent the beginning of this influence.  To represent its end, we can subtract another unit step function.  Consider the expression   Investigating the values of the two unit step functions on the three relevant time intervals gives   Constructing a finite-duration switch.    Time interval    Difference     0  0  0     1  0  1     1  1  0      Window Function   For , the function is called a window function for the interval .  Equivalently,     Multiplying a function by a window function restricts its contribution to a particular time interval.   Constructing a Finite-Duration Force   A constant force of magnitude is applied to a system at time and removed at time .  Represent the forcing function using unit step functions.    The force begins at time one, so we introduce the term   The force is removed at time four, so we subtract   Consequently, the forcing function is      Investigating the magnitude, starting time, and duration of a rectangular pulse.    If the pulse has magnitude and duration , then   The height and duration of the pulse together determine its accumulated contribution.  We will return to this observation when we investigate impulse functions.    Representing Piecewise-Defined Functions  Unit step functions can also represent changes between nonzero functions.  Suppose   Before time , we want the function to equal .  At time , we want to replace with .  We can accomplish this by adding the difference between the two expressions at the switching time:   Before the switching time, the second term is zero.  After the switching time, the expression simplifies to    Representing Multiple Changes in Forcing   Express the function using unit step functions.    The function initially has the value .  At time one, its value increases by .  At time three, its value decreases by .  Consequently,      Changing Between Nonconstant Functions   Represent using a unit step function.    The initial expression is , and the expression after the switching time is .  Their difference is .  Therefore,   Notice that the change in the function is itself a function of time.     Representing Changes Using Unit Step Functions  Suppose a piecewise-defined function is represented by the expressions , with successive switching times .  The function can be written as   Each additional term represents the change that occurs at its corresponding switching time.   Rather than treating a piecewise-defined function as a collection of unrelated expressions, we can now represent it as an initial function together with a sequence of changes.        Solving Equations with Discontinuous Forcing   The Laplace Transform of a Unit Step Function  We now investigate how switching and delaying functions in the time domain affect their representations in the Laplace domain.  Let . By definition,   Since the unit step function is zero before time and one afterward, we can split the integral:   Evaluating the improper integral gives provided .  Consequently,   Compare this expression with   The effect of delaying the constant function by time units is represented by multiplication by in the Laplace domain.  Does this relationship extend to functions other than the constant function?    The Second Shifting Theorem  Consider the delayed function   Its Laplace transform is   Introduce the substitution   Then   The lower limit becomes .  Therefore,   Thus, the relationship observed for the constant function extends to more general functions.   Second Shifting Theorem   Suppose is piecewise continuous and of exponential order on , and let   For and sufficiently large ,   Equivalently,     A translation in the time domain corresponds to multiplication by an exponential factor in the Laplace domain.  This is another example of how the Laplace transform changes the representation of a mathematical operation.   Corresponding operations in the time and Laplace domains.    Time domain  Laplace domain                     Notice the distinction between the first and second shifting theorems.  Multiplication by an exponential in the time domain produces a translation in the Laplace domain.  A delayed function in the time domain produces multiplication by an exponential in the Laplace domain.    Transforming Functions Involving Unit Steps   Transforming a Delayed Function   Compute     Let . Then   Since the second shifting theorem gives      Transforming a Switched Function   Compute     The second shifting theorem requires the function multiplying to be expressed in terms of .  Since we can rewrite the function as   Let   Then   Consequently,     The preceding examples demonstrate why switching on a function and delaying a function must be distinguished.  In general,   To apply the second shifting theorem to a switched function, we must first express its time dependence relative to the switching time.   Transforming a Piecewise-Defined Function   Compute the Laplace transform of     We previously represented this function as   To apply the second shifting theorem, rewrite   Therefore,   Applying linearity and the second shifting theorem gives      Inverting a Delayed Transform   Compute     First, separate the exponential factor from the remaining expression:   Since the second shifting theorem gives      Working with Delayed Functions  When computing a Laplace transform:   Identify the switching time.    Express the switched function in terms of elapsed time since the switching time.    Transform the corresponding undelayed function.    Multiply by the appropriate exponential factor.     When computing an inverse Laplace transform:   Separate the exponential delay factor.    Invert the remaining expression.    Translate the resulting function in time.    Multiply by the unit step function.        The Response to Delayed Forcing  We are now equipped to solve the initial value problem that motivated this section.   A Force Applied at a Particular Time   Use the Laplace transform to solve     Applying the Laplace transform gives   Solving for gives   Notice that the transformed solution is the product of an exponential delay factor and a rational function.  Decomposing the rational function gives   Therefore,   Applying the second shifting theorem gives   Equivalently,     Before the force is applied, the system remains at its initial equilibrium.  After the force is applied, the system begins oscillating.  Importantly, the behavior after time two is precisely the behavior that would have occurred had the force been applied at time zero, delayed by two time units.   Investigating how the magnitude and starting time of a constant force affect the response of a system.    The magnitude of the forcing function determines the magnitude of the response.  The switching time determines when that response begins.  Neither change alters the natural angular frequency associated with the homogeneous differential equation.    The Response to Finite-Duration Forcing  We next investigate what happens when an external influence is applied for a finite duration and subsequently removed.   Applying and Removing a Constant Force   Solve the initial value problem     Transforming the differential equation gives   Consequently,   Recall from the previous example that   Applying the second shifting theorem to each term gives   The solution is the difference between two delayed step responses.    Notice that removing the external force does not necessarily return the system to its original state.  For , the forcing function is zero, but the solution becomes   This expression is generally nonzero. The system continues oscillating according to its homogeneous dynamics.  The earlier forcing has changed the state of the system.  Consequently, even though the forcing is no longer present, its effects can persist.    Combining Delayed Forcing with Initial Conditions  In the preceding examples, both initial conditions were zero.  Recall from SO3 that a solution can be decomposed into its zero-input and zero-state responses.  A delayed forcing function delays the zero-state response, but does not delay the response associated with the initial conditions.   A System Already in Motion   Solve     Applying the Laplace transform gives   Therefore,   The first term represents the zero-input response.  The second term represents the delayed zero-state response.  Taking the inverse Laplace transform gives     Before the force is applied, the system is already oscillating because of its initial conditions.  At the switching time, the additional response associated with the external force begins.  Thus, the phrase switching on the system can be misleading.  The unit step function switches on an external influence, not necessarily the motion of the system itself.    What Changes Abruptly?  A discontinuity in the forcing function does not necessarily produce a discontinuity in the solution.  Consider again with zero initial conditions.  Its solution is   On either side of the switching time, its first derivative is   The one-sided limits satisfy   Consequently, both the solution and its first derivative are continuous at the switching time.  However, away from the switching time, the second derivative is   Its one-sided limits satisfy   Thus, the discontinuity in the forcing function produces a jump in the second derivative.  More generally, consider where and the forcing function has a finite jump at time .  Under the usual piecewise-continuity assumptions, the solution and its first derivative remain continuous.  Taking the difference between the one-sided limits of the differential equation gives   Therefore,   If the differential equation describes the motion of an object, then a sudden finite change in force produces a sudden change in acceleration, but not in position or velocity.   Solutions at Switching Times  When a forcing function is discontinuous, a solution need not possess a second derivative at the switching time itself.  We interpret the differential equation on the intervals between switching times, together with the appropriate continuity conditions at those times.         Impulse and Delta Functions   Concentrating an External Influence  Unit step functions allow us to represent forces that begin or end abruptly.  However, some external influences occur over such short time intervals that their duration is negligible relative to the time scale of the system being modeled.  For example, consider a moving object that is struck by another object.  During the collision, a potentially large force is applied over a relatively short time interval.  Rather than describing the precise time dependence of this force, we may be more interested in its accumulated effect.  In mechanics, the integral represents the impulse associated with a force applied over the interval .  Consider a family of rectangular pulses beginning at time : where .  Equivalently,   Each pulse has width and height .  Consequently, for every positive value of , assuming .  As approaches zero, the pulse becomes narrower and taller, while its total integral remains unchanged.   Concentrating a unit-area pulse into an increasingly short time interval.    For any fixed time , the pulse eventually becomes zero as .  Nevertheless, its integral remains equal to one.  An ordinary function that is zero everywhere except at a single point cannot have this property.  Consequently, the limiting object cannot be represented by an ordinary function.    The Dirac Delta   Impulse Function  impulse function  delta function  Dirac delta   The Dirac delta , also called the unit impulse , is a generalized function representing a unit influence concentrated at a single point.  The shifted impulse is characterized by the property for smooth test functions of compact support.  This relationship is commonly called the sifting property of the Dirac delta.    Informally, the Dirac delta represents an influence that is concentrated entirely at time and has total integral equal to one.  We commonly summarize these properties using the notation   These expressions must be interpreted in the generalized-function sense.   The Dirac Delta Is Not an Ordinary Function  It is tempting to describe the Dirac delta as a function whose value is infinite at one point and zero everywhere else.  However, assigning an infinite value at a single point does not produce an ordinary function with integral equal to one.  The Dirac delta is instead understood through its action under integration.  A rigorous development of generalized functions is beyond the scope of this course. The sifting property and the concentrated-pulse interpretation will provide the mathematical tools we need.   More generally, represents an impulse of magnitude concentrated at time .  The quantity describes the total accumulated influence, rather than the height of an ordinary forcing function.    Developing the Laplace Transform of an Impulse  We can use the rectangular pulses developed earlier to investigate the Laplace transform of an impulse.  Recall that   Applying linearity and the transform of a unit step function gives   We now investigate the limiting behavior as the duration of the pulse approaches zero.  For fixed ,   Consequently,   This suggests the transform pair   The same result follows directly from the sifting property.  For ,   More generally, if is continuous near , then    Laplace Transforms Involving Impulses  For an impulse occurring at time , where is continuous near the impulse time.    An Impulse at the Initial Time  In applications, we also use the convention for a unit impulse applied at the initial time.  This convention treats the impulse as part of the causal input, with initial conditions interpreted immediately before its application.  Most of our examples will use impulses occurring at positive times to avoid ambiguity about initial conditions.     Comparing Step and Impulse Functions  Compare the two transform pairs   Both expressions contain the exponential factor .  This factor identifies the time at which the external influence begins or occurs.  However, the transformed unit step function contains an additional factor of .  This difference reflects the distinction between a persistent influence and an instantaneous influence.  In the generalized-function sense, the derivative of the unit step function is the Dirac delta:   The transform pairs are consistent with this relationship, since differentiation corresponds to multiplication by when the initial-value correction is zero.        Solving Equations with Impulse Forcing   The Response to an Instantaneous Influence   An Impulse Applied to a System at Rest   Use the Laplace transform to solve     Applying the Laplace transform gives   Therefore,   Since the second shifting theorem gives   Equivalently,     Before the impulse occurs, the system remains at rest.  After the impulse occurs, the system oscillates even though no external force remains present.  The impulse has changed the state of the system.  Its subsequent behavior is governed by the associated homogeneous differential equation.    An Impulse Applied to a Moving System    Solve the initial value problem     Applying the Laplace transform gives   Solving for gives   The first term represents the zero-input response,   The second term represents the delayed response to the impulse.  Applying the inverse Laplace transform gives     Before time one, the system behaves according to its zero-input response.  At time one, the impulse introduces an additional oscillatory contribution.  The two contributions combine to determine the subsequent motion.  This example illustrates that an impulse does not necessarily initiate motion. It can also alter motion that is already occurring.    How Does an Impulse Change the State of a System?  Consider again the solution   Its one-sided limits at the impulse time satisfy   Consequently, the solution is continuous.  However, away from the impulse time, its derivative is   Therefore,   The first derivative experiences a jump of magnitude eight.  Unlike a finite discontinuity in the forcing function, an impulse can produce an instantaneous change in the first derivative of the solution.  We can develop a general explanation for this phenomenon.  Consider where and is bounded near .  Integrate the differential equation over a small interval containing the impulse time:   The integral involving the Dirac delta is equal to one.  For a continuous solution with piecewise-smooth derivatives, the left-hand side becomes   As , the integrals involving the bounded functions approach zero.  Since the solution is continuous, the contribution involving also approaches zero.  Consequently,   Solving for the jump in the first derivative gives    Jump Condition for an Impulse   Consider the differential equation where , , and is piecewise continuous and bounded near .  The causal solution satisfies the continuity condition and the derivative jump condition     In the context of mechanical motion, represents mass and represents velocity.  The jump condition becomes   This is the impulse-momentum relationship: the impulse equals the change in momentum.   Why Does the Solution Remain Continuous?  A jump in the solution itself would introduce a Dirac delta into its first derivative and a derivative of the Dirac delta into its second derivative.  The forcing function in our differential equation contains an ordinary Dirac delta, but not its derivative.  Consequently, the solution remains continuous while its first derivative may jump.     Multiple Instantaneous Influences  The principle of superposition allows us to represent the effects of multiple impulses.   Two Successive Impulses   Solve     Transforming the equation gives   Therefore,   Applying the inverse Laplace transform gives   The first impulse introduces a delayed oscillatory response.  The second impulse introduces another response, with a different magnitude and sign.  Their sum determines the motion of the system.    The derivative jump conditions are   Notice that the effect of the second impulse is added to the state of the system at time three.  It does not erase the influence of the first impulse.    Combining Persistent and Instantaneous Influences  A system may experience both persistent external forcing and instantaneous influences.  The linearity of the Laplace transform allows us to account for both within a single transformed equation.    Solve     Applying the Laplace transform gives   Therefore,   Taking the inverse Laplace transform gives     At time one, a persistent external force begins.  At time three, an additional instantaneous influence changes the velocity of the system.  Both effects are incorporated into the solution through superposition.    Comparing Step and Impulse Responses  Consider the following two initial value problems, each with zero initial conditions:   Their transformed solutions are   Consequently, their time-domain solutions are    Comparing the solution and first derivative of a step response with those of an impulse response.    Both solutions remain continuous at the time the external influence is applied.  However, their first derivatives behave differently.  The step response has a continuous first derivative, whereas the impulse response has a jump in its first derivative.   Comparing the effects of finite jumps and impulses in forcing.    Quantity  Finite jump in forcing  Impulse in forcing    Solution  Continuous  Continuous    First derivative  Continuous  Jumps    Second derivative  Finite jump  Contains an impulse     This distinction is central to understanding the physical effects of different types of external influences.        From Individual Influences to Accumulated Influence  Throughout this section, we have investigated how changes in external forcing are represented in the Laplace domain.  We have found that delayed functions, finite-duration forces, and instantaneous influences can all be incorporated into a single algebraic representation of an initial value problem.   Time-domain and Laplace-domain representations of external influences.    Influence  Time domain  Laplace domain    Delayed constant force      Delayed function      Finite-duration force        Instantaneous influence       There is a particularly important relationship suggested by our investigation of impulses.  Consider the differential operator associated with   Recall that with zero initial conditions, the transformed solution is where   Define and let   The function describes the response of the system to a unit impulse applied at the initial time, using our causal impulse convention.   Unit Impulse Response   The unit impulse response of a linear constant-coefficient differential operator with characteristic polynomial is the causal function     If a unit impulse instead occurs at time , then the transformed response is   By the second shifting theorem, the corresponding time-domain response is   Thus, an impulse occurring at a later time produces a delayed copy of the unit impulse response.  An impulse of magnitude produces a scaled, delayed copy:   If several impulses occur at different times, their responses can be added.  This suggests a new way to think about a general forcing function.  Rather than viewing a continuously applied force as a single external influence, we might imagine it as a succession of increasingly small influences applied throughout time.  Each influence would produce its own scaled and delayed response.  The complete forcing response would then be obtained by accumulating these individual contributions.  How can we describe this accumulation mathematically?  Recall that the zero-state response satisfies   What operation in the time domain corresponds to this product of Laplace transforms?  These questions motivate the development of convolution in SO5.   "
 },
 {
   "id": "so4-2",
@@ -4318,88 +4516,322 @@ var ptx_lunr_docs = [
   "type": "Definition",
   "number": "3.4.1",
   "title": "Unit Step Function.",
-  "body": " Unit Step Function  unit step function  Heaviside function   The unit step function , also called the Heaviside function , is the piecewise function This can be generalized as   Other notations for are or .      f(x) = 1  g(x) = 0       p0 = 1  p1 = f(1)   t    y    a           The graph of a general Heaviside function,    "
+  "body": " Unit Step Function  unit step function  Heaviside function   The unit step function , also called the Heaviside function , is defined by   More generally, the unit step function with switching time is   Alternative notations include and .   "
 },
 {
-  "id": "sec-laplace-unit-functions-3",
+  "id": "so4-heaviside-1",
   "level": "2",
-  "url": "so4.html#sec-laplace-unit-functions-3",
-  "type": "Note",
-  "number": "3.4.3",
+  "url": "so4.html#so4-heaviside-1",
+  "type": "Figure",
+  "number": "3.4.2",
   "title": "",
-  "body": " The Heaviside function can be thought of as turning an object on at the input .  "
+  "body": " The unit step function with switching time .    f(x) = 1  g(x) = 0       p0 = 1  p1 = f(1)   t    y    a          "
 },
 {
-  "id": "sec-laplace-unit-functions-4",
+  "id": "sec-so4-mathematical-switch-9",
   "level": "2",
-  "url": "so4.html#sec-laplace-unit-functions-4",
+  "url": "so4.html#sec-so4-mathematical-switch-9",
+  "type": "Remark",
+  "number": "3.4.3",
+  "title": "The Value at the Switching Time.",
+  "body": " The Value at the Switching Time  Different conventions assign different values to the unit step function at its point of discontinuity.  In this course, we use .  Changing the value of an ordinary piecewise-continuous function at a single point does not change its Laplace transform.  "
+},
+{
+  "id": "sec-so4-switching-delaying-11",
+  "level": "2",
+  "url": "so4.html#sec-so4-switching-delaying-11",
   "type": "Example",
   "number": "3.4.4",
-  "title": "",
-  "body": "  We can write functions in terms of the Heaviside function. Consider the function The graph of the function is given below.      f(x) = x  g(x) = 0       p0 = 1  p1 = f(1)   t    y    a           The graph of   The first part of the function behaves like , but we must contend with the second part of the definition. Since , we can write    "
+  "title": "Switching and Delaying a Linear Function.",
+  "body": " Switching and Delaying a Linear Function   Compare the functions     Writing each function in piecewise form gives   Both functions are zero before time .  However, at the switching time,   The first function begins at the value the original function would have attained at time two.  The second function begins at the original function's initial value.   "
 },
 {
-  "id": "sec-laplace-unit-functions-5",
+  "id": "fig-so4-switch-delay",
   "level": "2",
-  "url": "so4.html#sec-laplace-unit-functions-5",
-  "type": "Example",
+  "url": "so4.html#fig-so4-switch-delay",
+  "type": "Figure",
+  "number": "3.4.5",
+  "title": "",
+  "body": " Comparing the effect of switching on a function with delaying its behavior.   "
+},
+{
+  "id": "table-so4-window-function",
+  "level": "2",
+  "url": "so4.html#table-so4-window-function",
+  "type": "Table",
   "number": "3.4.6",
   "title": "",
-  "body": "  Suppose a capacitor takes two seconds to charge, discharges immediately, and does not charge again. Graphically, we have the image below.      f(x) = x        t    y    2           The graph of a charging and discharging capacitor   Let be the function describing the charge of the capacitor at time . Since we want to be equal to on , we have We can start by writing , whose graph is given below:      f(x) = x        t    y    2           The graph of   Now, we can write in terms of the Heaviside function: .   "
+  "body": " Constructing a finite-duration switch.    Time interval    Difference     0  0  0     1  0  1     1  1  0    "
 },
 {
-  "id": "sec-laplace-unit-functions-6",
+  "id": "def-so4-window-function",
   "level": "2",
-  "url": "so4.html#sec-laplace-unit-functions-6",
-  "type": "Checkpoint",
+  "url": "so4.html#def-so4-window-function",
+  "type": "Definition",
+  "number": "3.4.7",
+  "title": "Window Function.",
+  "body": " Window Function   For , the function is called a window function for the interval .  Equivalently,    "
+},
+{
+  "id": "sec-so4-finite-duration-10",
+  "level": "2",
+  "url": "so4.html#sec-so4-finite-duration-10",
+  "type": "Example",
+  "number": "3.4.8",
+  "title": "Constructing a Finite-Duration Force.",
+  "body": " Constructing a Finite-Duration Force   A constant force of magnitude is applied to a system at time and removed at time .  Represent the forcing function using unit step functions.    The force begins at time one, so we introduce the term   The force is removed at time four, so we subtract   Consequently, the forcing function is    "
+},
+{
+  "id": "fig-so4-window-function",
+  "level": "2",
+  "url": "so4.html#fig-so4-window-function",
+  "type": "Figure",
   "number": "3.4.9",
   "title": "",
-  "body": "  Write the graph of below in terms of the unit step function.      f(x) = x        t    y    2           The graph of    "
+  "body": " Investigating the magnitude, starting time, and duration of a rectangular pulse.   "
 },
 {
-  "id": "sec-laplace-discontinuous-forcing-2",
+  "id": "sec-so4-piecewise-representation-9",
   "level": "2",
-  "url": "so4.html#sec-laplace-discontinuous-forcing-2",
+  "url": "so4.html#sec-so4-piecewise-representation-9",
+  "type": "Example",
+  "number": "3.4.10",
+  "title": "Representing Multiple Changes in Forcing.",
+  "body": " Representing Multiple Changes in Forcing   Express the function using unit step functions.    The function initially has the value .  At time one, its value increases by .  At time three, its value decreases by .  Consequently,    "
+},
+{
+  "id": "sec-so4-piecewise-representation-10",
+  "level": "2",
+  "url": "so4.html#sec-so4-piecewise-representation-10",
   "type": "Example",
   "number": "3.4.11",
-  "title": "",
-  "body": "  One of the advantages of the Laplace transform is that it allows us to more easily solve differential equations whose forcing terms are discontinuous  The Laplace transform of the Heaviside function itself is not particularly difficult; since We have So .  A similar computation shows that for a function like , we get where is the Laplace transform of . Note : the definition of this transform requires that we use rather than simply .   "
+  "title": "Changing Between Nonconstant Functions.",
+  "body": " Changing Between Nonconstant Functions   Represent using a unit step function.    The initial expression is , and the expression after the switching time is .  Their difference is .  Therefore,   Notice that the change in the function is itself a function of time.   "
 },
 {
-  "id": "sec-laplace-discontinuous-forcing-4",
+  "id": "thm-so4-second-shifting",
   "level": "2",
-  "url": "so4.html#sec-laplace-discontinuous-forcing-4",
-  "type": "Example",
+  "url": "so4.html#thm-so4-second-shifting",
+  "type": "Theorem",
   "number": "3.4.12",
+  "title": "Second Shifting Theorem.",
+  "body": " Second Shifting Theorem   Suppose is piecewise continuous and of exponential order on , and let   For and sufficiently large ,   Equivalently,    "
+},
+{
+  "id": "table-so4-transform-operations",
+  "level": "2",
+  "url": "so4.html#table-so4-transform-operations",
+  "type": "Table",
+  "number": "3.4.13",
   "title": "",
-  "body": "  Consider the differential equation where and , . Transforming gives so that   For decomposition, we want to treat the fraction as so that we get From the equations above, we get which can be rewritten in piecewise form as   We can interpret this solution as saying that until , the system is switched off , but at , the system is switched on and begins oscillating.   "
+  "body": " Corresponding operations in the time and Laplace domains.    Time domain  Laplace domain                    "
+},
+{
+  "id": "sec-so4-transform-delayed-functions-2",
+  "level": "2",
+  "url": "so4.html#sec-so4-transform-delayed-functions-2",
+  "type": "Example",
+  "number": "3.4.14",
+  "title": "Transforming a Delayed Function.",
+  "body": " Transforming a Delayed Function   Compute     Let . Then   Since the second shifting theorem gives    "
+},
+{
+  "id": "sec-so4-transform-delayed-functions-3",
+  "level": "2",
+  "url": "so4.html#sec-so4-transform-delayed-functions-3",
+  "type": "Example",
+  "number": "3.4.15",
+  "title": "Transforming a Switched Function.",
+  "body": " Transforming a Switched Function   Compute     The second shifting theorem requires the function multiplying to be expressed in terms of .  Since we can rewrite the function as   Let   Then   Consequently,    "
+},
+{
+  "id": "sec-so4-transform-delayed-functions-7",
+  "level": "2",
+  "url": "so4.html#sec-so4-transform-delayed-functions-7",
+  "type": "Example",
+  "number": "3.4.16",
+  "title": "Transforming a Piecewise-Defined Function.",
+  "body": " Transforming a Piecewise-Defined Function   Compute the Laplace transform of     We previously represented this function as   To apply the second shifting theorem, rewrite   Therefore,   Applying linearity and the second shifting theorem gives    "
+},
+{
+  "id": "sec-so4-transform-delayed-functions-8",
+  "level": "2",
+  "url": "so4.html#sec-so4-transform-delayed-functions-8",
+  "type": "Example",
+  "number": "3.4.17",
+  "title": "Inverting a Delayed Transform.",
+  "body": " Inverting a Delayed Transform   Compute     First, separate the exponential factor from the remaining expression:   Since the second shifting theorem gives    "
+},
+{
+  "id": "sec-so4-delayed-step-response-3",
+  "level": "2",
+  "url": "so4.html#sec-so4-delayed-step-response-3",
+  "type": "Example",
+  "number": "3.4.18",
+  "title": "A Force Applied at a Particular Time.",
+  "body": " A Force Applied at a Particular Time   Use the Laplace transform to solve     Applying the Laplace transform gives   Solving for gives   Notice that the transformed solution is the product of an exponential delay factor and a rational function.  Decomposing the rational function gives   Therefore,   Applying the second shifting theorem gives   Equivalently,    "
+},
+{
+  "id": "fig-so4-step-response",
+  "level": "2",
+  "url": "so4.html#fig-so4-step-response",
+  "type": "Figure",
+  "number": "3.4.19",
+  "title": "",
+  "body": " Investigating how the magnitude and starting time of a constant force affect the response of a system.   "
+},
+{
+  "id": "sec-so4-finite-forcing-response-3",
+  "level": "2",
+  "url": "so4.html#sec-so4-finite-forcing-response-3",
+  "type": "Example",
+  "number": "3.4.20",
+  "title": "Applying and Removing a Constant Force.",
+  "body": " Applying and Removing a Constant Force   Solve the initial value problem     Transforming the differential equation gives   Consequently,   Recall from the previous example that   Applying the second shifting theorem to each term gives   The solution is the difference between two delayed step responses.   "
+},
+{
+  "id": "sec-so4-nonzero-initial-conditions-5",
+  "level": "2",
+  "url": "so4.html#sec-so4-nonzero-initial-conditions-5",
+  "type": "Example",
+  "number": "3.4.21",
+  "title": "A System Already in Motion.",
+  "body": " A System Already in Motion   Solve     Applying the Laplace transform gives   Therefore,   The first term represents the zero-input response.  The second term represents the delayed zero-state response.  Taking the inverse Laplace transform gives    "
+},
+{
+  "id": "sec-so4-step-continuity-16",
+  "level": "2",
+  "url": "so4.html#sec-so4-step-continuity-16",
+  "type": "Remark",
+  "number": "3.4.22",
+  "title": "Solutions at Switching Times.",
+  "body": " Solutions at Switching Times  When a forcing function is discontinuous, a solution need not possess a second derivative at the switching time itself.  We interpret the differential equation on the intervals between switching times, together with the appropriate continuity conditions at those times.  "
+},
+{
+  "id": "fig-so4-impulse-limit",
+  "level": "2",
+  "url": "so4.html#fig-so4-impulse-limit",
+  "type": "Figure",
+  "number": "3.4.23",
+  "title": "",
+  "body": " Concentrating a unit-area pulse into an increasingly short time interval.   "
 },
 {
   "id": "def-impulse-function",
   "level": "2",
   "url": "so4.html#def-impulse-function",
   "type": "Definition",
-  "number": "3.4.13",
-  "title": "Impulse\/Delta Functions.",
-  "body": " Impulse\/Delta Functions  impulse function  delta function   The impulse function , also known as the Dirac delta , is a function which describes a force applied at a specific moment in time. has two key properties and    "
+  "number": "3.4.24",
+  "title": "Impulse Function.",
+  "body": " Impulse Function  impulse function  delta function  Dirac delta   The Dirac delta , also called the unit impulse , is a generalized function representing a unit influence concentrated at a single point.  The shifted impulse is characterized by the property for smooth test functions of compact support.  This relationship is commonly called the sifting property of the Dirac delta.   "
 },
 {
-  "id": "sec-laplace-impulse-functions-3",
+  "id": "sec-so4-dirac-delta-6",
   "level": "2",
-  "url": "so4.html#sec-laplace-impulse-functions-3",
+  "url": "so4.html#sec-so4-dirac-delta-6",
   "type": "Remark",
-  "number": "3.4.14",
-  "title": "",
-  "body": " An impulse function isn't really a function at all; technically, it is a generalized function , objects which are far beyond the scope of this course. It suffices to say that is an object which models a momentary force applied to the system modeled by the differential equation.  "
+  "number": "3.4.25",
+  "title": "The Dirac Delta Is Not an Ordinary Function.",
+  "body": " The Dirac Delta Is Not an Ordinary Function  It is tempting to describe the Dirac delta as a function whose value is infinite at one point and zero everywhere else.  However, assigning an infinite value at a single point does not produce an ordinary function with integral equal to one.  The Dirac delta is instead understood through its action under integration.  A rigorous development of generalized functions is beyond the scope of this course. The sifting property and the concentrated-pulse interpretation will provide the mathematical tools we need.  "
 },
 {
-  "id": "sec-laplace-impulse-forcing-2",
+  "id": "sec-so4-transform-impulse-limit-13",
   "level": "2",
-  "url": "so4.html#sec-laplace-impulse-forcing-2",
+  "url": "so4.html#sec-so4-transform-impulse-limit-13",
+  "type": "Remark",
+  "number": "3.4.26",
+  "title": "An Impulse at the Initial Time.",
+  "body": " An Impulse at the Initial Time  In applications, we also use the convention for a unit impulse applied at the initial time.  This convention treats the impulse as part of the causal input, with initial conditions interpreted immediately before its application.  Most of our examples will use impulses occurring at positive times to avoid ambiguity about initial conditions.  "
+},
+{
+  "id": "sec-so4-delayed-impulse-response-2",
+  "level": "2",
+  "url": "so4.html#sec-so4-delayed-impulse-response-2",
   "type": "Example",
-  "number": "3.4.15",
+  "number": "3.4.27",
+  "title": "An Impulse Applied to a System at Rest.",
+  "body": " An Impulse Applied to a System at Rest   Use the Laplace transform to solve     Applying the Laplace transform gives   Therefore,   Since the second shifting theorem gives   Equivalently,    "
+},
+{
+  "id": "sec-so4-impulse-initial-conditions-2",
+  "level": "2",
+  "url": "so4.html#sec-so4-impulse-initial-conditions-2",
+  "type": "Example",
+  "number": "3.4.28",
   "title": "",
-  "body": "  Consider the equation with and . Transforming the equation gives which yields   Rewrite as Transforming back to the time domain gives   The physical interpretation is that the system behaves like for 1 time unit (say, seconds) until the force is applied. After the force is applied, the system never quite recovers, as it behaves like from that point on.   "
+  "body": "  Solve the initial value problem     Applying the Laplace transform gives   Solving for gives   The first term represents the zero-input response,   The second term represents the delayed response to the impulse.  Applying the inverse Laplace transform gives    "
+},
+{
+  "id": "thm-so4-impulse-jump",
+  "level": "2",
+  "url": "so4.html#thm-so4-impulse-jump",
+  "type": "Theorem",
+  "number": "3.4.29",
+  "title": "Jump Condition for an Impulse.",
+  "body": " Jump Condition for an Impulse   Consider the differential equation where , , and is piecewise continuous and bounded near .  The causal solution satisfies the continuity condition and the derivative jump condition    "
+},
+{
+  "id": "sec-so4-impulse-jump-22",
+  "level": "2",
+  "url": "so4.html#sec-so4-impulse-jump-22",
+  "type": "Remark",
+  "number": "3.4.30",
+  "title": "Why Does the Solution Remain Continuous?",
+  "body": " Why Does the Solution Remain Continuous?  A jump in the solution itself would introduce a Dirac delta into its first derivative and a derivative of the Dirac delta into its second derivative.  The forcing function in our differential equation contains an ordinary Dirac delta, but not its derivative.  Consequently, the solution remains continuous while its first derivative may jump.  "
+},
+{
+  "id": "sec-so4-multiple-impulses-3",
+  "level": "2",
+  "url": "so4.html#sec-so4-multiple-impulses-3",
+  "type": "Example",
+  "number": "3.4.31",
+  "title": "Two Successive Impulses.",
+  "body": " Two Successive Impulses   Solve     Transforming the equation gives   Therefore,   Applying the inverse Laplace transform gives   The first impulse introduces a delayed oscillatory response.  The second impulse introduces another response, with a different magnitude and sign.  Their sum determines the motion of the system.   "
+},
+{
+  "id": "sec-so4-mixed-forcing-4",
+  "level": "2",
+  "url": "so4.html#sec-so4-mixed-forcing-4",
+  "type": "Example",
+  "number": "3.4.32",
+  "title": "",
+  "body": "  Solve     Applying the Laplace transform gives   Therefore,   Taking the inverse Laplace transform gives    "
+},
+{
+  "id": "fig-so4-step-impulse-comparison",
+  "level": "2",
+  "url": "so4.html#fig-so4-step-impulse-comparison",
+  "type": "Figure",
+  "number": "3.4.33",
+  "title": "",
+  "body": " Comparing the solution and first derivative of a step response with those of an impulse response.   "
+},
+{
+  "id": "table-so4-response-comparison",
+  "level": "2",
+  "url": "so4.html#table-so4-response-comparison",
+  "type": "Table",
+  "number": "3.4.34",
+  "title": "",
+  "body": " Comparing the effects of finite jumps and impulses in forcing.    Quantity  Finite jump in forcing  Impulse in forcing    Solution  Continuous  Continuous    First derivative  Continuous  Jumps    Second derivative  Finite jump  Contains an impulse    "
+},
+{
+  "id": "table-so4-forcing-transforms",
+  "level": "2",
+  "url": "so4.html#table-so4-forcing-transforms",
+  "type": "Table",
+  "number": "3.4.35",
+  "title": "",
+  "body": " Time-domain and Laplace-domain representations of external influences.    Influence  Time domain  Laplace domain    Delayed constant force      Delayed function      Finite-duration force        Instantaneous influence      "
+},
+{
+  "id": "def-so4-unit-impulse-response",
+  "level": "2",
+  "url": "so4.html#def-so4-unit-impulse-response",
+  "type": "Definition",
+  "number": "3.4.36",
+  "title": "Unit Impulse Response.",
+  "body": " Unit Impulse Response   The unit impulse response of a linear constant-coefficient differential operator with characteristic polynomial is the causal function    "
 },
 {
   "id": "so5",
@@ -4408,7 +4840,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "3.5",
   "title": "SO5: The Laplace Transform (Convolutions)",
-  "body": " SO5: The Laplace Transform (Convolutions)     I can use the Laplace transform to compute the convolution of two functions.      Convolutions   Convolution  convolution   Given two functions and , we define the convolution of and to be the integral for      A few words about the convolution:   The convolution of two functions (of ) is again a function of .    The convolution of two functions intuitively tells us how one function changes the shape of another.    The Laplace transform of a convolution is the product of Laplace transforms, which is an unusual (but helpful!) property to have.        The convolution of the functions and (for constant ) is given by       Find the convolution of and .      Convolutions & The Laplace Transform   Laplace Transform of a Convolution  For piecewise continuous functions and ,   This directly implies another characterization of the convolution, namely that provided that are of exponential order.     We can compute by using the above statement.   and , so After partial fraction decomposition, we get so that which is given by      "
+  "body": " SO5: The Laplace Transform (Convolutions)     I can use the Laplace transform to compute the convolution of two functions.      Throughout our investigation of linear differential equations, we have developed several ways of understanding how external influences affect the behavior of a system.  In SO2, we established that the solution to a linear nonhomogeneous differential equation consists of a homogeneous contribution and a particular contribution. In SO3, we used the Laplace transform to represent the influences of initial conditions and external forcing algebraically. In SO4, we investigated how systems respond to influences that begin abruptly or act instantaneously.  In particular, we observed that the response to a collection of impulses can be constructed by adding together appropriately scaled and delayed copies of a single response function.  We now extend this idea to influences that act continuously throughout time. Our guiding question is: How can we determine the accumulated effect of an external influence on a system?   Answering this question leads us to a new operation on functions called convolution.       From Discrete to Continuous Influences  Consider the differential equation with initial conditions and . The function describes the external influence acting on the system.  Recall from SO4 that if the system experiences an impulse of magnitude at time , then the corresponding initial value problem is   Applying the Laplace transform gives Consequently,   Define the function We can then express the solution more compactly as   The function describes how the system responds to a unit impulse, measured in terms of the time that has elapsed since the impulse was applied.   Impulse Response  impulse response   The impulse response of a linear time-invariant system is the zero-state response of the system to a unit impulse applied at the initial time.  We will generally denote the impulse response by , where represents the elapsed time since the application of the impulse.     When an impulse is applied at the initial time, the zero initial conditions are understood to describe the state immediately before the impulse acts.  For example, the impulse response satisfies and . The impulse has produced an instantaneous change in the velocity of the system.   Suppose instead that the system experiences several impulses. If the impulses have magnitudes and occur at times , respectively, then the external forcing is   By linearity, the corresponding response is the sum of the individual responses:    The response to several impulses is the sum of appropriately scaled and delayed copies of the impulse response.           a_1  a_2  a_3  t  J_1  J_2  J_3   t-a_1   t-a_2   t-a_3  Observation time       Notice that each contribution depends on two quantities:   The magnitude of the influence when it acts.    The elapsed time between the application of the influence and the observation of the system.     Moreover, only impulses that have already occurred contribute to the current state of the system. We can therefore express the response at time as   What happens if the external influence does not consist of a finite collection of impulses, but instead acts continuously?      Accumulating Continuously Distributed Influences  Suppose a continuous forcing function acts on the system throughout the time interval .  Partition this interval into subintervals of equal length Choose a representative time in each subinterval.  Over a sufficiently short subinterval, we can approximate the accumulated external influence by   We can think of this quantity as the magnitude of an impulse that approximates the influence of the forcing function over that subinterval.  The contribution of this approximate impulse to the state of the system at time is   Adding together the contributions from all subintervals gives the approximation    A continuously acting forcing function can be approximated by a collection of increasingly small impulses. Each impulse contributes a scaled and delayed response.      f(x)=0.35*x*(6-x)           g(\\tau)h(t-\\tau)     \\Delta\\tau   t       The expression on the right is a Riemann sum. As the partition becomes increasingly fine, we obtain   This integral accounts for the influence of the forcing function at every earlier time, weighted according to how the system responds to an influence after a given amount of elapsed time.   Accumulating Influences  A finite collection of impulses produces a response of the form   A continuously distributed external influence produces a response of the form   Both expressions describe the accumulation of earlier influences. The distinction is whether those influences are distributed discretely or continuously.   The integral appearing in this second expression is an example of a more general mathematical operation called convolution. We now investigate this operation independently of its differential equation interpretation.        Convolutions   Convolution  convolution   Given two locally piecewise continuous functions and defined for nonnegative inputs, the convolution of and is the function defined by for .  The symbol denotes the convolution operation.    Convolution is an operation that combines two functions to produce a new function. However, unlike ordinary multiplication, convolution does not combine the values of the two functions at a single input.  The product depends only on the values of and at time .  In contrast, the convolution combines information from the entire interval .   The Roles of the Variables  The variables and play different roles in the definition of convolution.   The variable is the input to the resulting convolution function. It determines the time at which we evaluate the accumulated influence.    The variable is the variable of integration. It represents an earlier time at which an individual contribution originates.    The expression represents the elapsed time between the earlier influence and the current observation.     When computing the integral, we treat as a constant with respect to . After integration, the result is a function of .   This distinction is important because the convolution integral is not simply an integral of the product . One of the functions is evaluated at , rather than at .      A Geometric Interpretation of Convolution  We can understand convolution geometrically by examining how the integrand is constructed.  For this discussion, extend both functions to negative inputs by defining their values to be zero whenever the input is negative.  Fix a value of . Beginning with the graphs of and , we construct the convolution integrand through the following operations.     Reflect the graph of horizontally to obtain .    Translate the reflected graph horizontally by units to obtain     Multiply the translated function by to obtain     Integrate the product with respect to to determine the value of the convolution at the selected input .      Convolution can be constructed geometrically by reflecting one function, translating it, multiplying it by the other function, and integrating the resulting product.       Begin with two functions   f(\\tau),\\quad g(\\tau)     Reflect and translate   f(\\tau)\\longrightarrow f(t-\\tau)     Multiply the functions   f(t-\\tau)g(\\tau)     Accumulate the product   \\int_0^t f(t-\\tau)g(\\tau)\\,d\\tau     (f*g)(t)        Because both functions have been extended to be zero for negative inputs, the product can only be nonzero when These inequalities are equivalent to   This explains why the convolution integral has lower bound zero and upper bound .  If we change the value of , then we change the horizontal position of the reflected function. Consequently, the product of the two functions changes, as does the value of its integral.  The convolution function records how this integral changes as the relative positions of the two functions change.   Convolution is sometimes described informally as measuring the overlap between two functions.  More precisely, convolution measures the integral of the product of one function with a reflected and translated copy of the other.  For nonnegative functions, this integral can be interpreted as an area. When the functions take negative values, however, positive and negative contributions can cancel. Thus, convolution measures a weighted, signed overlap rather than simply the length of an overlapping interval.        Convolution of Rectangular Pulses  Rectangular pulses provide a particularly useful setting in which to investigate the geometric interpretation of convolution.   Two Rectangular Pulses   Consider the functions Determine the convolution .    The function is a rectangular pulse of height one and duration two. The function is a rectangular pulse of height one and duration three.  By definition,   The function is equal to one whenever   Similarly, the function is equal to one whenever Rearranging this inequality gives   Therefore, the product is equal to one wherever the intervals overlap, and zero elsewhere.  Because the height of the product is one, its integral is simply the length of the overlapping interval.   Adjust the value of to investigate how the overlap between the two pulses changes.    We can distinguish four different behaviors.     When , the overlapping interval grows from length zero to length two. Its length is .    When , the shorter pulse lies entirely within the longer pulse. The overlap has constant length two.    When , the overlap decreases from length two to length zero. Its length is .    When , the pulses have no overlap of positive length. The integral is zero.     Consequently,   Although the original functions are discontinuous, their convolution is a continuous piecewise linear function.    This example illustrates how convolution can produce a function with a substantially different shape from either of its constituent functions.  Neither of the original pulses has a gradually increasing or decreasing portion. Those features arise from the changing relationship between the two pulses as one moves relative to the other.    Suppose   Without computing a Laplace transform, predict the shape of .  Determine when the convolution attains its maximum value and when it becomes zero again.    The convolution is   Its graph is triangular. It attains its maximum value of two at and is zero for .     Duration of a Convolution  Suppose for and for . Then   Indeed, for the integrand to be nonzero, both must hold. Adding these inequalities gives   Thus, the convolution of two finite-duration functions cannot persist beyond the sum of their durations.        From Overlap to Weighted Accumulation  In the preceding examples, the convolution was particularly easy to interpret because the integrand was either zero or one. The value of the integral was therefore the length of an overlapping interval.  For more general functions, the values of the functions throughout the overlapping interval also matter.  Consider the functions for . Their convolution is   For a fixed value of , the integrand is a decreasing linear function of . Its graph on the interval forms a triangle with base and height .  Consequently,    The value of a convolution at a particular input is the signed area associated with its integrand. As the input changes, the integrand and its accumulated area change.    Notice the distinction between the two graphs in the interactive. One graph represents the integrand as a function of for a fixed value of . The other represents the accumulated integral as a function of .  Although the integrand is linear with respect to , its accumulated area is quadratic with respect to .        Computing Convolutions Directly  The geometric interpretation provides a useful way of understanding convolution. However, we can also compute convolutions directly from their defining integral.  When doing so, we must distinguish the variable of integration from the input to the resulting function.   Computing a Convolution  To compute directly:   Determine the expressions for and .    Construct the product .    Integrate the product with respect to , treating as a constant.    Evaluate the integral between and and simplify the resulting function.       Convolution with a Constant Function   Determine the convolution of and , where is a constant.    We have   Therefore,   When , this agrees with the geometric computation from the preceding subsection.     Convolution of Two Linear Functions   Determine the convolution of and .    By definition,   Notice that the convolution of two linear functions has produced a cubic function. This differs from their ordinary product, which is quadratic.     Convolution of Exponential Functions   Let and . Determine their convolution.    Substituting into the definition gives   The evaluation of this integral depends on whether and are distinct.  If , then   If , then the integrand simplifies to a constant with respect to . Consequently,   Combining these results gives      The appearance of the function in the case is worth noting.  We encountered this same type of function in SO1 when investigating repeated characteristic roots, and again in SO2 when investigating overlap between homogeneous and particular solution candidates.  Convolution provides another way of understanding why repeated exponential structures give rise to additional polynomial factors.    Convolution of a Sine and a Cosine   Determine the convolution of and .    The defining integral is   Using the product-to-sum identity we can rewrite the integrand as   Therefore,   Although both original functions are bounded, their convolution has an oscillatory amplitude that grows with time.      Determine the convolution of and .    After factoring out , use integration by parts to evaluate the remaining integral.           Compute each of the following convolutions directly from the definition.      and .     and .     and .     and .          .    .    .    .            Properties of Convolution  Convolution is distinct from ordinary multiplication, but it shares several familiar algebraic properties with multiplication.  These properties allow us to reorganize convolution expressions without computing every integral individually. They also help explain why convolution is particularly well suited to the study of linear differential equations.   Algebraic Properties of Convolution   Suppose , , and are locally piecewise continuous functions defined for nonnegative inputs, and suppose is a constant. Then convolution satisfies the following properties.      Commutativity:       Associativity:       Distributivity:       Compatibility with scalar multiplication:         Commutativity is perhaps the least obvious of these properties when examining the definition. The two functions appear to play different roles in the integral because one function is evaluated at while the other is evaluated at .  Nevertheless, interchanging the two functions does not change the value of the convolution.      Why Convolution Is Commutative  Begin with the defining integral   Make the substitution Then   The integration bounds become   Therefore,   Consequently, we may express a convolution in either of the forms or   When computing a convolution, we can choose whichever representation produces the more convenient integral.    Use commutativity to compute the convolution of and .    One representation of the convolution is   By commutativity, we may instead write          Convolution and Superposition  The distributive property of convolution follows directly from the linearity of integration.  Indeed,   Similarly, constants can be factored out of the convolution integral.  Combining these properties gives   This property has an important interpretation in the context of differential equations.  Suppose is the impulse response of a linear system. If two external forcing functions and produce zero-state responses then the combined forcing produces the response   Thus, the linearity of convolution is consistent with the principle of superposition developed in SO1 and SO2.       Convolution and Integration  Although convolution shares several algebraic properties with ordinary multiplication, the constant function one does not play the same role in the two operations.  Under ordinary multiplication,   Under convolution, however,   Convolution with the constant function one produces an accumulation function.   Integration as Convolution  If for , then   Thus, ordinary accumulation by integration is a special case of convolution.    Repeated Accumulation   Determine and .    First,   Applying convolution with again gives   Each additional convolution with performs another accumulation.      Determine the result of convolving the constant function one with itself four times.  Conjecture a formula for the convolution of copies of the constant function one.    The convolution of four copies is . More generally,           Convolutions and the Laplace Transform  Thus far, we have investigated convolution through its geometric interpretation and its defining integral. We now investigate its relationship with the Laplace transform.  Recall that one of the primary advantages of the Laplace transform is its ability to convert operations involving functions into algebraic operations involving their transforms.  For example, differentiation in the time domain corresponds to multiplication by in the Laplace domain, together with terms accounting for initial conditions.  Similarly, delaying a function in the time domain corresponds to multiplication by an exponential factor in the Laplace domain.  Convolution has a particularly simple representation in the Laplace domain.   Convolution Theorem  convolution theorem   Suppose and are locally piecewise continuous functions of exponential order, and let   Then, for sufficiently large values of ,     The convolution theorem establishes that convolution in the time domain corresponds to ordinary multiplication in the Laplace domain.   The Laplace transform converts convolution in the time domain into multiplication in the Laplace domain. The inverse Laplace transform reverses this correspondence.      Time domain  Transform domain       f(t),\\quad g(t)    F(s),\\quad G(s)    (f*g)(t)    F(s)G(s)      \\mathcal{L}    \\mathcal{L}     Convolution  Multiplication       This is a particularly useful property because it allows us to replace the potentially complicated operation of convolution with the comparatively simple operation of multiplication.      Why the Convolution Theorem Works  To understand why the convolution theorem holds, begin by applying the definition of the Laplace transform to the convolution.  We obtain   The resulting expression is an iterated integral over the region described by   We can describe the same region by first choosing a nonnegative value of and then allowing to range from to infinity.  Under the hypotheses of the theorem, the integrand is absolutely integrable for sufficiently large . Therefore, we may interchange the order of integration to obtain   In the inner integral, make the substitution Then   Consequently,   Substituting this expression into the original integral gives   This establishes the desired relationship.   The crucial step in this derivation is the separation of the exponential factor:   This property allows the contribution involving elapsed time to be separated from the contribution involving the earlier time .  The resulting expression is a product of two independent Laplace transforms.        Consequences of the Convolution Theorem  Applying the inverse Laplace transform to both sides of the convolution theorem gives   This relationship provides us with two complementary computational approaches.     If we are given two functions in the time domain, we can compute their convolution by transforming the functions, multiplying their transforms, and applying the inverse Laplace transform.    If we are given a product in the Laplace domain, we can compute its inverse Laplace transform by convolving the inverse transforms of its factors.      Two Directions of the Convolution Theorem  From the time domain to the Laplace domain:   From the Laplace domain to the time domain:     The convolution theorem does not state that the Laplace transform of an ordinary product is the product of the individual Laplace transforms.  In general,   Rather, the product corresponds to the convolution .     Let . Compare the Laplace transforms of their ordinary product and their convolution.    The ordinary product is so   On the other hand, so   Notice that   This agrees with the transform of the convolution, rather than the transform of the ordinary product.          Computing Convolutions Using the Laplace Transform  The convolution theorem provides an alternative to computing the convolution integral directly.  Instead of evaluating we may compute   This approach is particularly useful when the original convolution integral would require extensive algebra, integration by parts, or trigonometric identities.   Convolution of an Exponential and a Cosine   Use the Laplace transform to determine the convolution of and .    The Laplace transforms of the two functions are   By the convolution theorem,   To apply the inverse Laplace transform, perform a partial fraction decomposition:   Multiplying by the common denominator gives   Equating coefficients produces the system Solving gives   Therefore,   Applying the inverse Laplace transform gives      Convolution of Identical Exponentials   Use the Laplace transform to determine the convolution of with itself.    Since the convolution theorem gives   Recall that   Consequently,   This agrees with the result obtained earlier by direct integration.    This example also illustrates the relationship between repeated factors in the Laplace domain and polynomial factors in the time domain.   Revisiting Rectangular Pulses   Use the Laplace transform to compute the convolution of     Using the Laplace transform of the unit step function, we obtain   Therefore,   Applying the inverse Laplace transform and the second shifting theorem gives   Evaluating this expression on the intervals determined by the switching times gives   This is precisely the function we obtained through geometric reasoning.    The preceding example illustrates how the convolution theorem and the second shifting theorem work together. The exponential factors in the Laplace domain encode the times at which the behavior of the convolution changes.    Use the Laplace transform to determine each of the following convolutions.      and .     and .     and .     and .          .    .    .    .            Using Convolution to Compute Inverse Laplace Transforms  We can also use the convolution theorem in the opposite direction.  Suppose we wish to determine the inverse Laplace transform of an expression that can be written as a product   If we can identify the inverse Laplace transforms then the convolution theorem allows us to write   This approach can be useful even when partial fraction decomposition is available. In some situations, the convolution integral is easier to evaluate than the algebra required by partial fractions.   An Alternative to Partial Fractions   Use convolution to compute     Factor the expression as   The inverse Laplace transforms of the two factors are   Therefore,   We have obtained the inverse Laplace transform without performing a partial fraction decomposition.     A Repeated Quadratic Factor   Use convolution to determine     Observe that   Each factor is the Laplace transform of . Therefore,   Using the product-to-sum identity we obtain   Consequently,      Combining Convolution and a Time Delay   Determine     From an earlier example,   The additional factor corresponds to a delay of three time units.  Applying the second shifting theorem gives   Notice that convolution determines the shape of the undelayed response, while the exponential factor determines when that response begins.     Choosing a Computational Approach  The convolution theorem does not guarantee that every inverse Laplace transform becomes easier to compute.  In some cases, partial fraction decomposition produces a simpler computation. In other cases, convolution produces a simpler integral.  We should therefore view convolution as an additional tool for choosing an appropriate representation, rather than as a replacement for every previously developed method.     Use convolution to determine each of the following inverse Laplace transforms.      .     .     .     .           .     .     .     .            Convolution and Differential Equations  We began our investigation of convolution by considering how a system responds to a continuously distributed external influence.  We now return to this question using the convolution theorem. In doing so, we will see that convolution is not merely a technique for evaluating inverse Laplace transforms. It provides a general representation of the response of a linear system.      Responding to an Arbitrary Forcing Function  Consider the linear second-order initial value problem where , , and are constants and .  Assume that the forcing function is locally piecewise continuous and of exponential order.  Applying the Laplace transform gives   Solving for gives   Rather than treating this expression as a single fraction, write it as the product   Define   The function depends only on the coefficients of the differential equation. It does not depend on the external forcing function.   Transfer Function  transfer function   For the linear constant-coefficient differential equation the function is called the transfer function associated with the input and output .  Under zero initial conditions, the transfer function relates the Laplace transform of the input to the Laplace transform of the output through     Recall that the Laplace transform of a unit impulse applied at the initial time is one, using our causal impulse convention.  Therefore, the transfer function is precisely the Laplace transform of the impulse response of the system.  Let Applying the convolution theorem gives    Convolution Representation of the Zero-State Response   Consider the initial value problem where the coefficients are constant, , and is locally piecewise continuous and of exponential order.  If then the zero-state solution is     This is the same expression that we obtained earlier through our Riemann sum argument. The convolution theorem provides an algebraic justification of that representation.  Once we know the impulse response of a system, we can express its response to an arbitrary admissible forcing function without solving the differential equation again from the beginning.       Accumulating Influences in an Oscillatory System    Determine a general expression for the solution to     Applying the Laplace transform gives   The impulse response is   Consequently,     This expression separates two distinct mathematical objects:   The forcing function , which describes the external influence at time .    The impulse response , which describes how an influence applied at time contributes to the system at time .     Their product determines the contribution associated with an earlier time. Integrating these products determines the accumulated response.   The response of an oscillatory system is obtained by accumulating the products of earlier forcing values and the corresponding delayed impulse responses.    Notice that the impulse response can take both positive and negative values. Consequently, earlier influences do not necessarily contribute to the current state in the same direction.  Even when the forcing function is always nonnegative, some of its earlier contributions may reinforce one another while others may partially cancel.   Constant External Forcing   Use convolution to solve     Using the impulse response from the preceding example,   Equivalently, by commutativity,      Forcing That Acts for a Finite Duration   Use convolution to solve     The forcing function is equal to eight between times one and three, and zero elsewhere.  Therefore,   The portion of the integration interval that contributes to the response depends on the value of .  If , then the forcing has not yet acted, so   If , then   If , then   Combining these expressions, we obtain     This example provides another explanation of an observation from SO4: removing an external influence does not necessarily remove its effects.  For , the convolution integral still includes the contributions of the forcing function between times one and three. Those earlier contributions continue to affect the current state through the impulse response.       Convolution and Resonance  In SO2, we investigated the behavior that occurs when the frequency of an external forcing function matches the natural frequency of an undamped oscillatory system.  Convolution provides another way of understanding this behavior.    Use convolution to solve     The impulse response is   Therefore,   Applying a product-to-sum identity gives   Consequently,     The growing amplitude of the solution can be understood through the structure of the convolution integral.  The product of the forcing function and the delayed impulse response contains a term that is constant with respect to the integration variable:   Integrating this term over an interval of length produces a factor of . The resulting oscillations therefore have an amplitude that grows linearly with time.  From the perspective of convolution, resonance arises here because the matching frequencies produce a contribution that accumulates without the cancellation present in the other oscillatory term.        Separating Initial Conditions and External Influences  Our convolution representation has thus far assumed zero initial conditions. We now consider how this representation changes when the system is already in a nonzero state.  Consider the initial value problem where the coefficients are constant and .  Applying the Laplace transform gives   Collecting the terms involving gives   Consequently,   The first term depends on the initial conditions, while the second term depends on the external forcing.  Let   We can then express the transformed solution as   Applying the inverse Laplace transform gives    Decomposing the Response of a Linear System  The complete response of a linear constant-coefficient system can be expressed as where   The zero-input response describes the evolution of the system due to its initial conditions alone.    The zero-state response describes the evolution of the system due to the external forcing alone.     If is the impulse response of the system and is the forcing function, then   Consequently,    This representation makes explicit the distinction between the influence of the initial state and the accumulated influence of external forcing.   Initial State and Constant External Forcing   Use convolution to solve Identify the zero-input and zero-state responses.    We begin by determining the zero-input response. This is the solution to   The characteristic polynomial is so   Applying the initial conditions gives Hence,   Next, determine the impulse response of the system. The transfer function is   Therefore,   Since the forcing function is , the zero-state response is   Combining the two responses gives      The complete response of a linear system is the sum of its zero-input response and its zero-state response. The latter is determined by convolving the external forcing with the impulse response of the system.    Notice that, in this example, the zero-input response approaches zero:   The zero-state response approaches a nonzero constant:   Consequently, the long-term behavior of the complete solution is determined by the external forcing rather than by the initial conditions.  This is not true for every linear differential equation. Whether the influence of the initial conditions disappears depends on the structure of the homogeneous solutions.  In particular, if the characteristic roots have strictly negative real parts, then the zero-input response decays to zero. If the characteristic roots have zero or positive real parts, some contributions from the initial conditions may persist or grow.    Consider the initial value problem   Determine the following.   The zero-input response.    The impulse response.    The zero-state response, using convolution.    The complete solution.    The long-term behavior of the solution.           .     .     .     .     .            Extending the Representation to Higher-Order Equations  Although our examples have primarily involved second-order differential equations, the relationship between convolution and external forcing is not restricted to second-order systems.  Consider a linear constant-coefficient differential equation of order : where and .  Suppose all initial conditions are zero. Applying the Laplace transform gives   Define the polynomial   Then   Consequently, if then   Notice that the polynomial is the same polynomial that we would obtain by constructing the characteristic equation of the associated homogeneous differential equation.  Thus, the characteristic polynomial determines not only the structure of the homogeneous solutions, but also the impulse response through which external influences accumulate.   A Third-Order Differential Equation   Determine the impulse response associated with Express the zero-state response in terms of the forcing function.    The transfer function is   Recall that   Therefore,   The zero-state response is consequently     The repeated characteristic root of multiplicity three produces the polynomial factor in the impulse response.  This is consistent with the structure of repeated-root solutions that we developed in SO1.       Synthesis: Understanding Accumulated Influence  Convolution provides a mathematical representation of how continuously distributed influences combine.  We motivated convolution by considering the response of a system to a collection of discrete impulses:   By approximating a continuously acting forcing function with increasingly small impulses, we obtained the Riemann sum   Taking the limit of these approximations led to the convolution integral   We subsequently investigated convolution as an operation on functions, independently of its original differential equation motivation.  The geometric interpretation of convolution emphasized the changing relationship between two functions as one is reflected and translated relative to the other. The algebraic properties of convolution emphasized its compatibility with linearity and superposition.  The convolution theorem established the correspondence This relationship allows us to move between an integral representation in the time domain and a multiplicative representation in the Laplace domain.   Corresponding representations of external influences and system responses.    Mathematical object  Time domain  Laplace domain    External forcing      Impulse response      Zero-state response      Delayed unit impulse      Delayed impulse response       Returning to differential equations, we found that the complete response of a linear constant-coefficient system can be expressed as   This expression brings together several ideas developed throughout the second-order module.     The characteristic polynomial determines the structure of the homogeneous solutions and the impulse response.    The initial conditions determine the zero-input response.    The external forcing determines the influences acting on the system throughout time.    The convolution of the forcing function with the impulse response determines how those influences accumulate.    Superposition combines the contributions of the initial conditions and the external forcing.      The Central Idea of SO5  Convolution combines the history of an external influence with the manner in which a system responds to that influence.  The convolution theorem allows this accumulation to be represented algebraically in the Laplace domain.  Once the impulse response of a linear time-invariant system is known, its zero-state response to an admissible forcing function can be represented by a convolution.   The mathematical structure of the differential equation therefore tells us more than how to construct an individual solution. It tells us how the system responds to an entire class of external influences.  In SO6, we will investigate how these mathematical structures arise in physical systems. In particular, we will examine how the parameters of mechanical and electrical systems determine their characteristic roots, their impulse responses, and their responses to external forcing.  The question will no longer be simply whether we can solve the differential equation. Instead, we will investigate how the mathematical properties of its solutions explain the behavior of the system being modeled.   "
 },
 {
   "id": "so5-2",
@@ -4420,49 +4852,445 @@ var ptx_lunr_docs = [
   "body": "   I can use the Laplace transform to compute the convolution of two functions.    "
 },
 {
+  "id": "def-so5-impulse-response",
+  "level": "2",
+  "url": "so5.html#def-so5-impulse-response",
+  "type": "Definition",
+  "number": "3.5.1",
+  "title": "Impulse Response.",
+  "body": " Impulse Response  impulse response   The impulse response of a linear time-invariant system is the zero-state response of the system to a unit impulse applied at the initial time.  We will generally denote the impulse response by , where represents the elapsed time since the application of the impulse.   "
+},
+{
+  "id": "sec-so5-accumulated-influences-8",
+  "level": "2",
+  "url": "so5.html#sec-so5-accumulated-influences-8",
+  "type": "Remark",
+  "number": "3.5.2",
+  "title": "",
+  "body": " When an impulse is applied at the initial time, the zero initial conditions are understood to describe the state immediately before the impulse acts.  For example, the impulse response satisfies and . The impulse has produced an instantaneous change in the velocity of the system.  "
+},
+{
+  "id": "fig-so5-discrete-influences",
+  "level": "2",
+  "url": "so5.html#fig-so5-discrete-influences",
+  "type": "Figure",
+  "number": "3.5.3",
+  "title": "",
+  "body": " The response to several impulses is the sum of appropriately scaled and delayed copies of the impulse response.           a_1  a_2  a_3  t  J_1  J_2  J_3   t-a_1   t-a_2   t-a_3  Observation time      "
+},
+{
+  "id": "fig-so5-continuous-influence",
+  "level": "2",
+  "url": "so5.html#fig-so5-continuous-influence",
+  "type": "Figure",
+  "number": "3.5.4",
+  "title": "",
+  "body": " A continuously acting forcing function can be approximated by a collection of increasingly small impulses. Each impulse contributes a scaled and delayed response.      f(x)=0.35*x*(6-x)           g(\\tau)h(t-\\tau)     \\Delta\\tau   t      "
+},
+{
   "id": "def-convolution",
   "level": "2",
   "url": "so5.html#def-convolution",
   "type": "Definition",
-  "number": "3.5.1",
-  "title": "Convolution.",
-  "body": " Convolution  convolution   Given two functions and , we define the convolution of and to be the integral for    "
-},
-{
-  "id": "sec-convolution-3",
-  "level": "2",
-  "url": "so5.html#sec-convolution-3",
-  "type": "Remark",
-  "number": "3.5.2",
-  "title": "",
-  "body": " A few words about the convolution:   The convolution of two functions (of ) is again a function of .    The convolution of two functions intuitively tells us how one function changes the shape of another.    The Laplace transform of a convolution is the product of Laplace transforms, which is an unusual (but helpful!) property to have.     "
-},
-{
-  "id": "sec-convolution-4",
-  "level": "2",
-  "url": "so5.html#sec-convolution-4",
-  "type": "Example",
-  "number": "3.5.3",
-  "title": "",
-  "body": "  The convolution of the functions and (for constant ) is given by    "
-},
-{
-  "id": "sec-convolution-5",
-  "level": "2",
-  "url": "so5.html#sec-convolution-5",
-  "type": "Checkpoint",
-  "number": "3.5.4",
-  "title": "",
-  "body": "  Find the convolution of and .   "
-},
-{
-  "id": "sec-convolution-laplace-3",
-  "level": "2",
-  "url": "so5.html#sec-convolution-laplace-3",
-  "type": "Example",
   "number": "3.5.5",
+  "title": "Convolution.",
+  "body": " Convolution  convolution   Given two locally piecewise continuous functions and defined for nonnegative inputs, the convolution of and is the function defined by for .  The symbol denotes the convolution operation.   "
+},
+{
+  "id": "sec-convolution-6",
+  "level": "2",
+  "url": "so5.html#sec-convolution-6",
+  "type": "Remark",
+  "number": "3.5.6",
+  "title": "The Roles of the Variables.",
+  "body": " The Roles of the Variables  The variables and play different roles in the definition of convolution.   The variable is the input to the resulting convolution function. It determines the time at which we evaluate the accumulated influence.    The variable is the variable of integration. It represents an earlier time at which an individual contribution originates.    The expression represents the elapsed time between the earlier influence and the current observation.     When computing the integral, we treat as a constant with respect to . After integration, the result is a function of .  "
+},
+{
+  "id": "fig-so5-convolution-process",
+  "level": "2",
+  "url": "so5.html#fig-so5-convolution-process",
+  "type": "Figure",
+  "number": "3.5.7",
   "title": "",
-  "body": "  We can compute by using the above statement.   and , so After partial fraction decomposition, we get so that which is given by    "
+  "body": " Convolution can be constructed geometrically by reflecting one function, translating it, multiplying it by the other function, and integrating the resulting product.       Begin with two functions   f(\\tau),\\quad g(\\tau)     Reflect and translate   f(\\tau)\\longrightarrow f(t-\\tau)     Multiply the functions   f(t-\\tau)g(\\tau)     Accumulate the product   \\int_0^t f(t-\\tau)g(\\tau)\\,d\\tau     (f*g)(t)       "
+},
+{
+  "id": "sec-so5-geometric-interpretation-11",
+  "level": "2",
+  "url": "so5.html#sec-so5-geometric-interpretation-11",
+  "type": "Remark",
+  "number": "3.5.8",
+  "title": "",
+  "body": " Convolution is sometimes described informally as measuring the overlap between two functions.  More precisely, convolution measures the integral of the product of one function with a reflected and translated copy of the other.  For nonnegative functions, this integral can be interpreted as an area. When the functions take negative values, however, positive and negative contributions can cancel. Thus, convolution measures a weighted, signed overlap rather than simply the length of an overlapping interval.  "
+},
+{
+  "id": "ex-so5-rectangular-pulses",
+  "level": "2",
+  "url": "so5.html#ex-so5-rectangular-pulses",
+  "type": "Example",
+  "number": "3.5.9",
+  "title": "Two Rectangular Pulses.",
+  "body": " Two Rectangular Pulses   Consider the functions Determine the convolution .    The function is a rectangular pulse of height one and duration two. The function is a rectangular pulse of height one and duration three.  By definition,   The function is equal to one whenever   Similarly, the function is equal to one whenever Rearranging this inequality gives   Therefore, the product is equal to one wherever the intervals overlap, and zero elsewhere.  Because the height of the product is one, its integral is simply the length of the overlapping interval.   Adjust the value of to investigate how the overlap between the two pulses changes.    We can distinguish four different behaviors.     When , the overlapping interval grows from length zero to length two. Its length is .    When , the shorter pulse lies entirely within the longer pulse. The overlap has constant length two.    When , the overlap decreases from length two to length zero. Its length is .    When , the pulses have no overlap of positive length. The integral is zero.     Consequently,   Although the original functions are discontinuous, their convolution is a continuous piecewise linear function.   "
+},
+{
+  "id": "exer-so5-pulse-prediction",
+  "level": "2",
+  "url": "so5.html#exer-so5-pulse-prediction",
+  "type": "Checkpoint",
+  "number": "3.5.11",
+  "title": "",
+  "body": "  Suppose   Without computing a Laplace transform, predict the shape of .  Determine when the convolution attains its maximum value and when it becomes zero again.    The convolution is   Its graph is triangular. It attains its maximum value of two at and is zero for .   "
+},
+{
+  "id": "sec-so5-rectangular-pulses-7",
+  "level": "2",
+  "url": "so5.html#sec-so5-rectangular-pulses-7",
+  "type": "Remark",
+  "number": "3.5.12",
+  "title": "Duration of a Convolution.",
+  "body": " Duration of a Convolution  Suppose for and for . Then   Indeed, for the integrand to be nonzero, both must hold. Adding these inequalities gives   Thus, the convolution of two finite-duration functions cannot persist beyond the sum of their durations.  "
+},
+{
+  "id": "fig-so5-convolution-accumulation",
+  "level": "2",
+  "url": "so5.html#fig-so5-convolution-accumulation",
+  "type": "Figure",
+  "number": "3.5.13",
+  "title": "",
+  "body": " The value of a convolution at a particular input is the signed area associated with its integrand. As the input changes, the integrand and its accumulated area change.   "
+},
+{
+  "id": "ex-so5-linear-constant",
+  "level": "2",
+  "url": "so5.html#ex-so5-linear-constant",
+  "type": "Example",
+  "number": "3.5.14",
+  "title": "Convolution with a Constant Function.",
+  "body": " Convolution with a Constant Function   Determine the convolution of and , where is a constant.    We have   Therefore,   When , this agrees with the geometric computation from the preceding subsection.   "
+},
+{
+  "id": "ex-so5-polynomial-convolution",
+  "level": "2",
+  "url": "so5.html#ex-so5-polynomial-convolution",
+  "type": "Example",
+  "number": "3.5.15",
+  "title": "Convolution of Two Linear Functions.",
+  "body": " Convolution of Two Linear Functions   Determine the convolution of and .    By definition,   Notice that the convolution of two linear functions has produced a cubic function. This differs from their ordinary product, which is quadratic.   "
+},
+{
+  "id": "ex-so5-exponential-convolution",
+  "level": "2",
+  "url": "so5.html#ex-so5-exponential-convolution",
+  "type": "Example",
+  "number": "3.5.16",
+  "title": "Convolution of Exponential Functions.",
+  "body": " Convolution of Exponential Functions   Let and . Determine their convolution.    Substituting into the definition gives   The evaluation of this integral depends on whether and are distinct.  If , then   If , then the integrand simplifies to a constant with respect to . Consequently,   Combining these results gives    "
+},
+{
+  "id": "sec-so5-computing-convolutions-8",
+  "level": "2",
+  "url": "so5.html#sec-so5-computing-convolutions-8",
+  "type": "Remark",
+  "number": "3.5.17",
+  "title": "",
+  "body": " The appearance of the function in the case is worth noting.  We encountered this same type of function in SO1 when investigating repeated characteristic roots, and again in SO2 when investigating overlap between homogeneous and particular solution candidates.  Convolution provides another way of understanding why repeated exponential structures give rise to additional polynomial factors.  "
+},
+{
+  "id": "ex-so5-sinusoidal-convolution",
+  "level": "2",
+  "url": "so5.html#ex-so5-sinusoidal-convolution",
+  "type": "Example",
+  "number": "3.5.18",
+  "title": "Convolution of a Sine and a Cosine.",
+  "body": " Convolution of a Sine and a Cosine   Determine the convolution of and .    The defining integral is   Using the product-to-sum identity we can rewrite the integrand as   Therefore,   Although both original functions are bounded, their convolution has an oscillatory amplitude that grows with time.   "
+},
+{
+  "id": "exer-so5-exponential-linear",
+  "level": "2",
+  "url": "so5.html#exer-so5-exponential-linear",
+  "type": "Checkpoint",
+  "number": "3.5.19",
+  "title": "",
+  "body": "  Determine the convolution of and .    After factoring out , use integration by parts to evaluate the remaining integral.        "
+},
+{
+  "id": "exer-so5-direct-computation",
+  "level": "2",
+  "url": "so5.html#exer-so5-direct-computation",
+  "type": "Checkpoint",
+  "number": "3.5.20",
+  "title": "",
+  "body": "  Compute each of the following convolutions directly from the definition.      and .     and .     and .     and .          .    .    .    .      "
+},
+{
+  "id": "thm-so5-convolution-properties",
+  "level": "2",
+  "url": "so5.html#thm-so5-convolution-properties",
+  "type": "Theorem",
+  "number": "3.5.21",
+  "title": "Algebraic Properties of Convolution.",
+  "body": " Algebraic Properties of Convolution   Suppose , , and are locally piecewise continuous functions defined for nonnegative inputs, and suppose is a constant. Then convolution satisfies the following properties.      Commutativity:       Associativity:       Distributivity:       Compatibility with scalar multiplication:        "
+},
+{
+  "id": "ex-so5-commutativity",
+  "level": "2",
+  "url": "so5.html#ex-so5-commutativity",
+  "type": "Example",
+  "number": "3.5.22",
+  "title": "",
+  "body": "  Use commutativity to compute the convolution of and .    One representation of the convolution is   By commutativity, we may instead write    "
+},
+{
+  "id": "ex-so5-repeated-integration",
+  "level": "2",
+  "url": "so5.html#ex-so5-repeated-integration",
+  "type": "Example",
+  "number": "3.5.23",
+  "title": "Repeated Accumulation.",
+  "body": " Repeated Accumulation   Determine and .    First,   Applying convolution with again gives   Each additional convolution with performs another accumulation.   "
+},
+{
+  "id": "exer-so5-repeated-convolution",
+  "level": "2",
+  "url": "so5.html#exer-so5-repeated-convolution",
+  "type": "Checkpoint",
+  "number": "3.5.24",
+  "title": "",
+  "body": "  Determine the result of convolving the constant function one with itself four times.  Conjecture a formula for the convolution of copies of the constant function one.    The convolution of four copies is . More generally,    "
+},
+{
+  "id": "thm-so5-convolution",
+  "level": "2",
+  "url": "so5.html#thm-so5-convolution",
+  "type": "Theorem",
+  "number": "3.5.25",
+  "title": "Convolution Theorem.",
+  "body": " Convolution Theorem  convolution theorem   Suppose and are locally piecewise continuous functions of exponential order, and let   Then, for sufficiently large values of ,    "
+},
+{
+  "id": "fig-so5-convolution-theorem",
+  "level": "2",
+  "url": "so5.html#fig-so5-convolution-theorem",
+  "type": "Figure",
+  "number": "3.5.26",
+  "title": "",
+  "body": " The Laplace transform converts convolution in the time domain into multiplication in the Laplace domain. The inverse Laplace transform reverses this correspondence.      Time domain  Transform domain       f(t),\\quad g(t)    F(s),\\quad G(s)    (f*g)(t)    F(s)G(s)      \\mathcal{L}    \\mathcal{L}     Convolution  Multiplication      "
+},
+{
+  "id": "sec-so5-convolution-theorem-proof-11",
+  "level": "2",
+  "url": "so5.html#sec-so5-convolution-theorem-proof-11",
+  "type": "Remark",
+  "number": "3.5.27",
+  "title": "",
+  "body": " The crucial step in this derivation is the separation of the exponential factor:   This property allows the contribution involving elapsed time to be separated from the contribution involving the earlier time .  The resulting expression is a product of two independent Laplace transforms.  "
+},
+{
+  "id": "sec-so5-transform-consequences-6",
+  "level": "2",
+  "url": "so5.html#sec-so5-transform-consequences-6",
+  "type": "Warning",
+  "number": "3.5.28",
+  "title": "",
+  "body": " The convolution theorem does not state that the Laplace transform of an ordinary product is the product of the individual Laplace transforms.  In general,   Rather, the product corresponds to the convolution .  "
+},
+{
+  "id": "ex-so5-product-versus-convolution",
+  "level": "2",
+  "url": "so5.html#ex-so5-product-versus-convolution",
+  "type": "Example",
+  "number": "3.5.29",
+  "title": "",
+  "body": "  Let . Compare the Laplace transforms of their ordinary product and their convolution.    The ordinary product is so   On the other hand, so   Notice that   This agrees with the transform of the convolution, rather than the transform of the ordinary product.   "
+},
+{
+  "id": "ex-so5-laplace-exponential-cosine",
+  "level": "2",
+  "url": "so5.html#ex-so5-laplace-exponential-cosine",
+  "type": "Example",
+  "number": "3.5.30",
+  "title": "Convolution of an Exponential and a Cosine.",
+  "body": " Convolution of an Exponential and a Cosine   Use the Laplace transform to determine the convolution of and .    The Laplace transforms of the two functions are   By the convolution theorem,   To apply the inverse Laplace transform, perform a partial fraction decomposition:   Multiplying by the common denominator gives   Equating coefficients produces the system Solving gives   Therefore,   Applying the inverse Laplace transform gives    "
+},
+{
+  "id": "ex-so5-laplace-repeated-exponential",
+  "level": "2",
+  "url": "so5.html#ex-so5-laplace-repeated-exponential",
+  "type": "Example",
+  "number": "3.5.31",
+  "title": "Convolution of Identical Exponentials.",
+  "body": " Convolution of Identical Exponentials   Use the Laplace transform to determine the convolution of with itself.    Since the convolution theorem gives   Recall that   Consequently,   This agrees with the result obtained earlier by direct integration.   "
+},
+{
+  "id": "ex-so5-laplace-pulses",
+  "level": "2",
+  "url": "so5.html#ex-so5-laplace-pulses",
+  "type": "Example",
+  "number": "3.5.32",
+  "title": "Revisiting Rectangular Pulses.",
+  "body": " Revisiting Rectangular Pulses   Use the Laplace transform to compute the convolution of     Using the Laplace transform of the unit step function, we obtain   Therefore,   Applying the inverse Laplace transform and the second shifting theorem gives   Evaluating this expression on the intervals determined by the switching times gives   This is precisely the function we obtained through geometric reasoning.   "
+},
+{
+  "id": "exer-so5-laplace-computation",
+  "level": "2",
+  "url": "so5.html#exer-so5-laplace-computation",
+  "type": "Checkpoint",
+  "number": "3.5.33",
+  "title": "",
+  "body": "  Use the Laplace transform to determine each of the following convolutions.      and .     and .     and .     and .          .    .    .    .      "
+},
+{
+  "id": "ex-so5-inverse-laplace-constant-sine",
+  "level": "2",
+  "url": "so5.html#ex-so5-inverse-laplace-constant-sine",
+  "type": "Example",
+  "number": "3.5.34",
+  "title": "An Alternative to Partial Fractions.",
+  "body": " An Alternative to Partial Fractions   Use convolution to compute     Factor the expression as   The inverse Laplace transforms of the two factors are   Therefore,   We have obtained the inverse Laplace transform without performing a partial fraction decomposition.   "
+},
+{
+  "id": "ex-so5-inverse-laplace-repeated-quadratic",
+  "level": "2",
+  "url": "so5.html#ex-so5-inverse-laplace-repeated-quadratic",
+  "type": "Example",
+  "number": "3.5.35",
+  "title": "A Repeated Quadratic Factor.",
+  "body": " A Repeated Quadratic Factor   Use convolution to determine     Observe that   Each factor is the Laplace transform of . Therefore,   Using the product-to-sum identity we obtain   Consequently,    "
+},
+{
+  "id": "ex-so5-inverse-laplace-delay",
+  "level": "2",
+  "url": "so5.html#ex-so5-inverse-laplace-delay",
+  "type": "Example",
+  "number": "3.5.36",
+  "title": "Combining Convolution and a Time Delay.",
+  "body": " Combining Convolution and a Time Delay   Determine     From an earlier example,   The additional factor corresponds to a delay of three time units.  Applying the second shifting theorem gives   Notice that convolution determines the shape of the undelayed response, while the exponential factor determines when that response begins.   "
+},
+{
+  "id": "sec-so5-inverse-laplace-9",
+  "level": "2",
+  "url": "so5.html#sec-so5-inverse-laplace-9",
+  "type": "Remark",
+  "number": "3.5.37",
+  "title": "Choosing a Computational Approach.",
+  "body": " Choosing a Computational Approach  The convolution theorem does not guarantee that every inverse Laplace transform becomes easier to compute.  In some cases, partial fraction decomposition produces a simpler computation. In other cases, convolution produces a simpler integral.  We should therefore view convolution as an additional tool for choosing an appropriate representation, rather than as a replacement for every previously developed method.  "
+},
+{
+  "id": "exer-so5-inverse-laplace",
+  "level": "2",
+  "url": "so5.html#exer-so5-inverse-laplace",
+  "type": "Checkpoint",
+  "number": "3.5.38",
+  "title": "",
+  "body": "  Use convolution to determine each of the following inverse Laplace transforms.      .     .     .     .           .     .     .     .      "
+},
+{
+  "id": "def-so5-transfer-function",
+  "level": "2",
+  "url": "so5.html#def-so5-transfer-function",
+  "type": "Definition",
+  "number": "3.5.39",
+  "title": "Transfer Function.",
+  "body": " Transfer Function  transfer function   For the linear constant-coefficient differential equation the function is called the transfer function associated with the input and output .  Under zero initial conditions, the transfer function relates the Laplace transform of the input to the Laplace transform of the output through    "
+},
+{
+  "id": "thm-so5-zero-state-response",
+  "level": "2",
+  "url": "so5.html#thm-so5-zero-state-response",
+  "type": "Theorem",
+  "number": "3.5.40",
+  "title": "Convolution Representation of the Zero-State Response.",
+  "body": " Convolution Representation of the Zero-State Response   Consider the initial value problem where the coefficients are constant, , and is locally piecewise continuous and of exponential order.  If then the zero-state solution is    "
+},
+{
+  "id": "ex-so5-arbitrary-oscillatory-forcing",
+  "level": "2",
+  "url": "so5.html#ex-so5-arbitrary-oscillatory-forcing",
+  "type": "Example",
+  "number": "3.5.41",
+  "title": "",
+  "body": "  Determine a general expression for the solution to     Applying the Laplace transform gives   The impulse response is   Consequently,    "
+},
+{
+  "id": "fig-so5-impulse-response",
+  "level": "2",
+  "url": "so5.html#fig-so5-impulse-response",
+  "type": "Figure",
+  "number": "3.5.42",
+  "title": "",
+  "body": " The response of an oscillatory system is obtained by accumulating the products of earlier forcing values and the corresponding delayed impulse responses.   "
+},
+{
+  "id": "ex-so5-constant-oscillatory-forcing",
+  "level": "2",
+  "url": "so5.html#ex-so5-constant-oscillatory-forcing",
+  "type": "Example",
+  "number": "3.5.43",
+  "title": "Constant External Forcing.",
+  "body": " Constant External Forcing   Use convolution to solve     Using the impulse response from the preceding example,   Equivalently, by commutativity,    "
+},
+{
+  "id": "ex-so5-finite-duration-forcing",
+  "level": "2",
+  "url": "so5.html#ex-so5-finite-duration-forcing",
+  "type": "Example",
+  "number": "3.5.44",
+  "title": "Forcing That Acts for a Finite Duration.",
+  "body": " Forcing That Acts for a Finite Duration   Use convolution to solve     The forcing function is equal to eight between times one and three, and zero elsewhere.  Therefore,   The portion of the integration interval that contributes to the response depends on the value of .  If , then the forcing has not yet acted, so   If , then   If , then   Combining these expressions, we obtain    "
+},
+{
+  "id": "ex-so5-resonance",
+  "level": "2",
+  "url": "so5.html#ex-so5-resonance",
+  "type": "Example",
+  "number": "3.5.45",
+  "title": "",
+  "body": "  Use convolution to solve     The impulse response is   Therefore,   Applying a product-to-sum identity gives   Consequently,    "
+},
+{
+  "id": "ex-so5-damped-response-decomposition",
+  "level": "2",
+  "url": "so5.html#ex-so5-damped-response-decomposition",
+  "type": "Example",
+  "number": "3.5.46",
+  "title": "Initial State and Constant External Forcing.",
+  "body": " Initial State and Constant External Forcing   Use convolution to solve Identify the zero-input and zero-state responses.    We begin by determining the zero-input response. This is the solution to   The characteristic polynomial is so   Applying the initial conditions gives Hence,   Next, determine the impulse response of the system. The transfer function is   Therefore,   Since the forcing function is , the zero-state response is   Combining the two responses gives    "
+},
+{
+  "id": "fig-so5-response-decomposition",
+  "level": "2",
+  "url": "so5.html#fig-so5-response-decomposition",
+  "type": "Figure",
+  "number": "3.5.47",
+  "title": "",
+  "body": " The complete response of a linear system is the sum of its zero-input response and its zero-state response. The latter is determined by convolving the external forcing with the impulse response of the system.   "
+},
+{
+  "id": "exer-so5-response-decomposition",
+  "level": "2",
+  "url": "so5.html#exer-so5-response-decomposition",
+  "type": "Checkpoint",
+  "number": "3.5.48",
+  "title": "",
+  "body": "  Consider the initial value problem   Determine the following.   The zero-input response.    The impulse response.    The zero-state response, using convolution.    The complete solution.    The long-term behavior of the solution.           .     .     .     .     .      "
+},
+{
+  "id": "ex-so5-third-order",
+  "level": "2",
+  "url": "so5.html#ex-so5-third-order",
+  "type": "Example",
+  "number": "3.5.49",
+  "title": "A Third-Order Differential Equation.",
+  "body": " A Third-Order Differential Equation   Determine the impulse response associated with Express the zero-state response in terms of the forcing function.    The transfer function is   Recall that   Therefore,   The zero-state response is consequently    "
+},
+{
+  "id": "table-so5-representations",
+  "level": "2",
+  "url": "so5.html#table-so5-representations",
+  "type": "Table",
+  "number": "3.5.50",
+  "title": "",
+  "body": " Corresponding representations of external influences and system responses.    Mathematical object  Time domain  Laplace domain    External forcing      Impulse response      Zero-state response      Delayed unit impulse      Delayed impulse response      "
 },
 {
   "id": "so6",
@@ -4471,7 +5299,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "3.6",
   "title": "SO6: Applications of Second-Order Differential Equations",
-  "body": " SO6: Applications of Second-Order Differential Equations     I can solve applied problems resulting from second-order differential equations.      Harmonic Motion    In this example, we will develop the equation for free damped motion in a mass-spring-damper system.  Suppose that we have a mass attached to a spring (with sprint constant ) which moves in a straight line. Further suppose that the mass is connected to some sort of shock absorber, called a damper, which has coefficient .  Newton's second law of motion tells us that If we consider a position function , then we can recast Newton's second law as In the spring system, we also must consider Hooke's law: Since the spring force opposes the displacement from equilibrium, we have If we further assume that the damping constant is nonzero, and that damping is proportional to velocity, we have that or   The equation can be rewritten as where and .  The equation represents free motion because we assume no forcing term; forced harmonic motion occurs when we have a forcing term on the right hand side (generally in terms of cosine).     Overdamped\/Critically Damped\/Underdamped Systems  overdamped system  critically damped system  underdamped system   Consider a mass-spring-damper system with mass , damping coefficient , and spring constant , modeled by the equation with and .  The system is said to be overdamped if , critically damped if , and underdamped if .     To understand the distinction between overdamped, critically damped, and underdamped systems, consider the characteristic equation associated with the differential equation : By the quadratic formula, the roots of the characteristic equation are given by Notice that our classification of the system depends on the nature of the roots of the characteristic equation.  Assuming that the damping coefficient is positive, we have the following:   If the system is overdamped, then the characteristic equation has two distinct negative real roots. The mass returns to its equilibrium position without oscillating about that position.    If the system is critically damped, then the characteristic equation has a repeated negative real root. Critical damping represents the boundary between oscillatory and nonoscillatory motion.    If the system is underdamped, then the characteristic equation has two complex conjugate roots with negative real parts. The mass oscillates about its equilibrium position, but the amplitude of the oscillations decreases as time increases.   In each of these cases, the position of the mass approaches its equilibrium position as . The distinction between the three cases lies in the manner in which the mass approaches that position.     Suppose that we have a mass-spring-damper system with a mass of 1 kilogram and a spring constant of 4 newtons per meter. The mass is initially displaced 1 meter from its equilibrium position and is released from rest. Further suppose that there is no external force acting on the system.  We will investigate how changing the damping coefficient affects the motion of the mass. Since and , our initial value problem is given by Notice that and . Thus, the classification of the system depends on whether is greater than, equal to, or less than 4.  First, suppose that the damping coefficient is given by . Our differential equation is given by Since , the system is underdamped. The characteristic equation is given by which has roots . As a result, the general solution to the differential equation is given by Applying our initial conditions gives Thus, the position of the mass at time is given by Notice that the solution consists of a periodic function multiplied by a decreasing exponential function. As a result, the mass oscillates about its equilibrium position with decreasing amplitude.  Now suppose that the damping coefficient is given by . Our differential equation is given by Since , the system is critically damped. The characteristic equation is given by which has a repeated root of . As a result, the general solution to the differential equation is given by Applying our initial conditions gives Thus, the position of the mass at time is given by In contrast to the previous case, the mass approaches its equilibrium position without oscillating about that position.  Finally, suppose that the damping coefficient is given by . Our differential equation is given by Since , the system is overdamped. The characteristic equation is given by which has roots and . As a result, the general solution to the differential equation is given by Applying our initial conditions gives Solving the system of equations gives and . Thus, the position of the mass at time is given by As in the critically damped case, the mass approaches its equilibrium position without oscillating about that position.  Comparing the three solutions, notice that increasing the damping coefficient does not necessarily cause the mass to return to its equilibrium position more quickly. In this example, the critically damped system approaches its equilibrium position more quickly than the overdamped system, despite having a smaller damping coefficient.      Circuits    In this example, we will develop the differential equation which models the behavior of an electrical circuit containing a resistor, an inductor, and a capacitor connected in series. Such a circuit is referred to as an RLC circuit .  Let denote the charge on the capacitor at time , measured in coulombs. The current in the circuit, , is given by the rate of change of charge with respect to time, so that Current is measured in amperes (coulombs per second).  Suppose that our circuit consists of the following:   A resistor with resistance , measured in ohms ( ).    An inductor with inductance , measured in henries (H).    A capacitor with capacitance , measured in farads (F).    A voltage source which supplies a voltage , measured in volts (V).   Each of the three components of the circuit contributes a voltage drop. By Ohm's law, the voltage drop across the resistor is proportional to the current in the circuit, so that The voltage drop across the inductor is proportional to the rate of change of current with respect to time, so that Finally, the voltage drop across the capacitor is proportional to the charge on the capacitor, so that   Since the components of our circuit are connected in series, the same current passes through each of the components. Kirchhoff's voltage law tells us that the sum of the voltage drops across the components is equal to the voltage supplied to the circuit. That is, Substituting our expressions for the voltage drops gives Since and , we have      RLC Circuit  RLC circuit   Consider a series circuit with inductance , resistance , capacitance , and applied voltage . The charge on the capacitor is modeled by the second-order differential equation The current in the circuit is given by .  The initial conditions associated with the differential equation are the initial charge on the capacitor, , and the initial current in the circuit, .     Notice the similarity between the differential equation which models an RLC circuit and the differential equation which models a mass-spring-damper system: The inductance plays a role similar to that of the mass, the resistance plays a role similar to that of the damping coefficient, and the reciprocal of the capacitance plays a role similar to that of the spring constant.  If we assume that there is no applied voltage, then the equation for the charge on the capacitor can be rewritten as where and . As a result, we can classify the behavior of an RLC circuit in much the same way as we classify the behavior of a mass-spring-damper system ( ).  In particular, for a circuit with positive resistance,   If , the circuit is overdamped.    If , the circuit is critically damped.    If , the circuit is underdamped.   Just as the damper in a mass-spring-damper system dissipates mechanical energy, the resistor in an RLC circuit dissipates electrical energy.     Suppose that we have a circuit with an inductance of 1 henry, a resistance of 2 ohms, and a capacitance of farads. The initial charge on the capacitor is 2 coulombs, and the initial current in the circuit is 0 amperes. If there is no applied voltage, determine the charge on the capacitor and the current in the circuit at time .  Since , , , and , our initial value problem is given by The characteristic equation is given by which has roots . As a result, the general solution to the differential equation is given by   To determine the values of and , we need to consider our initial conditions. Since , we have that . Differentiating our general solution gives Since , we have that so that . Thus, the charge on the capacitor is given by and the current in the circuit is given by   Notice that both the charge on the capacitor and the current in the circuit oscillate, but the amplitudes of the oscillations decrease as time increases. This is an example of an underdamped circuit. In the absence of an applied voltage, both the charge and the current approach zero as .      Suppose that we have a circuit with an inductance of 1 henry, a resistance of 3 ohms, and a capacitance of farads. A constant voltage of 6 volts is applied to the circuit. If the initial charge on the capacitor and the initial current in the circuit are both zero, determine the charge on the capacitor and the current in the circuit at time .  Our initial value problem is given by The characteristic equation associated with the homogeneous equation is given by which has roots and . Thus, the complementary solution is given by Since our forcing term is constant, we will suppose that our particular solution is given by . Plugging into the differential equation gives so that . As a result, the general solution is given by   Differentiating our general solution gives From our initial conditions, we have the system Solving the system gives and . Thus, the charge on the capacitor is given by and the current in the circuit is given by   What happens to the charge on the capacitor and the current in the circuit as ? Notice that That is, the charge on the capacitor approaches 3 coulombs, while the current in the circuit approaches zero, despite the fact that a constant voltage is being applied to the circuit.  We could have anticipated this behavior by considering the differential equation itself. If the charge on the capacitor is constant, then , so that Thus, the equilibrium charge on the capacitor is given by . In this example, that charge is coulombs.     In the preceding example, the solution can be separated into two components: The transient solution is the portion of the solution which approaches zero as . The steady-state solution describes the behavior of the circuit after the effects of the transient solution have become negligible.  If the applied voltage is periodic rather than constant, the steady-state solution may also be periodic. For example, an applied voltage of the form results in the differential equation which can be solved using the techniques developed for nonhomogeneous differential equations in or using the Laplace transform in .    "
+  "body": " SO6: Applications of Second-Order Differential Equations     I can solve applied problems resulting from second-order differential equations.      Throughout our study of second-order differential equations, we have investigated the structure of solutions, the influence of initial conditions, and the effects of external forcing.  We now turn our attention to physical systems whose behavior can be described by these equations. Although the quantities involved in different physical systems may have very different meanings, the mathematical relationships among those quantities can be remarkably similar.  Our guiding question is:   How does the mathematical structure of a differential equation explain the behavior of a physical system?        Harmonic Motion  Consider an object attached to a spring and constrained to move along a straight line. Suppose that the object is also attached to a device that resists its motion, such as a shock absorber.   A mass attached to a spring and a damper, with an external force acting on the mass.            Spring: k        Damper: c      m      F(t)     Positive displacement       We describe the position of the object using a function , where represents the equilibrium position of the system in the absence of external forcing.  The quantities represent the displacement, velocity, and acceleration of the object, respectively.   Developing a Mathematical Model  Newton's second law of motion relates the net force acting on an object to its acceleration: Consequently, if the object has mass , then   To develop a differential equation for the motion of the object, we must identify the forces acting on it.   Hooke's Law   For an ideal linear spring, the restoring force exerted by the spring is proportional to the displacement from equilibrium: where is the spring constant .    The negative sign indicates that the spring force acts in the direction opposite the displacement.  When , the spring exerts a force in the negative direction. When , the spring exerts a force in the positive direction.   The spring force opposes displacement, not necessarily motion. An object moving toward equilibrium may have a spring force acting in the same direction as its velocity.    Viscous Damping   In a system with linear viscous damping, the damping force is proportional to the velocity: where is the damping coefficient .    Unlike the spring force, the damping force acts in the direction opposite the velocity. Its effect is to resist motion.  Finally, suppose that an external force acts on the object. This force may depend on time.   Forces acting on a mass displaced to the right of equilibrium and moving in the positive direction, with a positive external force.        Equilibrium     m      F_s=-ky      F_d=-cy'      F(t)      y'>0      y>0        Combining the forces using Newton's second law gives Rearranging the equation, we obtain    The Mass-Spring-Damper Equation  The motion of a mass-spring-damper system with linear restoring and damping forces is modeled by where    is the mass,     is the damping coefficient,     is the spring constant, and     is the external force.     The initial conditions specify the initial displacement and velocity.    Quantities appearing in the mechanical model when using SI units.    Quantity  Meaning  Units     Time  s     Displacement  m     Velocity  m\/s     Acceleration      Mass  kg     Damping coefficient      Spring constant  N\/m     External force  N      Each term in the differential equation has units of force. Checking units provides one way to evaluate the consistency of a mathematical model.     A mass of kg is attached to a spring with spring constant N\/m and a damper with damping coefficient N s\/m.  The mass is displaced m in the positive direction and released from rest. An external force of N acts on the mass.  Develop an initial-value problem describing the motion of the mass.    Substituting the physical parameters into the mechanical model gives   The initial displacement is m. Since the mass is released from rest, its initial velocity is zero.  Therefore, the initial-value problem is          Free Undamped Motion  We begin by considering a system in which there is neither damping nor external forcing.  Setting and in the mechanical model gives Dividing by the mass, we obtain    Natural Angular Frequency   The natural angular frequency of an undamped mass-spring system is   The corresponding natural period is     The differential equation can now be expressed as   Its characteristic equation is with roots Using the solution structure developed in SO1, we obtain   Applying the initial conditions and gives   Notice that the physical parameters determine the frequency of oscillation, while the initial conditions determine the particular oscillation that occurs.   Amplitude and Phase   A nonzero solution of can be expressed in the form where is the amplitude and is the phase angle .  The phase angle satisfies      Investigating how initial conditions and physical parameters influence free undamped motion.      A mass of kg is attached to a spring with spring constant N\/m. The mass is initially displaced m in the positive direction and has an initial velocity of m\/s.  Assuming no damping or external forcing, determine the displacement, amplitude, and period of motion.    The initial-value problem is   Since the characteristic roots are , the general solution is   Applying the initial conditions gives   Therefore,   The amplitude is meters, and the period is seconds.      Suppose the mass in the preceding example is doubled while the spring constant remains unchanged.  Without solving the new differential equation, determine how the natural frequency and period change.         Free Damped Motion  We now allow the system to experience damping while continuing to assume that no external force acts on it.  The differential equation is   Dividing by the mass and introducing the parameters we obtain   The characteristic equation is whose roots are   The expression determines the nature of the characteristic roots and, consequently, the form of the system response.   Overdamped, Critically Damped, and Underdamped Systems  overdamped system  critically damped system  underdamped system   Consider a free mass-spring-damper system with .   The system is overdamped if     The system is critically damped if     The system is underdamped if      Equivalently, the three cases correspond to respectively.    These classifications are physical interpretations of the three cases of characteristic roots studied in SO1.   Connections between characteristic roots and physical behavior.    Damping regime  Characteristic roots  Behavior    Overdamped  Distinct negative real  Nonoscillatory decay    Critically damped  Repeated negative real  Nonoscillatory decay    Underdamped  Complex conjugate  Decaying oscillations      Overdamped Motion  When , the characteristic roots are distinct negative real numbers. The general solution has the form   Both exponential functions decay toward zero. The system approaches equilibrium without sustained oscillation.    Critically Damped Motion  When , the characteristic equation has the repeated root . The general solution is   Critical damping represents the boundary between oscillatory and nonoscillatory free motion.  For a fixed mass and spring constant, critical damping gives the fastest asymptotic decay rate among the nonoscillatory damping regimes, considering their slowest natural modes.    Underdamped Motion  When , the characteristic roots are where   The general solution is   The trigonometric functions describe the oscillation, while the exponential factor describes its decreasing amplitude.  The quantity is called the damped angular frequency . Since , damping decreases the frequency of free oscillation.     Consider a mass-spring-damper system with and initial conditions   Determine and compare the responses when , , and .    The differential equation is   When , the characteristic roots are The system is underdamped, and applying the initial conditions gives   When , the characteristic equation has the repeated root . The system is critically damped, and the solution is   When , the characteristic roots are and . The system is overdamped, and the solution is   All three solutions approach equilibrium as , but they do so in different ways. Only the underdamped solution oscillates.     Comparing underdamped, critically damped, and overdamped responses with identical initial conditions.     Increasing the damping coefficient does not necessarily cause a system to return to equilibrium more quickly.  Excessive damping can produce a slowly decaying exponential mode. Thus, the relationship between damping and the speed of return to equilibrium is not simply proportional.        Interpreting Motion Through Energy  The behavior of a mechanical system can also be understood by examining its energy.  The kinetic energy of the mass is while the potential energy stored in the spring is   Consequently, the total mechanical energy is   Differentiating with respect to time, we obtain   Using the differential equation we can rewrite this expression as    Energy Balance  The mechanical energy of a mass-spring-damper system satisfies   The term describes the rate at which the external force transfers energy to or from the system.  The term describes the rate at which energy is dissipated by damping.   For free undamped motion, and . Therefore, Mechanical energy is conserved.  For free damped motion, and . Therefore, The mechanical energy is nonincreasing.  This provides a physical interpretation of the exponential decay appearing in the solutions of damped systems.    Suppose a damped system is momentarily at rest but is not at its equilibrium position.  Determine at that instant. Does this imply that the system has reached equilibrium? Explain.          Forced Motion  We now consider the complete mechanical model   When the external force is not identically zero, the system experiences forced motion .  The solution structure developed in SO2 tells us that a solution can be expressed as where solves the associated homogeneous equation and is a particular solution of the nonhomogeneous equation.  For an initial-value problem, another useful decomposition is where the zero-input response describes the influence of the initial conditions and the zero-state response describes the influence of the external force.   These two decompositions are related, but they are not necessarily identical.  A particular solution need not satisfy zero initial conditions. The zero-state response must satisfy zero initial conditions.    Constant External Forcing  Suppose a constant external force acts on the system. The differential equation becomes   A constant solution must satisfy Therefore, the equilibrium displacement associated with the constant force is   If the system is damped, its homogeneous solutions decay toward zero. Consequently, every solution approaches this new equilibrium displacement.    Determine the response of the system   Interpret the long-term behavior of the solution.    The associated homogeneous equation has characteristic roots and . A constant particular solution is .  Therefore,   Applying the initial conditions gives   Thus,   Since both exponential terms approach zero,   The constant external force shifts the equilibrium displacement from zero to three.      Periodic External Forcing  Many mechanical systems experience external forces that vary periodically. Consider a forcing function of the form where is the forcing amplitude and is the forcing angular frequency.  The resulting differential equation is   Notice that two different frequencies now appear in our model:   The natural angular frequency , determined by the physical parameters.    The forcing angular frequency , determined by the external influence.     For a damped system, the method of undetermined coefficients suggests a particular solution of the form   Substituting this expression into the differential equation and comparing coefficients gives   Solving these equations gives   We can express the particular solution in amplitude-phase form: where   The phase angle is determined by    Transient and Steady-State Responses   For a damped mass-spring-damper system subjected to periodic forcing, the solution can be expressed as   The transient response satisfies   The steady-state response is the periodic particular solution that remains after the transient response decays.     A steady-state response need not be constant. In a periodically forced system, the steady-state response continues to oscillate.  The steady-state frequency is determined by the forcing frequency, while its amplitude and phase depend on both the forcing and the physical parameters of the system.     Determine the solution of   Identify the transient and steady-state responses.    The homogeneous solution is   Assume a particular solution of the form   Substitution into the differential equation gives   Comparing coefficients gives Therefore,   The general solution is   Applying the initial conditions gives   Consequently,   The transient response is and the steady-state response is   The amplitude of the steady-state response is      Comparing transient, steady-state, and complete responses as the initial conditions and forcing amplitude vary.         Resonance  Consider an undamped system subjected to a periodic external force:   Dividing by the mass gives   When , a particular solution is   With zero initial conditions, the complete response is   When the forcing frequency is close to the natural frequency, the response may exhibit oscillations whose amplitude increases and decreases over time. This phenomenon is called beating .  What happens when the forcing frequency is exactly equal to the natural frequency?  If , then the forcing function belongs to the solution space of the associated homogeneous equation.  This is precisely the characteristic overlap encountered in SO2. The method of undetermined coefficients requires a modified trial solution:   Substitution into the differential equation gives    Resonance in an Undamped System   An undamped mass-spring system experiences resonance when a nonzero periodic external force acts at the natural angular frequency of the system.  For the initial-value problem the response is     The factor of causes the oscillation envelope to grow without bound in the ideal mathematical model.  From an energy perspective, resonance allows the external force to transfer energy into the undamped system repeatedly without a corresponding mechanism for dissipating that energy.    Compare the responses of assuming zero initial conditions in both cases.    Both systems have natural angular frequency .  The forcing frequency in system A differs from the natural frequency. Therefore,   This response remains bounded.  In system B, the forcing frequency equals the natural frequency. Therefore,   The response of system B has an envelope that grows linearly with time.     Comparing nonresonant, near-resonant, and resonant responses of an undamped system.     The Effect of Damping on Resonance  For a damped system subjected to sinusoidal forcing, the steady-state amplitude is   When , the denominator is nonzero for all positive forcing frequencies. Consequently, the steady-state amplitude remains finite.  If the damping is sufficiently small, the amplitude has a maximum at a positive forcing frequency. Specifically, when the maximum occurs at   Thus, in a damped system, the frequency producing the greatest steady-state displacement amplitude need not equal the undamped natural frequency.    Unbounded resonant growth is a prediction of the ideal undamped linear model. Real mechanical systems have damping and may cease to behave linearly when their displacements become sufficiently large.         Responding to General External Influences  The external forces acting on a physical system need not be constant or periodic. They may begin abruptly, act for a finite duration, or occur over very short intervals of time.  The techniques developed in SO3, SO4, and SO5 allow us to analyze these more general situations.   Forces Acting for a Finite Duration    An undamped mass-spring system has mass kg and spring constant N\/m.  The mass is initially at rest at its equilibrium position. A constant force of N acts from time zero until . The force is then removed.  Determine the displacement of the mass.    Using the unit step function, the external force is   The initial-value problem is   Applying the Laplace transform gives   Solving for , we obtain   Since the second shifting theorem gives   Equivalently,   Although the external force vanishes after , the mass continues to oscillate.    The removal of the external force does not erase its previous influence. At the moment the force is removed, the system has a displacement and velocity that determine its subsequent free motion.    Impulsive Forces  An external force acting over a very short interval of time may produce a significant change in the velocity of a mass.  The impulse associated with a force acting over an interval is   In SI units, impulse is measured in newton-seconds, equivalently kilogram-meters per second.  An ideal instantaneous impulse of magnitude occurring at time can be represented by   Integrating the mechanical equation across the impulse gives the relationship developed in SO4:   Thus, the impulse produces an instantaneous change in momentum. The displacement remains continuous.    A mass of kg is attached to a spring with spring constant N\/m. The system is undamped and initially at rest at equilibrium.  An impulse of N s acts in the positive direction at time . Determine the subsequent motion.    The initial-value problem is   Applying the Laplace transform gives   Therefore,   Applying the inverse Laplace transform gives   The velocity immediately before the impulse is zero. The velocity immediately after the impulse is   This agrees with the impulse-momentum relationship       Continuous Forcing and Convolution  Consider the mechanical system with zero initial conditions.  Applying the Laplace transform gives   Define   The inverse Laplace transform is the impulse response of the mechanical system.  Using the convolution theorem developed in SO5, we obtain   Each infinitesimal contribution represents the influence at time of a small amount of impulse delivered near time .  The convolution accumulates these contributions over the history of the system.   The Complete Mechanical Response  For a linear mass-spring-damper system, the complete response can be expressed as   The first term describes the influence of the initial state. The second term describes the accumulated influence of the external force.     Determine the response of an undamped system satisfying Interpret the solution as an accumulated response.    The impulse response is   Therefore,   Substituting gives   The displacement at any time is determined by the accumulated influence of the continuously increasing external force.          Electrical Circuits  Although our discussion thus far has focused on mechanical systems, the same mathematical structures arise in other physical settings.  Consider an electrical circuit containing an inductor, a resistor, a capacitor, and an external voltage source connected in series.   A series RLC circuit containing an inductor, a resistor, a capacitor, and an external voltage source.     f1(x)=7.5+sqrt(0.25-(x-8.5)^2)  f2(x)=7.5+sqrt(0.25-(x-9.5)^2)  f3(x)=7.5+sqrt(0.25-(x-10.5)^2)  f4(x)=7.5+sqrt(0.25-(x-11.5)^2)         R          L          C          +    -    E(t)      I(t)         Developing a Mathematical Model  Let represent the charge on a designated plate of the capacitor. The current in the circuit is   Consequently, describes the rate at which the current changes.  The voltage drops across the components of the circuit are determined by the following relationships.   Voltage drops across ideal electrical components.    Component  Parameter  Voltage drop    Inductor  Inductance     Resistor  Resistance     Capacitor  Capacitance      Kirchhoff's voltage law states that the algebraic sum of the voltage changes around a closed circuit is zero.  If represents the voltage supplied by the external source, then    Series RLC Circuit   The charge on the capacitor in an ideal series RLC circuit satisfies where    is the inductance,     is the resistance,     is the capacitance, and     is the external voltage.     The initial conditions specify the initial charge and current.     Electrical quantities and their SI units.    Quantity  Meaning  Units     Charge  Coulombs     Current  Amperes     Inductance  Henries     Resistance  Ohms     Capacitance  Farads     Voltage  Volts       Recognizing a Shared Mathematical Structure  Compare the equations   Although the physical meanings of the quantities differ, the relationships among them have the same mathematical structure.   Corresponding quantities in mechanical and electrical systems.    Mechanical system  Electrical system    Displacement  Charge    Velocity  Current    Mass  Inductance    Damping  Resistance    Spring constant  Reciprocal capacitance    External force  External voltage     In particular, the classifications introduced in can also be applied to electrical circuits.  For an unforced RLC circuit,   The corresponding parameters are   Therefore, for positive resistance, the circuit is overdamped, critically damped, or underdamped according to whether respectively.    Consider an unforced series RLC circuit with   Suppose the initial charge is coulombs and the initial current is zero. Determine the charge and current as functions of time.    The initial-value problem is   The characteristic roots are Therefore, the circuit is underdamped.  Applying the initial conditions to the general solution gives   Since current is the rate of change of charge,   Both charge and current oscillate with decreasing amplitude.      Consider a series RLC circuit with   A constant voltage of volts is applied beginning at time zero. Assume the initial charge and current are both zero.  Determine the charge and current and interpret their long-term behavior.    The initial-value problem is   Solving the initial-value problem gives   Differentiating the charge function gives   The long-term behavior is described by   The capacitor approaches a charge of coulombs, while the current approaches zero.  This is consistent with the equilibrium relationship which gives       Energy in Electrical Systems  The analogy between mechanical and electrical systems extends beyond their differential equations.  The energy stored in the inductor is while the energy stored in the capacitor is   The total stored energy is   Differentiating and using the circuit equation gives   The voltage source transfers energy to or from the circuit, while the resistor dissipates energy.  Compare this relationship with the mechanical energy balance:   The correspondence between these systems reflects not only a shared differential equation, but also a shared mathematical description of energy storage, transfer, and dissipation.        Mathematical Structure and Physical Behavior  Throughout this section, we have studied physical systems described by equations of the form   The coefficients describe the intrinsic properties of the system. The initial conditions describe its initial state. The forcing function describes the external influences acting on it.  These three sources of information play different roles in determining the behavior of the solution.   Interpreting mathematical structures in physical systems.    Mathematical structure  Physical interpretation    Coefficients  Intrinsic system properties    Initial conditions  Initial state    Characteristic roots  Natural modes of behavior    Forcing function  External influence    Zero-input response  Influence of the initial state    Zero-state response  Influence of external forcing    Impulse response  Response to a unit instantaneous input    Convolution  Accumulated influence of external inputs     Our study of second-order differential equations has therefore been about more than developing methods for finding solutions.  The mathematical structure of a differential equation allows us to explain why a system oscillates, why its motion decays, how it responds to external influences, and how its past influences its present state.  Moreover, different physical systems may exhibit similar behavior because they share the same underlying mathematical structure.  In the next module, we will extend these ideas by studying systems of differential equations, in which several quantities evolve together.  For example, the second-order mechanical equation can be represented using the displacement and velocity as two related quantities:   This representation provides a bridge between the second-order equations we have studied and the systems of differential equations that follow.   "
 },
 {
   "id": "so6-2",
@@ -4483,94 +5311,391 @@ var ptx_lunr_docs = [
   "body": "   I can solve applied problems resulting from second-order differential equations.    "
 },
 {
-  "id": "sec-second-order-apps-harmonic-2",
+  "id": "fig-so6-mass-spring-damper",
   "level": "2",
-  "url": "so6.html#sec-second-order-apps-harmonic-2",
-  "type": "Example",
+  "url": "so6.html#fig-so6-mass-spring-damper",
+  "type": "Figure",
   "number": "3.6.1",
   "title": "",
-  "body": "  In this example, we will develop the equation for free damped motion in a mass-spring-damper system.  Suppose that we have a mass attached to a spring (with sprint constant ) which moves in a straight line. Further suppose that the mass is connected to some sort of shock absorber, called a damper, which has coefficient .  Newton's second law of motion tells us that If we consider a position function , then we can recast Newton's second law as In the spring system, we also must consider Hooke's law: Since the spring force opposes the displacement from equilibrium, we have If we further assume that the damping constant is nonzero, and that damping is proportional to velocity, we have that or   The equation can be rewritten as where and .  The equation represents free motion because we assume no forcing term; forced harmonic motion occurs when we have a forcing term on the right hand side (generally in terms of cosine).   "
+  "body": " A mass attached to a spring and a damper, with an external force acting on the mass.            Spring: k        Damper: c      m      F(t)     Positive displacement      "
+},
+{
+  "id": "def-so6-hookes-law",
+  "level": "2",
+  "url": "so6.html#def-so6-hookes-law",
+  "type": "Definition",
+  "number": "3.6.2",
+  "title": "Hooke’s Law.",
+  "body": " Hooke's Law   For an ideal linear spring, the restoring force exerted by the spring is proportional to the displacement from equilibrium: where is the spring constant .   "
+},
+{
+  "id": "sec-so6-developing-mechanical-model-7",
+  "level": "2",
+  "url": "so6.html#sec-so6-developing-mechanical-model-7",
+  "type": "Remark",
+  "number": "3.6.3",
+  "title": "",
+  "body": " The spring force opposes displacement, not necessarily motion. An object moving toward equilibrium may have a spring force acting in the same direction as its velocity.  "
+},
+{
+  "id": "def-so6-viscous-damping",
+  "level": "2",
+  "url": "so6.html#def-so6-viscous-damping",
+  "type": "Definition",
+  "number": "3.6.4",
+  "title": "Viscous Damping.",
+  "body": " Viscous Damping   In a system with linear viscous damping, the damping force is proportional to the velocity: where is the damping coefficient .   "
+},
+{
+  "id": "fig-so6-force-diagram",
+  "level": "2",
+  "url": "so6.html#fig-so6-force-diagram",
+  "type": "Figure",
+  "number": "3.6.5",
+  "title": "",
+  "body": " Forces acting on a mass displaced to the right of equilibrium and moving in the positive direction, with a positive external force.        Equilibrium     m      F_s=-ky      F_d=-cy'      F(t)      y'>0      y>0       "
+},
+{
+  "id": "table-so6-mechanical-quantities",
+  "level": "2",
+  "url": "so6.html#table-so6-mechanical-quantities",
+  "type": "Table",
+  "number": "3.6.6",
+  "title": "",
+  "body": " Quantities appearing in the mechanical model when using SI units.    Quantity  Meaning  Units     Time  s     Displacement  m     Velocity  m\/s     Acceleration      Mass  kg     Damping coefficient      Spring constant  N\/m     External force  N    "
+},
+{
+  "id": "sec-so6-developing-mechanical-model-15",
+  "level": "2",
+  "url": "so6.html#sec-so6-developing-mechanical-model-15",
+  "type": "Remark",
+  "number": "3.6.7",
+  "title": "",
+  "body": " Each term in the differential equation has units of force. Checking units provides one way to evaluate the consistency of a mathematical model.  "
+},
+{
+  "id": "ex-so6-develop-mechanical-model",
+  "level": "2",
+  "url": "so6.html#ex-so6-develop-mechanical-model",
+  "type": "Example",
+  "number": "3.6.8",
+  "title": "",
+  "body": "  A mass of kg is attached to a spring with spring constant N\/m and a damper with damping coefficient N s\/m.  The mass is displaced m in the positive direction and released from rest. An external force of N acts on the mass.  Develop an initial-value problem describing the motion of the mass.    Substituting the physical parameters into the mechanical model gives   The initial displacement is m. Since the mass is released from rest, its initial velocity is zero.  Therefore, the initial-value problem is    "
+},
+{
+  "id": "def-so6-natural-frequency",
+  "level": "2",
+  "url": "so6.html#def-so6-natural-frequency",
+  "type": "Definition",
+  "number": "3.6.9",
+  "title": "Natural Angular Frequency.",
+  "body": " Natural Angular Frequency   The natural angular frequency of an undamped mass-spring system is   The corresponding natural period is    "
+},
+{
+  "id": "def-so6-amplitude-phase",
+  "level": "2",
+  "url": "so6.html#def-so6-amplitude-phase",
+  "type": "Definition",
+  "number": "3.6.10",
+  "title": "Amplitude and Phase.",
+  "body": " Amplitude and Phase   A nonzero solution of can be expressed in the form where is the amplitude and is the phase angle .  The phase angle satisfies    "
+},
+{
+  "id": "fig-so6-free-motion",
+  "level": "2",
+  "url": "so6.html#fig-so6-free-motion",
+  "type": "Figure",
+  "number": "3.6.11",
+  "title": "",
+  "body": " Investigating how initial conditions and physical parameters influence free undamped motion.   "
+},
+{
+  "id": "ex-so6-undamped-motion",
+  "level": "2",
+  "url": "so6.html#ex-so6-undamped-motion",
+  "type": "Example",
+  "number": "3.6.12",
+  "title": "",
+  "body": "  A mass of kg is attached to a spring with spring constant N\/m. The mass is initially displaced m in the positive direction and has an initial velocity of m\/s.  Assuming no damping or external forcing, determine the displacement, amplitude, and period of motion.    The initial-value problem is   Since the characteristic roots are , the general solution is   Applying the initial conditions gives   Therefore,   The amplitude is meters, and the period is seconds.   "
+},
+{
+  "id": "sec-so6-free-undamped-motion-12",
+  "level": "2",
+  "url": "so6.html#sec-so6-free-undamped-motion-12",
+  "type": "Exploration",
+  "number": "3.6.13",
+  "title": "",
+  "body": "  Suppose the mass in the preceding example is doubled while the spring constant remains unchanged.  Without solving the new differential equation, determine how the natural frequency and period change.   "
 },
 {
   "id": "def-over-critical-under-damped",
   "level": "2",
   "url": "so6.html#def-over-critical-under-damped",
   "type": "Definition",
-  "number": "3.6.2",
-  "title": "Overdamped\/Critically Damped\/Underdamped Systems.",
-  "body": " Overdamped\/Critically Damped\/Underdamped Systems  overdamped system  critically damped system  underdamped system   Consider a mass-spring-damper system with mass , damping coefficient , and spring constant , modeled by the equation with and .  The system is said to be overdamped if , critically damped if , and underdamped if .   "
+  "number": "3.6.14",
+  "title": "Overdamped, Critically Damped, and Underdamped Systems.",
+  "body": " Overdamped, Critically Damped, and Underdamped Systems  overdamped system  critically damped system  underdamped system   Consider a free mass-spring-damper system with .   The system is overdamped if     The system is critically damped if     The system is underdamped if      Equivalently, the three cases correspond to respectively.   "
 },
 {
-  "id": "sec-second-order-apps-harmonic-4",
+  "id": "table-so6-damping-classification",
   "level": "2",
-  "url": "so6.html#sec-second-order-apps-harmonic-4",
+  "url": "so6.html#table-so6-damping-classification",
+  "type": "Table",
+  "number": "3.6.15",
+  "title": "",
+  "body": " Connections between characteristic roots and physical behavior.    Damping regime  Characteristic roots  Behavior    Overdamped  Distinct negative real  Nonoscillatory decay    Critically damped  Repeated negative real  Nonoscillatory decay    Underdamped  Complex conjugate  Decaying oscillations    "
+},
+{
+  "id": "sec-so6-free-damped-motion-12-5",
+  "level": "2",
+  "url": "so6.html#sec-so6-free-damped-motion-12-5",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "damped angular frequency "
+},
+{
+  "id": "ex-so6-damping-comparison",
+  "level": "2",
+  "url": "so6.html#ex-so6-damping-comparison",
+  "type": "Example",
+  "number": "3.6.16",
+  "title": "",
+  "body": "  Consider a mass-spring-damper system with and initial conditions   Determine and compare the responses when , , and .    The differential equation is   When , the characteristic roots are The system is underdamped, and applying the initial conditions gives   When , the characteristic equation has the repeated root . The system is critically damped, and the solution is   When , the characteristic roots are and . The system is overdamped, and the solution is   All three solutions approach equilibrium as , but they do so in different ways. Only the underdamped solution oscillates.   "
+},
+{
+  "id": "fig-so6-damping-comparison",
+  "level": "2",
+  "url": "so6.html#fig-so6-damping-comparison",
+  "type": "Figure",
+  "number": "3.6.17",
+  "title": "",
+  "body": " Comparing underdamped, critically damped, and overdamped responses with identical initial conditions.   "
+},
+{
+  "id": "sec-so6-free-damped-motion-15",
+  "level": "2",
+  "url": "so6.html#sec-so6-free-damped-motion-15",
   "type": "Remark",
-  "number": "3.6.3",
+  "number": "3.6.18",
   "title": "",
-  "body": " To understand the distinction between overdamped, critically damped, and underdamped systems, consider the characteristic equation associated with the differential equation : By the quadratic formula, the roots of the characteristic equation are given by Notice that our classification of the system depends on the nature of the roots of the characteristic equation.  Assuming that the damping coefficient is positive, we have the following:   If the system is overdamped, then the characteristic equation has two distinct negative real roots. The mass returns to its equilibrium position without oscillating about that position.    If the system is critically damped, then the characteristic equation has a repeated negative real root. Critical damping represents the boundary between oscillatory and nonoscillatory motion.    If the system is underdamped, then the characteristic equation has two complex conjugate roots with negative real parts. The mass oscillates about its equilibrium position, but the amplitude of the oscillations decreases as time increases.   In each of these cases, the position of the mass approaches its equilibrium position as . The distinction between the three cases lies in the manner in which the mass approaches that position.  "
+  "body": " Increasing the damping coefficient does not necessarily cause a system to return to equilibrium more quickly.  Excessive damping can produce a slowly decaying exponential mode. Thus, the relationship between damping and the speed of return to equilibrium is not simply proportional.  "
 },
 {
-  "id": "sec-second-order-apps-harmonic-5",
+  "id": "sec-so6-mechanical-energy-11",
   "level": "2",
-  "url": "so6.html#sec-second-order-apps-harmonic-5",
-  "type": "Example",
-  "number": "3.6.4",
+  "url": "so6.html#sec-so6-mechanical-energy-11",
+  "type": "Exploration",
+  "number": "3.6.19",
   "title": "",
-  "body": "  Suppose that we have a mass-spring-damper system with a mass of 1 kilogram and a spring constant of 4 newtons per meter. The mass is initially displaced 1 meter from its equilibrium position and is released from rest. Further suppose that there is no external force acting on the system.  We will investigate how changing the damping coefficient affects the motion of the mass. Since and , our initial value problem is given by Notice that and . Thus, the classification of the system depends on whether is greater than, equal to, or less than 4.  First, suppose that the damping coefficient is given by . Our differential equation is given by Since , the system is underdamped. The characteristic equation is given by which has roots . As a result, the general solution to the differential equation is given by Applying our initial conditions gives Thus, the position of the mass at time is given by Notice that the solution consists of a periodic function multiplied by a decreasing exponential function. As a result, the mass oscillates about its equilibrium position with decreasing amplitude.  Now suppose that the damping coefficient is given by . Our differential equation is given by Since , the system is critically damped. The characteristic equation is given by which has a repeated root of . As a result, the general solution to the differential equation is given by Applying our initial conditions gives Thus, the position of the mass at time is given by In contrast to the previous case, the mass approaches its equilibrium position without oscillating about that position.  Finally, suppose that the damping coefficient is given by . Our differential equation is given by Since , the system is overdamped. The characteristic equation is given by which has roots and . As a result, the general solution to the differential equation is given by Applying our initial conditions gives Solving the system of equations gives and . Thus, the position of the mass at time is given by As in the critically damped case, the mass approaches its equilibrium position without oscillating about that position.  Comparing the three solutions, notice that increasing the damping coefficient does not necessarily cause the mass to return to its equilibrium position more quickly. In this example, the critically damped system approaches its equilibrium position more quickly than the overdamped system, despite having a smaller damping coefficient.   "
+  "body": "  Suppose a damped system is momentarily at rest but is not at its equilibrium position.  Determine at that instant. Does this imply that the system has reached equilibrium? Explain.   "
 },
 {
-  "id": "sec-second-order-apps-circuits-2",
+  "id": "sec-so6-forced-motion-3",
   "level": "2",
-  "url": "so6.html#sec-second-order-apps-circuits-2",
-  "type": "Example",
-  "number": "3.6.5",
+  "url": "so6.html#sec-so6-forced-motion-3",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
   "title": "",
-  "body": "  In this example, we will develop the differential equation which models the behavior of an electrical circuit containing a resistor, an inductor, and a capacitor connected in series. Such a circuit is referred to as an RLC circuit .  Let denote the charge on the capacitor at time , measured in coulombs. The current in the circuit, , is given by the rate of change of charge with respect to time, so that Current is measured in amperes (coulombs per second).  Suppose that our circuit consists of the following:   A resistor with resistance , measured in ohms ( ).    An inductor with inductance , measured in henries (H).    A capacitor with capacitance , measured in farads (F).    A voltage source which supplies a voltage , measured in volts (V).   Each of the three components of the circuit contributes a voltage drop. By Ohm's law, the voltage drop across the resistor is proportional to the current in the circuit, so that The voltage drop across the inductor is proportional to the rate of change of current with respect to time, so that Finally, the voltage drop across the capacitor is proportional to the charge on the capacitor, so that   Since the components of our circuit are connected in series, the same current passes through each of the components. Kirchhoff's voltage law tells us that the sum of the voltage drops across the components is equal to the voltage supplied to the circuit. That is, Substituting our expressions for the voltage drops gives Since and , we have    "
+  "body": "forced motion "
+},
+{
+  "id": "sec-so6-forced-motion-6",
+  "level": "2",
+  "url": "so6.html#sec-so6-forced-motion-6",
+  "type": "Remark",
+  "number": "3.6.20",
+  "title": "",
+  "body": " These two decompositions are related, but they are not necessarily identical.  A particular solution need not satisfy zero initial conditions. The zero-state response must satisfy zero initial conditions.  "
+},
+{
+  "id": "ex-so6-constant-forcing",
+  "level": "2",
+  "url": "so6.html#ex-so6-constant-forcing",
+  "type": "Example",
+  "number": "3.6.21",
+  "title": "",
+  "body": "  Determine the response of the system   Interpret the long-term behavior of the solution.    The associated homogeneous equation has characteristic roots and . A constant particular solution is .  Therefore,   Applying the initial conditions gives   Thus,   Since both exponential terms approach zero,   The constant external force shifts the equilibrium displacement from zero to three.   "
+},
+{
+  "id": "def-so6-transient-steady-state",
+  "level": "2",
+  "url": "so6.html#def-so6-transient-steady-state",
+  "type": "Definition",
+  "number": "3.6.22",
+  "title": "Transient and Steady-State Responses.",
+  "body": " Transient and Steady-State Responses   For a damped mass-spring-damper system subjected to periodic forcing, the solution can be expressed as   The transient response satisfies   The steady-state response is the periodic particular solution that remains after the transient response decays.   "
+},
+{
+  "id": "sec-so6-periodic-forcing-11",
+  "level": "2",
+  "url": "so6.html#sec-so6-periodic-forcing-11",
+  "type": "Remark",
+  "number": "3.6.23",
+  "title": "",
+  "body": " A steady-state response need not be constant. In a periodically forced system, the steady-state response continues to oscillate.  The steady-state frequency is determined by the forcing frequency, while its amplitude and phase depend on both the forcing and the physical parameters of the system.  "
+},
+{
+  "id": "ex-so6-periodic-forcing",
+  "level": "2",
+  "url": "so6.html#ex-so6-periodic-forcing",
+  "type": "Example",
+  "number": "3.6.24",
+  "title": "",
+  "body": "  Determine the solution of   Identify the transient and steady-state responses.    The homogeneous solution is   Assume a particular solution of the form   Substitution into the differential equation gives   Comparing coefficients gives Therefore,   The general solution is   Applying the initial conditions gives   Consequently,   The transient response is and the steady-state response is   The amplitude of the steady-state response is    "
+},
+{
+  "id": "fig-so6-forced-response",
+  "level": "2",
+  "url": "so6.html#fig-so6-forced-response",
+  "type": "Figure",
+  "number": "3.6.25",
+  "title": "",
+  "body": " Comparing transient, steady-state, and complete responses as the initial conditions and forcing amplitude vary.   "
+},
+{
+  "id": "sec-so6-resonance-6",
+  "level": "2",
+  "url": "so6.html#sec-so6-resonance-6",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "beating "
+},
+{
+  "id": "def-so6-resonance",
+  "level": "2",
+  "url": "so6.html#def-so6-resonance",
+  "type": "Definition",
+  "number": "3.6.26",
+  "title": "Resonance in an Undamped System.",
+  "body": " Resonance in an Undamped System   An undamped mass-spring system experiences resonance when a nonzero periodic external force acts at the natural angular frequency of the system.  For the initial-value problem the response is    "
+},
+{
+  "id": "ex-so6-resonance",
+  "level": "2",
+  "url": "so6.html#ex-so6-resonance",
+  "type": "Example",
+  "number": "3.6.27",
+  "title": "",
+  "body": "  Compare the responses of assuming zero initial conditions in both cases.    Both systems have natural angular frequency .  The forcing frequency in system A differs from the natural frequency. Therefore,   This response remains bounded.  In system B, the forcing frequency equals the natural frequency. Therefore,   The response of system B has an envelope that grows linearly with time.   "
+},
+{
+  "id": "fig-so6-resonance",
+  "level": "2",
+  "url": "so6.html#fig-so6-resonance",
+  "type": "Figure",
+  "number": "3.6.28",
+  "title": "",
+  "body": " Comparing nonresonant, near-resonant, and resonant responses of an undamped system.   "
+},
+{
+  "id": "sec-so6-resonance-17",
+  "level": "2",
+  "url": "so6.html#sec-so6-resonance-17",
+  "type": "Remark",
+  "number": "3.6.29",
+  "title": "",
+  "body": " Unbounded resonant growth is a prediction of the ideal undamped linear model. Real mechanical systems have damping and may cease to behave linearly when their displacements become sufficiently large.  "
+},
+{
+  "id": "ex-so6-finite-duration-forcing",
+  "level": "2",
+  "url": "so6.html#ex-so6-finite-duration-forcing",
+  "type": "Example",
+  "number": "3.6.30",
+  "title": "",
+  "body": "  An undamped mass-spring system has mass kg and spring constant N\/m.  The mass is initially at rest at its equilibrium position. A constant force of N acts from time zero until . The force is then removed.  Determine the displacement of the mass.    Using the unit step function, the external force is   The initial-value problem is   Applying the Laplace transform gives   Solving for , we obtain   Since the second shifting theorem gives   Equivalently,   Although the external force vanishes after , the mass continues to oscillate.   "
+},
+{
+  "id": "ex-so6-impulsive-forcing",
+  "level": "2",
+  "url": "so6.html#ex-so6-impulsive-forcing",
+  "type": "Example",
+  "number": "3.6.31",
+  "title": "",
+  "body": "  A mass of kg is attached to a spring with spring constant N\/m. The system is undamped and initially at rest at equilibrium.  An impulse of N s acts in the positive direction at time . Determine the subsequent motion.    The initial-value problem is   Applying the Laplace transform gives   Therefore,   Applying the inverse Laplace transform gives   The velocity immediately before the impulse is zero. The velocity immediately after the impulse is   This agrees with the impulse-momentum relationship    "
+},
+{
+  "id": "ex-so6-convolution-response",
+  "level": "2",
+  "url": "so6.html#ex-so6-convolution-response",
+  "type": "Example",
+  "number": "3.6.32",
+  "title": "",
+  "body": "  Determine the response of an undamped system satisfying Interpret the solution as an accumulated response.    The impulse response is   Therefore,   Substituting gives   The displacement at any time is determined by the accumulated influence of the continuously increasing external force.   "
+},
+{
+  "id": "fig-so6-rlc-circuit",
+  "level": "2",
+  "url": "so6.html#fig-so6-rlc-circuit",
+  "type": "Figure",
+  "number": "3.6.33",
+  "title": "",
+  "body": " A series RLC circuit containing an inductor, a resistor, a capacitor, and an external voltage source.     f1(x)=7.5+sqrt(0.25-(x-8.5)^2)  f2(x)=7.5+sqrt(0.25-(x-9.5)^2)  f3(x)=7.5+sqrt(0.25-(x-10.5)^2)  f4(x)=7.5+sqrt(0.25-(x-11.5)^2)         R          L          C          +    -    E(t)      I(t)       "
+},
+{
+  "id": "table-so6-circuit-components",
+  "level": "2",
+  "url": "so6.html#table-so6-circuit-components",
+  "type": "Table",
+  "number": "3.6.34",
+  "title": "",
+  "body": " Voltage drops across ideal electrical components.    Component  Parameter  Voltage drop    Inductor  Inductance     Resistor  Resistance     Capacitor  Capacitance     "
 },
 {
   "id": "def-rlc-circuit",
   "level": "2",
   "url": "so6.html#def-rlc-circuit",
   "type": "Definition",
-  "number": "3.6.6",
-  "title": "RLC Circuit.",
-  "body": " RLC Circuit  RLC circuit   Consider a series circuit with inductance , resistance , capacitance , and applied voltage . The charge on the capacitor is modeled by the second-order differential equation The current in the circuit is given by .  The initial conditions associated with the differential equation are the initial charge on the capacitor, , and the initial current in the circuit, .   "
+  "number": "3.6.35",
+  "title": "Series RLC Circuit.",
+  "body": " Series RLC Circuit   The charge on the capacitor in an ideal series RLC circuit satisfies where    is the inductance,     is the resistance,     is the capacitance, and     is the external voltage.     The initial conditions specify the initial charge and current.   "
 },
 {
-  "id": "sec-second-order-apps-circuits-4",
+  "id": "table-so6-circuit-units",
   "level": "2",
-  "url": "so6.html#sec-second-order-apps-circuits-4",
-  "type": "Remark",
-  "number": "3.6.7",
+  "url": "so6.html#table-so6-circuit-units",
+  "type": "Table",
+  "number": "3.6.36",
   "title": "",
-  "body": " Notice the similarity between the differential equation which models an RLC circuit and the differential equation which models a mass-spring-damper system: The inductance plays a role similar to that of the mass, the resistance plays a role similar to that of the damping coefficient, and the reciprocal of the capacitance plays a role similar to that of the spring constant.  If we assume that there is no applied voltage, then the equation for the charge on the capacitor can be rewritten as where and . As a result, we can classify the behavior of an RLC circuit in much the same way as we classify the behavior of a mass-spring-damper system ( ).  In particular, for a circuit with positive resistance,   If , the circuit is overdamped.    If , the circuit is critically damped.    If , the circuit is underdamped.   Just as the damper in a mass-spring-damper system dissipates mechanical energy, the resistor in an RLC circuit dissipates electrical energy.  "
+  "body": " Electrical quantities and their SI units.    Quantity  Meaning  Units     Charge  Coulombs     Current  Amperes     Inductance  Henries     Resistance  Ohms     Capacitance  Farads     Voltage  Volts    "
 },
 {
-  "id": "sec-second-order-apps-circuits-5",
+  "id": "table-so6-system-correspondence",
   "level": "2",
-  "url": "so6.html#sec-second-order-apps-circuits-5",
+  "url": "so6.html#table-so6-system-correspondence",
+  "type": "Table",
+  "number": "3.6.37",
+  "title": "",
+  "body": " Corresponding quantities in mechanical and electrical systems.    Mechanical system  Electrical system    Displacement  Charge    Velocity  Current    Mass  Inductance    Damping  Resistance    Spring constant  Reciprocal capacitance    External force  External voltage    "
+},
+{
+  "id": "ex-so6-free-rlc-circuit",
+  "level": "2",
+  "url": "so6.html#ex-so6-free-rlc-circuit",
   "type": "Example",
-  "number": "3.6.8",
+  "number": "3.6.38",
   "title": "",
-  "body": "  Suppose that we have a circuit with an inductance of 1 henry, a resistance of 2 ohms, and a capacitance of farads. The initial charge on the capacitor is 2 coulombs, and the initial current in the circuit is 0 amperes. If there is no applied voltage, determine the charge on the capacitor and the current in the circuit at time .  Since , , , and , our initial value problem is given by The characteristic equation is given by which has roots . As a result, the general solution to the differential equation is given by   To determine the values of and , we need to consider our initial conditions. Since , we have that . Differentiating our general solution gives Since , we have that so that . Thus, the charge on the capacitor is given by and the current in the circuit is given by   Notice that both the charge on the capacitor and the current in the circuit oscillate, but the amplitudes of the oscillations decrease as time increases. This is an example of an underdamped circuit. In the absence of an applied voltage, both the charge and the current approach zero as .   "
+  "body": "  Consider an unforced series RLC circuit with   Suppose the initial charge is coulombs and the initial current is zero. Determine the charge and current as functions of time.    The initial-value problem is   The characteristic roots are Therefore, the circuit is underdamped.  Applying the initial conditions to the general solution gives   Since current is the rate of change of charge,   Both charge and current oscillate with decreasing amplitude.   "
 },
 {
-  "id": "sec-second-order-apps-circuits-6",
+  "id": "ex-so6-forced-rlc-circuit",
   "level": "2",
-  "url": "so6.html#sec-second-order-apps-circuits-6",
+  "url": "so6.html#ex-so6-forced-rlc-circuit",
   "type": "Example",
-  "number": "3.6.9",
+  "number": "3.6.39",
   "title": "",
-  "body": "  Suppose that we have a circuit with an inductance of 1 henry, a resistance of 3 ohms, and a capacitance of farads. A constant voltage of 6 volts is applied to the circuit. If the initial charge on the capacitor and the initial current in the circuit are both zero, determine the charge on the capacitor and the current in the circuit at time .  Our initial value problem is given by The characteristic equation associated with the homogeneous equation is given by which has roots and . Thus, the complementary solution is given by Since our forcing term is constant, we will suppose that our particular solution is given by . Plugging into the differential equation gives so that . As a result, the general solution is given by   Differentiating our general solution gives From our initial conditions, we have the system Solving the system gives and . Thus, the charge on the capacitor is given by and the current in the circuit is given by   What happens to the charge on the capacitor and the current in the circuit as ? Notice that That is, the charge on the capacitor approaches 3 coulombs, while the current in the circuit approaches zero, despite the fact that a constant voltage is being applied to the circuit.  We could have anticipated this behavior by considering the differential equation itself. If the charge on the capacitor is constant, then , so that Thus, the equilibrium charge on the capacitor is given by . In this example, that charge is coulombs.   "
+  "body": "  Consider a series RLC circuit with   A constant voltage of volts is applied beginning at time zero. Assume the initial charge and current are both zero.  Determine the charge and current and interpret their long-term behavior.    The initial-value problem is   Solving the initial-value problem gives   Differentiating the charge function gives   The long-term behavior is described by   The capacitor approaches a charge of coulombs, while the current approaches zero.  This is consistent with the equilibrium relationship which gives    "
 },
 {
-  "id": "sec-second-order-apps-circuits-7",
+  "id": "table-so6-mathematical-physical-structure",
   "level": "2",
-  "url": "so6.html#sec-second-order-apps-circuits-7",
-  "type": "Remark",
-  "number": "3.6.10",
+  "url": "so6.html#table-so6-mathematical-physical-structure",
+  "type": "Table",
+  "number": "3.6.40",
   "title": "",
-  "body": " In the preceding example, the solution can be separated into two components: The transient solution is the portion of the solution which approaches zero as . The steady-state solution describes the behavior of the circuit after the effects of the transient solution have become negligible.  If the applied voltage is periodic rather than constant, the steady-state solution may also be periodic. For example, an applied voltage of the form results in the differential equation which can be solved using the techniques developed for nonhomogeneous differential equations in or using the Laplace transform in .  "
+  "body": " Interpreting mathematical structures in physical systems.    Mathematical structure  Physical interpretation    Coefficients  Intrinsic system properties    Initial conditions  Initial state    Characteristic roots  Natural modes of behavior    Forcing function  External influence    Zero-input response  Influence of the initial state    Zero-state response  Influence of external forcing    Impulse response  Response to a unit instantaneous input    Convolution  Accumulated influence of external inputs    "
 },
 {
   "id": "worksheet-SO1",
@@ -4813,7 +5938,7 @@ var ptx_lunr_docs = [
   "type": "Worksheet",
   "number": "4.3",
   "title": "SO3: Laplace Transforms and Second-Order Differential Equations",
-  "body": " SO3: Laplace Transforms and Second-Order Differential Equations     I can use the Laplace transform to solve second-order, linear differential equations.      In SO1 and SO2, we developed techniques for determining solutions to linear homogeneous and nonhomogeneous differential equations with constant coefficients.  Given that we have already developed these techniques, why might we want another way of solving these differential equations?  In this worksheet, we will investigate how the Laplace transform changes the mathematical work involved in solving a second-order initial value problem. We will also investigate the relationships between this technique and those we have already developed.  Throughout these investigations, we will use the notation         Why Develop Another Solution Technique?   Consider the initial value problem     Recall   Use the method of undetermined coefficients to solve the initial value problem.     Analyze   Identify the different types of mathematical work involved in your solution process.  In particular, describe how you used the characteristic polynomial, the forcing term, differentiation, and the initial conditions.     Investigate   Suppose that we replace the forcing term in the original differential equation with each of the following.   Without solving the resulting differential equations, determine an appropriate trial particular solution whenever the method of undetermined coefficients applies.  Explain any difficulties that arise.     Discuss   A student makes the following claim:   Since we already know how to solve second-order linear differential equations, there is no reason to develop another solution technique.   Evaluate this claim using your observations from the preceding tasks.        Changing the Nature of the Problem   Recall from FO3 that applying the Laplace transform to a first-order linear differential equation can produce an algebraic equation.  For example, consider the initial value problem     Recall   Apply the Laplace transform to the initial value problem and determine .  Apply the inverse Laplace transform to determine .     Compare   Consider the original differential equation and the algebraic equation obtained by applying the Laplace transform.  Describe how the nature of the unknown quantity changes between these two equations.  Which mathematical operations are required to isolate the unknown quantity in the transformed equation?     Predict   Suppose that we could similarly transform a second-order linear differential equation into an algebraic equation.  Which portions of the solution process developed in SO2 might no longer be necessary?  What new mathematical work might be required instead?     Identify   What additional relationship involving the Laplace transform would we need to develop before applying this technique to second-order differential equations?           Transforming Second Derivatives   Recall from FO3 that   We will use this relationship to develop an expression for the Laplace transform of a second derivative.    Develop   Suppose that .  Apply the relationship above to to establish that      Verify   Distribute the following functions among your group members.   For your assigned function, compute the Laplace transform of its second derivative in two ways:   Differentiate the function twice and then compute its Laplace transform.    Apply the relationship developed in the preceding task.     Compare your group's results.     Interpret   Compare the expressions for the Laplace transforms of , , and .  Describe the role that initial values play in these expressions.  How might this relationship be useful when solving a second-order initial value problem?           Solving a Homogeneous Initial Value Problem   Consider the initial value problem     Predict   Use the techniques developed in SO1 to determine the general solution to the differential equation.  Do not yet use the initial conditions to determine the arbitrary constants.     Transform   Apply the Laplace transform to both sides of the differential equation.  Use the given initial conditions to obtain an algebraic equation involving .     Isolate   Solve the resulting algebraic equation for .  Factor the denominator of your expression and compare it with the characteristic polynomial of the differential equation.     Invert   Use partial fraction decomposition and the inverse Laplace transform to determine .  Compare your solution with the general solution determined in the first task.        Where Did the Arbitrary Constants Go?   Compare   When using the technique developed in SO1, we first determine a general solution containing arbitrary constants and then use the initial conditions to determine their values.  Did arbitrary constants appear at any point in your Laplace transform solution process?  Explain why or why not.     Investigate   Consider the same differential equation with unspecified initial values:   Apply the Laplace transform and determine an expression for in terms of and .  Use partial fraction decomposition to determine .     Connect   Compare your resulting expression with the general solution   Express and in terms of the initial values and .     Interpret   Explain how the Laplace transform incorporates the initial conditions into the process of determining the coefficients of the solution.  Does the Laplace transform eliminate the need for initial conditions, or does it change how they are used?        Connecting Characteristic Roots and Laplace Transforms   Consider the following initial value problems.     Investigate   Distribute the initial value problems among your group members.  Determine the characteristic roots of your assigned differential equation and solve the initial value problem using the Laplace transform.     Compare   Record your group's collective results in the following table.    Case  Characteristic roots      A       B       C       D          Generalize   Explain how the different types of characteristic roots are reflected in the expressions for .  How are the factors of the denominator related to the functional forms appearing in the solutions?           Incorporating a Forcing Term   Consider the initial value problem     Predict   Use the techniques developed in SO2 to predict the functional form of the general solution to the differential equation.  Identify which terms you expect to arise from the characteristic roots and which you expect to arise from the forcing term.     Transform   Apply the Laplace transform to both sides of the differential equation and incorporate the initial conditions.  Solve the resulting algebraic equation for .     Invert   Use partial fraction decomposition and the inverse Laplace transform to determine the solution to the initial value problem.  Compare the functional form of your solution with your prediction.     Compare   At what point in your solution process did you need to construct a trial particular solution?  At what point did you need to determine its derivatives?  Describe the mathematical work that replaced these steps from the method of undetermined coefficients.        Changing the Forcing Term   Consider the family of initial value problems     Develop   Apply the Laplace transform and determine an expression for in terms of .     Investigate   Distribute the following forcing terms among your group members.   For your assigned forcing term,   Determine .    Determine .    Predict the functional form of by examining the denominator of .    Determine the solution to the initial value problem.        Compare   Record your group's collective results in the following table.    Case    Functional form of    A       B       C       D          Generalize   Which aspects of the Laplace transform solution process remained unchanged as the forcing term changed?  Which aspects depended on the particular forcing term?  Compare these observations with the method of undetermined coefficients.           When the Forcing Term Produces Repeated Factors   Consider the following initial value problems.     Recall   Determine the characteristic roots shared by both differential equations.  If you were using the method of undetermined coefficients, what trial particular solution would you use for each differential equation?  Explain why the two trial forms differ.     Investigate   Divide your group into two smaller groups and assign one initial value problem to each.  Solve your assigned initial value problem using the Laplace transform.     Compare   Compare the expressions for obtained by the two groups.  Explain why one expression contains a repeated factor in its denominator.  How does this affect the corresponding partial fraction decomposition?     Connect   Recall that   Explain how the repeated factor in the denominator accounts for the appearance of in the solution to Initial Value Problem B.  Did you need to modify a trial particular solution when using the Laplace transform?        Investigating the Multiplicity of a Characteristic Root   Consider the following initial value problems.     Investigate   Determine the characteristic roots shared by both differential equations.  Apply the Laplace transform to determine for each initial value problem.  Compare the multiplicities of the factors appearing in the denominators.     Invert   Determine the solutions to both initial value problems.  The following transform relationship may be useful.      Connect   What trial particular solution would be required for Initial Value Problem B if you were using the method of undetermined coefficients?  Explain how the Laplace transform provides an alternative explanation for the appearance of in the solution.     Evaluate   A student claims that a repeated factor in the denominator of always indicates resonance between the forcing term and a characteristic root.  Evaluate this claim using evidence from the two initial value problems.           Comparing Two Solution Techniques   Recall the initial value problem from Investigation 1.   We previously solved this initial value problem using the method of undetermined coefficients. We will now revisit it using the Laplace transform.    Solve   Solve the initial value problem using the Laplace transform.  Compare your solution with the solution obtained in Investigation 1.     Compare   Complete the following table describing the mathematical work involved in each solution technique.    Feature  Undetermined coefficients  Laplace transform    Role of the characteristic polynomial      Treatment of the forcing term      Treatment of initial conditions      Differentiation required      Algebraic techniques required         Evaluate   Which technique did you find more efficient for this particular initial value problem?  Justify your answer by comparing the mathematical work required by the two techniques rather than simply stating a preference.        Choosing an Appropriate Solution Technique   Consider the following initial value problems.     Predict   Without completely solving the initial value problems, discuss which solution technique you would choose for each problem.  Identify specific features of each initial value problem that influence your decision.     Investigate   Select one of the initial value problems above.  Divide your group into two smaller groups and solve the selected initial value problem using two different techniques.     Evaluate   Compare the mathematical work required by the two techniques.  Does your comparison support your original prediction?  Explain why the most appropriate solution technique might depend on the structure of the particular initial value problem.           Developing a General Algebraic Representation   Consider the general second-order linear initial value problem with constant coefficients. where .    Develop   Apply the Laplace transform to both sides of the differential equation.  Incorporate the initial conditions and solve the resulting algebraic equation for .     Interpret   Identify the portions of your expression for resulting from   The characteristic polynomial.    The forcing term.    The initial value of the function.    The initial value of its derivative.        Specialize   Simplify your expression for under each of the following conditions.   Interpret the resulting expressions in terms of the original initial value problem.     Generalize   Explain why the same expression for can be used for both homogeneous and nonhomogeneous second-order linear differential equations with constant coefficients, whenever the required transforms exist.        Synthesis: Developing a General Solution Strategy   Represent   Develop a graphical representation of the process of solving a second-order initial value problem using the Laplace transform.  Your representation should communicate the relationships among   The original differential equation.    The initial conditions.    The transformed algebraic equation.    The expression for .    The inverse Laplace transform.    The solution .        Connect   Describe how the algebraic structure of is related to the functional structure of .  Include the roles of characteristic roots, repeated factors, and forcing terms in your explanation.     Reflect   Return to the question posed at the beginning of this worksheet:   Given that we already know how to solve second-order linear differential equations, why might we want another solution technique?   Develop a response supported by mathematical evidence from at least two investigations in this worksheet.     Evaluate   Does the Laplace transform necessarily reduce the amount of mathematical work involved in solving an initial value problem?  Explain the distinction between reducing the amount of mathematical work and changing the nature of that mathematical work.           Practice: Inverse Laplace Transforms   Determine the inverse Laplace transform of each expression. Use partial fraction decomposition or completing the square when appropriate.                                             Practice: Homogeneous Differential Equations   Solve each initial value problem using the Laplace transform.                               Practice: Nonhomogeneous Differential Equations   Solve each initial value problem using the Laplace transform.                            Practice: Trigonometric Forcing Terms   Solve each initial value problem using the Laplace transform.                      The following transform relationship may be useful.            Practice: Repeated Factors and Resonance   Solve each initial value problem using the Laplace transform.  Identify the source of any repeated factors appearing in the denominator of .                      Recall that            Practice: Nonmonic Differential Equations   Solve each initial value problem using the Laplace transform.                         Compare   Explain how the leading coefficient of the differential equation affects the transformed algebraic equation.           Practice: Evaluating Mathematical Reasoning   Evaluate   A student claims that   Identify the error in the student's expression and justify the correct expression.     Evaluate   A student obtains the expression while solving an initial value problem.  The student concludes that   Identify the error in the student's reasoning and determine the correct inverse Laplace transform.     Evaluate   A student obtains   The student concludes that   Explain how the multiplicity of the factor in the denominator affects the inverse Laplace transform.     Evaluate   A student claims that the denominator of must always be exactly the characteristic polynomial of the original differential equation.  Construct a counterexample and revise the claim to produce a mathematically accurate statement.           Practice: Reversing the Solution Process   Construct   Suppose that solving a homogeneous second-order initial value problem using the Laplace transform produces   Determine a corresponding differential equation and its initial conditions.  Determine the solution to the initial value problem.     Construct   Suppose that a nonhomogeneous second-order initial value problem has zero initial conditions and produces   Construct two different monic second-order linear differential equations with constant coefficients that produce this expression for when paired with zero initial conditions.  Explain why the expression for does not uniquely determine the original differential equation.     Create and Exchange   Construct a second-order linear initial value problem whose solution contains a term of the form .  Solve your initial value problem using the Laplace transform, but provide only the initial value problem to another member of your group.  Compare your solutions and explain the origin of the term .      "
+  "body": " SO3: Laplace Transforms and Second-Order Differential Equations     I can use the Laplace transform to solve second-order, linear differential equations.      In SO1 and SO2, we developed techniques for solving linear homogeneous and nonhomogeneous differential equations directly in the time domain.  In this worksheet, we will investigate how changing the representation of an initial value problem changes the mathematical work involved in solving it.  Throughout these investigations, consider the following question: What can we learn about a solution from its representation in the Laplace domain, even before computing the inverse transform?   We will use the notation         Extending a Familiar Relationship   Recall from FO3 that   We would like to extend this relationship to second-order derivatives.    Develop   Let . Express in terms of and .     Connect   Rewrite your expression entirely in terms of , , and .     Verify   Let . Compute in two ways:   By differentiating twice and transforming the result.    By using the relationship you developed above.        Interpret   Why is it mathematically significant that both and appear in the transformed expression?  Relate your answer to the information needed to specify a second-order initial value problem.           Two Representations of the Same Problem   Consider the initial value problem   Divide your group into two pairs. Each pair will solve the same initial value problem using a different representation.    Pair A: Time Domain   Solve the initial value problem using the methods developed in SO1 and SO2.  Identify the homogeneous solution, the particular solution, and the role of the initial conditions.     Pair B: Laplace Domain   Solve the same initial value problem using the Laplace transform.  Identify where the characteristic polynomial, forcing function, and initial conditions appear in your transformed equation.     Compare   Compare your solutions and explain how the arbitrary constants from Pair A's solution are related to the partial fraction coefficients from Pair B's solution.     Evaluate   What mathematical work was avoided by using the Laplace transform? What mathematical work was introduced instead?           Where Did the Characteristic Roots Go?   Consider the following three initial value problems. Each has initial conditions    Three homogeneous differential equations.    Problem  Differential equation    A       B       C          Predict   Determine the characteristic roots associated with each differential equation.  Without determining any arbitrary constants, describe the form of each solution.     Transform   Apply the Laplace transform to each initial value problem and solve for .  Factor or complete the square in each denominator.     Investigate   Divide the three problems among members of your group.  Determine the inverse Laplace transform of your assigned expression and share your result.     Generalize   Explain how each of the following characteristic-root structures appears in the Laplace domain:   Distinct real roots.    Repeated real roots.    Complex conjugate roots.               Separating the Effects of Initial Conditions and Forcing   Consider the following three initial value problems.   Three related initial value problems.    Problem  Differential equation      A     1  0    B     0  0    C     1  0       Predict   Let , , and denote the solutions to Problems A, B, and C.  Predict a mathematical relationship among these three functions.     Transform   Transform each initial value problem and solve for , , and .  Use these expressions to evaluate your prediction.     Investigate   Determine and by computing their inverse Laplace transforms.  Determine without performing another partial fraction decomposition.     Interpret    Three responses associated with Problems A, B, and C.     f(t)=2*exp(-t)-exp(-2*t)  g(t)=3-6*exp(-t)+3*exp(-2*t)  h(t)=3-4*exp(-t)+2*exp(-2*t)        Graph 1  Graph 2  Graph 3            Match each graph to its corresponding initial value problem. Justify your choices using initial conditions and long-term behavior.     Communicate   Prepare an explanation of how the Laplace transform allows us to separate the influence of initial conditions from the influence of forcing.            Can a Characteristic Root Disappear?   Consider the homogeneous differential equation   Three students investigate this differential equation using different initial conditions.   Three sets of initial conditions.    Student      A  1     B  1     C  1  0       Predict   Determine the general solution to the differential equation.  Must both exponential functions appear in every solution satisfying a set of initial conditions? Explain your reasoning.     Investigate   Transform each student's initial value problem and solve for .  Simplify each expression before computing its inverse Laplace transform.     Generalize   Replace the initial conditions with   Determine the transformed solution in terms of and .  What relationship between and causes the factor to cancel? What relationship causes to cancel?     Evaluate   A student claims: Every characteristic root must be a pole of the transformed solution.   Evaluate this claim and revise it to make it mathematically accurate.     Communicate   Prepare an explanation of how cancellation in the Laplace domain corresponds to the disappearance of a solution component in the time domain.           Why Does Overlap Produce Repeated Factors?   Consider the family of initial value problems   We will investigate how the value of affects the structure of the solution.    Predict   For which values of would the ordinary particular-solution candidate fail?  Explain your prediction using the characteristic polynomial.     Transform   Apply the Laplace transform to the initial value problem and express in terms of .     Compare   Substitute each of the following values of into your transformed expression:   Write the appropriate partial fraction decomposition for each expression without determining its coefficients.     Investigate   Determine the solution to the initial value problem when .  Identify the component of the solution that would have required a modified particular-solution candidate in SO2.     Generalize   Explain why overlap introduces a factor of into the time-domain solution.  Does the presence of this factor necessarily imply that the solution grows without bound? Justify your answer.           Reading a Solution Without Computing It   Suppose the following expressions represent transformed solutions to different initial value problems.   Six transformed solutions.    Problem  Transformed solution    A       B       C       D       E       F          Predict   Without computing any partial fraction coefficients, describe the types of functions that appear in each time-domain solution.  Identify the poles of each transformed expression and their multiplicities.     Classify   Determine which solutions:   Approach zero.    Are bounded but do not converge.    Are unbounded.     Justify each classification using the transformed expression.     Compare   Problems C and E both contain repeated denominator factors.  Explain why the corresponding solutions have fundamentally different long-term behaviors.     Connect   How is this investigation similar to using a slope field or phase line to study a differential equation without explicitly determining its solution?           Collective Synthesis: A Unified Representation   Consider the general second-order linear constant-coefficient initial value problem where .    Develop   Apply the Laplace transform to the initial value problem and solve for .  Express your answer in terms of , , , , , and .     Interpret   Identify the portions of your transformed expression that encode:   The characteristic polynomial.    The initial conditions.    The forcing function.        Decompose   Rewrite your transformed solution as the sum of two expressions: one depending on the initial conditions and one depending on the forcing function.  Explain the meaning of each expression in the time domain.     Evaluate   A student claims that the Laplace transform eliminates the need to understand characteristic roots and homogeneous solutions.  Evaluate this claim using evidence from today's investigations.     Reflect   Return to our guiding question:   What can we learn about a solution from its representation in the Laplace domain, even before computing the inverse transform?   Construct a response that draws upon at least three of today's investigations.           Extension: Changing the Forcing Function   Consider the family of initial value problems     Constant Forcing   Use the Laplace transform to solve the initial value problem when .     Exponential Forcing   Use the Laplace transform to solve the initial value problem when .     Polynomial Forcing   Use the Laplace transform to solve the initial value problem when .     Sinusoidal Forcing   Write the transformed solution and its appropriate partial fraction decomposition when .  Determine the time-domain solution.     Compare   Which denominator factors remain unchanged across all four problems? Which depend on the forcing function?           Extension: Bounded Forcing and Unbounded Responses   Consider the two initial value problems both with zero initial conditions.    Predict   Both forcing functions oscillate between and .  Must both solutions also remain bounded? Explain your prediction.     Transform   Determine and .  Explain the difference between their denominator structures.     Invert   Determine both time-domain solutions.  You may find the following relationship useful:      Represent    Sketch both responses on the same coordinate system.                Sketch both solutions. Include the envelopes associated with the resonant response.     Explain   Explain how two bounded forcing functions can produce solutions with different boundedness properties.           Extension: Reversing the Solution Process   Rather than beginning with a differential equation and computing its transformed solution, we will begin with a transformed solution and construct an initial value problem.    Construct   Suppose   Construct a second-order linear constant-coefficient initial value problem with zero initial conditions whose transformed solution is .     Reconsider   Construct a different second-order linear constant-coefficient initial value problem, also with zero initial conditions, having the same transformed solution.  Is the original differential equation uniquely determined by the transformed solution?     Design   Construct an initial value problem whose solution contains a nonzero multiple of .  Your differential equation must have two distinct characteristic roots.  Explain how your forcing function produces the desired component.     Design Again   Construct a homogeneous second-order linear differential equation with two distinct characteristic roots, together with nonzero initial conditions, such that the transformed solution has only one pole.  Explain how you selected the initial conditions.     Exchange   Exchange one of your constructed problems with another student. Verify that the problem produces the intended solution structure.           Extension: What Happens When the Forcing Changes?   Consider the initial value problem where    A forcing function that changes abruptly at .     f(t)=0*t  g(t)=0*t+8                      Predict   Describe the solution on the interval .  Explain why the solution cannot remain identically zero after .     Transform   Use the definition of the Laplace transform to compute   You do not need any new transform pairs to complete this computation.     Represent   Transform the differential equation and solve for .  Identify the factor that represents the delayed application of the forcing function.     Identify a New Problem   Which portion of your transformed solution can you invert using techniques already developed?  Which portion suggests that we need a new Laplace transform relationship?     Look Ahead   More generally, when the initial conditions are zero, we have   We can regard this expression as the product of two Laplace transforms.  Why would it be useful to know which operation in the time domain corresponds to multiplication in the Laplace domain?      "
 },
 {
   "id": "worksheet-SO3-2",
@@ -4825,202 +5950,112 @@ var ptx_lunr_docs = [
   "body": "   I can use the Laplace transform to solve second-order, linear differential equations.    "
 },
 {
-  "id": "SO3-investigation-1",
-  "level": "2",
-  "url": "worksheet-SO3.html#SO3-investigation-1",
-  "type": "Worksheet Exercise",
-  "number": "4.3.1",
-  "title": "Why Develop Another Solution Technique?",
-  "body": " Why Develop Another Solution Technique?   Consider the initial value problem     Recall   Use the method of undetermined coefficients to solve the initial value problem.     Analyze   Identify the different types of mathematical work involved in your solution process.  In particular, describe how you used the characteristic polynomial, the forcing term, differentiation, and the initial conditions.     Investigate   Suppose that we replace the forcing term in the original differential equation with each of the following.   Without solving the resulting differential equations, determine an appropriate trial particular solution whenever the method of undetermined coefficients applies.  Explain any difficulties that arise.     Discuss   A student makes the following claim:   Since we already know how to solve second-order linear differential equations, there is no reason to develop another solution technique.   Evaluate this claim using your observations from the preceding tasks.    "
-},
-{
-  "id": "SO3-investigation-1-continued",
-  "level": "2",
-  "url": "worksheet-SO3.html#SO3-investigation-1-continued",
-  "type": "Worksheet Exercise",
-  "number": "4.3.2",
-  "title": "Changing the Nature of the Problem.",
-  "body": " Changing the Nature of the Problem   Recall from FO3 that applying the Laplace transform to a first-order linear differential equation can produce an algebraic equation.  For example, consider the initial value problem     Recall   Apply the Laplace transform to the initial value problem and determine .  Apply the inverse Laplace transform to determine .     Compare   Consider the original differential equation and the algebraic equation obtained by applying the Laplace transform.  Describe how the nature of the unknown quantity changes between these two equations.  Which mathematical operations are required to isolate the unknown quantity in the transformed equation?     Predict   Suppose that we could similarly transform a second-order linear differential equation into an algebraic equation.  Which portions of the solution process developed in SO2 might no longer be necessary?  What new mathematical work might be required instead?     Identify   What additional relationship involving the Laplace transform would we need to develop before applying this technique to second-order differential equations?    "
-},
-{
   "id": "SO3-investigation-2",
   "level": "2",
   "url": "worksheet-SO3.html#SO3-investigation-2",
   "type": "Worksheet Exercise",
-  "number": "4.3.3",
-  "title": "Transforming Second Derivatives.",
-  "body": " Transforming Second Derivatives   Recall from FO3 that   We will use this relationship to develop an expression for the Laplace transform of a second derivative.    Develop   Suppose that .  Apply the relationship above to to establish that      Verify   Distribute the following functions among your group members.   For your assigned function, compute the Laplace transform of its second derivative in two ways:   Differentiate the function twice and then compute its Laplace transform.    Apply the relationship developed in the preceding task.     Compare your group's results.     Interpret   Compare the expressions for the Laplace transforms of , , and .  Describe the role that initial values play in these expressions.  How might this relationship be useful when solving a second-order initial value problem?    "
+  "number": "4.3.1",
+  "title": "Extending a Familiar Relationship.",
+  "body": " Extending a Familiar Relationship   Recall from FO3 that   We would like to extend this relationship to second-order derivatives.    Develop   Let . Express in terms of and .     Connect   Rewrite your expression entirely in terms of , , and .     Verify   Let . Compute in two ways:   By differentiating twice and transforming the result.    By using the relationship you developed above.        Interpret   Why is it mathematically significant that both and appear in the transformed expression?  Relate your answer to the information needed to specify a second-order initial value problem.    "
 },
 {
-  "id": "SO3-investigation-3",
+  "id": "SO3-investigation-1",
   "level": "2",
-  "url": "worksheet-SO3.html#SO3-investigation-3",
+  "url": "worksheet-SO3.html#SO3-investigation-1",
   "type": "Worksheet Exercise",
-  "number": "4.3.4",
-  "title": "Solving a Homogeneous Initial Value Problem.",
-  "body": " Solving a Homogeneous Initial Value Problem   Consider the initial value problem     Predict   Use the techniques developed in SO1 to determine the general solution to the differential equation.  Do not yet use the initial conditions to determine the arbitrary constants.     Transform   Apply the Laplace transform to both sides of the differential equation.  Use the given initial conditions to obtain an algebraic equation involving .     Isolate   Solve the resulting algebraic equation for .  Factor the denominator of your expression and compare it with the characteristic polynomial of the differential equation.     Invert   Use partial fraction decomposition and the inverse Laplace transform to determine .  Compare your solution with the general solution determined in the first task.    "
-},
-{
-  "id": "SO3-investigation-3-continued",
-  "level": "2",
-  "url": "worksheet-SO3.html#SO3-investigation-3-continued",
-  "type": "Worksheet Exercise",
-  "number": "4.3.5",
-  "title": "Where Did the Arbitrary Constants Go?",
-  "body": " Where Did the Arbitrary Constants Go?   Compare   When using the technique developed in SO1, we first determine a general solution containing arbitrary constants and then use the initial conditions to determine their values.  Did arbitrary constants appear at any point in your Laplace transform solution process?  Explain why or why not.     Investigate   Consider the same differential equation with unspecified initial values:   Apply the Laplace transform and determine an expression for in terms of and .  Use partial fraction decomposition to determine .     Connect   Compare your resulting expression with the general solution   Express and in terms of the initial values and .     Interpret   Explain how the Laplace transform incorporates the initial conditions into the process of determining the coefficients of the solution.  Does the Laplace transform eliminate the need for initial conditions, or does it change how they are used?    "
+  "number": "4.3.2",
+  "title": "Two Representations of the Same Problem.",
+  "body": " Two Representations of the Same Problem   Consider the initial value problem   Divide your group into two pairs. Each pair will solve the same initial value problem using a different representation.    Pair A: Time Domain   Solve the initial value problem using the methods developed in SO1 and SO2.  Identify the homogeneous solution, the particular solution, and the role of the initial conditions.     Pair B: Laplace Domain   Solve the same initial value problem using the Laplace transform.  Identify where the characteristic polynomial, forcing function, and initial conditions appear in your transformed equation.     Compare   Compare your solutions and explain how the arbitrary constants from Pair A's solution are related to the partial fraction coefficients from Pair B's solution.     Evaluate   What mathematical work was avoided by using the Laplace transform? What mathematical work was introduced instead?    "
 },
 {
   "id": "SO3-investigation-3-roots",
   "level": "2",
   "url": "worksheet-SO3.html#SO3-investigation-3-roots",
   "type": "Worksheet Exercise",
-  "number": "4.3.6",
-  "title": "Connecting Characteristic Roots and Laplace Transforms.",
-  "body": " Connecting Characteristic Roots and Laplace Transforms   Consider the following initial value problems.     Investigate   Distribute the initial value problems among your group members.  Determine the characteristic roots of your assigned differential equation and solve the initial value problem using the Laplace transform.     Compare   Record your group's collective results in the following table.    Case  Characteristic roots      A       B       C       D          Generalize   Explain how the different types of characteristic roots are reflected in the expressions for .  How are the factors of the denominator related to the functional forms appearing in the solutions?    "
+  "number": "4.3.3",
+  "title": "Where Did the Characteristic Roots Go?",
+  "body": " Where Did the Characteristic Roots Go?   Consider the following three initial value problems. Each has initial conditions    Three homogeneous differential equations.    Problem  Differential equation    A       B       C          Predict   Determine the characteristic roots associated with each differential equation.  Without determining any arbitrary constants, describe the form of each solution.     Transform   Apply the Laplace transform to each initial value problem and solve for .  Factor or complete the square in each denominator.     Investigate   Divide the three problems among members of your group.  Determine the inverse Laplace transform of your assigned expression and share your result.     Generalize   Explain how each of the following characteristic-root structures appears in the Laplace domain:   Distinct real roots.    Repeated real roots.    Complex conjugate roots.       "
 },
 {
   "id": "SO3-investigation-4",
   "level": "2",
   "url": "worksheet-SO3.html#SO3-investigation-4",
   "type": "Worksheet Exercise",
-  "number": "4.3.7",
-  "title": "Incorporating a Forcing Term.",
-  "body": " Incorporating a Forcing Term   Consider the initial value problem     Predict   Use the techniques developed in SO2 to predict the functional form of the general solution to the differential equation.  Identify which terms you expect to arise from the characteristic roots and which you expect to arise from the forcing term.     Transform   Apply the Laplace transform to both sides of the differential equation and incorporate the initial conditions.  Solve the resulting algebraic equation for .     Invert   Use partial fraction decomposition and the inverse Laplace transform to determine the solution to the initial value problem.  Compare the functional form of your solution with your prediction.     Compare   At what point in your solution process did you need to construct a trial particular solution?  At what point did you need to determine its derivatives?  Describe the mathematical work that replaced these steps from the method of undetermined coefficients.    "
+  "number": "4.3.4",
+  "title": "Separating the Effects of Initial Conditions and Forcing.",
+  "body": " Separating the Effects of Initial Conditions and Forcing   Consider the following three initial value problems.   Three related initial value problems.    Problem  Differential equation      A     1  0    B     0  0    C     1  0       Predict   Let , , and denote the solutions to Problems A, B, and C.  Predict a mathematical relationship among these three functions.     Transform   Transform each initial value problem and solve for , , and .  Use these expressions to evaluate your prediction.     Investigate   Determine and by computing their inverse Laplace transforms.  Determine without performing another partial fraction decomposition.     Interpret    Three responses associated with Problems A, B, and C.     f(t)=2*exp(-t)-exp(-2*t)  g(t)=3-6*exp(-t)+3*exp(-2*t)  h(t)=3-4*exp(-t)+2*exp(-2*t)        Graph 1  Graph 2  Graph 3            Match each graph to its corresponding initial value problem. Justify your choices using initial conditions and long-term behavior.     Communicate   Prepare an explanation of how the Laplace transform allows us to separate the influence of initial conditions from the influence of forcing.    "
 },
 {
-  "id": "SO3-investigation-4-continued",
+  "id": "SO3-investigation-cancellation",
   "level": "2",
-  "url": "worksheet-SO3.html#SO3-investigation-4-continued",
+  "url": "worksheet-SO3.html#SO3-investigation-cancellation",
   "type": "Worksheet Exercise",
-  "number": "4.3.8",
-  "title": "Changing the Forcing Term.",
-  "body": " Changing the Forcing Term   Consider the family of initial value problems     Develop   Apply the Laplace transform and determine an expression for in terms of .     Investigate   Distribute the following forcing terms among your group members.   For your assigned forcing term,   Determine .    Determine .    Predict the functional form of by examining the denominator of .    Determine the solution to the initial value problem.        Compare   Record your group's collective results in the following table.    Case    Functional form of    A       B       C       D          Generalize   Which aspects of the Laplace transform solution process remained unchanged as the forcing term changed?  Which aspects depended on the particular forcing term?  Compare these observations with the method of undetermined coefficients.    "
+  "number": "4.3.5",
+  "title": "Can a Characteristic Root Disappear?",
+  "body": " Can a Characteristic Root Disappear?   Consider the homogeneous differential equation   Three students investigate this differential equation using different initial conditions.   Three sets of initial conditions.    Student      A  1     B  1     C  1  0       Predict   Determine the general solution to the differential equation.  Must both exponential functions appear in every solution satisfying a set of initial conditions? Explain your reasoning.     Investigate   Transform each student's initial value problem and solve for .  Simplify each expression before computing its inverse Laplace transform.     Generalize   Replace the initial conditions with   Determine the transformed solution in terms of and .  What relationship between and causes the factor to cancel? What relationship causes to cancel?     Evaluate   A student claims: Every characteristic root must be a pole of the transformed solution.   Evaluate this claim and revise it to make it mathematically accurate.     Communicate   Prepare an explanation of how cancellation in the Laplace domain corresponds to the disappearance of a solution component in the time domain.    "
 },
 {
   "id": "SO3-investigation-5",
   "level": "2",
   "url": "worksheet-SO3.html#SO3-investigation-5",
   "type": "Worksheet Exercise",
-  "number": "4.3.9",
-  "title": "When the Forcing Term Produces Repeated Factors.",
-  "body": " When the Forcing Term Produces Repeated Factors   Consider the following initial value problems.     Recall   Determine the characteristic roots shared by both differential equations.  If you were using the method of undetermined coefficients, what trial particular solution would you use for each differential equation?  Explain why the two trial forms differ.     Investigate   Divide your group into two smaller groups and assign one initial value problem to each.  Solve your assigned initial value problem using the Laplace transform.     Compare   Compare the expressions for obtained by the two groups.  Explain why one expression contains a repeated factor in its denominator.  How does this affect the corresponding partial fraction decomposition?     Connect   Recall that   Explain how the repeated factor in the denominator accounts for the appearance of in the solution to Initial Value Problem B.  Did you need to modify a trial particular solution when using the Laplace transform?    "
+  "number": "4.3.6",
+  "title": "Why Does Overlap Produce Repeated Factors?",
+  "body": " Why Does Overlap Produce Repeated Factors?   Consider the family of initial value problems   We will investigate how the value of affects the structure of the solution.    Predict   For which values of would the ordinary particular-solution candidate fail?  Explain your prediction using the characteristic polynomial.     Transform   Apply the Laplace transform to the initial value problem and express in terms of .     Compare   Substitute each of the following values of into your transformed expression:   Write the appropriate partial fraction decomposition for each expression without determining its coefficients.     Investigate   Determine the solution to the initial value problem when .  Identify the component of the solution that would have required a modified particular-solution candidate in SO2.     Generalize   Explain why overlap introduces a factor of into the time-domain solution.  Does the presence of this factor necessarily imply that the solution grows without bound? Justify your answer.    "
 },
 {
-  "id": "SO3-investigation-5-continued",
+  "id": "SO3-investigation-poles",
   "level": "2",
-  "url": "worksheet-SO3.html#SO3-investigation-5-continued",
+  "url": "worksheet-SO3.html#SO3-investigation-poles",
   "type": "Worksheet Exercise",
-  "number": "4.3.10",
-  "title": "Investigating the Multiplicity of a Characteristic Root.",
-  "body": " Investigating the Multiplicity of a Characteristic Root   Consider the following initial value problems.     Investigate   Determine the characteristic roots shared by both differential equations.  Apply the Laplace transform to determine for each initial value problem.  Compare the multiplicities of the factors appearing in the denominators.     Invert   Determine the solutions to both initial value problems.  The following transform relationship may be useful.      Connect   What trial particular solution would be required for Initial Value Problem B if you were using the method of undetermined coefficients?  Explain how the Laplace transform provides an alternative explanation for the appearance of in the solution.     Evaluate   A student claims that a repeated factor in the denominator of always indicates resonance between the forcing term and a characteristic root.  Evaluate this claim using evidence from the two initial value problems.    "
-},
-{
-  "id": "SO3-investigation-6",
-  "level": "2",
-  "url": "worksheet-SO3.html#SO3-investigation-6",
-  "type": "Worksheet Exercise",
-  "number": "4.3.11",
-  "title": "Comparing Two Solution Techniques.",
-  "body": " Comparing Two Solution Techniques   Recall the initial value problem from Investigation 1.   We previously solved this initial value problem using the method of undetermined coefficients. We will now revisit it using the Laplace transform.    Solve   Solve the initial value problem using the Laplace transform.  Compare your solution with the solution obtained in Investigation 1.     Compare   Complete the following table describing the mathematical work involved in each solution technique.    Feature  Undetermined coefficients  Laplace transform    Role of the characteristic polynomial      Treatment of the forcing term      Treatment of initial conditions      Differentiation required      Algebraic techniques required         Evaluate   Which technique did you find more efficient for this particular initial value problem?  Justify your answer by comparing the mathematical work required by the two techniques rather than simply stating a preference.    "
-},
-{
-  "id": "SO3-investigation-6-continued",
-  "level": "2",
-  "url": "worksheet-SO3.html#SO3-investigation-6-continued",
-  "type": "Worksheet Exercise",
-  "number": "4.3.12",
-  "title": "Choosing an Appropriate Solution Technique.",
-  "body": " Choosing an Appropriate Solution Technique   Consider the following initial value problems.     Predict   Without completely solving the initial value problems, discuss which solution technique you would choose for each problem.  Identify specific features of each initial value problem that influence your decision.     Investigate   Select one of the initial value problems above.  Divide your group into two smaller groups and solve the selected initial value problem using two different techniques.     Evaluate   Compare the mathematical work required by the two techniques.  Does your comparison support your original prediction?  Explain why the most appropriate solution technique might depend on the structure of the particular initial value problem.    "
-},
-{
-  "id": "SO3-investigation-7",
-  "level": "2",
-  "url": "worksheet-SO3.html#SO3-investigation-7",
-  "type": "Worksheet Exercise",
-  "number": "4.3.13",
-  "title": "Developing a General Algebraic Representation.",
-  "body": " Developing a General Algebraic Representation   Consider the general second-order linear initial value problem with constant coefficients. where .    Develop   Apply the Laplace transform to both sides of the differential equation.  Incorporate the initial conditions and solve the resulting algebraic equation for .     Interpret   Identify the portions of your expression for resulting from   The characteristic polynomial.    The forcing term.    The initial value of the function.    The initial value of its derivative.        Specialize   Simplify your expression for under each of the following conditions.   Interpret the resulting expressions in terms of the original initial value problem.     Generalize   Explain why the same expression for can be used for both homogeneous and nonhomogeneous second-order linear differential equations with constant coefficients, whenever the required transforms exist.    "
+  "number": "4.3.7",
+  "title": "Reading a Solution Without Computing It.",
+  "body": " Reading a Solution Without Computing It   Suppose the following expressions represent transformed solutions to different initial value problems.   Six transformed solutions.    Problem  Transformed solution    A       B       C       D       E       F          Predict   Without computing any partial fraction coefficients, describe the types of functions that appear in each time-domain solution.  Identify the poles of each transformed expression and their multiplicities.     Classify   Determine which solutions:   Approach zero.    Are bounded but do not converge.    Are unbounded.     Justify each classification using the transformed expression.     Compare   Problems C and E both contain repeated denominator factors.  Explain why the corresponding solutions have fundamentally different long-term behaviors.     Connect   How is this investigation similar to using a slope field or phase line to study a differential equation without explicitly determining its solution?    "
 },
 {
   "id": "SO3-synthesis",
   "level": "2",
   "url": "worksheet-SO3.html#SO3-synthesis",
   "type": "Worksheet Exercise",
-  "number": "4.3.14",
-  "title": "Synthesis: Developing a General Solution Strategy.",
-  "body": " Synthesis: Developing a General Solution Strategy   Represent   Develop a graphical representation of the process of solving a second-order initial value problem using the Laplace transform.  Your representation should communicate the relationships among   The original differential equation.    The initial conditions.    The transformed algebraic equation.    The expression for .    The inverse Laplace transform.    The solution .        Connect   Describe how the algebraic structure of is related to the functional structure of .  Include the roles of characteristic roots, repeated factors, and forcing terms in your explanation.     Reflect   Return to the question posed at the beginning of this worksheet:   Given that we already know how to solve second-order linear differential equations, why might we want another solution technique?   Develop a response supported by mathematical evidence from at least two investigations in this worksheet.     Evaluate   Does the Laplace transform necessarily reduce the amount of mathematical work involved in solving an initial value problem?  Explain the distinction between reducing the amount of mathematical work and changing the nature of that mathematical work.    "
-},
-{
-  "id": "SO3-practice-inverse",
-  "level": "2",
-  "url": "worksheet-SO3.html#SO3-practice-inverse",
-  "type": "Worksheet Exercise",
-  "number": "4.3.15",
-  "title": "Practice: Inverse Laplace Transforms.",
-  "body": " Practice: Inverse Laplace Transforms   Determine the inverse Laplace transform of each expression. Use partial fraction decomposition or completing the square when appropriate.                                      "
-},
-{
-  "id": "SO3-practice-homogeneous",
-  "level": "2",
-  "url": "worksheet-SO3.html#SO3-practice-homogeneous",
-  "type": "Worksheet Exercise",
-  "number": "4.3.16",
-  "title": "Practice: Homogeneous Differential Equations.",
-  "body": " Practice: Homogeneous Differential Equations   Solve each initial value problem using the Laplace transform.                        "
+  "number": "4.3.8",
+  "title": "Collective Synthesis: A Unified Representation.",
+  "body": " Collective Synthesis: A Unified Representation   Consider the general second-order linear constant-coefficient initial value problem where .    Develop   Apply the Laplace transform to the initial value problem and solve for .  Express your answer in terms of , , , , , and .     Interpret   Identify the portions of your transformed expression that encode:   The characteristic polynomial.    The initial conditions.    The forcing function.        Decompose   Rewrite your transformed solution as the sum of two expressions: one depending on the initial conditions and one depending on the forcing function.  Explain the meaning of each expression in the time domain.     Evaluate   A student claims that the Laplace transform eliminates the need to understand characteristic roots and homogeneous solutions.  Evaluate this claim using evidence from today's investigations.     Reflect   Return to our guiding question:   What can we learn about a solution from its representation in the Laplace domain, even before computing the inverse transform?   Construct a response that draws upon at least three of today's investigations.    "
 },
 {
   "id": "SO3-practice-nonhomogeneous",
   "level": "2",
   "url": "worksheet-SO3.html#SO3-practice-nonhomogeneous",
   "type": "Worksheet Exercise",
-  "number": "4.3.17",
-  "title": "Practice: Nonhomogeneous Differential Equations.",
-  "body": " Practice: Nonhomogeneous Differential Equations   Solve each initial value problem using the Laplace transform.                        "
-},
-{
-  "id": "SO3-practice-trigonometric",
-  "level": "2",
-  "url": "worksheet-SO3.html#SO3-practice-trigonometric",
-  "type": "Worksheet Exercise",
-  "number": "4.3.18",
-  "title": "Practice: Trigonometric Forcing Terms.",
-  "body": " Practice: Trigonometric Forcing Terms   Solve each initial value problem using the Laplace transform.                      The following transform relationship may be useful.     "
+  "number": "4.3.9",
+  "title": "Extension: Changing the Forcing Function.",
+  "body": " Extension: Changing the Forcing Function   Consider the family of initial value problems     Constant Forcing   Use the Laplace transform to solve the initial value problem when .     Exponential Forcing   Use the Laplace transform to solve the initial value problem when .     Polynomial Forcing   Use the Laplace transform to solve the initial value problem when .     Sinusoidal Forcing   Write the transformed solution and its appropriate partial fraction decomposition when .  Determine the time-domain solution.     Compare   Which denominator factors remain unchanged across all four problems? Which depend on the forcing function?    "
 },
 {
   "id": "SO3-practice-repeated",
   "level": "2",
   "url": "worksheet-SO3.html#SO3-practice-repeated",
   "type": "Worksheet Exercise",
-  "number": "4.3.19",
-  "title": "Practice: Repeated Factors and Resonance.",
-  "body": " Practice: Repeated Factors and Resonance   Solve each initial value problem using the Laplace transform.  Identify the source of any repeated factors appearing in the denominator of .                      Recall that     "
-},
-{
-  "id": "SO3-practice-nonmonic",
-  "level": "2",
-  "url": "worksheet-SO3.html#SO3-practice-nonmonic",
-  "type": "Worksheet Exercise",
-  "number": "4.3.20",
-  "title": "Practice: Nonmonic Differential Equations.",
-  "body": " Practice: Nonmonic Differential Equations   Solve each initial value problem using the Laplace transform.                         Compare   Explain how the leading coefficient of the differential equation affects the transformed algebraic equation.    "
-},
-{
-  "id": "SO3-practice-error-analysis",
-  "level": "2",
-  "url": "worksheet-SO3.html#SO3-practice-error-analysis",
-  "type": "Worksheet Exercise",
-  "number": "4.3.21",
-  "title": "Practice: Evaluating Mathematical Reasoning.",
-  "body": " Practice: Evaluating Mathematical Reasoning   Evaluate   A student claims that   Identify the error in the student's expression and justify the correct expression.     Evaluate   A student obtains the expression while solving an initial value problem.  The student concludes that   Identify the error in the student's reasoning and determine the correct inverse Laplace transform.     Evaluate   A student obtains   The student concludes that   Explain how the multiplicity of the factor in the denominator affects the inverse Laplace transform.     Evaluate   A student claims that the denominator of must always be exactly the characteristic polynomial of the original differential equation.  Construct a counterexample and revise the claim to produce a mathematically accurate statement.    "
+  "number": "4.3.10",
+  "title": "Extension: Bounded Forcing and Unbounded Responses.",
+  "body": " Extension: Bounded Forcing and Unbounded Responses   Consider the two initial value problems both with zero initial conditions.    Predict   Both forcing functions oscillate between and .  Must both solutions also remain bounded? Explain your prediction.     Transform   Determine and .  Explain the difference between their denominator structures.     Invert   Determine both time-domain solutions.  You may find the following relationship useful:      Represent    Sketch both responses on the same coordinate system.                Sketch both solutions. Include the envelopes associated with the resonant response.     Explain   Explain how two bounded forcing functions can produce solutions with different boundedness properties.    "
 },
 {
   "id": "SO3-practice-construction",
   "level": "2",
   "url": "worksheet-SO3.html#SO3-practice-construction",
   "type": "Worksheet Exercise",
-  "number": "4.3.22",
-  "title": "Practice: Reversing the Solution Process.",
-  "body": " Practice: Reversing the Solution Process   Construct   Suppose that solving a homogeneous second-order initial value problem using the Laplace transform produces   Determine a corresponding differential equation and its initial conditions.  Determine the solution to the initial value problem.     Construct   Suppose that a nonhomogeneous second-order initial value problem has zero initial conditions and produces   Construct two different monic second-order linear differential equations with constant coefficients that produce this expression for when paired with zero initial conditions.  Explain why the expression for does not uniquely determine the original differential equation.     Create and Exchange   Construct a second-order linear initial value problem whose solution contains a term of the form .  Solve your initial value problem using the Laplace transform, but provide only the initial value problem to another member of your group.  Compare your solutions and explain the origin of the term .    "
+  "number": "4.3.11",
+  "title": "Extension: Reversing the Solution Process.",
+  "body": " Extension: Reversing the Solution Process   Rather than beginning with a differential equation and computing its transformed solution, we will begin with a transformed solution and construct an initial value problem.    Construct   Suppose   Construct a second-order linear constant-coefficient initial value problem with zero initial conditions whose transformed solution is .     Reconsider   Construct a different second-order linear constant-coefficient initial value problem, also with zero initial conditions, having the same transformed solution.  Is the original differential equation uniquely determined by the transformed solution?     Design   Construct an initial value problem whose solution contains a nonzero multiple of .  Your differential equation must have two distinct characteristic roots.  Explain how your forcing function produces the desired component.     Design Again   Construct a homogeneous second-order linear differential equation with two distinct characteristic roots, together with nonzero initial conditions, such that the transformed solution has only one pole.  Explain how you selected the initial conditions.     Exchange   Exchange one of your constructed problems with another student. Verify that the problem produces the intended solution structure.    "
+},
+{
+  "id": "SO3-extension-representation",
+  "level": "2",
+  "url": "worksheet-SO3.html#SO3-extension-representation",
+  "type": "Worksheet Exercise",
+  "number": "4.3.12",
+  "title": "Extension: What Happens When the Forcing Changes?",
+  "body": " Extension: What Happens When the Forcing Changes?   Consider the initial value problem where    A forcing function that changes abruptly at .     f(t)=0*t  g(t)=0*t+8                      Predict   Describe the solution on the interval .  Explain why the solution cannot remain identically zero after .     Transform   Use the definition of the Laplace transform to compute   You do not need any new transform pairs to complete this computation.     Represent   Transform the differential equation and solve for .  Identify the factor that represents the delayed application of the forcing function.     Identify a New Problem   Which portion of your transformed solution can you invert using techniques already developed?  Which portion suggests that we need a new Laplace transform relationship?     Look Ahead   More generally, when the initial conditions are zero, we have   We can regard this expression as the product of two Laplace transforms.  Why would it be useful to know which operation in the time domain corresponds to multiplication in the Laplace domain?    "
 },
 {
   "id": "worksheet-SO4",
@@ -5029,7 +6064,7 @@ var ptx_lunr_docs = [
   "type": "Worksheet",
   "number": "4.4",
   "title": "SO4: Unit Step and Impulse Functions",
-  "body": " SO4: Unit Step and Impulse Functions     I can use the Laplace transform to solve differential equations involving unit step or impulse functions.      In SO2 and SO3, we developed techniques for solving linear nonhomogeneous differential equations.  However, the quantities influencing a system do not necessarily behave in the same way throughout time. A force may be applied after a period of inactivity, removed after a specified amount of time, or applied over an extremely short interval of time.  How can we represent these changes mathematically, and how can we determine their effects on the solutions to differential equations?  Throughout this worksheet, we will use the notation         When the Forcing Term Changes   Consider the initial value problem where                         Interpret   Describe the behavior of the forcing term before and after .  Without solving the differential equation, predict the behavior of its solution on the interval .     Investigate   Determine the solution to the initial value problem on the interval using a previously developed solution technique.  Determine the values that and should have if both quantities remain continuous.     Discuss   Explain how you could use the method of undetermined coefficients to determine the solution for .  Why would this approach become increasingly cumbersome if the forcing term changed several times?     Motivate   What advantages might there be to representing the entire forcing term with a single mathematical expression rather than treating each interval separately?           Representing Changes Using Unit Step Functions   The unit step function, also called the Heaviside function, is defined by   The parameter determines when the function changes from zero to one.             a              Investigate   Distribute the following functions among your group members.   Express your assigned function as a piecewise-defined function and describe its behavior to your group members.     Connect   Match each function above to its corresponding graph.                 Graph 1          Graph 2             Graph 3          Graph 4      Explain how the coefficients of the unit step functions determine the changes in the values of the functions.     Construct   Use unit step functions to represent the function      Generalize   Describe a general strategy for representing a piecewise-constant function using unit step functions.           Transforming Delayed Functions   Develop   Use the definition of the Laplace transform to determine where .  Explain how the unit step function affects the interval over which the integral must be evaluated.     Compare   Consider the following functions.       f(t)=t  g(t)=t-2          Graph 1       Graph 2        Graph 3      Determine which graph corresponds to each function.  Which function represents a horizontal translation of with zero values before ?  Explain why multiplying a function by is not necessarily equivalent to delaying the function.     Develop   Suppose that and .  Begin with the integral   Use the substitution to establish the second shifting theorem:      Apply   Distribute the following functions among your group members and determine their Laplace transforms.   Explain any additional algebraic work required before applying the second shifting theorem.           Solving Differential Equations with Step Forcing   Recall the initial value problem from Investigation 1. where     Represent   Express the forcing term using a unit step function and determine its Laplace transform.     Transform   Apply the Laplace transform to the differential equation and solve the resulting algebraic equation for .  Express your result in the form      Invert   Use partial fraction decomposition to determine   Apply the second shifting theorem to determine the solution .     Interpret   Express your solution as a piecewise-defined function.  Compare the behavior of before and after .  Determine whether and are continuous at .     Extend   Suppose that the forcing term is removed at , so that   Use your previous computations to determine the solution to this modified initial value problem.  Explain why it is unnecessary to repeat the entire solution process.           From Sustained Forcing to Instantaneous Forcing   Suppose that a forcing term acts over a short interval of time.  Consider the family of functions where .                  h=1               h=0.5               h=0.1         Investigate   Complete the following table describing the behavior of .     Pulse height  Pulse width  Area                            Describe what changes and what remains unchanged as approaches zero.     Transform   Use your knowledge of unit step functions to establish that   Evaluate      Formalize   The limiting behavior of these pulses is modeled using the Dirac delta, denoted by .  The Dirac delta is not an ordinary function. It is a generalized function that represents an instantaneous unit impulse.  More generally, for ,   Explain how this transform relationship is motivated by the preceding investigation.     Interpret   Explain the distinction between the forcing terms   What does the coefficient represent in each case?           Solving Differential Equations with Impulse Forcing   Consider the initial value problem     Predict   Describe when the forcing term acts on the system.  Predict whether the solution must return to zero immediately after the impulse has acted. Explain your reasoning.     Transform   Apply the Laplace transform to the differential equation and solve for .  Identify the factor associated with the timing of the impulse.     Invert   Use the second shifting theorem to determine .  Express the solution as a piecewise-defined function.     Investigate   Determine the one-sided limits   Which quantity remains continuous at ?  Which quantity experiences an instantaneous change?     Compare   Compare your solution with the solution obtained in Investigation 4 for the forcing term .      f(t)=2*(1-cos(2*(t-2)))  g(t)=4*sin(2*(t-2))        Graph 1        Graph 2          Match each graph to its corresponding initial value problem.  Explain how the graphical representations reflect the different types of forcing.           Connecting Forcing Terms and Their Effects   Synthesize   Complete the following table.    Forcing term  Description  Laplace transform                             Evaluate   A student claims that whenever a forcing term changes discontinuously, the solution to the differential equation must also change discontinuously.  Evaluate this claim using evidence from Investigations 4 and 6.     Connect   Explain the role of the factor in the Laplace transforms of both delayed functions and impulse functions.  Why does the presence of this factor not necessarily indicate that the original expression represents an impulse?     Reflect   Return to the motivating question from SO3 concerning the value of developing another solution technique.  Explain why the Laplace transform is particularly useful when solving differential equations whose forcing terms change abruptly or act instantaneously.  Support your explanation with mathematical evidence from this worksheet.           Additional Practice: Representing Forcing Terms    Express the following function using unit step functions.       Express the following function using unit step functions.   Determine its Laplace transform.      Express the following function as a piecewise-defined function.   Determine its Laplace transform.      A forcing term initially has magnitude zero. At , it increases to magnitude four. At , it begins decreasing at a constant rate of one unit per unit of time. At , it reaches zero and remains there.  Construct an expression for this forcing term using unit step functions.           Additional Practice: Laplace and Inverse Laplace Transforms    Determine       Determine       Determine       Determine       Determine            Additional Practice: Differential Equations with Step Forcing   Solve each initial value problem using the Laplace transform.                                      Additional Practice: Differential Equations with Impulse Forcing   Solve each initial value problem using the Laplace transform.        Determine the change in at .         Determine the change in at .                Describe the effects of the two impulses on the behavior of the solution.      "
+  "body": " SO4: Unit Step and Impulse Functions     I can use the Laplace transform to solve differential equations involving unit step or impulse functions.      In SO3, we investigated how the Laplace transform allows us to represent the influences of initial conditions and external forcing algebraically.  We now investigate systems whose external influences change abruptly or act over extremely short intervals of time.  Our guiding question is: How can we represent changes in external forcing mathematically, and how do these changes affect the state of a system?         Switching Versus Delaying   Consider the function and the two related functions     Predict   Describe what you expect each function to do before and after time .     Investigate   Complete the following table.          0       1       2       3       4       Sketch all three functions on the coordinate axes below. Distinguish the functions using labels or different line styles.                Discuss   Which function preserves the original time dependence of ? Which function restarts its behavior at time two?     Generalize   For an arbitrary function , explain the distinction between            Constructing External Influences   Three systems experience different external forcing functions, shown below.       Forcing A  Forcing B  Forcing C                                             Interpret   Describe the sequence of changes in each forcing function. Identify when each change occurs and its magnitude.     Represent   Represent each forcing function using unit step functions.     Investigate   Compute for each of the three forcing functions.  Which forcing functions have the same accumulated influence over this interval?     Generalize   Suppose a forcing function changes from to at time .  Construct a single expression representing this change. Explain why your expression works on both time intervals.           Representing Delays in the Laplace Domain   Consider the functions     Predict   Two students make the following claims:   Student A: Both and have Laplace transform because both functions begin at time three.   Student B: Only one of these functions has Laplace transform .  Which claim do you expect to be correct? Explain.     Investigate   Compute the Laplace transforms of , , and .  Use your results to evaluate the two students' claims.     Reverse the Representation   Compute the inverse Laplace transform of each expression.   Identify the undelayed function and the delay associated with each expression.     Generalize   Explain what multiplication by in the Laplace domain accomplishes in the time domain.  How is this operation different from replacing with ?           Does Removing a Force Remove Its Effects?   Consider two systems with zero initial conditions:   The first system experiences a constant force beginning at time one. The second experiences the same force, but the force is removed at time three.    Predict   On which time intervals must the two solutions agree?  What do you expect the second system to do after time three?     Investigate   Use the Laplace transform to determine .     Use Structure   Without performing another partial fraction decomposition, use your solution for to determine .  Explain how linearity and the second shifting theorem allow you to do this.     Interpret   Simplify your expression for on the interval .  Which differential equation governs the system on this interval?     Discuss   Evaluate the following claim:   Once the external force is removed, the system returns immediately to its original state.            Concentrating an External Influence   Consider the family of rectangular pulses where .        \\varepsilon=1    \\varepsilon=1\/2    \\varepsilon=1\/4                            Investigate   Complete the table below.    Duration  Height  Integral    1                             Conjecture   Describe what happens to the pulse as . Which quantities change? Which quantity remains invariant?     Investigate in the Laplace Domain   Compute   Determine      Discuss   Why can the limiting object not be represented by an ordinary function that is zero everywhere except at ?  Explain how the Dirac delta addresses this difficulty.           An Instantaneous Change in State   Consider the initial value problem   Interpret this equation as a model for the position of an object experiencing an instantaneous external influence at time two.    Predict   Predict the position and velocity of the object immediately before the impulse.  Which quantity do you expect to change instantaneously: position, velocity, or both?     Investigate   Use the Laplace transform to solve the initial value problem.     Examine the State   Complete the following table using one-sided limits.    Quantity  Before the impulse  After the impulse  Change    Position       Velocity          Reinterpret the Problem   For , the external forcing is absent.  Construct a homogeneous initial value problem beginning at time two whose solution agrees with your solution after the impulse.     Generalize   Suppose the forcing function were instead .  How would changing affect the solution? How would changing affect the solution?           Comparing Two Types of External Influence   Two systems have zero initial conditions and satisfy   Their solutions are     Compare   Sketch both solutions and their first derivatives on the coordinate axes below.       Position  Velocity                  Investigate Continuity   Complete the table using the one-sided limits at time two.    Quantity  Step response  Impulse response                           Explain   Which response has a continuous first derivative? Which response does not?  How does this distinction reflect the different types of forcing?     Connect   For the step response, determine the one-sided limits of at time two.  What changes abruptly when a finite external force is applied?           Building Responses from Individual Influences   Consider the differential equation with zero initial conditions.  Define   This function describes the response to a unit impulse applied at the initial time.    Use Structure   Without solving a new differential equation, express the response to each of the following forcing functions in terms of .      Combine Influences   Determine the response to   Explain why the individual responses can be combined in this way.     Generalize   Suppose a system experiences impulses of magnitudes at times .  Construct an expression for the complete response in terms of .     Synthesize   Explain how each of the following mathematical operations contributes to your expression:   Scaling.    Translation.    Superposition.        Look Ahead   Imagine replacing the finite collection of impulses with an external force that acts continuously throughout time.  How might the idea of adding individual responses be extended to account for this continuously distributed influence?           Extension: A System Already in Motion   Consider the initial value problem     Predict   How does the behavior before time two differ from the corresponding problem with zero initial conditions?     Solve   Use the Laplace transform to solve the initial value problem.     Decompose   Identify the zero-input response and the zero-state response.  Which contribution is affected by the switching time?     Extend   Replace the forcing function with .  Use the structure of your previous solution to determine the new solution.     Compare   Determine the change in velocity at time two for each forcing function.  Does the presence of nonzero initial conditions alter the jump caused by the impulse?           Extension: Nonconstant External Forcing   Consider the forcing function     Represent   Express using unit step functions.  Verify that your expression agrees with the given function on all three time intervals.     Transform   Compute the Laplace transform of .     Solve   Use the Laplace transform to solve      Interpret   Unlike the step forcing functions considered earlier, this forcing function is continuous at both switching times.  What does this suggest about the continuity of at those times? Justify your conclusion using the differential equation.           Extension: Can a Second Impulse Stop a System?   Consider a system initially at rest satisfying   We would like to apply a second impulse that returns the system to rest.    Investigate   Determine the solution and its first derivative after time one.     Predict   Suppose a second impulse is applied at time .  Can this impulse change the position of the system instantaneously?  What must be true about if the second impulse is to return the system to its equilibrium state?     Determine the Timing   Determine the earliest time at which a second impulse could return the system to equilibrium.     Determine the Magnitude   Determine the impulse magnitude needed at this time.     Verify   Solve the initial value problem with forcing   Verify that the solution remains zero for .           Extension: Reverse-Engineering External Influences   Each graph below represents the position of a system satisfying an equation of the form   The systems are initially at rest.       System A  System B    fA(t)=2*(1-cos(2*(t-1)))       fB(t)=3*sin(2*(t-2))            Interpret   Identify the time at which an external influence first acts on each system.  Which graph appears to represent a step response? Which appears to represent an impulse response?     Justify   Explain how the behavior of each graph near the application time supports your conclusion.  Your explanation should address the behavior of both position and velocity.     Reconstruct   Assume one forcing function has the form and the other has the form .  Use the graphs to determine the parameters in each forcing function.     Generalize   Suppose a solution to is continuous at time , but its first derivative experiences a jump of magnitude .  What can you conclude about the external influence acting on the system at that time?      "
 },
 {
   "id": "worksheet-SO4-2",
@@ -5046,8 +6081,8 @@ var ptx_lunr_docs = [
   "url": "worksheet-SO4.html#SO4-investigation-1",
   "type": "Worksheet Exercise",
   "number": "4.4.1",
-  "title": "When the Forcing Term Changes.",
-  "body": " When the Forcing Term Changes   Consider the initial value problem where                         Interpret   Describe the behavior of the forcing term before and after .  Without solving the differential equation, predict the behavior of its solution on the interval .     Investigate   Determine the solution to the initial value problem on the interval using a previously developed solution technique.  Determine the values that and should have if both quantities remain continuous.     Discuss   Explain how you could use the method of undetermined coefficients to determine the solution for .  Why would this approach become increasingly cumbersome if the forcing term changed several times?     Motivate   What advantages might there be to representing the entire forcing term with a single mathematical expression rather than treating each interval separately?    "
+  "title": "Switching Versus Delaying.",
+  "body": " Switching Versus Delaying   Consider the function and the two related functions     Predict   Describe what you expect each function to do before and after time .     Investigate   Complete the following table.          0       1       2       3       4       Sketch all three functions on the coordinate axes below. Distinguish the functions using labels or different line styles.                Discuss   Which function preserves the original time dependence of ? Which function restarts its behavior at time two?     Generalize   For an arbitrary function , explain the distinction between     "
 },
 {
   "id": "SO4-investigation-2",
@@ -5055,8 +6090,8 @@ var ptx_lunr_docs = [
   "url": "worksheet-SO4.html#SO4-investigation-2",
   "type": "Worksheet Exercise",
   "number": "4.4.2",
-  "title": "Representing Changes Using Unit Step Functions.",
-  "body": " Representing Changes Using Unit Step Functions   The unit step function, also called the Heaviside function, is defined by   The parameter determines when the function changes from zero to one.             a              Investigate   Distribute the following functions among your group members.   Express your assigned function as a piecewise-defined function and describe its behavior to your group members.     Connect   Match each function above to its corresponding graph.                 Graph 1          Graph 2             Graph 3          Graph 4      Explain how the coefficients of the unit step functions determine the changes in the values of the functions.     Construct   Use unit step functions to represent the function      Generalize   Describe a general strategy for representing a piecewise-constant function using unit step functions.    "
+  "title": "Constructing External Influences.",
+  "body": " Constructing External Influences   Three systems experience different external forcing functions, shown below.       Forcing A  Forcing B  Forcing C                                             Interpret   Describe the sequence of changes in each forcing function. Identify when each change occurs and its magnitude.     Represent   Represent each forcing function using unit step functions.     Investigate   Compute for each of the three forcing functions.  Which forcing functions have the same accumulated influence over this interval?     Generalize   Suppose a forcing function changes from to at time .  Construct a single expression representing this change. Explain why your expression works on both time intervals.    "
 },
 {
   "id": "SO4-investigation-3",
@@ -5064,8 +6099,8 @@ var ptx_lunr_docs = [
   "url": "worksheet-SO4.html#SO4-investigation-3",
   "type": "Worksheet Exercise",
   "number": "4.4.3",
-  "title": "Transforming Delayed Functions.",
-  "body": " Transforming Delayed Functions   Develop   Use the definition of the Laplace transform to determine where .  Explain how the unit step function affects the interval over which the integral must be evaluated.     Compare   Consider the following functions.       f(t)=t  g(t)=t-2          Graph 1       Graph 2        Graph 3      Determine which graph corresponds to each function.  Which function represents a horizontal translation of with zero values before ?  Explain why multiplying a function by is not necessarily equivalent to delaying the function.     Develop   Suppose that and .  Begin with the integral   Use the substitution to establish the second shifting theorem:      Apply   Distribute the following functions among your group members and determine their Laplace transforms.   Explain any additional algebraic work required before applying the second shifting theorem.    "
+  "title": "Representing Delays in the Laplace Domain.",
+  "body": " Representing Delays in the Laplace Domain   Consider the functions     Predict   Two students make the following claims:   Student A: Both and have Laplace transform because both functions begin at time three.   Student B: Only one of these functions has Laplace transform .  Which claim do you expect to be correct? Explain.     Investigate   Compute the Laplace transforms of , , and .  Use your results to evaluate the two students' claims.     Reverse the Representation   Compute the inverse Laplace transform of each expression.   Identify the undelayed function and the delay associated with each expression.     Generalize   Explain what multiplication by in the Laplace domain accomplishes in the time domain.  How is this operation different from replacing with ?    "
 },
 {
   "id": "SO4-investigation-4",
@@ -5073,8 +6108,8 @@ var ptx_lunr_docs = [
   "url": "worksheet-SO4.html#SO4-investigation-4",
   "type": "Worksheet Exercise",
   "number": "4.4.4",
-  "title": "Solving Differential Equations with Step Forcing.",
-  "body": " Solving Differential Equations with Step Forcing   Recall the initial value problem from Investigation 1. where     Represent   Express the forcing term using a unit step function and determine its Laplace transform.     Transform   Apply the Laplace transform to the differential equation and solve the resulting algebraic equation for .  Express your result in the form      Invert   Use partial fraction decomposition to determine   Apply the second shifting theorem to determine the solution .     Interpret   Express your solution as a piecewise-defined function.  Compare the behavior of before and after .  Determine whether and are continuous at .     Extend   Suppose that the forcing term is removed at , so that   Use your previous computations to determine the solution to this modified initial value problem.  Explain why it is unnecessary to repeat the entire solution process.    "
+  "title": "Does Removing a Force Remove Its Effects?",
+  "body": " Does Removing a Force Remove Its Effects?   Consider two systems with zero initial conditions:   The first system experiences a constant force beginning at time one. The second experiences the same force, but the force is removed at time three.    Predict   On which time intervals must the two solutions agree?  What do you expect the second system to do after time three?     Investigate   Use the Laplace transform to determine .     Use Structure   Without performing another partial fraction decomposition, use your solution for to determine .  Explain how linearity and the second shifting theorem allow you to do this.     Interpret   Simplify your expression for on the interval .  Which differential equation governs the system on this interval?     Discuss   Evaluate the following claim:   Once the external force is removed, the system returns immediately to its original state.     "
 },
 {
   "id": "SO4-investigation-5",
@@ -5082,8 +6117,8 @@ var ptx_lunr_docs = [
   "url": "worksheet-SO4.html#SO4-investigation-5",
   "type": "Worksheet Exercise",
   "number": "4.4.5",
-  "title": "From Sustained Forcing to Instantaneous Forcing.",
-  "body": " From Sustained Forcing to Instantaneous Forcing   Suppose that a forcing term acts over a short interval of time.  Consider the family of functions where .                  h=1               h=0.5               h=0.1         Investigate   Complete the following table describing the behavior of .     Pulse height  Pulse width  Area                            Describe what changes and what remains unchanged as approaches zero.     Transform   Use your knowledge of unit step functions to establish that   Evaluate      Formalize   The limiting behavior of these pulses is modeled using the Dirac delta, denoted by .  The Dirac delta is not an ordinary function. It is a generalized function that represents an instantaneous unit impulse.  More generally, for ,   Explain how this transform relationship is motivated by the preceding investigation.     Interpret   Explain the distinction between the forcing terms   What does the coefficient represent in each case?    "
+  "title": "Concentrating an External Influence.",
+  "body": " Concentrating an External Influence   Consider the family of rectangular pulses where .        \\varepsilon=1    \\varepsilon=1\/2    \\varepsilon=1\/4                            Investigate   Complete the table below.    Duration  Height  Integral    1                             Conjecture   Describe what happens to the pulse as . Which quantities change? Which quantity remains invariant?     Investigate in the Laplace Domain   Compute   Determine      Discuss   Why can the limiting object not be represented by an ordinary function that is zero everywhere except at ?  Explain how the Dirac delta addresses this difficulty.    "
 },
 {
   "id": "SO4-investigation-6",
@@ -5091,53 +6126,62 @@ var ptx_lunr_docs = [
   "url": "worksheet-SO4.html#SO4-investigation-6",
   "type": "Worksheet Exercise",
   "number": "4.4.6",
-  "title": "Solving Differential Equations with Impulse Forcing.",
-  "body": " Solving Differential Equations with Impulse Forcing   Consider the initial value problem     Predict   Describe when the forcing term acts on the system.  Predict whether the solution must return to zero immediately after the impulse has acted. Explain your reasoning.     Transform   Apply the Laplace transform to the differential equation and solve for .  Identify the factor associated with the timing of the impulse.     Invert   Use the second shifting theorem to determine .  Express the solution as a piecewise-defined function.     Investigate   Determine the one-sided limits   Which quantity remains continuous at ?  Which quantity experiences an instantaneous change?     Compare   Compare your solution with the solution obtained in Investigation 4 for the forcing term .      f(t)=2*(1-cos(2*(t-2)))  g(t)=4*sin(2*(t-2))        Graph 1        Graph 2          Match each graph to its corresponding initial value problem.  Explain how the graphical representations reflect the different types of forcing.    "
+  "title": "An Instantaneous Change in State.",
+  "body": " An Instantaneous Change in State   Consider the initial value problem   Interpret this equation as a model for the position of an object experiencing an instantaneous external influence at time two.    Predict   Predict the position and velocity of the object immediately before the impulse.  Which quantity do you expect to change instantaneously: position, velocity, or both?     Investigate   Use the Laplace transform to solve the initial value problem.     Examine the State   Complete the following table using one-sided limits.    Quantity  Before the impulse  After the impulse  Change    Position       Velocity          Reinterpret the Problem   For , the external forcing is absent.  Construct a homogeneous initial value problem beginning at time two whose solution agrees with your solution after the impulse.     Generalize   Suppose the forcing function were instead .  How would changing affect the solution? How would changing affect the solution?    "
+},
+{
+  "id": "SO4-investigation-7",
+  "level": "2",
+  "url": "worksheet-SO4.html#SO4-investigation-7",
+  "type": "Worksheet Exercise",
+  "number": "4.4.7",
+  "title": "Comparing Two Types of External Influence.",
+  "body": " Comparing Two Types of External Influence   Two systems have zero initial conditions and satisfy   Their solutions are     Compare   Sketch both solutions and their first derivatives on the coordinate axes below.       Position  Velocity                  Investigate Continuity   Complete the table using the one-sided limits at time two.    Quantity  Step response  Impulse response                           Explain   Which response has a continuous first derivative? Which response does not?  How does this distinction reflect the different types of forcing?     Connect   For the step response, determine the one-sided limits of at time two.  What changes abruptly when a finite external force is applied?    "
 },
 {
   "id": "SO4-synthesis",
   "level": "2",
   "url": "worksheet-SO4.html#SO4-synthesis",
   "type": "Worksheet Exercise",
-  "number": "4.4.7",
-  "title": "Connecting Forcing Terms and Their Effects.",
-  "body": " Connecting Forcing Terms and Their Effects   Synthesize   Complete the following table.    Forcing term  Description  Laplace transform                             Evaluate   A student claims that whenever a forcing term changes discontinuously, the solution to the differential equation must also change discontinuously.  Evaluate this claim using evidence from Investigations 4 and 6.     Connect   Explain the role of the factor in the Laplace transforms of both delayed functions and impulse functions.  Why does the presence of this factor not necessarily indicate that the original expression represents an impulse?     Reflect   Return to the motivating question from SO3 concerning the value of developing another solution technique.  Explain why the Laplace transform is particularly useful when solving differential equations whose forcing terms change abruptly or act instantaneously.  Support your explanation with mathematical evidence from this worksheet.    "
-},
-{
-  "id": "SO4-practice-representation",
-  "level": "2",
-  "url": "worksheet-SO4.html#SO4-practice-representation",
-  "type": "Worksheet Exercise",
   "number": "4.4.8",
-  "title": "Additional Practice: Representing Forcing Terms.",
-  "body": " Additional Practice: Representing Forcing Terms    Express the following function using unit step functions.       Express the following function using unit step functions.   Determine its Laplace transform.      Express the following function as a piecewise-defined function.   Determine its Laplace transform.      A forcing term initially has magnitude zero. At , it increases to magnitude four. At , it begins decreasing at a constant rate of one unit per unit of time. At , it reaches zero and remains there.  Construct an expression for this forcing term using unit step functions.    "
+  "title": "Building Responses from Individual Influences.",
+  "body": " Building Responses from Individual Influences   Consider the differential equation with zero initial conditions.  Define   This function describes the response to a unit impulse applied at the initial time.    Use Structure   Without solving a new differential equation, express the response to each of the following forcing functions in terms of .      Combine Influences   Determine the response to   Explain why the individual responses can be combined in this way.     Generalize   Suppose a system experiences impulses of magnitudes at times .  Construct an expression for the complete response in terms of .     Synthesize   Explain how each of the following mathematical operations contributes to your expression:   Scaling.    Translation.    Superposition.        Look Ahead   Imagine replacing the finite collection of impulses with an external force that acts continuously throughout time.  How might the idea of adding individual responses be extended to account for this continuously distributed influence?    "
 },
 {
-  "id": "SO4-practice-transforms",
+  "id": "SO4-extension-1",
   "level": "2",
-  "url": "worksheet-SO4.html#SO4-practice-transforms",
+  "url": "worksheet-SO4.html#SO4-extension-1",
   "type": "Worksheet Exercise",
   "number": "4.4.9",
-  "title": "Additional Practice: Laplace and Inverse Laplace Transforms.",
-  "body": " Additional Practice: Laplace and Inverse Laplace Transforms    Determine       Determine       Determine       Determine       Determine     "
+  "title": "Extension: A System Already in Motion.",
+  "body": " Extension: A System Already in Motion   Consider the initial value problem     Predict   How does the behavior before time two differ from the corresponding problem with zero initial conditions?     Solve   Use the Laplace transform to solve the initial value problem.     Decompose   Identify the zero-input response and the zero-state response.  Which contribution is affected by the switching time?     Extend   Replace the forcing function with .  Use the structure of your previous solution to determine the new solution.     Compare   Determine the change in velocity at time two for each forcing function.  Does the presence of nonzero initial conditions alter the jump caused by the impulse?    "
 },
 {
-  "id": "SO4-practice-step",
+  "id": "SO4-extension-2",
   "level": "2",
-  "url": "worksheet-SO4.html#SO4-practice-step",
+  "url": "worksheet-SO4.html#SO4-extension-2",
   "type": "Worksheet Exercise",
   "number": "4.4.10",
-  "title": "Additional Practice: Differential Equations with Step Forcing.",
-  "body": " Additional Practice: Differential Equations with Step Forcing   Solve each initial value problem using the Laplace transform.                               "
+  "title": "Extension: Nonconstant External Forcing.",
+  "body": " Extension: Nonconstant External Forcing   Consider the forcing function     Represent   Express using unit step functions.  Verify that your expression agrees with the given function on all three time intervals.     Transform   Compute the Laplace transform of .     Solve   Use the Laplace transform to solve      Interpret   Unlike the step forcing functions considered earlier, this forcing function is continuous at both switching times.  What does this suggest about the continuity of at those times? Justify your conclusion using the differential equation.    "
 },
 {
-  "id": "SO4-practice-impulse",
+  "id": "SO4-extension-3",
   "level": "2",
-  "url": "worksheet-SO4.html#SO4-practice-impulse",
+  "url": "worksheet-SO4.html#SO4-extension-3",
   "type": "Worksheet Exercise",
   "number": "4.4.11",
-  "title": "Additional Practice: Differential Equations with Impulse Forcing.",
-  "body": " Additional Practice: Differential Equations with Impulse Forcing   Solve each initial value problem using the Laplace transform.        Determine the change in at .         Determine the change in at .                Describe the effects of the two impulses on the behavior of the solution.    "
+  "title": "Extension: Can a Second Impulse Stop a System?",
+  "body": " Extension: Can a Second Impulse Stop a System?   Consider a system initially at rest satisfying   We would like to apply a second impulse that returns the system to rest.    Investigate   Determine the solution and its first derivative after time one.     Predict   Suppose a second impulse is applied at time .  Can this impulse change the position of the system instantaneously?  What must be true about if the second impulse is to return the system to its equilibrium state?     Determine the Timing   Determine the earliest time at which a second impulse could return the system to equilibrium.     Determine the Magnitude   Determine the impulse magnitude needed at this time.     Verify   Solve the initial value problem with forcing   Verify that the solution remains zero for .    "
+},
+{
+  "id": "SO4-extension-4",
+  "level": "2",
+  "url": "worksheet-SO4.html#SO4-extension-4",
+  "type": "Worksheet Exercise",
+  "number": "4.4.12",
+  "title": "Extension: Reverse-Engineering External Influences.",
+  "body": " Extension: Reverse-Engineering External Influences   Each graph below represents the position of a system satisfying an equation of the form   The systems are initially at rest.       System A  System B    fA(t)=2*(1-cos(2*(t-1)))       fB(t)=3*sin(2*(t-2))            Interpret   Identify the time at which an external influence first acts on each system.  Which graph appears to represent a step response? Which appears to represent an impulse response?     Justify   Explain how the behavior of each graph near the application time supports your conclusion.  Your explanation should address the behavior of both position and velocity.     Reconstruct   Assume one forcing function has the form and the other has the form .  Use the graphs to determine the parameters in each forcing function.     Generalize   Suppose a solution to is continuous at time , but its first derivative experiences a jump of magnitude .  What can you conclude about the external influence acting on the system at that time?    "
 },
 {
   "id": "worksheet-SO5",
@@ -5146,7 +6190,7 @@ var ptx_lunr_docs = [
   "type": "Worksheet",
   "number": "4.5",
   "title": "SO5: Convolution",
-  "body": " SO5: Convolution     I can use the Laplace transform to compute the convolution of two functions.      Throughout mathematics, we have encountered several operations that allow us to combine two functions to produce a new function. These operations include addition, multiplication, and composition.  In this worksheet, we will investigate another operation, called convolution. Unlike ordinary multiplication, convolution incorporates information about the values of functions over an interval.  Our goal is to understand how convolution combines functions, what properties this operation possesses, and how the Laplace transform allows us to compute convolutions.  Throughout this worksheet, assume that the functions under consideration are zero for negative values of their inputs.        Combining Functions   Suppose that two functions are given by     Recall   Determine expressions for each of the following combinations of the functions.      Investigate   Suppose that you want to determine the value of each of these new functions at .  What information about the original functions do you need in each case?  Do any of these operations require knowledge of the values of either function throughout an entire interval?     Consider   Suppose that a quantity is being introduced into a system over time. The rate at which the quantity is introduced is described by .  The contribution of each unit of that quantity changes according to how much time has passed since it was introduced. This behavior is described by .  At a particular time, would it be sufficient to know only the current values of and to determine the total contribution? Explain your reasoning.     Motivate   Describe how an operation involving both multiplication and integration might allow us to combine information from the two functions throughout an interval of time.           Understanding the Convolution Integral   Suppose that a quantity is introduced into a system at a rate described by .  Suppose also that the contribution of each unit of this quantity is described by , where the input of represents the amount of time that has elapsed since the quantity was introduced.  We want to determine the total contribution at time . Let represent a time at which some of the quantity was introduced.              t-\\tau    0    \\tau    t   Quantity introduced  Time observed             Interpret   Suppose that . Complete the following table.    Time introduced  Elapsed time  Contribution per unit                        Explain why the contribution per unit of quantity introduced at time is given by rather than .     Develop   Over a sufficiently short interval of length beginning at time , the amount of quantity introduced is approximately .  Explain why the contribution at time from this quantity is approximately   Describe how we could accumulate these contributions over all introduction times between zero and .     Formalize   The convolution of two functions and is defined by   Explain the role of each of the following components of the convolution integral.     The variable .    The variable .    The expression .    The bounds of integration.              Convolution as an Area of Overlap   Consider the functions                                     We will investigate the convolution of these functions without directly evaluating an integral.    Analyze   For a fixed value of , determine the interval of -values for which .  Explain why the interval depends on .     Interpret   The following diagrams illustrate the functions and for several fixed values of .                    f(\\tau)    g(t-\\tau)     t=1                 f(\\tau)    g(t-\\tau)     t=2.5                 f(\\tau)    g(t-\\tau)     t=4                 f(\\tau)    g(t-\\tau)     t=5.5              Explain why the product is nonzero only where the two rectangular pulses overlap.  Explain why the convolution can be interpreted as the length of the overlapping interval in this example.     Investigate   Distribute the values of in the following table among your group members.  Determine the interval of overlap and the corresponding value of the convolution. Use your results to complete a shared table.     Interval of overlap                                                      Constructing a New Function   Represent   Use the results from the previous investigation to construct a graph of .                    Explain   Identify the intervals on which the convolution is increasing, constant, decreasing, and zero.  Explain each of these behaviors in terms of the changing overlap between the original functions.     Generalize   Use your graphical representation and your understanding of the overlapping intervals to express as a piecewise-defined function.     Predict   Without performing any additional integrations, predict how the convolution would change if each of the following modifications were made independently.     The height of the pulse represented by is doubled.    The width of the pulse represented by is increased from two to three.    The width of the pulse represented by is decreased from three to one.     Justify your predictions using the interpretation of convolution as an area of overlap.           Properties of Convolution   Investigate Commutativity   Consider the two expressions   Predict whether these expressions must produce the same function.  Use the substitution in the first integral to justify your prediction.  What does your result tell you about the importance of the order of the functions in a convolution?     Investigate Linearity   Let , , and be functions, and let be a constant.  Use the definition of convolution and properties of integration to justify the relationships   Explain how the second relationship supports one of your predictions from the previous investigation.     Investigate an Identity   For ordinary multiplication, multiplying a function by the constant function leaves the original function unchanged.  Determine an expression for   Is the constant function an identity for convolution?  Describe the operation performed on when it is convolved with the constant function .           Connecting Convolution and the Laplace Transform   Recall that the Laplace transform converts certain operations on functions into different operations on their transforms.  For example, differentiation in the time domain is closely related to multiplication by in the transform domain.  We will investigate how the Laplace transform behaves when applied to a convolution.    Investigate   Distribute the following pairs of functions among your group members.    Case      A      B      C      D      For your assigned pair of functions, determine      Compare   Share your results with your group members and complete the following table.    Case        A      B      C      D      What relationship do you observe?     Formalize   The relationship you have investigated is known as the convolution theorem.  If and are piecewise continuous and of exponential order, then for sufficiently large .  Explain the significance of this theorem in terms of the operations performed in the time and transform domains.  Explain how this relationship might allow us to compute a convolution without directly evaluating its defining integral.           Using the Convolution Theorem   An equivalent formulation of the convolution theorem is   We will compare this approach to computing a convolution directly from its definition.    Compare Solution Techniques   Consider the functions   Determine their convolution directly from the definition.  Independently, use the convolution theorem to determine the same convolution.  Compare the mathematical work required by the two approaches.     Apply   Use the convolution theorem to determine the convolution of the functions   Explain why the resulting function is not simply .     Reverse the Process   Consider the expression   Express as the product of two expressions whose inverse Laplace transforms are familiar functions.  Use the convolution theorem to express as an integral.  Evaluate the resulting integral.           Making Sense of Convolution   Compare Operations   Complete the following table comparing multiplication and convolution.    Property  Multiplication  Convolution    Definition      Commutative?      Distributes over addition?      Result of combining with       Information needed to determine the result at time          Evaluate   A student claims that   Use a simple example to demonstrate why this claim is not generally true.  State a corrected version of the relationship.     Interpret   Recall the rectangular pulses investigated earlier in this worksheet.  Both original functions are zero at . However, their convolution is nonzero at .  Explain how this is possible and why this behavior could not occur with ordinary multiplication.     Synthesize   Explain what convolution does without simply restating its defining integral.  Your explanation should connect the following ideas.     Translation and reflection.    Multiplication.    Accumulation.    The Laplace transform.              Additional Practice: Reasoning About Convolution    Suppose that and for all .  Is it possible for to be negative? Justify your answer.      Suppose that is zero outside the interval and that is zero outside the interval .  Explain why their convolution must be zero for .  Must the convolution be nonzero for every between zero and six? Explain.      Suppose that   Use graphical reasoning to determine and sketch .  Explain why the resulting graph does not contain a horizontal segment at its maximum value.      A student claims that convolution must always produce a function that is larger than either of the original functions.  Construct a counterexample and explain why the claim is not generally true.           Additional Practice: Computing Convolutions   Use the convolution theorem to determine each convolution.  Where appropriate, use the defining integral to verify your results.                                       Reflect   For which of the preceding examples did the convolution theorem provide a particularly efficient method of computation?  Explain why the convolution theorem does not necessarily simplify every convolution computation.      "
+  "body": " SO5: Convolution     I can use the Laplace transform to compute the convolution of two functions.      In our study of differential equations, we have considered systems whose behavior is influenced by both their initial conditions and external forcing.  An external influence occurring at one time may continue to affect a system at later times. Consequently, understanding the state of a system at a particular time may require information about its entire history.  In this worksheet, we will develop a mathematical operation, called convolution , that allows us to describe this accumulated influence.  Our guiding question is:   How can we describe the accumulated influence of one function on another, and how does the Laplace transform help us compute that influence?   Throughout this worksheet, assume that the functions under consideration are zero for negative values of their inputs unless otherwise indicated.         Accumulating Individual Influences   Suppose that a system receives three instantaneous inputs. The inputs occur at times and have magnitudes , respectively.  We observe the system at time .   Three instantaneous inputs occurring before the observation time.           0  1  2  4  6  J_1=1  J_2=2  J_3=1  Observation  Time       Let describe the response of the system to a unit input after an elapsed time of . Assume that the system is linear and that its response to an input depends only on the elapsed time since the input occurred.    Interpret   How much time has elapsed between each input and the observation time?     Represent   Write an expression involving that represents the combined influence of all three inputs at time .     Generalize   Suppose an input of magnitude occurs at time . Write an expression for its contribution to the response at a later time .     Discuss   Why might two inputs of equal magnitude make different contributions to the response at the same observation time?            Understanding Elapsed Time   In the previous investigation, the expression arose naturally when we considered the elapsed time between an input and an observation.  To understand expressions of this form, consider the function    The original function .              f(\\tau)          Reflect   Determine a piecewise representation of . Describe how its graph differs from the graph of .     Translate   Determine a piecewise representation of . Sketch its graph.  Hint: Begin by determining the values of for which .     Generalize   For a fixed observation time , determine the interval on which can be nonzero.     Interpret   In the expression , explain the different roles played by and .            Combining Functions Through Overlap   Consider the rectangular pulse functions and    Two rectangular pulses with different widths.               1  0  1  2  3  4  f(\\tau)  \\tau           1  0  1  2  3  4  g(\\tau)  \\tau         Predict   Imagine reflecting the graph of and translating it to obtain .  As increases from zero, predict how the overlap between and will change.     Analyze   Determine the interval on which is nonzero.  Determine the interval on which is nonzero.     Investigate   Suppose . Determine the interval on which is nonzero.  Determine the area between the graph of this product and the horizontal axis.        Constructing a New Function   Continue working with the rectangular pulse functions from the previous page.    Investigate   On the following graph, sketch and identify the interval over which it overlaps with .   The stationary pulse .               g(\\tau)           Organize   Complete the following table. Ignore individual endpoints when describing overlap intervals, since they do not affect the area.     Overlap interval  Area                                          Represent   Sketch the area of overlap as a function of the observation time .   A coordinate grid for constructing the accumulated product.          Coordinate axes for constructing the convolution as a function of observation time.          Generalize   Write a piecewise representation of the function you have constructed.            From Overlap to Accumulation   In the preceding investigation, we constructed a new function by accumulating the product .  Now suppose that describes a continuous input to a linear system and that describes the response to a unit instantaneous input after an elapsed time of .  We divide the interval into subintervals of equal width .    Approximate   Explain why approximates the amount of input received during the th subinterval.     Represent   Write an expression approximating the contribution of this input to the system response at time .     Accumulate   Write a summation approximating the combined influence of all inputs received between times and .     Formalize   Take the limit of your summation as . Express the result as a definite integral.     The convolution of two functions and is the function defined by whenever the integral exists.    Interpret   Explain why depends on more than just the values and .            Properties of Convolution   We have developed convolution as an operation that combines two functions to produce a new function.  As with addition, multiplication, and composition, we can investigate the mathematical properties of this operation.  Divide into groups. Each group should investigate one of the following properties and be prepared to justify its conclusions to the class.    Group A: Commutativity   Begin with   Make the substitution . Be sure to account for the change in the limits of integration.  What relationship does this establish between and ?     Group B: Linearity   Use the definition of convolution and the properties of integration to simplify where and are constants.  What relationship does this establish between convolution and superposition?     Group C: Convolution with One   Let for . Use the definition of convolution to simplify   Is the constant function an identity for convolution? Justify your conclusion.     Discuss   Which of the properties you have investigated are shared by ordinary multiplication? Which are different?            Changing Representations   In SO3, we investigated how the Laplace transform converts differential equations into algebraic equations.  We now investigate what happens to convolution when we change from the time domain to the Laplace domain.  Consider the functions     Compute   Use the definition of convolution to compute .     Transform   Compute each of the following:      Compare   Compare with   What relationship do you observe?     Test Your Conjecture   Repeat the investigation using   Does the relationship you observed continue to hold?     The relationship you have investigated is known as the convolution theorem .  For piecewise continuous functions of exponential order, with and ,            Convolution as a System Response   Consider the initial-value problem   The response of this system to a unit impulse occurring at time zero is    The impulse response of the system .     h(t)=exp(-t)-exp(-2*t)      h(t)=e^{-t}-e^{-2t}     Time and response axes.  The impulse response begins at zero, increases to a positive maximum, and then decays toward zero.         Transform   Apply the Laplace transform to the initial-value problem and solve for in terms of .     Recognize Structure   Compute . Rewrite your expression for in terms of and .     Interpret   Use the convolution theorem to express as a definite integral involving and .  Explain what the integrand represents.     Apply   Suppose . Evaluate your convolution integral to determine the response of the system.     Predict   What additional contribution would need to be included if the initial conditions were not both zero?            Making Sense of Convolution   Compare Operations   Explain the difference between and   What information about the original functions is required to evaluate each expression?     Evaluate a Claim   A student makes the following claim:   Since the Laplace transform converts convolution into multiplication, convolution and multiplication must be the same operation.   Explain why this reasoning is incorrect.     Connect Representations   Complete the following mathematical relationships:   Explain why the convolution theorem can be useful in both directions.     Synthesize   Explain how convolution allows us to describe the response of a system to continuous external forcing.  In your explanation, address the following ideas:   Elapsed time.    Individual contributions.    Accumulation.    The Laplace transform.              Additional Practice: Reasoning About Convolution   Predicting the Support   Suppose is a rectangular pulse of height one on the interval and is a rectangular pulse of height one on the interval . Both functions are zero elsewhere.  Without evaluating an integral, determine the intervals on which is increasing, constant, decreasing, and zero.     Changing the Magnitudes   Suppose the heights of the pulses in the preceding problem are changed from one to two and three, respectively.  Predict how the convolution changes. Which features of its graph remain unchanged?     Accumulating a Nonnegative Function   Suppose and for all .  Must ? Must be increasing? Justify each conclusion.     Convolution and the Initial Value   Suppose and are continuous functions on .  Determine . Explain why this value is independent of the individual values of and .           Additional Practice: Computing Convolutions   For each pair of functions, compute using the definition of convolution.  Then verify your result using the convolution theorem.                                      Additional Practice: Using the Convolution Theorem   The convolution theorem allows us to determine a convolution without directly evaluating the convolution integral.  For each pair of functions, determine by:   Computing the Laplace transform of each function.    Multiplying the resulting transforms.    Computing the inverse Laplace transform of the product.                            Reflect   For which of the preceding problems do you think the Laplace transform offers the greatest computational advantage over direct integration? Explain your reasoning.           Additional Practice: Reversing the Process   The convolution theorem can also help us compute inverse Laplace transforms by recognizing a transform as a product.  For each expression:   Identify functions and whose product is the given expression.    Determine their individual inverse Laplace transforms.    Express the inverse Laplace transform of the product as a convolution integral.    Evaluate the integral.                            Discuss   Is there always a unique way to express a Laplace transform as a product of two simpler transforms? Explain.           Additional Practice: Accumulated System Response   Consider the family of initial-value problems     Determine the Impulse Response   Apply the Laplace transform to determine the impulse response of the system.  Express the solution of the initial-value problem in terms of a convolution involving and .     Constant Forcing   Suppose . Use convolution to determine the solution.     Sinusoidal Forcing   Suppose . Use the convolution theorem to determine the solution.     Changing Initial Conditions   Suppose the initial conditions are changed to   Determine the zero-input response. Explain how it can be combined with the convolution integral to obtain the complete solution.     Connect   Explain why the same impulse response can be used for all three initial-value problems, even though their forcing terms and initial conditions differ.      "
 },
 {
   "id": "worksheet-SO5-2",
@@ -5163,8 +6207,8 @@ var ptx_lunr_docs = [
   "url": "worksheet-SO5.html#SO5-investigation-1",
   "type": "Worksheet Exercise",
   "number": "4.5.1",
-  "title": "Combining Functions.",
-  "body": " Combining Functions   Suppose that two functions are given by     Recall   Determine expressions for each of the following combinations of the functions.      Investigate   Suppose that you want to determine the value of each of these new functions at .  What information about the original functions do you need in each case?  Do any of these operations require knowledge of the values of either function throughout an entire interval?     Consider   Suppose that a quantity is being introduced into a system over time. The rate at which the quantity is introduced is described by .  The contribution of each unit of that quantity changes according to how much time has passed since it was introduced. This behavior is described by .  At a particular time, would it be sufficient to know only the current values of and to determine the total contribution? Explain your reasoning.     Motivate   Describe how an operation involving both multiplication and integration might allow us to combine information from the two functions throughout an interval of time.    "
+  "title": "Accumulating Individual Influences.",
+  "body": " Accumulating Individual Influences   Suppose that a system receives three instantaneous inputs. The inputs occur at times and have magnitudes , respectively.  We observe the system at time .   Three instantaneous inputs occurring before the observation time.           0  1  2  4  6  J_1=1  J_2=2  J_3=1  Observation  Time       Let describe the response of the system to a unit input after an elapsed time of . Assume that the system is linear and that its response to an input depends only on the elapsed time since the input occurred.    Interpret   How much time has elapsed between each input and the observation time?     Represent   Write an expression involving that represents the combined influence of all three inputs at time .     Generalize   Suppose an input of magnitude occurs at time . Write an expression for its contribution to the response at a later time .     Discuss   Why might two inputs of equal magnitude make different contributions to the response at the same observation time?    "
 },
 {
   "id": "SO5-investigation-2",
@@ -5172,8 +6216,8 @@ var ptx_lunr_docs = [
   "url": "worksheet-SO5.html#SO5-investigation-2",
   "type": "Worksheet Exercise",
   "number": "4.5.2",
-  "title": "Understanding the Convolution Integral.",
-  "body": " Understanding the Convolution Integral   Suppose that a quantity is introduced into a system at a rate described by .  Suppose also that the contribution of each unit of this quantity is described by , where the input of represents the amount of time that has elapsed since the quantity was introduced.  We want to determine the total contribution at time . Let represent a time at which some of the quantity was introduced.              t-\\tau    0    \\tau    t   Quantity introduced  Time observed             Interpret   Suppose that . Complete the following table.    Time introduced  Elapsed time  Contribution per unit                        Explain why the contribution per unit of quantity introduced at time is given by rather than .     Develop   Over a sufficiently short interval of length beginning at time , the amount of quantity introduced is approximately .  Explain why the contribution at time from this quantity is approximately   Describe how we could accumulate these contributions over all introduction times between zero and .     Formalize   The convolution of two functions and is defined by   Explain the role of each of the following components of the convolution integral.     The variable .    The variable .    The expression .    The bounds of integration.       "
+  "title": "Understanding Elapsed Time.",
+  "body": " Understanding Elapsed Time   In the previous investigation, the expression arose naturally when we considered the elapsed time between an input and an observation.  To understand expressions of this form, consider the function    The original function .              f(\\tau)          Reflect   Determine a piecewise representation of . Describe how its graph differs from the graph of .     Translate   Determine a piecewise representation of . Sketch its graph.  Hint: Begin by determining the values of for which .     Generalize   For a fixed observation time , determine the interval on which can be nonzero.     Interpret   In the expression , explain the different roles played by and .    "
 },
 {
   "id": "SO5-investigation-3",
@@ -5181,8 +6225,8 @@ var ptx_lunr_docs = [
   "url": "worksheet-SO5.html#SO5-investigation-3",
   "type": "Worksheet Exercise",
   "number": "4.5.3",
-  "title": "Convolution as an Area of Overlap.",
-  "body": " Convolution as an Area of Overlap   Consider the functions                                     We will investigate the convolution of these functions without directly evaluating an integral.    Analyze   For a fixed value of , determine the interval of -values for which .  Explain why the interval depends on .     Interpret   The following diagrams illustrate the functions and for several fixed values of .                    f(\\tau)    g(t-\\tau)     t=1                 f(\\tau)    g(t-\\tau)     t=2.5                 f(\\tau)    g(t-\\tau)     t=4                 f(\\tau)    g(t-\\tau)     t=5.5              Explain why the product is nonzero only where the two rectangular pulses overlap.  Explain why the convolution can be interpreted as the length of the overlapping interval in this example.     Investigate   Distribute the values of in the following table among your group members.  Determine the interval of overlap and the corresponding value of the convolution. Use your results to complete a shared table.     Interval of overlap                                               "
+  "title": "Combining Functions Through Overlap.",
+  "body": " Combining Functions Through Overlap   Consider the rectangular pulse functions and    Two rectangular pulses with different widths.               1  0  1  2  3  4  f(\\tau)  \\tau           1  0  1  2  3  4  g(\\tau)  \\tau         Predict   Imagine reflecting the graph of and translating it to obtain .  As increases from zero, predict how the overlap between and will change.     Analyze   Determine the interval on which is nonzero.  Determine the interval on which is nonzero.     Investigate   Suppose . Determine the interval on which is nonzero.  Determine the area between the graph of this product and the horizontal axis.    "
 },
 {
   "id": "SO5-investigation-3-continued",
@@ -5191,61 +6235,97 @@ var ptx_lunr_docs = [
   "type": "Worksheet Exercise",
   "number": "4.5.4",
   "title": "Constructing a New Function.",
-  "body": " Constructing a New Function   Represent   Use the results from the previous investigation to construct a graph of .                    Explain   Identify the intervals on which the convolution is increasing, constant, decreasing, and zero.  Explain each of these behaviors in terms of the changing overlap between the original functions.     Generalize   Use your graphical representation and your understanding of the overlapping intervals to express as a piecewise-defined function.     Predict   Without performing any additional integrations, predict how the convolution would change if each of the following modifications were made independently.     The height of the pulse represented by is doubled.    The width of the pulse represented by is increased from two to three.    The width of the pulse represented by is decreased from three to one.     Justify your predictions using the interpretation of convolution as an area of overlap.    "
+  "body": " Constructing a New Function   Continue working with the rectangular pulse functions from the previous page.    Investigate   On the following graph, sketch and identify the interval over which it overlaps with .   The stationary pulse .               g(\\tau)           Organize   Complete the following table. Ignore individual endpoints when describing overlap intervals, since they do not affect the area.     Overlap interval  Area                                          Represent   Sketch the area of overlap as a function of the observation time .   A coordinate grid for constructing the accumulated product.          Coordinate axes for constructing the convolution as a function of observation time.          Generalize   Write a piecewise representation of the function you have constructed.    "
+},
+{
+  "id": "SO5-investigation-4-integral",
+  "level": "2",
+  "url": "worksheet-SO5.html#SO5-investigation-4-integral",
+  "type": "Worksheet Exercise",
+  "number": "4.5.5",
+  "title": "From Overlap to Accumulation.",
+  "body": " From Overlap to Accumulation   In the preceding investigation, we constructed a new function by accumulating the product .  Now suppose that describes a continuous input to a linear system and that describes the response to a unit instantaneous input after an elapsed time of .  We divide the interval into subintervals of equal width .    Approximate   Explain why approximates the amount of input received during the th subinterval.     Represent   Write an expression approximating the contribution of this input to the system response at time .     Accumulate   Write a summation approximating the combined influence of all inputs received between times and .     Formalize   Take the limit of your summation as . Express the result as a definite integral.     The convolution of two functions and is the function defined by whenever the integral exists.    Interpret   Explain why depends on more than just the values and .    "
 },
 {
   "id": "SO5-investigation-4",
   "level": "2",
   "url": "worksheet-SO5.html#SO5-investigation-4",
   "type": "Worksheet Exercise",
-  "number": "4.5.5",
+  "number": "4.5.6",
   "title": "Properties of Convolution.",
-  "body": " Properties of Convolution   Investigate Commutativity   Consider the two expressions   Predict whether these expressions must produce the same function.  Use the substitution in the first integral to justify your prediction.  What does your result tell you about the importance of the order of the functions in a convolution?     Investigate Linearity   Let , , and be functions, and let be a constant.  Use the definition of convolution and properties of integration to justify the relationships   Explain how the second relationship supports one of your predictions from the previous investigation.     Investigate an Identity   For ordinary multiplication, multiplying a function by the constant function leaves the original function unchanged.  Determine an expression for   Is the constant function an identity for convolution?  Describe the operation performed on when it is convolved with the constant function .    "
+  "body": " Properties of Convolution   We have developed convolution as an operation that combines two functions to produce a new function.  As with addition, multiplication, and composition, we can investigate the mathematical properties of this operation.  Divide into groups. Each group should investigate one of the following properties and be prepared to justify its conclusions to the class.    Group A: Commutativity   Begin with   Make the substitution . Be sure to account for the change in the limits of integration.  What relationship does this establish between and ?     Group B: Linearity   Use the definition of convolution and the properties of integration to simplify where and are constants.  What relationship does this establish between convolution and superposition?     Group C: Convolution with One   Let for . Use the definition of convolution to simplify   Is the constant function an identity for convolution? Justify your conclusion.     Discuss   Which of the properties you have investigated are shared by ordinary multiplication? Which are different?    "
 },
 {
   "id": "SO5-investigation-5",
   "level": "2",
   "url": "worksheet-SO5.html#SO5-investigation-5",
   "type": "Worksheet Exercise",
-  "number": "4.5.6",
-  "title": "Connecting Convolution and the Laplace Transform.",
-  "body": " Connecting Convolution and the Laplace Transform   Recall that the Laplace transform converts certain operations on functions into different operations on their transforms.  For example, differentiation in the time domain is closely related to multiplication by in the transform domain.  We will investigate how the Laplace transform behaves when applied to a convolution.    Investigate   Distribute the following pairs of functions among your group members.    Case      A      B      C      D      For your assigned pair of functions, determine      Compare   Share your results with your group members and complete the following table.    Case        A      B      C      D      What relationship do you observe?     Formalize   The relationship you have investigated is known as the convolution theorem.  If and are piecewise continuous and of exponential order, then for sufficiently large .  Explain the significance of this theorem in terms of the operations performed in the time and transform domains.  Explain how this relationship might allow us to compute a convolution without directly evaluating its defining integral.    "
+  "number": "4.5.7",
+  "title": "Changing Representations.",
+  "body": " Changing Representations   In SO3, we investigated how the Laplace transform converts differential equations into algebraic equations.  We now investigate what happens to convolution when we change from the time domain to the Laplace domain.  Consider the functions     Compute   Use the definition of convolution to compute .     Transform   Compute each of the following:      Compare   Compare with   What relationship do you observe?     Test Your Conjecture   Repeat the investigation using   Does the relationship you observed continue to hold?     The relationship you have investigated is known as the convolution theorem .  For piecewise continuous functions of exponential order, with and ,    "
 },
 {
   "id": "SO5-investigation-6",
   "level": "2",
   "url": "worksheet-SO5.html#SO5-investigation-6",
   "type": "Worksheet Exercise",
-  "number": "4.5.7",
-  "title": "Using the Convolution Theorem.",
-  "body": " Using the Convolution Theorem   An equivalent formulation of the convolution theorem is   We will compare this approach to computing a convolution directly from its definition.    Compare Solution Techniques   Consider the functions   Determine their convolution directly from the definition.  Independently, use the convolution theorem to determine the same convolution.  Compare the mathematical work required by the two approaches.     Apply   Use the convolution theorem to determine the convolution of the functions   Explain why the resulting function is not simply .     Reverse the Process   Consider the expression   Express as the product of two expressions whose inverse Laplace transforms are familiar functions.  Use the convolution theorem to express as an integral.  Evaluate the resulting integral.    "
+  "number": "4.5.8",
+  "title": "Convolution as a System Response.",
+  "body": " Convolution as a System Response   Consider the initial-value problem   The response of this system to a unit impulse occurring at time zero is    The impulse response of the system .     h(t)=exp(-t)-exp(-2*t)      h(t)=e^{-t}-e^{-2t}     Time and response axes.  The impulse response begins at zero, increases to a positive maximum, and then decays toward zero.         Transform   Apply the Laplace transform to the initial-value problem and solve for in terms of .     Recognize Structure   Compute . Rewrite your expression for in terms of and .     Interpret   Use the convolution theorem to express as a definite integral involving and .  Explain what the integrand represents.     Apply   Suppose . Evaluate your convolution integral to determine the response of the system.     Predict   What additional contribution would need to be included if the initial conditions were not both zero?    "
 },
 {
   "id": "SO5-synthesis",
   "level": "2",
   "url": "worksheet-SO5.html#SO5-synthesis",
   "type": "Worksheet Exercise",
-  "number": "4.5.8",
+  "number": "4.5.9",
   "title": "Making Sense of Convolution.",
-  "body": " Making Sense of Convolution   Compare Operations   Complete the following table comparing multiplication and convolution.    Property  Multiplication  Convolution    Definition      Commutative?      Distributes over addition?      Result of combining with       Information needed to determine the result at time          Evaluate   A student claims that   Use a simple example to demonstrate why this claim is not generally true.  State a corrected version of the relationship.     Interpret   Recall the rectangular pulses investigated earlier in this worksheet.  Both original functions are zero at . However, their convolution is nonzero at .  Explain how this is possible and why this behavior could not occur with ordinary multiplication.     Synthesize   Explain what convolution does without simply restating its defining integral.  Your explanation should connect the following ideas.     Translation and reflection.    Multiplication.    Accumulation.    The Laplace transform.       "
+  "body": " Making Sense of Convolution   Compare Operations   Explain the difference between and   What information about the original functions is required to evaluate each expression?     Evaluate a Claim   A student makes the following claim:   Since the Laplace transform converts convolution into multiplication, convolution and multiplication must be the same operation.   Explain why this reasoning is incorrect.     Connect Representations   Complete the following mathematical relationships:   Explain why the convolution theorem can be useful in both directions.     Synthesize   Explain how convolution allows us to describe the response of a system to continuous external forcing.  In your explanation, address the following ideas:   Elapsed time.    Individual contributions.    Accumulation.    The Laplace transform.       "
 },
 {
   "id": "SO5-practice-conceptual",
   "level": "2",
   "url": "worksheet-SO5.html#SO5-practice-conceptual",
   "type": "Worksheet Exercise",
-  "number": "4.5.9",
+  "number": "4.5.10",
   "title": "Additional Practice: Reasoning About Convolution.",
-  "body": " Additional Practice: Reasoning About Convolution    Suppose that and for all .  Is it possible for to be negative? Justify your answer.      Suppose that is zero outside the interval and that is zero outside the interval .  Explain why their convolution must be zero for .  Must the convolution be nonzero for every between zero and six? Explain.      Suppose that   Use graphical reasoning to determine and sketch .  Explain why the resulting graph does not contain a horizontal segment at its maximum value.      A student claims that convolution must always produce a function that is larger than either of the original functions.  Construct a counterexample and explain why the claim is not generally true.    "
+  "body": " Additional Practice: Reasoning About Convolution   Predicting the Support   Suppose is a rectangular pulse of height one on the interval and is a rectangular pulse of height one on the interval . Both functions are zero elsewhere.  Without evaluating an integral, determine the intervals on which is increasing, constant, decreasing, and zero.     Changing the Magnitudes   Suppose the heights of the pulses in the preceding problem are changed from one to two and three, respectively.  Predict how the convolution changes. Which features of its graph remain unchanged?     Accumulating a Nonnegative Function   Suppose and for all .  Must ? Must be increasing? Justify each conclusion.     Convolution and the Initial Value   Suppose and are continuous functions on .  Determine . Explain why this value is independent of the individual values of and .    "
 },
 {
   "id": "SO5-practice-computation",
   "level": "2",
   "url": "worksheet-SO5.html#SO5-practice-computation",
   "type": "Worksheet Exercise",
-  "number": "4.5.10",
+  "number": "4.5.11",
   "title": "Additional Practice: Computing Convolutions.",
-  "body": " Additional Practice: Computing Convolutions   Use the convolution theorem to determine each convolution.  Where appropriate, use the defining integral to verify your results.                                       Reflect   For which of the preceding examples did the convolution theorem provide a particularly efficient method of computation?  Explain why the convolution theorem does not necessarily simplify every convolution computation.    "
+  "body": " Additional Practice: Computing Convolutions   For each pair of functions, compute using the definition of convolution.  Then verify your result using the convolution theorem.                               "
+},
+{
+  "id": "SO5-practice-transform",
+  "level": "2",
+  "url": "worksheet-SO5.html#SO5-practice-transform",
+  "type": "Worksheet Exercise",
+  "number": "4.5.12",
+  "title": "Additional Practice: Using the Convolution Theorem.",
+  "body": " Additional Practice: Using the Convolution Theorem   The convolution theorem allows us to determine a convolution without directly evaluating the convolution integral.  For each pair of functions, determine by:   Computing the Laplace transform of each function.    Multiplying the resulting transforms.    Computing the inverse Laplace transform of the product.                            Reflect   For which of the preceding problems do you think the Laplace transform offers the greatest computational advantage over direct integration? Explain your reasoning.    "
+},
+{
+  "id": "SO5-practice-inverse",
+  "level": "2",
+  "url": "worksheet-SO5.html#SO5-practice-inverse",
+  "type": "Worksheet Exercise",
+  "number": "4.5.13",
+  "title": "Additional Practice: Reversing the Process.",
+  "body": " Additional Practice: Reversing the Process   The convolution theorem can also help us compute inverse Laplace transforms by recognizing a transform as a product.  For each expression:   Identify functions and whose product is the given expression.    Determine their individual inverse Laplace transforms.    Express the inverse Laplace transform of the product as a convolution integral.    Evaluate the integral.                            Discuss   Is there always a unique way to express a Laplace transform as a product of two simpler transforms? Explain.    "
+},
+{
+  "id": "SO5-practice-system-response",
+  "level": "2",
+  "url": "worksheet-SO5.html#SO5-practice-system-response",
+  "type": "Worksheet Exercise",
+  "number": "4.5.14",
+  "title": "Additional Practice: Accumulated System Response.",
+  "body": " Additional Practice: Accumulated System Response   Consider the family of initial-value problems     Determine the Impulse Response   Apply the Laplace transform to determine the impulse response of the system.  Express the solution of the initial-value problem in terms of a convolution involving and .     Constant Forcing   Suppose . Use convolution to determine the solution.     Sinusoidal Forcing   Suppose . Use the convolution theorem to determine the solution.     Changing Initial Conditions   Suppose the initial conditions are changed to   Determine the zero-input response. Explain how it can be combined with the convolution integral to obtain the complete solution.     Connect   Explain why the same impulse response can be used for all three initial-value problems, even though their forcing terms and initial conditions differ.    "
 },
 {
   "id": "worksheet-SO6",
@@ -5254,7 +6334,7 @@ var ptx_lunr_docs = [
   "type": "Worksheet",
   "number": "4.6",
   "title": "SO6: Applications of Second-Order Differential Equations",
-  "body": " SO6: Applications of Second-Order Differential Equations     I can solve applied problems resulting from second-order differential equations.      Throughout this module, we have developed several techniques for solving second-order linear differential equations. We will now investigate how these equations can be used to model physical phenomena.  Our primary focus will be on mechanical systems whose behavior depends on both position and velocity. As we investigate these systems, we will connect the physical characteristics of a system to the mathematical characteristics of its differential equation and solutions.        Modeling a Mass-Spring System   Consider an object of mass attached to a spring on a horizontal surface. The object is also attached to a damper, which resists its motion.  Let denote the displacement of the object from its equilibrium position at time , with positive displacement measured to the right.               m             Spring, k       Damper, c     F(t)       x(t)   Equilibrium            According to Hooke's law, the force exerted by the spring is proportional to the displacement from equilibrium. Assume that the damping force is proportional to the velocity of the object.    Analyze the Forces   Let denote the spring constant and let denote the damping coefficient.  Complete the following table. Pay particular attention to the direction of each force.    Force  Expression  Direction    Spring force      Damping force      External force         Construct   Recall Newton's second law:   Use your expressions for the individual forces to construct a differential equation describing the motion of the object.  Rearrange your equation so that the external force appears alone on the right-hand side.     Interpret   Describe the physical meaning of each of the following conditions.      .     .     .     .     Explain why knowing the initial position alone is insufficient to determine the subsequent motion of the object.           Free, Undamped Motion   Consider a one-kilogram object attached to a spring with spring constant newtons per meter. Assume that there is no damping and no external forcing.    Model   Construct the differential equation describing the motion of the object. Determine its general solution.     Investigate   Distribute the following initial conditions among your group members. Determine the particular solution corresponding to your assigned initial conditions.    Case      A      B      C      D      Share your solutions with your group members. Identify similarities and differences among the four solutions.     Represent   Sketch the solutions corresponding to Cases A, B, and C on the following coordinate grid.                  Generalize   For a free, undamped mass-spring system, determine the characteristic roots in terms of and .  Use your results to determine expressions for the natural angular frequency and the period of the motion.  Which characteristics of the motion depend on the initial conditions? Which depend only on the physical characteristics of the system?           The Effect of Damping   Consider three mass-spring systems. Each system has mass and spring constant , but the damping coefficients differ. There is no external forcing.  In each system, the object is initially displaced one meter from equilibrium and released from rest.    Predict   How do you expect the motion of the object to change as the damping coefficient increases?  Must a damped system oscillate? Must an object pass through its equilibrium position before eventually returning to rest?     Investigate   Distribute the following systems among your group members. For your assigned system, determine the differential equation, its characteristic roots, and the solution satisfying the initial conditions.    System  Damping coefficient    A     B     C        Compare   Match each system to its corresponding graph. Justify your choices using the mathematical forms of the solutions.     f(t)=(4*exp(-t)-exp(-4*t))\/3  g(t)=exp(-t)*(cos(sqrt(3)*t)+sin(sqrt(3)*t)\/sqrt(3))  h(t)=(1+2*t)*exp(-2*t)       Graph 1       Graph 2       Graph 3          Which systems exhibit oscillatory behavior? Which approach equilibrium without oscillating?     Classify   A free, damped mass-spring system is classified as underdamped, critically damped, or overdamped according to the nature of its characteristic roots.  Complete the following table.    Classification  Characteristic roots  Condition on    Underdamped      Critically damped      Overdamped      Determine the damping coefficient that produces critical damping in terms of and .           Forced Motion   Consider a mass-spring system with , , and . The object is initially at rest at its equilibrium position.  An external force described by is applied to the object.    Model and Predict   Construct an initial value problem describing the motion of the object.  Do you expect the object to eventually remain at equilibrium? Explain how the external force influences your prediction.     Solve   Use the method of undetermined coefficients to determine the solution to the initial value problem.  Express your solution as the sum of a complementary solution and a particular solution.     Interpret   Determine the long-term behavior of each component of your solution.  The component that approaches zero as time increases is called the transient response. The persistent periodic component is called the steady-state response.  Identify these components in your solution.     f(t)=-5*exp(-t)+4*exp(-2*t)  g(t)=cos(t)+3*sin(t)  h(t)=f(t)+g(t)        Total response  Steady-state response  Transient response           Explain why the total response eventually becomes nearly indistinguishable from the steady-state response.     Generalize   Suppose that the initial position and velocity of the object are changed, but the mass, spring, damping coefficient, and external force remain unchanged.  Which component of the solution would change? Would the long-term motion of the object change? Justify your reasoning.           Resonance   Consider an undamped mass-spring system with and . The object is initially at rest at its equilibrium position.  Two different external forces are applied to the system in separate experiments.    Experiment  External force    A     B       Predict   Determine the natural angular frequency of the system. Compare it to the angular frequency of each external force.  Based on your previous investigations of nonhomogeneous differential equations, predict how the solutions might differ.     Investigate   Divide your group into two teams. Each team should construct and solve the initial value problem corresponding to one of the experiments.  Share your solutions and explain why the two solution processes differ.     Interpret      f(t)=2*cos(t)-2*cos(2*t)  g(t)=2*t*sin(2*t)       Graph 1       Graph 2         Match each graph to its corresponding experiment.  Describe how the magnitude of the oscillations changes over time in each experiment.  Identify the component of the resonant solution that accounts for its increasing oscillation envelope.     Connect   Explain how the mathematical phenomenon of a forcing term duplicating a complementary solution relates to the physical phenomenon of resonance.  Why might an engineer want to avoid applying a periodic force near a system's natural frequency?  Predict how introducing damping would affect the motion observed in Experiment B.           A Force That Is Removed   Consider an undamped mass-spring system with and . The object is initially at rest at its equilibrium position.  A constant external force of two newtons is applied at time zero. The force is removed at time .    Model   Express the external force as a piecewise-defined function and then as an expression involving the unit step function.  Construct an initial value problem describing the motion of the object.     Transform   Apply the Laplace transform to your initial value problem and isolate .  Explain why the Laplace transform is particularly useful for this model.     Determine the Response   Use the following inverse Laplace transform to determine the motion of the object.   Express your solution both in terms of the unit step function and as a piecewise-defined function.     Interpret      f(t)=2-2*cos(t)  g(t)=-4*cos(t)          t=\\pi    External force          Displacement           Determine the position and velocity of the object at the moment the external force is removed.  Does removing the force cause the object to stop moving? Explain your reasoning.  Describe the subsequent motion of the object.     Compare Solution Techniques   Describe how you could solve this problem without using the Laplace transform.  What information from the solution before would be needed to construct an initial value problem describing the motion after ?           Connecting Mathematics and Physical Behavior   Connect   Complete the following table by describing the mathematical or physical significance of each quantity or condition.    Quantity or condition  Significance                    Complex characteristic roots     Repeated characteristic roots     Transient response     Steady-state response     Resonance        Select a Technique   For each of the following models, identify a solution technique that you would consider using. Justify your choices without solving the equations.        Reflect on the Model   Identify at least two assumptions that we made when constructing our mass-spring model.  Describe a physical situation in which one of these assumptions might no longer be reasonable.  How might violating that assumption change the differential equation or the behavior of its solutions?     Synthesize   Explain how the coefficients, initial conditions, and forcing term of a second-order linear differential equation contribute to the behavior of the system that it models.           Additional Practice: Mechanical Systems   Free Motion   A two-kilogram object is attached to a spring with spring constant eight newtons per meter. The object is displaced three meters in the positive direction and released from rest. Assume that there is no damping.  Construct and solve an initial value problem describing its motion. Determine the amplitude, period, and maximum speed of the object.     Damped Motion   A one-kilogram object is attached to a spring with spring constant nine newtons per meter. The damping coefficient is six newton-seconds per meter.  The object is displaced two meters in the positive direction and released from rest.  Construct and solve an initial value problem describing its motion. Classify the damping and describe the long-term behavior of the object.     Constant Forcing   A one-kilogram object is attached to a spring with spring constant two newtons per meter. The damping coefficient is three newton-seconds per meter.  The object is initially at rest at its equilibrium position when a constant external force of six newtons is applied.  Construct and solve an initial value problem describing its motion. Determine the limiting displacement of the object and explain its physical significance.     Design a System   An engineer wants a two-kilogram mass attached to a spring with spring constant eighteen newtons per meter to exhibit critical damping.  Determine the required damping coefficient. Explain how your answer follows from the characteristic equation.           Additional Practice: Electrical Systems   Second-order differential equations also arise in the study of electrical circuits.  Consider a series circuit containing an inductor, a resistor, a capacitor, and a voltage source. Let denote the charge on the capacitor at time .  The current in the circuit is given by .  The voltage drops across the inductor, resistor, and capacitor are given by the following expressions.   Here, denotes inductance, denotes resistance, and denotes capacitance. Let denote the voltage supplied by the source.    Construct   According to Kirchhoff's voltage law, the sum of the voltage drops around the circuit equals the voltage supplied by the source.  Construct a differential equation describing the charge on the capacitor.     Compare Models   Compare your differential equation to the mass-spring equation. Identify the electrical quantities corresponding to the following mechanical quantities.    Mechanical quantity  Electrical quantity                               Solve   Suppose that and that the voltage source supplies a constant voltage of six volts. Initially, the capacitor is uncharged and there is no current in the circuit.  Construct and solve an initial value problem describing the charge on the capacitor.  Determine an expression for the current in the circuit.     Interpret   Determine the limiting charge on the capacitor and the limiting current in the circuit.  Compare your results to those obtained for the mechanical system subjected to constant forcing.  Explain how two physically different systems can exhibit mathematically equivalent behavior.      "
+  "body": " SO6: Applications of Second-Order Differential Equations     I can solve applied problems resulting from second-order differential equations.      Throughout this module, we have developed several techniques for solving second-order linear differential equations. We will now investigate how these equations can be used to model physical phenomena.  Our primary focus will be on mechanical systems whose behavior depends on both position and velocity. As we investigate these systems, we will connect the physical characteristics of a system to the mathematical characteristics of its differential equation and solutions.        Modeling a Mass-Spring System   Consider an object of mass attached to a spring on a horizontal surface. The object is also attached to a damper, which resists its motion.  Let denote the displacement of the object from its equilibrium position at time , with positive displacement measured to the right.           Spring: k        Damper: c      m      F(t)     Positive displacement      According to Hooke's law, the force exerted by the spring is proportional to the displacement from equilibrium. Assume that the damping force is proportional to the velocity of the object.    Analyze the Forces   Let denote the spring constant and let denote the damping coefficient.  Complete the following table. Pay particular attention to the direction of each force.    Force  Expression  Direction    Spring force      Damping force      External force         Construct   Recall Newton's second law:   Use your expressions for the individual forces to construct a differential equation describing the motion of the object.  Rearrange your equation so that the external force appears alone on the right-hand side.     Interpret   Describe the physical meaning of each of the following conditions.      .     .     .     .     Explain why knowing the initial position alone is insufficient to determine the subsequent motion of the object.           Free, Undamped Motion   Consider a one-kilogram object attached to a spring with spring constant newtons per meter. Assume that there is no damping and no external forcing.    Model   Construct the differential equation describing the motion of the object. Determine its general solution.     Investigate   Distribute the following initial conditions among your group members. Determine the particular solution corresponding to your assigned initial conditions.    Case      A      B      C      D      Share your solutions with your group members. Identify similarities and differences among the four solutions.     Represent   Sketch the solutions corresponding to Cases A, B, and C on the following coordinate grid.                  Generalize   For a free, undamped mass-spring system, determine the characteristic roots in terms of and .  Use your results to determine expressions for the natural angular frequency and the period of the motion.  Which characteristics of the motion depend on the initial conditions? Which depend only on the physical characteristics of the system?           The Effect of Damping   Consider three mass-spring systems. Each system has mass and spring constant , but the damping coefficients differ. There is no external forcing.  In each system, the object is initially displaced one meter from equilibrium and released from rest.    Predict   How do you expect the motion of the object to change as the damping coefficient increases?  Must a damped system oscillate? Must an object pass through its equilibrium position before eventually returning to rest?     Investigate   Distribute the following systems among your group members. For your assigned system, determine the differential equation, its characteristic roots, and the solution satisfying the initial conditions.    System  Damping coefficient    A     B     C        Compare   Match each system to its corresponding graph. Justify your choices using the mathematical forms of the solutions.     f(t)=(4*exp(-t)-exp(-4*t))\/3  g(t)=exp(-t)*(cos(sqrt(3)*t)+sin(sqrt(3)*t)\/sqrt(3))  h(t)=(1+2*t)*exp(-2*t)       Graph 1       Graph 2       Graph 3          Which systems exhibit oscillatory behavior? Which approach equilibrium without oscillating?     Classify   A free, damped mass-spring system is classified as underdamped, critically damped, or overdamped according to the nature of its characteristic roots.  Complete the following table.    Classification  Characteristic roots  Condition on    Underdamped      Critically damped      Overdamped      Determine the damping coefficient that produces critical damping in terms of and .           Forced Motion   Consider a mass-spring system with , , and . The object is initially at rest at its equilibrium position.  An external force described by is applied to the object.    Model and Predict   Construct an initial value problem describing the motion of the object.  Do you expect the object to eventually remain at equilibrium? Explain how the external force influences your prediction.     Solve   Use the method of undetermined coefficients to determine the solution to the initial value problem.  Express your solution as the sum of a complementary solution and a particular solution.     Interpret   Determine the long-term behavior of each component of your solution.  The component that approaches zero as time increases is called the transient response. The persistent periodic component is called the steady-state response.  Identify these components in your solution.     f(t)=-5*exp(-t)+4*exp(-2*t)  g(t)=cos(t)+3*sin(t)  h(t)=f(t)+g(t)        Total response  Steady-state response  Transient response           Explain why the total response eventually becomes nearly indistinguishable from the steady-state response.     Generalize   Suppose that the initial position and velocity of the object are changed, but the mass, spring, damping coefficient, and external force remain unchanged.  Which component of the solution would change? Would the long-term motion of the object change? Justify your reasoning.           Resonance   Consider an undamped mass-spring system with and . The object is initially at rest at its equilibrium position.  Two different external forces are applied to the system in separate experiments.    Experiment  External force    A     B       Predict   Determine the natural angular frequency of the system. Compare it to the angular frequency of each external force.  Based on your previous investigations of nonhomogeneous differential equations, predict how the solutions might differ.     Investigate   Divide your group into two teams. Each team should construct and solve the initial value problem corresponding to one of the experiments.  Share your solutions and explain why the two solution processes differ.     Interpret      f(t)=2*cos(t)-2*cos(2*t)  g(t)=2*t*sin(2*t)       Graph 1       Graph 2         Match each graph to its corresponding experiment.  Describe how the magnitude of the oscillations changes over time in each experiment.  Identify the component of the resonant solution that accounts for its increasing oscillation envelope.     Connect   Explain how the mathematical phenomenon of a forcing term duplicating a complementary solution relates to the physical phenomenon of resonance.  Why might an engineer want to avoid applying a periodic force near a system's natural frequency?  Predict how introducing damping would affect the motion observed in Experiment B.           A Force That Is Removed   Consider an undamped mass-spring system with and . The object is initially at rest at its equilibrium position.  A constant external force of two newtons is applied at time zero. The force is removed at time .    Model   Express the external force as a piecewise-defined function and then as an expression involving the unit step function.  Construct an initial value problem describing the motion of the object.     Transform   Apply the Laplace transform to your initial value problem and isolate .  Explain why the Laplace transform is particularly useful for this model.     Determine the Response   Use the following inverse Laplace transform to determine the motion of the object.   Express your solution both in terms of the unit step function and as a piecewise-defined function.     Interpret      f(t)=2-2*cos(t)  g(t)=-4*cos(t)          t=\\pi    External force          Displacement           Determine the position and velocity of the object at the moment the external force is removed.  Does removing the force cause the object to stop moving? Explain your reasoning.  Describe the subsequent motion of the object.     Compare Solution Techniques   Describe how you could solve this problem without using the Laplace transform.  What information from the solution before would be needed to construct an initial value problem describing the motion after ?           Connecting Mathematics and Physical Behavior   Connect   Complete the following table by describing the mathematical or physical significance of each quantity or condition.    Quantity or condition  Significance                    Complex characteristic roots     Repeated characteristic roots     Transient response     Steady-state response     Resonance        Select a Technique   For each of the following models, identify a solution technique that you would consider using. Justify your choices without solving the equations.        Reflect on the Model   Identify at least two assumptions that we made when constructing our mass-spring model.  Describe a physical situation in which one of these assumptions might no longer be reasonable.  How might violating that assumption change the differential equation or the behavior of its solutions?     Synthesize   Explain how the coefficients, initial conditions, and forcing term of a second-order linear differential equation contribute to the behavior of the system that it models.           Additional Practice: Mechanical Systems   Free Motion   A two-kilogram object is attached to a spring with spring constant eight newtons per meter. The object is displaced three meters in the positive direction and released from rest. Assume that there is no damping.  Construct and solve an initial value problem describing its motion. Determine the amplitude, period, and maximum speed of the object.     Damped Motion   A one-kilogram object is attached to a spring with spring constant nine newtons per meter. The damping coefficient is six newton-seconds per meter.  The object is displaced two meters in the positive direction and released from rest.  Construct and solve an initial value problem describing its motion. Classify the damping and describe the long-term behavior of the object.     Constant Forcing   A one-kilogram object is attached to a spring with spring constant two newtons per meter. The damping coefficient is three newton-seconds per meter.  The object is initially at rest at its equilibrium position when a constant external force of six newtons is applied.  Construct and solve an initial value problem describing its motion. Determine the limiting displacement of the object and explain its physical significance.     Design a System   An engineer wants a two-kilogram mass attached to a spring with spring constant eighteen newtons per meter to exhibit critical damping.  Determine the required damping coefficient. Explain how your answer follows from the characteristic equation.           Additional Practice: Electrical Systems   Second-order differential equations also arise in the study of electrical circuits.  Consider a series circuit containing an inductor, a resistor, a capacitor, and a voltage source. Let denote the charge on the capacitor at time .  The current in the circuit is given by .  The voltage drops across the inductor, resistor, and capacitor are given by the following expressions.   Here, denotes inductance, denotes resistance, and denotes capacitance. Let denote the voltage supplied by the source.    Construct   According to Kirchhoff's voltage law, the sum of the voltage drops around the circuit equals the voltage supplied by the source.  Construct a differential equation describing the charge on the capacitor.     Compare Models   Compare your differential equation to the mass-spring equation. Identify the electrical quantities corresponding to the following mechanical quantities.    Mechanical quantity  Electrical quantity                               Solve   Suppose that and that the voltage source supplies a constant voltage of six volts. Initially, the capacitor is uncharged and there is no current in the circuit.  Construct and solve an initial value problem describing the charge on the capacitor.  Determine an expression for the current in the circuit.     Interpret   Determine the limiting charge on the capacitor and the limiting current in the circuit.  Compare your results to those obtained for the mechanical system subjected to constant forcing.  Explain how two physically different systems can exhibit mathematically equivalent behavior.      "
 },
 {
   "id": "worksheet-SO6-2",
@@ -5272,7 +6352,7 @@ var ptx_lunr_docs = [
   "type": "Worksheet Exercise",
   "number": "4.6.1",
   "title": "Modeling a Mass-Spring System.",
-  "body": " Modeling a Mass-Spring System   Consider an object of mass attached to a spring on a horizontal surface. The object is also attached to a damper, which resists its motion.  Let denote the displacement of the object from its equilibrium position at time , with positive displacement measured to the right.               m             Spring, k       Damper, c     F(t)       x(t)   Equilibrium            According to Hooke's law, the force exerted by the spring is proportional to the displacement from equilibrium. Assume that the damping force is proportional to the velocity of the object.    Analyze the Forces   Let denote the spring constant and let denote the damping coefficient.  Complete the following table. Pay particular attention to the direction of each force.    Force  Expression  Direction    Spring force      Damping force      External force         Construct   Recall Newton's second law:   Use your expressions for the individual forces to construct a differential equation describing the motion of the object.  Rearrange your equation so that the external force appears alone on the right-hand side.     Interpret   Describe the physical meaning of each of the following conditions.      .     .     .     .     Explain why knowing the initial position alone is insufficient to determine the subsequent motion of the object.    "
+  "body": " Modeling a Mass-Spring System   Consider an object of mass attached to a spring on a horizontal surface. The object is also attached to a damper, which resists its motion.  Let denote the displacement of the object from its equilibrium position at time , with positive displacement measured to the right.           Spring: k        Damper: c      m      F(t)     Positive displacement      According to Hooke's law, the force exerted by the spring is proportional to the displacement from equilibrium. Assume that the damping force is proportional to the velocity of the object.    Analyze the Forces   Let denote the spring constant and let denote the damping coefficient.  Complete the following table. Pay particular attention to the direction of each force.    Force  Expression  Direction    Spring force      Damping force      External force         Construct   Recall Newton's second law:   Use your expressions for the individual forces to construct a differential equation describing the motion of the object.  Rearrange your equation so that the external force appears alone on the right-hand side.     Interpret   Describe the physical meaning of each of the following conditions.      .     .     .     .     Explain why knowing the initial position alone is insufficient to determine the subsequent motion of the object.    "
 },
 {
   "id": "SO6-investigation-2",
@@ -5353,7 +6433,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "5.1",
   "title": "SD1: Matrix Essentials",
-  "body": " SD1: Matrix Essentials     I can use matrix algebra to compute linear combinations, products of matrices, and determinants of matrices, as well as determine when these are not possible.      In the previous two modules, we have primarily concerned ourselves with differential equations involving a single dependent variable. However, there are many situations in which we are interested in the behavior of several quantities whose rates of change depend on one another. To describe the behavior of such quantities, we will need to consider systems of differential equations.  In fact, the differential equations that we considered in Module SO can themselves be expressed as systems of first-order differential equations. For example, consider the second-order differential equation Suppose that we introduce two new dependent variables, and . Notice that As a result, our second-order differential equation can be expressed as the system of first-order differential equations We can organize the coefficients of the dependent variables into an array of numbers: This array is an example of a matrix. As we will see throughout this module, matrices provide us with a convenient way of representing systems of differential equations and a means of determining their solutions.  Before we begin our study of systems of differential equations, we will develop some of the mathematical tools necessary to work with matrices.    Matrices   Matrix  matrix (definition)  matrix (square)   A matrix is a rectangular array of entries of the form where represents the number of rows in the matrix and represents the number of columns in the matrix. We refer to such a matrix as an matrix.  The entry represents the entry located in the th row and the th column of the matrix.  If , i.e. the number of rows and columns are the same, then we say that the matrix is a square matrix .      An example of a matrix is given by Notice that , since is located in the second row and third column of the matrix. Similarly, and .     Column Vector  vector (column)   An matrix, i.e. a matrix consisting of a single column, is called a column vector . We will typically denote such a vector by If the entries of are real numbers, then we say that .  Similarly, a matrix is called a row vector .     Throughout this module, we will frequently use column vectors to organize the dependent variables in a system of differential equations. For example, if we are interested in the behavior of two quantities, and , then we can represent these quantities by the vector Rather than considering each quantity separately, we can consider the behavior of the vector .    Zero Matrix  matrix (zero)   An matrix whose entries are all zero is called a zero matrix . We will denote the zero matrix by when its dimensions are understood.  Similarly, a column vector whose entries are all zero is called the zero vector and is denoted by .     Identity Matrix  matrix (identity)   A special, particularly useful matrix is called the identity matrix . The identity matrix, denoted , is the matrix with 1s along the main diagonal and 0s everywhere else:   We will most frequently use , the identity matrix: We will often drop the subscript and simply refer to the identity matrix as when its dimensions are understood.      Matrix Algebra  Much like we can perform arithmetic operations on numbers, we can perform arithmetic operations on matrices. However, unlike arithmetic operations on real numbers, the dimensions of the matrices involved will determine whether certain operations are possible.   Adding\/Subtracting Matrices  Let and be two matrices. We define their sum\/difference to be That is, we add or subtract the corresponding entries of the two matrices.  Two matrices can be added or subtracted only if they have the same dimensions. The resulting matrix has the same dimensions as the original two matrices.     Let and Since both matrices are matrices, we can compute their sum: Similarly, their difference is given by       Suppose that and Notice that both matrices contain six entries. However, since is a matrix and is a matrix, neither nor is defined.     Scalar Multiplication of Matrices  Any matrix can be multiplied by a scalar value by multiplying each entry by the scalar: Notice that scalar multiplication does not change the dimensions of the matrix.     For matrix and scalar , we have      Linear Combination  linear combination   Let be matrices of the same dimensions and let be scalars. An expression of the form is called a linear combination of the matrices .      Suppose that To compute the linear combination , we first perform the scalar multiplications and then subtract the resulting matrices:       Since column vectors are matrices, we can also form linear combinations of vectors. For example, let Then      Recall that when solving linear homogeneous differential equations in Module SO, we expressed the general solution as a linear combination of solutions to the differential equation: When we begin solving systems of linear homogeneous differential equations, we will similarly express our general solutions as linear combinations of vector-valued solutions: Thus, the notion of a linear combination will continue to play an important role in our study of differential equations.     Matrix Multiplication  Unlike addition and subtraction of matrices, multiplication of matrices is not performed by multiplying corresponding entries. To understand how we multiply two matrices, we will first consider how we multiply a matrix and a column vector.   Multiplication of a Matrix and a Vector  Let be an matrix and let be an column vector. We define their product to be the column vector That is, each entry of the resulting vector is obtained by taking the dot product of a row of and the vector .  The number of columns of must be equal to the number of entries in for the product to be defined.     Let Then       Let Since is a matrix and is a matrix, their product is a matrix: Notice that the product of a matrix and a vector does not necessarily result in a vector with the same number of entries as the original vector.     There is another way in which we can interpret the product of a matrix and a column vector. Suppose that Then That is, the product can be interpreted as a linear combination of the columns of , where the coefficients of the linear combination are the entries of .     Suppose that Consider the vectors Multiplying each of these vectors by gives and Notice that is the first column of and is the second column of .  Now consider an arbitrary vector Then Thus, if we know how acts on the vectors and , then we know how acts on any vector in .     Geometrically, we can think of a matrix as transforming a vector into another vector. Such a transformation may change the magnitude of a vector, the direction of a vector, or both. It may also transform a nonzero vector into the zero vector.   The geometric interpretation of matrix-vector multiplication.       \\vec{v}    A\\vec{v}            As we will see in the next section, we will be particularly interested in nonzero vectors whose images under multiplication by a matrix are scalar multiples of the original vectors.    Multiplication of Two Matrices  Let be an matrix and be an matrix. We define their product to be the matrix given by In particular, the entry in the th row and th column of is given by That is, the entry is obtained by taking the dot product of the th row of and the th column of .  Notice that the number of columns of must be equal to the number of rows of . The resulting matrix has the same number of rows as and the same number of columns as :     We can also think of the product of two matrices in terms of matrix-vector multiplication. Suppose that the columns of are given by the vectors . Then and Thus, multiplying by on the left is equivalent to multiplying each of the columns of by .     If (which is a matrix) and (which is a matrix), then their product is the matrix   Since the number of columns of is equal to the number of rows of , we can also compute the product . However, the resulting matrix will be a matrix: Notice that not only are the products and different matrices, but they also have different dimensions.      Let and Then Since and are both matrices, we can compute as well: Notice that even though and have the same dimensions, .      Let Since is a matrix and is a matrix, the product is defined: However, the product is not defined, since the number of columns of is not equal to the number of rows of .     Matrix multiplication is, in general, not commutative. That is, even when both and are defined, they need not be equal.  When considering the products and , there are several possibilities:   Neither product is defined.    One product is defined while the other is not.    Both products are defined but have different dimensions.    Both products are defined and have the same dimensions but are not equal.    Both products are defined and are equal.       Properties of Matrix Multiplication  Although matrix multiplication is not, in general, commutative, it does satisfy several familiar properties of multiplication. Assuming that the matrices involved have appropriate dimensions, we have the following:   Matrix multiplication is associative:     Matrix multiplication distributes over matrix addition:     If is a scalar, then     If is an matrix, then         To understand why the identity matrix is referred to as the identity matrix, consider an arbitrary matrix Then Similarly, Thus, the identity matrix plays a role in matrix multiplication similar to that of the number 1 in multiplication of real numbers.     The associative property of matrix multiplication also has a geometric interpretation. Suppose that we first transform a vector by multiplying it by and then transform the resulting vector by multiplying it by . The resulting vector is given by Thus, the product represents the transformation obtained by first applying and then applying .  From this perspective, it is perhaps less surprising that matrix multiplication is not, in general, commutative. Performing two transformations in a different order may result in a different transformation.     Let us return to the system of differential equations that we considered at the beginning of this section: If we let then we can represent the rates of change of the two dependent variables by the vector Notice that If we let then our system of differential equations can be expressed as   Notice that the matrix transforms the vector of dependent variables into the vector of their rates of change. For example, suppose that at some time we have Then That is, at this particular time, is increasing at a rate of 2 units per unit of time, while is decreasing at a rate of 8 units per unit of time.  Much like a first-order differential equation provides us with information about the rate of change of a single dependent variable, a system of first-order differential equations provides us with information about the rates of change of several dependent variables.      Determinants  In the previous subsection, we saw that we can interpret multiplication by a matrix as a transformation of vectors. In addition to transforming individual vectors, a square matrix can transform regions in space. We will now introduce a quantity which describes how a matrix transforms such regions.   Determinant  determinant   The determinant of a square matrix , denoted by , is a scalar value associated with the transformation described by .  Geometrically, the absolute value of the determinant of a real matrix describes the factor by which the matrix scales area, volume, or their higher-dimensional analogues. If the determinant is nonzero, its sign indicates whether the transformation preserves or reverses orientation.  The determinant is only defined for (square) matrices.  The determinant of a matrix is given by   The determinant of a matrix is given by       Let Then and   Geometrically, scales area by a factor of 26 and preserves orientation, while scales volume by a factor of 4 and reverses orientation.      Suppose that Since is a matrix, it is not a square matrix. Thus, is not defined.      To understand the geometric interpretation of the determinant, consider the matrix Suppose that we consider the unit square in whose vertices are given by Multiplying each of these vectors by gives the vectors respectively.  Thus, multiplication by transforms the unit square into a parallelogram. The determinant of is given by Since the area of the original square is 1, the area of the resulting parallelogram is 3.   Multiplication by transforms the unit square into a parallelogram whose area is three times the area of the original square.               A            Area = 1  Area = 3              Further, any region in having area is transformed by into a region having area .      Now consider the matrix Multiplying the vectors corresponding to the vertices of the unit square by gives respectively.  Notice that all four of the resulting vectors lie along the same line. Rather than transforming the unit square into a parallelogram, the matrix transforms the unit square into a line segment.  The determinant of is given by This is consistent with our geometric interpretation of the determinant, since the resulting line segment has zero area.   Multiplication by transforms the unit square into a line segment. The resulting region has zero area.               B            Area = 1  Area = 0                  In fact, consider what happens when we multiply an arbitrary vector by : Regardless of the values of and , the resulting vector lies along the line whose equation is . Thus, multiplication by collapses the entire plane onto a line.     Singular and Nonsingular Matrices  matrix (singular)  matrix (nonsingular)   A square matrix is said to be singular if If , then the matrix is said to be nonsingular .     In the preceding examples, we saw that multiplication by a singular matrix may transform a two-dimensional region into a one-dimensional region. In particular, distinct vectors may be transformed into the same vector.  Consider again the singular matrix Notice that That is, multiplication by transforms a nonzero vector into the zero vector.  This is not a coincidence. The existence of a nonzero vector which is transformed into the zero vector is closely related to whether or not a matrix is singular.    Determinants and Nonzero Solutions   Let be an matrix. The following statements are equivalent:    .     is singular.    There exists a nonzero vector such that .     Equivalently, if , then the only solution to is .      Consider the matrices We would like to determine whether there are nonzero vectors which are transformed into the zero vector by either of these matrices.  For the matrix , we have Since , we know by that the only solution to is .  To see this algebraically, notice that gives us the system of equations Solving this system gives .  For the matrix , we have Thus, we know that there is at least one nonzero vector such that . To determine such a vector, we consider This gives us the system of equations Notice that the first equation is simply twice the second equation. Thus, we only need to satisfy the equation If we let , then the solutions are given by Thus, there are infinitely many vectors which are transformed into the zero vector by , including infinitely many nonzero vectors.     Although we can interpret the determinant geometrically, its primary use throughout the remainder of this module will be algebraic. In particular, we will frequently use the determinant to determine whether there are nonzero solutions to equations involving matrices and vectors.  The relationship described in will be particularly important when we begin our discussion of eigenvalues and eigenvectors in the next section.    "
+  "body": " SD1: Matrix Essentials     I can use matrix algebra to compute linear combinations, products of matrices, and determinants of matrices, as well as determine when these are not possible.      In our study of first-order differential equations, we investigated relationships between a quantity and its rate of change.  In our study of second-order differential equations, we encountered situations in which understanding the behavior of a quantity required information about both the quantity and its rate of change.  We will now investigate situations in which several interrelated quantities evolve simultaneously. Rather than studying the evolution of each quantity separately, we will investigate how the quantities evolve together.  To do so, we need mathematical objects that allow us to represent several quantities and the relationships among them.  Our guiding question is:   How can we represent and manipulate relationships among several quantities simultaneously?        Representing States and Relationships  Recall the mass-spring-damper system described by the differential equation   Knowing the displacement of the mass at a particular instant is not generally sufficient to determine its subsequent motion. We also need to know its velocity.  If we let , then the original differential equation can be expressed using two first-order differential equations:   Rather than treating displacement and velocity as separate quantities, we can collect them into a single mathematical object:    State Vector   A state vector is a vector whose components represent the quantities used to describe the state of a system.    The state vector describes the current state of the system. Its derivative describes how that state is changing:    Distinguishing State and Rate of Change   Consider the unforced mechanical system satisfying   If , then   Suppose that, at a particular instant, the displacement and velocity are given by   At this instant,   Although the displacement is not instantaneously changing, the velocity is changing. The mass is accelerating toward equilibrium.   The state vector describes the current displacement and velocity. The rate vector describes how those quantities are instantaneously changing.            \\mathbf{x}    A\\mathbf{x}    (1,0)              Notice that the coefficients in the equations can be organized into a rectangular array:   Each row describes how one rate of change depends on the state variables, while each column describes how one state variable contributes to the rates of change.   Matrix  matrix   A matrix is a rectangular array of entries arranged in rows and columns:   A matrix with rows and columns is called an matrix. The entry is the entry in row and column .  If , then is called a square matrix .     Dimensions and Entries   The matrix is a matrix.  For example, and .    A column vector can be regarded as a matrix having one column. Similarly, a row vector can be regarded as a matrix having one row.   Identity Matrix   The  identity matrix , denoted by , is the square matrix whose diagonal entries are one and whose remaining entries are zero:   In our study of systems, we will frequently use When its dimensions are understood, we will simply write .         Matrix Algebra  Matrices allow us to organize several quantities into a single mathematical object. We now need operations that allow us to manipulate those objects while preserving the relationships they represent.    Linear Combinations  Suppose two vectors describe separate contributions to the rate of change of a system.  If those contributions are then their combined contribution is   If the first contribution is twice as large as originally described, then the combined contribution becomes   These operations extend naturally to matrices of arbitrary dimensions.   Addition and Subtraction of Matrices  Let and be two matrices. Their sum and difference are defined entrywise:   Matrix addition and subtraction are defined only when the matrices have identical dimensions.    Scalar Multiplication  If is a matrix and is a scalar, then   Scalar multiplication does not change the dimensions of a matrix.    Linear Combination   Let be matrices having identical dimensions, and let be scalars.  An expression of the form is called a linear combination of the matrices.    Since vectors can be regarded as matrices, this definition also describes linear combinations of vectors.   A linear combination of two vectors can be constructed by scaling the individual vectors and adding them.    By varying the coefficients in a linear combination, we can construct different vectors from the same collection of original vectors.  An important question is whether every vector in a given space can be constructed using linear combinations of a particular collection of vectors. We will return to this question in the next section.    Let Compute .    Applying scalar multiplication and matrix subtraction gives       Let Compute and .          Linear combinations will play a central role in our study of systems of differential equations.  Just as we constructed solutions to linear homogeneous differential equations by combining simpler solutions, we will construct solutions to systems by taking linear combinations of vector-valued solutions.      Matrix-Vector Multiplication  Recall the system   We can represent the relationships between the state variables and their rates of change using the matrix   We want an operation that combines this matrix with the state vector to produce the corresponding rate vector.  This motivates the matrix-vector product:    Matrix-Vector Multiplication  If is an matrix and is an column vector, then is an column vector.  Its entries are given by   Each entry of the resulting vector is obtained by taking the dot product of a row of with .     Let Compute .    Since is a matrix and is a vector, the product is defined.       There is another useful way to interpret matrix-vector multiplication.  If then   Thus, a matrix-vector product is a linear combination of the columns of the matrix.   Two Interpretations of a Matrix-Vector Product  A matrix-vector product can be interpreted in two complementary ways:   Each row of the matrix determines one component of the output vector.    The output vector is a linear combination of the columns of the matrix, with coefficients given by the input vector.      The first interpretation emphasizes computation, while the second emphasizes the structure of the resulting vector.   Interpreting the Columns of a Matrix   Consider   Compute     The first two products give the columns of the matrix:   The third product gives a linear combination of those columns:        Matrices as Transformations  Multiplying a vector by a matrix produces another vector. We can therefore interpret a matrix as describing a transformation from one vector space to another.  For an matrix, this transformation takes the form   In particular, a matrix transforms vectors in the plane into other vectors in the plane.   Stretching and Compressing   Consider the matrix For an arbitrary vector,   This transformation doubles the horizontal component and halves the vertical component.     Rotation   Consider the matrix Since this matrix describes a counterclockwise rotation through an angle of .     Investigate how a fixed matrix transforms different input vectors.    Matrix transformations preserve linear combinations. In particular,   This means that transforming a linear combination produces the same result as transforming the individual vectors and then forming the corresponding linear combination.  This property is what makes a matrix transformation a linear transformation.   A matrix generally changes both the magnitude and direction of a vector. However, certain nonzero vectors may be transformed into scalar multiples of themselves.  These special vectors will become particularly important when we investigate how systems of differential equations evolve.      Multiplication of Matrices  If a matrix describes a transformation, what happens when we perform two matrix transformations successively?  Suppose that we first transform a vector using a matrix , and then transform the resulting vector using a matrix .  The resulting vector is   We want to represent this composition of transformations using a single matrix, denoted by , so that    Matrix Multiplication  Let be an matrix and be an matrix.  Their product is the matrix whose entries are given by   The entry in row and column of is the dot product of row of with column of .   The dimensions of the matrices determine whether the product is defined:   The inner dimensions must agree. The outer dimensions determine the dimensions of the product.   Rectangular Matrix Products   Let Determine whether and are defined, and compute each product that is defined.    The dimensions of and are and , respectively.  Therefore, both products are defined, but their dimensions differ: and      Order of Matrix Multiplication   Consider the matrices   Matrix describes a horizontal stretch, while matrix describes a counterclockwise rotation.  Compute and .    Computing the two products gives   Rotating a vector and then stretching it horizontally does not generally produce the same vector as stretching it horizontally and then rotating it.     Compare the results of applying two matrix transformations in different orders.     Properties of Matrix Multiplication  Whenever the indicated operations are defined, matrix multiplication satisfies the following properties:   Associativity: .    Distributivity: and .    Compatibility with scalar multiplication: .    Identity: if is an matrix, then .     Matrix multiplication is not generally commutative. Even when both products are defined, we may have .     Suppose is a matrix, is a matrix, and is a matrix.  Determine which of the following expressions are defined. For each expression that is defined, determine its dimensions.                  Undefined    Undefined    Undefined             Determinants  We have seen that matrices describe transformations of vectors. We now investigate how these transformations affect collections of vectors.    Transforming Regions of Space  Consider the unit square whose vertices are   Let   Under the transformation described by , the standard coordinate vectors become   These transformed vectors are precisely the columns of .  Since matrix transformations preserve linear combinations, the remaining nonzero vertex of the unit square is transformed according to   Consequently, the unit square is transformed into a possibly degenerate parallelogram determined by the columns of .  The area of this parallelogram is   The expression also contains information about whether the transformation preserves or reverses orientation.   Determinant  determinant   The determinant of a square matrix , denoted by , is the scalar describing the signed area or volume scaling associated with its linear transformation.  For a matrix,   The determinant is defined only for square matrices.     Investigate how the columns of a matrix determine the transformation of the unit square and how the determinant describes that transformation.     Geometric Interpretation of the Determinant  Let be a square matrix. The magnitude of its determinant describes area or volume scaling:   If , the transformation increases area or volume.    If , the transformation decreases area or volume.    If , the transformation preserves area or volume.     The sign of the determinant describes orientation:   If , the transformation preserves orientation.    If , the transformation reverses orientation.     If , the transformation collapses space into a lower-dimensional subspace.    Preserving area does not necessarily mean preserving lengths, angles, or shape.  For example, the matrix has determinant one, but it transforms the unit square into a rectangle.     Compute the determinant of each matrix and interpret its geometric meaning:     For matrix , Thus, the transformation increases area by a factor of and preserves orientation.  For matrix , Thus, the transformation preserves area but reverses orientation.       Singularity and the Collapse of Space  Of particular interest in our study of systems is the situation in which the determinant of a matrix is zero.  Consider the matrices   Their determinants are   The transformation described by stretches the plane vertically. Every vector in the plane can be obtained as an output of this transformation.  The transformation described by behaves differently. For an arbitrary vector,   Every output vector lies on the same line through the origin. The transformation collapses the plane into a one-dimensional subspace.  We can understand why this happens by examining the columns of . Its second column is twice its first:   Every output of the transformation is a linear combination of these two columns. However, because the columns lie on the same line, their linear combinations cannot produce vectors outside that line.  Furthermore, different input vectors can produce the same output vector. For example,   Consequently, knowing the output vector does not allow us to uniquely recover the input vector.   Singular and Nonsingular Matrices   A square matrix is called singular if .  If , then is called nonsingular .    A singular matrix describes a transformation that loses information about its input. A nonsingular matrix describes a transformation for which the original input can be uniquely recovered.  The matrix describing the reverse of a nonsingular matrix transformation is called its inverse.   Inverse Matrix   An inverse of a square matrix is a matrix satisfying      Invertibility and Determinants   A square matrix has an inverse if and only if .    For our purposes, we are primarily interested in whether an inverse exists, rather than in computing the inverse itself.     Nonzero Solutions to Homogeneous Matrix Equations  Consider the matrix equation where is a square matrix.  Regardless of the entries of , the zero vector is always a solution:   We refer to this solution as the trivial solution .  However, we are interested in whether there are any nonzero vectors that are transformed into the zero vector.   A Nonsingular Coefficient Matrix   Determine all solutions to     Performing matrix-vector multiplication gives   Therefore, and . The only solution is the trivial solution.  Notice that the determinant of the coefficient matrix is nonzero.     A Singular Coefficient Matrix   Determine all solutions to     The matrix equation corresponds to the system   Both equations describe the same relationship. Solving for gives   Letting , we obtain the family of solution vectors   Unlike the preceding example, there are infinitely many solutions, including infinitely many nonzero solutions.  Notice that the determinant of the coefficient matrix is zero.    These examples suggest a relationship between the determinant of a matrix and the existence of nonzero solutions to a homogeneous matrix equation.   Singularity and Nonzero Solutions   Let be an matrix. The equation has a nonzero solution if and only if .    To understand why this relationship holds, suppose first that is nonsingular. Then its inverse exists.  Multiplying both sides of the equation by gives   Therefore, a nonsingular matrix cannot transform a nonzero vector into the zero vector.  On the other hand, a singular matrix describes a transformation that is not one-to-one. Consequently, there exist distinct vectors and such that   Since matrix transformations preserve linear combinations,   Because , the vector is nonzero. Thus, a singular matrix must transform at least one nonzero vector into the zero vector.   Equivalent Interpretations of Singularity  For a square matrix , the following statements are equivalent:    .    The matrix is singular.    The inverse of does not exist.    The transformation described by collapses space into a lower-dimensional subspace.    The equation has a nonzero solution.       Using a Determinant to Determine the Existence of Solutions   Consider the family of matrices   Determine all values of for which the equation has a nonzero solution.    A nonzero solution exists precisely when the coefficient matrix is singular.  Therefore, we require   When , the equation becomes   The resulting solution family is   For every other value of , the only solution is the trivial solution.    Notice that we were able to determine when nonzero solutions exist without first solving the matrix equation.  This distinction between determining whether solutions exist and determining the solutions themselves will become particularly important in our study of systems of differential equations.     Determinants in Higher Dimensions  The determinant of a matrix describes signed volume scaling in three-dimensional space.  Just as the columns of a matrix determine a parallelogram, the columns of a matrix determine a parallelepiped.  If the determinant is zero, the parallelepiped has zero volume, and the transformation collapses three-dimensional space into a lower-dimensional subspace.   Determinant of a Three-by-Three Matrix  If then   This method of computing the determinant is called cofactor expansion along the first row.     Compute the determinant of     Expanding along the first row gives   Thus, the transformation scales volume by a factor of four and reverses orientation. Since the determinant is nonzero, the matrix is nonsingular.    Cofactor expansion can be extended recursively to square matrices of larger dimensions. However, our study of systems will primarily involve matrices.     Properties of Determinants   Determinant Properties  Let and be matrices.    .     .     .    The determinant of a triangular matrix is the product of its diagonal entries.      Several of these properties can be understood geometrically.  If two transformations are applied successively, their signed scaling factors multiply. This explains why   Similarly, scaling every coordinate by a factor of scales area by and volume by . More generally, the signed scaling factor in dimensions is .   The determinant does not generally preserve addition. In particular, in general.     Suppose and are matrices satisfying   Determine , , and .    Applying the determinant properties gives   All three resulting matrices are nonsingular.      Suppose and are square matrices of the same dimensions.  If is singular, can be nonsingular? Explain your reasoning.    No. Since is singular, . Therefore, Consequently, must also be singular.          Representing Systems of Differential Equations  We now return to the problem that motivated our development of matrix algebra.  Consider a system of differential equations of the form   Introducing the state vector allows us to represent the entire system using a single matrix equation:    Matrix Representation of a Linear System  A homogeneous linear system with constant coefficients can be written as where is the state vector and is the coefficient matrix.  The matrix describes how the current state of the system determines its instantaneous rate of change.    From a Scalar Equation to a System   Represent the differential equation as a first-order system in matrix form.    Let . Then   Consequently,     If an external influence acts on the system, then its matrix representation may take the form   The term describes the contribution of the current state to its rate of change, while describes the contribution of external influences.   Including External Influences   The mechanical system can be represented as where .     The matrix does not directly transform the current state into a future state. Instead, it transforms the current state into its instantaneous rate of change for the homogeneous system.  Determining how these instantaneous changes accumulate over time is the differential equation problem that we must still solve.        Looking Ahead: Special Directions of Change  Consider again the homogeneous system   Suppose the current state of the system is described by the vector   The corresponding rate vector is   Similarly, for the state vector we obtain   In both cases, the rate vector is a scalar multiple of the state vector.  Moreover, since matrix transformations preserve scalar multiplication, the same relationship holds for every state on the corresponding line through the origin:   These relationships suggest that the evolution of a system may be particularly simple along certain directions.  This raises several questions:   How can we identify nonzero vectors that are transformed into scalar multiples of themselves?    How can we determine the corresponding scalar multiples?    Can arbitrary states be represented as linear combinations of these special vectors?     In the next section, we will investigate these questions and begin to develop the mathematical tools needed to solve systems of differential equations.   "
 },
 {
   "id": "sd1-2",
@@ -5365,49 +6445,40 @@ var ptx_lunr_docs = [
   "body": "   I can use matrix algebra to compute linear combinations, products of matrices, and determinants of matrices, as well as determine when these are not possible.    "
 },
 {
+  "id": "def-state-vector",
+  "level": "2",
+  "url": "sd1.html#def-state-vector",
+  "type": "Definition",
+  "number": "5.1.1",
+  "title": "State Vector.",
+  "body": " State Vector   A state vector is a vector whose components represent the quantities used to describe the state of a system.   "
+},
+{
+  "id": "sec-matrices-8",
+  "level": "2",
+  "url": "sd1.html#sec-matrices-8",
+  "type": "Example",
+  "number": "5.1.2",
+  "title": "Distinguishing State and Rate of Change.",
+  "body": " Distinguishing State and Rate of Change   Consider the unforced mechanical system satisfying   If , then   Suppose that, at a particular instant, the displacement and velocity are given by   At this instant,   Although the displacement is not instantaneously changing, the velocity is changing. The mass is accelerating toward equilibrium.   The state vector describes the current displacement and velocity. The rate vector describes how those quantities are instantaneously changing.            \\mathbf{x}    A\\mathbf{x}    (1,0)             "
+},
+{
   "id": "def-matrix",
   "level": "2",
   "url": "sd1.html#def-matrix",
   "type": "Definition",
-  "number": "5.1.1",
-  "title": "Matrix.",
-  "body": " Matrix  matrix (definition)  matrix (square)   A matrix is a rectangular array of entries of the form where represents the number of rows in the matrix and represents the number of columns in the matrix. We refer to such a matrix as an matrix.  The entry represents the entry located in the th row and the th column of the matrix.  If , i.e. the number of rows and columns are the same, then we say that the matrix is a square matrix .   "
-},
-{
-  "id": "sec-matrices-3",
-  "level": "2",
-  "url": "sd1.html#sec-matrices-3",
-  "type": "Example",
-  "number": "5.1.2",
-  "title": "",
-  "body": "  An example of a matrix is given by Notice that , since is located in the second row and third column of the matrix. Similarly, and .   "
-},
-{
-  "id": "def-column-vector",
-  "level": "2",
-  "url": "sd1.html#def-column-vector",
-  "type": "Definition",
-  "number": "5.1.3",
-  "title": "Column Vector.",
-  "body": " Column Vector  vector (column)   An matrix, i.e. a matrix consisting of a single column, is called a column vector . We will typically denote such a vector by If the entries of are real numbers, then we say that .  Similarly, a matrix is called a row vector .   "
-},
-{
-  "id": "sec-matrices-5",
-  "level": "2",
-  "url": "sd1.html#sec-matrices-5",
-  "type": "Remark",
   "number": "5.1.4",
-  "title": "",
-  "body": " Throughout this module, we will frequently use column vectors to organize the dependent variables in a system of differential equations. For example, if we are interested in the behavior of two quantities, and , then we can represent these quantities by the vector Rather than considering each quantity separately, we can consider the behavior of the vector .  "
+  "title": "Matrix.",
+  "body": " Matrix  matrix   A matrix is a rectangular array of entries arranged in rows and columns:   A matrix with rows and columns is called an matrix. The entry is the entry in row and column .  If , then is called a square matrix .   "
 },
 {
-  "id": "def-zero-matrix",
+  "id": "sec-matrices-12",
   "level": "2",
-  "url": "sd1.html#def-zero-matrix",
-  "type": "Definition",
+  "url": "sd1.html#sec-matrices-12",
+  "type": "Example",
   "number": "5.1.5",
-  "title": "Zero Matrix.",
-  "body": " Zero Matrix  matrix (zero)   An matrix whose entries are all zero is called a zero matrix . We will denote the zero matrix by when its dimensions are understood.  Similarly, a column vector whose entries are all zero is called the zero vector and is denoted by .   "
+  "title": "Dimensions and Entries.",
+  "body": " Dimensions and Entries   The matrix is a matrix.  For example, and .   "
 },
 {
   "id": "def-identity-matrix",
@@ -5416,277 +6487,313 @@ var ptx_lunr_docs = [
   "type": "Definition",
   "number": "5.1.6",
   "title": "Identity Matrix.",
-  "body": " Identity Matrix  matrix (identity)   A special, particularly useful matrix is called the identity matrix . The identity matrix, denoted , is the matrix with 1s along the main diagonal and 0s everywhere else:   We will most frequently use , the identity matrix: We will often drop the subscript and simply refer to the identity matrix as when its dimensions are understood.   "
-},
-{
-  "id": "sec-matrix-algebra-4",
-  "level": "2",
-  "url": "sd1.html#sec-matrix-algebra-4",
-  "type": "Example",
-  "number": "5.1.7",
-  "title": "",
-  "body": "  Let and Since both matrices are matrices, we can compute their sum: Similarly, their difference is given by    "
-},
-{
-  "id": "sec-matrix-algebra-5",
-  "level": "2",
-  "url": "sd1.html#sec-matrix-algebra-5",
-  "type": "Example",
-  "number": "5.1.8",
-  "title": "",
-  "body": "  Suppose that and Notice that both matrices contain six entries. However, since is a matrix and is a matrix, neither nor is defined.   "
-},
-{
-  "id": "sec-matrix-algebra-7",
-  "level": "2",
-  "url": "sd1.html#sec-matrix-algebra-7",
-  "type": "Example",
-  "number": "5.1.9",
-  "title": "",
-  "body": "  For matrix and scalar , we have    "
+  "body": " Identity Matrix   The  identity matrix , denoted by , is the square matrix whose diagonal entries are one and whose remaining entries are zero:   In our study of systems, we will frequently use When its dimensions are understood, we will simply write .   "
 },
 {
   "id": "def-matrix-linear-combination",
   "level": "2",
   "url": "sd1.html#def-matrix-linear-combination",
   "type": "Definition",
-  "number": "5.1.10",
+  "number": "5.1.7",
   "title": "Linear Combination.",
-  "body": " Linear Combination  linear combination   Let be matrices of the same dimensions and let be scalars. An expression of the form is called a linear combination of the matrices .   "
+  "body": " Linear Combination   Let be matrices having identical dimensions, and let be scalars.  An expression of the form is called a linear combination of the matrices.   "
 },
 {
-  "id": "sec-matrix-algebra-9",
+  "id": "fig-sd1-linear-combination",
   "level": "2",
-  "url": "sd1.html#sec-matrix-algebra-9",
+  "url": "sd1.html#fig-sd1-linear-combination",
+  "type": "Figure",
+  "number": "5.1.8",
+  "title": "",
+  "body": " A linear combination of two vectors can be constructed by scaling the individual vectors and adding them.   "
+},
+{
+  "id": "sec-matrix-algebra-3-13",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-algebra-3-13",
   "type": "Example",
+  "number": "5.1.9",
+  "title": "",
+  "body": "  Let Compute .    Applying scalar multiplication and matrix subtraction gives    "
+},
+{
+  "id": "sec-matrix-algebra-3-14",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-algebra-3-14",
+  "type": "Checkpoint",
+  "number": "5.1.10",
+  "title": "",
+  "body": "  Let Compute and .        "
+},
+{
+  "id": "sec-matrix-algebra-3-15",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-algebra-3-15",
+  "type": "Remark",
   "number": "5.1.11",
   "title": "",
-  "body": "  Suppose that To compute the linear combination , we first perform the scalar multiplications and then subtract the resulting matrices:    "
+  "body": " Linear combinations will play a central role in our study of systems of differential equations.  Just as we constructed solutions to linear homogeneous differential equations by combining simpler solutions, we will construct solutions to systems by taking linear combinations of vector-valued solutions.  "
 },
 {
-  "id": "sec-matrix-algebra-10",
+  "id": "sec-matrix-vector-products-7",
   "level": "2",
-  "url": "sd1.html#sec-matrix-algebra-10",
+  "url": "sd1.html#sec-matrix-vector-products-7",
   "type": "Example",
   "number": "5.1.12",
   "title": "",
-  "body": "  Since column vectors are matrices, we can also form linear combinations of vectors. For example, let Then    "
+  "body": "  Let Compute .    Since is a matrix and is a vector, the product is defined.      "
 },
 {
-  "id": "sec-matrix-algebra-11",
+  "id": "sec-matrix-vector-products-13",
   "level": "2",
-  "url": "sd1.html#sec-matrix-algebra-11",
-  "type": "Remark",
+  "url": "sd1.html#sec-matrix-vector-products-13",
+  "type": "Example",
   "number": "5.1.13",
-  "title": "",
-  "body": " Recall that when solving linear homogeneous differential equations in Module SO, we expressed the general solution as a linear combination of solutions to the differential equation: When we begin solving systems of linear homogeneous differential equations, we will similarly express our general solutions as linear combinations of vector-valued solutions: Thus, the notion of a linear combination will continue to play an important role in our study of differential equations.  "
+  "title": "Interpreting the Columns of a Matrix.",
+  "body": " Interpreting the Columns of a Matrix   Consider   Compute     The first two products give the columns of the matrix:   The third product gives a linear combination of those columns:    "
 },
 {
-  "id": "sec-matrix-multiplication-4",
+  "id": "sec-matrix-transformations-5",
   "level": "2",
-  "url": "sd1.html#sec-matrix-multiplication-4",
+  "url": "sd1.html#sec-matrix-transformations-5",
   "type": "Example",
   "number": "5.1.14",
-  "title": "",
-  "body": "  Let Then    "
+  "title": "Stretching and Compressing.",
+  "body": " Stretching and Compressing   Consider the matrix For an arbitrary vector,   This transformation doubles the horizontal component and halves the vertical component.   "
 },
 {
-  "id": "sec-matrix-multiplication-5",
+  "id": "sec-matrix-transformations-6",
   "level": "2",
-  "url": "sd1.html#sec-matrix-multiplication-5",
+  "url": "sd1.html#sec-matrix-transformations-6",
   "type": "Example",
   "number": "5.1.15",
-  "title": "",
-  "body": "  Let Since is a matrix and is a matrix, their product is a matrix: Notice that the product of a matrix and a vector does not necessarily result in a vector with the same number of entries as the original vector.   "
+  "title": "Rotation.",
+  "body": " Rotation   Consider the matrix Since this matrix describes a counterclockwise rotation through an angle of .   "
 },
 {
-  "id": "sec-matrix-multiplication-6",
+  "id": "fig-sd1-matrix-transformation",
   "level": "2",
-  "url": "sd1.html#sec-matrix-multiplication-6",
-  "type": "Remark",
+  "url": "sd1.html#fig-sd1-matrix-transformation",
+  "type": "Figure",
   "number": "5.1.16",
   "title": "",
-  "body": " There is another way in which we can interpret the product of a matrix and a column vector. Suppose that Then That is, the product can be interpreted as a linear combination of the columns of , where the coefficients of the linear combination are the entries of .  "
+  "body": " Investigate how a fixed matrix transforms different input vectors.   "
 },
 {
-  "id": "sec-matrix-multiplication-7",
+  "id": "sec-matrix-transformations-11",
   "level": "2",
-  "url": "sd1.html#sec-matrix-multiplication-7",
-  "type": "Example",
+  "url": "sd1.html#sec-matrix-transformations-11",
+  "type": "Remark",
   "number": "5.1.17",
   "title": "",
-  "body": "  Suppose that Consider the vectors Multiplying each of these vectors by gives and Notice that is the first column of and is the second column of .  Now consider an arbitrary vector Then Thus, if we know how acts on the vectors and , then we know how acts on any vector in .   "
+  "body": " A matrix generally changes both the magnitude and direction of a vector. However, certain nonzero vectors may be transformed into scalar multiples of themselves.  These special vectors will become particularly important when we investigate how systems of differential equations evolve.  "
 },
 {
-  "id": "sec-matrix-multiplication-8",
+  "id": "sec-matrix-products-9",
   "level": "2",
-  "url": "sd1.html#sec-matrix-multiplication-8",
-  "type": "Remark",
+  "url": "sd1.html#sec-matrix-products-9",
+  "type": "Example",
   "number": "5.1.18",
-  "title": "",
-  "body": " Geometrically, we can think of a matrix as transforming a vector into another vector. Such a transformation may change the magnitude of a vector, the direction of a vector, or both. It may also transform a nonzero vector into the zero vector.   The geometric interpretation of matrix-vector multiplication.       \\vec{v}    A\\vec{v}            As we will see in the next section, we will be particularly interested in nonzero vectors whose images under multiplication by a matrix are scalar multiples of the original vectors.  "
+  "title": "Rectangular Matrix Products.",
+  "body": " Rectangular Matrix Products   Let Determine whether and are defined, and compute each product that is defined.    The dimensions of and are and , respectively.  Therefore, both products are defined, but their dimensions differ: and    "
 },
 {
-  "id": "sec-matrix-multiplication-10",
+  "id": "sec-matrix-products-10",
   "level": "2",
-  "url": "sd1.html#sec-matrix-multiplication-10",
-  "type": "Remark",
+  "url": "sd1.html#sec-matrix-products-10",
+  "type": "Example",
+  "number": "5.1.19",
+  "title": "Order of Matrix Multiplication.",
+  "body": " Order of Matrix Multiplication   Consider the matrices   Matrix describes a horizontal stretch, while matrix describes a counterclockwise rotation.  Compute and .    Computing the two products gives   Rotating a vector and then stretching it horizontally does not generally produce the same vector as stretching it horizontally and then rotating it.   "
+},
+{
+  "id": "fig-sd1-matrix-composition",
+  "level": "2",
+  "url": "sd1.html#fig-sd1-matrix-composition",
+  "type": "Figure",
   "number": "5.1.20",
   "title": "",
-  "body": " We can also think of the product of two matrices in terms of matrix-vector multiplication. Suppose that the columns of are given by the vectors . Then and Thus, multiplying by on the left is equivalent to multiplying each of the columns of by .  "
+  "body": " Compare the results of applying two matrix transformations in different orders.   "
 },
 {
-  "id": "sec-matrix-multiplication-11",
+  "id": "sec-matrix-products-13",
   "level": "2",
-  "url": "sd1.html#sec-matrix-multiplication-11",
-  "type": "Example",
+  "url": "sd1.html#sec-matrix-products-13",
+  "type": "Checkpoint",
   "number": "5.1.21",
   "title": "",
-  "body": "  If (which is a matrix) and (which is a matrix), then their product is the matrix   Since the number of columns of is equal to the number of rows of , we can also compute the product . However, the resulting matrix will be a matrix: Notice that not only are the products and different matrices, but they also have different dimensions.   "
-},
-{
-  "id": "sec-matrix-multiplication-12",
-  "level": "2",
-  "url": "sd1.html#sec-matrix-multiplication-12",
-  "type": "Example",
-  "number": "5.1.22",
-  "title": "",
-  "body": "  Let and Then Since and are both matrices, we can compute as well: Notice that even though and have the same dimensions, .   "
-},
-{
-  "id": "sec-matrix-multiplication-13",
-  "level": "2",
-  "url": "sd1.html#sec-matrix-multiplication-13",
-  "type": "Example",
-  "number": "5.1.23",
-  "title": "",
-  "body": "  Let Since is a matrix and is a matrix, the product is defined: However, the product is not defined, since the number of columns of is not equal to the number of rows of .   "
-},
-{
-  "id": "sec-matrix-multiplication-14",
-  "level": "2",
-  "url": "sd1.html#sec-matrix-multiplication-14",
-  "type": "Note",
-  "number": "5.1.24",
-  "title": "",
-  "body": " Matrix multiplication is, in general, not commutative. That is, even when both and are defined, they need not be equal.  When considering the products and , there are several possibilities:   Neither product is defined.    One product is defined while the other is not.    Both products are defined but have different dimensions.    Both products are defined and have the same dimensions but are not equal.    Both products are defined and are equal.     "
-},
-{
-  "id": "sec-matrix-multiplication-16",
-  "level": "2",
-  "url": "sd1.html#sec-matrix-multiplication-16",
-  "type": "Example",
-  "number": "5.1.25",
-  "title": "",
-  "body": "  To understand why the identity matrix is referred to as the identity matrix, consider an arbitrary matrix Then Similarly, Thus, the identity matrix plays a role in matrix multiplication similar to that of the number 1 in multiplication of real numbers.   "
-},
-{
-  "id": "sec-matrix-multiplication-17",
-  "level": "2",
-  "url": "sd1.html#sec-matrix-multiplication-17",
-  "type": "Remark",
-  "number": "5.1.26",
-  "title": "",
-  "body": " The associative property of matrix multiplication also has a geometric interpretation. Suppose that we first transform a vector by multiplying it by and then transform the resulting vector by multiplying it by . The resulting vector is given by Thus, the product represents the transformation obtained by first applying and then applying .  From this perspective, it is perhaps less surprising that matrix multiplication is not, in general, commutative. Performing two transformations in a different order may result in a different transformation.  "
-},
-{
-  "id": "sec-matrix-multiplication-18",
-  "level": "2",
-  "url": "sd1.html#sec-matrix-multiplication-18",
-  "type": "Example",
-  "number": "5.1.27",
-  "title": "",
-  "body": "  Let us return to the system of differential equations that we considered at the beginning of this section: If we let then we can represent the rates of change of the two dependent variables by the vector Notice that If we let then our system of differential equations can be expressed as   Notice that the matrix transforms the vector of dependent variables into the vector of their rates of change. For example, suppose that at some time we have Then That is, at this particular time, is increasing at a rate of 2 units per unit of time, while is decreasing at a rate of 8 units per unit of time.  Much like a first-order differential equation provides us with information about the rate of change of a single dependent variable, a system of first-order differential equations provides us with information about the rates of change of several dependent variables.   "
+  "body": "  Suppose is a matrix, is a matrix, and is a matrix.  Determine which of the following expressions are defined. For each expression that is defined, determine its dimensions.                  Undefined    Undefined    Undefined      "
 },
 {
   "id": "def-determinant",
   "level": "2",
   "url": "sd1.html#def-determinant",
   "type": "Definition",
-  "number": "5.1.28",
+  "number": "5.1.22",
   "title": "Determinant.",
-  "body": " Determinant  determinant   The determinant of a square matrix , denoted by , is a scalar value associated with the transformation described by .  Geometrically, the absolute value of the determinant of a real matrix describes the factor by which the matrix scales area, volume, or their higher-dimensional analogues. If the determinant is nonzero, its sign indicates whether the transformation preserves or reverses orientation.  The determinant is only defined for (square) matrices.  The determinant of a matrix is given by   The determinant of a matrix is given by    "
+  "body": " Determinant  determinant   The determinant of a square matrix , denoted by , is the scalar describing the signed area or volume scaling associated with its linear transformation.  For a matrix,   The determinant is defined only for square matrices.   "
 },
 {
-  "id": "sec-matrix-determinants-4",
+  "id": "fig-sd1-determinant",
   "level": "2",
-  "url": "sd1.html#sec-matrix-determinants-4",
-  "type": "Example",
-  "number": "5.1.29",
+  "url": "sd1.html#fig-sd1-determinant",
+  "type": "Figure",
+  "number": "5.1.23",
   "title": "",
-  "body": "  Let Then and   Geometrically, scales area by a factor of 26 and preserves orientation, while scales volume by a factor of 4 and reverses orientation.   "
+  "body": " Investigate how the columns of a matrix determine the transformation of the unit square and how the determinant describes that transformation.   "
 },
 {
-  "id": "sec-matrix-determinants-5",
+  "id": "sec-matrix-determinants-3-13",
   "level": "2",
-  "url": "sd1.html#sec-matrix-determinants-5",
-  "type": "Example",
-  "number": "5.1.30",
+  "url": "sd1.html#sec-matrix-determinants-3-13",
+  "type": "Remark",
+  "number": "5.1.24",
   "title": "",
-  "body": "  Suppose that Since is a matrix, it is not a square matrix. Thus, is not defined.   "
+  "body": " Preserving area does not necessarily mean preserving lengths, angles, or shape.  For example, the matrix has determinant one, but it transforms the unit square into a rectangle.  "
 },
 {
-  "id": "sec-matrix-determinants-6",
+  "id": "sec-matrix-determinants-3-14",
   "level": "2",
-  "url": "sd1.html#sec-matrix-determinants-6",
+  "url": "sd1.html#sec-matrix-determinants-3-14",
   "type": "Example",
-  "number": "5.1.31",
+  "number": "5.1.25",
   "title": "",
-  "body": "  To understand the geometric interpretation of the determinant, consider the matrix Suppose that we consider the unit square in whose vertices are given by Multiplying each of these vectors by gives the vectors respectively.  Thus, multiplication by transforms the unit square into a parallelogram. The determinant of is given by Since the area of the original square is 1, the area of the resulting parallelogram is 3.   Multiplication by transforms the unit square into a parallelogram whose area is three times the area of the original square.               A            Area = 1  Area = 3              Further, any region in having area is transformed by into a region having area .   "
-},
-{
-  "id": "sec-matrix-determinants-7",
-  "level": "2",
-  "url": "sd1.html#sec-matrix-determinants-7",
-  "type": "Example",
-  "number": "5.1.33",
-  "title": "",
-  "body": "  Now consider the matrix Multiplying the vectors corresponding to the vertices of the unit square by gives respectively.  Notice that all four of the resulting vectors lie along the same line. Rather than transforming the unit square into a parallelogram, the matrix transforms the unit square into a line segment.  The determinant of is given by This is consistent with our geometric interpretation of the determinant, since the resulting line segment has zero area.   Multiplication by transforms the unit square into a line segment. The resulting region has zero area.               B            Area = 1  Area = 0                  In fact, consider what happens when we multiply an arbitrary vector by : Regardless of the values of and , the resulting vector lies along the line whose equation is . Thus, multiplication by collapses the entire plane onto a line.   "
+  "body": "  Compute the determinant of each matrix and interpret its geometric meaning:     For matrix , Thus, the transformation increases area by a factor of and preserves orientation.  For matrix , Thus, the transformation preserves area but reverses orientation.   "
 },
 {
   "id": "def-singular-matrix",
   "level": "2",
   "url": "sd1.html#def-singular-matrix",
   "type": "Definition",
-  "number": "5.1.35",
+  "number": "5.1.26",
   "title": "Singular and Nonsingular Matrices.",
-  "body": " Singular and Nonsingular Matrices  matrix (singular)  matrix (nonsingular)   A square matrix is said to be singular if If , then the matrix is said to be nonsingular .   "
+  "body": " Singular and Nonsingular Matrices   A square matrix is called singular if .  If , then is called nonsingular .   "
 },
 {
-  "id": "sec-matrix-determinants-9",
+  "id": "def-inverse-matrix",
   "level": "2",
-  "url": "sd1.html#sec-matrix-determinants-9",
-  "type": "Remark",
+  "url": "sd1.html#def-inverse-matrix",
+  "type": "Definition",
+  "number": "5.1.27",
+  "title": "Inverse Matrix.",
+  "body": " Inverse Matrix   An inverse of a square matrix is a matrix satisfying    "
+},
+{
+  "id": "thm-matrix-invertibility",
+  "level": "2",
+  "url": "sd1.html#thm-matrix-invertibility",
+  "type": "Theorem",
+  "number": "5.1.28",
+  "title": "Invertibility and Determinants.",
+  "body": " Invertibility and Determinants   A square matrix has an inverse if and only if .   "
+},
+{
+  "id": "sec-homogeneous-matrix-equations-4",
+  "level": "2",
+  "url": "sd1.html#sec-homogeneous-matrix-equations-4",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "trivial solution "
+},
+{
+  "id": "sec-homogeneous-matrix-equations-6",
+  "level": "2",
+  "url": "sd1.html#sec-homogeneous-matrix-equations-6",
+  "type": "Example",
+  "number": "5.1.29",
+  "title": "A Nonsingular Coefficient Matrix.",
+  "body": " A Nonsingular Coefficient Matrix   Determine all solutions to     Performing matrix-vector multiplication gives   Therefore, and . The only solution is the trivial solution.  Notice that the determinant of the coefficient matrix is nonzero.   "
+},
+{
+  "id": "sec-homogeneous-matrix-equations-7",
+  "level": "2",
+  "url": "sd1.html#sec-homogeneous-matrix-equations-7",
+  "type": "Example",
+  "number": "5.1.30",
+  "title": "A Singular Coefficient Matrix.",
+  "body": " A Singular Coefficient Matrix   Determine all solutions to     The matrix equation corresponds to the system   Both equations describe the same relationship. Solving for gives   Letting , we obtain the family of solution vectors   Unlike the preceding example, there are infinitely many solutions, including infinitely many nonzero solutions.  Notice that the determinant of the coefficient matrix is zero.   "
+},
+{
+  "id": "thm-singular-homogeneous-system",
+  "level": "2",
+  "url": "sd1.html#thm-singular-homogeneous-system",
+  "type": "Theorem",
+  "number": "5.1.31",
+  "title": "Singularity and Nonzero Solutions.",
+  "body": " Singularity and Nonzero Solutions   Let be an matrix. The equation has a nonzero solution if and only if .   "
+},
+{
+  "id": "sec-homogeneous-matrix-equations-17",
+  "level": "2",
+  "url": "sd1.html#sec-homogeneous-matrix-equations-17",
+  "type": "Example",
+  "number": "5.1.32",
+  "title": "Using a Determinant to Determine the Existence of Solutions.",
+  "body": " Using a Determinant to Determine the Existence of Solutions   Consider the family of matrices   Determine all values of for which the equation has a nonzero solution.    A nonzero solution exists precisely when the coefficient matrix is singular.  Therefore, we require   When , the equation becomes   The resulting solution family is   For every other value of , the only solution is the trivial solution.   "
+},
+{
+  "id": "sec-matrix-determinants-6-6",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-determinants-6-6",
+  "type": "Example",
+  "number": "5.1.33",
+  "title": "",
+  "body": "  Compute the determinant of     Expanding along the first row gives   Thus, the transformation scales volume by a factor of four and reverses orientation. Since the determinant is nonzero, the matrix is nonsingular.   "
+},
+{
+  "id": "sec-matrix-determinants-7-6",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-determinants-7-6",
+  "type": "Warning",
+  "number": "5.1.34",
+  "title": "",
+  "body": " The determinant does not generally preserve addition. In particular, in general.  "
+},
+{
+  "id": "sec-matrix-determinants-7-7",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-determinants-7-7",
+  "type": "Example",
+  "number": "5.1.35",
+  "title": "",
+  "body": "  Suppose and are matrices satisfying   Determine , , and .    Applying the determinant properties gives   All three resulting matrices are nonsingular.   "
+},
+{
+  "id": "sec-matrix-determinants-7-8",
+  "level": "2",
+  "url": "sd1.html#sec-matrix-determinants-7-8",
+  "type": "Checkpoint",
   "number": "5.1.36",
   "title": "",
-  "body": " In the preceding examples, we saw that multiplication by a singular matrix may transform a two-dimensional region into a one-dimensional region. In particular, distinct vectors may be transformed into the same vector.  Consider again the singular matrix Notice that That is, multiplication by transforms a nonzero vector into the zero vector.  This is not a coincidence. The existence of a nonzero vector which is transformed into the zero vector is closely related to whether or not a matrix is singular.  "
+  "body": "  Suppose and are square matrices of the same dimensions.  If is singular, can be nonsingular? Explain your reasoning.    No. Since is singular, . Therefore, Consequently, must also be singular.   "
 },
 {
-  "id": "thm-determinant-zero-vector",
+  "id": "sec-matrix-representation-systems-6",
   "level": "2",
-  "url": "sd1.html#thm-determinant-zero-vector",
-  "type": "Theorem",
+  "url": "sd1.html#sec-matrix-representation-systems-6",
+  "type": "Example",
   "number": "5.1.37",
-  "title": "Determinants and Nonzero Solutions.",
-  "body": " Determinants and Nonzero Solutions   Let be an matrix. The following statements are equivalent:    .     is singular.    There exists a nonzero vector such that .     Equivalently, if , then the only solution to is .   "
+  "title": "From a Scalar Equation to a System.",
+  "body": " From a Scalar Equation to a System   Represent the differential equation as a first-order system in matrix form.    Let . Then   Consequently,    "
 },
 {
-  "id": "sec-matrix-determinants-11",
+  "id": "sec-matrix-representation-systems-9",
   "level": "2",
-  "url": "sd1.html#sec-matrix-determinants-11",
+  "url": "sd1.html#sec-matrix-representation-systems-9",
   "type": "Example",
   "number": "5.1.38",
-  "title": "",
-  "body": "  Consider the matrices We would like to determine whether there are nonzero vectors which are transformed into the zero vector by either of these matrices.  For the matrix , we have Since , we know by that the only solution to is .  To see this algebraically, notice that gives us the system of equations Solving this system gives .  For the matrix , we have Thus, we know that there is at least one nonzero vector such that . To determine such a vector, we consider This gives us the system of equations Notice that the first equation is simply twice the second equation. Thus, we only need to satisfy the equation If we let , then the solutions are given by Thus, there are infinitely many vectors which are transformed into the zero vector by , including infinitely many nonzero vectors.   "
+  "title": "Including External Influences.",
+  "body": " Including External Influences   The mechanical system can be represented as where .   "
 },
 {
-  "id": "sec-matrix-determinants-12",
+  "id": "sec-matrix-representation-systems-10",
   "level": "2",
-  "url": "sd1.html#sec-matrix-determinants-12",
+  "url": "sd1.html#sec-matrix-representation-systems-10",
   "type": "Remark",
   "number": "5.1.39",
   "title": "",
-  "body": " Although we can interpret the determinant geometrically, its primary use throughout the remainder of this module will be algebraic. In particular, we will frequently use the determinant to determine whether there are nonzero solutions to equations involving matrices and vectors.  The relationship described in will be particularly important when we begin our discussion of eigenvalues and eigenvectors in the next section.  "
+  "body": " The matrix does not directly transform the current state into a future state. Instead, it transforms the current state into its instantaneous rate of change for the homogeneous system.  Determining how these instantaneous changes accumulate over time is the differential equation problem that we must still solve.  "
 },
 {
   "id": "sd2",
@@ -5695,7 +6802,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "5.2",
   "title": "SD2: Eigenvalues &amp; Eigenvectors; Linear Independence",
-  "body": " SD2: Eigenvalues & Eigenvectors; Linear Independence     I can find the eigenvalues and eigenvectors for a 2x2 matrix, and determine when any two vectors are linearly independent.      Eigenvalues & Eigenvectors   Eigenvalues & Eigenvectors  eigenvalue  eigenvector   Let be a square matrix. A nonzero vector is called an eigenvector of if there is some scalar value such that the scalar value is called an eigenvalue of .      The matrix has two eigenvalues: and . The corresponding eigenvectors are and .  We can check this by doing the multiplication: which is precisely the same as   For the second eigenpair, we have which is precisely the same as       Finding Eigenvalues   Finding Eigenvalues  The eigenvalues of matrix are the solutions the equation .     Consider the matrix . To find the eigenvalues, we first compute   Next, we find the determinant of the resulting matrix:   Finally, solve the resulting equation: So the matrix has two eigenvalues, and             Finding Eigenvectors   Finding Eigenvectors      "
+  "body": " SD2: Eigenvalues & Eigenvectors; Linear Independence     I can find the eigenvalues and eigenvectors for a matrix, and determine when any two vectors are linearly independent.       Guiding Question: How can we identify special directions associated with a matrix, and what do these directions reveal about a system?  In the previous section, we developed the matrix algebra necessary to describe relationships among several quantities simultaneously. In particular, we interpreted matrix-vector multiplication as a transformation of one vector into another.  When a matrix describes a system of differential equations, this transformation associates each state vector with a corresponding rate vector.  In general, the rate vector may point in a different direction from the state vector. However, certain state vectors may have the property that their corresponding rate vectors are scalar multiples of themselves.  These special relationships will allow us to understand complicated systems by identifying simpler patterns of change within them.       Eigenvalues & Eigenvectors  Consider the transformation described by the matrix Applying this transformation to the vector produces The resulting vector has a different direction from the original vector.  However, applying the same transformation to the vector produces In this case, the transformation changes the magnitude of the vector but not its direction.  Similarly, if , then The transformation leaves this vector unchanged.   Investigating directions for which a matrix transforms a vector into a scalar multiple of itself.    Although the matrix generally changes both the magnitude and direction of a vector, the lines generated by and are preserved by the transformation.  We formalize this relationship using the terminology of eigenvalues and eigenvectors.   Eigenvalues & Eigenvectors  eigenvalue  eigenvector   Let be an matrix. A nonzero vector is called an eigenvector of if there exists a scalar such that The scalar is called the corresponding eigenvalue of .  When the eigenvalue and eigenvector are considered together, we refer to as an eigenpair .    For a real matrix, eigenvalues and eigenvectors may have either real or complex entries. When discussing geometric directions in the plane, we will restrict our attention to real eigenvectors.   The Nonzero Requirement  The zero vector is not an eigenvector. Notice that for every matrix and every scalar .  Allowing the zero vector to be an eigenvector would therefore make every scalar an eigenvalue of every square matrix.  An eigenvalue, however, may equal zero. A zero eigenvalue means that a nonzero eigenvector is transformed into the zero vector.    Verifying Eigenpairs   Consider the matrix Verify that and are eigenpairs of .    For the first eigenpair, we have Therefore, is an eigenvector corresponding to the eigenvalue .  For the second eigenpair, Thus, is an eigenvector corresponding to the eigenvalue .     Interpreting Real Eigenvalues  When an eigenvector and its corresponding eigenvalue are real, the relationship has a geometric interpretation. The eigenvalue determines how the matrix scales vectors along the corresponding eigenvector direction.   Geometric interpretation of real eigenvalues.    Eigenvalue  Effect on an eigenvector     Length increases; direction is preserved.     The vector is unchanged.     Length decreases; direction is preserved.     The vector is mapped to the zero vector.     Length decreases; direction is reversed.     Length is unchanged; direction is reversed.     Length increases; direction is reversed.      The effect of changing a real eigenvalue associated with a fixed eigenvector.    These interpretations describe the effect of applying the matrix to a vector once. When the matrix describes a system of differential equations, the eigenvalue will instead describe a continuous rate of change along an eigenvector direction.  We will develop this distinction in the next section.    Eigenvectors and Scalar Multiples  Suppose is an eigenvector of corresponding to the eigenvalue .  Because matrix-vector multiplication respects scalar multiplication, we have Therefore, whenever , the vector is also an eigenvector corresponding to .  Consequently, eigenvectors are not unique. Once we have found an eigenvector, every nonzero scalar multiple of that vector is another eigenvector corresponding to the same eigenvalue.        Finding Eigenvalues  Verifying an eigenpair is relatively straightforward when both the eigenvalue and eigenvector are already known. However, we need a method for determining these quantities from the matrix itself.  Our starting point is the defining relationship Notice that the scalar multiplication on the right-hand side can be expressed using the identity matrix: Consequently,   This is a homogeneous matrix equation of the same form investigated in the previous section.  Recall that a homogeneous matrix equation admits a nonzero solution precisely when the square matrix is singular.  Because an eigenvector must be nonzero, the matrix must be singular. Equivalently, This equation allows us to determine the possible values of before determining the corresponding eigenvectors.   Characteristic Polynomial and Characteristic Equation  characteristic polynomial  characteristic equation   Let be a square matrix. The polynomial is called the characteristic polynomial of .  The equation is called the characteristic equation of .     Finding Eigenvalues   A scalar is an eigenvalue of a square matrix if and only if     The scalar is an eigenvalue of if and only if there exists a nonzero vector satisfying   Equivalently, there must exist a nonzero solution to Such a solution exists if and only if is singular.  Therefore,      Eigenvalues are precisely the values for which the shifted matrix is singular.     Characteristic Polynomials of Two-by-Two Matrices  Suppose Then   Notice that the constant term is the determinant of , while the coefficient of is the negative of the sum of its diagonal entries.   Trace of a Matrix  trace   The trace of a square matrix is the sum of its diagonal entries.  For a matrix,      Characteristic Polynomial of a Two-by-Two Matrix  If is a matrix, then    This expression provides an efficient method for computing characteristic polynomials and will also help us classify the behavior of systems in later sections.    Finding Distinct Real Eigenvalues   Determine the eigenvalues of     First, compute the shifted matrix:   Its determinant is Setting the characteristic polynomial equal to zero gives      Finding Eigenvalues Using the Quadratic Formula   Determine the eigenvalues of     The characteristic polynomial is   Applying the quadratic formula, Thus, the eigenvalues are      Classifying Eigenvalues  Because the characteristic polynomial of a matrix is quadratic, the possible eigenvalues of a real matrix can be classified using the discriminant    Classification of the eigenvalues of a real two-by-two matrix.    Discriminant  Eigenvalues     Two distinct real eigenvalues     One repeated real eigenvalue     Two complex conjugate eigenvalues     These three possibilities will lead to different methods for solving systems of differential equations.    A Repeated Real Eigenvalue   Determine the eigenvalues of     The characteristic polynomial is Therefore, is a repeated eigenvalue.  We say that this eigenvalue has algebraic multiplicity two because it occurs twice as a root of the characteristic polynomial.     Complex Eigenvalues   Determine the eigenvalues of     The characteristic polynomial is   Solving the characteristic equation, Therefore, the eigenvalues are   This matrix has no real eigenvalues and therefore no real eigenvectors. There is no nonzero real vector that the matrix transforms into a real scalar multiple of itself.         Finding Eigenvectors  Once an eigenvalue has been determined, the corresponding eigenvectors can be found by returning to the equation   Because is an eigenvalue, the shifted matrix is singular. We are therefore guaranteed that this homogeneous matrix equation has nonzero solutions.   Finding Eigenvectors  Given an eigenvalue of a matrix :     Compute the shifted matrix .    Solve the homogeneous matrix equation     Identify the nonzero vectors in the resulting solution set.       The relationship between eigenpairs, homogeneous matrix equations, and singularity.   Starting with the eigenvector relationship, rewrite the equation as a homogeneous matrix equation. Requiring a nonzero solution means that the shifted matrix must be singular. Solve the resulting characteristic equation to determine the eigenvalues. For each eigenvalue, solve the homogeneous matrix equation to determine the corresponding eigenvectors.      Eigenvector relationship   A\\mathbf{v}=\\lambda\\mathbf{v}, \\quad \\mathbf{v}\\ne\\mathbf{0}     Homogeneous matrix equation   (A-\\lambda I)\\mathbf{v}=\\mathbf{0}     Require a nonzero solution   A-\\lambda I must be singular    Characteristic equation   \\det(A-\\lambda I)=0     Determine the eigenvectors  Solve (A-\\lambda I)\\mathbf{v}=\\mathbf{0}         Finding Eigenvectors for Distinct Real Eigenvalues   Determine the eigenvectors of     We previously determined that the eigenvalues of this matrix are and .  For , we solve Writing the equation in terms of the components of the eigenvector, This produces the system Both equations describe the same relationship: Letting , we obtain Every nonzero scalar multiple of is an eigenvector corresponding to .  For , we solve Thus, Both rows give the equation Therefore, The corresponding eigenvectors are   We may therefore select the representative eigenpairs and      Choosing Representative Eigenvectors  The free parameter that appears when solving a homogeneous matrix equation allows us to choose any convenient nonzero representative eigenvector.  For example, the vectors represent the same eigenvector direction.  There is no requirement that an eigenvector have length one.    Eigenspaces  For a particular eigenvalue, the solutions to the homogeneous matrix equation form a collection of vectors that is closed under linear combinations.  We refer to this collection as the eigenspace associated with the eigenvalue.   Eigenspace  eigenspace   Let be an eigenvalue of a matrix . The eigenspace corresponding to is the set   The eigenspace consists of the zero vector together with all eigenvectors corresponding to .    Notice the distinction between an eigenvector and an eigenspace. The zero vector belongs to every eigenspace, but it is not itself an eigenvector.  For the matrix in the previous example, the eigenspaces are and Each eigenspace is a line through the origin.    A Zero Eigenvalue   Determine the eigenvalues and eigenvectors of     The characteristic polynomial is Therefore,   For , we solve This gives Consequently,   For , we solve This gives , so the corresponding eigenvectors are   Notice that the original matrix is singular. Its zero eigenvalue corresponds to a direction that is collapsed to the zero vector.      A square matrix is singular if and only if zero is an eigenvalue of .    Zero is an eigenvalue precisely when This is precisely the condition that is singular.         Complex Eigenvalues and Eigenvectors  The method for finding eigenvectors does not change when an eigenvalue is complex. We continue to solve the homogeneous matrix equation   The primary difference is that the components of the eigenvector may now be complex numbers.   Finding Complex Eigenvectors   Determine the eigenvalues and eigenvectors of     We previously determined that the eigenvalues are   For , we solve The first equation gives Substituting this relationship into the second equation confirms that the second equation is also satisfied.  Letting , we obtain the representative eigenvector   Similarly, for , the corresponding homogeneous matrix equation is This gives , so we may select   Notice that both the eigenvalues and the representative eigenvectors occur in complex conjugate pairs.     Complex Conjugate Eigenpairs   Let be a real matrix. If is a complex eigenpair of , then is also an eigenpair of .    Suppose Taking the complex conjugate of both sides gives Because the entries of are real, we have Since the complex conjugate of a nonzero vector is nonzero, is an eigenvector corresponding to .    Consequently, when a real matrix has two complex conjugate eigenvalues, it is only necessary to compute one corresponding eigenvector. The other can be obtained by taking its complex conjugate.  Although complex eigenvectors cannot be interpreted as ordinary directions in the real plane, their real and imaginary components will allow us to construct real-valued solutions to systems of differential equations.       Repeated Eigenvalues  When a characteristic polynomial has a repeated root, it is natural to ask whether the corresponding matrix still possesses two distinct eigenvector directions.  The multiplicity of an eigenvalue as a root of the characteristic polynomial does not, by itself, answer this question.   A Repeated Eigenvalue with One Eigenvector Direction   Determine the eigenvalues and eigenvectors of     The characteristic polynomial is Therefore, is an eigenvalue with algebraic multiplicity two.  To determine the corresponding eigenvectors, solve Thus, The only restriction is .  Therefore, the eigenspace is All corresponding eigenvectors lie on the horizontal axis.     A Repeated Eigenvalue with Every Direction Preserved   Determine the eigenvalues and eigenvectors of     As in the previous example, Thus, is again an eigenvalue with algebraic multiplicity two.  However, the homogeneous matrix equation is now This equation places no restrictions on the components of .  Therefore, Every nonzero vector in the plane is an eigenvector corresponding to .    The matrices in these two examples have identical characteristic polynomials and identical eigenvalues. However, their eigenspaces are different.  This distinction will become important when we solve systems associated with repeated eigenvalues.       Linear Independence  Finding eigenvectors provides us with directions associated with a matrix. However, knowing several eigenvectors does not necessarily mean that we have found several distinct directions.  Consider the vectors Although these are different vectors, they satisfy   Consequently, every linear combination of the two vectors can be expressed as a scalar multiple of : The second vector does not provide an additional direction.  By contrast, the vectors cannot be expressed as scalar multiples of one another.  Their linear combinations generate the entire plane rather than a single line. Neither vector is redundant.   Linear Independence and Linear Dependence  linear independence  linear dependence   Two vectors and are linearly independent if the equation has only the trivial solution   The vectors are linearly dependent if there exists a solution to the equation in which at least one of the scalars is nonzero.    Linear dependence means that a nontrivial linear combination of the vectors produces the zero vector.  For two nonzero real vectors in the plane, this occurs precisely when the vectors lie on the same line through the origin.   Determining Linear Dependence   Determine whether are linearly independent.    Notice that Therefore, The coefficients of this linear combination are not both zero.  Consequently, the vectors are linearly dependent.     Determining Linear Independence   Determine whether are linearly independent.    Consider the equation Substituting the vectors gives Equating components,   The first equation gives . Substituting into the second equation, Therefore, Since the only solution is the trivial solution, the vectors are linearly independent.     The Zero Vector and Linear Dependence  Any collection of vectors containing the zero vector is linearly dependent.  For example, if , then The coefficients are not both zero, so the vectors are linearly dependent.    Linear Independence and Determinants  Recall from SD1 that matrix-vector multiplication can be interpreted as a linear combination of the columns of a matrix.  If then   Therefore, determining whether the vectors are linearly independent is equivalent to determining whether the homogeneous matrix equation has only the trivial solution.  This occurs precisely when the matrix formed from the vectors is nonsingular.   Determining Linear Independence Using Determinants   Let and be vectors in or . The vectors are linearly independent if and only if      Investigating the relationship between linear independence, determinants, and the area of a parallelogram.    For real vectors in the plane, the magnitude of the determinant is the area of the parallelogram generated by the vectors.  If the determinant is zero, the parallelogram collapses to a line segment or a point. The vectors do not provide two independent directions.    Using a Determinant to Test Linear Independence   Determine whether are linearly independent.    Forming a matrix whose columns are the given vectors, Since the determinant is nonzero, the vectors are linearly independent.     Linear Independence of Parameterized Vectors   Determine all values of for which the vectors are linearly independent.    The determinant of the matrix formed from the vectors is The determinant is zero when .  Therefore, the vectors are linearly independent for every .  When , we have so the vectors are linearly dependent.     Independent Vectors as a Coordinate System  Suppose and are linearly independent vectors in .  Every vector can then be expressed uniquely as   To see why, write this relationship as Since the columns are linearly independent, the coefficient matrix is nonsingular. Therefore, the equation has a unique solution for every vector .  Consequently, two linearly independent vectors provide an alternative way to describe every point in the plane.  When these vectors are eigenvectors of a matrix, this alternative representation will simplify the study of systems of differential equations.    Expressing a Vector Using Independent Directions   Express the vector as a linear combination of     We seek scalars satisfying Equating components, Solving this system gives Therefore,          Linear Independence of Eigenvectors  We have established that two linearly independent vectors provide two independent directions through which every vector in the plane can be represented.  We now investigate when the eigenvectors of a matrix provide such directions.   Eigenvectors Corresponding to Distinct Eigenvalues   Suppose and are eigenvectors of a matrix corresponding to distinct eigenvalues and .  Then and are linearly independent.    Suppose Applying the matrix to both sides gives Since the vectors are eigenvectors,   Multiplying the original equation by gives Subtracting these two equations,   Because and , we must have .  Substituting into the original equation gives Since , we must also have .  Therefore, the vectors are linearly independent.    This theorem guarantees that a real matrix with two distinct real eigenvalues possesses two linearly independent real eigenvectors.  Consequently, every vector in the plane can be expressed uniquely as a linear combination of these eigenvectors.   Distinct Eigenvalues and Independent Directions   Consider the matrix Explain why the eigenvectors are linearly independent.    These eigenvectors correspond to the distinct eigenvalues and . Therefore, they must be linearly independent.  We can also verify their independence directly:      Independent Eigenvectors for Repeated Eigenvalues  When an eigenvalue is repeated, the previous theorem does not apply. We must investigate the corresponding eigenspace to determine how many linearly independent eigenvectors can be obtained.  Recall the matrices Both matrices have the repeated eigenvalue .  For , every eigenvector is a scalar multiple of Therefore, it is impossible to select two linearly independent eigenvectors.  For , every nonzero vector is an eigenvector. In particular, we may select These vectors are linearly independent.   Algebraic and Geometric Multiplicity  algebraic multiplicity  geometric multiplicity   The algebraic multiplicity of an eigenvalue is its multiplicity as a root of the characteristic polynomial.  The geometric multiplicity of an eigenvalue is the maximum number of linearly independent eigenvectors that can be selected from its corresponding eigenspace.    Both matrices have an eigenvalue with algebraic multiplicity two. However, the geometric multiplicity is one for and two for .  This difference will determine whether ordinary eigenvectors are sufficient to construct the general solution of the corresponding system of differential equations.    Complex Eigenvectors and Real Independent Directions  Suppose a real matrix has a nonreal eigenvalue with corresponding eigenvector where and are real vectors.  Substituting into the eigenvector relationship gives   Equating the real and imaginary parts, These relationships describe how the matrix mixes the two real vectors.  The vectors and must be linearly independent. Otherwise, the complex eigenvector could be expressed as a complex scalar multiple of a nonzero real vector, which would then be an eigenvector of a real matrix with a nonreal eigenvalue. This is impossible.  Thus, although the matrix has no real eigenvectors, its complex eigenvectors still provide two independent real directions.  We will use these directions to construct real-valued solutions when solving systems with complex eigenvalues.        Connecting Eigenpairs to Differential Equations  Our investigation of eigenvalues and eigenvectors has been motivated by the system   Recall that a matrix transforms a general state vector into a rate vector that may point in a different direction.  However, suppose the state vector is a scalar multiple of an eigenvector: where The vector is fixed, while the scalar function describes how the state changes with time.  Differentiating, Applying the matrix to the state vector,   Therefore, the system becomes Since is nonzero, this is equivalent to the scalar differential equation   This is a familiar first-order differential equation whose solutions are   Consequently, the original system possesses solutions of the form   The eigenvector identifies a direction along which the system can evolve, while the eigenvalue determines the exponential rate of change along that direction.   Matrix Transformations and Continuous Change  A negative real eigenvalue reverses the direction of an eigenvector when the matrix is applied directly.  In a differential equation, however, a negative real eigenvalue produces an exponentially decreasing factor . This factor remains positive for every finite real value of .  Therefore, a solution evolving along a real eigenvector direction approaches the origin when , rather than repeatedly reversing direction.   If a matrix has two linearly independent real eigenvectors, then every initial state in the plane can be expressed as a linear combination of those vectors.  This suggests that we may be able to construct solutions to the system by combining simpler solutions associated with the individual eigenvectors.  Developing this method will be the focus of the next section.       Synthesis  Eigenvalues and eigenvectors reveal structural properties of a matrix that are not immediately apparent from its individual entries.   Summary of the mathematical relationships developed in this section.    Concept  Mathematical relationship  Interpretation    Eigenpair     A vector is transformed into a scalar multiple of itself.    Eigenvalues     The shifted matrix must be singular.    Eigenvectors     Nonzero solutions to a homogeneous matrix equation.    Eigenspace     All eigenvectors for a fixed eigenvalue, together with zero.    Linear independence     Two vectors in the plane provide independent directions.    Distinct eigenvalues     Corresponding eigenvectors are linearly independent.    System of differential equations     An eigenpair generates a solution to the system.     For real matrices, the possible eigenvalue structures can be summarized as follows.   Eigenvalue structures of real two-by-two matrices and their implications for solving systems.    Eigenvalue structure  Available directions  Connection to systems    Distinct real eigenvalues  Two independent real eigenvectors  Combine two real exponential solutions.    Complex conjugate eigenvalues  Two independent complex eigenvectors; independent real and imaginary components  Construct real solutions from complex exponential solutions.    Repeated real eigenvalue with geometric multiplicity two  Two independent real eigenvectors  Ordinary eigenvectors are sufficient.    Repeated real eigenvalue with geometric multiplicity one  Only one independent eigenvector direction  An additional solution construction is necessary.     In SD1, matrix algebra allowed us to represent and manipulate relationships among several quantities simultaneously.  In SD2, eigenvalues and eigenvectors have allowed us to identify simpler relationships contained within those multidimensional transformations.  In the following sections, we will use these relationships to construct solutions and interpret the behavior of systems of differential equations.   "
 },
 {
   "id": "sd2-2",
@@ -5704,43 +6811,367 @@ var ptx_lunr_docs = [
   "type": "Objectives",
   "number": "5.2",
   "title": "",
-  "body": "   I can find the eigenvalues and eigenvectors for a 2x2 matrix, and determine when any two vectors are linearly independent.    "
+  "body": "   I can find the eigenvalues and eigenvectors for a matrix, and determine when any two vectors are linearly independent.    "
+},
+{
+  "id": "fig-sd2-special-directions",
+  "level": "2",
+  "url": "sd2.html#fig-sd2-special-directions",
+  "type": "Figure",
+  "number": "5.2.1",
+  "title": "",
+  "body": " Investigating directions for which a matrix transforms a vector into a scalar multiple of itself.   "
 },
 {
   "id": "def-eigenvalue",
   "level": "2",
   "url": "sd2.html#def-eigenvalue",
   "type": "Definition",
-  "number": "5.2.1",
-  "title": "Eigenvalues &amp; Eigenvectors.",
-  "body": " Eigenvalues & Eigenvectors  eigenvalue  eigenvector   Let be a square matrix. A nonzero vector is called an eigenvector of if there is some scalar value such that the scalar value is called an eigenvalue of .   "
-},
-{
-  "id": "sec-systems-eigenvalues-eigenvectors-3",
-  "level": "2",
-  "url": "sd2.html#sec-systems-eigenvalues-eigenvectors-3",
-  "type": "Example",
   "number": "5.2.2",
-  "title": "",
-  "body": "  The matrix has two eigenvalues: and . The corresponding eigenvectors are and .  We can check this by doing the multiplication: which is precisely the same as   For the second eigenpair, we have which is precisely the same as    "
+  "title": "Eigenvalues &amp; Eigenvectors.",
+  "body": " Eigenvalues & Eigenvectors  eigenvalue  eigenvector   Let be an matrix. A nonzero vector is called an eigenvector of if there exists a scalar such that The scalar is called the corresponding eigenvalue of .  When the eigenvalue and eigenvector are considered together, we refer to as an eigenpair .   "
 },
 {
-  "id": "sec-systems-finding-eigenvalues-3",
+  "id": "sec-systems-eigenvalues-eigenvectors-10",
   "level": "2",
-  "url": "sd2.html#sec-systems-finding-eigenvalues-3",
-  "type": "Example",
+  "url": "sd2.html#sec-systems-eigenvalues-eigenvectors-10",
+  "type": "Remark",
   "number": "5.2.3",
-  "title": "",
-  "body": "  Consider the matrix . To find the eigenvalues, we first compute   Next, we find the determinant of the resulting matrix:   Finally, solve the resulting equation: So the matrix has two eigenvalues, and    "
+  "title": "The Nonzero Requirement.",
+  "body": " The Nonzero Requirement  The zero vector is not an eigenvector. Notice that for every matrix and every scalar .  Allowing the zero vector to be an eigenvector would therefore make every scalar an eigenvalue of every square matrix.  An eigenvalue, however, may equal zero. A zero eigenvalue means that a nonzero eigenvector is transformed into the zero vector.  "
 },
 {
-  "id": "sec-systems-finding-eigenvalues-4",
+  "id": "sec-systems-eigenvalues-eigenvectors-11",
   "level": "2",
-  "url": "sd2.html#sec-systems-finding-eigenvalues-4",
+  "url": "sd2.html#sec-systems-eigenvalues-eigenvectors-11",
   "type": "Example",
   "number": "5.2.4",
+  "title": "Verifying Eigenpairs.",
+  "body": " Verifying Eigenpairs   Consider the matrix Verify that and are eigenpairs of .    For the first eigenpair, we have Therefore, is an eigenvector corresponding to the eigenvalue .  For the second eigenpair, Thus, is an eigenvector corresponding to the eigenvalue .   "
+},
+{
+  "id": "tab-sd2-eigenvalue-interpretation",
+  "level": "2",
+  "url": "sd2.html#tab-sd2-eigenvalue-interpretation",
+  "type": "Table",
+  "number": "5.2.5",
   "title": "",
-  "body": "     "
+  "body": " Geometric interpretation of real eigenvalues.    Eigenvalue  Effect on an eigenvector     Length increases; direction is preserved.     The vector is unchanged.     Length decreases; direction is preserved.     The vector is mapped to the zero vector.     Length decreases; direction is reversed.     Length is unchanged; direction is reversed.     Length increases; direction is reversed.    "
+},
+{
+  "id": "fig-sd2-eigenvector-scaling",
+  "level": "2",
+  "url": "sd2.html#fig-sd2-eigenvector-scaling",
+  "type": "Figure",
+  "number": "5.2.6",
+  "title": "",
+  "body": " The effect of changing a real eigenvalue associated with a fixed eigenvector.   "
+},
+{
+  "id": "def-sd2-characteristic-polynomial",
+  "level": "2",
+  "url": "sd2.html#def-sd2-characteristic-polynomial",
+  "type": "Definition",
+  "number": "5.2.7",
+  "title": "Characteristic Polynomial and Characteristic Equation.",
+  "body": " Characteristic Polynomial and Characteristic Equation  characteristic polynomial  characteristic equation   Let be a square matrix. The polynomial is called the characteristic polynomial of .  The equation is called the characteristic equation of .   "
+},
+{
+  "id": "thm-sd2-characteristic-equation",
+  "level": "2",
+  "url": "sd2.html#thm-sd2-characteristic-equation",
+  "type": "Theorem",
+  "number": "5.2.8",
+  "title": "Finding Eigenvalues.",
+  "body": " Finding Eigenvalues   A scalar is an eigenvalue of a square matrix if and only if     The scalar is an eigenvalue of if and only if there exists a nonzero vector satisfying   Equivalently, there must exist a nonzero solution to Such a solution exists if and only if is singular.  Therefore,    "
+},
+{
+  "id": "fig-sd2-characteristic-polynomial",
+  "level": "2",
+  "url": "sd2.html#fig-sd2-characteristic-polynomial",
+  "type": "Figure",
+  "number": "5.2.9",
+  "title": "",
+  "body": " Eigenvalues are precisely the values for which the shifted matrix is singular.   "
+},
+{
+  "id": "def-sd2-trace",
+  "level": "2",
+  "url": "sd2.html#def-sd2-trace",
+  "type": "Definition",
+  "number": "5.2.10",
+  "title": "Trace of a Matrix.",
+  "body": " Trace of a Matrix  trace   The trace of a square matrix is the sum of its diagonal entries.  For a matrix,    "
+},
+{
+  "id": "sec-systems-finding-eigenvalues-11",
+  "level": "2",
+  "url": "sd2.html#sec-systems-finding-eigenvalues-11",
+  "type": "Example",
+  "number": "5.2.11",
+  "title": "Finding Distinct Real Eigenvalues.",
+  "body": " Finding Distinct Real Eigenvalues   Determine the eigenvalues of     First, compute the shifted matrix:   Its determinant is Setting the characteristic polynomial equal to zero gives    "
+},
+{
+  "id": "sec-systems-finding-eigenvalues-12",
+  "level": "2",
+  "url": "sd2.html#sec-systems-finding-eigenvalues-12",
+  "type": "Example",
+  "number": "5.2.12",
+  "title": "Finding Eigenvalues Using the Quadratic Formula.",
+  "body": " Finding Eigenvalues Using the Quadratic Formula   Determine the eigenvalues of     The characteristic polynomial is   Applying the quadratic formula, Thus, the eigenvalues are    "
+},
+{
+  "id": "tab-sd2-eigenvalue-classification",
+  "level": "2",
+  "url": "sd2.html#tab-sd2-eigenvalue-classification",
+  "type": "Table",
+  "number": "5.2.13",
+  "title": "",
+  "body": " Classification of the eigenvalues of a real two-by-two matrix.    Discriminant  Eigenvalues     Two distinct real eigenvalues     One repeated real eigenvalue     Two complex conjugate eigenvalues    "
+},
+{
+  "id": "sec-systems-finding-eigenvalues-14",
+  "level": "2",
+  "url": "sd2.html#sec-systems-finding-eigenvalues-14",
+  "type": "Example",
+  "number": "5.2.14",
+  "title": "A Repeated Real Eigenvalue.",
+  "body": " A Repeated Real Eigenvalue   Determine the eigenvalues of     The characteristic polynomial is Therefore, is a repeated eigenvalue.  We say that this eigenvalue has algebraic multiplicity two because it occurs twice as a root of the characteristic polynomial.   "
+},
+{
+  "id": "sec-systems-finding-eigenvalues-15",
+  "level": "2",
+  "url": "sd2.html#sec-systems-finding-eigenvalues-15",
+  "type": "Example",
+  "number": "5.2.15",
+  "title": "Complex Eigenvalues.",
+  "body": " Complex Eigenvalues   Determine the eigenvalues of     The characteristic polynomial is   Solving the characteristic equation, Therefore, the eigenvalues are   This matrix has no real eigenvalues and therefore no real eigenvectors. There is no nonzero real vector that the matrix transforms into a real scalar multiple of itself.   "
+},
+{
+  "id": "fig-sd2-eigenvalue-process",
+  "level": "2",
+  "url": "sd2.html#fig-sd2-eigenvalue-process",
+  "type": "Figure",
+  "number": "5.2.16",
+  "title": "",
+  "body": " The relationship between eigenpairs, homogeneous matrix equations, and singularity.   Starting with the eigenvector relationship, rewrite the equation as a homogeneous matrix equation. Requiring a nonzero solution means that the shifted matrix must be singular. Solve the resulting characteristic equation to determine the eigenvalues. For each eigenvalue, solve the homogeneous matrix equation to determine the corresponding eigenvectors.      Eigenvector relationship   A\\mathbf{v}=\\lambda\\mathbf{v}, \\quad \\mathbf{v}\\ne\\mathbf{0}     Homogeneous matrix equation   (A-\\lambda I)\\mathbf{v}=\\mathbf{0}     Require a nonzero solution   A-\\lambda I must be singular    Characteristic equation   \\det(A-\\lambda I)=0     Determine the eigenvectors  Solve (A-\\lambda I)\\mathbf{v}=\\mathbf{0}       "
+},
+{
+  "id": "sec-systems-finding-eigenvectors-6",
+  "level": "2",
+  "url": "sd2.html#sec-systems-finding-eigenvectors-6",
+  "type": "Example",
+  "number": "5.2.17",
+  "title": "Finding Eigenvectors for Distinct Real Eigenvalues.",
+  "body": " Finding Eigenvectors for Distinct Real Eigenvalues   Determine the eigenvectors of     We previously determined that the eigenvalues of this matrix are and .  For , we solve Writing the equation in terms of the components of the eigenvector, This produces the system Both equations describe the same relationship: Letting , we obtain Every nonzero scalar multiple of is an eigenvector corresponding to .  For , we solve Thus, Both rows give the equation Therefore, The corresponding eigenvectors are   We may therefore select the representative eigenpairs and    "
+},
+{
+  "id": "sec-systems-finding-eigenvectors-7",
+  "level": "2",
+  "url": "sd2.html#sec-systems-finding-eigenvectors-7",
+  "type": "Remark",
+  "number": "5.2.18",
+  "title": "Choosing Representative Eigenvectors.",
+  "body": " Choosing Representative Eigenvectors  The free parameter that appears when solving a homogeneous matrix equation allows us to choose any convenient nonzero representative eigenvector.  For example, the vectors represent the same eigenvector direction.  There is no requirement that an eigenvector have length one.  "
+},
+{
+  "id": "def-sd2-eigenspace",
+  "level": "2",
+  "url": "sd2.html#def-sd2-eigenspace",
+  "type": "Definition",
+  "number": "5.2.19",
+  "title": "Eigenspace.",
+  "body": " Eigenspace  eigenspace   Let be an eigenvalue of a matrix . The eigenspace corresponding to is the set   The eigenspace consists of the zero vector together with all eigenvectors corresponding to .   "
+},
+{
+  "id": "sec-systems-finding-eigenvectors-9",
+  "level": "2",
+  "url": "sd2.html#sec-systems-finding-eigenvectors-9",
+  "type": "Example",
+  "number": "5.2.20",
+  "title": "A Zero Eigenvalue.",
+  "body": " A Zero Eigenvalue   Determine the eigenvalues and eigenvectors of     The characteristic polynomial is Therefore,   For , we solve This gives Consequently,   For , we solve This gives , so the corresponding eigenvectors are   Notice that the original matrix is singular. Its zero eigenvalue corresponds to a direction that is collapsed to the zero vector.   "
+},
+{
+  "id": "cor-sd2-zero-eigenvalue",
+  "level": "2",
+  "url": "sd2.html#cor-sd2-zero-eigenvalue",
+  "type": "Corollary",
+  "number": "5.2.21",
+  "title": "",
+  "body": "  A square matrix is singular if and only if zero is an eigenvalue of .    Zero is an eigenvalue precisely when This is precisely the condition that is singular.   "
+},
+{
+  "id": "sec-sd2-complex-eigenpairs-4",
+  "level": "2",
+  "url": "sd2.html#sec-sd2-complex-eigenpairs-4",
+  "type": "Example",
+  "number": "5.2.22",
+  "title": "Finding Complex Eigenvectors.",
+  "body": " Finding Complex Eigenvectors   Determine the eigenvalues and eigenvectors of     We previously determined that the eigenvalues are   For , we solve The first equation gives Substituting this relationship into the second equation confirms that the second equation is also satisfied.  Letting , we obtain the representative eigenvector   Similarly, for , the corresponding homogeneous matrix equation is This gives , so we may select   Notice that both the eigenvalues and the representative eigenvectors occur in complex conjugate pairs.   "
+},
+{
+  "id": "thm-sd2-conjugate-eigenpairs",
+  "level": "2",
+  "url": "sd2.html#thm-sd2-conjugate-eigenpairs",
+  "type": "Theorem",
+  "number": "5.2.23",
+  "title": "Complex Conjugate Eigenpairs.",
+  "body": " Complex Conjugate Eigenpairs   Let be a real matrix. If is a complex eigenpair of , then is also an eigenpair of .    Suppose Taking the complex conjugate of both sides gives Because the entries of are real, we have Since the complex conjugate of a nonzero vector is nonzero, is an eigenvector corresponding to .   "
+},
+{
+  "id": "sec-sd2-repeated-eigenvalues-4",
+  "level": "2",
+  "url": "sd2.html#sec-sd2-repeated-eigenvalues-4",
+  "type": "Example",
+  "number": "5.2.24",
+  "title": "A Repeated Eigenvalue with One Eigenvector Direction.",
+  "body": " A Repeated Eigenvalue with One Eigenvector Direction   Determine the eigenvalues and eigenvectors of     The characteristic polynomial is Therefore, is an eigenvalue with algebraic multiplicity two.  To determine the corresponding eigenvectors, solve Thus, The only restriction is .  Therefore, the eigenspace is All corresponding eigenvectors lie on the horizontal axis.   "
+},
+{
+  "id": "sec-sd2-repeated-eigenvalues-5",
+  "level": "2",
+  "url": "sd2.html#sec-sd2-repeated-eigenvalues-5",
+  "type": "Example",
+  "number": "5.2.25",
+  "title": "A Repeated Eigenvalue with Every Direction Preserved.",
+  "body": " A Repeated Eigenvalue with Every Direction Preserved   Determine the eigenvalues and eigenvectors of     As in the previous example, Thus, is again an eigenvalue with algebraic multiplicity two.  However, the homogeneous matrix equation is now This equation places no restrictions on the components of .  Therefore, Every nonzero vector in the plane is an eigenvector corresponding to .   "
+},
+{
+  "id": "def-sd2-linear-independence",
+  "level": "2",
+  "url": "sd2.html#def-sd2-linear-independence",
+  "type": "Definition",
+  "number": "5.2.26",
+  "title": "Linear Independence and Linear Dependence.",
+  "body": " Linear Independence and Linear Dependence  linear independence  linear dependence   Two vectors and are linearly independent if the equation has only the trivial solution   The vectors are linearly dependent if there exists a solution to the equation in which at least one of the scalars is nonzero.   "
+},
+{
+  "id": "sec-sd2-linear-independence-10",
+  "level": "2",
+  "url": "sd2.html#sec-sd2-linear-independence-10",
+  "type": "Example",
+  "number": "5.2.27",
+  "title": "Determining Linear Dependence.",
+  "body": " Determining Linear Dependence   Determine whether are linearly independent.    Notice that Therefore, The coefficients of this linear combination are not both zero.  Consequently, the vectors are linearly dependent.   "
+},
+{
+  "id": "sec-sd2-linear-independence-11",
+  "level": "2",
+  "url": "sd2.html#sec-sd2-linear-independence-11",
+  "type": "Example",
+  "number": "5.2.28",
+  "title": "Determining Linear Independence.",
+  "body": " Determining Linear Independence   Determine whether are linearly independent.    Consider the equation Substituting the vectors gives Equating components,   The first equation gives . Substituting into the second equation, Therefore, Since the only solution is the trivial solution, the vectors are linearly independent.   "
+},
+{
+  "id": "sec-sd2-linear-independence-12",
+  "level": "2",
+  "url": "sd2.html#sec-sd2-linear-independence-12",
+  "type": "Remark",
+  "number": "5.2.29",
+  "title": "The Zero Vector and Linear Dependence.",
+  "body": " The Zero Vector and Linear Dependence  Any collection of vectors containing the zero vector is linearly dependent.  For example, if , then The coefficients are not both zero, so the vectors are linearly dependent.  "
+},
+{
+  "id": "thm-sd2-determinant-independence",
+  "level": "2",
+  "url": "sd2.html#thm-sd2-determinant-independence",
+  "type": "Theorem",
+  "number": "5.2.30",
+  "title": "Determining Linear Independence Using Determinants.",
+  "body": " Determining Linear Independence Using Determinants   Let and be vectors in or . The vectors are linearly independent if and only if    "
+},
+{
+  "id": "fig-sd2-linear-independence",
+  "level": "2",
+  "url": "sd2.html#fig-sd2-linear-independence",
+  "type": "Figure",
+  "number": "5.2.31",
+  "title": "",
+  "body": " Investigating the relationship between linear independence, determinants, and the area of a parallelogram.   "
+},
+{
+  "id": "sec-sd2-linear-independence-14",
+  "level": "2",
+  "url": "sd2.html#sec-sd2-linear-independence-14",
+  "type": "Example",
+  "number": "5.2.32",
+  "title": "Using a Determinant to Test Linear Independence.",
+  "body": " Using a Determinant to Test Linear Independence   Determine whether are linearly independent.    Forming a matrix whose columns are the given vectors, Since the determinant is nonzero, the vectors are linearly independent.   "
+},
+{
+  "id": "sec-sd2-linear-independence-15",
+  "level": "2",
+  "url": "sd2.html#sec-sd2-linear-independence-15",
+  "type": "Example",
+  "number": "5.2.33",
+  "title": "Linear Independence of Parameterized Vectors.",
+  "body": " Linear Independence of Parameterized Vectors   Determine all values of for which the vectors are linearly independent.    The determinant of the matrix formed from the vectors is The determinant is zero when .  Therefore, the vectors are linearly independent for every .  When , we have so the vectors are linearly dependent.   "
+},
+{
+  "id": "sec-sd2-linear-independence-17",
+  "level": "2",
+  "url": "sd2.html#sec-sd2-linear-independence-17",
+  "type": "Example",
+  "number": "5.2.34",
+  "title": "Expressing a Vector Using Independent Directions.",
+  "body": " Expressing a Vector Using Independent Directions   Express the vector as a linear combination of     We seek scalars satisfying Equating components, Solving this system gives Therefore,    "
+},
+{
+  "id": "thm-sd2-distinct-eigenvalues-independence",
+  "level": "2",
+  "url": "sd2.html#thm-sd2-distinct-eigenvalues-independence",
+  "type": "Theorem",
+  "number": "5.2.35",
+  "title": "Eigenvectors Corresponding to Distinct Eigenvalues.",
+  "body": " Eigenvectors Corresponding to Distinct Eigenvalues   Suppose and are eigenvectors of a matrix corresponding to distinct eigenvalues and .  Then and are linearly independent.    Suppose Applying the matrix to both sides gives Since the vectors are eigenvectors,   Multiplying the original equation by gives Subtracting these two equations,   Because and , we must have .  Substituting into the original equation gives Since , we must also have .  Therefore, the vectors are linearly independent.   "
+},
+{
+  "id": "sec-sd2-independent-eigenvectors-7",
+  "level": "2",
+  "url": "sd2.html#sec-sd2-independent-eigenvectors-7",
+  "type": "Example",
+  "number": "5.2.36",
+  "title": "Distinct Eigenvalues and Independent Directions.",
+  "body": " Distinct Eigenvalues and Independent Directions   Consider the matrix Explain why the eigenvectors are linearly independent.    These eigenvectors correspond to the distinct eigenvalues and . Therefore, they must be linearly independent.  We can also verify their independence directly:    "
+},
+{
+  "id": "def-sd2-eigenvalue-multiplicity",
+  "level": "2",
+  "url": "sd2.html#def-sd2-eigenvalue-multiplicity",
+  "type": "Definition",
+  "number": "5.2.37",
+  "title": "Algebraic and Geometric Multiplicity.",
+  "body": " Algebraic and Geometric Multiplicity  algebraic multiplicity  geometric multiplicity   The algebraic multiplicity of an eigenvalue is its multiplicity as a root of the characteristic polynomial.  The geometric multiplicity of an eigenvalue is the maximum number of linearly independent eigenvectors that can be selected from its corresponding eigenspace.   "
+},
+{
+  "id": "sec-sd2-connection-to-systems-10",
+  "level": "2",
+  "url": "sd2.html#sec-sd2-connection-to-systems-10",
+  "type": "Remark",
+  "number": "5.2.38",
+  "title": "Matrix Transformations and Continuous Change.",
+  "body": " Matrix Transformations and Continuous Change  A negative real eigenvalue reverses the direction of an eigenvector when the matrix is applied directly.  In a differential equation, however, a negative real eigenvalue produces an exponentially decreasing factor . This factor remains positive for every finite real value of .  Therefore, a solution evolving along a real eigenvector direction approaches the origin when , rather than repeatedly reversing direction.  "
+},
+{
+  "id": "tab-sd2-synthesis",
+  "level": "2",
+  "url": "sd2.html#tab-sd2-synthesis",
+  "type": "Table",
+  "number": "5.2.39",
+  "title": "",
+  "body": " Summary of the mathematical relationships developed in this section.    Concept  Mathematical relationship  Interpretation    Eigenpair     A vector is transformed into a scalar multiple of itself.    Eigenvalues     The shifted matrix must be singular.    Eigenvectors     Nonzero solutions to a homogeneous matrix equation.    Eigenspace     All eigenvectors for a fixed eigenvalue, together with zero.    Linear independence     Two vectors in the plane provide independent directions.    Distinct eigenvalues     Corresponding eigenvectors are linearly independent.    System of differential equations     An eigenpair generates a solution to the system.    "
+},
+{
+  "id": "tab-sd2-system-classification",
+  "level": "2",
+  "url": "sd2.html#tab-sd2-system-classification",
+  "type": "Table",
+  "number": "5.2.40",
+  "title": "",
+  "body": " Eigenvalue structures of real two-by-two matrices and their implications for solving systems.    Eigenvalue structure  Available directions  Connection to systems    Distinct real eigenvalues  Two independent real eigenvectors  Combine two real exponential solutions.    Complex conjugate eigenvalues  Two independent complex eigenvectors; independent real and imaginary components  Construct real solutions from complex exponential solutions.    Repeated real eigenvalue with geometric multiplicity two  Two independent real eigenvectors  Ordinary eigenvectors are sufficient.    Repeated real eigenvalue with geometric multiplicity one  Only one independent eigenvector direction  An additional solution construction is necessary.    "
 },
 {
   "id": "sd3",
@@ -5749,7 +7180,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "5.3",
   "title": "SD3: Complex &amp; Real Eigenvalues",
-  "body": " SD3: Complex & Real Eigenvalues     I can solve a system of differential equations with complex or distinct real eigenvalues.       "
+  "body": " SD3: Complex & Real Eigenvalues     I can solve a system of differential equations with complex or distinct real eigenvalues.      In SD1, we developed the algebra necessary to represent relationships among several quantities simultaneously. In SD2, we investigated particular vectors for which the action of a matrix becomes especially simple.  We now bring these ideas together to investigate how systems of differential equations describe the evolution of interrelated quantities.  Our central question is the following:   How can the eigenstructure of a matrix help us determine how a system evolves over time?   We will discover that eigenvectors provide components with which to describe a state, while eigenvalues determine how those components evolve.       Linear Homogeneous Systems  Throughout this section, we will investigate systems of two first-order differential equations of the form where the coefficients are constants.  Each equation describes the rate of change of one quantity in terms of the current values of both quantities.  Using the matrix notation developed in SD1, we can represent the system as where     A linear homogeneous system of differential equations with constant coefficients is a system of the form where is a constant square matrix.    The vector describes the state of the system at time . The vector describes how that state is changing.  The coefficient matrix therefore determines the rate of change associated with each possible state.    A solution to the system is a differentiable vector-valued function that satisfies for every in an interval.      Determine whether is a solution to the system     Differentiating each component gives   Multiplying the state vector by the coefficient matrix gives   Since , the proposed function is a solution.    As in FO1, determining whether a function is a solution is different from determining how to construct a solution.  Our next objective is to develop a method for constructing solutions systematically.       Constructing Solutions from Eigenpairs  In SD2, we discovered that an eigenvector of a matrix satisfies Thus, multiplication by the matrix has the same effect on this vector as multiplication by a scalar.  Suppose that a solution to the system remains along an eigenvector direction.  We can express such a solution as where is a fixed eigenvector and is an unknown scalar-valued function.  Differentiating gives Multiplying by the coefficient matrix gives   Therefore, the system is satisfied whenever Since , this equation reduces to   This is a first-order differential equation of the type we investigated in Module FO. Its general solution is   Consequently, is a solution to the original system.    Suppose is an eigenvalue of with corresponding eigenvector .  Then is a solution to the system     Let . Then     We will refer to a solution of this form as an exponential mode associated with an eigenpair.  For a real eigenpair, the eigenvector determines the line along which the state evolves. The eigenvalue determines how the magnitude of the state changes.   Evolution along a real eigenvector direction    Eigenvalue  Exponential factor  Behavior of a nonzero state     Decreases toward zero  Approaches the origin     Remains constant  Remains at its initial state     Increases without bound  Moves away from the origin      The evolution of a state along a fixed eigenvector direction.    Notice that an eigenvector allows us to reduce a system of differential equations to a single scalar differential equation.  This is the primary reason eigenvalues and eigenvectors are useful in the study of systems of differential equations.       Combining Solutions  In SO1, we discovered that linear combinations of solutions to a linear homogeneous differential equation are themselves solutions.  The same property holds for linear homogeneous systems.   Principle of Superposition   Suppose and are solutions to .  Then, for any constants and , is also a solution.    Differentiating the proposed solution gives     Superposition allows us to construct new solutions from known solutions. However, it does not guarantee that every solution can be constructed from any two solutions.  For example, suppose we have found the solutions and   Every linear combination of these solutions has the form   These solutions can only describe states along one line through the origin. They cannot represent arbitrary initial states.  We therefore need two solutions that provide independent contributions to the state of the system.    Two vector-valued solutions and are linearly independent on an interval if the equation holds for every in the interval only when .    Notice that this definition concerns vector-valued functions rather than individual vectors.  For solutions to the same linear homogeneous system, independence can be established by evaluating the solutions at a single time.    Suppose and are solutions to the same linear homogeneous system of two differential equations.  If, for some time , then the solutions are linearly independent and is the general solution.    To understand this result, consider an arbitrary initial state .  Since the vectors and are linearly independent, there exist unique constants and satisfying   By superposition, the function satisfies the differential equation and the prescribed initial condition.  The existence and uniqueness theorem for linear systems guarantees that this is the unique solution satisfying that initial condition.  Since the initial state was arbitrary, the linear combination can represent every solution to the system.       Systems with Distinct Real Eigenvalues  Suppose a matrix has two distinct real eigenvalues and with corresponding eigenvectors and .  Each eigenpair provides a solution to the system:   We must determine whether these two solutions are linearly independent.  At , we have   Eigenvectors corresponding to distinct eigenvalues are linearly independent. Consequently, the two exponential modes are linearly independent solutions.    Suppose a real matrix has distinct real eigenvalues and with corresponding eigenvectors and .  Then the general solution to is where .      Find the general solution to     We first determine the eigenvalues of the coefficient matrix.   Setting the determinant equal to zero gives   For , we solve We obtain , so we may choose   For , we solve We obtain , so we may choose   Since the eigenvalues are distinct, the corresponding eigenvectors are linearly independent.  Therefore, the general solution is     The solution consists of two components. One grows exponentially along the line , while the other decays exponentially along the line .  At every time, the state of the system is the vector sum of these components.   A solution constructed as the superposition of two exponential modes.     The complete solution does not generally remain along either eigenvector direction. Instead, its direction changes as the relative magnitudes of its components change.     Find the general solution to   Describe what happens to the state as .    The characteristic equation is Thus,   For , the eigenvector equation becomes We may choose   For , the eigenvector equation becomes We may choose   The general solution is   Both exponential factors approach zero as . Consequently, for every choice of the constants.  If , the second mode eventually dominates because decays more slowly than .         Initial Conditions and Solution Components  The eigenvalues and eigenvectors of a coefficient matrix determine the available solution components.  The initial condition determines how much of each component is present in a particular solution.  Suppose is the general solution to a system and we are given the initial condition .  Evaluating the general solution at gives   Thus, solving the initial-value problem requires us to express the initial state as a linear combination of the two eigenvectors.  We can express this equation as   Since the eigenvectors are linearly independent, the coefficient matrix of this algebraic system is invertible. Therefore, the coefficients are uniquely determined.  If we let then   This provides another connection to the matrix inverses and singularity investigated in SD1.    Solve the initial-value problem     We previously determined that the general solution is   Applying the initial condition gives   Equating the corresponding components gives   Solving this algebraic system gives and .  Therefore,   Equivalently, the component functions are      Decomposing an initial state into contributions along independent eigenvector directions.    Changing the initial condition does not change the eigenvalues or eigenvectors of the coefficient matrix.  Instead, it changes the relative contributions of the available modes.   If the initial state lies along a single eigenvector direction, then the coefficient of the other mode is zero.  Consequently, the entire solution remains along that eigenvector line.     Solve   Compare the long-term behavior of this solution with the solution in the previous example.    The initial state satisfies   Therefore, and , giving   This solution approaches the origin, whereas the solution in the previous example grows without bound.  Both solutions satisfy the same system. Their different behaviors result from their different initial conditions.         Systems with Complex Eigenvalues  The preceding method relied on finding two independent eigenvectors.  However, a real matrix may have no real eigenvalues and, consequently, no real eigenvectors.  Consider the system   Its characteristic equation is   The eigenvalues are   Although these eigenvalues are not real, the relationship still allows us to construct solutions of the form   Our difficulty is that these solutions are complex-valued, whereas we are interested in real-valued states.  We encountered a similar situation in SO1 when solving second-order differential equations whose characteristic equations had complex roots.   Constructing Real-Valued Solutions  Suppose is a real matrix and is a complex-valued solution to   Write the solution in terms of its real and imaginary parts: where and are real-valued vector functions.  Substituting into the system gives   Equating real and imaginary parts gives   Therefore, both the real and imaginary parts of a complex-valued solution are themselves real-valued solutions.    Suppose is a real matrix and is a complex-valued solution to .  Then are real-valued solutions to the system.      The General Solution  Suppose a real matrix has the complex eigenvalue with corresponding complex eigenvector where and are real vectors.  The associated complex-valued solution is   Using Euler's formula, we obtain   Expanding and collecting real and imaginary parts gives   Consequently, we obtain the two real-valued solutions   At , these solutions satisfy   The real and imaginary parts of an eigenvector corresponding to a nonreal eigenvalue of a real matrix are linearly independent over .  To see why, suppose instead that and were linearly dependent. Then would be a nonzero complex scalar multiple of a nonzero real vector.  That real vector would also be an eigenvector corresponding to the nonreal eigenvalue . This is impossible because multiplication of a real vector by a real matrix produces a real vector.  Therefore, the two real-valued solutions are linearly independent.    Suppose a real matrix has a complex eigenvalue with corresponding eigenvector   Then the general real-valued solution to is where .     It is not necessary to memorize the expanded general solution.  Instead, we can construct the complex-valued solution , use Euler's formula, and separate its real and imaginary parts.     Find the general real-valued solution to     The eigenvalues are   For , the eigenvector equation is   From the first equation, so . We may choose   The corresponding complex solution is   Separating real and imaginary parts gives and   Therefore, the general real-valued solution is       Initial-Value Problems  Once we have constructed two independent real-valued solutions, applying an initial condition proceeds exactly as it did in the case of distinct real eigenvalues.    Solve the initial-value problem     The general solution is   Applying the initial condition gives   Thus, and .  Therefore,     In general, the two real-valued solutions obtained from a complex eigenpair satisfy   Consequently, applying an initial condition amounts to solving   This is the same mathematical problem of representing an initial state using two independent vectors.    A More General Complex Eigenpair  The real and imaginary parts of a complex eigenvector need not coincide with the coordinate axes.    Find the general real-valued solution to     The characteristic polynomial is   Thus,   For , we solve   The first equation gives so .  We may choose   The complex-valued solution is   Expanding and collecting real and imaginary parts gives   Therefore, the general real-valued solution is     Notice that this system has the same eigenvalues as the previous system, but different eigenvectors.  Both systems exhibit exponential decay combined with oscillation. However, the relationships between their component functions differ.  Thus, the eigenvalues provide important information about the temporal behavior of a solution, but the eigenvectors remain essential to its construction and geometric representation.        Interpreting Complex Eigenvalues  Suppose a real matrix has complex eigenvalues   The general real-valued solution consists of expressions involving   These expressions contain two distinct mathematical contributions:   The exponential factor determines the growth or decay of the oscillatory envelope.    The trigonometric factors determine the oscillatory behavior, with angular frequency .     The real and imaginary parts of a complex eigenvalue therefore provide different information about the evolution of the system.   The role of the real part of a complex eigenvalue    Real part  Exponential factor  Behavior of nonzero solutions     Exponential decay  Oscillations decay toward zero     Constant  Persistent periodic oscillations     Exponential growth  Oscillatory envelopes grow     The imaginary part determines the angular frequency of the oscillatory factors:   The period of the trigonometric factors is When , the complete nonzero solution is not periodic because its exponential factor changes with time.   Rotation and Scaling  To isolate the contributions of the real and imaginary parts, consider the family of matrices   This matrix can be expressed as   The first matrix is the identity matrix. The second matrix rotates a vector counterclockwise by radians.  Therefore, the rate vector associated with a state consists of two contributions:   A contribution parallel to the state vector.    A contribution perpendicular to the state vector.     For , the eigenvalues of this matrix are .  The solution satisfying is   The distance of the state from the origin is   Its angular displacement from the initial direction is .  Thus, for this particular matrix family, the real part controls radial growth or decay, while controls the rate and direction of rotation.   Investigating exponential scaling and rotation in a system with complex eigenvalues.     For a general real matrix with complex eigenvalues, the trajectory need not be circular when , and its distance from the origin need not be a simple exponential function.  The eigenvectors determine how the oscillatory components are represented in the original coordinate system.  Nevertheless, the real part determines the overall exponential growth or decay, and the magnitude of the imaginary part determines the frequency of the underlying oscillations.  The direction of rotation cannot be determined from the unordered pair of eigenvalues alone.     Representations of a Solution  A solution to a system of differential equations can be represented in several ways.  Consider   We can investigate the individual component functions by graphing each function against time.  Alternatively, we can investigate the collection of states by graphing the corresponding parametric curve.    The state plane , also called the phase plane , is the coordinate plane in which each point represents a possible state of a system of two differential equations.      A trajectory is the curve traced by a solution in the state plane as time varies.     Component functions and the corresponding trajectory of a solution in the state plane.    Graphs of the component functions emphasize how individual quantities change over time.  A trajectory emphasizes how the quantities change in relation to one another.  These representations describe the same solution, but emphasize different aspects of its behavior.  We will investigate trajectories and the qualitative behavior of systems more extensively in SD5.        Connections to Second-Order Differential Equations  In Module SO, we investigated second-order differential equations of the form   Such an equation can be represented as a system of two first-order differential equations.  Let   Then   In matrix form, this becomes   The characteristic polynomial of the coefficient matrix is   This is precisely the characteristic polynomial associated with the original second-order differential equation.  Thus, the characteristic roots we investigated in SO1 are the eigenvalues of the corresponding coefficient matrix.    Solve by expressing it as a system of differential equations.    Let and . Then   The characteristic equation is giving .  For , the eigenvector equation gives   We may choose   The real and imaginary parts of give the independent solutions and   The general solution to the system is   Applying the initial condition gives   Therefore, and .  The solution to the system is   Since , the solution to the original second-order differential equation is     The methods developed in Module SO and those developed in Module SD are therefore not unrelated methods.  Both rely on the same underlying exponential and oscillatory structures. The matrix representation additionally allows us to investigate the relationships among the quantities that constitute the state of a system.       Synthesis  The methods developed in this section follow from three fundamental mathematical ideas:   An eigenpair allows us to construct an individual exponential solution.    Linearity allows us to combine solutions through superposition.    Linear independence allows us to represent arbitrary initial states and therefore construct the general solution.     These ideas provide a common framework for solving systems with distinct real eigenvalues and systems with complex eigenvalues.   Constructing general solutions from eigenpairs    Property  Distinct real eigenvalues  Complex eigenvalues    Eigenvalues          Required eigenvectors  One for each eigenvalue  One complex eigenvector    Individual solutions  Real exponential modes  Real and imaginary parts of a complex mode    Temporal behavior  Exponential growth, decay, or constant behavior  Oscillation with an exponential envelope    General solution  Linear combination of two independent solutions  Linear combination of two independent real solutions    Initial condition  Determines the coefficients  Determines the coefficients     We can summarize the process of solving a system as follows:   Determine the eigenvalues by solving .    Determine the corresponding eigenvectors by solving .    Construct two linearly independent real-valued solutions.    Use superposition to construct the general solution.    If an initial condition is given, determine the coefficients of the solution components.    Interpret the resulting solution in terms of its component behaviors.     In both cases investigated in this section, the eigenstructure of the coefficient matrix provided enough information to construct two independent solutions.  However, recall from SD2 that a matrix with a repeated eigenvalue may have only one independent eigenvector.  This raises our next question:   How can we construct a complete solution when the coefficient matrix does not provide enough independent eigenvectors?   We will investigate this question in SD4.   "
 },
 {
   "id": "sd3-2",
@@ -5761,13 +7192,310 @@ var ptx_lunr_docs = [
   "body": "   I can solve a system of differential equations with complex or distinct real eigenvalues.    "
 },
 {
+  "id": "def-sd3-linear-homogeneous-system",
+  "level": "2",
+  "url": "sd3.html#def-sd3-linear-homogeneous-system",
+  "type": "Definition",
+  "number": "5.3.1",
+  "title": "",
+  "body": "  A linear homogeneous system of differential equations with constant coefficients is a system of the form where is a constant square matrix.   "
+},
+{
+  "id": "def-sd3-system-solution",
+  "level": "2",
+  "url": "sd3.html#def-sd3-system-solution",
+  "type": "Definition",
+  "number": "5.3.2",
+  "title": "",
+  "body": "  A solution to the system is a differentiable vector-valued function that satisfies for every in an interval.   "
+},
+{
+  "id": "ex-sd3-verifying-solution",
+  "level": "2",
+  "url": "sd3.html#ex-sd3-verifying-solution",
+  "type": "Example",
+  "number": "5.3.3",
+  "title": "",
+  "body": "  Determine whether is a solution to the system     Differentiating each component gives   Multiplying the state vector by the coefficient matrix gives   Since , the proposed function is a solution.   "
+},
+{
+  "id": "thm-sd3-eigenpair-solution",
+  "level": "2",
+  "url": "sd3.html#thm-sd3-eigenpair-solution",
+  "type": "Theorem",
+  "number": "5.3.4",
+  "title": "",
+  "body": "  Suppose is an eigenvalue of with corresponding eigenvector .  Then is a solution to the system     Let . Then    "
+},
+{
+  "id": "sec-sd3-eigenpair-solutions-10",
+  "level": "2",
+  "url": "sd3.html#sec-sd3-eigenpair-solutions-10",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "exponential mode "
+},
+{
+  "id": "sec-sd3-eigenpair-solutions-12",
+  "level": "2",
+  "url": "sd3.html#sec-sd3-eigenpair-solutions-12",
+  "type": "Table",
+  "number": "5.3.5",
+  "title": "Evolution along a real eigenvector direction",
+  "body": " Evolution along a real eigenvector direction    Eigenvalue  Exponential factor  Behavior of a nonzero state     Decreases toward zero  Approaches the origin     Remains constant  Remains at its initial state     Increases without bound  Moves away from the origin    "
+},
+{
+  "id": "fig-sd3-eigenvector-evolution",
+  "level": "2",
+  "url": "sd3.html#fig-sd3-eigenvector-evolution",
+  "type": "Figure",
+  "number": "5.3.6",
+  "title": "",
+  "body": " The evolution of a state along a fixed eigenvector direction.   "
+},
+{
+  "id": "thm-sd3-superposition",
+  "level": "2",
+  "url": "sd3.html#thm-sd3-superposition",
+  "type": "Theorem",
+  "number": "5.3.7",
+  "title": "Principle of Superposition.",
+  "body": " Principle of Superposition   Suppose and are solutions to .  Then, for any constants and , is also a solution.    Differentiating the proposed solution gives    "
+},
+{
+  "id": "def-sd3-independent-solutions",
+  "level": "2",
+  "url": "sd3.html#def-sd3-independent-solutions",
+  "type": "Definition",
+  "number": "5.3.8",
+  "title": "",
+  "body": "  Two vector-valued solutions and are linearly independent on an interval if the equation holds for every in the interval only when .   "
+},
+{
+  "id": "thm-sd3-independent-solutions",
+  "level": "2",
+  "url": "sd3.html#thm-sd3-independent-solutions",
+  "type": "Theorem",
+  "number": "5.3.9",
+  "title": "",
+  "body": "  Suppose and are solutions to the same linear homogeneous system of two differential equations.  If, for some time , then the solutions are linearly independent and is the general solution.   "
+},
+{
+  "id": "thm-sd3-distinct-real",
+  "level": "2",
+  "url": "sd3.html#thm-sd3-distinct-real",
+  "type": "Theorem",
+  "number": "5.3.10",
+  "title": "",
+  "body": "  Suppose a real matrix has distinct real eigenvalues and with corresponding eigenvectors and .  Then the general solution to is where .   "
+},
+{
+  "id": "ex-sd3-distinct-real",
+  "level": "2",
+  "url": "sd3.html#ex-sd3-distinct-real",
+  "type": "Example",
+  "number": "5.3.11",
+  "title": "",
+  "body": "  Find the general solution to     We first determine the eigenvalues of the coefficient matrix.   Setting the determinant equal to zero gives   For , we solve We obtain , so we may choose   For , we solve We obtain , so we may choose   Since the eigenvalues are distinct, the corresponding eigenvectors are linearly independent.  Therefore, the general solution is    "
+},
+{
+  "id": "fig-sd3-real-modes",
+  "level": "2",
+  "url": "sd3.html#fig-sd3-real-modes",
+  "type": "Figure",
+  "number": "5.3.12",
+  "title": "",
+  "body": " A solution constructed as the superposition of two exponential modes.   "
+},
+{
+  "id": "sec-sd3-distinct-real-eigenvalues-12",
+  "level": "2",
+  "url": "sd3.html#sec-sd3-distinct-real-eigenvalues-12",
+  "type": "Remark",
+  "number": "5.3.13",
+  "title": "",
+  "body": " The complete solution does not generally remain along either eigenvector direction. Instead, its direction changes as the relative magnitudes of its components change.  "
+},
+{
+  "id": "ex-sd3-two-decaying-modes",
+  "level": "2",
+  "url": "sd3.html#ex-sd3-two-decaying-modes",
+  "type": "Example",
+  "number": "5.3.14",
+  "title": "",
+  "body": "  Find the general solution to   Describe what happens to the state as .    The characteristic equation is Thus,   For , the eigenvector equation becomes We may choose   For , the eigenvector equation becomes We may choose   The general solution is   Both exponential factors approach zero as . Consequently, for every choice of the constants.  If , the second mode eventually dominates because decays more slowly than .   "
+},
+{
+  "id": "ex-sd3-real-ivp",
+  "level": "2",
+  "url": "sd3.html#ex-sd3-real-ivp",
+  "type": "Example",
+  "number": "5.3.15",
+  "title": "",
+  "body": "  Solve the initial-value problem     We previously determined that the general solution is   Applying the initial condition gives   Equating the corresponding components gives   Solving this algebraic system gives and .  Therefore,   Equivalently, the component functions are    "
+},
+{
+  "id": "fig-sd3-initial-state",
+  "level": "2",
+  "url": "sd3.html#fig-sd3-initial-state",
+  "type": "Figure",
+  "number": "5.3.16",
+  "title": "",
+  "body": " Decomposing an initial state into contributions along independent eigenvector directions.   "
+},
+{
+  "id": "sec-sd3-initial-value-problems-15",
+  "level": "2",
+  "url": "sd3.html#sec-sd3-initial-value-problems-15",
+  "type": "Remark",
+  "number": "5.3.17",
+  "title": "",
+  "body": " If the initial state lies along a single eigenvector direction, then the coefficient of the other mode is zero.  Consequently, the entire solution remains along that eigenvector line.  "
+},
+{
+  "id": "ex-sd3-single-mode-ivp",
+  "level": "2",
+  "url": "sd3.html#ex-sd3-single-mode-ivp",
+  "type": "Example",
+  "number": "5.3.18",
+  "title": "",
+  "body": "  Solve   Compare the long-term behavior of this solution with the solution in the previous example.    The initial state satisfies   Therefore, and , giving   This solution approaches the origin, whereas the solution in the previous example grows without bound.  Both solutions satisfy the same system. Their different behaviors result from their different initial conditions.   "
+},
+{
+  "id": "thm-sd3-real-imaginary-solutions",
+  "level": "2",
+  "url": "sd3.html#thm-sd3-real-imaginary-solutions",
+  "type": "Theorem",
+  "number": "5.3.19",
+  "title": "",
+  "body": "  Suppose is a real matrix and is a complex-valued solution to .  Then are real-valued solutions to the system.   "
+},
+{
+  "id": "thm-sd3-complex-general-solution",
+  "level": "2",
+  "url": "sd3.html#thm-sd3-complex-general-solution",
+  "type": "Theorem",
+  "number": "5.3.20",
+  "title": "",
+  "body": "  Suppose a real matrix has a complex eigenvalue with corresponding eigenvector   Then the general real-valued solution to is where .   "
+},
+{
+  "id": "sec-sd3-complex-general-solution-13",
+  "level": "2",
+  "url": "sd3.html#sec-sd3-complex-general-solution-13",
+  "type": "Remark",
+  "number": "5.3.21",
+  "title": "",
+  "body": " It is not necessary to memorize the expanded general solution.  Instead, we can construct the complex-valued solution , use Euler's formula, and separate its real and imaginary parts.  "
+},
+{
+  "id": "ex-sd3-complex-eigenvalues",
+  "level": "2",
+  "url": "sd3.html#ex-sd3-complex-eigenvalues",
+  "type": "Example",
+  "number": "5.3.22",
+  "title": "",
+  "body": "  Find the general real-valued solution to     The eigenvalues are   For , the eigenvector equation is   From the first equation, so . We may choose   The corresponding complex solution is   Separating real and imaginary parts gives and   Therefore, the general real-valued solution is    "
+},
+{
+  "id": "ex-sd3-complex-ivp",
+  "level": "2",
+  "url": "sd3.html#ex-sd3-complex-ivp",
+  "type": "Example",
+  "number": "5.3.23",
+  "title": "",
+  "body": "  Solve the initial-value problem     The general solution is   Applying the initial condition gives   Thus, and .  Therefore,    "
+},
+{
+  "id": "ex-sd3-general-complex",
+  "level": "2",
+  "url": "sd3.html#ex-sd3-general-complex",
+  "type": "Example",
+  "number": "5.3.24",
+  "title": "",
+  "body": "  Find the general real-valued solution to     The characteristic polynomial is   Thus,   For , we solve   The first equation gives so .  We may choose   The complex-valued solution is   Expanding and collecting real and imaginary parts gives   Therefore, the general real-valued solution is    "
+},
+{
+  "id": "sec-sd3-interpreting-complex-6",
+  "level": "2",
+  "url": "sd3.html#sec-sd3-interpreting-complex-6",
+  "type": "Table",
+  "number": "5.3.25",
+  "title": "The role of the real part of a complex eigenvalue",
+  "body": " The role of the real part of a complex eigenvalue    Real part  Exponential factor  Behavior of nonzero solutions     Exponential decay  Oscillations decay toward zero     Constant  Persistent periodic oscillations     Exponential growth  Oscillatory envelopes grow    "
+},
+{
+  "id": "fig-sd3-complex-evolution",
+  "level": "2",
+  "url": "sd3.html#fig-sd3-complex-evolution",
+  "type": "Figure",
+  "number": "5.3.26",
+  "title": "",
+  "body": " Investigating exponential scaling and rotation in a system with complex eigenvalues.   "
+},
+{
+  "id": "sec-sd3-rotation-scaling-12",
+  "level": "2",
+  "url": "sd3.html#sec-sd3-rotation-scaling-12",
+  "type": "Remark",
+  "number": "5.3.27",
+  "title": "",
+  "body": " For a general real matrix with complex eigenvalues, the trajectory need not be circular when , and its distance from the origin need not be a simple exponential function.  The eigenvectors determine how the oscillatory components are represented in the original coordinate system.  Nevertheless, the real part determines the overall exponential growth or decay, and the magnitude of the imaginary part determines the frequency of the underlying oscillations.  The direction of rotation cannot be determined from the unordered pair of eigenvalues alone.  "
+},
+{
+  "id": "def-sd3-state-plane",
+  "level": "2",
+  "url": "sd3.html#def-sd3-state-plane",
+  "type": "Definition",
+  "number": "5.3.28",
+  "title": "",
+  "body": "  The state plane , also called the phase plane , is the coordinate plane in which each point represents a possible state of a system of two differential equations.   "
+},
+{
+  "id": "def-sd3-trajectory",
+  "level": "2",
+  "url": "sd3.html#def-sd3-trajectory",
+  "type": "Definition",
+  "number": "5.3.29",
+  "title": "",
+  "body": "  A trajectory is the curve traced by a solution in the state plane as time varies.   "
+},
+{
+  "id": "fig-sd3-complex-components",
+  "level": "2",
+  "url": "sd3.html#fig-sd3-complex-components",
+  "type": "Figure",
+  "number": "5.3.30",
+  "title": "",
+  "body": " Component functions and the corresponding trajectory of a solution in the state plane.   "
+},
+{
+  "id": "ex-sd3-second-order-connection",
+  "level": "2",
+  "url": "sd3.html#ex-sd3-second-order-connection",
+  "type": "Example",
+  "number": "5.3.31",
+  "title": "",
+  "body": "  Solve by expressing it as a system of differential equations.    Let and . Then   The characteristic equation is giving .  For , the eigenvector equation gives   We may choose   The real and imaginary parts of give the independent solutions and   The general solution to the system is   Applying the initial condition gives   Therefore, and .  The solution to the system is   Since , the solution to the original second-order differential equation is    "
+},
+{
+  "id": "sec-sd3-synthesis-4",
+  "level": "2",
+  "url": "sd3.html#sec-sd3-synthesis-4",
+  "type": "Table",
+  "number": "5.3.32",
+  "title": "Constructing general solutions from eigenpairs",
+  "body": " Constructing general solutions from eigenpairs    Property  Distinct real eigenvalues  Complex eigenvalues    Eigenvalues          Required eigenvectors  One for each eigenvalue  One complex eigenvector    Individual solutions  Real exponential modes  Real and imaginary parts of a complex mode    Temporal behavior  Exponential growth, decay, or constant behavior  Oscillation with an exponential envelope    General solution  Linear combination of two independent solutions  Linear combination of two independent real solutions    Initial condition  Determines the coefficients  Determines the coefficients    "
+},
+{
   "id": "sd4",
   "level": "1",
   "url": "sd4.html",
   "type": "Section",
   "number": "5.4",
   "title": "SD4: Repeated Eigenvalues",
-  "body": " SD4: Repeated Eigenvalues     I can solve a system of differential equations with repeated real eigenvalues.       "
+  "body": " SD4: Repeated Eigenvalues     I can solve a system of differential equations with repeated real eigenvalues.      In SD3, we constructed solutions to systems of differential equations of the form by identifying eigenvalues and corresponding eigenvectors of the coefficient matrix. Each eigenpair provided a solution of the form   When the coefficient matrix has two distinct real eigenvalues, their corresponding eigenvectors are linearly independent. Consequently, the solutions associated with these eigenpairs can be combined to represent every possible initial state.  When a matrix has a repeated eigenvalue, however, it may not provide two linearly independent eigenvectors.  This presents us with a new question: How can we construct a complete solution when a matrix does not provide enough linearly independent eigenvectors?        Repeated Eigenvalues and Eigenspaces  A repeated eigenvalue occurs when an eigenvalue appears more than once as a root of the characteristic polynomial.  For a matrix with a repeated eigenvalue , the characteristic polynomial has the form   The repetition of an eigenvalue does not, by itself, tell us how many linearly independent eigenvectors are available.   Same Eigenvalues, Different Eigenspaces   Consider the matrices   Determine the eigenvalues and eigenspaces of each matrix.    Both matrices have characteristic polynomial Thus, each matrix has the repeated eigenvalue .  For matrix , we have   Every vector satisfies Therefore, the eigenspace associated with is   In particular, we may choose the linearly independent eigenvectors   For matrix , however,   Consequently, requires .  The eigenspace associated with is therefore   Although there are infinitely many eigenvectors associated with this eigenvalue, all of them are scalar multiples of a single vector. Thus, matrix has only one linearly independent eigenvector.     Comparing the actions of two matrices with the same repeated eigenvalue but different eigenspaces.    The preceding example motivates distinguishing between the number of times an eigenvalue appears in the characteristic polynomial and the number of independent eigenvectors associated with that eigenvalue.   Algebraic and Geometric Multiplicity   The algebraic multiplicity of an eigenvalue is its multiplicity as a root of the characteristic polynomial.  The geometric multiplicity of an eigenvalue is the dimension of its corresponding eigenspace. Equivalently, it is the maximum number of linearly independent eigenvectors associated with that eigenvalue.    For an eigenvalue of a matrix, its geometric multiplicity is at least one and cannot exceed its algebraic multiplicity.  Thus, a repeated eigenvalue of a matrix has algebraic multiplicity two and geometric multiplicity either one or two.   Defective Matrix   An matrix is called defective if it does not have linearly independent eigenvectors over the complex numbers.    For a matrix with a repeated real eigenvalue, being defective means that the eigenvalue has geometric multiplicity one rather than two.  Returning to our example, matrix is not defective, while matrix is defective.   A repeated eigenvalue does not necessarily require a new method for solving a system. A new method is needed when there are not enough linearly independent eigenvectors to construct a complete solution.        Repeated Eigenvalues with Two Independent Eigenvectors  Suppose a matrix has a repeated eigenvalue with two linearly independent eigenvectors and .  The method developed in SD3 produces the solutions   Since their initial values are linearly independent, these two solutions are linearly independent.  Consequently, the general solution is   Factoring the common exponential gives   Thus, every solution remains along the line determined by its initial state.    Solve the initial-value problem     The coefficient matrix has characteristic polynomial   The repeated eigenvalue is . Since every nonzero vector is an eigenvector.  Choosing the standard basis vectors, the general solution is   Applying the initial condition gives   Therefore,   The state approaches the origin exponentially while remaining along the line determined by its initial state.     For a matrix, having two linearly independent eigenvectors associated with the same eigenvalue implies .  To see why, suppose and are two such eigenvectors. Every vector in can be written as   By linearity, Hence, acts on every vector exactly as does.        When an Eigenvector Is Missing  Consider the system   As we established previously, the coefficient matrix has repeated eigenvalue with only one linearly independent eigenvector.  Choosing the ordinary eigenvector method gives   Every solution in this family satisfies   Consequently, there is no choice of that allows this family to satisfy an initial condition such as   This does not mean that the initial-value problem has no solution. Rather, it means that the family of solutions we have constructed is incomplete.   Investigating the Component Equations  To understand what the missing solution might look like, express the system in terms of its component equations:   The second equation is a first-order homogeneous differential equation. Its general solution is   Substituting this expression into the first equation gives   Multiplying by and applying the product rule in reverse, we obtain   Integrating gives Therefore,   Combining the component functions, the general solution is   The first solution is precisely the solution obtained using the ordinary eigenvector method.  The second solution contains something new: a polynomial factor multiplying the exponential.  In particular, the second solution can be written as   This suggests that the additional solution might have the general form where is an eigenvector and is a constant vector yet to be determined.    Constructing the Additional Solution  Suppose is an eigenvalue of with corresponding eigenvector . We seek a solution of the form   Differentiating gives   Multiplying the proposed solution by gives where we have used .  For the proposed function to satisfy , we require   Simplifying,   Therefore, the vector must satisfy   Notice how this relationship differs from the ordinary eigenvector equation   Rather than being mapped to the zero vector by , the new vector is mapped to an eigenvector.        Generalized Eigenvectors   Generalized Eigenvector   Let be an eigenvalue of a matrix with corresponding eigenvector .  A vector satisfying is called a generalized eigenvector associated with .    A generalized eigenvector provides a way to construct an additional solution when a matrix does not have enough linearly independent eigenvectors.  The relationship between a generalized eigenvector and its associated eigenvector can be summarized as follows:   Notice that applying to the generalized eigenvector produces an eigenvector, while applying the same matrix to the eigenvector produces the zero vector.    Consider the matrix   Find a generalized eigenvector associated with the eigenpair     We seek a vector satisfying   Substituting gives   Therefore, , while is unrestricted.  Every vector of the form satisfies the required relationship.  For simplicity, choose , giving      A family of generalized eigenvectors associated with the same eigenvector.    Just as eigenvectors are not unique, generalized eigenvectors are not unique.  If satisfies , then so does for any scalar .  Indeed,    Independence of a Jordan Chain   Suppose is an eigenvector of associated with eigenvalue and satisfies   Then and are linearly independent.    Suppose, for contradiction, that for some scalar .  Then   However, by assumption, where .  This is a contradiction. Therefore, cannot be a scalar multiple of , and the two vectors are linearly independent.    This is precisely the property we need. Although a defective matrix does not provide two independent eigenvectors, an eigenvector and an associated generalized eigenvector provide two independent vectors.   Existence of the Generalized Eigenvector  For a defective matrix with repeated eigenvalue , the equation is consistent for every eigenvector associated with .  Thus, the method developed here always provides the additional solution needed for such a system.        The General Solution for a Defective Matrix  Let be a defective matrix with repeated eigenvalue .  We have constructed the two solutions and where and   Evaluating the solutions at gives   Since these vectors are linearly independent, the two solutions are linearly independent. Consequently, their linear combinations can represent every possible initial state.   General Solution with One Independent Eigenvector   Suppose is a matrix with a repeated real eigenvalue and only one linearly independent eigenvector .  If satisfies then the general solution to is     Notice that the generalized eigenvector does not simply produce a solution of the form .  The additional term is necessary to account for the relationship    Constructing the General Solution   Determine the general solution to the system     First, determine the characteristic polynomial:   Thus, the coefficient matrix has repeated eigenvalue .  To determine the corresponding eigenspace, solve   This gives   Therefore, . The eigenspace is one-dimensional, and we may choose   Since there is only one independent eigenvector, we seek a generalized eigenvector satisfying   Substituting gives   Both equations reduce to   Choosing gives   Consequently, the general solution is       Determine the general solution to the system               Initial-Value Problems  As in SD3, the initial condition determines the coefficients of the independent solution components.  For a defective matrix, the general solution has the form   Evaluating at gives   Therefore, determining the constants amounts to expressing the initial state as a linear combination of the eigenvector and generalized eigenvector.    Solve the initial-value problem     The characteristic polynomial is Hence, the repeated eigenvalue is .  Solving gives the eigenvector   A generalized eigenvector satisfying is   Therefore, the general solution is   Applying the initial condition gives   Thus, and . The solution is      Constructing a state as the sum of an eigenvector mode and a generalized eigenvector mode.    The eigenvector mode remains along a fixed line. The generalized eigenvector mode, however, changes its direction over time.  In particular, the generalized mode has initial state , but its state at later times is a linear combination of both and .  This is a geometric consequence of the relationship The action of the matrix on the generalized eigenvector introduces a contribution in the eigenvector direction.    Solve the initial-value problem               Interpreting Solutions with Repeated Eigenvalues  For a defective matrix, the general solution can be rearranged as   Two types of scalar factors appear in this expression:   The exponential factor .    The polynomial-exponential factor .     Understanding the behavior of these factors helps us understand the evolution of solutions.   Comparing exponential and polynomial-exponential factors for different repeated eigenvalues.     Negative Repeated Eigenvalues  Suppose . Then   Although the factor increases without bound, exponential decay eventually dominates linear growth. Consequently,   Therefore, every solution approaches the origin:   However, approaching the origin does not imply that the magnitude of every solution decreases monotonically.  The polynomial contribution may cause a component of a solution to increase initially before eventually decaying.    Positive Repeated Eigenvalues  Suppose . Both scalar factors satisfy and   Consequently, every nonzero solution grows without bound in magnitude.  If , the polynomial-exponential contribution eventually dominates the ordinary exponential contribution.    A Repeated Eigenvalue of Zero  When , the exponential factor becomes   If the coefficient matrix has two independent eigenvectors associated with this eigenvalue, then , and every solution is constant.  If the coefficient matrix is defective, however, the general solution becomes   Thus, solutions may change linearly with time even though the only eigenvalue is zero.    Determine the general solution to the system     The repeated eigenvalue is . An eigenvector and corresponding generalized eigenvector are   Therefore, the general solution is   When , the solution is constant. Otherwise, the first component changes linearly with time while the second component remains constant.    This example demonstrates that knowing the eigenvalues alone may not be enough to completely characterize the behavior of a system.    Long-Term Direction of Solutions  Consider again the general solution for a defective matrix:   When , the solution remains along the eigenvector direction for all time.  When , the contribution in the eigenvector direction becomes dominant relative to the contribution in the generalized eigenvector direction.  To see why, divide the solution by :   As , the right-hand side approaches .  Consequently, the direction of the state approaches the line determined by the eigenvector, even though the solution generally does not remain along that line.  We will use this observation when interpreting phase portraits of systems with repeated eigenvalues.        Connecting Repeated Eigenvalues and Repeated Characteristic Roots  The appearance of the factor should be familiar from our study of second-order homogeneous differential equations in SO1.  Consider the differential equation   Its characteristic equation is   Since the characteristic root is repeated, the general solution is   We can also represent the differential equation as a system of first-order differential equations.  Let   Then or, equivalently,   The characteristic polynomial of the coefficient matrix is   Thus, the repeated characteristic root of the original differential equation becomes the repeated eigenvalue of the coefficient matrix.  To find an eigenvector, solve   The eigenspace is one-dimensional, and we may choose   To determine a generalized eigenvector, solve   Choosing satisfies the required relationship.  Consequently, the general solution to the system is   Since , the first component of the solution gives   This is precisely the solution obtained using the characteristic equation method developed in SO1.  In both settings, the polynomial factor provides an additional independent solution when an ordinary exponential solution is insufficient.  From the perspective of systems, this additional solution arises from the relationship between an eigenvector and a generalized eigenvector.       Synthesizing the Eigenvalue Methods  Throughout SD3 and SD4, our goal has been to construct enough independent real-valued solutions to represent every possible initial state.  The eigenvalues and eigenvectors of the coefficient matrix determine how those independent solutions are constructed.   Constructing Solutions to Linear Systems    Eigenvalue structure  Independent solutions    Distinct real eigenvalues   and     Complex conjugate eigenvalues  Real and imaginary parts of     Repeated real eigenvalue, two independent eigenvectors   and     Repeated real eigenvalue, one independent eigenvector   and      In every case, the general solution is constructed as a linear combination of two independent real-valued solutions.  The differences between the methods arise from differences in the eigenstructure of the coefficient matrix, rather than from differences in the underlying principle of superposition.   Solving Systems with Repeated Real Eigenvalues     Determine the characteristic polynomial and identify the repeated eigenvalue.    Solve to determine the corresponding eigenspace.    Determine the number of linearly independent eigenvectors.    If two independent eigenvectors are available, construct the general solution using     If only one independent eigenvector is available, determine a generalized eigenvector satisfying Then construct the general solution     If an initial condition is provided, use it to determine the constants.      We now have methods for constructing solutions to homogeneous linear systems of two differential equations with constant coefficients, regardless of their eigenvalue structure.  However, explicitly solving a system is not always necessary to understand its behavior.  The eigenvalues and eigenvectors already provide information about invariant directions, growth, decay, oscillation, and long-term behavior.  In SD5, we will use this information to investigate how an entire family of solutions evolves in the state plane.   "
 },
 {
   "id": "sd4-2",
@@ -5779,13 +7507,202 @@ var ptx_lunr_docs = [
   "body": "   I can solve a system of differential equations with repeated real eigenvalues.    "
 },
 {
+  "id": "ex-sd4-eigenspace-comparison",
+  "level": "2",
+  "url": "sd4.html#ex-sd4-eigenspace-comparison",
+  "type": "Example",
+  "number": "5.4.1",
+  "title": "Same Eigenvalues, Different Eigenspaces.",
+  "body": " Same Eigenvalues, Different Eigenspaces   Consider the matrices   Determine the eigenvalues and eigenspaces of each matrix.    Both matrices have characteristic polynomial Thus, each matrix has the repeated eigenvalue .  For matrix , we have   Every vector satisfies Therefore, the eigenspace associated with is   In particular, we may choose the linearly independent eigenvectors   For matrix , however,   Consequently, requires .  The eigenspace associated with is therefore   Although there are infinitely many eigenvectors associated with this eigenvalue, all of them are scalar multiples of a single vector. Thus, matrix has only one linearly independent eigenvector.   "
+},
+{
+  "id": "fig-sd4-eigenspace-comparison",
+  "level": "2",
+  "url": "sd4.html#fig-sd4-eigenspace-comparison",
+  "type": "Figure",
+  "number": "5.4.2",
+  "title": "",
+  "body": " Comparing the actions of two matrices with the same repeated eigenvalue but different eigenspaces.   "
+},
+{
+  "id": "def-eigenvalue-multiplicities",
+  "level": "2",
+  "url": "sd4.html#def-eigenvalue-multiplicities",
+  "type": "Definition",
+  "number": "5.4.3",
+  "title": "Algebraic and Geometric Multiplicity.",
+  "body": " Algebraic and Geometric Multiplicity   The algebraic multiplicity of an eigenvalue is its multiplicity as a root of the characteristic polynomial.  The geometric multiplicity of an eigenvalue is the dimension of its corresponding eigenspace. Equivalently, it is the maximum number of linearly independent eigenvectors associated with that eigenvalue.   "
+},
+{
+  "id": "def-defective-matrix",
+  "level": "2",
+  "url": "sd4.html#def-defective-matrix",
+  "type": "Definition",
+  "number": "5.4.4",
+  "title": "Defective Matrix.",
+  "body": " Defective Matrix   An matrix is called defective if it does not have linearly independent eigenvectors over the complex numbers.   "
+},
+{
+  "id": "sec-repeated-eigenvalues-14",
+  "level": "2",
+  "url": "sd4.html#sec-repeated-eigenvalues-14",
+  "type": "Remark",
+  "number": "5.4.5",
+  "title": "",
+  "body": " A repeated eigenvalue does not necessarily require a new method for solving a system. A new method is needed when there are not enough linearly independent eigenvectors to construct a complete solution.  "
+},
+{
+  "id": "ex-sd4-two-independent-eigenvectors",
+  "level": "2",
+  "url": "sd4.html#ex-sd4-two-independent-eigenvectors",
+  "type": "Example",
+  "number": "5.4.6",
+  "title": "",
+  "body": "  Solve the initial-value problem     The coefficient matrix has characteristic polynomial   The repeated eigenvalue is . Since every nonzero vector is an eigenvector.  Choosing the standard basis vectors, the general solution is   Applying the initial condition gives   Therefore,   The state approaches the origin exponentially while remaining along the line determined by its initial state.   "
+},
+{
+  "id": "sec-repeated-independent-eigenvectors-9",
+  "level": "2",
+  "url": "sd4.html#sec-repeated-independent-eigenvectors-9",
+  "type": "Remark",
+  "number": "5.4.7",
+  "title": "",
+  "body": " For a matrix, having two linearly independent eigenvectors associated with the same eigenvalue implies .  To see why, suppose and are two such eigenvectors. Every vector in can be written as   By linearity, Hence, acts on every vector exactly as does.  "
+},
+{
+  "id": "def-generalized-eigenvector",
+  "level": "2",
+  "url": "sd4.html#def-generalized-eigenvector",
+  "type": "Definition",
+  "number": "5.4.8",
+  "title": "Generalized Eigenvector.",
+  "body": " Generalized Eigenvector   Let be an eigenvalue of a matrix with corresponding eigenvector .  A vector satisfying is called a generalized eigenvector associated with .   "
+},
+{
+  "id": "ex-sd4-generalized-eigenvector",
+  "level": "2",
+  "url": "sd4.html#ex-sd4-generalized-eigenvector",
+  "type": "Example",
+  "number": "5.4.9",
+  "title": "",
+  "body": "  Consider the matrix   Find a generalized eigenvector associated with the eigenpair     We seek a vector satisfying   Substituting gives   Therefore, , while is unrestricted.  Every vector of the form satisfies the required relationship.  For simplicity, choose , giving    "
+},
+{
+  "id": "fig-sd4-generalized-eigenvector",
+  "level": "2",
+  "url": "sd4.html#fig-sd4-generalized-eigenvector",
+  "type": "Figure",
+  "number": "5.4.10",
+  "title": "",
+  "body": " A family of generalized eigenvectors associated with the same eigenvector.   "
+},
+{
+  "id": "thm-generalized-eigenvector-independence",
+  "level": "2",
+  "url": "sd4.html#thm-generalized-eigenvector-independence",
+  "type": "Theorem",
+  "number": "5.4.11",
+  "title": "Independence of a Jordan Chain.",
+  "body": " Independence of a Jordan Chain   Suppose is an eigenvector of associated with eigenvalue and satisfies   Then and are linearly independent.    Suppose, for contradiction, that for some scalar .  Then   However, by assumption, where .  This is a contradiction. Therefore, cannot be a scalar multiple of , and the two vectors are linearly independent.   "
+},
+{
+  "id": "sec-generalized-eigenvectors-13",
+  "level": "2",
+  "url": "sd4.html#sec-generalized-eigenvectors-13",
+  "type": "Remark",
+  "number": "5.4.12",
+  "title": "Existence of the Generalized Eigenvector.",
+  "body": " Existence of the Generalized Eigenvector  For a defective matrix with repeated eigenvalue , the equation is consistent for every eigenvector associated with .  Thus, the method developed here always provides the additional solution needed for such a system.  "
+},
+{
+  "id": "thm-repeated-eigenvalue-solution",
+  "level": "2",
+  "url": "sd4.html#thm-repeated-eigenvalue-solution",
+  "type": "Theorem",
+  "number": "5.4.13",
+  "title": "General Solution with One Independent Eigenvector.",
+  "body": " General Solution with One Independent Eigenvector   Suppose is a matrix with a repeated real eigenvalue and only one linearly independent eigenvector .  If satisfies then the general solution to is    "
+},
+{
+  "id": "ex-sd4-defective-general-solution",
+  "level": "2",
+  "url": "sd4.html#ex-sd4-defective-general-solution",
+  "type": "Example",
+  "number": "5.4.14",
+  "title": "Constructing the General Solution.",
+  "body": " Constructing the General Solution   Determine the general solution to the system     First, determine the characteristic polynomial:   Thus, the coefficient matrix has repeated eigenvalue .  To determine the corresponding eigenspace, solve   This gives   Therefore, . The eigenspace is one-dimensional, and we may choose   Since there is only one independent eigenvector, we seek a generalized eigenvector satisfying   Substituting gives   Both equations reduce to   Choosing gives   Consequently, the general solution is    "
+},
+{
+  "id": "ex-sd4-general-solution-practice",
+  "level": "2",
+  "url": "sd4.html#ex-sd4-general-solution-practice",
+  "type": "Checkpoint",
+  "number": "5.4.15",
+  "title": "",
+  "body": "  Determine the general solution to the system         "
+},
+{
+  "id": "ex-sd4-initial-value-problem",
+  "level": "2",
+  "url": "sd4.html#ex-sd4-initial-value-problem",
+  "type": "Example",
+  "number": "5.4.16",
+  "title": "",
+  "body": "  Solve the initial-value problem     The characteristic polynomial is Hence, the repeated eigenvalue is .  Solving gives the eigenvector   A generalized eigenvector satisfying is   Therefore, the general solution is   Applying the initial condition gives   Thus, and . The solution is    "
+},
+{
+  "id": "fig-sd4-solution-construction",
+  "level": "2",
+  "url": "sd4.html#fig-sd4-solution-construction",
+  "type": "Figure",
+  "number": "5.4.17",
+  "title": "",
+  "body": " Constructing a state as the sum of an eigenvector mode and a generalized eigenvector mode.   "
+},
+{
+  "id": "ex-sd4-ivp-practice",
+  "level": "2",
+  "url": "sd4.html#ex-sd4-ivp-practice",
+  "type": "Checkpoint",
+  "number": "5.4.18",
+  "title": "",
+  "body": "  Solve the initial-value problem         "
+},
+{
+  "id": "fig-sd4-polynomial-exponential",
+  "level": "2",
+  "url": "sd4.html#fig-sd4-polynomial-exponential",
+  "type": "Figure",
+  "number": "5.4.19",
+  "title": "",
+  "body": " Comparing exponential and polynomial-exponential factors for different repeated eigenvalues.   "
+},
+{
+  "id": "ex-sd4-zero-repeated-eigenvalue",
+  "level": "2",
+  "url": "sd4.html#ex-sd4-zero-repeated-eigenvalue",
+  "type": "Example",
+  "number": "5.4.20",
+  "title": "",
+  "body": "  Determine the general solution to the system     The repeated eigenvalue is . An eigenvector and corresponding generalized eigenvector are   Therefore, the general solution is   When , the solution is constant. Otherwise, the first component changes linearly with time while the second component remains constant.   "
+},
+{
+  "id": "tab-sd-eigenvalue-solution-methods",
+  "level": "2",
+  "url": "sd4.html#tab-sd-eigenvalue-solution-methods",
+  "type": "Table",
+  "number": "5.4.21",
+  "title": "Constructing Solutions to <span class=\"process-math\">\\(2\\times2\\)<\/span> Linear Systems",
+  "body": " Constructing Solutions to Linear Systems    Eigenvalue structure  Independent solutions    Distinct real eigenvalues   and     Complex conjugate eigenvalues  Real and imaginary parts of     Repeated real eigenvalue, two independent eigenvectors   and     Repeated real eigenvalue, one independent eigenvector   and     "
+},
+{
   "id": "sd5",
   "level": "1",
   "url": "sd5.html",
   "type": "Section",
   "number": "5.5",
   "title": "SD5: Phase Plane Analysis",
-  "body": " SD5: Phase Plane Analysis     I can describe the qualitative behavior of a system of differential equations by analyzing its phase plane.       "
+  "body": " SD5: Phase Plane Analysis     I can describe the qualitative behavior of a system of differential equations by analyzing its phase plane.      In SD3 and SD4, we investigated how the eigenvalues and eigenvectors of a matrix can be used to construct solutions to systems of differential equations.  However, explicitly determining a solution is not always necessary to understand its behavior. We may instead be interested in questions such as the following:   Do solutions approach an equilibrium state?    Do solutions move away from an equilibrium state?    Do solutions oscillate?    How does changing the initial state affect the behavior of a solution?     These questions concern the qualitative behavior of solutions rather than their explicit algebraic representations.   How can we describe the behavior of an entire family of solutions without explicitly solving every initial-value problem?        The Phase Plane  Consider an autonomous system of differential equations   A solution to this system consists of two functions, and , which describe how the two quantities change with respect to time.  Rather than graphing each component separately as a function of time, we may represent the solution as a moving point in a two-dimensional coordinate plane.   Phase Plane   The phase plane of a two-dimensional autonomous system of differential equations is the coordinate plane whose coordinates represent the two components of the state vector.    Each point in the phase plane represents a possible state of the system. As time changes, the state moves through the phase plane.   Trajectory   A trajectory is the path in the phase plane traced by a solution as time varies.    The trajectory describes the states through which a solution passes. Arrows may be used to indicate the direction in which the state moves as time increases.   Representing a Solution in the Phase Plane   Consider the solution   Determine an equation relating the two components of the state and describe the resulting trajectory for .    The component functions satisfy   Since we obtain   Consequently, the trajectory for lies on the portion of the parabola   The state begins at and approaches the origin as time increases.     A state moving along a trajectory in the phase plane. The vector based at the current state indicates its instantaneous direction of motion.     Phase Portrait   A phase portrait is a graphical representation of representative trajectories of a system of differential equations in its phase plane, together with information about their directions of motion.    A phase portrait allows us to investigate the behavior of many solutions simultaneously.   Time and the Phase Plane  Neither coordinate axis of the phase plane represents time. Both axes represent components of the state.  Time determines where the state is located along a trajectory, but it is not itself a coordinate of the phase plane.  Consequently, the shape of a trajectory alone does not generally determine how quickly a state moves along that trajectory.        Equilibrium States  In FO5, we investigated equilibrium solutions of autonomous first-order differential equations. These were solutions for which the quantity being modeled remained constant.  The same idea extends naturally to systems of differential equations.   Equilibrium State   An equilibrium state of an autonomous system is a state satisfying   The corresponding constant solution is called an equilibrium solution .    For a homogeneous linear system the equilibrium states are precisely the solutions to the homogeneous matrix equation   Recall from SD1 that the structure of the solutions to this equation depends on whether the matrix is singular.   Equilibria of Homogeneous Linear Systems   Consider the system .   The origin is always an equilibrium state.    If , the origin is the only equilibrium state.    If , there are infinitely many equilibrium states.       Since the origin is always an equilibrium state.  If , then is nonsingular. Therefore, the homogeneous equation has only the trivial solution.  If , then is singular. Consequently, there exists a nonzero vector satisfying   By linearity, for every real number . Hence there are infinitely many equilibrium states.     An Isolated Equilibrium   Determine the equilibrium states of the system     The determinant of the coefficient matrix is   Since the determinant is nonzero, the origin is the only equilibrium state.     A Line of Equilibrium States   Determine the equilibrium states of the system     Equilibrium states satisfy   Both equations reduce to   Therefore, every state of the form is an equilibrium state.    For much of our discussion, we will consider nonsingular coefficient matrices so that the origin is the only equilibrium state.  We will return to systems with singular coefficient matrices after developing the classification of isolated equilibrium states.       Vector Fields and Directions of Motion  In FO4, we used slope fields to represent the instantaneous rates of change of solutions to first-order differential equations.  For a system of differential equations, the instantaneous rate of change is a vector rather than a single scalar.  Consider the system   At a state , the vector describes the instantaneous rate at which the state changes.   Vector Field   A vector field associated with an autonomous system of differential equations assigns to each state its corresponding instantaneous rate of change .    A graphical representation of a vector field places representative rate vectors at their corresponding states in the phase plane.  For a homogeneous linear system, the vector assigned to a state is simply    Determining Directions of Motion   Consider the system   Determine the instantaneous rates of change at the states , , , and .    For an arbitrary state ,   Consequently, we obtain the following rates of change.   States and Instantaneous Rates    State  Rate of change  Direction of motion      Down and left      Down and right      Up and right      Up and left     These vectors suggest that solutions move toward the origin.    The relationship between a trajectory and its vector field follows directly from the differential equation.   Trajectories and Vector Fields   Suppose is a solution to the autonomous system   At every nonequilibrium state along its trajectory, the vector field is tangent to the trajectory and points in the direction of increasing time.    The derivative is tangent to the trajectory traced by .  Since the solution satisfies the vector field gives precisely this tangent vector.     Trajectories Cannot Cross  For the autonomous linear systems considered in this module, every initial state determines a unique solution.  Consequently, two distinct trajectories cannot cross in the phase plane.  If two solutions pass through the same state, they must trace the same trajectory, possibly with different choices of the initial time.  Similarly, a nonequilibrium solution cannot reach an equilibrium state in finite time.        Eigenvectors and Invariant Lines  In SD2, we identified eigenvectors as vectors for which the action of a matrix is particularly simple.  If is an eigenvector associated with a real eigenvalue , then   Thus, at any state of the form , the instantaneous rate of change is   The instantaneous rate of change is parallel to the state itself. Consequently, a solution beginning along an eigenvector direction remains along that direction.   Invariant Line   A line in the phase plane is called an invariant line if every solution beginning on the line remains on the line throughout its evolution.     Eigenvectors Determine Invariant Lines   Let be a real eigenvalue of a real matrix with corresponding real eigenvector .  Then the line is invariant under the system .    Suppose the initial state is   From SD3, the corresponding solution is   Since is a scalar for every , the solution remains on the line .    The sign of the eigenvalue determines the direction of motion along the corresponding invariant line.   Motion Along an Eigenvector Direction    Eigenvalue  Scalar factor  Behavior     decays  Toward the origin      State remains constant     grows  Away from the origin      Identifying Invariant Lines   Determine the invariant lines associated with the eigenvectors of   Describe the motion along each invariant line.    The eigenvalues and corresponding eigenvectors are   The corresponding invariant lines are   Along the line , nonequilibrium solutions move away from the origin.  Along the line , nonequilibrium solutions move toward the origin.     Eigenvectors determine invariant lines. Changing the initial state changes the contributions of the two eigenvector directions.    The invariant lines provide a geometric framework for understanding the behavior of the remaining trajectories.       Stability of Equilibrium States  When analyzing an equilibrium state, we are often interested in what happens when the initial state is slightly displaced from that equilibrium.  Does the solution remain nearby? Does it eventually return? Can a small displacement produce a solution that moves far away?  These questions motivate the concept of stability.   Stable Equilibrium State   An equilibrium state is stable if, for every prescribed distance from the equilibrium, there exists a sufficiently small neighborhood of initial states whose solutions remain within that prescribed distance for all future time.    Stability concerns whether solutions beginning sufficiently close to an equilibrium remain close to it. It does not require those solutions to approach the equilibrium.   Asymptotically Stable Equilibrium State   An equilibrium state is asymptotically stable if it is stable and every solution beginning sufficiently close to it satisfies      Unstable Equilibrium State   An equilibrium state is unstable if it is not stable.    Instability means that there is some prescribed distance from the equilibrium such that initial states can be chosen arbitrarily close to the equilibrium whose solutions eventually move beyond that distance.   Stability and Attraction  An asymptotically stable equilibrium is both stable and attracting.  A stable equilibrium need not be attracting. Solutions may remain close to the equilibrium indefinitely without approaching it.  Furthermore, an unstable equilibrium may still have some trajectories that approach it.   We will now investigate how the eigenvalue structure of a real coefficient matrix determines the qualitative behavior of the corresponding linear system.       Distinct Real Eigenvalues   Suppose has two distinct, nonzero real eigenvalues and with corresponding eigenvectors and .  From SD3, the general solution is   The signs of the eigenvalues determine whether the corresponding exponential contributions grow or decay.    Stable Nodes  Suppose both eigenvalues are negative:   Both exponential factors approach zero as time increases. Consequently, for every initial state.  Since both exponential factors remain bounded for , sufficiently small initial states also remain sufficiently close to the origin.   Stable Node   An isolated equilibrium of a planar linear system whose eigenvalues are real and negative is called a stable node .    A stable node is asymptotically stable.  If then the contribution associated with decays more rapidly.  Provided , the direction of the state therefore approaches the eigenvector direction associated with .   Classifying a Stable Node   Describe the qualitative behavior of the system     The characteristic polynomial is   The eigenvalues and corresponding eigenvectors are   Both eigenvalues are negative, so the origin is a stable node.  Both invariant lines have directions of motion toward the origin.  Except for solutions beginning on the line , nonequilibrium solutions approach the origin with their state directions approaching the line .      Unstable Nodes  Suppose both eigenvalues are positive:   Both exponential factors grow without bound as time increases.  Since the eigenvectors are linearly independent, every nonequilibrium solution eventually moves arbitrarily far from the origin.   Unstable Node   An isolated equilibrium of a planar linear system whose eigenvalues are real and positive is called an unstable node .    If then the contribution associated with grows more rapidly.  Provided that its coefficient is nonzero, this contribution determines the eventual direction of the state as it moves away from the origin.  Notice that replacing a coefficient matrix with reverses every vector in the corresponding vector field.  Consequently, the phase portraits of these two systems have the same trajectories but opposite directions of motion.    Saddle Points  Suppose the eigenvalues have opposite signs:   The general solution is   The contribution associated with decays, while the contribution associated with grows.  Consequently, solutions beginning on the invariant line associated with the negative eigenvalue approach the origin.  Every solution having a nonzero contribution from the positive eigenvalue eventually moves arbitrarily far from the origin.   Saddle Point   An isolated equilibrium of a planar linear system whose eigenvalues are real and have opposite signs is called a saddle point .    The invariant line associated with the negative eigenvalue is called the stable eigendirection .  The invariant line associated with the positive eigenvalue is called the unstable eigendirection .  Although some solutions approach a saddle point, the equilibrium itself is unstable.   Classifying a Saddle Point   Describe the qualitative behavior of     The eigenvalues and corresponding eigenvectors are   Since the eigenvalues have opposite signs, the origin is a saddle point.  The horizontal axis is the unstable eigendirection, while the vertical axis is the stable eigendirection.  The general solution is   Unless , the magnitude of the first component grows without bound.      Comparing the Real Eigenvalue Cases   Changing the signs of two real eigenvalues changes the qualitative behavior of the corresponding system.    For distinct, nonzero real eigenvalues, the classification depends entirely on their signs.   Classification Using Distinct Real Eigenvalues    Eigenvalues  Classification  Stability       Stable node  Asymptotically stable       Unstable node  Unstable       Saddle point  Unstable           Repeated Real Eigenvalues   In SD4, we established that a repeated eigenvalue does not necessarily imply that a matrix is defective.  The dimension of the eigenspace determines the form of the general solution and, consequently, the geometry of the phase portrait.    Proper Nodes  Suppose a real matrix has a repeated, nonzero eigenvalue and two linearly independent eigenvectors.  Since every vector can be expressed as a linear combination of these eigenvectors, the matrix satisfies for every state .  Therefore,   The general solution can be expressed as   Every nonequilibrium trajectory lies on a ray extending from the origin.   Proper Node   An isolated equilibrium of a planar linear system with a repeated real eigenvalue and two linearly independent eigenvectors is called a proper node , or a star node .    If , every nonequilibrium solution moves directly toward the origin.  If , every nonequilibrium solution moves directly away from the origin.    Improper Nodes  Suppose a real matrix has a repeated, nonzero eigenvalue but only one independent eigenvector direction.  From SD4, the general solution has the form where is an eigenvector and is an associated generalized eigenvector.   Improper Node   An isolated equilibrium of a planar linear system with a repeated real eigenvalue and a defective coefficient matrix is called an improper node .    There is exactly one invariant line through the origin.  Solutions beginning on this line remain on it. Other solutions follow curved trajectories.  If , we may express the solution, for , as   As time increases, the vector inside the brackets approaches .  Consequently, the direction of the state approaches an eigenvector direction.  If , both and approach zero. Thus, the origin is asymptotically stable.  If , every nonequilibrium solution eventually moves arbitrarily far from the origin.   Classifying an Improper Node   Describe the qualitative behavior of the system     The repeated eigenvalue is .  The eigenspace is   Since the coefficient matrix is defective, the origin is a stable improper node.  An associated generalized eigenvector is   The general solution is   Every solution approaches the origin. The horizontal axis is the only invariant line through the origin.  Solutions beginning outside this line approach the origin with their directions approaching the horizontal axis.      Comparing Repeated Eigenvalue Cases   A repeated eigenvalue may produce either a proper node or an improper node, depending on the eigenspace.     Classification Using Repeated Nonzero Eigenvalues    Eigenspace dimension  Eigenvalue  Classification    2   Stable proper node    2   Unstable proper node    1   Stable improper node    1   Unstable improper node      Terminology for Repeated Eigenvalues  Terminology for nodes varies among differential equations textbooks.  In these notes, we use proper node or star node for the repeated-eigenvalue case with two independent eigenvectors, and improper node for the defective case.         Complex Eigenvalues   Suppose a real matrix has complex conjugate eigenvalues   Recall from SD3 that the general real-valued solution consists of trigonometric contributions multiplied by the exponential factor .  The real part of the eigenvalues determines whether these contributions grow or decay, while the imaginary part is associated with oscillation.  To investigate the geometry of these solutions, consider the matrix   The solution satisfying is   Its distance from the origin is   Thus, the exponential factor controls the distance from the origin, while the trigonometric factors produce rotation.    Stable Spirals  Suppose the real part of the eigenvalues is negative:   Since the oscillatory contributions decay as time increases.  Every solution approaches the origin, and nonequilibrium trajectories spiral toward it.   Stable Spiral   An isolated equilibrium of a planar linear system whose eigenvalues are complex conjugates with negative real part is called a stable spiral .    A stable spiral is asymptotically stable.    Unstable Spirals  Suppose the real part of the eigenvalues is positive:   The exponential factor grows without bound.  Consequently, nonequilibrium trajectories spiral away from the origin.   Unstable Spiral   An isolated equilibrium of a planar linear system whose eigenvalues are complex conjugates with positive real part is called an unstable spiral .      Centers  Suppose the real part of the eigenvalues is zero:   The eigenvalues are purely imaginary,   Since the exponential factor is identically equal to one, the oscillatory contributions neither grow nor decay.  Every nonequilibrium solution is periodic, with period    Center   An isolated equilibrium of a planar linear system whose eigenvalues are nonzero and purely imaginary is called a center .    The trajectories surrounding a center are closed curves.  A center is stable because sufficiently small initial states produce solutions that remain close to the origin.  However, a center is not asymptotically stable because nonequilibrium solutions do not approach the origin.    Geometry and Direction of Rotation  For the matrix the parameter determines the direction of rotation.  Positive values of produce counterclockwise rotation, while negative values produce clockwise rotation.  However, for a general real matrix with complex eigenvalues, the direction of rotation cannot be determined from the unordered pair of eigenvalues alone.  Instead, we can evaluate the vector field at a convenient state and examine its direction.   Determining the Direction of Rotation   Classify the origin and determine the direction of rotation for the system     The characteristic polynomial is   Therefore, the eigenvalues are   Since the real part is negative, the origin is a stable spiral.  To determine the direction of rotation, consider the state   Its instantaneous rate of change is   At a state on the positive horizontal axis, the direction of motion has a negative vertical component.  Consequently, the trajectories rotate clockwise.     Circular and Elliptical Trajectories  The matrix family used to motivate complex eigenvalue behavior produces circular trajectories when .  More generally, the real and imaginary parts of a complex eigenvector determine two independent directions in the phase plane.  The resulting trajectories of a center are generally ellipses rather than circles.  Similarly, spiral trajectories need not have a circular geometry, and their distance from the origin need not change monotonically.  Nevertheless, the real part of the eigenvalues determines their eventual growth or decay.    The real part of a complex eigenvalue determines eventual growth or decay. The imaginary part is associated with oscillation and rotation.     Classification Using Complex Eigenvalues    Real part  Classification  Stability     Stable spiral  Asymptotically stable     Center  Stable, not asymptotically stable     Unstable spiral  Unstable           Zero Eigenvalues and Nonisolated Equilibria   Our previous classifications concerned systems for which the origin was the only equilibrium state.  If a matrix has an eigenvalue equal to zero, then the matrix is singular.  Consequently, the corresponding homogeneous linear system has infinitely many equilibrium states.    One Zero Eigenvalue  Suppose   Since the eigenvalues are distinct, there are two linearly independent eigenvectors.  The general solution is   Every state on the line is an equilibrium state.  If , then   Thus, every solution approaches some equilibrium state, but not necessarily the origin.  Each equilibrium state is stable but is not asymptotically stable.  If , every solution beginning outside the equilibrium line eventually moves arbitrarily far from it. In this case, each equilibrium state is unstable.   When one eigenvalue is zero, solutions may approach or move away from an entire line of equilibrium states.      Two Zero Eigenvalues  Suppose both eigenvalues are equal to zero.  If the matrix has two linearly independent eigenvectors, then   Every solution is constant, and every state is an equilibrium state.  Each equilibrium state is stable but is not asymptotically stable.  If the matrix is defective, the general solution has the form   If , the solution remains constant.  If , the state moves along a straight line parallel to the eigenvector direction and eventually moves arbitrarily far from its initial state.  Consequently, the equilibrium states of such a system are unstable.   Repeated Zero Eigenvalues   Describe the equilibrium states and qualitative behavior of     The component equations are   Therefore,   Every state on the horizontal axis is an equilibrium state.  Solutions beginning above the horizontal axis move horizontally to the right, while solutions beginning below the horizontal axis move horizontally to the left.  Although the distance from the equilibrium line remains constant, the distance from any particular equilibrium state eventually becomes arbitrarily large for a nonequilibrium solution.  Thus, every equilibrium state is unstable.          Trace-Determinant Analysis   We have established that the eigenvalues of a coefficient matrix determine much of the qualitative behavior of the corresponding system.  However, it is not always necessary to compute the eigenvalues explicitly.  Recall from SD2 that the characteristic polynomial of a matrix can be expressed in terms of its trace and determinant.  Let   Then the characteristic polynomial is   Consequently, the eigenvalues satisfy   Furthermore, by the quadratic formula,   These relationships allow us to classify the eigenvalue structure using only the trace and determinant.    The Role of the Determinant  Since the sign of the determinant provides information about the eigenvalues.  If the eigenvalues are complex conjugates, then   Consequently, a negative determinant cannot occur when the eigenvalues are complex conjugates.  If , the eigenvalues must be real and have opposite signs.  If , at least one eigenvalue is zero.  If , the eigenvalues are either real with the same sign or complex conjugates.   Information Provided by the Determinant    Determinant  Eigenvalue structure     Real, opposite signs     At least one zero eigenvalue     Real, same sign, or complex conjugates       The Role of the Trace  Suppose .  If the eigenvalues are real, they have the same sign. Since the trace determines whether both eigenvalues are positive or both are negative.  If the eigenvalues are complex conjugates, then   Consequently, the trace determines the sign of their real part.  In either case, provided that , the sign of the trace determines the stability of the origin.   Stability When the Determinant Is Positive    Trace  Stability     Asymptotically stable     Stable, not asymptotically stable     Unstable       The Role of the Discriminant  The trace and determinant together determine whether the eigenvalues are real or complex.   Discriminant   For a real matrix with trace and determinant , the discriminant of its characteristic polynomial is     By the quadratic formula,   If , the eigenvalues are distinct and real.    If , the eigenvalue is repeated and real.    If , the eigenvalues are complex conjugates.     Consequently, the determinant, trace, and discriminant together determine the eigenvalue structure without requiring us to compute the eigenvalues explicitly.    The Trace-Determinant Plane  Every real matrix determines a point in a coordinate plane whose horizontal axis represents the trace and whose vertical axis represents the determinant.  The equation is equivalent to   Thus, the parabola separates the regions associated with real and complex eigenvalues.  Points below the parabola correspond to distinct real eigenvalues, points on the parabola correspond to repeated real eigenvalues, and points above the parabola correspond to complex eigenvalues.   The trace-determinant plane classifies planar homogeneous linear systems according to their eigenvalue structure. The horizontal axis corresponds to systems with at least one zero eigenvalue.     f(x)=x^2\/4      Stable spirals  Unstable spirals  Stable nodes  Unstable nodes  Saddles  Centers  Repeated eigenvalues   D=T^2\/4   Zero eigenvalue       Notice that the trace-determinant plane is not a phase plane.  A point in the phase plane represents a state of a particular system. A point in the trace-determinant plane represents the trace and determinant of a coefficient matrix.   Changing the trace and determinant changes the eigenvalue structure and the qualitative classification of the corresponding system.      Classification Without Computing Eigenvalues   Classifying a Node   Classify the origin for the system     The trace and determinant are   The discriminant is   Since , the eigenvalues are distinct and real.  Since , they have the same sign.  Since , both eigenvalues are negative.  Therefore, the origin is a stable node.     Classifying a Saddle Point   Classify the origin for the system     The determinant is   Since the determinant is negative, the eigenvalues must be real and have opposite signs.  Therefore, the origin is a saddle point.  Notice that neither the trace nor the discriminant was necessary to make this classification.     Classifying a Spiral   Classify the origin for the system     We obtain   Since the discriminant is negative, the eigenvalues are complex conjugates.  Since the trace is negative, their real part is negative.  Therefore, the origin is a stable spiral.     Classifying a Center   Classify the origin for the system     We obtain   The eigenvalues are complex conjugates with zero real part.  Therefore, the origin is a center.      Limitations of Trace-Determinant Analysis  The trace and determinant determine the characteristic polynomial and therefore the eigenvalues.  However, they do not generally determine the eigenvectors.   Identical Trace and Determinant   Compare the systems associated with the matrices     Both matrices satisfy   Consequently, both systems correspond to the same point in the trace-determinant plane.  Both have repeated eigenvalue , and both have asymptotically stable equilibrium states at the origin.  However, matrix has two independent eigenvectors, while matrix is defective.  Therefore, the first system has a stable proper node, while the second has a stable improper node.    Trace-determinant analysis does not determine   the orientations of invariant lines;    whether a matrix with repeated eigenvalues is defective;    the direction of rotation of spiral trajectories;    the precise shapes of individual trajectories.     These properties require additional information about the coefficient matrix.        Constructing a Qualitative Phase Portrait  The preceding results provide a framework for constructing a qualitative phase portrait without explicitly solving an initial-value problem for every possible initial state.  For a homogeneous linear system , we can proceed as follows:   Determine the equilibrium states by considering .    Determine the eigenvalue structure using either the characteristic polynomial or trace-determinant analysis.    Classify the equilibrium and determine its stability.    If the eigenvalues are real, determine the eigenvector directions and draw the corresponding invariant lines.    Use the signs of the eigenvalues to indicate the direction of motion along the invariant lines.    Evaluate the vector field at representative states to determine additional directions of motion.    Sketch representative trajectories consistent with the classification and the vector field.      Constructing a Saddle Phase Portrait   Construct a qualitative phase portrait for     The determinant is   Therefore, the origin is the only equilibrium state and is a saddle point.  The eigenvalues and corresponding eigenvectors are   The line is the unstable eigendirection, while the line is the stable eigendirection.  At representative states, the vector field satisfies   These directions allow us to sketch trajectories between the invariant lines.  The trajectories cannot cross either invariant line. Every trajectory outside the stable eigendirection eventually moves away from the origin.    Notice that we were able to characterize the qualitative behavior of the system without explicitly determining the coefficients of a general solution.       Connecting Phase Portraits to Second-Order Equations  In Module SO, we investigated second-order linear differential equations of the form   Introducing the state variables gives the system   The trace and determinant of the coefficient matrix are   The discriminant of its characteristic polynomial is   Thus, the discriminant used in our phase plane classification is directly related to the discriminant of the characteristic equation developed in SO1.   Phase Portraits of Mechanical Systems   Consider the unforced mass-spring-damper system where , , and .  Relate the damping classifications developed in SO6 to the corresponding phase portraits.    The corresponding coefficient matrix is   Therefore,   Since the mass and spring constant are positive, the determinant is positive.  The trace is nonpositive because the damping coefficient is nonnegative.  We obtain the following correspondence.   Damping and Phase Portraits    Physical behavior  Condition  Phase portrait    Undamped   Center    Underdamped     Stable spiral    Critically damped   Stable improper node    Overdamped   Stable node     The critically damped system has a defective coefficient matrix because it has a repeated eigenvalue but cannot be a scalar multiple of the identity matrix.    The phase portrait therefore provides a geometric representation of the physical behaviors investigated in SO6.  The origin represents a mass at its equilibrium position with zero velocity.  A center corresponds to sustained oscillation, a stable spiral corresponds to decaying oscillation, and a stable node corresponds to nonoscillatory return toward equilibrium.       Synthesis  The qualitative behavior of a homogeneous linear system is closely related to the eigenstructure of its coefficient matrix.   Classification of Isolated Equilibrium States    Eigenvalue structure  Classification  Stability    Distinct negative real  Stable node  Asymptotically stable    Distinct positive real  Unstable node  Unstable    Real, opposite signs  Saddle point  Unstable    Repeated negative, nondefective  Stable proper node  Asymptotically stable    Repeated positive, nondefective  Unstable proper node  Unstable    Repeated negative, defective  Stable improper node  Asymptotically stable    Repeated positive, defective  Unstable improper node  Unstable    Complex, negative real part  Stable spiral  Asymptotically stable    Purely imaginary, nonzero  Center  Stable, not asymptotically stable    Complex, positive real part  Unstable spiral  Unstable     If at least one eigenvalue is zero, the origin is not an isolated equilibrium state, and the system must be investigated separately.   Asymptotic Stability of Planar Linear Systems   Consider a real homogeneous linear system where is a matrix.  The following conditions are equivalent:   The origin is asymptotically stable.    Every eigenvalue of has negative real part.    The trace and determinant satisfy        The equivalence of the first two conditions follows from our classification of systems with distinct real, repeated real, complex, and zero eigenvalues.  To establish the equivalence of the second and third conditions, suppose first that every eigenvalue has negative real part.  If the eigenvalues are real, both are negative, so their sum is negative and their product is positive.  If the eigenvalues are complex conjugates , then and   Conversely, suppose and .  If the eigenvalues are real, their positive product implies that they have the same sign. Their negative sum implies that both are negative.  If the eigenvalues are complex conjugates, their real part is   Therefore, every eigenvalue has negative real part.    This theorem illustrates the connection between the algebraic properties of a matrix and the qualitative behavior of an entire family of solutions.  Throughout Module SD, we have developed several complementary representations of systems of differential equations.   Matrix algebra provides a way to represent relationships among multiple quantities.    Eigenvalues and eigenvectors identify directions along which those relationships become particularly simple.    Independent solutions allow us to represent every possible initial state.    Phase portraits allow us to interpret the qualitative behavior of entire families of solutions.     Together, these representations allow us to move between the algebraic structure of a system, its analytical solutions, and the geometric behavior of its states.  More broadly, throughout this course we have investigated differential equations as mathematical descriptions of change.  Whether we are studying a single quantity, a second-order physical model, or a system of interacting quantities, our objective is not merely to determine a function satisfying an equation.  Our objective is to understand how the mathematical relationships among quantities and their rates of change determine the behavior of the quantities themselves.   "
 },
 {
   "id": "sd5-2",
@@ -5795,6 +7712,1239 @@ var ptx_lunr_docs = [
   "number": "5.5",
   "title": "",
   "body": "   I can describe the qualitative behavior of a system of differential equations by analyzing its phase plane.    "
+},
+{
+  "id": "def-phase-plane",
+  "level": "2",
+  "url": "sd5.html#def-phase-plane",
+  "type": "Definition",
+  "number": "5.5.1",
+  "title": "Phase Plane.",
+  "body": " Phase Plane   The phase plane of a two-dimensional autonomous system of differential equations is the coordinate plane whose coordinates represent the two components of the state vector.   "
+},
+{
+  "id": "def-trajectory",
+  "level": "2",
+  "url": "sd5.html#def-trajectory",
+  "type": "Definition",
+  "number": "5.5.2",
+  "title": "Trajectory.",
+  "body": " Trajectory   A trajectory is the path in the phase plane traced by a solution as time varies.   "
+},
+{
+  "id": "sec-sd5-phase-plane-9",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-phase-plane-9",
+  "type": "Example",
+  "number": "5.5.3",
+  "title": "Representing a Solution in the Phase Plane.",
+  "body": " Representing a Solution in the Phase Plane   Consider the solution   Determine an equation relating the two components of the state and describe the resulting trajectory for .    The component functions satisfy   Since we obtain   Consequently, the trajectory for lies on the portion of the parabola   The state begins at and approaches the origin as time increases.   "
+},
+{
+  "id": "fig-sd5-state-trajectory",
+  "level": "2",
+  "url": "sd5.html#fig-sd5-state-trajectory",
+  "type": "Figure",
+  "number": "5.5.4",
+  "title": "",
+  "body": " A state moving along a trajectory in the phase plane. The vector based at the current state indicates its instantaneous direction of motion.   "
+},
+{
+  "id": "def-phase-portrait",
+  "level": "2",
+  "url": "sd5.html#def-phase-portrait",
+  "type": "Definition",
+  "number": "5.5.5",
+  "title": "Phase Portrait.",
+  "body": " Phase Portrait   A phase portrait is a graphical representation of representative trajectories of a system of differential equations in its phase plane, together with information about their directions of motion.   "
+},
+{
+  "id": "sec-sd5-phase-plane-13",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-phase-plane-13",
+  "type": "Remark",
+  "number": "5.5.6",
+  "title": "Time and the Phase Plane.",
+  "body": " Time and the Phase Plane  Neither coordinate axis of the phase plane represents time. Both axes represent components of the state.  Time determines where the state is located along a trajectory, but it is not itself a coordinate of the phase plane.  Consequently, the shape of a trajectory alone does not generally determine how quickly a state moves along that trajectory.  "
+},
+{
+  "id": "def-system-equilibrium",
+  "level": "2",
+  "url": "sd5.html#def-system-equilibrium",
+  "type": "Definition",
+  "number": "5.5.7",
+  "title": "Equilibrium State.",
+  "body": " Equilibrium State   An equilibrium state of an autonomous system is a state satisfying   The corresponding constant solution is called an equilibrium solution .   "
+},
+{
+  "id": "thm-linear-system-equilibria",
+  "level": "2",
+  "url": "sd5.html#thm-linear-system-equilibria",
+  "type": "Theorem",
+  "number": "5.5.8",
+  "title": "Equilibria of Homogeneous Linear Systems.",
+  "body": " Equilibria of Homogeneous Linear Systems   Consider the system .   The origin is always an equilibrium state.    If , the origin is the only equilibrium state.    If , there are infinitely many equilibrium states.       Since the origin is always an equilibrium state.  If , then is nonsingular. Therefore, the homogeneous equation has only the trivial solution.  If , then is singular. Consequently, there exists a nonzero vector satisfying   By linearity, for every real number . Hence there are infinitely many equilibrium states.   "
+},
+{
+  "id": "sec-sd5-equilibria-8",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-equilibria-8",
+  "type": "Example",
+  "number": "5.5.9",
+  "title": "An Isolated Equilibrium.",
+  "body": " An Isolated Equilibrium   Determine the equilibrium states of the system     The determinant of the coefficient matrix is   Since the determinant is nonzero, the origin is the only equilibrium state.   "
+},
+{
+  "id": "sec-sd5-equilibria-9",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-equilibria-9",
+  "type": "Example",
+  "number": "5.5.10",
+  "title": "A Line of Equilibrium States.",
+  "body": " A Line of Equilibrium States   Determine the equilibrium states of the system     Equilibrium states satisfy   Both equations reduce to   Therefore, every state of the form is an equilibrium state.   "
+},
+{
+  "id": "def-system-vector-field",
+  "level": "2",
+  "url": "sd5.html#def-system-vector-field",
+  "type": "Definition",
+  "number": "5.5.11",
+  "title": "Vector Field.",
+  "body": " Vector Field   A vector field associated with an autonomous system of differential equations assigns to each state its corresponding instantaneous rate of change .   "
+},
+{
+  "id": "sec-sd5-vector-fields-9",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-vector-fields-9",
+  "type": "Example",
+  "number": "5.5.12",
+  "title": "Determining Directions of Motion.",
+  "body": " Determining Directions of Motion   Consider the system   Determine the instantaneous rates of change at the states , , , and .    For an arbitrary state ,   Consequently, we obtain the following rates of change.   States and Instantaneous Rates    State  Rate of change  Direction of motion      Down and left      Down and right      Up and right      Up and left     These vectors suggest that solutions move toward the origin.   "
+},
+{
+  "id": "thm-trajectory-tangent",
+  "level": "2",
+  "url": "sd5.html#thm-trajectory-tangent",
+  "type": "Theorem",
+  "number": "5.5.14",
+  "title": "Trajectories and Vector Fields.",
+  "body": " Trajectories and Vector Fields   Suppose is a solution to the autonomous system   At every nonequilibrium state along its trajectory, the vector field is tangent to the trajectory and points in the direction of increasing time.    The derivative is tangent to the trajectory traced by .  Since the solution satisfies the vector field gives precisely this tangent vector.   "
+},
+{
+  "id": "sec-sd5-vector-fields-12",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-vector-fields-12",
+  "type": "Remark",
+  "number": "5.5.15",
+  "title": "Trajectories Cannot Cross.",
+  "body": " Trajectories Cannot Cross  For the autonomous linear systems considered in this module, every initial state determines a unique solution.  Consequently, two distinct trajectories cannot cross in the phase plane.  If two solutions pass through the same state, they must trace the same trajectory, possibly with different choices of the initial time.  Similarly, a nonequilibrium solution cannot reach an equilibrium state in finite time.  "
+},
+{
+  "id": "def-invariant-line",
+  "level": "2",
+  "url": "sd5.html#def-invariant-line",
+  "type": "Definition",
+  "number": "5.5.16",
+  "title": "Invariant Line.",
+  "body": " Invariant Line   A line in the phase plane is called an invariant line if every solution beginning on the line remains on the line throughout its evolution.   "
+},
+{
+  "id": "thm-eigenvector-invariant-line",
+  "level": "2",
+  "url": "sd5.html#thm-eigenvector-invariant-line",
+  "type": "Theorem",
+  "number": "5.5.17",
+  "title": "Eigenvectors Determine Invariant Lines.",
+  "body": " Eigenvectors Determine Invariant Lines   Let be a real eigenvalue of a real matrix with corresponding real eigenvector .  Then the line is invariant under the system .    Suppose the initial state is   From SD3, the corresponding solution is   Since is a scalar for every , the solution remains on the line .   "
+},
+{
+  "id": "tab-sd5-eigenvalue-direction",
+  "level": "2",
+  "url": "sd5.html#tab-sd5-eigenvalue-direction",
+  "type": "Table",
+  "number": "5.5.18",
+  "title": "Motion Along an Eigenvector Direction",
+  "body": " Motion Along an Eigenvector Direction    Eigenvalue  Scalar factor  Behavior     decays  Toward the origin      State remains constant     grows  Away from the origin    "
+},
+{
+  "id": "sec-sd5-invariant-lines-10",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-invariant-lines-10",
+  "type": "Example",
+  "number": "5.5.19",
+  "title": "Identifying Invariant Lines.",
+  "body": " Identifying Invariant Lines   Determine the invariant lines associated with the eigenvectors of   Describe the motion along each invariant line.    The eigenvalues and corresponding eigenvectors are   The corresponding invariant lines are   Along the line , nonequilibrium solutions move away from the origin.  Along the line , nonequilibrium solutions move toward the origin.   "
+},
+{
+  "id": "fig-sd5-invariant-lines",
+  "level": "2",
+  "url": "sd5.html#fig-sd5-invariant-lines",
+  "type": "Figure",
+  "number": "5.5.20",
+  "title": "",
+  "body": " Eigenvectors determine invariant lines. Changing the initial state changes the contributions of the two eigenvector directions.   "
+},
+{
+  "id": "def-system-stable-equilibrium",
+  "level": "2",
+  "url": "sd5.html#def-system-stable-equilibrium",
+  "type": "Definition",
+  "number": "5.5.21",
+  "title": "Stable Equilibrium State.",
+  "body": " Stable Equilibrium State   An equilibrium state is stable if, for every prescribed distance from the equilibrium, there exists a sufficiently small neighborhood of initial states whose solutions remain within that prescribed distance for all future time.   "
+},
+{
+  "id": "def-system-asymptotically-stable",
+  "level": "2",
+  "url": "sd5.html#def-system-asymptotically-stable",
+  "type": "Definition",
+  "number": "5.5.22",
+  "title": "Asymptotically Stable Equilibrium State.",
+  "body": " Asymptotically Stable Equilibrium State   An equilibrium state is asymptotically stable if it is stable and every solution beginning sufficiently close to it satisfies    "
+},
+{
+  "id": "def-system-unstable-equilibrium",
+  "level": "2",
+  "url": "sd5.html#def-system-unstable-equilibrium",
+  "type": "Definition",
+  "number": "5.5.23",
+  "title": "Unstable Equilibrium State.",
+  "body": " Unstable Equilibrium State   An equilibrium state is unstable if it is not stable.   "
+},
+{
+  "id": "sec-sd5-stability-10",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-stability-10",
+  "type": "Remark",
+  "number": "5.5.24",
+  "title": "Stability and Attraction.",
+  "body": " Stability and Attraction  An asymptotically stable equilibrium is both stable and attracting.  A stable equilibrium need not be attracting. Solutions may remain close to the equilibrium indefinitely without approaching it.  Furthermore, an unstable equilibrium may still have some trajectories that approach it.  "
+},
+{
+  "id": "def-stable-node",
+  "level": "2",
+  "url": "sd5.html#def-stable-node",
+  "type": "Definition",
+  "number": "5.5.25",
+  "title": "Stable Node.",
+  "body": " Stable Node   An isolated equilibrium of a planar linear system whose eigenvalues are real and negative is called a stable node .   "
+},
+{
+  "id": "sec-sd5-stable-nodes-9",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-stable-nodes-9",
+  "type": "Example",
+  "number": "5.5.26",
+  "title": "Classifying a Stable Node.",
+  "body": " Classifying a Stable Node   Describe the qualitative behavior of the system     The characteristic polynomial is   The eigenvalues and corresponding eigenvectors are   Both eigenvalues are negative, so the origin is a stable node.  Both invariant lines have directions of motion toward the origin.  Except for solutions beginning on the line , nonequilibrium solutions approach the origin with their state directions approaching the line .   "
+},
+{
+  "id": "def-unstable-node",
+  "level": "2",
+  "url": "sd5.html#def-unstable-node",
+  "type": "Definition",
+  "number": "5.5.27",
+  "title": "Unstable Node.",
+  "body": " Unstable Node   An isolated equilibrium of a planar linear system whose eigenvalues are real and positive is called an unstable node .   "
+},
+{
+  "id": "def-saddle-point",
+  "level": "2",
+  "url": "sd5.html#def-saddle-point",
+  "type": "Definition",
+  "number": "5.5.28",
+  "title": "Saddle Point.",
+  "body": " Saddle Point   An isolated equilibrium of a planar linear system whose eigenvalues are real and have opposite signs is called a saddle point .   "
+},
+{
+  "id": "sec-sd5-saddles-8",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-saddles-8",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "stable eigendirection "
+},
+{
+  "id": "sec-sd5-saddles-9",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-saddles-9",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "unstable eigendirection "
+},
+{
+  "id": "sec-sd5-saddles-11",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-saddles-11",
+  "type": "Example",
+  "number": "5.5.29",
+  "title": "Classifying a Saddle Point.",
+  "body": " Classifying a Saddle Point   Describe the qualitative behavior of     The eigenvalues and corresponding eigenvectors are   Since the eigenvalues have opposite signs, the origin is a saddle point.  The horizontal axis is the unstable eigendirection, while the vertical axis is the stable eigendirection.  The general solution is   Unless , the magnitude of the first component grows without bound.   "
+},
+{
+  "id": "fig-sd5-real-eigenvalues",
+  "level": "2",
+  "url": "sd5.html#fig-sd5-real-eigenvalues",
+  "type": "Figure",
+  "number": "5.5.30",
+  "title": "",
+  "body": " Changing the signs of two real eigenvalues changes the qualitative behavior of the corresponding system.   "
+},
+{
+  "id": "sec-sd5-real-comparison-4",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-real-comparison-4",
+  "type": "Table",
+  "number": "5.5.31",
+  "title": "Classification Using Distinct Real Eigenvalues",
+  "body": " Classification Using Distinct Real Eigenvalues    Eigenvalues  Classification  Stability       Stable node  Asymptotically stable       Unstable node  Unstable       Saddle point  Unstable    "
+},
+{
+  "id": "def-proper-node",
+  "level": "2",
+  "url": "sd5.html#def-proper-node",
+  "type": "Definition",
+  "number": "5.5.32",
+  "title": "Proper Node.",
+  "body": " Proper Node   An isolated equilibrium of a planar linear system with a repeated real eigenvalue and two linearly independent eigenvectors is called a proper node , or a star node .   "
+},
+{
+  "id": "def-improper-node",
+  "level": "2",
+  "url": "sd5.html#def-improper-node",
+  "type": "Definition",
+  "number": "5.5.33",
+  "title": "Improper Node.",
+  "body": " Improper Node   An isolated equilibrium of a planar linear system with a repeated real eigenvalue and a defective coefficient matrix is called an improper node .   "
+},
+{
+  "id": "sec-sd5-improper-nodes-12",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-improper-nodes-12",
+  "type": "Example",
+  "number": "5.5.34",
+  "title": "Classifying an Improper Node.",
+  "body": " Classifying an Improper Node   Describe the qualitative behavior of the system     The repeated eigenvalue is .  The eigenspace is   Since the coefficient matrix is defective, the origin is a stable improper node.  An associated generalized eigenvector is   The general solution is   Every solution approaches the origin. The horizontal axis is the only invariant line through the origin.  Solutions beginning outside this line approach the origin with their directions approaching the horizontal axis.   "
+},
+{
+  "id": "fig-sd5-repeated-eigenvalues",
+  "level": "2",
+  "url": "sd5.html#fig-sd5-repeated-eigenvalues",
+  "type": "Figure",
+  "number": "5.5.35",
+  "title": "",
+  "body": " A repeated eigenvalue may produce either a proper node or an improper node, depending on the eigenspace.   "
+},
+{
+  "id": "sec-sd5-repeated-comparison-3",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-repeated-comparison-3",
+  "type": "Table",
+  "number": "5.5.36",
+  "title": "Classification Using Repeated Nonzero Eigenvalues",
+  "body": " Classification Using Repeated Nonzero Eigenvalues    Eigenspace dimension  Eigenvalue  Classification    2   Stable proper node    2   Unstable proper node    1   Stable improper node    1   Unstable improper node    "
+},
+{
+  "id": "sec-sd5-repeated-comparison-4",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-repeated-comparison-4",
+  "type": "Remark",
+  "number": "5.5.37",
+  "title": "Terminology for Repeated Eigenvalues.",
+  "body": " Terminology for Repeated Eigenvalues  Terminology for nodes varies among differential equations textbooks.  In these notes, we use proper node or star node for the repeated-eigenvalue case with two independent eigenvectors, and improper node for the defective case.  "
+},
+{
+  "id": "def-stable-spiral",
+  "level": "2",
+  "url": "sd5.html#def-stable-spiral",
+  "type": "Definition",
+  "number": "5.5.38",
+  "title": "Stable Spiral.",
+  "body": " Stable Spiral   An isolated equilibrium of a planar linear system whose eigenvalues are complex conjugates with negative real part is called a stable spiral .   "
+},
+{
+  "id": "def-unstable-spiral",
+  "level": "2",
+  "url": "sd5.html#def-unstable-spiral",
+  "type": "Definition",
+  "number": "5.5.39",
+  "title": "Unstable Spiral.",
+  "body": " Unstable Spiral   An isolated equilibrium of a planar linear system whose eigenvalues are complex conjugates with positive real part is called an unstable spiral .   "
+},
+{
+  "id": "def-center",
+  "level": "2",
+  "url": "sd5.html#def-center",
+  "type": "Definition",
+  "number": "5.5.40",
+  "title": "Center.",
+  "body": " Center   An isolated equilibrium of a planar linear system whose eigenvalues are nonzero and purely imaginary is called a center .   "
+},
+{
+  "id": "sec-sd5-complex-geometry-6",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-complex-geometry-6",
+  "type": "Example",
+  "number": "5.5.41",
+  "title": "Determining the Direction of Rotation.",
+  "body": " Determining the Direction of Rotation   Classify the origin and determine the direction of rotation for the system     The characteristic polynomial is   Therefore, the eigenvalues are   Since the real part is negative, the origin is a stable spiral.  To determine the direction of rotation, consider the state   Its instantaneous rate of change is   At a state on the positive horizontal axis, the direction of motion has a negative vertical component.  Consequently, the trajectories rotate clockwise.   "
+},
+{
+  "id": "sec-sd5-complex-geometry-7",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-complex-geometry-7",
+  "type": "Remark",
+  "number": "5.5.42",
+  "title": "Circular and Elliptical Trajectories.",
+  "body": " Circular and Elliptical Trajectories  The matrix family used to motivate complex eigenvalue behavior produces circular trajectories when .  More generally, the real and imaginary parts of a complex eigenvector determine two independent directions in the phase plane.  The resulting trajectories of a center are generally ellipses rather than circles.  Similarly, spiral trajectories need not have a circular geometry, and their distance from the origin need not change monotonically.  Nevertheless, the real part of the eigenvalues determines their eventual growth or decay.  "
+},
+{
+  "id": "fig-sd5-complex-eigenvalues",
+  "level": "2",
+  "url": "sd5.html#fig-sd5-complex-eigenvalues",
+  "type": "Figure",
+  "number": "5.5.43",
+  "title": "",
+  "body": " The real part of a complex eigenvalue determines eventual growth or decay. The imaginary part is associated with oscillation and rotation.   "
+},
+{
+  "id": "sec-sd5-complex-geometry-9",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-complex-geometry-9",
+  "type": "Table",
+  "number": "5.5.44",
+  "title": "Classification Using Complex Eigenvalues",
+  "body": " Classification Using Complex Eigenvalues    Real part  Classification  Stability     Stable spiral  Asymptotically stable     Center  Stable, not asymptotically stable     Unstable spiral  Unstable    "
+},
+{
+  "id": "fig-sd5-equilibrium-line",
+  "level": "2",
+  "url": "sd5.html#fig-sd5-equilibrium-line",
+  "type": "Figure",
+  "number": "5.5.45",
+  "title": "",
+  "body": " When one eigenvalue is zero, solutions may approach or move away from an entire line of equilibrium states.   "
+},
+{
+  "id": "sec-sd5-two-zero-eigenvalues-10",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-two-zero-eigenvalues-10",
+  "type": "Example",
+  "number": "5.5.46",
+  "title": "Repeated Zero Eigenvalues.",
+  "body": " Repeated Zero Eigenvalues   Describe the equilibrium states and qualitative behavior of     The component equations are   Therefore,   Every state on the horizontal axis is an equilibrium state.  Solutions beginning above the horizontal axis move horizontally to the right, while solutions beginning below the horizontal axis move horizontally to the left.  Although the distance from the equilibrium line remains constant, the distance from any particular equilibrium state eventually becomes arbitrarily large for a nonequilibrium solution.  Thus, every equilibrium state is unstable.   "
+},
+{
+  "id": "sec-sd5-determinant-analysis-8",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-determinant-analysis-8",
+  "type": "Table",
+  "number": "5.5.47",
+  "title": "Information Provided by the Determinant",
+  "body": " Information Provided by the Determinant    Determinant  Eigenvalue structure     Real, opposite signs     At least one zero eigenvalue     Real, same sign, or complex conjugates    "
+},
+{
+  "id": "sec-sd5-trace-analysis-7",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-trace-analysis-7",
+  "type": "Table",
+  "number": "5.5.48",
+  "title": "Stability When the Determinant Is Positive",
+  "body": " Stability When the Determinant Is Positive    Trace  Stability     Asymptotically stable     Stable, not asymptotically stable     Unstable    "
+},
+{
+  "id": "def-system-discriminant",
+  "level": "2",
+  "url": "sd5.html#def-system-discriminant",
+  "type": "Definition",
+  "number": "5.5.49",
+  "title": "Discriminant.",
+  "body": " Discriminant   For a real matrix with trace and determinant , the discriminant of its characteristic polynomial is    "
+},
+{
+  "id": "fig-sd5-trace-determinant-reference",
+  "level": "2",
+  "url": "sd5.html#fig-sd5-trace-determinant-reference",
+  "type": "Figure",
+  "number": "5.5.50",
+  "title": "",
+  "body": " The trace-determinant plane classifies planar homogeneous linear systems according to their eigenvalue structure. The horizontal axis corresponds to systems with at least one zero eigenvalue.     f(x)=x^2\/4      Stable spirals  Unstable spirals  Stable nodes  Unstable nodes  Saddles  Centers  Repeated eigenvalues   D=T^2\/4   Zero eigenvalue      "
+},
+{
+  "id": "fig-sd5-trace-determinant-interactive",
+  "level": "2",
+  "url": "sd5.html#fig-sd5-trace-determinant-interactive",
+  "type": "Figure",
+  "number": "5.5.51",
+  "title": "",
+  "body": " Changing the trace and determinant changes the eigenvalue structure and the qualitative classification of the corresponding system.   "
+},
+{
+  "id": "sec-sd5-trace-determinant-examples-2",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-trace-determinant-examples-2",
+  "type": "Example",
+  "number": "5.5.52",
+  "title": "Classifying a Node.",
+  "body": " Classifying a Node   Classify the origin for the system     The trace and determinant are   The discriminant is   Since , the eigenvalues are distinct and real.  Since , they have the same sign.  Since , both eigenvalues are negative.  Therefore, the origin is a stable node.   "
+},
+{
+  "id": "sec-sd5-trace-determinant-examples-3",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-trace-determinant-examples-3",
+  "type": "Example",
+  "number": "5.5.53",
+  "title": "Classifying a Saddle Point.",
+  "body": " Classifying a Saddle Point   Classify the origin for the system     The determinant is   Since the determinant is negative, the eigenvalues must be real and have opposite signs.  Therefore, the origin is a saddle point.  Notice that neither the trace nor the discriminant was necessary to make this classification.   "
+},
+{
+  "id": "sec-sd5-trace-determinant-examples-4",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-trace-determinant-examples-4",
+  "type": "Example",
+  "number": "5.5.54",
+  "title": "Classifying a Spiral.",
+  "body": " Classifying a Spiral   Classify the origin for the system     We obtain   Since the discriminant is negative, the eigenvalues are complex conjugates.  Since the trace is negative, their real part is negative.  Therefore, the origin is a stable spiral.   "
+},
+{
+  "id": "sec-sd5-trace-determinant-examples-5",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-trace-determinant-examples-5",
+  "type": "Example",
+  "number": "5.5.55",
+  "title": "Classifying a Center.",
+  "body": " Classifying a Center   Classify the origin for the system     We obtain   The eigenvalues are complex conjugates with zero real part.  Therefore, the origin is a center.   "
+},
+{
+  "id": "sec-sd5-trace-determinant-limitations-4",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-trace-determinant-limitations-4",
+  "type": "Example",
+  "number": "5.5.56",
+  "title": "Identical Trace and Determinant.",
+  "body": " Identical Trace and Determinant   Compare the systems associated with the matrices     Both matrices satisfy   Consequently, both systems correspond to the same point in the trace-determinant plane.  Both have repeated eigenvalue , and both have asymptotically stable equilibrium states at the origin.  However, matrix has two independent eigenvectors, while matrix is defective.  Therefore, the first system has a stable proper node, while the second has a stable improper node.   "
+},
+{
+  "id": "sec-sd5-constructing-phase-portraits-4",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-constructing-phase-portraits-4",
+  "type": "Example",
+  "number": "5.5.57",
+  "title": "Constructing a Saddle Phase Portrait.",
+  "body": " Constructing a Saddle Phase Portrait   Construct a qualitative phase portrait for     The determinant is   Therefore, the origin is the only equilibrium state and is a saddle point.  The eigenvalues and corresponding eigenvectors are   The line is the unstable eigendirection, while the line is the stable eigendirection.  At representative states, the vector field satisfies   These directions allow us to sketch trajectories between the invariant lines.  The trajectories cannot cross either invariant line. Every trajectory outside the stable eigendirection eventually moves away from the origin.   "
+},
+{
+  "id": "sec-sd5-second-order-connection-7",
+  "level": "2",
+  "url": "sd5.html#sec-sd5-second-order-connection-7",
+  "type": "Example",
+  "number": "5.5.58",
+  "title": "Phase Portraits of Mechanical Systems.",
+  "body": " Phase Portraits of Mechanical Systems   Consider the unforced mass-spring-damper system where , , and .  Relate the damping classifications developed in SO6 to the corresponding phase portraits.    The corresponding coefficient matrix is   Therefore,   Since the mass and spring constant are positive, the determinant is positive.  The trace is nonpositive because the damping coefficient is nonnegative.  We obtain the following correspondence.   Damping and Phase Portraits    Physical behavior  Condition  Phase portrait    Undamped   Center    Underdamped     Stable spiral    Critically damped   Stable improper node    Overdamped   Stable node     The critically damped system has a defective coefficient matrix because it has a repeated eigenvalue but cannot be a scalar multiple of the identity matrix.   "
+},
+{
+  "id": "tab-sd5-classification",
+  "level": "2",
+  "url": "sd5.html#tab-sd5-classification",
+  "type": "Table",
+  "number": "5.5.60",
+  "title": "Classification of Isolated Equilibrium States",
+  "body": " Classification of Isolated Equilibrium States    Eigenvalue structure  Classification  Stability    Distinct negative real  Stable node  Asymptotically stable    Distinct positive real  Unstable node  Unstable    Real, opposite signs  Saddle point  Unstable    Repeated negative, nondefective  Stable proper node  Asymptotically stable    Repeated positive, nondefective  Unstable proper node  Unstable    Repeated negative, defective  Stable improper node  Asymptotically stable    Repeated positive, defective  Unstable improper node  Unstable    Complex, negative real part  Stable spiral  Asymptotically stable    Purely imaginary, nonzero  Center  Stable, not asymptotically stable    Complex, positive real part  Unstable spiral  Unstable    "
+},
+{
+  "id": "thm-sd5-asymptotic-stability",
+  "level": "2",
+  "url": "sd5.html#thm-sd5-asymptotic-stability",
+  "type": "Theorem",
+  "number": "5.5.61",
+  "title": "Asymptotic Stability of Planar Linear Systems.",
+  "body": " Asymptotic Stability of Planar Linear Systems   Consider a real homogeneous linear system where is a matrix.  The following conditions are equivalent:   The origin is asymptotically stable.    Every eigenvalue of has negative real part.    The trace and determinant satisfy        The equivalence of the first two conditions follows from our classification of systems with distinct real, repeated real, complex, and zero eigenvalues.  To establish the equivalence of the second and third conditions, suppose first that every eigenvalue has negative real part.  If the eigenvalues are real, both are negative, so their sum is negative and their product is positive.  If the eigenvalues are complex conjugates , then and   Conversely, suppose and .  If the eigenvalues are real, their positive product implies that they have the same sign. Their negative sum implies that both are negative.  If the eigenvalues are complex conjugates, their real part is   Therefore, every eigenvalue has negative real part.   "
+},
+{
+  "id": "worksheet-SD1",
+  "level": "1",
+  "url": "worksheet-SD1.html",
+  "type": "Worksheet",
+  "number": "6.1",
+  "title": "SD1: Matrix Essentials",
+  "body": " SD1: Matrix Essentials     I can use matrix algebra to compute linear combinations, products of matrices, and determinants of matrices, as well as determine when these are not possible.       Guiding Question: How can we represent and manipulate relationships among several quantities simultaneously?          Representing a System   Consider a mechanical system whose displacement satisfies the differential equation   Let denote the velocity of the mass.    Represent   Express the original differential equation as two first-order differential equations involving and .     Investigate   Suppose the displacement and velocity of the mass at a particular instant are given by Determine the corresponding rate vector .     Organize   Organize the coefficients in your system of differential equations into a matrix so that      Interpret   What does each row of your matrix describe? What information is contained in each column?     Discuss   Does the matrix transform the current state into a future state or into an instantaneous rate of change? Explain.             Combining Vectors and Matrices   Consider the vectors     Compute   Compute the following linear combinations:      Investigate   Sketch and label each of the three vectors you computed on the coordinate plane below.   The original vectors and .          \\mathbf{u}    \\mathbf{v}            Reverse the Process   Determine scalars and such that      Extend   Let Compute .     Generalize   Could a linear combination of a matrix and a matrix be computed using the same operations? Explain.             Two Interpretations of Matrix-Vector Multiplication   Throughout this investigation, consider the matrix     Compute   Compute each of the following matrix-vector products:      Identify   What relationship exists between the first two products and the entries of ?     Connect   Let Express the product as a linear combination of and .     Generalize   Let Express the product both as a column vector and as a linear combination of the columns of .     Extend   Compute using the column interpretation of matrix-vector multiplication.     Discuss   If a matrix has columns, how many components must an input column vector have? What determines the number of components in the output vector?             Composing Matrix Transformations   Consider the matrices and the vector     Predict   Describe the transformation associated with each matrix. Do you expect the order in which the transformations are performed to matter?     Investigate   Compute , , , and .     Visualize   Sketch and label the original vector and the two final vectors on the coordinate plane below.   Coordinate plane for comparing successive transformations.                Compose   Compute the matrix products and . Verify that and      Generalize   Explain why matrix multiplication is not generally commutative.             Transforming the Unit Square   Consider the unit square with vertices   We will investigate how matrix transformations affect its area and orientation.    Compute   Let Determine the image of each vertex under the transformation described by .     Visualize   Sketch the transformed square on the coordinate plane below. Label its vertices.   The original unit square.             O    P    Q    R            Compare   Compute the area of the transformed square and the determinant of . What relationship do you observe?     Investigate   Repeat the vertex and determinant computations for Compare the area and orientation of the resulting parallelogram with those obtained using .     Generalize   What information is provided by the magnitude of a determinant? What information is provided by its sign?             When a Transformation Collapses Space   Consider the matrices    Comparing the columns of matrices and .           \\mathbf{a}_1    \\mathbf{a}_2   Matrix A       \\mathbf{b}_1    \\mathbf{b}_2   Matrix B          Predict   Without computing any determinants, predict which matrix transforms the unit square into a region having nonzero area. Justify your prediction using the columns of the matrices.     Verify   Compute and . Compare the results with your prediction.     Investigate   Compute What do these products reveal about the transformation described by ?     Justify   Express as a scalar multiple of Explain why every output lies on the same line.     Discuss   Suppose you know the output of the transformation described by . Can you uniquely determine the original input? Explain.     A square matrix whose determinant is zero is called singular. Its transformation collapses space into a lower-dimensional subspace.            Finding Nonzero Solutions   Consider the homogeneous matrix equation   The zero vector is always a solution. We are interested in determining when other solutions exist.    Predict   Consider Predict which matrix admits nonzero solutions to its homogeneous matrix equation. Explain your prediction.     Investigate   Determine all solutions to Express each solution set using vector notation.     Compare   Compute the determinants of and . How do their values relate to the solution sets you obtained?     Extend   Consider the family of matrices Determine all values of for which has a nonzero solution.     Verify   For the value of obtained above, determine all solutions to the corresponding homogeneous matrix equation.     Justify   Suppose a square matrix is nonsingular, so that its inverse exists.  Explain why multiplying both sides of by demonstrates that the only solution is the zero vector.     A homogeneous matrix equation , where is square, admits a nonzero solution if and only if .            Connecting Matrix Algebra and Systems   Synthesize   Complete the following table. For each operation, describe when it is defined and what kind of mathematical object it produces.    Operation  When Defined  Result                           Connect   Consider the system Compute the rate vectors associated with the states      Observe   Compare each rate vector with its corresponding state vector. What is unusual about these relationships?     Reflect   Suppose the rate vector associated with a nonzero state vector is always a scalar multiple of that state vector.  How might this relationship simplify our investigation of the evolution of a system?     Matrix algebra provides a language for describing relationships among several quantities simultaneously.  In the next section, we will investigate how the structure of a matrix reveals special directions along which a system evolves.           Additional Practice: Dimensions and Linear Combinations   Consider the matrices    Determine whether each expression is defined. If it is defined, compute the resulting matrix. Otherwise, explain why the operation is not defined.                                   Determine scalars and such that             Additional Practice: Matrix Products   Consider the matrices    For each product, determine whether it is defined. If it is defined, state the dimensions of the resulting matrix and compute the product. Otherwise, explain why the product is not defined.                                              Additional Practice: Determinants   For each matrix, determine whether its determinant is defined. If it is defined, compute the determinant, classify the matrix as singular or nonsingular, and interpret the determinant geometrically.                                                     Additional Practice: Singularity and Matrix Equations    Determine all values of for which the matrix is singular. For each such value, determine all solutions to .      Determine all values of for which the matrix is singular. For each such value, determine all solutions to .      Suppose and are matrices satisfying Compute       Construct two nonzero matrices and such that Verify your construction.      Suppose and are the columns of a nonsingular matrix.  Is it possible for ? Justify your answer using determinants or the geometric interpretation of matrix-vector multiplication.      "
+},
+{
+  "id": "worksheet-SD1-2",
+  "level": "2",
+  "url": "worksheet-SD1.html#worksheet-SD1-2",
+  "type": "Objectives",
+  "number": "6.1",
+  "title": "",
+  "body": "   I can use matrix algebra to compute linear combinations, products of matrices, and determinants of matrices, as well as determine when these are not possible.    "
+},
+{
+  "id": "SD1-investigation-1",
+  "level": "2",
+  "url": "worksheet-SD1.html#SD1-investigation-1",
+  "type": "Worksheet Exercise",
+  "number": "6.1.1",
+  "title": "Representing a System.",
+  "body": " Representing a System   Consider a mechanical system whose displacement satisfies the differential equation   Let denote the velocity of the mass.    Represent   Express the original differential equation as two first-order differential equations involving and .     Investigate   Suppose the displacement and velocity of the mass at a particular instant are given by Determine the corresponding rate vector .     Organize   Organize the coefficients in your system of differential equations into a matrix so that      Interpret   What does each row of your matrix describe? What information is contained in each column?     Discuss   Does the matrix transform the current state into a future state or into an instantaneous rate of change? Explain.    "
+},
+{
+  "id": "SD1-investigation-2",
+  "level": "2",
+  "url": "worksheet-SD1.html#SD1-investigation-2",
+  "type": "Worksheet Exercise",
+  "number": "6.1.2",
+  "title": "Combining Vectors and Matrices.",
+  "body": " Combining Vectors and Matrices   Consider the vectors     Compute   Compute the following linear combinations:      Investigate   Sketch and label each of the three vectors you computed on the coordinate plane below.   The original vectors and .          \\mathbf{u}    \\mathbf{v}            Reverse the Process   Determine scalars and such that      Extend   Let Compute .     Generalize   Could a linear combination of a matrix and a matrix be computed using the same operations? Explain.    "
+},
+{
+  "id": "SD1-investigation-3",
+  "level": "2",
+  "url": "worksheet-SD1.html#SD1-investigation-3",
+  "type": "Worksheet Exercise",
+  "number": "6.1.3",
+  "title": "Two Interpretations of Matrix-Vector Multiplication.",
+  "body": " Two Interpretations of Matrix-Vector Multiplication   Throughout this investigation, consider the matrix     Compute   Compute each of the following matrix-vector products:      Identify   What relationship exists between the first two products and the entries of ?     Connect   Let Express the product as a linear combination of and .     Generalize   Let Express the product both as a column vector and as a linear combination of the columns of .     Extend   Compute using the column interpretation of matrix-vector multiplication.     Discuss   If a matrix has columns, how many components must an input column vector have? What determines the number of components in the output vector?    "
+},
+{
+  "id": "SD1-investigation-4",
+  "level": "2",
+  "url": "worksheet-SD1.html#SD1-investigation-4",
+  "type": "Worksheet Exercise",
+  "number": "6.1.4",
+  "title": "Composing Matrix Transformations.",
+  "body": " Composing Matrix Transformations   Consider the matrices and the vector     Predict   Describe the transformation associated with each matrix. Do you expect the order in which the transformations are performed to matter?     Investigate   Compute , , , and .     Visualize   Sketch and label the original vector and the two final vectors on the coordinate plane below.   Coordinate plane for comparing successive transformations.                Compose   Compute the matrix products and . Verify that and      Generalize   Explain why matrix multiplication is not generally commutative.    "
+},
+{
+  "id": "SD1-investigation-5",
+  "level": "2",
+  "url": "worksheet-SD1.html#SD1-investigation-5",
+  "type": "Worksheet Exercise",
+  "number": "6.1.5",
+  "title": "Transforming the Unit Square.",
+  "body": " Transforming the Unit Square   Consider the unit square with vertices   We will investigate how matrix transformations affect its area and orientation.    Compute   Let Determine the image of each vertex under the transformation described by .     Visualize   Sketch the transformed square on the coordinate plane below. Label its vertices.   The original unit square.             O    P    Q    R            Compare   Compute the area of the transformed square and the determinant of . What relationship do you observe?     Investigate   Repeat the vertex and determinant computations for Compare the area and orientation of the resulting parallelogram with those obtained using .     Generalize   What information is provided by the magnitude of a determinant? What information is provided by its sign?    "
+},
+{
+  "id": "SD1-investigation-6",
+  "level": "2",
+  "url": "worksheet-SD1.html#SD1-investigation-6",
+  "type": "Worksheet Exercise",
+  "number": "6.1.6",
+  "title": "When a Transformation Collapses Space.",
+  "body": " When a Transformation Collapses Space   Consider the matrices    Comparing the columns of matrices and .           \\mathbf{a}_1    \\mathbf{a}_2   Matrix A       \\mathbf{b}_1    \\mathbf{b}_2   Matrix B          Predict   Without computing any determinants, predict which matrix transforms the unit square into a region having nonzero area. Justify your prediction using the columns of the matrices.     Verify   Compute and . Compare the results with your prediction.     Investigate   Compute What do these products reveal about the transformation described by ?     Justify   Express as a scalar multiple of Explain why every output lies on the same line.     Discuss   Suppose you know the output of the transformation described by . Can you uniquely determine the original input? Explain.     A square matrix whose determinant is zero is called singular. Its transformation collapses space into a lower-dimensional subspace.   "
+},
+{
+  "id": "SD1-investigation-7",
+  "level": "2",
+  "url": "worksheet-SD1.html#SD1-investigation-7",
+  "type": "Worksheet Exercise",
+  "number": "6.1.7",
+  "title": "Finding Nonzero Solutions.",
+  "body": " Finding Nonzero Solutions   Consider the homogeneous matrix equation   The zero vector is always a solution. We are interested in determining when other solutions exist.    Predict   Consider Predict which matrix admits nonzero solutions to its homogeneous matrix equation. Explain your prediction.     Investigate   Determine all solutions to Express each solution set using vector notation.     Compare   Compute the determinants of and . How do their values relate to the solution sets you obtained?     Extend   Consider the family of matrices Determine all values of for which has a nonzero solution.     Verify   For the value of obtained above, determine all solutions to the corresponding homogeneous matrix equation.     Justify   Suppose a square matrix is nonsingular, so that its inverse exists.  Explain why multiplying both sides of by demonstrates that the only solution is the zero vector.     A homogeneous matrix equation , where is square, admits a nonzero solution if and only if .   "
+},
+{
+  "id": "SD1-synthesis",
+  "level": "2",
+  "url": "worksheet-SD1.html#SD1-synthesis",
+  "type": "Worksheet Exercise",
+  "number": "6.1.8",
+  "title": "Connecting Matrix Algebra and Systems.",
+  "body": " Connecting Matrix Algebra and Systems   Synthesize   Complete the following table. For each operation, describe when it is defined and what kind of mathematical object it produces.    Operation  When Defined  Result                           Connect   Consider the system Compute the rate vectors associated with the states      Observe   Compare each rate vector with its corresponding state vector. What is unusual about these relationships?     Reflect   Suppose the rate vector associated with a nonzero state vector is always a scalar multiple of that state vector.  How might this relationship simplify our investigation of the evolution of a system?     Matrix algebra provides a language for describing relationships among several quantities simultaneously.  In the next section, we will investigate how the structure of a matrix reveals special directions along which a system evolves.   "
+},
+{
+  "id": "SD1-practice-linear-combinations",
+  "level": "2",
+  "url": "worksheet-SD1.html#SD1-practice-linear-combinations",
+  "type": "Worksheet Exercise",
+  "number": "6.1.9",
+  "title": "Additional Practice: Dimensions and Linear Combinations.",
+  "body": " Additional Practice: Dimensions and Linear Combinations   Consider the matrices    Determine whether each expression is defined. If it is defined, compute the resulting matrix. Otherwise, explain why the operation is not defined.                                   Determine scalars and such that     "
+},
+{
+  "id": "SD1-practice-matrix-products",
+  "level": "2",
+  "url": "worksheet-SD1.html#SD1-practice-matrix-products",
+  "type": "Worksheet Exercise",
+  "number": "6.1.10",
+  "title": "Additional Practice: Matrix Products.",
+  "body": " Additional Practice: Matrix Products   Consider the matrices    For each product, determine whether it is defined. If it is defined, state the dimensions of the resulting matrix and compute the product. Otherwise, explain why the product is not defined.                                      "
+},
+{
+  "id": "SD1-practice-determinants",
+  "level": "2",
+  "url": "worksheet-SD1.html#SD1-practice-determinants",
+  "type": "Worksheet Exercise",
+  "number": "6.1.11",
+  "title": "Additional Practice: Determinants.",
+  "body": " Additional Practice: Determinants   For each matrix, determine whether its determinant is defined. If it is defined, compute the determinant, classify the matrix as singular or nonsingular, and interpret the determinant geometrically.                                             "
+},
+{
+  "id": "SD1-practice-singularity",
+  "level": "2",
+  "url": "worksheet-SD1.html#SD1-practice-singularity",
+  "type": "Worksheet Exercise",
+  "number": "6.1.12",
+  "title": "Additional Practice: Singularity and Matrix Equations.",
+  "body": " Additional Practice: Singularity and Matrix Equations    Determine all values of for which the matrix is singular. For each such value, determine all solutions to .      Determine all values of for which the matrix is singular. For each such value, determine all solutions to .      Suppose and are matrices satisfying Compute       Construct two nonzero matrices and such that Verify your construction.      Suppose and are the columns of a nonsingular matrix.  Is it possible for ? Justify your answer using determinants or the geometric interpretation of matrix-vector multiplication.    "
+},
+{
+  "id": "worksheet-SD2",
+  "level": "1",
+  "url": "worksheet-SD2.html",
+  "type": "Worksheet",
+  "number": "6.2",
+  "title": "SD2: Eigenvalues &amp; Eigenvectors; Linear Independence",
+  "body": " SD2: Eigenvalues & Eigenvectors; Linear Independence     I can find the eigenvalues and eigenvectors for a matrix, and determine when any two vectors are linearly independent.       Guiding Question: How can we identify special directions associated with a matrix, and what do these directions reveal about a system?        Discovering Special Directions   In SD1, we investigated how matrix-vector multiplication transforms a vector into another vector.  Consider the transformation described by We will investigate whether there are directions that are preserved by this transformation.    Predict   Do you think that every nonzero vector changes direction when multiplied by this matrix? Explain your prediction.     Investigate   Complete the following table.    Input vector  Output vector  Scalar multiple of input?  Scalar, if applicable                                     Visualize   Sketch the input and output vectors for , , and . Draw all vectors with their tails at the origin.    A blank Cartesian coordinate plane extending from negative four to positive four along both axes.               Conjecture   Identify two lines through the origin such that every nonzero vector on either line is transformed into a scalar multiple of itself.  Describe how the matrix acts on vectors along each line.           Investigating Eigenpairs   A nonzero vector is an eigenvector of a matrix if there exists a scalar such that The scalar is called the corresponding eigenvalue.    Identify   Using your results from the previous investigation, identify two eigenpairs of the matrix      Investigate Scalar Multiples   Suppose is an eigenvector corresponding to the eigenvalue .  Use the properties of matrix-vector multiplication to simplify Under what condition on is also an eigenvector?     Investigate a Zero Eigenvalue   Consider the matrix and vector Compute .  Is an eigenvector of ? If so, identify the corresponding eigenvalue.     Discuss   A student makes the following claim:   Since zero is allowed to be an eigenvalue, the zero vector should also be allowed to be an eigenvector.   Explain why these are two different mathematical issues.     Generalize   Explain why an eigenvalue may have infinitely many corresponding eigenvectors even when there is only one corresponding eigenvector direction.           From Eigenvectors to Singularity   We would like to determine the eigenvalues of a matrix without first guessing its eigenvectors.  Consider the defining relationship     Reorganize the Equation   Use the identity matrix to express as a matrix-vector product. Then rewrite the eigenvector relationship as a homogeneous matrix equation.     Connect to SD1   Recall the relationship between singularity and nonzero solutions to homogeneous matrix equations.  Why must be singular whenever is an eigenvalue?     Develop an Equation   For compute and simplify its determinant.     Interpret the Graph     An upward-opening parabola representing the determinant of the shifted matrix. Its horizontal intercepts occur at one and three, and its vertex is at two, negative one.    p(x)=x^2-4*x+3           Complete the table using the graph and your results from SD1.      Singular?  Nonzero solutions?  Eigenvalue?                                   Generalize   Explain why solving the equation determines precisely the eigenvalues of a square matrix.           Finding Eigenpairs   Consider the matrix We will determine its eigenvalues and investigate the corresponding families of eigenvectors.    Determine the Eigenvalues   Compute the characteristic polynomial and determine the eigenvalues of .     Investigate the First Eigenvalue   Choose one of your eigenvalues and solve the corresponding homogeneous matrix equation Express all corresponding eigenvectors using a free parameter.     Investigate the Second Eigenvalue   Repeat the investigation for your other eigenvalue.     Verify   Select one representative eigenvector corresponding to each eigenvalue. Verify both eigenpairs using the original eigenvector relationship.     Discuss   Why is it reasonable for different students to obtain different eigenvectors for the same matrix?  How could you determine whether their answers are equivalent?           Investigating Complex Eigenpairs   Consider the matrix     Predict   Compute for and for .  Based on these computations, predict whether the matrix has any real eigenvector directions.     Determine the Eigenvalues   Compute the characteristic polynomial and determine both eigenvalues.     Determine an Eigenvector   Select the eigenvalue with positive imaginary part and solve the corresponding homogeneous matrix equation.  Select one representative eigenvector.     Conjecture and Verify   Take the complex conjugate of your eigenvector. Predict which eigenvalue corresponds to this new vector.  Verify your prediction using matrix-vector multiplication.     Justify   Suppose is a real matrix and . Take the complex conjugate of both sides of the equation.  Explain why it is sufficient to compute only one eigenvector when a real matrix has two complex conjugate eigenvalues.     Interpret   Revisit your original prediction. What does the absence of real eigenvalues tell you about the transformation of nonzero real vectors?           Investigating Repeated Eigenvalues   Consider the matrices     Predict   Do you expect these matrices to have the same eigenvalues? Do you expect them to have the same eigenvectors?  Explain your predictions.     Compare Characteristic Polynomials   Determine the characteristic polynomial and eigenvalues of each matrix.     Investigate Matrix A   Determine all eigenvectors of . Describe the corresponding eigenspace geometrically.     Investigate Matrix B   Determine all eigenvectors of . Describe the corresponding eigenspace geometrically.     Compare   Summarize your findings in the following table.    Property  Matrix A  Matrix B    Eigenvalue      Algebraic multiplicity      Eigenspace      Geometric multiplicity         Generalize   Explain why knowing the eigenvalues of a matrix is not always sufficient to determine how many independent eigenvector directions are available.           Independent Directions   Consider the vectors     Three vectors with tails at the origin. Vector u ends at one, two. Vector v ends at two, four. Vector w ends at two, negative one. Vectors u and v lie on the same line through the origin, while vector w lies on a different line.           \\vec{u}    \\vec{v}    \\vec{w}          Investigate Redundancy   Describe geometrically the collection of all vectors of the form Find a nontrivial linear combination of and that produces the zero vector.     Investigate Independent Directions   Solve the equation Is there a solution in which at least one coefficient is nonzero?     Connect to Determinants   Compute Explain how the determinants reflect the results of the previous tasks.     Represent a State   Express as a linear combination of and .  Could you instead express this vector as a linear combination of and ? Explain.     Generalize   Explain why two linearly independent vectors in the plane can be used to represent every vector in the plane uniquely.           Connecting Eigenpairs to Systems   Consider the system of differential equations Let denote the coefficient matrix.    Investigate State-Rate Relationships   Complete the following table.    Point  State vector  Rate vector  Toward or away from origin?                            Sketch each rate vector with its tail at the corresponding point. You may shorten the arrows while preserving their directions.    A coordinate plane containing the lines x two equals x one and x two equals negative x one. Points P and Q are located at one, one and negative one, negative one. Points R and S are located at one, negative one and negative one, one.    f(x)=x  g(x)=-x            P    Q    R    S           Identify the Eigenpairs   Use your computations to identify two eigenpairs of . Explain how the signs of the eigenvalues relate to the directions of the rate vectors.     Investigate Change Along an Eigenvector   Suppose the state of a system can be expressed as where .  Compute and . Use the equation to determine a scalar differential equation satisfied by .     Connect to First-Order Equations   Solve the scalar differential equation from the previous task. What does your solution suggest about how the eigenvalue determines the behavior of the system along an eigenvector direction?           Additional Practice: Verifying Eigenpairs   Determine whether each proposed vector is an eigenvector of the given matrix. If it is, determine the corresponding eigenvalue.                                Reflect   Explain why verifying that a vector is an eigenvector does not require computing the characteristic polynomial.           Additional Practice: Distinct Real Eigenvalues   For each matrix, determine the characteristic polynomial, eigenvalues, and corresponding eigenvectors.  Express each eigenspace using a free parameter and select representative eigenvectors.                         Reflect   Which of these matrices is singular? How can you answer this question using only its eigenvalues?           Additional Practice: Complex and Repeated Eigenvalues   For each matrix, determine the eigenvalues and corresponding eigenspaces.  Determine whether it is possible to select two linearly independent eigenvectors over the complex numbers.                         Compare   For each matrix, state whether it possesses two linearly independent real eigenvectors.  Explain why your answer may differ from the corresponding answer over the complex numbers.           Additional Practice: Linear Independence    Determine whether the vectors are linearly independent. Justify your answer.      Determine whether the vectors are linearly independent. Justify your answer.      Determine all real values of for which the vectors are linearly independent.      Determine whether the complex vectors are linearly independent over .      Express the vector as a linear combination of Explain why your representation is unique.           Additional Practice: Investigating Matrix Families   Consider the family of matrices where is a real parameter.    Investigate Eigenvector Directions   Show that are eigenvectors of for every real value of .  Determine their corresponding eigenvalues in terms of .     Investigate Singularity   Determine all values of for which is singular.  Explain how these values can be determined from the eigenvalues.     Investigate Repeated Eigenvalues   For which value of does have a repeated eigenvalue?  Describe the corresponding eigenspace.     Investigate Independence   Are and linearly independent for every real value of ?  Does your answer change when the eigenvalue is repeated? Explain.     Connect to Systems   Suppose is the coefficient matrix of the system .  Complete the table by identifying the signs of the eigenvalues and describing whether the rate vectors along each eigenvector direction point toward the origin, away from the origin, or are zero.    Parameter  sign  sign  Along  Along                                          Synthesize   In this investigation, changing the parameter changes the eigenvalues without changing the two selected eigenvectors.  Explain what this suggests about the different roles of eigenvalues and eigenvectors in describing systems of differential equations.      "
+},
+{
+  "id": "worksheet-SD2-2",
+  "level": "2",
+  "url": "worksheet-SD2.html#worksheet-SD2-2",
+  "type": "Objectives",
+  "number": "6.2",
+  "title": "",
+  "body": "   I can find the eigenvalues and eigenvectors for a matrix, and determine when any two vectors are linearly independent.    "
+},
+{
+  "id": "SD2-investigation-1",
+  "level": "2",
+  "url": "worksheet-SD2.html#SD2-investigation-1",
+  "type": "Worksheet Exercise",
+  "number": "6.2.1",
+  "title": "Discovering Special Directions.",
+  "body": " Discovering Special Directions   In SD1, we investigated how matrix-vector multiplication transforms a vector into another vector.  Consider the transformation described by We will investigate whether there are directions that are preserved by this transformation.    Predict   Do you think that every nonzero vector changes direction when multiplied by this matrix? Explain your prediction.     Investigate   Complete the following table.    Input vector  Output vector  Scalar multiple of input?  Scalar, if applicable                                     Visualize   Sketch the input and output vectors for , , and . Draw all vectors with their tails at the origin.    A blank Cartesian coordinate plane extending from negative four to positive four along both axes.               Conjecture   Identify two lines through the origin such that every nonzero vector on either line is transformed into a scalar multiple of itself.  Describe how the matrix acts on vectors along each line.    "
+},
+{
+  "id": "SD2-investigation-2",
+  "level": "2",
+  "url": "worksheet-SD2.html#SD2-investigation-2",
+  "type": "Worksheet Exercise",
+  "number": "6.2.2",
+  "title": "Investigating Eigenpairs.",
+  "body": " Investigating Eigenpairs   A nonzero vector is an eigenvector of a matrix if there exists a scalar such that The scalar is called the corresponding eigenvalue.    Identify   Using your results from the previous investigation, identify two eigenpairs of the matrix      Investigate Scalar Multiples   Suppose is an eigenvector corresponding to the eigenvalue .  Use the properties of matrix-vector multiplication to simplify Under what condition on is also an eigenvector?     Investigate a Zero Eigenvalue   Consider the matrix and vector Compute .  Is an eigenvector of ? If so, identify the corresponding eigenvalue.     Discuss   A student makes the following claim:   Since zero is allowed to be an eigenvalue, the zero vector should also be allowed to be an eigenvector.   Explain why these are two different mathematical issues.     Generalize   Explain why an eigenvalue may have infinitely many corresponding eigenvectors even when there is only one corresponding eigenvector direction.    "
+},
+{
+  "id": "SD2-investigation-3",
+  "level": "2",
+  "url": "worksheet-SD2.html#SD2-investigation-3",
+  "type": "Worksheet Exercise",
+  "number": "6.2.3",
+  "title": "From Eigenvectors to Singularity.",
+  "body": " From Eigenvectors to Singularity   We would like to determine the eigenvalues of a matrix without first guessing its eigenvectors.  Consider the defining relationship     Reorganize the Equation   Use the identity matrix to express as a matrix-vector product. Then rewrite the eigenvector relationship as a homogeneous matrix equation.     Connect to SD1   Recall the relationship between singularity and nonzero solutions to homogeneous matrix equations.  Why must be singular whenever is an eigenvalue?     Develop an Equation   For compute and simplify its determinant.     Interpret the Graph     An upward-opening parabola representing the determinant of the shifted matrix. Its horizontal intercepts occur at one and three, and its vertex is at two, negative one.    p(x)=x^2-4*x+3           Complete the table using the graph and your results from SD1.      Singular?  Nonzero solutions?  Eigenvalue?                                   Generalize   Explain why solving the equation determines precisely the eigenvalues of a square matrix.    "
+},
+{
+  "id": "SD2-investigation-4",
+  "level": "2",
+  "url": "worksheet-SD2.html#SD2-investigation-4",
+  "type": "Worksheet Exercise",
+  "number": "6.2.4",
+  "title": "Finding Eigenpairs.",
+  "body": " Finding Eigenpairs   Consider the matrix We will determine its eigenvalues and investigate the corresponding families of eigenvectors.    Determine the Eigenvalues   Compute the characteristic polynomial and determine the eigenvalues of .     Investigate the First Eigenvalue   Choose one of your eigenvalues and solve the corresponding homogeneous matrix equation Express all corresponding eigenvectors using a free parameter.     Investigate the Second Eigenvalue   Repeat the investigation for your other eigenvalue.     Verify   Select one representative eigenvector corresponding to each eigenvalue. Verify both eigenpairs using the original eigenvector relationship.     Discuss   Why is it reasonable for different students to obtain different eigenvectors for the same matrix?  How could you determine whether their answers are equivalent?    "
+},
+{
+  "id": "SD2-investigation-5",
+  "level": "2",
+  "url": "worksheet-SD2.html#SD2-investigation-5",
+  "type": "Worksheet Exercise",
+  "number": "6.2.5",
+  "title": "Investigating Complex Eigenpairs.",
+  "body": " Investigating Complex Eigenpairs   Consider the matrix     Predict   Compute for and for .  Based on these computations, predict whether the matrix has any real eigenvector directions.     Determine the Eigenvalues   Compute the characteristic polynomial and determine both eigenvalues.     Determine an Eigenvector   Select the eigenvalue with positive imaginary part and solve the corresponding homogeneous matrix equation.  Select one representative eigenvector.     Conjecture and Verify   Take the complex conjugate of your eigenvector. Predict which eigenvalue corresponds to this new vector.  Verify your prediction using matrix-vector multiplication.     Justify   Suppose is a real matrix and . Take the complex conjugate of both sides of the equation.  Explain why it is sufficient to compute only one eigenvector when a real matrix has two complex conjugate eigenvalues.     Interpret   Revisit your original prediction. What does the absence of real eigenvalues tell you about the transformation of nonzero real vectors?    "
+},
+{
+  "id": "SD2-investigation-6",
+  "level": "2",
+  "url": "worksheet-SD2.html#SD2-investigation-6",
+  "type": "Worksheet Exercise",
+  "number": "6.2.6",
+  "title": "Investigating Repeated Eigenvalues.",
+  "body": " Investigating Repeated Eigenvalues   Consider the matrices     Predict   Do you expect these matrices to have the same eigenvalues? Do you expect them to have the same eigenvectors?  Explain your predictions.     Compare Characteristic Polynomials   Determine the characteristic polynomial and eigenvalues of each matrix.     Investigate Matrix A   Determine all eigenvectors of . Describe the corresponding eigenspace geometrically.     Investigate Matrix B   Determine all eigenvectors of . Describe the corresponding eigenspace geometrically.     Compare   Summarize your findings in the following table.    Property  Matrix A  Matrix B    Eigenvalue      Algebraic multiplicity      Eigenspace      Geometric multiplicity         Generalize   Explain why knowing the eigenvalues of a matrix is not always sufficient to determine how many independent eigenvector directions are available.    "
+},
+{
+  "id": "SD2-investigation-7",
+  "level": "2",
+  "url": "worksheet-SD2.html#SD2-investigation-7",
+  "type": "Worksheet Exercise",
+  "number": "6.2.7",
+  "title": "Independent Directions.",
+  "body": " Independent Directions   Consider the vectors     Three vectors with tails at the origin. Vector u ends at one, two. Vector v ends at two, four. Vector w ends at two, negative one. Vectors u and v lie on the same line through the origin, while vector w lies on a different line.           \\vec{u}    \\vec{v}    \\vec{w}          Investigate Redundancy   Describe geometrically the collection of all vectors of the form Find a nontrivial linear combination of and that produces the zero vector.     Investigate Independent Directions   Solve the equation Is there a solution in which at least one coefficient is nonzero?     Connect to Determinants   Compute Explain how the determinants reflect the results of the previous tasks.     Represent a State   Express as a linear combination of and .  Could you instead express this vector as a linear combination of and ? Explain.     Generalize   Explain why two linearly independent vectors in the plane can be used to represent every vector in the plane uniquely.    "
+},
+{
+  "id": "SD2-investigation-8",
+  "level": "2",
+  "url": "worksheet-SD2.html#SD2-investigation-8",
+  "type": "Worksheet Exercise",
+  "number": "6.2.8",
+  "title": "Connecting Eigenpairs to Systems.",
+  "body": " Connecting Eigenpairs to Systems   Consider the system of differential equations Let denote the coefficient matrix.    Investigate State-Rate Relationships   Complete the following table.    Point  State vector  Rate vector  Toward or away from origin?                            Sketch each rate vector with its tail at the corresponding point. You may shorten the arrows while preserving their directions.    A coordinate plane containing the lines x two equals x one and x two equals negative x one. Points P and Q are located at one, one and negative one, negative one. Points R and S are located at one, negative one and negative one, one.    f(x)=x  g(x)=-x            P    Q    R    S           Identify the Eigenpairs   Use your computations to identify two eigenpairs of . Explain how the signs of the eigenvalues relate to the directions of the rate vectors.     Investigate Change Along an Eigenvector   Suppose the state of a system can be expressed as where .  Compute and . Use the equation to determine a scalar differential equation satisfied by .     Connect to First-Order Equations   Solve the scalar differential equation from the previous task. What does your solution suggest about how the eigenvalue determines the behavior of the system along an eigenvector direction?    "
+},
+{
+  "id": "SD2-extension-1",
+  "level": "2",
+  "url": "worksheet-SD2.html#SD2-extension-1",
+  "type": "Worksheet Exercise",
+  "number": "6.2.9",
+  "title": "Additional Practice: Verifying Eigenpairs.",
+  "body": " Additional Practice: Verifying Eigenpairs   Determine whether each proposed vector is an eigenvector of the given matrix. If it is, determine the corresponding eigenvalue.                                Reflect   Explain why verifying that a vector is an eigenvector does not require computing the characteristic polynomial.    "
+},
+{
+  "id": "SD2-extension-2",
+  "level": "2",
+  "url": "worksheet-SD2.html#SD2-extension-2",
+  "type": "Worksheet Exercise",
+  "number": "6.2.10",
+  "title": "Additional Practice: Distinct Real Eigenvalues.",
+  "body": " Additional Practice: Distinct Real Eigenvalues   For each matrix, determine the characteristic polynomial, eigenvalues, and corresponding eigenvectors.  Express each eigenspace using a free parameter and select representative eigenvectors.                         Reflect   Which of these matrices is singular? How can you answer this question using only its eigenvalues?    "
+},
+{
+  "id": "SD2-extension-3",
+  "level": "2",
+  "url": "worksheet-SD2.html#SD2-extension-3",
+  "type": "Worksheet Exercise",
+  "number": "6.2.11",
+  "title": "Additional Practice: Complex and Repeated Eigenvalues.",
+  "body": " Additional Practice: Complex and Repeated Eigenvalues   For each matrix, determine the eigenvalues and corresponding eigenspaces.  Determine whether it is possible to select two linearly independent eigenvectors over the complex numbers.                         Compare   For each matrix, state whether it possesses two linearly independent real eigenvectors.  Explain why your answer may differ from the corresponding answer over the complex numbers.    "
+},
+{
+  "id": "SD2-extension-4",
+  "level": "2",
+  "url": "worksheet-SD2.html#SD2-extension-4",
+  "type": "Worksheet Exercise",
+  "number": "6.2.12",
+  "title": "Additional Practice: Linear Independence.",
+  "body": " Additional Practice: Linear Independence    Determine whether the vectors are linearly independent. Justify your answer.      Determine whether the vectors are linearly independent. Justify your answer.      Determine all real values of for which the vectors are linearly independent.      Determine whether the complex vectors are linearly independent over .      Express the vector as a linear combination of Explain why your representation is unique.    "
+},
+{
+  "id": "SD2-extension-5",
+  "level": "2",
+  "url": "worksheet-SD2.html#SD2-extension-5",
+  "type": "Worksheet Exercise",
+  "number": "6.2.13",
+  "title": "Additional Practice: Investigating Matrix Families.",
+  "body": " Additional Practice: Investigating Matrix Families   Consider the family of matrices where is a real parameter.    Investigate Eigenvector Directions   Show that are eigenvectors of for every real value of .  Determine their corresponding eigenvalues in terms of .     Investigate Singularity   Determine all values of for which is singular.  Explain how these values can be determined from the eigenvalues.     Investigate Repeated Eigenvalues   For which value of does have a repeated eigenvalue?  Describe the corresponding eigenspace.     Investigate Independence   Are and linearly independent for every real value of ?  Does your answer change when the eigenvalue is repeated? Explain.     Connect to Systems   Suppose is the coefficient matrix of the system .  Complete the table by identifying the signs of the eigenvalues and describing whether the rate vectors along each eigenvector direction point toward the origin, away from the origin, or are zero.    Parameter  sign  sign  Along  Along                                          Synthesize   In this investigation, changing the parameter changes the eigenvalues without changing the two selected eigenvectors.  Explain what this suggests about the different roles of eigenvalues and eigenvectors in describing systems of differential equations.    "
+},
+{
+  "id": "worksheet-SD3",
+  "level": "1",
+  "url": "worksheet-SD3.html",
+  "type": "Worksheet",
+  "number": "6.3",
+  "title": "SD3: Complex &amp; Real Eigenvalues",
+  "body": " SD3: Complex & Real Eigenvalues     I can solve a system of differential equations with complex or distinct real eigenvalues.      In SD1 and SD2, we investigated how matrices act on vectors and how eigenvectors provide directions along which that action becomes particularly simple.  We now investigate how those ideas allow us to construct solutions to systems of differential equations.   How can the eigenstructure of a matrix help us determine how a system evolves over time?         From an Eigenpair to a Solution   Suppose is an eigenvector of a matrix with corresponding eigenvalue .  We want to construct a solution to that remains along the direction determined by .  Consider a function of the form     Investigate   Compute and . Use the relationship to simplify your expressions.     Connect   What scalar differential equation must satisfy? Solve that differential equation.     Interpret   Suppose and . Complete the table.     Time                      Plot the states from both columns. Use arrows to indicate the direction in which each state evolves.             \\vec{v}=(1,1)           Generalize   Describe the different roles played by an eigenvalue and its corresponding eigenvector in the evolution of a state.           Combining Independent Solutions   Consider the system   The coefficient matrix has eigenpairs and     Construct   Use the results of the previous investigation to construct two solutions, and , to this system.     Justify   Let Explain why for every choice of the constants .     Represent   Let and .  At , draw the vectors and . Construct their vector sum.              \\vec{v}_1    \\vec{v}_2           Discuss   As time increases, which component grows and which component decays? Does the complete solution remain along either eigenvector direction? Explain.     Generalize   Why is linear independence important if we want to represent every possible initial state?           Constructing the General Solution   Consider the system     Determine the Eigenvalues   Determine the characteristic polynomial and eigenvalues of the coefficient matrix.     Determine the Eigenvectors   Determine an eigenvector corresponding to each eigenvalue.     Establish Independence   Use the determinant of the matrix whose columns are your eigenvectors to verify that the eigenvectors are linearly independent.     Construct   Construct the general solution to the system.     Interpret   Describe the behavior of each individual solution component as .     Discuss   Suppose an initial state has no contribution from the growing mode. What can you conclude about the long-term behavior of that solution?           Decomposing an Initial State   Return to the system   Its general solution is   Suppose the initial state is .    Predict Geometrically   Decompose the initial state into a sum of two vectors, one along each eigenvector direction.            \\vec{v}_1    \\vec{v}_2      \\vec{x}_0=(3,1)           Investigate Algebraically   Substitute into the general solution and construct an algebraic system for and . Solve the system.     Construct   Write the solution satisfying the given initial condition.     Compare   Complete the following table for other initial states.     Initial state    Long-term behavior                                Generalize   When the initial state changes, which parts of the general solution change? Which parts remain unchanged?           Constructing Real Solutions from Complex Solutions   Suppose a real matrix has a complex eigenvalue with corresponding eigenvector where and are real vectors.  As before, we can construct the solution However, this solution is complex-valued.    Recall   Use Euler's formula to express in terms of real exponential and trigonometric functions.     Investigate   Expand the expression Collect its real and imaginary parts.     Justify   Suppose satisfies .  Substitute this representation into the differential equation and equate real and imaginary parts.  What differential equations do and satisfy?     Establish Independence   Evaluate your real and imaginary solution components at .  Explain why the independence of and guarantees that the two solutions are linearly independent.     Generalize   Write the general real-valued solution in terms of the real and imaginary parts of the complex solution.           Solving a System with Complex Eigenvalues   Consider the initial-value problem     Determine the Eigenvalues   Determine the characteristic polynomial and eigenvalues of the coefficient matrix.     Determine an Eigenvector   Select the eigenvalue with positive imaginary part and determine a corresponding complex eigenvector.     Construct Real Solutions   Construct the corresponding complex-valued solution. Use Euler's formula to separate its real and imaginary parts.     Construct the General Solution   Write the general real-valued solution to the system.     Apply the Initial Condition   Determine the constants and write the solution satisfying the given initial condition.     Interpret   Does the solution exhibit exponential growth or decay? What is the angular frequency of its oscillatory factors?           Interpreting Complex Eigenvalues   Consider the family of matrices   For this family, the solution satisfying is     Predict   What effect do you expect changing to have on the solution? What effect do you expect changing to have?     Compare   The following graphs represent the first component of solutions corresponding to the eigenvalue pairs    Three oscillatory functions with the same angular frequency and different exponential envelopes.     f(t)=exp(-0.3*t)*cos(2*t)  g(t)=cos(2*t)  h(t)=exp(0.3*t)*cos(2*t)  fa(t)=f(t)+16  gb(t)=g(t)+8            A  B  C   t    t    t        Match each graph with its corresponding eigenvalue pair.     Graph  Eigenvalues  Justification    A      B      C          Justify   Compute and use your result to explain the role of for this matrix family.     Generalize   Explain what happens to the oscillatory factors when is doubled. Does this change their exponential envelope?           One Method, Two Cases   Throughout this investigation, we have constructed solutions to systems with distinct real eigenvalues and systems with complex eigenvalues.    Compare   Complete the following table to summarize the similarities and differences between the two cases.     Property  Distinct real  Complex    Form of eigenvalues      Eigenvectors needed      Construction of individual solutions      Number of independent real solutions      Form of the general solution      Role of the initial condition          Explain   A student claims that solving a system with complex eigenvalues requires a completely different method from solving a system with distinct real eigenvalues.  Explain why this claim is misleading.     Distinguish   Explain the roles of each of the following in constructing a solution:   Eigenvalues    Eigenvectors    Linear independence    Initial conditions        Look Ahead   Suppose a matrix has only one independent eigenvector. What difficulty would arise if we attempted to use the method developed in this worksheet?           Additional Practice: Distinct Real Eigenvalues   For each system, determine the eigenvalues and corresponding eigenvectors, construct the general solution, and describe the behavior of its individual solution components.                         Compare   Which system has a nonzero constant solution? Explain how this possibility is related to its eigenvalues.           Additional Practice: Complex Eigenvalues   For each system, determine the eigenvalues, find an appropriate complex eigenvector, and construct the general real-valued solution.                         Compare   The second and third matrices have the same eigenvalues. Do they have the same general solution? Explain.           Additional Practice: Initial-Value Problems   Solve each initial-value problem. Verify that your solution satisfies the prescribed initial condition.                         Interpret   Which of the preceding solutions contains only one exponential eigenvector mode? How can you recognize this from its initial condition?           Connecting Component Functions and Trajectories   Consider the solution to the system     Investigate   Complete the following table.        State                                      Represent   The upper graph displays the component functions. Plot the states from your table on the lower graph. Connect the points and indicate the direction of motion.      f(t)=cos(t)+4  g(t)=sin(t)+4         t    x_1(t)    x_2(t)   0   \\pi\/2    \\pi    3\\pi\/2    2\\pi          -1  1  -1  1   x_1    x_2           Justify   Use a trigonometric identity to determine an equation relating and along the trajectory.     Predict   How would the trajectory change if both component functions were multiplied by ? Explain without explicitly constructing the new trajectory.           Connecting Systems and Second-Order Equations   Consider the second-order initial-value problem     Represent   Let and . Express the initial-value problem as a system of first-order differential equations in matrix form.     Determine the Eigenvalues   Determine the eigenvalues of the coefficient matrix. Compare them with the characteristic roots of the original differential equation.     Solve the System   Determine an appropriate complex eigenvector and construct the general real-valued solution.     Apply the Initial Condition   Solve the initial-value problem for the system. Identify the solution to the original second-order differential equation.     Connect   Explain how the method developed in SD3 relates to the characteristic equation method developed in SO1.     Look Ahead   Suppose the original differential equation were instead .  Determine the eigenvalues of its corresponding coefficient matrix. What new difficulty might arise?      "
+},
+{
+  "id": "worksheet-SD3-2",
+  "level": "2",
+  "url": "worksheet-SD3.html#worksheet-SD3-2",
+  "type": "Objectives",
+  "number": "6.3",
+  "title": "",
+  "body": "   I can solve a system of differential equations with complex or distinct real eigenvalues.    "
+},
+{
+  "id": "SD3-investigation-1",
+  "level": "2",
+  "url": "worksheet-SD3.html#SD3-investigation-1",
+  "type": "Worksheet Exercise",
+  "number": "6.3.1",
+  "title": "From an Eigenpair to a Solution.",
+  "body": " From an Eigenpair to a Solution   Suppose is an eigenvector of a matrix with corresponding eigenvalue .  We want to construct a solution to that remains along the direction determined by .  Consider a function of the form     Investigate   Compute and . Use the relationship to simplify your expressions.     Connect   What scalar differential equation must satisfy? Solve that differential equation.     Interpret   Suppose and . Complete the table.     Time                      Plot the states from both columns. Use arrows to indicate the direction in which each state evolves.             \\vec{v}=(1,1)           Generalize   Describe the different roles played by an eigenvalue and its corresponding eigenvector in the evolution of a state.    "
+},
+{
+  "id": "SD3-investigation-2",
+  "level": "2",
+  "url": "worksheet-SD3.html#SD3-investigation-2",
+  "type": "Worksheet Exercise",
+  "number": "6.3.2",
+  "title": "Combining Independent Solutions.",
+  "body": " Combining Independent Solutions   Consider the system   The coefficient matrix has eigenpairs and     Construct   Use the results of the previous investigation to construct two solutions, and , to this system.     Justify   Let Explain why for every choice of the constants .     Represent   Let and .  At , draw the vectors and . Construct their vector sum.              \\vec{v}_1    \\vec{v}_2           Discuss   As time increases, which component grows and which component decays? Does the complete solution remain along either eigenvector direction? Explain.     Generalize   Why is linear independence important if we want to represent every possible initial state?    "
+},
+{
+  "id": "SD3-investigation-3",
+  "level": "2",
+  "url": "worksheet-SD3.html#SD3-investigation-3",
+  "type": "Worksheet Exercise",
+  "number": "6.3.3",
+  "title": "Constructing the General Solution.",
+  "body": " Constructing the General Solution   Consider the system     Determine the Eigenvalues   Determine the characteristic polynomial and eigenvalues of the coefficient matrix.     Determine the Eigenvectors   Determine an eigenvector corresponding to each eigenvalue.     Establish Independence   Use the determinant of the matrix whose columns are your eigenvectors to verify that the eigenvectors are linearly independent.     Construct   Construct the general solution to the system.     Interpret   Describe the behavior of each individual solution component as .     Discuss   Suppose an initial state has no contribution from the growing mode. What can you conclude about the long-term behavior of that solution?    "
+},
+{
+  "id": "SD3-investigation-4",
+  "level": "2",
+  "url": "worksheet-SD3.html#SD3-investigation-4",
+  "type": "Worksheet Exercise",
+  "number": "6.3.4",
+  "title": "Decomposing an Initial State.",
+  "body": " Decomposing an Initial State   Return to the system   Its general solution is   Suppose the initial state is .    Predict Geometrically   Decompose the initial state into a sum of two vectors, one along each eigenvector direction.            \\vec{v}_1    \\vec{v}_2      \\vec{x}_0=(3,1)           Investigate Algebraically   Substitute into the general solution and construct an algebraic system for and . Solve the system.     Construct   Write the solution satisfying the given initial condition.     Compare   Complete the following table for other initial states.     Initial state    Long-term behavior                                Generalize   When the initial state changes, which parts of the general solution change? Which parts remain unchanged?    "
+},
+{
+  "id": "SD3-investigation-5",
+  "level": "2",
+  "url": "worksheet-SD3.html#SD3-investigation-5",
+  "type": "Worksheet Exercise",
+  "number": "6.3.5",
+  "title": "Constructing Real Solutions from Complex Solutions.",
+  "body": " Constructing Real Solutions from Complex Solutions   Suppose a real matrix has a complex eigenvalue with corresponding eigenvector where and are real vectors.  As before, we can construct the solution However, this solution is complex-valued.    Recall   Use Euler's formula to express in terms of real exponential and trigonometric functions.     Investigate   Expand the expression Collect its real and imaginary parts.     Justify   Suppose satisfies .  Substitute this representation into the differential equation and equate real and imaginary parts.  What differential equations do and satisfy?     Establish Independence   Evaluate your real and imaginary solution components at .  Explain why the independence of and guarantees that the two solutions are linearly independent.     Generalize   Write the general real-valued solution in terms of the real and imaginary parts of the complex solution.    "
+},
+{
+  "id": "SD3-investigation-6",
+  "level": "2",
+  "url": "worksheet-SD3.html#SD3-investigation-6",
+  "type": "Worksheet Exercise",
+  "number": "6.3.6",
+  "title": "Solving a System with Complex Eigenvalues.",
+  "body": " Solving a System with Complex Eigenvalues   Consider the initial-value problem     Determine the Eigenvalues   Determine the characteristic polynomial and eigenvalues of the coefficient matrix.     Determine an Eigenvector   Select the eigenvalue with positive imaginary part and determine a corresponding complex eigenvector.     Construct Real Solutions   Construct the corresponding complex-valued solution. Use Euler's formula to separate its real and imaginary parts.     Construct the General Solution   Write the general real-valued solution to the system.     Apply the Initial Condition   Determine the constants and write the solution satisfying the given initial condition.     Interpret   Does the solution exhibit exponential growth or decay? What is the angular frequency of its oscillatory factors?    "
+},
+{
+  "id": "SD3-investigation-7",
+  "level": "2",
+  "url": "worksheet-SD3.html#SD3-investigation-7",
+  "type": "Worksheet Exercise",
+  "number": "6.3.7",
+  "title": "Interpreting Complex Eigenvalues.",
+  "body": " Interpreting Complex Eigenvalues   Consider the family of matrices   For this family, the solution satisfying is     Predict   What effect do you expect changing to have on the solution? What effect do you expect changing to have?     Compare   The following graphs represent the first component of solutions corresponding to the eigenvalue pairs    Three oscillatory functions with the same angular frequency and different exponential envelopes.     f(t)=exp(-0.3*t)*cos(2*t)  g(t)=cos(2*t)  h(t)=exp(0.3*t)*cos(2*t)  fa(t)=f(t)+16  gb(t)=g(t)+8            A  B  C   t    t    t        Match each graph with its corresponding eigenvalue pair.     Graph  Eigenvalues  Justification    A      B      C          Justify   Compute and use your result to explain the role of for this matrix family.     Generalize   Explain what happens to the oscillatory factors when is doubled. Does this change their exponential envelope?    "
+},
+{
+  "id": "SD3-investigation-8",
+  "level": "2",
+  "url": "worksheet-SD3.html#SD3-investigation-8",
+  "type": "Worksheet Exercise",
+  "number": "6.3.8",
+  "title": "One Method, Two Cases.",
+  "body": " One Method, Two Cases   Throughout this investigation, we have constructed solutions to systems with distinct real eigenvalues and systems with complex eigenvalues.    Compare   Complete the following table to summarize the similarities and differences between the two cases.     Property  Distinct real  Complex    Form of eigenvalues      Eigenvectors needed      Construction of individual solutions      Number of independent real solutions      Form of the general solution      Role of the initial condition          Explain   A student claims that solving a system with complex eigenvalues requires a completely different method from solving a system with distinct real eigenvalues.  Explain why this claim is misleading.     Distinguish   Explain the roles of each of the following in constructing a solution:   Eigenvalues    Eigenvectors    Linear independence    Initial conditions        Look Ahead   Suppose a matrix has only one independent eigenvector. What difficulty would arise if we attempted to use the method developed in this worksheet?    "
+},
+{
+  "id": "SD3-extension-1",
+  "level": "2",
+  "url": "worksheet-SD3.html#SD3-extension-1",
+  "type": "Worksheet Exercise",
+  "number": "6.3.9",
+  "title": "Additional Practice: Distinct Real Eigenvalues.",
+  "body": " Additional Practice: Distinct Real Eigenvalues   For each system, determine the eigenvalues and corresponding eigenvectors, construct the general solution, and describe the behavior of its individual solution components.                         Compare   Which system has a nonzero constant solution? Explain how this possibility is related to its eigenvalues.    "
+},
+{
+  "id": "SD3-extension-2",
+  "level": "2",
+  "url": "worksheet-SD3.html#SD3-extension-2",
+  "type": "Worksheet Exercise",
+  "number": "6.3.10",
+  "title": "Additional Practice: Complex Eigenvalues.",
+  "body": " Additional Practice: Complex Eigenvalues   For each system, determine the eigenvalues, find an appropriate complex eigenvector, and construct the general real-valued solution.                         Compare   The second and third matrices have the same eigenvalues. Do they have the same general solution? Explain.    "
+},
+{
+  "id": "SD3-extension-3",
+  "level": "2",
+  "url": "worksheet-SD3.html#SD3-extension-3",
+  "type": "Worksheet Exercise",
+  "number": "6.3.11",
+  "title": "Additional Practice: Initial-Value Problems.",
+  "body": " Additional Practice: Initial-Value Problems   Solve each initial-value problem. Verify that your solution satisfies the prescribed initial condition.                         Interpret   Which of the preceding solutions contains only one exponential eigenvector mode? How can you recognize this from its initial condition?    "
+},
+{
+  "id": "SD3-extension-4",
+  "level": "2",
+  "url": "worksheet-SD3.html#SD3-extension-4",
+  "type": "Worksheet Exercise",
+  "number": "6.3.12",
+  "title": "Connecting Component Functions and Trajectories.",
+  "body": " Connecting Component Functions and Trajectories   Consider the solution to the system     Investigate   Complete the following table.        State                                      Represent   The upper graph displays the component functions. Plot the states from your table on the lower graph. Connect the points and indicate the direction of motion.      f(t)=cos(t)+4  g(t)=sin(t)+4         t    x_1(t)    x_2(t)   0   \\pi\/2    \\pi    3\\pi\/2    2\\pi          -1  1  -1  1   x_1    x_2           Justify   Use a trigonometric identity to determine an equation relating and along the trajectory.     Predict   How would the trajectory change if both component functions were multiplied by ? Explain without explicitly constructing the new trajectory.    "
+},
+{
+  "id": "SD3-extension-5",
+  "level": "2",
+  "url": "worksheet-SD3.html#SD3-extension-5",
+  "type": "Worksheet Exercise",
+  "number": "6.3.13",
+  "title": "Connecting Systems and Second-Order Equations.",
+  "body": " Connecting Systems and Second-Order Equations   Consider the second-order initial-value problem     Represent   Let and . Express the initial-value problem as a system of first-order differential equations in matrix form.     Determine the Eigenvalues   Determine the eigenvalues of the coefficient matrix. Compare them with the characteristic roots of the original differential equation.     Solve the System   Determine an appropriate complex eigenvector and construct the general real-valued solution.     Apply the Initial Condition   Solve the initial-value problem for the system. Identify the solution to the original second-order differential equation.     Connect   Explain how the method developed in SD3 relates to the characteristic equation method developed in SO1.     Look Ahead   Suppose the original differential equation were instead .  Determine the eigenvalues of its corresponding coefficient matrix. What new difficulty might arise?    "
+},
+{
+  "id": "worksheet-SD4",
+  "level": "1",
+  "url": "worksheet-SD4.html",
+  "type": "Worksheet",
+  "number": "6.4",
+  "title": "SD4: Repeated Eigenvalues",
+  "body": " SD4: Repeated Eigenvalues     I can solve a system of differential equations with repeated real eigenvalues.      In SD3, we constructed general solutions to systems of differential equations by finding two linearly independent solutions associated with the eigenstructure of the coefficient matrix.  However, a matrix with a repeated eigenvalue may not provide two linearly independent eigenvectors.   How can we construct a complete solution when a matrix does not provide enough linearly independent eigenvectors?         Same Eigenvalues, Different Eigenspaces   Consider the matrices     Investigate   Determine the characteristic polynomial and eigenvalues of each matrix.     Compare   Determine the eigenspace associated with the repeated eigenvalue of each matrix.     Represent   Represent the eigenspace of each matrix on its corresponding coordinate plane.          Matrix A   x_1    x_2      Matrix B   x_1    x_2           Distinguish   Complete the following table.     Property  Matrix A  Matrix B    Algebraic multiplicity      Geometric multiplicity      Defective?          Generalize   Is knowing that a matrix has a repeated eigenvalue sufficient to determine how many independent eigenvectors it has? Explain.           When the Eigenvector Method Is Insufficient   Consider the two systems     Construct   Use the eigenvectors obtained in the previous investigation to construct as many independent solutions as possible for each system.     Investigate   For each initial state, determine whether the solutions you have constructed can be combined to satisfy that initial condition.     Initial state  System A  System B                            Discuss   A student claims that System B has no solution satisfying .  Is this conclusion justified by the computations above? Explain the distinction between an initial-value problem having no solution and a solution family being incomplete.     Identify the Need   What property must an additional solution to System B have so that we can represent every possible initial state?           Discovering the Missing Solution   Return to the system   Instead of using eigenvectors, we will investigate the individual differential equations.    Represent   Express the system as two scalar differential equations involving and .     Investigate   Which differential equation can be solved independently of the other?  Solve that differential equation, using as your arbitrary constant.     Connect   Substitute your result into the remaining differential equation.  Multiply the resulting equation by and use the product rule in reverse to express its left-hand side as a derivative.  Integrate to determine .     Construct   Combine your component functions to write the general solution in the form      Compare   Which of your independent solutions was already available through the eigenvector method? What new factor appears in the other solution?     Generalize   Evaluate and . Explain why the solution family you have now constructed can represent every initial state.           Constructing an Additional Solution   In the previous investigation, the additional solution had the form   Suppose more generally that has repeated eigenvalue with corresponding eigenvector .  Motivated by our previous result, we seek an additional solution of the form where is a constant vector yet to be determined.    Differentiate   Compute using the product rule. Factor out .     Investigate   Compute . Use the eigenvector relationship to simplify your expression.     Derive   Equate your expressions for and .  Simplify the resulting equation to determine the relationship that must satisfy.     Distinguish   Compare the equation you obtained with the ordinary eigenvector equation   How do the actions of on and differ?     Justify   Explain why cannot be a scalar multiple of .           Constructing a Generalized Eigenvector   Consider the matrix   The repeated eigenvalue is , and an associated eigenvector is .  We seek a generalized eigenvector satisfying     Determine   Let . Construct and solve the corresponding matrix equation.     Represent   Draw three distinct generalized eigenvectors satisfying your result.  Describe the set of all possible endpoints of these vectors.           \\vec{v}=(1,0)           Compare   Select two different generalized eigenvectors from your family and compute their difference.  How is their difference related to the eigenvector ?     Generalize   Suppose satisfies .  Explain why also satisfies this equation for every real number .           Solving an Initial-Value Problem   Consider the initial-value problem     Determine the Eigenvalues   Determine the characteristic polynomial and eigenvalues of the coefficient matrix.     Determine the Eigenspace   Determine the corresponding eigenspace and decide whether the coefficient matrix is defective.     Construct a Generalized Eigenvector   Select an eigenvector and determine a corresponding generalized eigenvector.     Construct the General Solution   Use your eigenvector and generalized eigenvector to construct two independent solutions and write the general solution.     Apply the Initial Condition   Determine the coefficients of the independent solutions and solve the initial-value problem.     Interpret   Describe the long-term behavior of the solution.  What feature of the solution distinguishes it from a solution associated with two independent eigenvectors?           Polynomial and Exponential Contributions   A system with a defective coefficient matrix and repeated eigenvalue has general solution   We investigate how the exponential and polynomial contributions interact.    Compare   Consider the functions and .   An exponential function and a polynomial-exponential function.     f(t)=exp(-t)  g(t)=t*exp(-t)        f(t)    g(t)        Identify intervals on which each function appears to increase or decrease.     Justify   Compute and determine the exact time at which reaches its maximum on .     Investigate   Determine the limits      Generalize   Complete the table by describing the long-term behavior of each scalar factor.     Eigenvalue                         Discuss   Explain why a negative repeated eigenvalue guarantees that every solution approaches the origin, but does not guarantee that every component decreases in magnitude at every instant.           Synthesizing the Eigenvalue Methods   In SD3 and SD4, we have investigated four possible eigenvalue structures for real matrices.    Compare   Complete the following table. For each eigenvalue structure, identify the vectors needed and the form of two independent real-valued solutions.     Eigenvalue structure  Vectors needed  Independent solutions    Distinct real      Complex conjugate      Repeated real, nondefective      Repeated real, defective          Evaluate a Claim   A student claims that whenever a matrix has a repeated eigenvalue, one of the independent solutions must contain a factor of .  Explain why this claim is incorrect and describe when the polynomial factor is actually necessary.     Explain   Why is an arbitrary vector that is linearly independent of an eigenvector not necessarily a suitable generalized eigenvector?     Generalize   Despite the differences between the four cases, what underlying principle allows us to construct the general solution in every case?     Look Ahead   Suppose we know the eigenvalues and eigenvectors of a matrix but have not explicitly solved its corresponding system.  What information about the behavior of solutions might already be available to us?           Additional Practice: General Solutions   For each system, determine the eigenvalues and eigenspaces. Determine whether the coefficient matrix is defective and construct the general solution.                         Compare   Which systems require a generalized eigenvector? How can you determine this before constructing the general solution?           Additional Practice: Initial-Value Problems   Solve each initial-value problem. Verify that your solution satisfies the prescribed initial condition.                         Interpret   Which initial-value problem has a solution that remains along a fixed eigenvector direction?           Additional Practice: Nonuniqueness of Generalized Eigenvectors   Consider the system   The repeated eigenvalue is . Consider the vectors     Verify   Verify that both and are generalized eigenvectors associated with .     Construct   Construct the general solution using and .  Construct another representation of the general solution using and .     Compare   Use each representation to solve the initial-value problem satisfying      Explain   Are the coefficients of the independent solutions the same in both representations? Are the resulting solutions to the initial-value problem the same?     Generalize   Explain why changing the generalized eigenvector changes the representation of the general solution but does not change the family of solutions itself.           Additional Practice: Repeated Zero Eigenvalues   Consider the matrices     Compare   Determine the eigenvalues and eigenspaces of each matrix. Determine whether each matrix is defective.     Construct   Determine the general solution to each of the systems      Investigate   For each system, determine the solution satisfying .  Compare the long-term behavior of these solutions.     Identify Equilibrium States   An equilibrium state is an initial state for which the solution remains constant.  Determine all equilibrium states for each system.     Generalize   Both matrices have exactly the same eigenvalues.  Explain why knowing the eigenvalues alone is not sufficient to determine whether every solution remains constant.           Connecting Repeated Eigenvalues and Repeated Roots   Consider the second-order initial-value problem     Recall   Solve the initial-value problem using the characteristic equation method developed in SO1.     Represent   Let and . Express the initial-value problem as a system of first-order differential equations in matrix form.     Investigate   Determine the eigenvalues and eigenspace of the coefficient matrix. Explain why a generalized eigenvector is needed.     Construct   Determine a generalized eigenvector and construct the general solution to the system.     Solve   Apply the initial condition to determine the particular solution to the system.  Identify the solution to the original second-order differential equation.     Connect   Compare the solutions obtained using the two methods. Explain the role of the polynomial-exponential factor in both methods.           From Solutions to Trajectories   Consider the system   The solution satisfying is     Investigate   Complete the following table. Round numerical values to three decimal places.          0  0  1    0.5      1      2      3      5          Represent   Plot the states from your table. Connect the points with a smooth curve and indicate the direction of motion.           \\vec{x}(0)=(0,1)           Interpret   Does the solution remain along a fixed line? Along which direction does it appear to approach the origin?     Justify   For , compute   Determine its limit as and relate your result to the eigenvector direction.     Look Ahead   How might a graph containing trajectories associated with many different initial states help us understand the behavior of the entire system?      "
+},
+{
+  "id": "worksheet-SD4-2",
+  "level": "2",
+  "url": "worksheet-SD4.html#worksheet-SD4-2",
+  "type": "Objectives",
+  "number": "6.4",
+  "title": "",
+  "body": "   I can solve a system of differential equations with repeated real eigenvalues.    "
+},
+{
+  "id": "SD4-investigation-1",
+  "level": "2",
+  "url": "worksheet-SD4.html#SD4-investigation-1",
+  "type": "Worksheet Exercise",
+  "number": "6.4.1",
+  "title": "Same Eigenvalues, Different Eigenspaces.",
+  "body": " Same Eigenvalues, Different Eigenspaces   Consider the matrices     Investigate   Determine the characteristic polynomial and eigenvalues of each matrix.     Compare   Determine the eigenspace associated with the repeated eigenvalue of each matrix.     Represent   Represent the eigenspace of each matrix on its corresponding coordinate plane.          Matrix A   x_1    x_2      Matrix B   x_1    x_2           Distinguish   Complete the following table.     Property  Matrix A  Matrix B    Algebraic multiplicity      Geometric multiplicity      Defective?          Generalize   Is knowing that a matrix has a repeated eigenvalue sufficient to determine how many independent eigenvectors it has? Explain.    "
+},
+{
+  "id": "SD4-investigation-2",
+  "level": "2",
+  "url": "worksheet-SD4.html#SD4-investigation-2",
+  "type": "Worksheet Exercise",
+  "number": "6.4.2",
+  "title": "When the Eigenvector Method Is Insufficient.",
+  "body": " When the Eigenvector Method Is Insufficient   Consider the two systems     Construct   Use the eigenvectors obtained in the previous investigation to construct as many independent solutions as possible for each system.     Investigate   For each initial state, determine whether the solutions you have constructed can be combined to satisfy that initial condition.     Initial state  System A  System B                            Discuss   A student claims that System B has no solution satisfying .  Is this conclusion justified by the computations above? Explain the distinction between an initial-value problem having no solution and a solution family being incomplete.     Identify the Need   What property must an additional solution to System B have so that we can represent every possible initial state?    "
+},
+{
+  "id": "SD4-investigation-3",
+  "level": "2",
+  "url": "worksheet-SD4.html#SD4-investigation-3",
+  "type": "Worksheet Exercise",
+  "number": "6.4.3",
+  "title": "Discovering the Missing Solution.",
+  "body": " Discovering the Missing Solution   Return to the system   Instead of using eigenvectors, we will investigate the individual differential equations.    Represent   Express the system as two scalar differential equations involving and .     Investigate   Which differential equation can be solved independently of the other?  Solve that differential equation, using as your arbitrary constant.     Connect   Substitute your result into the remaining differential equation.  Multiply the resulting equation by and use the product rule in reverse to express its left-hand side as a derivative.  Integrate to determine .     Construct   Combine your component functions to write the general solution in the form      Compare   Which of your independent solutions was already available through the eigenvector method? What new factor appears in the other solution?     Generalize   Evaluate and . Explain why the solution family you have now constructed can represent every initial state.    "
+},
+{
+  "id": "SD4-investigation-4",
+  "level": "2",
+  "url": "worksheet-SD4.html#SD4-investigation-4",
+  "type": "Worksheet Exercise",
+  "number": "6.4.4",
+  "title": "Constructing an Additional Solution.",
+  "body": " Constructing an Additional Solution   In the previous investigation, the additional solution had the form   Suppose more generally that has repeated eigenvalue with corresponding eigenvector .  Motivated by our previous result, we seek an additional solution of the form where is a constant vector yet to be determined.    Differentiate   Compute using the product rule. Factor out .     Investigate   Compute . Use the eigenvector relationship to simplify your expression.     Derive   Equate your expressions for and .  Simplify the resulting equation to determine the relationship that must satisfy.     Distinguish   Compare the equation you obtained with the ordinary eigenvector equation   How do the actions of on and differ?     Justify   Explain why cannot be a scalar multiple of .    "
+},
+{
+  "id": "SD4-investigation-5",
+  "level": "2",
+  "url": "worksheet-SD4.html#SD4-investigation-5",
+  "type": "Worksheet Exercise",
+  "number": "6.4.5",
+  "title": "Constructing a Generalized Eigenvector.",
+  "body": " Constructing a Generalized Eigenvector   Consider the matrix   The repeated eigenvalue is , and an associated eigenvector is .  We seek a generalized eigenvector satisfying     Determine   Let . Construct and solve the corresponding matrix equation.     Represent   Draw three distinct generalized eigenvectors satisfying your result.  Describe the set of all possible endpoints of these vectors.           \\vec{v}=(1,0)           Compare   Select two different generalized eigenvectors from your family and compute their difference.  How is their difference related to the eigenvector ?     Generalize   Suppose satisfies .  Explain why also satisfies this equation for every real number .    "
+},
+{
+  "id": "SD4-investigation-6",
+  "level": "2",
+  "url": "worksheet-SD4.html#SD4-investigation-6",
+  "type": "Worksheet Exercise",
+  "number": "6.4.6",
+  "title": "Solving an Initial-Value Problem.",
+  "body": " Solving an Initial-Value Problem   Consider the initial-value problem     Determine the Eigenvalues   Determine the characteristic polynomial and eigenvalues of the coefficient matrix.     Determine the Eigenspace   Determine the corresponding eigenspace and decide whether the coefficient matrix is defective.     Construct a Generalized Eigenvector   Select an eigenvector and determine a corresponding generalized eigenvector.     Construct the General Solution   Use your eigenvector and generalized eigenvector to construct two independent solutions and write the general solution.     Apply the Initial Condition   Determine the coefficients of the independent solutions and solve the initial-value problem.     Interpret   Describe the long-term behavior of the solution.  What feature of the solution distinguishes it from a solution associated with two independent eigenvectors?    "
+},
+{
+  "id": "SD4-investigation-7",
+  "level": "2",
+  "url": "worksheet-SD4.html#SD4-investigation-7",
+  "type": "Worksheet Exercise",
+  "number": "6.4.7",
+  "title": "Polynomial and Exponential Contributions.",
+  "body": " Polynomial and Exponential Contributions   A system with a defective coefficient matrix and repeated eigenvalue has general solution   We investigate how the exponential and polynomial contributions interact.    Compare   Consider the functions and .   An exponential function and a polynomial-exponential function.     f(t)=exp(-t)  g(t)=t*exp(-t)        f(t)    g(t)        Identify intervals on which each function appears to increase or decrease.     Justify   Compute and determine the exact time at which reaches its maximum on .     Investigate   Determine the limits      Generalize   Complete the table by describing the long-term behavior of each scalar factor.     Eigenvalue                         Discuss   Explain why a negative repeated eigenvalue guarantees that every solution approaches the origin, but does not guarantee that every component decreases in magnitude at every instant.    "
+},
+{
+  "id": "SD4-investigation-8",
+  "level": "2",
+  "url": "worksheet-SD4.html#SD4-investigation-8",
+  "type": "Worksheet Exercise",
+  "number": "6.4.8",
+  "title": "Synthesizing the Eigenvalue Methods.",
+  "body": " Synthesizing the Eigenvalue Methods   In SD3 and SD4, we have investigated four possible eigenvalue structures for real matrices.    Compare   Complete the following table. For each eigenvalue structure, identify the vectors needed and the form of two independent real-valued solutions.     Eigenvalue structure  Vectors needed  Independent solutions    Distinct real      Complex conjugate      Repeated real, nondefective      Repeated real, defective          Evaluate a Claim   A student claims that whenever a matrix has a repeated eigenvalue, one of the independent solutions must contain a factor of .  Explain why this claim is incorrect and describe when the polynomial factor is actually necessary.     Explain   Why is an arbitrary vector that is linearly independent of an eigenvector not necessarily a suitable generalized eigenvector?     Generalize   Despite the differences between the four cases, what underlying principle allows us to construct the general solution in every case?     Look Ahead   Suppose we know the eigenvalues and eigenvectors of a matrix but have not explicitly solved its corresponding system.  What information about the behavior of solutions might already be available to us?    "
+},
+{
+  "id": "SD4-extension-1",
+  "level": "2",
+  "url": "worksheet-SD4.html#SD4-extension-1",
+  "type": "Worksheet Exercise",
+  "number": "6.4.9",
+  "title": "Additional Practice: General Solutions.",
+  "body": " Additional Practice: General Solutions   For each system, determine the eigenvalues and eigenspaces. Determine whether the coefficient matrix is defective and construct the general solution.                         Compare   Which systems require a generalized eigenvector? How can you determine this before constructing the general solution?    "
+},
+{
+  "id": "SD4-extension-2",
+  "level": "2",
+  "url": "worksheet-SD4.html#SD4-extension-2",
+  "type": "Worksheet Exercise",
+  "number": "6.4.10",
+  "title": "Additional Practice: Initial-Value Problems.",
+  "body": " Additional Practice: Initial-Value Problems   Solve each initial-value problem. Verify that your solution satisfies the prescribed initial condition.                         Interpret   Which initial-value problem has a solution that remains along a fixed eigenvector direction?    "
+},
+{
+  "id": "SD4-extension-3",
+  "level": "2",
+  "url": "worksheet-SD4.html#SD4-extension-3",
+  "type": "Worksheet Exercise",
+  "number": "6.4.11",
+  "title": "Additional Practice: Nonuniqueness of Generalized Eigenvectors.",
+  "body": " Additional Practice: Nonuniqueness of Generalized Eigenvectors   Consider the system   The repeated eigenvalue is . Consider the vectors     Verify   Verify that both and are generalized eigenvectors associated with .     Construct   Construct the general solution using and .  Construct another representation of the general solution using and .     Compare   Use each representation to solve the initial-value problem satisfying      Explain   Are the coefficients of the independent solutions the same in both representations? Are the resulting solutions to the initial-value problem the same?     Generalize   Explain why changing the generalized eigenvector changes the representation of the general solution but does not change the family of solutions itself.    "
+},
+{
+  "id": "SD4-extension-4",
+  "level": "2",
+  "url": "worksheet-SD4.html#SD4-extension-4",
+  "type": "Worksheet Exercise",
+  "number": "6.4.12",
+  "title": "Additional Practice: Repeated Zero Eigenvalues.",
+  "body": " Additional Practice: Repeated Zero Eigenvalues   Consider the matrices     Compare   Determine the eigenvalues and eigenspaces of each matrix. Determine whether each matrix is defective.     Construct   Determine the general solution to each of the systems      Investigate   For each system, determine the solution satisfying .  Compare the long-term behavior of these solutions.     Identify Equilibrium States   An equilibrium state is an initial state for which the solution remains constant.  Determine all equilibrium states for each system.     Generalize   Both matrices have exactly the same eigenvalues.  Explain why knowing the eigenvalues alone is not sufficient to determine whether every solution remains constant.    "
+},
+{
+  "id": "SD4-extension-5",
+  "level": "2",
+  "url": "worksheet-SD4.html#SD4-extension-5",
+  "type": "Worksheet Exercise",
+  "number": "6.4.13",
+  "title": "Connecting Repeated Eigenvalues and Repeated Roots.",
+  "body": " Connecting Repeated Eigenvalues and Repeated Roots   Consider the second-order initial-value problem     Recall   Solve the initial-value problem using the characteristic equation method developed in SO1.     Represent   Let and . Express the initial-value problem as a system of first-order differential equations in matrix form.     Investigate   Determine the eigenvalues and eigenspace of the coefficient matrix. Explain why a generalized eigenvector is needed.     Construct   Determine a generalized eigenvector and construct the general solution to the system.     Solve   Apply the initial condition to determine the particular solution to the system.  Identify the solution to the original second-order differential equation.     Connect   Compare the solutions obtained using the two methods. Explain the role of the polynomial-exponential factor in both methods.    "
+},
+{
+  "id": "SD4-synthesis",
+  "level": "2",
+  "url": "worksheet-SD4.html#SD4-synthesis",
+  "type": "Worksheet Exercise",
+  "number": "6.4.14",
+  "title": "From Solutions to Trajectories.",
+  "body": " From Solutions to Trajectories   Consider the system   The solution satisfying is     Investigate   Complete the following table. Round numerical values to three decimal places.          0  0  1    0.5      1      2      3      5          Represent   Plot the states from your table. Connect the points with a smooth curve and indicate the direction of motion.           \\vec{x}(0)=(0,1)           Interpret   Does the solution remain along a fixed line? Along which direction does it appear to approach the origin?     Justify   For , compute   Determine its limit as and relate your result to the eigenvector direction.     Look Ahead   How might a graph containing trajectories associated with many different initial states help us understand the behavior of the entire system?    "
+},
+{
+  "id": "worksheet-SD5",
+  "level": "1",
+  "url": "worksheet-SD5.html",
+  "type": "Worksheet",
+  "number": "6.5",
+  "title": "SD5: Phase Plane Analysis",
+  "body": " SD5: Phase Plane Analysis     I can describe the qualitative behavior of a system of differential equations by analyzing its phase plane.       Guiding Question: How can we describe the behavior of an entire family of solutions without explicitly solving every initial-value problem?  Throughout this module, we have developed algebraic methods for constructing solutions to systems of differential equations. In this investigation, we will use those same algebraic structures to reason about the geometry and long-term behavior of solutions.        From Phase Lines to Phase Planes   Recall the autonomous differential equation Its phase line describes the behavior of solutions without requiring us to construct an explicit solution to each initial-value problem.  Now consider the system    A phase line for the scalar equation and a phase plane for the system.           y    0   Phase line                  x_1    x_2   Phase plane         Recall   What does the phase line tell us about the behavior of solutions to ? Describe the equilibrium solution using the terminology developed in FO5.     Extend   Determine the equilibrium state of the system. What conditions must both components of the state satisfy?     Investigate   Determine the instantaneous rate of change of the system at each of the states , , , and . Draw arrows representing these rates in the phase plane.     Conjecture   Describe the long-term behavior you expect from solutions beginning at different initial states. How is this behavior related to the behavior represented by the phase line?           Constructing a Vector Field   Consider the system At each state, the matrix determines a vector describing the instantaneous rate of change of the system.    Compute   Complete the following table.    State  Instantaneous Rate  Direction of Motion                                               Represent   Draw a short arrow at each indicated state representing the direction of its instantaneous rate of change. Sketch the trajectory of a solution beginning at .   Selected states at which to construct the vector field.                  x_1    x_2           Justify   Let . Compute along a solution of the system. What does this tell us about the shape of its trajectories?     Discuss   Explain the difference between an arrow in a vector field and a trajectory in a phase portrait.           Distinct Real Eigenvalues   Consider the three systems In each case, the system has the form , where is the indicated matrix.    Identify   Determine the eigenvalues and corresponding eigendirections for each matrix. What features do the three matrices share?     Predict   Recall that a solution beginning along an eigendirection has the form Determine whether solutions along each eigendirection move toward or away from the origin.     Construct   Draw directional arrows along the eigendirections in each phase plane. Then sketch several trajectories beginning away from those eigendirections.   Phase planes for the three systems with distinct real eigenvalues.           x_1    x_2   System A       x_1    x_2   System B       x_1    x_2   System C          Classify   Match each system with one of the following classifications: stable node, unstable node, or saddle. Explain the geometric basis for each classification.     Generalize   Suppose a real matrix has two distinct, nonzero real eigenvalues. How can the signs of those eigenvalues be used to classify the equilibrium at the origin?           Repeated Real Eigenvalues   Consider the systems associated with Both matrices have the same characteristic polynomial.    Compare   Determine the eigenvalues of each matrix. Compare the dimensions of their eigenspaces.     Investigate   For each system, determine the instantaneous rate of change at the state . Is the rate vector parallel to the state vector? Explain the geometric significance of your answer.     Connect   Using the methods developed in SD4, explain why the general solutions of the two systems have the respective forms      Represent   Sketch trajectories through the indicated initial states for each system. Include arrows indicating increasing time.   Phase planes for systems having a repeated eigenvalue.               x_1    x_2   System A           x_1    x_2   System B          Generalize   System A is an example of a star node, while System B is an example of an improper node. Explain why knowing only the repeated eigenvalue is insufficient to distinguish these two types of phase portraits.           Complex Eigenvalues   Consider the family of systems We will investigate how changing the value of changes the phase portrait.    Identify   Determine the eigenvalues of the matrix in terms of .     Connect   Verify that the solution beginning at is Determine the distance of this state from the origin at time .     Investigate   Complete the following table.    System   Eigenvalues  Distance as    A       B       C          Construct   Sketch the trajectory beginning at for each system. Determine the direction of rotation by examining the instantaneous rate of change at the initial state.   Phase planes for three systems with complex conjugate eigenvalues.            x_1    x_2   System A        x_1    x_2   System B        x_1    x_2   System C          Generalize   Suppose a real matrix has eigenvalues , where . Explain how the real part determines whether the origin is a stable spiral, a center, or an unstable spiral.           Understanding Stability   In FO5, we used the behavior of nearby solutions to describe the stability of equilibrium solutions. We can extend these ideas to equilibrium states in a phase plane.  An equilibrium is stable if solutions beginning sufficiently close to it remain close to it for all future time. An equilibrium is asymptotically stable if it is stable and solutions beginning sufficiently close to it also approach it as time increases. An equilibrium that is not stable is unstable .    Classify   Use the phase portraits developed in the previous investigations to complete the following table.    Equilibrium Type  Stable?  Asymptotically Stable?    Stable node      Unstable node      Saddle      Stable star node      Stable improper node      Stable spiral      Center      Unstable spiral         Distinguish   Explain why a center is stable but not asymptotically stable. What feature of its trajectories distinguishes it from a stable spiral?     Challenge a Claim   A student claims that a saddle is stable because some solutions approach the origin as time increases. Explain why this reasoning is incorrect.     Generalize   Describe a condition on the real parts of both eigenvalues that guarantees asymptotic stability for a real, two-dimensional homogeneous linear system. Explain why this condition also works when the eigenvalue is repeated and there is only one independent eigenvector.           Classification Without Computing Eigenvalues   Recall from SD2 that the characteristic polynomial of a matrix can be expressed as where and .    Develop   Use the quadratic formula to express the eigenvalues in terms of and . Determine the discriminant of the characteristic polynomial.     Investigate   Complete the following table using the discriminant.    Condition  Type of Eigenvalues                   Reason   Recall that Explain why guarantees a saddle. If the eigenvalues are real and , explain how the sign of determines their signs.     Construct   Label the regions of the trace-determinant plane corresponding to stable nodes, unstable nodes, saddles, stable spirals, and unstable spirals. Identify where centers and repeated eigenvalues occur.   The trace-determinant plane with the discriminant-zero boundary.           D=T^2\/4    T    D           Recognize a Limitation   What does tell us about the eigenvalues of the matrix? Explain why this boundary requires additional consideration.           Connecting Algebra and Geometry   We can now use several different kinds of information to reason about the behavior of a system: its matrix, its eigenvalues and eigenvectors, its explicit solutions, and its phase portrait.    Synthesize   Complete the following table without explicitly solving any of the systems.    Matrix  Trace  Determinant  Classification  Stability                                                    Distinguish   Which features of a phase portrait can be determined from the eigenvalues alone? Which features require additional information about the matrix or its eigenvectors?     Connect   Explain how each of the following mathematical tools contributes to our understanding of a system of differential equations.   Matrix algebra    Eigenvalues and eigenvectors    Explicit solution families    Phase portraits        Reflect   Return to the guiding question for this worksheet. Explain how we can describe the behavior of an entire family of solutions without explicitly solving every initial-value problem.           Additional Practice: Classifying Equilibria   For each of the following matrices, consider the corresponding system . Determine the trace, determinant, and discriminant of the characteristic polynomial. Classify the equilibrium at the origin and describe its stability.                                          Additional Practice: Constructing Phase Portraits   For each system, determine its eigenvalues and corresponding eigenvectors. Classify the equilibrium at the origin and sketch a representative phase portrait. Include arrows indicating the direction of increasing time.                            Additional Practice: Reconstructing Systems   Thus far, we have used information about a matrix to determine the behavior of a system. We will now reverse that process by constructing matrices associated with specified behaviors.     Construct a matrix for which the origin is an asymptotically stable node with two distinct eigenvalues.      Construct a matrix for which the origin is a saddle, the horizontal axis is an attracting eigendirection, and the vertical axis is a repelling eigendirection.      Construct a matrix for which the origin is a stable spiral and solutions rotate counterclockwise.      Construct a different matrix having the same eigenvalues as your matrix in the previous task, but for which solutions rotate clockwise.      Construct two matrices with the same repeated negative eigenvalue such that one produces a star node and the other produces an improper node.     Reflect   Explain how the preceding tasks illustrate both the usefulness and the limitations of classifying systems using eigenvalues.        Additional Practice: Changing a Parameter   Consider the family of systems where is a real parameter.     Determine the trace and determinant of the matrix in terms of . Determine the discriminant of its characteristic polynomial.      Complete the following table.     Eigenvalue Type  Classification  Stability                                                  Identify every value of at which the classification of the equilibrium changes. Explain the algebraic significance of each value.      Describe the path traced by the point in the trace-determinant plane as increases. Explain how this path accounts for the classifications in your table.      Is there any value of for which the origin is a saddle? Justify your answer without computing the eigenvalues.        Additional Practice: Nonisolated Equilibria   The trace-determinant diagram identifies as a boundary requiring additional consideration. Consider the matrices      Determine the eigenvalues of each matrix. What feature do all three systems share?      Determine the complete set of equilibrium states for each system by solving . Is the origin an isolated equilibrium?      Sketch the phase portraits associated with Systems A and B. Describe the behavior of solutions beginning away from the equilibrium line.      Sketch the phase portrait associated with System C. Explain why solutions beginning away from the equilibrium line move horizontally.      Classify the stability of the origin in each system. Can an equilibrium be asymptotically stable if other equilibrium states are arbitrarily close to it? Explain.        Additional Practice: Connecting the Course   Recall the unforced mass-spring-damper model from SO6: where , , and .    Represent   Introduce the state variables and . Express the second-order differential equation as a first-order system in matrix form.     Analyze   Determine the trace, determinant, and discriminant of the system matrix in terms of , , and .     Connect   Complete the following table by connecting the terminology developed in SO6 with the terminology developed in SD5.    Physical Behavior  Condition  Phase Portrait    Undamped      Underdamped      Critically damped      Overdamped         Interpret   Explain the physical significance of asymptotic stability for the mass-spring system. What does approaching the origin in the phase plane tell us about both the displacement and the velocity?     Justify   The mechanical energy of the system is given by Compute along a solution. Explain how the result is consistent with the phase portraits of the undamped and damped systems.     Synthesize   Explain how the same physical system can be understood through a second-order differential equation, a first-order system, an explicit solution, and a phase portrait. What information does each representation make particularly accessible?      "
+},
+{
+  "id": "worksheet-SD5-2",
+  "level": "2",
+  "url": "worksheet-SD5.html#worksheet-SD5-2",
+  "type": "Objectives",
+  "number": "6.5",
+  "title": "",
+  "body": "   I can describe the qualitative behavior of a system of differential equations by analyzing its phase plane.    "
+},
+{
+  "id": "SD5-phase-lines-to-phase-planes",
+  "level": "2",
+  "url": "worksheet-SD5.html#SD5-phase-lines-to-phase-planes",
+  "type": "Worksheet Exercise",
+  "number": "6.5.1",
+  "title": "From Phase Lines to Phase Planes.",
+  "body": " From Phase Lines to Phase Planes   Recall the autonomous differential equation Its phase line describes the behavior of solutions without requiring us to construct an explicit solution to each initial-value problem.  Now consider the system    A phase line for the scalar equation and a phase plane for the system.           y    0   Phase line                  x_1    x_2   Phase plane         Recall   What does the phase line tell us about the behavior of solutions to ? Describe the equilibrium solution using the terminology developed in FO5.     Extend   Determine the equilibrium state of the system. What conditions must both components of the state satisfy?     Investigate   Determine the instantaneous rate of change of the system at each of the states , , , and . Draw arrows representing these rates in the phase plane.     Conjecture   Describe the long-term behavior you expect from solutions beginning at different initial states. How is this behavior related to the behavior represented by the phase line?    "
+},
+{
+  "id": "SD5-constructing-vector-fields",
+  "level": "2",
+  "url": "worksheet-SD5.html#SD5-constructing-vector-fields",
+  "type": "Worksheet Exercise",
+  "number": "6.5.2",
+  "title": "Constructing a Vector Field.",
+  "body": " Constructing a Vector Field   Consider the system At each state, the matrix determines a vector describing the instantaneous rate of change of the system.    Compute   Complete the following table.    State  Instantaneous Rate  Direction of Motion                                               Represent   Draw a short arrow at each indicated state representing the direction of its instantaneous rate of change. Sketch the trajectory of a solution beginning at .   Selected states at which to construct the vector field.                  x_1    x_2           Justify   Let . Compute along a solution of the system. What does this tell us about the shape of its trajectories?     Discuss   Explain the difference between an arrow in a vector field and a trajectory in a phase portrait.    "
+},
+{
+  "id": "SD5-distinct-real-eigenvalues",
+  "level": "2",
+  "url": "worksheet-SD5.html#SD5-distinct-real-eigenvalues",
+  "type": "Worksheet Exercise",
+  "number": "6.5.3",
+  "title": "Distinct Real Eigenvalues.",
+  "body": " Distinct Real Eigenvalues   Consider the three systems In each case, the system has the form , where is the indicated matrix.    Identify   Determine the eigenvalues and corresponding eigendirections for each matrix. What features do the three matrices share?     Predict   Recall that a solution beginning along an eigendirection has the form Determine whether solutions along each eigendirection move toward or away from the origin.     Construct   Draw directional arrows along the eigendirections in each phase plane. Then sketch several trajectories beginning away from those eigendirections.   Phase planes for the three systems with distinct real eigenvalues.           x_1    x_2   System A       x_1    x_2   System B       x_1    x_2   System C          Classify   Match each system with one of the following classifications: stable node, unstable node, or saddle. Explain the geometric basis for each classification.     Generalize   Suppose a real matrix has two distinct, nonzero real eigenvalues. How can the signs of those eigenvalues be used to classify the equilibrium at the origin?    "
+},
+{
+  "id": "SD5-repeated-real-eigenvalues",
+  "level": "2",
+  "url": "worksheet-SD5.html#SD5-repeated-real-eigenvalues",
+  "type": "Worksheet Exercise",
+  "number": "6.5.4",
+  "title": "Repeated Real Eigenvalues.",
+  "body": " Repeated Real Eigenvalues   Consider the systems associated with Both matrices have the same characteristic polynomial.    Compare   Determine the eigenvalues of each matrix. Compare the dimensions of their eigenspaces.     Investigate   For each system, determine the instantaneous rate of change at the state . Is the rate vector parallel to the state vector? Explain the geometric significance of your answer.     Connect   Using the methods developed in SD4, explain why the general solutions of the two systems have the respective forms      Represent   Sketch trajectories through the indicated initial states for each system. Include arrows indicating increasing time.   Phase planes for systems having a repeated eigenvalue.               x_1    x_2   System A           x_1    x_2   System B          Generalize   System A is an example of a star node, while System B is an example of an improper node. Explain why knowing only the repeated eigenvalue is insufficient to distinguish these two types of phase portraits.    "
+},
+{
+  "id": "SD5-complex-eigenvalues",
+  "level": "2",
+  "url": "worksheet-SD5.html#SD5-complex-eigenvalues",
+  "type": "Worksheet Exercise",
+  "number": "6.5.5",
+  "title": "Complex Eigenvalues.",
+  "body": " Complex Eigenvalues   Consider the family of systems We will investigate how changing the value of changes the phase portrait.    Identify   Determine the eigenvalues of the matrix in terms of .     Connect   Verify that the solution beginning at is Determine the distance of this state from the origin at time .     Investigate   Complete the following table.    System   Eigenvalues  Distance as    A       B       C          Construct   Sketch the trajectory beginning at for each system. Determine the direction of rotation by examining the instantaneous rate of change at the initial state.   Phase planes for three systems with complex conjugate eigenvalues.            x_1    x_2   System A        x_1    x_2   System B        x_1    x_2   System C          Generalize   Suppose a real matrix has eigenvalues , where . Explain how the real part determines whether the origin is a stable spiral, a center, or an unstable spiral.    "
+},
+{
+  "id": "SD5-stability",
+  "level": "2",
+  "url": "worksheet-SD5.html#SD5-stability",
+  "type": "Worksheet Exercise",
+  "number": "6.5.6",
+  "title": "Understanding Stability.",
+  "body": " Understanding Stability   In FO5, we used the behavior of nearby solutions to describe the stability of equilibrium solutions. We can extend these ideas to equilibrium states in a phase plane.  An equilibrium is stable if solutions beginning sufficiently close to it remain close to it for all future time. An equilibrium is asymptotically stable if it is stable and solutions beginning sufficiently close to it also approach it as time increases. An equilibrium that is not stable is unstable .    Classify   Use the phase portraits developed in the previous investigations to complete the following table.    Equilibrium Type  Stable?  Asymptotically Stable?    Stable node      Unstable node      Saddle      Stable star node      Stable improper node      Stable spiral      Center      Unstable spiral         Distinguish   Explain why a center is stable but not asymptotically stable. What feature of its trajectories distinguishes it from a stable spiral?     Challenge a Claim   A student claims that a saddle is stable because some solutions approach the origin as time increases. Explain why this reasoning is incorrect.     Generalize   Describe a condition on the real parts of both eigenvalues that guarantees asymptotic stability for a real, two-dimensional homogeneous linear system. Explain why this condition also works when the eigenvalue is repeated and there is only one independent eigenvector.    "
+},
+{
+  "id": "SD5-trace-determinant-analysis",
+  "level": "2",
+  "url": "worksheet-SD5.html#SD5-trace-determinant-analysis",
+  "type": "Worksheet Exercise",
+  "number": "6.5.7",
+  "title": "Classification Without Computing Eigenvalues.",
+  "body": " Classification Without Computing Eigenvalues   Recall from SD2 that the characteristic polynomial of a matrix can be expressed as where and .    Develop   Use the quadratic formula to express the eigenvalues in terms of and . Determine the discriminant of the characteristic polynomial.     Investigate   Complete the following table using the discriminant.    Condition  Type of Eigenvalues                   Reason   Recall that Explain why guarantees a saddle. If the eigenvalues are real and , explain how the sign of determines their signs.     Construct   Label the regions of the trace-determinant plane corresponding to stable nodes, unstable nodes, saddles, stable spirals, and unstable spirals. Identify where centers and repeated eigenvalues occur.   The trace-determinant plane with the discriminant-zero boundary.           D=T^2\/4    T    D           Recognize a Limitation   What does tell us about the eigenvalues of the matrix? Explain why this boundary requires additional consideration.    "
+},
+{
+  "id": "SD5-synthesis",
+  "level": "2",
+  "url": "worksheet-SD5.html#SD5-synthesis",
+  "type": "Worksheet Exercise",
+  "number": "6.5.8",
+  "title": "Connecting Algebra and Geometry.",
+  "body": " Connecting Algebra and Geometry   We can now use several different kinds of information to reason about the behavior of a system: its matrix, its eigenvalues and eigenvectors, its explicit solutions, and its phase portrait.    Synthesize   Complete the following table without explicitly solving any of the systems.    Matrix  Trace  Determinant  Classification  Stability                                                    Distinguish   Which features of a phase portrait can be determined from the eigenvalues alone? Which features require additional information about the matrix or its eigenvectors?     Connect   Explain how each of the following mathematical tools contributes to our understanding of a system of differential equations.   Matrix algebra    Eigenvalues and eigenvectors    Explicit solution families    Phase portraits        Reflect   Return to the guiding question for this worksheet. Explain how we can describe the behavior of an entire family of solutions without explicitly solving every initial-value problem.    "
+},
+{
+  "id": "SD5-practice-classification",
+  "level": "2",
+  "url": "worksheet-SD5.html#SD5-practice-classification",
+  "type": "Worksheet Exercise",
+  "number": "6.5.9",
+  "title": "Additional Practice: Classifying Equilibria.",
+  "body": " Additional Practice: Classifying Equilibria   For each of the following matrices, consider the corresponding system . Determine the trace, determinant, and discriminant of the characteristic polynomial. Classify the equilibrium at the origin and describe its stability.                                      "
+},
+{
+  "id": "SD5-practice-phase-portraits",
+  "level": "2",
+  "url": "worksheet-SD5.html#SD5-practice-phase-portraits",
+  "type": "Worksheet Exercise",
+  "number": "6.5.10",
+  "title": "Additional Practice: Constructing Phase Portraits.",
+  "body": " Additional Practice: Constructing Phase Portraits   For each system, determine its eigenvalues and corresponding eigenvectors. Classify the equilibrium at the origin and sketch a representative phase portrait. Include arrows indicating the direction of increasing time.                        "
+},
+{
+  "id": "SD5-practice-reconstructing-systems",
+  "level": "2",
+  "url": "worksheet-SD5.html#SD5-practice-reconstructing-systems",
+  "type": "Worksheet Exercise",
+  "number": "6.5.11",
+  "title": "Additional Practice: Reconstructing Systems.",
+  "body": " Additional Practice: Reconstructing Systems   Thus far, we have used information about a matrix to determine the behavior of a system. We will now reverse that process by constructing matrices associated with specified behaviors.     Construct a matrix for which the origin is an asymptotically stable node with two distinct eigenvalues.      Construct a matrix for which the origin is a saddle, the horizontal axis is an attracting eigendirection, and the vertical axis is a repelling eigendirection.      Construct a matrix for which the origin is a stable spiral and solutions rotate counterclockwise.      Construct a different matrix having the same eigenvalues as your matrix in the previous task, but for which solutions rotate clockwise.      Construct two matrices with the same repeated negative eigenvalue such that one produces a star node and the other produces an improper node.     Reflect   Explain how the preceding tasks illustrate both the usefulness and the limitations of classifying systems using eigenvalues.    "
+},
+{
+  "id": "SD5-practice-parameter-dependent-systems",
+  "level": "2",
+  "url": "worksheet-SD5.html#SD5-practice-parameter-dependent-systems",
+  "type": "Worksheet Exercise",
+  "number": "6.5.12",
+  "title": "Additional Practice: Changing a Parameter.",
+  "body": " Additional Practice: Changing a Parameter   Consider the family of systems where is a real parameter.     Determine the trace and determinant of the matrix in terms of . Determine the discriminant of its characteristic polynomial.      Complete the following table.     Eigenvalue Type  Classification  Stability                                                  Identify every value of at which the classification of the equilibrium changes. Explain the algebraic significance of each value.      Describe the path traced by the point in the trace-determinant plane as increases. Explain how this path accounts for the classifications in your table.      Is there any value of for which the origin is a saddle? Justify your answer without computing the eigenvalues.    "
+},
+{
+  "id": "SD5-practice-nonisolated-equilibria",
+  "level": "2",
+  "url": "worksheet-SD5.html#SD5-practice-nonisolated-equilibria",
+  "type": "Worksheet Exercise",
+  "number": "6.5.13",
+  "title": "Additional Practice: Nonisolated Equilibria.",
+  "body": " Additional Practice: Nonisolated Equilibria   The trace-determinant diagram identifies as a boundary requiring additional consideration. Consider the matrices      Determine the eigenvalues of each matrix. What feature do all three systems share?      Determine the complete set of equilibrium states for each system by solving . Is the origin an isolated equilibrium?      Sketch the phase portraits associated with Systems A and B. Describe the behavior of solutions beginning away from the equilibrium line.      Sketch the phase portrait associated with System C. Explain why solutions beginning away from the equilibrium line move horizontally.      Classify the stability of the origin in each system. Can an equilibrium be asymptotically stable if other equilibrium states are arbitrarily close to it? Explain.    "
+},
+{
+  "id": "SD5-practice-second-order-synthesis",
+  "level": "2",
+  "url": "worksheet-SD5.html#SD5-practice-second-order-synthesis",
+  "type": "Worksheet Exercise",
+  "number": "6.5.14",
+  "title": "Additional Practice: Connecting the Course.",
+  "body": " Additional Practice: Connecting the Course   Recall the unforced mass-spring-damper model from SO6: where , , and .    Represent   Introduce the state variables and . Express the second-order differential equation as a first-order system in matrix form.     Analyze   Determine the trace, determinant, and discriminant of the system matrix in terms of , , and .     Connect   Complete the following table by connecting the terminology developed in SO6 with the terminology developed in SD5.    Physical Behavior  Condition  Phase Portrait    Undamped      Underdamped      Critically damped      Overdamped         Interpret   Explain the physical significance of asymptotic stability for the mass-spring system. What does approaching the origin in the phase plane tell us about both the displacement and the velocity?     Justify   The mechanical energy of the system is given by Compute along a solution. Explain how the result is consistent with the phase portraits of the undamped and damped systems.     Synthesize   Explain how the same physical system can be understood through a second-order differential equation, a first-order system, an explicit solution, and a phase portrait. What information does each representation make particularly accessible?    "
 }
 ]
 

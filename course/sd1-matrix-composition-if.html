@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+</style>
+<script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
+startMathJax({
+hasWebworkReps: false,
+hasSage: false,
+isReact: false,
+htmlPresentation: false,
+lang: "en-US",
+});
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/style.css">
+<script onload="onLoad()" type="module" src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/doenet-standalone.js"></script><script>function onLoad() {window.renderDoenetViewerToContainer(document.querySelector(".doenetml-applet"))}</script>
+</head>
+<body class="ptx-content ignore-math">
+<div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lrbrace}[1]{\left\lbrace #1 \right\rbrace}
+\newcommand{\lrpar}[1]{\left( #1 \right)}
+\newcommand{\lrangle}[1]{\left\langle #1 \right\rangle}
+\newcommand{\inv}[1]{#1^{-1}}
+\newcommand{\ds}{\displaystyle}
+\renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div style="aspect-ratio: 1.5;"><div class="doenetml-applet" data-doenet-add-virtual-keyboard="false" data-doenet-send-resize-events="true">
+<div class="doenetml-loading" style="text-align:center">
+<p><img src="https://www.doenet.org/Doenet_Logo_Frontpage.png"></p>
+<p>Waiting on the page to load...</p>
+</div>
+<script type="text/doenetml">
+                        <p>
+    Matrix A doubles the horizontal component of a vector.
+    Matrix B rotates a vector counterclockwise by 90 degrees.
+</p>
+
+<slider name="x"
+        from="-3"
+        to="3"
+        step="0.5"
+        initialValue="2"
+        showValue="true">
+    <label>Horizontal component</label>
+</slider>
+
+<slider name="y"
+        from="-3"
+        to="3"
+        step="0.5"
+        initialValue="1"
+        showValue="true">
+    <label>Vertical component</label>
+</slider>
+
+<math name="abX" simplify>
+    -2*$y
+</math>
+
+<math name="abY" simplify>
+    $x
+</math>
+
+<math name="baX" simplify>
+    -$y
+</math>
+
+<math name="baY" simplify>
+    2*$x
+</math>
+
+<graph xmin="-7" xmax="7"
+       ymin="-7" ymax="7">
+
+    <xLabel>x</xLabel>
+    <yLabel>y</yLabel>
+
+    <vector name="original"
+            tail="(0,0)"
+            head="($x,$y)"
+            styleNumber="2"
+            fixed="true"/>
+
+    <vector name="abVector"
+            tail="(0,0)"
+            head="($abX,$abY)"
+            styleNumber="3"
+            fixed="true"/>
+
+    <vector name="baVector"
+            tail="(0,0)"
+            head="($baX,$baY)"
+            styleNumber="4"
+            fixed="true"/>
+
+    <legend position="upperleft">
+        <label forObject="$original">Original vector</label>
+        <label forObject="$abVector">Rotate, then stretch</label>
+        <label forObject="$baVector">Stretch, then rotate</label>
+    </legend>
+
+</graph>
+
+<p>
+    Original vector: ($x, $y).
+</p>
+
+<p>
+    Rotate, then stretch: ($abX, $abY).
+</p>
+
+<p>
+    Stretch, then rotate: ($baX, $baY).
+</p>
+
+<p>
+    Does changing the order of the transformations
+    change the resulting vector?
+</p>
+
+<p>
+    Is there a nonzero input vector for which these
+    two compositions produce the same result?
+</p>
+                    </script>
+</div></div>
+</body>
+</html>

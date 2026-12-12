@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+</style>
+<script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
+startMathJax({
+hasWebworkReps: false,
+hasSage: false,
+isReact: false,
+htmlPresentation: false,
+lang: "en-US",
+});
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/style.css">
+<script onload="onLoad()" type="module" src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/doenet-standalone.js"></script><script>function onLoad() {window.renderDoenetViewerToContainer(document.querySelector(".doenetml-applet"))}</script>
+</head>
+<body class="ptx-content ignore-math">
+<div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lrbrace}[1]{\left\lbrace #1 \right\rbrace}
+\newcommand{\lrpar}[1]{\left( #1 \right)}
+\newcommand{\lrangle}[1]{\left\langle #1 \right\rangle}
+\newcommand{\inv}[1]{#1^{-1}}
+\newcommand{\ds}{\displaystyle}
+\renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div style="aspect-ratio: 0.4;"><div class="doenetml-applet" data-doenet-add-virtual-keyboard="false" data-doenet-send-resize-events="true">
+<div class="doenetml-loading" style="text-align:center">
+<p><img src="https://www.doenet.org/Doenet_Logo_Frontpage.png"></p>
+<p>Waiting on the page to load...</p>
+</div>
+<script type="text/doenetml">
+
+                        <p>
+    Compare the component functions of a solution
+    with its trajectory in the state plane.
+</p>
+
+<slider name="alpha"
+        from="-0.5" to="0.1"
+        step="0.05"
+        initialValue="-0.2"
+        showValue="true">
+    <label>Real part of eigenvalue</label>
+</slider>
+
+<slider name="beta"
+        from="0.5" to="3"
+        step="0.5"
+        initialValue="2"
+        showValue="true">
+    <label>Imaginary coefficient</label>
+</slider>
+
+<slider name="t"
+        from="0" to="6"
+        step="0.05"
+        initialValue="3"
+        showValue="true">
+    <label>Time</label>
+</slider>
+
+<math name="x1" simplify>
+    e^($alpha*$t)*cos($beta*$t)
+</math>
+
+<math name="x2" simplify>
+    e^($alpha*$t)*sin($beta*$t)
+</math>
+
+<p>
+    Component functions:
+</p>
+
+<graph xmin="0" xmax="6"
+       ymin="-2" ymax="2">
+
+    <xLabel>t</xLabel>
+    <yLabel>x_i(t)</yLabel>
+
+    <function name="component1"
+              styleNumber="1">
+        e^($alpha*x)*cos($beta*x)
+    </function>
+
+    <function name="component2"
+              styleNumber="2">
+        e^($alpha*x)*sin($beta*x)
+    </function>
+
+    <function styleNumber="4">
+        e^($alpha*x)
+    </function>
+
+    <function styleNumber="4">
+        -e^($alpha*x)
+    </function>
+
+    <point styleNumber="1"
+           fixed="true">
+        ($t,$x1)
+    </point>
+
+    <point styleNumber="2"
+           fixed="true">
+        ($t,$x2)
+    </point>
+
+    <lineSegment
+        endpoints="($t,-2) ($t,2)"
+        styleNumber="4"
+        fixed="true"/>
+
+    <legend position="upperright">
+        <label forObject="$component1">First component</label>
+        <label forObject="$component2">Second component</label>
+    </legend>
+
+</graph>
+
+<p>
+    Trajectory in the state plane:
+</p>
+
+<graph xmin="-2" xmax="2"
+       ymin="-2" ymax="2">
+
+    <xLabel>x_1</xLabel>
+    <yLabel>x_2</yLabel>
+
+    <curve parMin="0" parMax="6">
+        (e^($alpha*x)*cos($beta*x),
+         e^($alpha*x)*sin($beta*x))
+    </curve>
+
+    <vector tail="(0,0)"
+            head="($x1,$x2)"
+            fixed="true"/>
+
+    <point fixed="true">
+        ($x1,$x2)
+    </point>
+
+</graph>
+
+<p>
+    Current state:
+    <math simplify>($x1,$x2)</math>.
+</p>
+
+<p>
+    Explain how the values of the two component
+    functions at a particular time determine a point
+    on the trajectory.
+</p>
+
+<p>
+    How does changing the real part affect both
+    representations? How does changing the imaginary
+    coefficient affect both representations?
+</p>
+
+                    </script>
+</div></div>
+</body>
+</html>
