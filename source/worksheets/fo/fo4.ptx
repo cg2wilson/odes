@@ -69,7 +69,7 @@
 
             </introduction>
 
-            <task workspace="0.5in">
+            <task workspace="2.5in">
                 <title>Interpret</title>
 
                 <statement>
@@ -88,7 +88,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="2in">
                 <title>Predict</title>
 
                 <statement>
@@ -107,7 +107,7 @@
                 </statement>
             </task>
 
-            <task>
+            <task workspace="1in">
                 <title>Construct</title>
 
                 <statement>
@@ -126,6 +126,7 @@
                     </p>
 
                     <figure>
+                        <caption> </caption>
                         <image width="60%">
                             <xi:include href="img/fo4-blank-grid-1.xml"/>
                         </image>
@@ -139,7 +140,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <!--<task workspace="0.5in">
                 <title>Recognize Structure</title>
 
                 <statement>
@@ -154,7 +155,7 @@
                         explain why these patterns occur.
                     </p>
                 </statement>
-            </task>
+            </task>-->
 
             <task workspace="0.5in">
                 <title>Generalize</title>
@@ -205,14 +206,15 @@
                 </p>
 
                 <figure>
-                    <image width="65%">
+                    <caption></caption>
+                    <image width="25%">
                         <xi:include href="img/fo4-slope-field-1.xml"/>
                     </image>
                 </figure>
 
             </introduction>
 
-            <task workspace="0.5in">
+            <task workspace="1.5in">
                 <title>Observe</title>
 
                 <statement>
@@ -237,13 +239,8 @@
                         Sketch possible solution curves
                         satisfying each of the following
                         initial conditions.
-                    </p>
-
-                    <p>
                         <md>
-                            <mrow>y(0)=2</mrow>
-                            <mrow>y(0)=0</mrow>
-                            <mrow>y(0)=-2</mrow>
+                            <mrow>y(0)=2 \amp \amp y(0) = 0 \amp \amp y(0) = -2</mrow>
                         </md>
                     </p>
 
@@ -255,7 +252,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="2.5in">
                 <title>Compare</title>
 
                 <statement>
@@ -274,7 +271,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="4in">
                 <title>Connect</title>
 
                 <statement>
@@ -336,8 +333,8 @@
                 </p>
 
                 <figure>
-
-                    <sbsgroup widths="46% 46%"
+                    <caption></caption>
+                    <sbsgroup widths="25% 25%"
                               margins="0%"
                               valign="top">
 
@@ -395,7 +392,7 @@
 
             </introduction>
 
-            <task workspace="0.5in">
+            <task workspace="2in">
                 <title>Investigate</title>
 
                 <statement>
@@ -412,7 +409,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="1.25in">
                 <title>Match and Justify</title>
 
                 <statement>
@@ -425,8 +422,14 @@
                     <tabular>
                         <row>
                             <cell><m>y'=xy</m></cell>
+                            <cell/>
+                            <cell/>
                             <cell><m>y'=x+y</m></cell>
+                            <cell/>
+                            <cell/>
                             <cell><m>y'=y</m></cell>
+                            <cell/>
+                            <cell/>
                             <cell><m>y'=x</m></cell>
                         </row>
                     </tabular>
@@ -490,12 +493,8 @@
                 </p>
 
                 <figure>
-
-                    <sbsgroup widths="31% 31% 31%"
-                              margins="0%"
-                              valign="top">
-
-                        <sidebyside>
+                    <caption></caption>
+                        <sidebyside widths = "31% 31% 31%" margins = "0%" valign="top">
 
                             <stack>
                                 <p>
@@ -528,14 +527,11 @@
                             </stack>
 
                         </sidebyside>
-
-                    </sbsgroup>
-
                 </figure>
 
             </introduction>
 
-            <task workspace="0.4in">
+            <!--<task workspace="0.4in">
                 <title>Predict</title>
 
                 <statement>
@@ -550,7 +546,7 @@
                         increases? Explain.
                     </p>
                 </statement>
-            </task>
+            </task>-->
 
             <task>
                 <title>Construct</title>
@@ -570,7 +566,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="2in">
                 <title>Compare</title>
 
                 <statement>
@@ -579,40 +575,45 @@
                         using your graphical constructions.
                     </p>
 
-                    <tabular>
+                    <tabular width="100%" halign="center">
+                        <col width = "10%"/>
+                        <col width = "30%"/>
+                        <col width = "30%"/>
+                        <col width = "30%"/>
+                        
                         <row header="yes" bottom="minor">
                             <cell>Property</cell>
-                            <cell>Field A</cell>
-                            <cell>Field B</cell>
-                            <cell>Field C</cell>
+                            <cell><p>Field A</p></cell>
+                            <cell><p>Field B</p></cell>
+                            <cell><p>Field C</p></cell>
                         </row>
                         <row>
                             <cell>Initial value</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                             <cell/>
                         </row>
                         <row>
                             <cell>Initial slope</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                             <cell/>
                         </row>
                         <row>
                             <cell>Increasing or decreasing</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                             <cell/>
                         </row>
                         <row>
                             <cell>Concavity</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                             <cell/>
                         </row>
                         <row>
                             <cell>Possible long-term behavior</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                             <cell/>
                         </row>
@@ -620,7 +621,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="3in">
                 <title>Connect</title>
 
                 <statement>
@@ -674,7 +675,7 @@
     <!-- CORE INVESTIGATION 5 -->
 
     <page>
-        <exercise xml:id="FO4-investigation-horizontal">
+        <exercise xml:id="FO4-investigation-5">
 
             <title>Horizontal Tangents and Constant Solutions</title>
 
@@ -684,21 +685,17 @@
                     Consider the slope fields corresponding
                     to the differential equations
                     <md>
-                        <mrow>y'=x</mrow>
-                        <mrow>y'=x^2</mrow>
-                        <mrow>y'=2-y.</mrow>
+                        <mrow>y'=x \amp \amp y' = x^2 \amp \amp y' = 2-y</mrow>
                     </md>
                     Each slope field contains a collection
                     of points at which the slope is zero.
                 </p>
 
                 <figure>
-
-                    <sbsgroup widths="31% 31% 31%"
+                    <caption></caption>
+                        <sidebyside widths="31% 31% 31%"
                               margins="0%"
                               valign="top">
-
-                        <sidebyside>
 
                             <stack>
                                 <p>
@@ -731,14 +728,11 @@
                             </stack>
 
                         </sidebyside>
-
-                    </sbsgroup>
-
                 </figure>
 
             </introduction>
 
-            <task workspace="0.5in">
+            <task workspace="2in">
                 <title>Identify</title>
 
                 <statement>
@@ -756,7 +750,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="2in">
                 <title>Construct</title>
 
                 <statement>
@@ -778,7 +772,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <!--<task workspace="0.5in">
                 <title>Evaluate</title>
 
                 <statement>
@@ -803,9 +797,9 @@
                         side of the point.
                     </p>
                 </statement>
-            </task>
+            </task>-->
 
-            <task workspace="0.5in">
+            <task workspace="4in">
                 <title>Distinguish</title>
 
                 <statement>
@@ -853,8 +847,8 @@
 
     <!-- CORE INVESTIGATION 6 -->
 
-    <page>
-        <exercise xml:id="FO4-investigation-concavity">
+    <!--<page>
+        <exercise xml:id="FO4-investigation-6">
 
             <title>Investigating Concavity</title>
 
@@ -975,6 +969,7 @@
                     </p>
 
                     <figure>
+                        <caption></caption>
                         <image width="55%">
                             <xi:include href="img/fo4-concavity-regions.xml"/>
                         </image>
@@ -1030,7 +1025,7 @@
             </task>
 
         </exercise>
-    </page>
+    </page>-->
 
 
     <!-- CORE SYNTHESIS -->
@@ -1046,7 +1041,7 @@
                     Consider the nonlinear differential
                     equation
                     <md>
-                        <mrow>y'=x-y^2.</mrow>
+                        <mrow>y'=x-y^2</mrow>
                     </md>
                     Although the solution techniques
                     developed in FO2 and FO3 do not
@@ -1056,14 +1051,15 @@
                 </p>
 
                 <figure>
-                    <image width="60%">
+                    <caption></caption>
+                    <image width="30%">
                         <xi:include href="img/fo4-nonlinear-synthesis.xml"/>
                     </image>
                 </figure>
 
             </introduction>
 
-            <task workspace="0.5in">
+            <task workspace="2in">
                 <title>Classify</title>
 
                 <statement>
@@ -1082,7 +1078,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="2.25in">
                 <title>Analyze</title>
 
                 <statement>
@@ -1105,7 +1101,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="1.5in">
                 <title>Investigate</title>
 
                 <statement>
@@ -1113,8 +1109,7 @@
                         Sketch possible solutions satisfying
                         the initial conditions
                         <md>
-                            <mrow>y(0)=0</mrow>
-                            <mrow>y(0)=1.</mrow>
+                            <mrow>y(0)=0\amp\amp y(0) = 1</mrow>
                         </md>
                     </p>
 
@@ -1130,7 +1125,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="2in">
                 <title>Evaluate</title>
 
                 <statement>
@@ -1149,7 +1144,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="2in">
                 <title>Synthesize</title>
 
                 <statement>
@@ -1170,7 +1165,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <!--<task workspace="0.5in">
                 <title>Looking Forward</title>
 
                 <statement>
@@ -1180,7 +1175,7 @@
                         value of the solution itself,
                         so that
                         <md>
-                            <mrow>y'=g(y).</mrow>
+                            <mrow>y'=g(y)</mrow>
                         </md>
                     </p>
 
@@ -1191,7 +1186,7 @@
                         constructing the entire field?
                     </p>
                 </statement>
-            </task>
+            </task>-->
 
         </exercise>
     </page>
@@ -1200,7 +1195,7 @@
     <!-- EXTENSION INVESTIGATION 1 -->
 
     <page>
-        <exercise xml:id="FO4-investigation-5">
+        <exercise xml:id="FO4-extension-1">
 
             <title>Extension: Evaluating Candidate Solutions</title>
 
@@ -1213,14 +1208,15 @@
                 </p>
 
                 <figure>
-                    <image width="65%">
+                    <caption></caption>
+                    <image width="35%">
                         <xi:include href="img/fo4-candidates.xml"/>
                     </image>
                 </figure>
 
             </introduction>
 
-            <task workspace="0.75in">
+            <task workspace="1.5in">
                 <title>Evaluate</title>
 
                 <statement>
@@ -1238,7 +1234,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="2in">
                 <title>Justify</title>
 
                 <statement>
@@ -1280,15 +1276,14 @@
                 </statement>
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="4.5in">
                 <title>Investigate</title>
 
                 <statement>
                     <p>
                         Consider the differential equations
                         <md>
-                            <mrow>y'=x</mrow>
-                            <mrow>y'=x+\sin(\pi x).</mrow>
+                            <mrow>y'=x\amp \amp y'=x+\sin(\pi x)</mrow>
                         </md>
                     </p>
 
@@ -1335,8 +1330,8 @@
 
     <!-- EXTENSION INVESTIGATION 2 -->
 
-    <page>
-        <exercise xml:id="FO4-investigation-uniqueness">
+    <!--<page>
+        <exercise xml:id="FO4-extension-2">
 
             <title>Extension: Existence and Uniqueness</title>
 
@@ -1361,12 +1356,10 @@
                 </p>
 
                 <figure>
-
-                    <sbsgroup widths="48% 48%"
+                    <caption></caption>
+                        <sidebyside widths="48% 48%"
                               margins="0%"
                               valign="top">
-
-                        <sidebyside>
 
                             <stack>
                                 <p>
@@ -1389,8 +1382,6 @@
                             </stack>
 
                         </sidebyside>
-
-                    </sbsgroup>
 
                 </figure>
 
@@ -1514,13 +1505,13 @@
             </task>
 
         </exercise>
-    </page>
+    </page>-->
 
 
     <!-- EXTENSION INVESTIGATION 3 -->
 
     <page>
-        <exercise xml:id="FO4-investigation-6">
+        <exercise xml:id="FO4-extension-6">
 
             <title>Extension: Reverse-Engineering Slope Fields</title>
 
@@ -1542,7 +1533,7 @@
 
             </introduction>
 
-            <task workspace="1.25in">
+            <task workspace="2.5in">
                 <title>Construct</title>
 
                 <statement>
@@ -1605,14 +1596,15 @@
                     </p>
 
                     <figure>
-                        <image width="55%">
+                        <caption></caption>
+                        <image width="45%">
                             <xi:include href="img/fo4-blank-grid-2.xml"/>
                         </image>
                     </figure>
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="2in">
                 <title>Exchange and Review</title>
 
                 <statement>
@@ -1635,7 +1627,7 @@
                 </statement>
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="2in">
                 <title>Extend</title>
 
                 <statement>

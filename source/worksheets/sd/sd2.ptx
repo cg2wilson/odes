@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<worksheet xml:id="worksheet-SD2"
-           xmlns:xi="http://www.w3.org/2001/XInclude">
-
+<worksheet xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="worksheet-SD2">
     <title>SD2: Eigenvalues &amp; Eigenvectors; Linear Independence</title>
-
     <objectives>
         <ul>
             <li>
@@ -16,451 +13,337 @@
             </li>
         </ul>
     </objectives>
-
     <introduction>
-
-        <p>
-            <em>Guiding Question:</em>
-            How can we identify special directions associated
-            with a matrix, and what do these directions reveal
-            about a system?
-        </p>
+        <p>In SD1, we studied how matrices transform vectors and how singularity determines whether a system of linear equations has a unique solution. In SD2, we will use these ideas to study a special relationship between a matrix and certain nonzero vectors.</p>
+        <p>In a system of differential equations of the form <m>\vec{x}'=A\vec{x}</m>, the state <m>\vec{x}</m> determines its instantaneous rate of change <m>A\vec{x}</m>. When the rate vector lies on the line through the origin determined by a nonzero state vector, the system has a particularly simple type of behavior. How can we discover these special states, and why might they help us solve systems?</p>
 
     </introduction>
-
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 1                                -->
-    <!-- ============================================== -->
-
     <page>
-
         <exercise xml:id="SD2-investigation-1">
-
             <title>Discovering Special Directions</title>
-
             <introduction>
-
+                <p>Consider the matrix</p>
                 <p>
-                    In SD1, we investigated how matrix-vector
-                    multiplication transforms a vector into
-                    another vector.
-                </p>
-
-                <p>
-                    Consider the transformation described by
                     <md>
-                        A=
-                        \begin{pmatrix}
-                            2 \amp 1\\
-                            1 \amp 2
-                        \end{pmatrix}.
+                        <mrow>A=\begin{pmatrix}2\amp 1\\1\amp 2\end{pmatrix}.</mrow>
                     </md>
-                    We will investigate whether there are
-                    directions that are preserved by this
-                    transformation.
                 </p>
-
+                <p>Suppose this matrix describes how the current state of a system determines its rate of change.</p>
             </introduction>
-
-            <task workspace="0.4in">
-
+            <task workspace="1.5in">
                 <title>Predict</title>
-
                 <statement>
-
-                    <p>
-                        Do you think that every nonzero vector
-                        changes direction when multiplied by
-                        this matrix? Explain your prediction.
-                    </p>
-
+                    <p>Do you expect multiplying a nonzero vector by this matrix to change the line through the origin on which that vector lies? Must this happen for every nonzero vector? Explain your prediction.</p>
                 </statement>
-
             </task>
-
-            <task workspace="0.15in">
-
-                <title>Investigate</title>
-
+            <task workspace="0in">
+                <title>Compute and compare</title>
                 <statement>
-
-                    <p>
-                        Complete the following table.
-                    </p>
-
-                    <tabular>
-
+                    <p>Compute <m>A\vec{v}</m> for each input vector. Determine whether the output is a scalar multiple of the input. If so, determine the scalar. </p>
+                    <tabular halign="center" width="100%">
+                        <col width="22%"/>
+                        <col width="26%"/>
+                        <col width="30%"/>
+                        <col width="22%"/>
                         <row header="yes" bottom="minor">
-                            <cell>Input vector</cell>
-                            <cell>Output vector</cell>
-                            <cell>Scalar multiple of input?</cell>
-                            <cell>Scalar, if applicable</cell>
+                            <cell halign="center">
+                                <p>Input vector</p>
+                            </cell>
+                            <cell halign="center">
+                                <p>Output vector</p>
+                            </cell>
+                            <cell halign="center">
+                                <p>Scalar multiple of input?</p>
+                            </cell>
+                            <cell halign="center">
+                                <p>Scalar, if applicable</p>
+                            </cell>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>(1,0)</m></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>
+                                <m>(1,0)</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                            <cell/>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>(0,1)</m></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>
+                                <m>(0,1)</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                            <cell/>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>(1,1)</m></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>
+                                <m>(1,1)</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                            <cell/>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>(1,-1)</m></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>
+                                <m>(1,-1)</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                            <cell/>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>(-1,-1)</m></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>
+                                <m>(-1,-1)</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                            <cell/>
                         </row>
-
                     </tabular>
-
                 </statement>
-
             </task>
-
             <task>
-
                 <title>Visualize</title>
-
                 <statement>
-
-                    <p>
-                        Sketch the input and output vectors
-                        for <m>(1,0)</m>, <m>(1,1)</m>, and
-                        <m>(1,-1)</m>. Draw all vectors with
-                        their tails at the origin.
-                    </p>
-
+                    <p>Sketch the input and output vectors for the first, third, and fourth rows of your table. Draw all vectors with their tails at the origin so that it is easy to compare the lines on which they lie.</p>
                     <figure>
-
-                        <image width="43%">
-
+                        <image width="50%">
                             <description>
                                 A blank Cartesian coordinate
                                 plane extending from negative
                                 four to positive four along
                                 both axes.
                             </description>
-
                             <xi:include href="img/sd2-special-directions.xml"/>
-
                         </image>
-
                     </figure>
-
                 </statement>
-
             </task>
-
-            <task workspace="0.5in">
-
+            <task workspace="1.5in">
                 <title>Conjecture</title>
-
                 <statement>
-
-                    <p>
-                        Identify two lines through the origin
-                        such that every nonzero vector on
-                        either line is transformed into a
-                        scalar multiple of itself.
-                    </p>
-
-                    <p>
-                        Describe how the matrix acts on
-                        vectors along each line.
-                    </p>
-
+                    <p>Identify two lines through the origin such that the images of nonzero vectors on either line remain on that line. Describe the action of the matrix on vectors on each line. Use an arbitrary nonzero scalar multiple of one of your input vectors to test each conjecture.</p>
                 </statement>
-
             </task>
-
+            <task workspace=".5in">
+                <title>Connect to a system</title>
+                <statement>
+                    <p>Imagine that <m>A\vec{v}</m> represents the instantaneous rate of change at the state <m>\vec{v}</m>. How would the rate vector at <m>(1,1)</m> differ from that at <m>(1,0)</m> in its relationship to the state? Why might knowing a line on which the rate vectors always remain be useful?</p>
+                </statement>
+            </task>
         </exercise>
-
     </page>
 
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 2                                -->
-    <!-- ============================================== -->
+    <page>
+        <exercise xml:id="SD2-investigation-2">
+            <title>Constructing the Concept of an Eigenpair</title>
+            <task workspace="2in">
+                <title>Express your observation algebraically</title>
+                <statement>
+                    <p>In the previous investigation, certain nonzero input vectors were transformed into scalar multiples of themselves. Let <m>\vec{v}</m> be an arbitrary nonzero vector with this property, and let <m>\lambda</m> denote the scaling factor. Write a single matrix-vector equation relating <m>A</m>, <m>\vec{v}</m>, and <m>\lambda</m>.</p>
+                    <p>Use your equation to record two examples from Investigation 1. What information does the vector provide? What information does the scalar provide?</p>
+                </statement>
+            </task>
+            <task workspace="1.5in">
+                <title>Name the relationship</title>
+                <statement>
+                    <p>A nonzero vector <m>\vec{v}</m> is called an <em>eigenvector</em> of a square matrix <m>A</m> if there is a scalar <m>\lambda</m> such that</p>
+                    <p>
+                        <md>
+                            <mrow>A\vec{v}=\lambda\vec{v},\qquad\vec{v}\ne\vec{0}.</mrow>
+                        </md>
+                    </p>
+                    <p>The associated scalar <m>\lambda</m> is an <em>eigenvalue</em>, and the pair <m>(\lambda,\vec{v})</m> is an <em>eigenpair</em>. Write the two examples you constructed as eigenpairs.</p>
+                </statement>
+            </task>
+            <task workspace="2.25in">
+                <title>Investigate scalar multiples</title>
+                <statement>
+                    <p>Suppose <m>(\lambda,\vec{v})</m> is an eigenpair. Use the properties of matrix-vector multiplication to simplify <m>A(c\vec{v})</m>, where <m>c</m> is a scalar. For which values of <m>c</m> is <m>c\vec{v}</m> also an eigenvector? Does its eigenvalue change?</p>
+                </statement>
+            </task>
+            <task workspace="2in">
+                <title>Investigate the zero eigenvalue</title>
+                <statement>
+                    <p>Consider</p>
+                    <p>
+                        <md>
+                            <mrow>B=\begin{pmatrix}1\amp 2\\2\amp 4\end{pmatrix},\qquad\vec{w}=\begin{pmatrix}-2\\1\end{pmatrix}.</mrow>
+                        </md>
+                    </p>
+                    <p>Compute <m>B\vec{w}</m>. Can the result be written as a scalar multiple of <m>\vec{w}</m>? Is <m>(0,\vec{w})</m> an eigenpair? What does this tell you about whether <m>B</m> is singular?</p>
+                </statement>
+            </task>
+            <task workspace="2in">
+                <title>Why exclude the zero vector?</title>
+                <statement>
+                    <p>Compute <m>A\vec{0}</m> and <m>\lambda\vec{0}</m> for arbitrary <m>\lambda</m>. If we permitted the zero vector to be an eigenvector, what could we conclude about every scalar <m>\lambda</m>? Explain why allowing zero as an eigenvalue is different from allowing the zero vector as an eigenvector.</p>
+                </statement>
+            </task>
+            <task workspace=".75in">
+                <title>Summarize</title>
+                <statement>
+                    <p>Explain why a matrix can have infinitely many eigenvectors corresponding to a single eigenvalue, even if all those vectors lie on one line. How does a negative eigenvalue differ geometrically from a positive eigenvalue?</p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
 
     <page>
-
-        <exercise xml:id="SD2-investigation-2">
-
-            <title>Investigating Eigenpairs</title>
-
+        <exercise xml:id="SD2-extension-1">
+            <title>Practice: Recognizing and Verifying Eigenpairs</title>
             <introduction>
-
                 <p>
-                    A nonzero vector <m>\vec{v}</m> is an
-                    eigenvector of a matrix <m>A</m> if
-                    there exists a scalar <m>\lambda</m>
-                    such that
-                    <md>
-                        A\vec{v}=\lambda\vec{v}.
-                    </md>
-                    The scalar <m>\lambda</m> is called
-                    the corresponding eigenvalue.
+                    Determine whether each proposed vector
+                    is an eigenvector of the given matrix.
+                    If it is, determine the corresponding
+                    eigenvalue.
                 </p>
-
+                <p>Use the defining relation directly. Do not compute characteristic polynomials. Attempt at least two independently, then compare with your group.</p>
             </introduction>
-
-            <task workspace="0.8in">
-
-                <title>Identify</title>
-
+            <task workspace="2in">
                 <statement>
-
                     <p>
-                        Using your results from the previous
-                        investigation, identify two eigenpairs
-                        of the matrix
                         <md>
-                            A=
+                            <mrow>A=
                             \begin{pmatrix}
-                                2 \amp 1\\
-                                1 \amp 2
-                            \end{pmatrix}.
-                        </md>
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.9in">
-
-                <title>Investigate Scalar Multiples</title>
-
-                <statement>
-
-                    <p>
-                        Suppose <m>\vec{v}</m> is an eigenvector
-                        corresponding to the eigenvalue
-                        <m>\lambda</m>.
-                    </p>
-
-                    <p>
-                        Use the properties of matrix-vector
-                        multiplication to simplify
-                        <md>
-                            A(c\vec{v}).
-                        </md>
-                        Under what condition on <m>c</m> is
-                        <m>c\vec{v}</m> also an eigenvector?
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.8in">
-
-                <title>Investigate a Zero Eigenvalue</title>
-
-                <statement>
-
-                    <p>
-                        Consider the matrix and vector
-                        <md>
-                            B=
-                            \begin{pmatrix}
-                                1 \amp 2\\
-                                2 \amp 4
+                                4 \amp -1\\
+                                2 \amp 1
                             \end{pmatrix},
                             \qquad
-                            \vec{w}=
+                            \vec{v}=
+                            \begin{pmatrix}
+                                1\\
+                                1
+                            \end{pmatrix}.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="2in">
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>A=
+                            \begin{pmatrix}
+                                4 \amp -1\\
+                                2 \amp 1
+                            \end{pmatrix},
+                            \qquad
+                            \vec{v}=
+                            \begin{pmatrix}
+                                1\\
+                                0
+                            \end{pmatrix}.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="2in">
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>A=
+                            \begin{pmatrix}
+                                -1 \amp 2\\
+                                2 \amp -1
+                            \end{pmatrix},
+                            \qquad
+                            \vec{v}=
+                            \begin{pmatrix}
+                                1\\
+                                -1
+                            \end{pmatrix}.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="2in">
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>A=
+                            \begin{pmatrix}
+                                3 \amp 6\\
+                                1 \amp 2
+                            \end{pmatrix},
+                            \qquad
+                            \vec{v}=
                             \begin{pmatrix}
                                 -2\\
                                 1
-                            \end{pmatrix}.
+                            \end{pmatrix}.</mrow>
                         </md>
-                        Compute <m>B\vec{w}</m>.
                     </p>
-
-                    <p>
-                        Is <m>\vec{w}</m> an eigenvector of
-                        <m>B</m>? If so, identify the
-                        corresponding eigenvalue.
-                    </p>
-
                 </statement>
-
             </task>
-
-            <task workspace="0.7in">
-
-                <title>Discuss</title>
-
+            <task workspace="1.5in">
+                <title>Reflect</title>
                 <statement>
-
                     <p>
-                        A student makes the following claim:
+                        Explain why verifying that a vector
+                        is an eigenvector does not require
+                        computing the characteristic
+                        polynomial.
                     </p>
-
-                    <blockquote>
-                        <p>
-                            Since zero is allowed to be an
-                            eigenvalue, the zero vector should
-                            also be allowed to be an eigenvector.
-                        </p>
-                    </blockquote>
-
-                    <p>
-                        Explain why these are two different
-                        mathematical issues.
-                    </p>
-
                 </statement>
-
             </task>
-
-            <task workspace="0.6in">
-
-                <title>Generalize</title>
-
-                <statement>
-
-                    <p>
-                        Explain why an eigenvalue may have
-                        infinitely many corresponding
-                        eigenvectors even when there is
-                        only one corresponding eigenvector
-                        direction.
-                    </p>
-
-                </statement>
-
-            </task>
-
         </exercise>
-
     </page>
 
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 3                                -->
-    <!-- ============================================== -->
-
     <page>
-
         <exercise xml:id="SD2-investigation-3">
-
-            <title>From Eigenvectors to Singularity</title>
-
+            <title>From Eigenpairs to the Characteristic Equation</title>
             <introduction>
-
+                <p>Testing many vectors one at a time is not a reliable way to find all eigenpairs. Our next goal is to turn the defining relationship into an equation for the unknown eigenvalue.</p>
                 <p>
-                    We would like to determine the eigenvalues
-                    of a matrix without first guessing its
-                    eigenvectors.
-                </p>
-
-                <p>
-                    Consider the defining relationship
                     <md>
-                        A\vec{v}=\lambda\vec{v},
-                        \qquad
-                        \vec{v}\ne\vec{0}.
+                        <mrow>A\vec{v}=\lambda\vec{v},\qquad\vec{v}\ne\vec{0}.</mrow>
                     </md>
                 </p>
-
             </introduction>
-
-            <task workspace="0.6in">
-
-                <title>Reorganize the Equation</title>
-
+            <task workspace="2in">
+                <title>Reorganize the equation</title>
                 <statement>
-
-                    <p>
-                        Use the identity matrix to express
-                        <m>\lambda\vec{v}</m> as a matrix-vector
-                        product. Then rewrite the eigenvector
-                        relationship as a homogeneous matrix
-                        equation.
-                    </p>
-
+                    <p>Use the identity matrix <m>I</m> to write <m>\lambda\vec{v}</m> as a matrix-vector product. Move all terms to the left and factor to obtain a homogeneous matrix equation. Explain why matrix subtraction here is legitimate.</p>
                 </statement>
-
             </task>
-
-            <task workspace="0.6in">
-
+            <task workspace="3in">
                 <title>Connect to SD1</title>
-
                 <statement>
-
-                    <p>
-                        Recall the relationship between
-                        singularity and nonzero solutions
-                        to homogeneous matrix equations.
-                    </p>
-
-                    <p>
-                        Why must <m>A-\lambda I</m> be
-                        singular whenever <m>\lambda</m>
-                        is an eigenvalue?
-                    </p>
-
+                    <p>Suppose <m>A-\lambda I</m> were invertible. What would multiplying the equation you obtained by its inverse imply about <m>\vec{v}</m>?</p>
+                    <p>Why does the existence of a nonzero solution require <m>A-\lambda I</m> to be singular? Express this requirement using a determinant.</p>
+                    <p>Conversely, if <m>A-\lambda I</m> is singular, does the homogeneous matrix equation necessarily have a nonzero solution? Explain using SD1.</p>
                 </statement>
-
             </task>
-
-            <task workspace="0.65in">
-
-                <title>Develop an Equation</title>
-
+            <task workspace="3in">
+                <title>Construct an equation for the eigenvalues</title>
                 <statement>
-
+                    <p>Return to the matrix from Investigation 1.</p>
                     <p>
-                        For
                         <md>
-                            A=
-                            \begin{pmatrix}
-                                2 \amp 1\\
-                                1 \amp 2
-                            \end{pmatrix},
+                            <mrow>A=\begin{pmatrix}2\amp 1\\1\amp 2\end{pmatrix}.</mrow>
                         </md>
-                        compute <m>A-\lambda I</m> and
-                        simplify its determinant.
                     </p>
-
+                    <p>Compute <m>A-\lambda I</m> and then compute its determinant, leaving <m>\lambda</m> unknown. Set this polynomial equal to zero and find its roots. Compare them with the scalars you discovered by testing vectors.</p>
                 </statement>
-
             </task>
-
-            <task workspace="0.15in">
-
-                <title>Interpret the Graph</title>
-
+            <task workspace="0in">
+                <title>Interpret the graph</title>
                 <statement>
-
+                    <p>The graph represents the determinant of the shifted matrix as a function of the shift. Use your polynomial and the graph to complete the table.</p>
                     <figure>
-
-                        <image width="55%">
-
+                        <image width="65%">
                             <description>
                                 An upward-opening parabola
                                 representing the determinant
@@ -469,573 +352,233 @@
                                 at one and three, and its
                                 vertex is at two, negative one.
                             </description>
-
                             <xi:include href="img/sd2-characteristic-polynomial.xml"/>
-
                         </image>
-
                     </figure>
-
-                    <p>
-                        Complete the table using the graph
-                        and your results from SD1.
-                    </p>
-
-                    <tabular>
-
+                    <tabular halign="center" width="100%">
+                        <col width="12%"/>
+                        <col width="28%"/>
+                        <col width="18%"/>
+                        <col width="24%"/>
+                        <col width="18%"/>
                         <row header="yes" bottom="minor">
-                            <cell><m>\lambda</m></cell>
-                            <cell><m>\det(A-\lambda I)</m></cell>
-                            <cell>Singular?</cell>
-                            <cell>Nonzero solutions?</cell>
-                            <cell>Eigenvalue?</cell>
+                            <cell halign="center">
+                                <p>
+                                    <m>\lambda</m>
+                                </p>
+                            </cell>
+                            <cell halign="center">
+                                <p>
+                                    <m>\det(A-\lambda I)</m>
+                                </p>
+                            </cell>
+                            <cell halign="center">
+                                <p>Singular?</p>
+                            </cell>
+                            <cell halign="center">
+                                <p>Nonzero solutions?</p>
+                            </cell>
+                            <cell halign="center">
+                                <p>Eigenvalue?</p>
+                            </cell>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>0</m></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>
+                                <m>0</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>1</m></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>
+                                <m>1</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>2</m></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>
+                                <m>2</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>3</m></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>
+                                <m>3</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
                         </row>
-
                     </tabular>
-
                 </statement>
-
             </task>
-
-            <task workspace="0.4in">
-
-                <title>Generalize</title>
-
+            <task workspace="1.75in">
+                <title>Formalize the construction</title>
                 <statement>
-
-                    <p>
-                        Explain why solving the equation
-                        <m>\det(A-\lambda I)=0</m> determines
-                        precisely the eigenvalues of a
-                        square matrix.
-                    </p>
-
+                    <p>The polynomial <m>p_A(\lambda)=\det(A-\lambda I)</m> is called the characteristic polynomial of <m>A</m>. The equation <m>p_A(\lambda)=0</m> is the characteristic equation. Explain, in both directions, why its roots are precisely the eigenvalues of <m>A</m>.</p>
+                    <p>Compare this construction with the characteristic equation for a scalar constant-coefficient differential equation from SO1.</p>
                 </statement>
-
             </task>
-
         </exercise>
-
     </page>
 
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 4                                -->
-    <!-- ============================================== -->
-
     <page>
-
         <exercise xml:id="SD2-investigation-4">
-
-            <title>Finding Eigenpairs</title>
-
+            <title>Recovering Eigenvectors from Eigenvalues</title>
             <introduction>
-
+                <p>Consider a matrix for which we have not yet identified special directions.</p>
                 <p>
-                    Consider the matrix
                     <md>
-                        A=
-                        \begin{pmatrix}
-                            3 \amp 2\\
-                            2 \amp 0
-                        \end{pmatrix}.
+                        <mrow>A=\begin{pmatrix}3\amp 2\\2\amp 0\end{pmatrix}.</mrow>
                     </md>
-                    We will determine its eigenvalues and
-                    investigate the corresponding families
-                    of eigenvectors.
                 </p>
-
             </introduction>
-
-            <task workspace="1in">
-
-                <title>Determine the Eigenvalues</title>
-
+            <task workspace="3in">
+                <title>Determine the eigenvalues</title>
                 <statement>
-
-                    <p>
-                        Compute the characteristic polynomial
-                        and determine the eigenvalues of
-                        <m>A</m>.
-                    </p>
-
+                    <p>Compute the characteristic polynomial, solve the characteristic equation, and find all eigenvalues.</p>
                 </statement>
-
             </task>
-
-            <task workspace="1.2in">
-
-                <title>Investigate the First Eigenvalue</title>
-
+            <task workspace="4in">
+                <title>Find the first eigenvector family</title>
                 <statement>
-
+                    <p>Choose one eigenvalue. Form the matrix <m>A-\lambda I</m> and solve <m>(A-\lambda I)\vec{v}=\vec{0}</m> using the same techniques for homogeneous linear systems that you used in SD1. Write all solutions using a free parameter. Which of those solutions are eigenvectors?</p>
+                </statement>
+            </task>
+            <task workspace="3.5in">
+                <title>Find the second eigenvector family</title>
+                <statement>
+                    <p>Repeat your calculation for the other eigenvalue. Write all solutions using a free parameter, and identify exactly which are eigenvectors.</p>
+                </statement>
+            </task>
+            <task workspace="1.75in">
+                <title>Describe the solution sets</title>
+                <statement>
+                    <p>The set <m>E_\lambda=\{\vec{v}:(A-\lambda I)\vec{v}=\vec{0}\}</m> is called the <em>eigenspace</em> associated with <m>\lambda</m>. It includes the zero vector; the eigenvectors are its nonzero elements. Describe each eigenspace of this matrix geometrically.</p>
+                </statement>
+            </task>
+            <task workspace="2in">
+                <title>Verify and compare</title>
+                <statement>
+                    <p>Choose one nonzero representative eigenvector for each eigenvalue, and verify both eigenpairs using matrix-vector multiplication. Compare your vectors with those of another group member. How can different answers represent the same eigenvector family?</p>
+                </statement>
+            </task>
+            <task workspace="1.5in">
+                <title>Summarize the method</title>
+                <statement>
+                    <p>Write a set of steps for finding all eigenvalues and their corresponding eigenvectors for an unfamiliar matrix. Distinguish the equation you solve to find the scalars from the equation you solve to find the vectors.</p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+    
+    <page>
+        <exercise xml:id="SD2-extension-2">
+            <title>Practice: Finding Eigenpairs with Distinct Real Eigenvalues</title>
+            <introduction>
+                <p>
+                    For each matrix, determine the
+                    characteristic polynomial, eigenvalues,
+                    and corresponding eigenvectors.
+                </p>
+                <p>
+                    Express each eigenspace using a free
+                    parameter and select representative
+                    eigenvectors.
+                </p>
+            </introduction>
+            <task workspace="3.5in">
+                <statement>
                     <p>
-                        Choose one of your eigenvalues and
-                        solve the corresponding homogeneous
-                        matrix equation
                         <md>
-                            (A-\lambda I)\vec{v}=\vec{0}.
+                            <mrow>A=
+                            \begin{pmatrix}
+                                5 \amp -2\\
+                                2 \amp 0
+                            \end{pmatrix}.</mrow>
                         </md>
-                        Express all corresponding eigenvectors
-                        using a free parameter.
                     </p>
-
                 </statement>
-
             </task>
-
-            <task workspace="1.2in">
-
-                <title>Investigate the Second Eigenvalue</title>
-
+            <task workspace="3.5in">
                 <statement>
-
                     <p>
-                        Repeat the investigation for your
-                        other eigenvalue.
+                        <md>
+                            <mrow>B=
+                            \begin{pmatrix}
+                                -2 \amp 3\\
+                                0 \amp 4
+                            \end{pmatrix}.</mrow>
+                        </md>
                     </p>
-
                 </statement>
-
             </task>
-
-            <task workspace="0.9in">
-
-                <title>Verify</title>
-
+            <task workspace="3.5in">
                 <statement>
-
                     <p>
-                        Select one representative eigenvector
-                        corresponding to each eigenvalue.
-                        Verify both eigenpairs using the
-                        original eigenvector relationship.
+                        <md>
+                            <mrow>C=
+                            \begin{pmatrix}
+                                2 \amp -4\\
+                                -1 \amp 2
+                            \end{pmatrix}.</mrow>
+                        </md>
                     </p>
-
                 </statement>
-
             </task>
-
-            <task workspace="0.5in">
-
-                <title>Discuss</title>
-
+            <task workspace="3.5in">
+                <title>An irrational pair of eigenvalues</title>
                 <statement>
-
                     <p>
-                        Why is it reasonable for different
-                        students to obtain different
-                        eigenvectors for the same matrix?
+                        <md>
+                            <mrow>D=\begin{pmatrix}1\amp 1\\1\amp 0\end{pmatrix}.</mrow>
+                        </md>
                     </p>
-
-                    <p>
-                        How could you determine whether
-                        their answers are equivalent?
-                    </p>
-
+                    <p>Find the characteristic polynomial, eigenvalues, and eigenspaces. Choose your eigenvectors in terms of the exact roots; do not round.</p>
                 </statement>
-
             </task>
-
+            <task workspace=".25in">
+                <title>Reflect</title>
+                <statement>
+                    <p>
+                        Which of these matrices is singular?
+                        How can you answer this question
+                        using only its eigenvalues?
+                    </p>
+                </statement>
+            </task>
         </exercise>
-
     </page>
 
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 5                                -->
-    <!-- ============================================== -->
-
     <page>
-
-        <exercise xml:id="SD2-investigation-5">
-
-            <title>Investigating Complex Eigenpairs</title>
-
-            <introduction>
-
-                <p>
-                    Consider the matrix
-                    <md>
-                        A=
-                        \begin{pmatrix}
-                            2 \amp -3\\
-                            3 \amp 2
-                        \end{pmatrix}.
-                    </md>
-                </p>
-
-            </introduction>
-
-            <task workspace="0.7in">
-
-                <title>Predict</title>
-
-                <statement>
-
-                    <p>
-                        Compute <m>A\vec{u}</m> for
-                        <m>\vec{u}=(1,0)</m> and
-                        <m>A\vec{w}</m> for
-                        <m>\vec{w}=(0,1)</m>.
-                    </p>
-
-                    <p>
-                        Based on these computations, predict
-                        whether the matrix has any real
-                        eigenvector directions.
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.9in">
-
-                <title>Determine the Eigenvalues</title>
-
-                <statement>
-
-                    <p>
-                        Compute the characteristic polynomial
-                        and determine both eigenvalues.
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="1.1in">
-
-                <title>Determine an Eigenvector</title>
-
-                <statement>
-
-                    <p>
-                        Select the eigenvalue with positive
-                        imaginary part and solve the
-                        corresponding homogeneous matrix
-                        equation.
-                    </p>
-
-                    <p>
-                        Select one representative eigenvector.
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.7in">
-
-                <title>Conjecture and Verify</title>
-
-                <statement>
-
-                    <p>
-                        Take the complex conjugate of your
-                        eigenvector. Predict which eigenvalue
-                        corresponds to this new vector.
-                    </p>
-
-                    <p>
-                        Verify your prediction using
-                        matrix-vector multiplication.
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.7in">
-
-                <title>Justify</title>
-
-                <statement>
-
-                    <p>
-                        Suppose <m>A</m> is a real matrix and
-                        <m>A\vec{v}=\lambda\vec{v}</m>.
-                        Take the complex conjugate of both
-                        sides of the equation.
-                    </p>
-
-                    <p>
-                        Explain why it is sufficient to
-                        compute only one eigenvector when
-                        a real matrix has two complex
-                        conjugate eigenvalues.
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.4in">
-
-                <title>Interpret</title>
-
-                <statement>
-
-                    <p>
-                        Revisit your original prediction.
-                        What does the absence of real
-                        eigenvalues tell you about the
-                        transformation of nonzero real
-                        vectors?
-                    </p>
-
-                </statement>
-
-            </task>
-
-        </exercise>
-
-    </page>
-
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 6                                -->
-    <!-- ============================================== -->
-
-    <page>
-
-        <exercise xml:id="SD2-investigation-6">
-
-            <title>Investigating Repeated Eigenvalues</title>
-
-            <introduction>
-
-                <p>
-                    Consider the matrices
-                    <md>
-                        A=
-                        \begin{pmatrix}
-                            2 \amp 1\\
-                            0 \amp 2
-                        \end{pmatrix},
-                        \qquad
-                        B=
-                        \begin{pmatrix}
-                            2 \amp 0\\
-                            0 \amp 2
-                        \end{pmatrix}.
-                    </md>
-                </p>
-
-            </introduction>
-
-            <task workspace="0.5in">
-
-                <title>Predict</title>
-
-                <statement>
-
-                    <p>
-                        Do you expect these matrices to
-                        have the same eigenvalues?
-                        Do you expect them to have the
-                        same eigenvectors?
-                    </p>
-
-                    <p>
-                        Explain your predictions.
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.8in">
-
-                <title>Compare Characteristic Polynomials</title>
-
-                <statement>
-
-                    <p>
-                        Determine the characteristic
-                        polynomial and eigenvalues of
-                        each matrix.
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="1in">
-
-                <title>Investigate Matrix A</title>
-
-                <statement>
-
-                    <p>
-                        Determine all eigenvectors of
-                        <m>A</m>. Describe the corresponding
-                        eigenspace geometrically.
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="1in">
-
-                <title>Investigate Matrix B</title>
-
-                <statement>
-
-                    <p>
-                        Determine all eigenvectors of
-                        <m>B</m>. Describe the corresponding
-                        eigenspace geometrically.
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.2in">
-
-                <title>Compare</title>
-
-                <statement>
-
-                    <p>
-                        Summarize your findings in the
-                        following table.
-                    </p>
-
-                    <tabular>
-
-                        <row header="yes" bottom="minor">
-                            <cell>Property</cell>
-                            <cell>Matrix A</cell>
-                            <cell>Matrix B</cell>
-                        </row>
-
-                        <row bottom="minor">
-                            <cell>Eigenvalue</cell>
-                            <cell></cell>
-                            <cell></cell>
-                        </row>
-
-                        <row bottom="minor">
-                            <cell>Algebraic multiplicity</cell>
-                            <cell></cell>
-                            <cell></cell>
-                        </row>
-
-                        <row bottom="minor">
-                            <cell>Eigenspace</cell>
-                            <cell></cell>
-                            <cell></cell>
-                        </row>
-
-                        <row bottom="minor">
-                            <cell>Geometric multiplicity</cell>
-                            <cell></cell>
-                            <cell></cell>
-                        </row>
-
-                    </tabular>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.6in">
-
-                <title>Generalize</title>
-
-                <statement>
-
-                    <p>
-                        Explain why knowing the eigenvalues
-                        of a matrix is not always sufficient
-                        to determine how many independent
-                        eigenvector directions are available.
-                    </p>
-
-                </statement>
-
-            </task>
-
-        </exercise>
-
-    </page>
-
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 7                                -->
-    <!-- ============================================== -->
-
-    <page>
-
         <exercise xml:id="SD2-investigation-7">
-
-            <title>Independent Directions</title>
-
+            <title>Constructing Linear Independence</title>
             <introduction>
-
+                <p>Knowing that eigenvectors occur along particular lines is helpful, but we want to know whether two vectors supply genuinely different directions for representing states. Consider</p>
                 <p>
-                    Consider the vectors
                     <md>
-                        \vec{u}=
-                        \begin{pmatrix}
-                            1\\
-                            2
-                        \end{pmatrix},
-                        \qquad
-                        \vec{v}=
-                        \begin{pmatrix}
-                            2\\
-                            4
-                        \end{pmatrix},
-                        \qquad
-                        \vec{w}=
-                        \begin{pmatrix}
-                            2\\
-                            -1
-                        \end{pmatrix}.
+                        <mrow>\vec{u}=\begin{pmatrix}1\\2\end{pmatrix},\quad\vec{v}=\begin{pmatrix}2\\4\end{pmatrix},\quad\vec{w}=\begin{pmatrix}2\\-1\end{pmatrix}.</mrow>
                     </md>
                 </p>
-
                 <figure>
-
-                    <image width="40%">
-
+                    <image width="55%">
                         <description>
                             Three vectors with tails at the
                             origin. Vector u ends at one,
@@ -1045,211 +588,497 @@
                             line through the origin, while
                             vector w lies on a different line.
                         </description>
-
                         <xi:include href="img/sd2-independent-directions.xml"/>
-
                     </image>
-
                 </figure>
-
             </introduction>
-
-            <task workspace="0.5in">
-
-                <title>Investigate Redundancy</title>
-
+            <task workspace="1.5in">
+                <title>Investigate redundancy</title>
                 <statement>
-
+                    <p>Describe geometrically the collection of all vectors of the form <m>c_1\vec{u}+c_2\vec{v}</m>. Can you obtain the zero vector without setting both coefficients equal to zero? Find an example.</p>
+                    <p>Are there any vectors in the plane that cannot be obtained from <m>\vec{u}</m> and <m>\vec{v}</m>? Give an example.</p>
+                </statement>
+            </task>
+            <task workspace="1.5in">
+                <title>Compare with a different pair</title>
+                <statement>
+                    <p>Solve <m>c_1\vec{u}+c_2\vec{w}=\vec{0}</m>. Can either coefficient be nonzero? Describe the geometric difference between this pair and the previous pair.</p>
+                </statement>
+            </task>
+            <task workspace="1.75in">
+                <title>Define independence</title>
+                <statement>
+                    <p>Two vectors <m>\vec{a}</m> and <m>\vec{b}</m> are called <em>linearly independent</em> if the equation</p>
                     <p>
-                        Describe geometrically the collection
-                        of all vectors of the form
                         <md>
-                            c_1\vec{u}+c_2\vec{v}.
+                            <mrow>c_1\vec{a}+c_2\vec{b}=\vec{0}</mrow>
                         </md>
-                        Find a nontrivial linear combination
-                        of <m>\vec{u}</m> and <m>\vec{v}</m>
-                        that produces the zero vector.
                     </p>
-
+                    <p>has only the trivial solution <m>c_1=c_2=0</m>. Otherwise they are <em>linearly dependent</em>. Classify the pairs you investigated. Explain why a pair containing the zero vector is always dependent. For two nonzero real vectors in the plane, relate dependence to lying on the same line through the origin.</p>
                 </statement>
-
             </task>
-
-            <task workspace="0.7in">
-
-                <title>Investigate Independent Directions</title>
-
+            <task workspace="2in">
+                <title>Develop a determinant test</title>
                 <statement>
-
-                    <p>
-                        Solve the equation
-                        <md>
-                            c_1\vec{u}+c_2\vec{w}=\vec{0}.
-                        </md>
-                        Is there a solution in which at
-                        least one coefficient is nonzero?
-                    </p>
-
+                    <p>Rewrite <m>c_1\vec{a}+c_2\vec{b}=\vec{0}</m> as a homogeneous matrix equation with <m>\vec{a}</m> and <m>\vec{b}</m> as columns. Use the results of SD1 to determine a test for independence that uses only a determinant.</p>
+                    <p>Test your criterion by computing <m>\det(\vec{u}\ \vec{v})</m> and <m>\det(\vec{u}\ \vec{w})</m>. Here the notation means the determinant of the matrix having those vectors as columns.</p>
                 </statement>
-
             </task>
-
-            <task workspace="0.6in">
-
-                <title>Connect to Determinants</title>
-
+            <task workspace="2in">
+                <title>Represent a state</title>
                 <statement>
-
-                    <p>
-                        Compute
-                        <md>
-                            \det(\vec{u}\ \vec{v})
-                            \qquad\text{and}\qquad
-                            \det(\vec{u}\ \vec{w}).
-                        </md>
-                        Explain how the determinants reflect
-                        the results of the previous tasks.
-                    </p>
-
+                    <p>Express <m>\vec{x}=(5,0)</m> as a linear combination of <m>\vec{u}</m> and <m>\vec{w}</m>. Could you instead represent it as a linear combination of <m>\vec{u}</m> and <m>\vec{v}</m>? Explain why a pair of independent vectors in the plane allows every vector in the plane to be represented uniquely.</p>
                 </statement>
-
             </task>
-
-            <task workspace="0.7in">
-
-                <title>Represent a State</title>
-
+            <task workspace="2in">
+                <title>Return to eigenvectors</title>
                 <statement>
-
-                    <p>
-                        Express
-                        <m>\vec{x}=(5,0)</m>
-                        as a linear combination of
-                        <m>\vec{u}</m> and <m>\vec{w}</m>.
-                    </p>
-
-                    <p>
-                        Could you instead express this
-                        vector as a linear combination of
-                        <m>\vec{u}</m> and <m>\vec{v}</m>?
-                        Explain.
-                    </p>
-
+                    <p>Return to the matrix from the investigation on recovering eigenvectors. Are your representatives corresponding to its two distinct eigenvalues linearly independent? Check by computing a determinant.</p>
+                    <p>Suppose <m>A\vec{v}_1=\lambda_1\vec{v}_1</m> and <m>A\vec{v}_2=\lambda_2\vec{v}_2</m> with <m>\lambda_1\ne\lambda_2</m>. If the two nonzero vectors were dependent, one would have the form <m>\vec{v}_2=c\vec{v}_1</m> with <m>c\ne0</m>. Apply <m>A</m> to both sides. Explain why this forces the eigenvalues to be equal, a contradiction.</p>
                 </statement>
-
             </task>
-
-            <task workspace="0.5in">
-
-                <title>Generalize</title>
-
-                <statement>
-
-                    <p>
-                        Explain why two linearly independent
-                        vectors in the plane can be used to
-                        represent every vector in the plane
-                        uniquely.
-                    </p>
-
-                </statement>
-
-            </task>
-
         </exercise>
-
     </page>
 
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 8                                -->
-    <!-- ============================================== -->
+    <page>
+        <exercise xml:id="SD2-extension-4">
+            <title>Practice: Linear Independence and State Representation</title>
+            <task workspace="1.75in">
+                <statement>
+                    <p>
+                        Determine whether the vectors
+                        <md>
+                            <mrow>\vec{u}=
+                            \begin{pmatrix}
+                                3\\
+                                -2
+                            \end{pmatrix},
+                            \qquad
+                            \vec{v}=
+                            \begin{pmatrix}
+                                -6\\
+                                4
+                            \end{pmatrix}</mrow>
+                        </md>
+                        are linearly independent.
+                        Justify your answer.
+                    </p>
+                </statement>
+            </task>
+            <task workspace="1.75in">
+                <statement>
+                    <p>
+                        Determine whether the vectors
+                        <md>
+                            <mrow>\vec{u}=
+                            \begin{pmatrix}
+                                2\\
+                                3
+                            \end{pmatrix},
+                            \qquad
+                            \vec{v}=
+                            \begin{pmatrix}
+                                -1\\
+                                4
+                            \end{pmatrix}</mrow>
+                        </md>
+                        are linearly independent.
+                        Justify your answer.
+                    </p>
+                </statement>
+            </task>
+            <task workspace="2.5in">
+                <statement>
+                    <p>
+                        Determine all real values of <m>k</m>
+                        for which the vectors
+                        <md>
+                            <mrow>\vec{u}=
+                            \begin{pmatrix}
+                                k\\
+                                2
+                            \end{pmatrix},
+                            \qquad
+                            \vec{v}=
+                            \begin{pmatrix}
+                                8\\
+                                k
+                            \end{pmatrix}</mrow>
+                        </md>
+                        are linearly independent.
+                    </p>
+                </statement>
+            </task>
+            <task workspace="3in">
+                <statement>
+                    <p>
+                        Express the vector
+                        <md>
+                            <mrow>\vec{x}=
+                            \begin{pmatrix}
+                                7\\
+                                -1
+                            \end{pmatrix}</mrow>
+                        </md>
+                        as a linear combination of
+                        <md>
+                            <mrow>\vec{v}_1=
+                            \begin{pmatrix}
+                                2\\
+                                1
+                            \end{pmatrix},
+                            \qquad
+                            \vec{v}_2=
+                            \begin{pmatrix}
+                                1\\
+                                -1
+                            \end{pmatrix}.</mrow>
+                        </md>
+                        Explain why your representation
+                        is unique.
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
 
     <page>
-
-        <exercise xml:id="SD2-investigation-8">
-
-            <title>Connecting Eigenpairs to Systems</title>
-
+        <exercise xml:id="SD2-investigation-5">
+            <title>Investigating Complex Eigenpairs</title>
             <introduction>
-
+                <p>Do all real matrices have special real directions? Consider</p>
                 <p>
-                    Consider the system of differential
-                    equations
                     <md>
-                        \vec{x}'=
-                        \begin{pmatrix}
-                            1 \amp 2\\
-                            2 \amp 1
-                        \end{pmatrix}
-                        \vec{x}.
+                        <mrow>A=\begin{pmatrix}2\amp -3\\3\amp 2\end{pmatrix}.</mrow>
                     </md>
-                    Let <m>A</m> denote the coefficient
-                    matrix.
                 </p>
-
             </introduction>
-
-            <task workspace="0.2in">
-
-                <title>Investigate State-Rate Relationships</title>
-
+            <task workspace="1.5in">
+                <title>Predict</title>
                 <statement>
+                    <p>Compute <m>A\vec{u}</m> and <m>A\vec{w}</m> for <m>\vec{u}=(1,0)</m> and <m>\vec{w}=(0,1)</m>. Do these vectors lie along the same lines as their inputs? Make a conjecture about whether there are any real eigenvector directions.</p>
+                </statement>
+            </task>
+            <task workspace="2.5in">
+                <title>Determine the eigenvalues</title>
+                <statement>
+                    <p>Compute the characteristic polynomial and determine its roots. Compare your results with your conjecture. Recall the complex-root case of SO1.</p>
+                </statement>
+            </task>
+            <task workspace="2.5in">
+                <title>Determine an eigenvector</title>
+                <statement>
+                    <p>Allow vector components and scalars to be complex numbers. Select the eigenvalue with positive imaginary part. Solve <m>(A-\lambda I)\vec{v}=\vec{0}</m>, and choose a nonzero representative of the corresponding eigenspace.</p>
+                </statement>
+            </task>
+            <task workspace="2in">
+                <title>Conjecture and verify</title>
+                <statement>
+                    <p>Take the complex conjugate of your representative eigenvector. Predict which eigenvalue corresponds to this new vector and verify the eigenpair directly using matrix-vector multiplication.</p>
+                </statement>
+            </task>
+            <task workspace="1.75in">
+                <title>Explain the conjugate relationship</title>
+                <statement>
+                    <p>Suppose <m>A</m> has real entries and <m>A\vec{v}=\lambda\vec{v}</m>. Take the complex conjugate of both sides. Explain why we can find the eigenvector family associated with the conjugate eigenvalue by conjugating vectors from the first family.</p>
+                </statement>
+            </task>
+            <task workspace="2in">
+                <title>Independence over the complex numbers</title>
+                <statement>
+                    <p>The definition of linear independence is unchanged when the vectors have complex entries and the coefficients <m>c_1,c_2</m> are allowed to be complex. Check the determinant of the matrix whose columns are your two chosen complex eigenvectors. Are they independent over <m>\mathbb{C}</m>?</p>
+                    <p>Why does having two independent complex eigenvectors not mean that the matrix has two independent real eigenvector directions?</p>
+                </statement>
+            </task>
+            <task workspace=".25in">
+                <title>Return to the geometry</title>
+                <statement>
+                    <p>What does the absence of real eigenvalues tell you about the image of any nonzero real vector? Is your original geometric conjecture now justified?</p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
 
+    <page>
+        <exercise xml:id="SD2-practice-complex-independence">
+            <title>Practice: Independence over the Complex Numbers</title>
+            <task workspace="2in">
+                <statement>
                     <p>
-                        Complete the following table.
+                        Determine whether the complex vectors
+                        <md>
+                            <mrow>\vec{u}=
+                            \begin{pmatrix}
+                                1\\
+                                2i
+                            \end{pmatrix},
+                            \qquad
+                            \vec{v}=
+                            \begin{pmatrix}
+                                1\\
+                                -2i
+                            \end{pmatrix}</mrow>
+                        </md>
+                        are linearly independent over
+                        <m>\mathbb{C}</m>.
                     </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
 
-                    <tabular>
-
+    <page>
+        <exercise xml:id="SD2-investigation-6">
+            <title>Investigating Repeated Eigenvalues</title>
+            <introduction>
+                <p>The previous investigations suggest that distinct eigenvalues yield different independent eigenvector directions. What happens when the characteristic equation instead has a repeated root? Consider</p>
+                <p>
+                    <md>
+                        <mrow>A=\begin{pmatrix}2\amp 1\\0\amp 2\end{pmatrix},\qquad B=\begin{pmatrix}2\amp 0\\0\amp 2\end{pmatrix}.</mrow>
+                    </md>
+                </p>
+            </introduction>
+            <task workspace="1.75in">
+                <title>Predict</title>
+                <statement>
+                    <p>Do you expect these matrices to have the same eigenvalues? Do you expect them to have the same eigenspaces? Explain your predictions.</p>
+                </statement>
+            </task>
+            <task workspace="2.5in">
+                <title>Compare characteristic polynomials</title>
+                <statement>
+                    <p>Determine both characteristic polynomials and their roots. How many times does each root occur?</p>
+                </statement>
+            </task>
+            <task workspace="2.5in">
+                <title>Investigate matrix A</title>
+                <statement>
+                    <p>Determine every eigenvector of A and describe its eigenspace. Can you select two linearly independent vectors from this eigenspace? Use the definition of linear independence to justify your answer.</p>
+                </statement>
+            </task>
+            <task workspace="3in">
+                <title>Investigate matrix B</title>
+                <statement>
+                    <p>Determine every eigenvector of B and describe its eigenspace. Can you select two linearly independent vectors from this eigenspace? Exhibit a pair if one exists.</p>
+                </statement>
+            </task>
+            <task workspace="0in">
+                <title>Distinguish the two kinds of multiplicity</title>
+                <statement>
+                    <p>The <em>algebraic multiplicity</em> of an eigenvalue is its multiplicity as a root of the characteristic polynomial. Its <em>geometric multiplicity</em> is the dimension of the corresponding eigenspace: the maximum number of linearly independent eigenvectors associated with that eigenvalue. Use these definitions to complete the table.</p>
+                    <tabular halign="center" width="100%">
+                        <col width="38%"/>
+                        <col width="31%"/>
+                        <col width="31%"/>
                         <row header="yes" bottom="minor">
-                            <cell>Point</cell>
-                            <cell>State vector</cell>
-                            <cell>Rate vector</cell>
-                            <cell>Toward or away from origin?</cell>
+                            <cell halign="center">
+                                <p>Property</p>
+                            </cell>
+                            <cell halign="center">
+                                <p>Matrix A</p>
+                            </cell>
+                            <cell halign="center">
+                                <p>Matrix B</p>
+                            </cell>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>P</m></cell>
-                            <cell><m>(1,1)</m></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>Eigenvalue</cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>Q</m></cell>
-                            <cell><m>(-1,-1)</m></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>Algebraic multiplicity</cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>R</m></cell>
-                            <cell><m>(1,-1)</m></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>Eigenspace</cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>S</m></cell>
-                            <cell><m>(-1,1)</m></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>Geometric multiplicity</cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
                         </row>
-
                     </tabular>
+                </statement>
+            </task>
+            <task workspace="1.75in">
+                <title>Generalize</title>
+                <statement>
+                    <p>Why is knowing the eigenvalues, even including their algebraic multiplicities, insufficient to determine the number of independent eigenvector directions? What additional information must you compute?</p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
 
+    <page>
+        <exercise xml:id="SD2-extension-3">
+            <title>Practice: Complex and Repeated Eigenvalues</title>
+            <introduction>
+                <p>
+                    For each matrix, determine the eigenvalues
+                    and corresponding eigenspaces.
+                </p>
+                <p>
+                    Determine whether it is possible to
+                    select two linearly independent
+                    eigenvectors over the complex numbers.
+                </p>
+                <p>For repeated eigenvalues, also identify the algebraic and geometric multiplicities. For nonreal eigenvalues, use the conjugate relationship to check your answers.</p>
+            </introduction>
+            <task workspace="3.5in">
+                <statement>
                     <p>
-                        Sketch each rate vector with its
-                        tail at the corresponding point.
-                        You may shorten the arrows while
-                        preserving their directions.
+                        <md>
+                            <mrow>A=
+                            \begin{pmatrix}
+                                -1 \amp -4\\
+                                1 \amp -1
+                            \end{pmatrix}.</mrow>
+                        </md>
                     </p>
+                </statement>
+            </task>
+            <task workspace="3.5in">
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>B=
+                            \begin{pmatrix}
+                                4 \amp 1\\
+                                -1 \amp 2
+                            \end{pmatrix}.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="3.5in">
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>C=
+                            \begin{pmatrix}
+                                -2 \amp 0\\
+                                0 \amp -2
+                            \end{pmatrix}.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="2in">
+                <title>Compare</title>
+                <statement>
+                    <p>
+                        For each matrix, state whether it
+                        possesses two linearly independent
+                        real eigenvectors.
+                    </p>
+                    <p>
+                        Explain why your answer may differ
+                        from the corresponding answer over
+                        the complex numbers.
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
 
+    <page>
+        <exercise xml:id="SD2-investigation-8">
+            <title>Why Eigenpairs Matter for Systems of Differential Equations</title>
+            <introduction>
+                <p>Return to the question posed at the beginning of this worksheet. Suppose the state and rate of a system are related by</p>
+                <p>
+                    <md>
+                        <mrow>\vec{x}'=A\vec{x},\qquad A=\begin{pmatrix}1\amp 2\\2\amp 1\end{pmatrix}.</mrow>
+                    </md>
+                </p>
+            </introduction>
+            <task workspace=".25in">
+                <title>Investigate state-rate relationships</title>
+                <statement>
+                    <p>Compute <m>A\vec{x}</m> at each indicated state. Complete the table with each rate vector and determine whether it points toward or away from the origin.</p>
+                    <tabular halign="center" width="100%">
+                        <col width="15%"/>
+                        <col width="24%"/>
+                        <col width="26%"/>
+                        <col width="35%"/>
+                        <row header="yes" bottom="minor">
+                            <cell halign="center">
+                                <p>Point</p>
+                            </cell>
+                            <cell halign="center">
+                                <p>State vector</p>
+                            </cell>
+                            <cell halign="center">
+                                <p>Rate vector</p>
+                            </cell>
+                            <cell halign="center">
+                                <p>Toward or away?</p>
+                            </cell>
+                        </row>
+                        <row bottom="minor">
+                            <cell>
+                                <m>P</m>
+                            </cell>
+                            <cell>
+                                <m>(1,1)</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                        </row>
+                        <row bottom="minor">
+                            <cell>
+                                <m>Q</m>
+                            </cell>
+                            <cell>
+                                <m>(-1,-1)</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                        </row>
+                        <row bottom="minor">
+                            <cell>
+                                <m>R</m>
+                            </cell>
+                            <cell>
+                                <m>(1,-1)</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                        </row>
+                        <row bottom="minor">
+                            <cell>
+                                <m>S</m>
+                            </cell>
+                            <cell>
+                                <m>(-1,1)</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                        </row>
+                    </tabular>
+                    <p>Sketch each rate vector with its tail at the corresponding state. You may shorten the arrows while preserving their directions.</p>
                     <figure>
-
-                        <image width="43%">
-
+                        <image width="70%">
                             <description>
                                 A coordinate plane containing
                                 the lines x two equals x one
@@ -1260,626 +1089,68 @@
                                 are located at one, negative
                                 one and negative one, one.
                             </description>
-
                             <xi:include href="img/sd2-state-rate.xml"/>
-
                         </image>
-
                     </figure>
-
                 </statement>
-
             </task>
-
-            <task workspace="0.5in">
-
-                <title>Identify the Eigenpairs</title>
-
+            <task workspace="1.75in">
+                <title>Identify the eigenpairs</title>
                 <statement>
-
-                    <p>
-                        Use your computations to identify
-                        two eigenpairs of <m>A</m>.
-                        Explain how the signs of the
-                        eigenvalues relate to the
-                        directions of the rate vectors.
-                    </p>
-
+                    <p>Use the state-rate computations to identify eigenpairs corresponding to the two lines in the figure. Explain how the sign of each eigenvalue determines whether the rate points toward or away from the origin along the associated line.</p>
                 </statement>
-
             </task>
-
-            <task workspace="0.7in">
-
-                <title>Investigate Change Along an Eigenvector</title>
-
+            <task workspace="5in">
+                <title>Construct a solution confined to a line</title>
                 <statement>
-
+                    <p>Choose one nonzero eigenvector <m>\vec{v}</m> with eigenvalue <m>\lambda</m>. To describe a state that lies on the line spanned by this vector at all times, let</p>
                     <p>
-                        Suppose the state of a system can
-                        be expressed as
                         <md>
-                            \vec{x}(t)=f(t)\vec{v},
+                            <mrow>\vec{x}(t)=f(t)\vec{v}.</mrow>
                         </md>
-                        where <m>A\vec{v}=\lambda\vec{v}</m>.
                     </p>
-
-                    <p>
-                        Compute <m>\vec{x}'(t)</m> and
-                        <m>A\vec{x}(t)</m>. Use the equation
-                        <m>\vec{x}'=A\vec{x}</m> to determine
-                        a scalar differential equation
-                        satisfied by <m>f</m>.
-                    </p>
-
+                    <p>Compute <m>\vec{x}'(t)</m> and <m>A\vec{x}(t)</m>. Substitute into the system, and use the fact that <m>\vec{v}\ne\vec{0}</m> to derive a scalar first-order differential equation for <m>f(t)</m>.</p>
                 </statement>
-
             </task>
-
-            <task workspace="0.5in">
-
-                <title>Connect to First-Order Equations</title>
-
+            <task workspace="4in">
+                <title>Connect to first-order differential equations</title>
                 <statement>
-
-                    <p>
-                        Solve the scalar differential
-                        equation from the previous task.
-                        What does your solution suggest
-                        about how the eigenvalue determines
-                        the behavior of the system along
-                        an eigenvector direction?
-                    </p>
-
+                    <p>Solve the scalar differential equation using FO2. Express the resulting family of vector solutions and verify that each satisfies the system. Describe how the solutions behave as <m>t\to\infty</m> for positive, negative, and zero real eigenvalues.</p>
                 </statement>
-
             </task>
-
+            <task workspace="2in">
+                <title>Look ahead to SD3</title>
+                <statement>
+                    <p>The two eigenvectors for this matrix are linearly independent. Write the initial state (5,1) as a linear combination of the two representatives you chose.</p>
+                    <p>Why might the availability of two independent eigenvectors be especially useful when we want to construct a solution satisfying an arbitrary initial state? We will investigate this question in SD3.</p>
+                </statement>
+            </task>
         </exercise>
-
     </page>
 
-
-    <!-- ============================================== -->
-    <!-- ADDITIONAL PRACTICE 1                          -->
-    <!-- ============================================== -->
-
     <page>
-
-        <exercise xml:id="SD2-extension-1">
-
-            <title>Additional Practice: Verifying Eigenpairs</title>
-
-            <introduction>
-
-                <p>
-                    Determine whether each proposed vector
-                    is an eigenvector of the given matrix.
-                    If it is, determine the corresponding
-                    eigenvalue.
-                </p>
-
-            </introduction>
-
-            <task workspace="1in">
-
-                <statement>
-
-                    <p>
-                        <md>
-                            A=
-                            \begin{pmatrix}
-                                4 \amp -1\\
-                                2 \amp 1
-                            \end{pmatrix},
-                            \qquad
-                            \vec{v}=
-                            \begin{pmatrix}
-                                1\\
-                                1
-                            \end{pmatrix}.
-                        </md>
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="1in">
-
-                <statement>
-
-                    <p>
-                        <md>
-                            A=
-                            \begin{pmatrix}
-                                4 \amp -1\\
-                                2 \amp 1
-                            \end{pmatrix},
-                            \qquad
-                            \vec{v}=
-                            \begin{pmatrix}
-                                1\\
-                                0
-                            \end{pmatrix}.
-                        </md>
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="1in">
-
-                <statement>
-
-                    <p>
-                        <md>
-                            A=
-                            \begin{pmatrix}
-                                -1 \amp 2\\
-                                2 \amp -1
-                            \end{pmatrix},
-                            \qquad
-                            \vec{v}=
-                            \begin{pmatrix}
-                                1\\
-                                -1
-                            \end{pmatrix}.
-                        </md>
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="1in">
-
-                <statement>
-
-                    <p>
-                        <md>
-                            A=
-                            \begin{pmatrix}
-                                3 \amp 6\\
-                                1 \amp 2
-                            \end{pmatrix},
-                            \qquad
-                            \vec{v}=
-                            \begin{pmatrix}
-                                -2\\
-                                1
-                            \end{pmatrix}.
-                        </md>
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.6in">
-
-                <title>Reflect</title>
-
-                <statement>
-
-                    <p>
-                        Explain why verifying that a vector
-                        is an eigenvector does not require
-                        computing the characteristic
-                        polynomial.
-                    </p>
-
-                </statement>
-
-            </task>
-
-        </exercise>
-
-    </page>
-
-
-    <!-- ============================================== -->
-    <!-- ADDITIONAL PRACTICE 2                          -->
-    <!-- ============================================== -->
-
-    <page>
-
-        <exercise xml:id="SD2-extension-2">
-
-            <title>Additional Practice: Distinct Real Eigenvalues</title>
-
-            <introduction>
-
-                <p>
-                    For each matrix, determine the
-                    characteristic polynomial, eigenvalues,
-                    and corresponding eigenvectors.
-                </p>
-
-                <p>
-                    Express each eigenspace using a free
-                    parameter and select representative
-                    eigenvectors.
-                </p>
-
-            </introduction>
-
-            <task workspace="1.8in">
-
-                <statement>
-
-                    <p>
-                        <md>
-                            A=
-                            \begin{pmatrix}
-                                5 \amp -2\\
-                                2 \amp 0
-                            \end{pmatrix}.
-                        </md>
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="1.8in">
-
-                <statement>
-
-                    <p>
-                        <md>
-                            B=
-                            \begin{pmatrix}
-                                -2 \amp 3\\
-                                0 \amp 4
-                            \end{pmatrix}.
-                        </md>
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="1.8in">
-
-                <statement>
-
-                    <p>
-                        <md>
-                            C=
-                            \begin{pmatrix}
-                                2 \amp -4\\
-                                -1 \amp 2
-                            \end{pmatrix}.
-                        </md>
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.5in">
-
-                <title>Reflect</title>
-
-                <statement>
-
-                    <p>
-                        Which of these matrices is singular?
-                        How can you answer this question
-                        using only its eigenvalues?
-                    </p>
-
-                </statement>
-
-            </task>
-
-        </exercise>
-
-    </page>
-
-
-    <!-- ============================================== -->
-    <!-- ADDITIONAL PRACTICE 3                          -->
-    <!-- ============================================== -->
-
-    <page>
-
-        <exercise xml:id="SD2-extension-3">
-
-            <title>Additional Practice: Complex and Repeated Eigenvalues</title>
-
-            <introduction>
-
-                <p>
-                    For each matrix, determine the eigenvalues
-                    and corresponding eigenspaces.
-                </p>
-
-                <p>
-                    Determine whether it is possible to
-                    select two linearly independent
-                    eigenvectors over the complex numbers.
-                </p>
-
-            </introduction>
-
-            <task workspace="1.7in">
-
-                <statement>
-
-                    <p>
-                        <md>
-                            A=
-                            \begin{pmatrix}
-                                -1 \amp -4\\
-                                1 \amp -1
-                            \end{pmatrix}.
-                        </md>
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="1.7in">
-
-                <statement>
-
-                    <p>
-                        <md>
-                            B=
-                            \begin{pmatrix}
-                                4 \amp 1\\
-                                -1 \amp 2
-                            \end{pmatrix}.
-                        </md>
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="1.3in">
-
-                <statement>
-
-                    <p>
-                        <md>
-                            C=
-                            \begin{pmatrix}
-                                -2 \amp 0\\
-                                0 \amp -2
-                            \end{pmatrix}.
-                        </md>
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.6in">
-
-                <title>Compare</title>
-
-                <statement>
-
-                    <p>
-                        For each matrix, state whether it
-                        possesses two linearly independent
-                        real eigenvectors.
-                    </p>
-
-                    <p>
-                        Explain why your answer may differ
-                        from the corresponding answer over
-                        the complex numbers.
-                    </p>
-
-                </statement>
-
-            </task>
-
-        </exercise>
-
-    </page>
-
-
-    <!-- ============================================== -->
-    <!-- ADDITIONAL PRACTICE 4                          -->
-    <!-- ============================================== -->
-
-    <page>
-
-        <exercise xml:id="SD2-extension-4">
-
-            <title>Additional Practice: Linear Independence</title>
-
-            <task workspace="0.7in">
-
-                <statement>
-
-                    <p>
-                        Determine whether the vectors
-                        <md>
-                            \vec{u}=
-                            \begin{pmatrix}
-                                3\\
-                                -2
-                            \end{pmatrix},
-                            \qquad
-                            \vec{v}=
-                            \begin{pmatrix}
-                                -6\\
-                                4
-                            \end{pmatrix}
-                        </md>
-                        are linearly independent.
-                        Justify your answer.
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.7in">
-
-                <statement>
-
-                    <p>
-                        Determine whether the vectors
-                        <md>
-                            \vec{u}=
-                            \begin{pmatrix}
-                                2\\
-                                3
-                            \end{pmatrix},
-                            \qquad
-                            \vec{v}=
-                            \begin{pmatrix}
-                                -1\\
-                                4
-                            \end{pmatrix}
-                        </md>
-                        are linearly independent.
-                        Justify your answer.
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.9in">
-
-                <statement>
-
-                    <p>
-                        Determine all real values of <m>k</m>
-                        for which the vectors
-                        <md>
-                            \vec{u}=
-                            \begin{pmatrix}
-                                k\\
-                                2
-                            \end{pmatrix},
-                            \qquad
-                            \vec{v}=
-                            \begin{pmatrix}
-                                8\\
-                                k
-                            \end{pmatrix}
-                        </md>
-                        are linearly independent.
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="0.9in">
-
-                <statement>
-
-                    <p>
-                        Determine whether the complex vectors
-                        <md>
-                            \vec{u}=
-                            \begin{pmatrix}
-                                1\\
-                                2i
-                            \end{pmatrix},
-                            \qquad
-                            \vec{v}=
-                            \begin{pmatrix}
-                                1\\
-                                -2i
-                            \end{pmatrix}
-                        </md>
-                        are linearly independent over
-                        <m>\mathbb{C}</m>.
-                    </p>
-
-                </statement>
-
-            </task>
-
-            <task workspace="1in">
-
-                <statement>
-
-                    <p>
-                        Express the vector
-                        <md>
-                            \vec{x}=
-                            \begin{pmatrix}
-                                7\\
-                                -1
-                            \end{pmatrix}
-                        </md>
-                        as a linear combination of
-                        <md>
-                            \vec{v}_1=
-                            \begin{pmatrix}
-                                2\\
-                                1
-                            \end{pmatrix},
-                            \qquad
-                            \vec{v}_2=
-                            \begin{pmatrix}
-                                1\\
-                                -1
-                            \end{pmatrix}.
-                        </md>
-                        Explain why your representation
-                        is unique.
-                    </p>
-
-                </statement>
-
-            </task>
-
-        </exercise>
-
-    </page>
-
-
-    <!-- ============================================== -->
-    <!-- ADDITIONAL PRACTICE 5                          -->
-    <!-- ============================================== -->
-
-    <page>
-
         <exercise xml:id="SD2-extension-5">
-
-            <title>Additional Practice: Investigating Matrix Families</title>
-
+            <title>Extension: Investigating a Family of Matrices</title>
             <introduction>
-
                 <p>
                     Consider the family of matrices
                     <md>
-                        A_k=
+                        <mrow>A_k=
                         \begin{pmatrix}
                             2 \amp k\\
                             k \amp 2
-                        \end{pmatrix},
+                        \end{pmatrix},</mrow>
                     </md>
                     where <m>k</m> is a real parameter.
                 </p>
-
             </introduction>
-
-            <task workspace="0.8in">
-
+            <task workspace="2in">
                 <title>Investigate Eigenvector Directions</title>
-
                 <statement>
-
                     <p>
                         Show that
                         <md>
-                            \vec{v}_1=
+                            <mrow>\vec{v}_1=
                             \begin{pmatrix}
                                 1\\
                                 1
@@ -1889,93 +1160,64 @@
                             \begin{pmatrix}
                                 1\\
                                 -1
-                            \end{pmatrix}
+                            \end{pmatrix}</mrow>
                         </md>
                         are eigenvectors of <m>A_k</m>
                         for every real value of <m>k</m>.
                     </p>
-
                     <p>
                         Determine their corresponding
                         eigenvalues in terms of <m>k</m>.
                     </p>
-
                 </statement>
-
             </task>
-
-            <task workspace="0.8in">
-
+            <task workspace="2in">
                 <title>Investigate Singularity</title>
-
                 <statement>
-
                     <p>
                         Determine all values of <m>k</m>
                         for which <m>A_k</m> is singular.
                     </p>
-
                     <p>
                         Explain how these values can be
                         determined from the eigenvalues.
                     </p>
-
                 </statement>
-
             </task>
-
-            <task workspace="0.7in">
-
+            <task workspace="1.5in">
                 <title>Investigate Repeated Eigenvalues</title>
-
                 <statement>
-
                     <p>
                         For which value of <m>k</m> does
                         <m>A_k</m> have a repeated eigenvalue?
                     </p>
-
                     <p>
                         Describe the corresponding eigenspace.
                     </p>
-
                 </statement>
-
             </task>
-
-            <task workspace="0.7in">
-
+            <task workspace="2in">
                 <title>Investigate Independence</title>
-
                 <statement>
-
                     <p>
                         Are <m>\vec{v}_1</m> and
                         <m>\vec{v}_2</m> linearly independent
                         for every real value of <m>k</m>?
                     </p>
-
                     <p>
                         Does your answer change when the
                         eigenvalue is repeated? Explain.
                     </p>
-
                 </statement>
-
             </task>
-
-            <task workspace="0.15in">
-
+            <task workspace=".25in">
                 <title>Connect to Systems</title>
-
                 <statement>
-
                     <p>
                         Suppose <m>A_k</m> is the coefficient
                         matrix of the system
                         <m>\vec{x}'=A_k\vec{x}</m>.
                     </p>
-
                     <p>
                         Complete the table by identifying
                         the signs of the eigenvalues and
@@ -1984,89 +1226,93 @@
                         point toward the origin, away from
                         the origin, or are zero.
                     </p>
-
-                    <tabular>
-
+                    <tabular width="100%" halign="center">
                         <row header="yes" bottom="minor">
-                            <cell>Parameter</cell>
-                            <cell><m>\lambda_1</m> sign</cell>
-                            <cell><m>\lambda_2</m> sign</cell>
-                            <cell>Along <m>\vec{v}_1</m></cell>
-                            <cell>Along <m>\vec{v}_2</m></cell>
+                            <cell halign="center">Parameter</cell>
+                            <cell halign="center">
+                                <m>\lambda_1</m> sign</cell>
+                            <cell halign="center">
+                                <m>\lambda_2</m> sign</cell>
+                            <cell halign="center">Along <m>\vec{v}_1</m>
+                            </cell>
+                            <cell halign="center">Along <m>\vec{v}_2</m>
+                            </cell>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>k&lt;-2</m></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>
+                                <m>k&lt;-2</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>k=-2</m></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>
+                                <m>k=-2</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>-2&lt;k&lt;2</m></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>
+                                <m>-2&lt;k&lt;2</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>k=2</m></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>
+                                <m>k=2</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
                         </row>
-
                         <row bottom="minor">
-                            <cell><m>k&gt;2</m></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
-                            <cell></cell>
+                            <cell>
+                                <m>k&gt;2</m>
+                            </cell>
+                            <cell>
+                                <m>\cs</m>
+                            </cell>
+                            <cell/>
+                            <cell/>
+                            <cell/>
                         </row>
-
                     </tabular>
-
                 </statement>
-
             </task>
-
-            <task workspace="0.6in">
-
+            <task workspace=".25in">
                 <title>Synthesize</title>
-
                 <statement>
-
                     <p>
                         In this investigation, changing
                         the parameter changes the eigenvalues
                         without changing the two selected
                         eigenvectors.
                     </p>
-
                     <p>
                         Explain what this suggests about
                         the different roles of eigenvalues
                         and eigenvectors in describing
                         systems of differential equations.
                     </p>
-
                 </statement>
-
             </task>
-
         </exercise>
-
     </page>
-
 </worksheet>

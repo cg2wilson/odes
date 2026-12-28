@@ -1,1404 +1,720 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<worksheet xml:id="worksheet-SO2"
-           xmlns:xi="http://www.w3.org/2001/XInclude">
-
+<worksheet xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="worksheet-SO2">
     <title>SO2: Linear Nonhomogeneous Differential Equations</title>
-
     <introduction>
-
         <objectives>
             <ul>
                 <li>
-                    <p>
-                        I can solve linear, nonhomogeneous
-                        differential equations of any order.
-                    </p>
+                    <p>I can solve linear, nonhomogeneous differential equations of any order.</p>
                 </li>
             </ul>
         </objectives>
-
         <p>
-            In SO1, we investigated how the characteristic
-            roots of a linear homogeneous differential
-            equation determine the structure and behavior
-            of its solution family.
+            In SO1, the characteristic roots of a constant-coefficient
+            linear differential equation determined its homogeneous
+            solution family. We now investigate how to construct the
+            general solution when a nonzero forcing term is present.
         </p>
-
         <p>
-            We now investigate how the introduction of a
-            nonzero forcing term changes that solution
-            family.
+            We focus on the method of undetermined coefficients for
+            constant-coefficient equations with polynomial, exponential,
+            and sinusoidal forcing functions and their sums and products.
         </p>
-
-        <p>
-            Throughout these investigations, we restrict
-            our attention to linear differential equations
-            with constant coefficients.
-        </p>
-
-        <p>
-            Our guiding question is:
-            <em>
-                How does the presence of a forcing term
-                change the structure and behavior of the
-                solution family of a linear differential
-                equation?
-            </em>
-        </p>
-
     </introduction>
 
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 1: SOLUTION STRUCTURE            -->
-    <!-- ============================================== -->
-
+    <!--INVESTIGATION 1-->
     <page>
-
         <exercise xml:id="SO2-investigation-1">
-
-            <title>What Changes When Forcing Is Introduced?</title>
-
+            <title>Investigation: What Changes When Forcing Is Introduced?</title>
             <introduction>
-
+                <p>Consider the equations</p>
                 <p>
-                    Consider the differential equations
                     <md>
-                        <mrow>
-                            \text{A:}\quad y''+3y'+2y\amp=0,
-                        </mrow>
-                        <mrow>
-                            \text{B:}\quad y''+3y'+2y\amp=8.
-                        </mrow>
+                        <mrow>\text{A:}\quad y''+3y'+2y\amp=0,</mrow>
+                        <mrow>\text{B:}\quad y''+3y'+2y\amp=8.</mrow>
                     </md>
                 </p>
-
             </introduction>
-
-            <task workspace="0.75in">
-
-                <title>Recall</title>
-
-                <statement>
-                    <p>
-                        Determine the general solution to
-                        Equation A.
-                    </p>
-
-                    <p>
-                        Does any member of this solution
-                        family satisfy Equation B?
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="0.75in">
-
-                <title>Investigate</title>
-
-                <statement>
-                    <p>
-                        Determine a constant function
-                        satisfying Equation B.
-                    </p>
-
-                    <p>
-                        What happens when you add this
-                        function to a solution of
-                        Equation A?
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="1.25in">
-
-                <title>Compare</title>
-
-                <statement>
-                    <p>
-                        Determine which of the following
-                        functions satisfy Equation B.
-                        <md>
-                            <mrow>
-                                y_1\amp=4,
-                            </mrow>
-                            <mrow>
-                                y_2\amp=4+e^{-x},
-                            </mrow>
-                            <mrow>
-                                y_3\amp=4-3e^{-2x},
-                            </mrow>
-                            <mrow>
-                                y_4\amp=8+e^{-x}.
-                            </mrow>
-                        </md>
-                    </p>
-
-                    <p>
-                        What do the solutions have in common?
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="0.75in">
-
-                <title>Generalize</title>
-
-                <statement>
-                    <p>
-                        Suppose <m>L[y]=g(x)</m> is a linear
-                        nonhomogeneous differential equation
-                        and <m>y_p</m> is one particular
-                        solution.
-                    </p>
-
-                    <p>
-                        Explain why the difference between
-                        any solution <m>y</m> and
-                        <m>y_p</m> must satisfy the
-                        associated homogeneous equation.
-                    </p>
-                </statement>
-
-            </task>
-
-        </exercise>
-
-    </page>
-
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 2: UNDETERMINED COEFFICIENTS     -->
-    <!-- ============================================== -->
-
-    <page>
-
-        <exercise xml:id="SO2-investigation-2">
-
-            <title>Why Undetermined Coefficients Works</title>
-
-            <introduction>
-
-                <p>
-                    Consider the differential equation
-                    <md>
-                        y''+2y'+3y=6x+1.
-                    </md>
-                </p>
-
-                <p>
-                    Our immediate goal is not to determine
-                    the general solution, but to find one
-                    particular solution.
-                </p>
-
-            </introduction>
-
-            <task workspace="0.75in">
-
-                <title>Predict</title>
-
-                <statement>
-                    <p>
-                        Which of the following families
-                        appears most promising for finding
-                        a particular solution?
-                        <md>
-                            <mrow>
-                                \text{A:}\quad y_p\amp=Ax,
-                            </mrow>
-                            <mrow>
-                                \text{B:}\quad y_p\amp=Ax+B,
-                            </mrow>
-                            <mrow>
-                                \text{C:}\quad y_p\amp=Ae^x.
-                            </mrow>
-                        </md>
-                    </p>
-
-                    <p>
-                        Justify your prediction using the
-                        behavior of these functions under
-                        differentiation.
-                    </p>
-                </statement>
-
-            </task>
-
             <task workspace="1.5in">
-
-                <title>Investigate</title>
-
+                <title>Recall</title>
                 <statement>
-                    <p>
-                        Distribute the three candidates
-                        among your group members.
-                    </p>
-
-                    <p>
-                        Substitute each candidate into the
-                        differential equation and determine
-                        whether values of its coefficients
-                        can be found that make the equation
-                        true for every <m>x</m>.
-                    </p>
+                    <p>Determine the general solution of Equation A. Find a constant function satisfying Equation B.</p>
                 </statement>
-
             </task>
-
-            <task workspace="0.75in">
-
-                <title>Explain</title>
-
+            <task workspace="3in">
+                <title>Construct</title>
                 <statement>
+                    <p>Which of the following are solutions of Equation B? Justify your answers using linearity, rather than differentiating each function from scratch.</p>
                     <p>
-                        Why is it not sufficient to find
-                        coefficients that make the equation
-                        true at only one value of <m>x</m>?
+                        <md>
+                            <mrow>y_1\amp=4\amp y_2\amp =4+e^{-x},</mrow>
+                            <mrow>y_3\amp=4-3e^{-2x}\amp y_4\amp =8+e^{-x}.</mrow>
+                        </md>
                     </p>
-
-                    <p>
-                        Why does comparing coefficients
-                        allow us to determine a particular
-                        solution?
-                    </p>
+                    <p>Use your observations to write the general solution of Equation B.</p>
                 </statement>
-
-            </task>
-
-            <task workspace="0.75in">
-
-                <title>Generalize</title>
-
-                <statement>
-                    <p>
-                        Explain how selecting an appropriate
-                        family of candidate functions
-                        transforms a differential equation
-                        into an algebraic problem.
-                    </p>
-                </statement>
-
             </task>
 
         </exercise>
-
     </page>
 
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 3: SELECTING CANDIDATES          -->
-    <!-- ============================================== -->
+    <!--INVESTIGATION 2-->
 
     <page>
-
-        <exercise xml:id="SO2-investigation-3">
-
-            <title>How Does the Forcing Term Suggest a Candidate?</title>
-
+        <exercise xml:id="SO2-investigation-2">
+            <title>Investigation: Why Undetermined Coefficients Works</title>
+            <introduction>
+                <p>Consider the equation</p>
+                <p>
+                    <md>
+                        <mrow>y''+2y'+3y=6x+1.</mrow>
+                    </md>
+                </p>
+            </introduction>
             <task workspace="1in">
-
-                <title>Investigate Differentiation</title>
-
+                <title>Choose a candidate</title>
                 <statement>
+                    <p>Which of the following candidates has the most promising form? Explain your prediction.</p>
                     <p>
-                        Distribute the following functions
-                        among your group members.
                         <md>
-                            <mrow>
-                                f_1(x)\amp=x^2,
-                            </mrow>
-                            <mrow>
-                                f_2(x)\amp=e^{3x},
-                            </mrow>
-                            <mrow>
-                                f_3(x)\amp=\cos(2x),
-                            </mrow>
-                            <mrow>
-                                f_4(x)\amp=xe^{3x}.
-                            </mrow>
+                            <mrow>\text{A:}\quad y_p=Ax,\qquad \text{B:}\quad y_p=Ax+B,\qquad \text{C:}\quad y_p = Ae^x</mrow>
                         </md>
                     </p>
+                </statement>
+            </task>
+            <task workspace="2in">
+                <title>Test the candidates</title>
+                <statement>
+                    <p>Assign the candidates among your group members. Substitute each into the original equation. Is it possible to choose coefficients so that the two sides agree for every <m>x</m>? Show the resulting algebraic equations.</p>
+                </statement>
+            </task>
+            <task workspace="2in">
+                <title>Finish solving the equation</title>
+                <statement>
+                    <p>Use the successful candidate to find a particular solution. Then find the homogeneous solution and write the general solution.</p>
+                </statement>
+            </task>
+            <task workspace="0.5in">
+                <title>Explain</title>
+                <statement>
+                    <p>Why did matching coefficients convert this differential equation into an algebra problem? Why would matching at just one value of <m>x</m> be insufficient?</p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
 
+    <!--INVESTIGATION 3-->
+
+    <page>
+        <exercise xml:id="SO2-investigation-3">
+            <title>Investigation: How Does the Forcing Term Suggest a Candidate?</title>
+            <task workspace="1.5in">
+                <title>Investigate differentiation</title>
+                <statement>
+                    <p>Distribute the four functions below among your group. Differentiate your assigned function three times and then share the types of functions that appear.</p>
                     <p>
-                        Differentiate your assigned function
-                        three times. Identify the types of
-                        functions appearing in the original
-                        function and its derivatives.
+                        <md>
+                            <mrow>x^2,\qquad e^{3x},\qquad \cos(2x),\qquad xe^{3x}.</mrow>
+                        </md>
                     </p>
                 </statement>
-
             </task>
-
-            <task workspace="1.25in">
-
-                <title>Construct Candidates</title>
-
+            <task workspace=".25in">
+                <title>Construct candidates</title>
                 <statement>
-                    <p>
-                        Based on your observations, propose
-                        an initial particular-solution
-                        candidate for each forcing term.
-                    </p>
-
-                    <p>
-                        Do not yet account for overlap
-                        with homogeneous solutions.
-                    </p>
-
-                    <tabular>
+                    <p>Propose an ordinary particular-solution candidate for each forcing term. Do not check for overlap with homogeneous solutions yet.</p>
+                    <tabular halign="center" width="100%">
+                        <col width="10%"/>
+                        <col width="90%"/>
+                        
                         <row header="yes" bottom="minor">
-                            <cell>Forcing term</cell>
-                            <cell>Initial candidate</cell>
+                            <cell halign="center">Forcing term</cell>
+                            <cell halign="center"><p>Candidate</p></cell>
                         </row>
                         <row>
-                            <cell><m>5</m></cell>
-                            <cell/>
+                            <cell>
+                                <m>5</m>
+                            </cell>
+                            <cell><m>\cs</m></cell>
                         </row>
                         <row>
-                            <cell><m>x^2+1</m></cell>
-                            <cell/>
+                            <cell>
+                                <m>x^2+1</m>
+                            </cell>
+                            <cell><m>\cs</m></cell>
                         </row>
                         <row>
-                            <cell><m>4e^{3x}</m></cell>
-                            <cell/>
+                            <cell>
+                                <m>4e^{3x}</m>
+                            </cell>
+                            <cell><m>\cs</m></cell>
                         </row>
                         <row>
-                            <cell><m>\sin(2x)</m></cell>
-                            <cell/>
+                            <cell>
+                                <m>\sin(2x)</m>
+                            </cell>
+                            <cell><m>\cs</m></cell>
                         </row>
                         <row>
-                            <cell><m>xe^{3x}</m></cell>
-                            <cell/>
+                            <cell>
+                                <m>xe^{3x}</m>
+                            </cell>
+                            <cell><m>\cs</m></cell>
                         </row>
                         <row>
-                            <cell><m>e^{-x}\cos(2x)</m></cell>
-                            <cell/>
+                            <cell>
+                                <m>e^{-x}\cos(2x)</m>
+                            </cell>
+                            <cell><m>\cs</m></cell>
                         </row>
                     </tabular>
                 </statement>
-
             </task>
-
-            <task workspace="0.75in">
-
-                <title>Discuss</title>
-
+            <task workspace="1in">
+                <title>Explain the pattern</title>
                 <statement>
-                    <p>
-                        Why should a candidate for a
-                        sinusoidal forcing term generally
-                        contain both a sine function and
-                        a cosine function?
-                    </p>
-
-                    <p>
-                        Why should a polynomial candidate
-                        generally contain all lower-degree
-                        terms?
-                    </p>
+                    <p>Why should a sinusoidal candidate usually contain both sine and cosine? Why should a polynomial candidate contain all lower-degree terms, even if the forcing term does not?</p>
+                    <p>What property under differentiation do all of these candidate families share?</p>
                 </statement>
-
             </task>
-
-            <task workspace="0.5in">
-
-                <title>Generalize</title>
-
-                <statement>
-                    <p>
-                        Identify the common property of
-                        these candidate families that makes
-                        them useful for the method of
-                        undetermined coefficients.
-                    </p>
-                </statement>
-
-            </task>
-
         </exercise>
-
     </page>
 
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 4: OVERLAP                      -->
-    <!-- ============================================== -->
-
+    <!--PRACTICE 1-->
     <page>
+        <exercise xml:id="SO2-practice-1">
+            <title>Practice: Polynomial and Exponential Forcing</title>
+            <introduction>
+                <p>For each equation, find the associated homogeneous solution, construct a suitable particular-solution candidate, determine its coefficients, and write the general solution.</p>
+            </introduction>
+            <task workspace="2.4in">
+                <title>Polynomial forcing</title>
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>y''+2y'+y=x^2.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="2.4in">
+                <title>Exponential forcing</title>
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>y''-y=6e^{2x}.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="0.5in">
+                <title>Check your reasoning</title>
+                <statement>
+                    <p>Why does the repeated characteristic root in the first equation NOT require a modification of the ordinary polynomial candidate?</p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
 
+    <!--PRACTICE 2-->
+    <page>
+        <exercise xml:id="SO2-practice-2">
+            <title>Practice: Sinusoidal and Product Forcing</title>
+            <introduction>
+                <p>For each equation, find the associated homogeneous solution, construct a suitable particular-solution candidate, determine its coefficients, and write the general solution.</p>
+                <p>Before solving, compare the forms of your candidates with a partner.</p>
+            </introduction>
+            <task workspace="2.4in">
+                <title>Sinusoidal forcing</title>
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>y''+2y'+2y=5\sin x.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="2.4in">
+                <title>Product forcing</title>
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>y''+y=(2x+4)e^x.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="0.5in">
+                <title>Check</title>
+                <statement>
+                    <p>In each problem, substitute your particular solution back into the equation to verify it.</p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <!--INVESTIGATION 4-->
+    <page>
         <exercise xml:id="SO2-investigation-4">
-
-            <title>When an Ordinary Candidate Fails</title>
-
+            <title>Investigation: Why Does Overlap Require Multiplication by x?</title>
             <introduction>
-
+                <p>Compare these equations. Their forcing functions are identical, but their characteristic polynomials differ.</p>
                 <p>
-                    Consider the family of differential
-                    equations
                     <md>
-                        y''-y=e^{kx},
+                        <mrow>\text{A:}\amp \amp y''-y\amp=4e^{2x},</mrow>
+                        <mrow>\text{B:}\amp \amp y''-4y\amp=4e^{2x},</mrow>
+                        <mrow>\text{C:}\amp \amp y''-4y'+4y\amp=4e^{2x}.</mrow>
                     </md>
-                    where <m>k</m> is a constant.
                 </p>
-
             </introduction>
-
-            <task workspace="0.75in">
-
-                <title>Predict</title>
-
+            <task workspace="2.5in">
+                <title>Diagnose the overlap</title>
                 <statement>
-                    <p>
-                        Determine the associated homogeneous
-                        solution.
-                    </p>
-
-                    <p>
-                        For which values of <m>k</m> might
-                        the candidate <m>y_p=Ae^{kx}</m>
-                        fail?
-                    </p>
+                    <p>Find the characteristic polynomials of all three equations. Determine the multiplicity of the root <m>r=2</m> in each (use zero if it is not a root).</p>
+                    <p>Try <m>y_p=Ae^{2x}</m> in each equation. Why does it fail in two of the equations?</p>
                 </statement>
-
             </task>
-
-            <task workspace="1in">
-
-                <title>Investigate</title>
-
+            <task workspace="3.75in">
+                <title>Use the SO1 substitution</title>
                 <statement>
-                    <p>
-                        Distribute the values
-                        <md>
-                            k=-1,\quad k=0,\quad k=1,
-                            \quad k=2
-                        </md>
-                        among your group members.
-                    </p>
-
-                    <p>
-                        For your assigned value, substitute
-                        <m>y_p=Ae^{kx}</m> into the
-                        differential equation and attempt
-                        to determine <m>A</m>.
-                    </p>
+                    <p>Recall from SO1 the substitution <m>y=e^{2x}v(x)</m>. Compute <m>y'</m> and <m>y''</m>. Assign the three equations among your group members; substitute and cancel the common exponential factor.</p>
+                    <p>Write the resulting differential equation for <m>v</m> in each case.</p>
                 </statement>
-
             </task>
-
-            <task workspace="1in">
-
-                <title>Explain the Failure</title>
-
+            <task workspace="3in">
+                <title>Find a particular solution</title>
                 <statement>
-                    <p>
-                        Substitute the general candidate
-                        <m>y_p=Ae^{kx}</m> into the
-                        differential equation.
-                    </p>
-
-                    <p>
-                        Explain the relationship between
-                        the resulting expression and the
-                        characteristic polynomial.
-                    </p>
+                    <p>For each equation for <m>v</m>, find the simplest polynomial solution: try a constant, then a linear term, then a quadratic term if necessary. Use it to recover <m>y_p</m> and write the general solution of each original equation.</p>
                 </statement>
-
             </task>
-
-            <task workspace="1.25in">
-
-                <title>Modify the Candidate</title>
-
-                <statement>
-                    <p>
-                        For each value of <m>k</m> for
-                        which the original candidate fails,
-                        investigate the modified candidate
-                        <md>
-                            y_p=Axe^{kx}.
-                        </md>
-                    </p>
-
-                    <p>
-                        Determine the corresponding
-                        particular solutions.
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="0.5in">
-
+            <task workspace="0.55in">
                 <title>Generalize</title>
-
                 <statement>
-                    <p>
-                        Explain why the difficulty arises
-                        from the relationship between the
-                        forcing term and the homogeneous
-                        solution family, rather than from
-                        the forcing term alone.
-                    </p>
+                    <p>Complete the following statement: if the forcing exponent is a characteristic root of multiplicity <m>s</m>, the ordinary exponential candidate must be multiplied by ______. Why does multiplying by <m>x</m> just once fail in Equation C?</p>
                 </statement>
-
             </task>
-
         </exercise>
-
     </page>
 
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 5: SUPERPOSITION                 -->
-    <!-- ============================================== -->
-
+    <!--PRACTICE 3-->
     <page>
-
-        <exercise xml:id="SO2-investigation-5">
-
-            <title>Decomposing Complicated Forcing Terms</title>
-
+        <exercise xml:id="SO2-practice-3">
+            <title>Practice: Single and Repeated Overlap</title>
             <introduction>
-
-                <p>
-                    Consider the differential equation
-                    <md>
-                        y''-4y=8x+4e^{2x}+5\cos x.
-                    </md>
-                </p>
-
+                <p>For each equation, determine the general solution. Explicitly identify how the characteristic roots determine the adjustment to your particular-solution candidate.</p>
             </introduction>
-
-            <task workspace="0.75in">
-
-                <title>Plan</title>
-
+            <task workspace="1.55in">
+                <title>Repeated exponential overlap</title>
                 <statement>
                     <p>
-                        Determine the associated homogeneous
-                        solution.
-                    </p>
-
-                    <p>
-                        Identify the different types of
-                        forcing terms and propose an
-                        appropriate particular-solution
-                        candidate for each.
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="1.75in">
-
-                <title>Investigate Collaboratively</title>
-
-                <statement>
-                    <p>
-                        Divide your group into three teams.
-                        Each team should determine a
-                        particular solution to one of
-                        the following equations.
                         <md>
-                            <mrow>
-                                \text{A:}\quad y''-4y\amp=8x,
-                            </mrow>
-                            <mrow>
-                                \text{B:}\quad y''-4y\amp=4e^{2x},
-                            </mrow>
-                            <mrow>
-                                \text{C:}\quad y''-4y\amp=5\cos x.
-                            </mrow>
-                        </md>
-                    </p>
-
-                    <p>
-                        Explain any modifications required
-                        by overlap with the homogeneous
-                        solution family.
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="0.75in">
-
-                <title>Combine</title>
-
-                <statement>
-                    <p>
-                        Combine your results to construct
-                        a particular solution to the
-                        original differential equation.
-                    </p>
-
-                    <p>
-                        Determine its general solution.
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="0.75in">
-
-                <title>Justify</title>
-
-                <statement>
-                    <p>
-                        Explain why adding the three
-                        particular solutions produces a
-                        particular solution to the original
-                        equation.
-                    </p>
-
-                    <p>
-                        Why is it unnecessary to multiply
-                        every candidate by <m>x</m> when
-                        only one forcing term overlaps
-                        with the homogeneous solution?
-                    </p>
-                </statement>
-
-            </task>
-
-        </exercise>
-
-    </page>
-
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 6: INITIAL CONDITIONS            -->
-    <!-- ============================================== -->
-
-    <page>
-
-        <exercise xml:id="SO2-investigation-6">
-
-            <title>Separating Initial Conditions from Forcing</title>
-
-            <introduction>
-
-                <p>
-                    Consider the initial value problem
-                    <md>
-                        y''+3y'+2y=4,
-                        \qquad y(0)=1,\qquad y'(0)=0.
-                    </md>
-                </p>
-
-            </introduction>
-
-            <task workspace="1.25in">
-
-                <title>Solve the Complete Problem</title>
-
-                <statement>
-                    <p>
-                        Determine the homogeneous and
-                        particular solutions.
-                    </p>
-
-                    <p>
-                        Apply the initial conditions to
-                        the complete solution to determine
-                        the arbitrary constants.
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="1.5in">
-
-                <title>Investigate an Alternative Decomposition</title>
-
-                <statement>
-                    <p>
-                        Divide your group into two teams.
-                    </p>
-
-                    <p>
-                        Team A should solve
-                        <md>
-                            u''+3u'+2u=0,
-                            \qquad u(0)=1,\qquad u'(0)=0.
-                        </md>
-                    </p>
-
-                    <p>
-                        Team B should solve
-                        <md>
-                            v''+3v'+2v=4,
-                            \qquad v(0)=0,\qquad v'(0)=0.
+                            <mrow>y''-6y'+9y=4e^{3x}.</mrow>
                         </md>
                     </p>
                 </statement>
-
             </task>
-
-            <task workspace="0.75in">
-
+            <task workspace="1.55in">
+                <title>Polynomial overlap</title>
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>y''-2y'=4x.</mrow>
+                        </md>
+                    </p>
+                    <p>Hint: A polynomial forcing term can be viewed as a polynomial multiplied by <m>e^{0x}</m>.</p>
+                </statement>
+            </task>
+            <task workspace="1.7in">
+                <title>Sinusoidal overlap</title>
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>y''+9y=6\sin(3x).</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="0.5in">
                 <title>Compare</title>
-
                 <statement>
-                    <p>
-                        Add the solutions obtained by
-                        Teams A and B. Compare the result
-                        with the solution obtained in the
-                        first task.
-                    </p>
+                    <p>Which characteristic root is relevant to each forcing term? Why is the entire ordinary candidate multiplied by the same power of <m>x</m>?</p>
                 </statement>
-
             </task>
-
-            <task workspace="0.75in">
-
-                <title>Interpret</title>
-
-                <statement>
-                    <p>
-                        Which component describes the
-                        influence of the initial conditions?
-                        Which describes the influence of
-                        the forcing term?
-                    </p>
-
-                    <p>
-                        Describe the long-term behavior of
-                        each component.
-                    </p>
-                </statement>
-
-            </task>
-
         </exercise>
-
     </page>
 
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 7: RESONANCE                     -->
-    <!-- ============================================== -->
-
+    <!--INVESTIGATION 5-->
     <page>
-
-        <exercise xml:id="SO2-investigation-7">
-
-            <title>When Forcing Changes the Nature of a Solution</title>
-
+        <exercise xml:id="SO2-investigation-5">
+            <title>Investigation: Decomposing Complicated Forcing Terms</title>
             <introduction>
-
+                <p>Consider the differential equation</p>
                 <p>
-                    Consider the initial value problems
                     <md>
-                        <mrow>
-                            \text{A:}\quad
-                            y''+4y\amp=6\cos x,
-                        </mrow>
-                        <mrow>
-                            \text{B:}\quad
-                            y''+4y\amp=8\cos(2x),
-                        </mrow>
-                    </md>
-                    both with zero initial conditions.
-                </p>
-
-                <p>
-                    Their respective solutions are
-                    <md>
-                        <mrow>
-                            y_A\amp=2\cos x-2\cos(2x),
-                        </mrow>
-                        <mrow>
-                            y_B\amp=2x\sin(2x).
-                        </mrow>
+                        <mrow>y''-4y=8x+4e^{2x}+5\cos x.</mrow>
                     </md>
                 </p>
-
             </introduction>
-
-            <task workspace="0.75in">
-
-                <title>Compare the Forcing Terms</title>
-
-                <statement>
-                    <p>
-                        Determine the characteristic roots
-                        shared by both equations.
-                    </p>
-
-                    <p>
-                        Explain why the second equation
-                        requires a modification to its
-                        ordinary particular-solution
-                        candidate while the first does not.
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="0.75in">
-
-                <title>Compare Solution Behavior</title>
-
-                <statement>
-                    <p>
-                        Determine whether each solution
-                        remains bounded as <m>x\to\infty</m>.
-                    </p>
-
-                    <p>
-                        Identify functions that bound the
-                        oscillations of each solution.
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="0.75in">
-
-                <title>Interpret</title>
-
-                <statement>
-                    <p>
-                        Both forcing functions are bounded.
-                        Why does this not guarantee that
-                        both solutions are bounded?
-                    </p>
-
-                    <p>
-                        Explain the relationship between
-                        the characteristic roots, overlap,
-                        and resonance.
-                    </p>
-                </statement>
-
-            </task>
-
-        </exercise>
-
-    </page>
-
-
-    <!-- ============================================== -->
-    <!-- INVESTIGATION 8: SYNTHESIS                     -->
-    <!-- ============================================== -->
-
-    <page>
-
-        <exercise xml:id="SO2-synthesis">
-
-            <title>Collective Synthesis</title>
-
-            <task workspace="1in">
-
-                <title>Connect the Ideas</title>
-
-                <statement>
-                    <p>
-                        Construct a diagram connecting the
-                        following concepts.
-                        <ul>
-                            <li>
-                                <p>Associated homogeneous equation</p>
-                            </li>
-                            <li>
-                                <p>Characteristic roots</p>
-                            </li>
-                            <li>
-                                <p>Forcing term</p>
-                            </li>
-                            <li>
-                                <p>Particular-solution candidate</p>
-                            </li>
-                            <li>
-                                <p>Overlap and root multiplicity</p>
-                            </li>
-                            <li>
-                                <p>Undetermined coefficients</p>
-                            </li>
-                            <li>
-                                <p>Superposition</p>
-                            </li>
-                            <li>
-                                <p>General solution</p>
-                            </li>
-                        </ul>
-                    </p>
-
-                    <p>
-                        Explain the mathematical relationships
-                        represented by the connections in
-                        your diagram.
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="0.75in">
-
-                <title>Evaluate a Claim</title>
-
-                <statement>
-                    <p>
-                        A student claims that the forcing
-                        term completely determines the
-                        form of the particular-solution
-                        candidate.
-                    </p>
-
-                    <p>
-                        Evaluate this claim using examples
-                        from today's investigations.
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="0.75in">
-
-                <title>Look Ahead</title>
-
-                <statement>
-                    <p>
-                        Consider the initial value problem
-                        <md>
-                            y''+3y'+2y=e^x,
-                            \qquad y(0)=2,\qquad y'(0)=1.
-                        </md>
-                    </p>
-
-                    <p>
-                        Without solving the problem, describe
-                        how you would approach it using
-                        undetermined coefficients.
-                    </p>
-
-                    <p>
-                        Recall our work with Laplace
-                        transforms in FO3. What might be
-                        advantageous about transforming
-                        this entire initial value problem
-                        into an algebraic equation?
-                    </p>
-                </statement>
-
-            </task>
-
-        </exercise>
-
-    </page>
-
-
-    <!-- ============================================== -->
-    <!-- EXTENSION 1: HIGHER-ORDER EQUATIONS            -->
-    <!-- ============================================== -->
-
-    <page>
-
-        <exercise xml:id="SO2-extension-1">
-
-            <title>Extension: Higher-Order Nonhomogeneous Equations</title>
-
-            <introduction>
-
-                <p>
-                    Consider the differential equation
-                    <md>
-                        y'''-4y'=8e^{2x}+4.
-                    </md>
-                </p>
-
-            </introduction>
-
-            <task workspace="1in">
-
-                <title>Determine the Homogeneous Solution</title>
-
-                <statement>
-                    <p>
-                        Determine the characteristic
-                        polynomial, its roots, and the
-                        associated homogeneous solution.
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="1in">
-
-                <title>Plan the Particular Solution</title>
-
-                <statement>
-                    <p>
-                        Identify the characteristic root
-                        corresponding to each forcing term.
-                    </p>
-
-                    <p>
-                        Construct an appropriate candidate
-                        for each component of the
-                        particular solution.
-                    </p>
-                </statement>
-
-            </task>
-
             <task workspace="2in">
-
-                <title>Determine the Coefficients</title>
-
+                <title>Plan together</title>
                 <statement>
+                    <p>Find the associated homogeneous solution. Propose an appropriate particular-solution candidate for each of the three forcing terms, including any modification for overlap.</p>
+                </statement>
+            </task>
+            <task workspace="3in">
+                <title>Solve collaboratively</title>
+                <statement>
+                    <p>Assign one of the following equations to each group member or team. Find its particular solution, then explain your calculation to the group.</p>
                     <p>
-                        Substitute your candidates into
-                        the appropriate differential
-                        equations and determine their
-                        coefficients.
+                        <md>
+                            <mrow>\text{A:}\quad y''-4y\amp=8x,</mrow>
+                            <mrow>\text{B:}\quad y''-4y\amp=4e^{2x},</mrow>
+                            <mrow>\text{C:}\quad y''-4y\amp=5\cos x.</mrow>
+                        </md>
                     </p>
                 </statement>
-
             </task>
-
-            <task workspace="0.75in">
-
-                <title>Combine and Generalize</title>
-
+            <task workspace=".25in">
+                <title>Combine</title>
                 <statement>
-                    <p>
-                        Construct the general solution.
-                    </p>
-
-                    <p>
-                        Which aspects of the solution
-                        method depend on the order of
-                        the differential equation?
-                        Which aspects do not?
-                    </p>
+                    <p>Construct the general solution to the original equation. Which parts of your solution can be combined by superposition, and why?</p>
                 </statement>
-
             </task>
-
+            <task workspace="0.6in">
+                <title>Transfer</title>
+                <statement>
+                    <p>If two terms in a forcing function require the same type of candidate, why might combining them before choosing the candidate simplify your work? Give an example.</p>
+                </statement>
+            </task>
         </exercise>
-
     </page>
 
-
-    <!-- ============================================== -->
-    <!-- EXTENSION 2: REPEATED OVERLAP                  -->
-    <!-- ============================================== -->
-
+    <!--PRACTICE 4-->
     <page>
+        <exercise xml:id="SO2-practice-ivp">
+            <title>Practice: Initial Value Problems</title>
+            <task workspace="2.7in">
+                <title>Solve an initial value problem</title>
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>y''-y=2e^x,\qquad y(0)=2,\qquad y'(0)=1.</mrow>
+                        </md>
+                    </p>
+                    <p>Find the general solution first. Then impose both initial conditions to determine the solution of the IVP.</p>
+                </statement>
+            </task>
+            <task workspace="2.5in">
+                <title>Apply the method again</title>
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>y''+3y'+2y=e^x,\qquad y(0)=2,\qquad y'(0)=1.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="0.55in">
+                <title>Reflect</title>
+                <statement>
+                    <p>At what stage should initial conditions enter a solution by undetermined coefficients? Why must they be imposed on the full solution rather than only on <m>y_h</m>?</p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
 
-        <exercise xml:id="SO2-extension-2">
-
-            <title>Extension: When Multiplication by x Is Not Enough</title>
-
+    <!--PRACTICE 5-->
+    <page>
+        <exercise xml:id="SO2-practice-5">
+            <title>Practice: Higher-Order Nonhomogeneous Equations</title>
             <introduction>
-
+                <p>The same ideas apply to differential equations of higher order. Consider</p>
                 <p>
-                    Consider the differential equation
                     <md>
-                        y''-6y'+9y=4e^{3x}.
+                        <mrow>y'''-4y'=8e^{2x}+4.</mrow>
                     </md>
                 </p>
-
             </introduction>
-
-            <task workspace="0.75in">
-
-                <title>Identify the Overlap</title>
-
+            <task workspace="0.9in">
+                <title>Determine the homogeneous solution</title>
                 <statement>
-                    <p>
-                        Determine the associated homogeneous
-                        solution.
-                    </p>
-
-                    <p>
-                        Explain why neither <m>Ae^{3x}</m>
-                        nor <m>Axe^{3x}</m> can produce a
-                        particular solution.
-                    </p>
+                    <p>Factor the characteristic polynomial. Find the roots and the associated homogeneous solution.</p>
                 </statement>
-
             </task>
-
-            <task workspace="1.25in">
-
-                <title>Modify the Candidate</title>
-
+            <task workspace="2in">
+                <title>Construct the particular solution</title>
                 <statement>
-                    <p>
-                        Propose an appropriate modified
-                        candidate and determine the
-                        coefficient required to obtain
-                        a particular solution.
-                    </p>
-
-                    <p>
-                        Construct the general solution.
-                    </p>
+                    <p>Identify the characteristic root associated with each forcing term and select the two modified candidates. Find the coefficients in your candidates.</p>
                 </statement>
-
             </task>
-
-            <task workspace="1.25in">
-
-                <title>Explain the Modification</title>
-
+            <task workspace="0.7in">
+                <title>Finish</title>
                 <statement>
-                    <p>
-                        Let <m>D</m> denote differentiation.
-                        Show that
-                        <md>
-                            (D-3)[e^{3x}v(x)]=e^{3x}v'(x).
-                        </md>
-                    </p>
-
-                    <p>
-                        Use this relationship to explain
-                        why
-                        <md>
-                            (D-3)^2[e^{3x}v(x)]
-                            =e^{3x}v''(x).
-                        </md>
-                    </p>
-
-                    <p>
-                        What does this tell you about
-                        the required form of <m>v</m>?
-                    </p>
+                    <p>Write the general solution. How many arbitrary constants should it contain, and why?</p>
                 </statement>
-
             </task>
-
-            <task workspace="1in">
-
-                <title>Generalize</title>
-
+            <task workspace="1.4in">
+                <title>Transfer</title>
                 <statement>
+                    <p>If time permits, solve the following third-order equation independently.</p>
                     <p>
-                        Suppose a constant-coefficient
-                        differential equation has
-                        characteristic polynomial
                         <md>
-                            P(r)=(r-3)^4(r+1).
-                        </md>
-                    </p>
-
-                    <p>
-                        Propose appropriate candidates
-                        for particular solutions when
-                        the forcing term is each of
-                        the following.
-                        <md>
-                            <mrow>g_1(x)\amp=e^{3x},</mrow>
-                            <mrow>g_2(x)\amp=xe^{3x},</mrow>
-                            <mrow>g_3(x)\amp=e^{-x},</mrow>
-                            <mrow>g_4(x)\amp=e^{2x}.</mrow>
+                            <mrow>y'''-2y''+y'=3e^x.</mrow>
                         </md>
                     </p>
                 </statement>
-
             </task>
-
         </exercise>
-
     </page>
 
-
-    <!-- ============================================== -->
-    <!-- EXTENSION 3: COMPUTATIONAL PRACTICE            -->
-    <!-- ============================================== -->
-
+    <!--SYNTHESIS-->
     <page>
-
-        <exercise xml:id="SO2-extension-3">
-
-            <title>Extension: Computational Practice</title>
-
+        <exercise xml:id="SO2-synthesis">
+            <title>Synthesis: Diagnose and Correct Errors</title>
             <introduction>
-
-                <p>
-                    For each differential equation,
-                    determine the general solution.
-                    Identify any required modification
-                    to the ordinary particular-solution
-                    candidate before computing its
-                    coefficients.
-                </p>
-
+                <p>Each student below has made a mistake in choosing or using a particular-solution candidate. Identify the error and correct the candidate or argument.</p>
             </introduction>
-
-            <task workspace="1.5in">
-
-                <title>Polynomial Forcing</title>
-
+            <task workspace="1.2in">
+                <title>Student A</title>
                 <statement>
-                    <p>
-                        <md>
-                            y''+2y'+y=x^2.
-                        </md>
-                    </p>
+                    <p>For <m>y''+2y'+y=x^2</m>, Student A chooses <m>y_p=Ax^2</m>.</p>
                 </statement>
-
             </task>
-
-            <task workspace="1.5in">
-
-                <title>Exponential Forcing</title>
-
+            <task workspace="1.2in">
+                <title>Student B</title>
                 <statement>
-                    <p>
-                        <md>
-                            y''-y=6e^{2x}.
-                        </md>
-                    </p>
+                    <p>For <m>y''-6y'+9y=e^{3x}</m>, Student B chooses <m>y_p=Axe^{3x}</m>.</p>
                 </statement>
-
             </task>
-
-            <task workspace="1.5in">
-
-                <title>Sinusoidal Forcing</title>
-
+            <task workspace="1.2in">
+                <title>Student C</title>
                 <statement>
-                    <p>
-                        <md>
-                            y''+2y'+2y=5\sin x.
-                        </md>
-                    </p>
+                    <p>For <m>y''+4y=\cos(2x)</m>, Student C says that no particular solution exists because both <m>\cos(2x)</m> and <m>\sin(2x)</m> are homogeneous solutions.</p>
                 </statement>
-
             </task>
-
+            <task workspace="1.2in">
+                <title>Student D</title>
+                <statement>
+                    <p>For <m>y''-4y=3x+e^{2x}</m>, Student D finds two particular solutions for the individual forcing terms and multiplies them together to form a particular solution for the entire equation.</p>
+                </statement>
+            </task>
+            <task workspace=".5in">
+                <title>Make a decision</title>
+                <statement>
+                    <p>Describe a procedure that would allow you to solve an unfamiliar equation by undetermined coefficients. Explain which steps depend on the forcing term and which depend on the characteristic polynomial.</p>
+                </statement>
+            </task>
         </exercise>
-
     </page>
 
-
-    <!-- ============================================== -->
-    <!-- EXTENSION 4: REVERSE ENGINEERING               -->
-    <!-- ============================================== -->
-
+    <!--EXTENSION 1-->
     <page>
-
-        <exercise xml:id="SO2-extension-4">
-
-            <title>Extension: Reverse Engineering and Limitations</title>
-
-            <task workspace="1in">
-
-                <title>Construct a Forcing Term</title>
-
+        <exercise xml:id="SO2-extension-1">
+            <title>Extension: Separating Initial Conditions and Forcing</title>
+            <introduction>
+                <p>Consider the initial value problem</p>
+                <p>
+                    <md>
+                        <mrow>y''+3y'+2y=4,\qquad y(0)=1,\qquad y'(0)=0.</mrow>
+                    </md>
+                </p>
+            </introduction>
+            <task workspace="1.6in">
+                <title>Solve directly</title>
                 <statement>
-                    <p>
-                        Determine the forcing function
-                        <m>g(x)</m> for which
-                        <md>
-                            y=c_1e^x+c_2e^{-x}+xe^x
-                        </md>
-                        is the general solution to
-                        <md>
-                            y''-y=g(x).
-                        </md>
-                    </p>
+                    <p>Use undetermined coefficients to solve the given IVP.</p>
                 </statement>
-
             </task>
-
-            <task workspace="1in">
-
-                <title>Construct a Differential Equation</title>
-
+            <task workspace="1.8in">
+                <title>Decompose the problem</title>
                 <statement>
+                    <p>Divide into two teams. Team A solves the equation with the original initial conditions but no forcing. Team B solves the equation with the original forcing but zero initial conditions.</p>
                     <p>
-                        Construct a second-order linear
-                        nonhomogeneous constant-coefficient
-                        differential equation whose general
-                        solution is
                         <md>
-                            y=c_1\cos(2x)+c_2\sin(2x)+3x.
+                            <mrow>\text{A:}\quad u''+3u'+2u=0,\quad u(0)=1,\quad u'(0)=0,</mrow>
+                            <mrow>\text{B:}\quad v''+3v'+2v=4,\quad v(0)=0,\quad v'(0)=0.</mrow>
                         </md>
                     </p>
                 </statement>
-
             </task>
-
             <task workspace="1in">
-
-                <title>Construct an Example of Overlap</title>
-
+                <title>Interpret</title>
                 <statement>
-                    <p>
-                        Construct a linear nonhomogeneous
-                        differential equation for which
-                        the ordinary particular-solution
-                        candidate must be multiplied by
-                        <m>x^2</m>.
-                    </p>
-
-                    <p>
-                        Exchange your equation with another
-                        group and determine its general
-                        solution.
-                    </p>
+                    <p>Show that <m>u+v</m> gives the original solution. Which component describes the effect of initial conditions and which describes the effect of forcing? What is the long-term behavior of each?</p>
                 </statement>
-
             </task>
-
-            <task workspace="1in">
-
-                <title>Investigate the Limitations</title>
-
-                <statement>
-                    <p>
-                        Consider the forcing functions
-                        <md>
-                            <mrow>g_1(x)\amp=e^{2x},</mrow>
-                            <mrow>g_2(x)\amp=\ln x,</mrow>
-                            <mrow>g_3(x)\amp=\frac1x.</mrow>
-                        </md>
-                    </p>
-
-                    <p>
-                        Differentiate each function several
-                        times.
-                    </p>
-
-                    <p>
-                        Explain why the method of
-                        undetermined coefficients is
-                        naturally suited to the first
-                        forcing function but not to the
-                        other two.
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="0.5in">
-
-                <title>Reflect</title>
-
-                <statement>
-                    <p>
-                        Does the failure of a particular
-                        solution method imply that a
-                        differential equation has no
-                        solution? Explain.
-                    </p>
-                </statement>
-
-            </task>
-
         </exercise>
-
     </page>
 
+    <!--EXTENSION 2-->
+    <page>
+        <exercise xml:id="SO2-extension-2">
+            <title>Extension: Resonance</title>
+            <introduction>
+                <p>Compare the following equations, both with initial conditions <m>y(0)=y'(0)=0</m>.</p>
+                <p>
+                    <md>
+                        <mrow>\text{A:}\quad y''+4y\amp=6\cos x,</mrow>
+                        <mrow>\text{B:}\quad y''+4y\amp=8\cos(2x).</mrow>
+                    </md>
+                </p>
+            </introduction>
+            <task workspace="2in">
+                <title>Predict</title>
+                <statement>
+                    <p>Find the characteristic roots. Which equation requires an adjustment to the ordinary candidate? Explain.</p>
+                </statement>
+            </task>
+            <task workspace="3.5in">
+                <title>Solve</title>
+                <statement>
+                    <p>Solve both initial value problems. Compare how the particular-solution candidates differ.</p>
+                </statement>
+            </task>
+            <task workspace=".25in">
+                <title>Interpret</title>
+                <statement>
+                    <p>Which solution remains bounded as <m>x\to\infty</m>? Find bounds for the oscillations of each solution on <m>x\geq 0</m>. Explain why bounded forcing does not necessarily give bounded solutions.</p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <!--EXTENSION 3-->
+    <!--<page>
+        <exercise xml:id="SO2-extension-3">
+            <title>Extension: Understanding Arbitrary Multiplicity</title>
+            <introduction>
+                <p>Let <m>D</m> denote differentiation and let <m>P(r)</m> be the characteristic polynomial of a constant-coefficient equation.</p>
+            </introduction>
+            <task workspace="1.2in">
+                <title>An operator identity</title>
+                <statement>
+                    <p>Use the product rule to verify</p>
+                    <p>
+                        <md>
+                            <mrow>(D-a)[e^{ax}v(x)]=e^{ax}v'(x).</mrow>
+                        </md>
+                    </p>
+                    <p>Explain why the same calculation can be repeated to obtain</p>
+                    <p>
+                        <md>
+                            <mrow>(D-a)^s[e^{ax}v(x)]=e^{ax}v^{(s)}(x).</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="1.5in">
+                <title>Predict from the characteristic polynomial</title>
+                <statement>
+                    <p>Suppose</p>
+                    <p>
+                        <md>
+                            <mrow>P(r)=(r-3)^4(r+1).</mrow>
+                        </md>
+                    </p>
+                    <p>Construct suitable particular-solution candidates for each of the following forcing terms.</p>
+                    <p>
+                        <md>
+                            <mrow>e^{3x},\qquad xe^{3x},\qquad e^{-x},\qquad e^{2x}.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="1.1in">
+                <title>Connect the theory</title>
+                <statement>
+                    <p>
+            Suppose <m>P(r)=(r-a)^sQ(r)</m> where <m>Q(a)\neq 0</m>. By substituting <m>y=e^{ax}v(x)</m>, explain why a polynomial of degree less than <m>s</m> for <m>v</m> cannot produce nonzero constant forcing after the exponential factor is cancelled.
+        </p>
+                    <p>Why can a term proportional to <m>x^s e^{ax}</m> produce the forcing <m>e^{ax}</m>?</p>
+                </statement>
+            </task>
+        </exercise>
+    </page>-->
+    
+    <!--EXTENSION 4-->
+    <page>
+        <exercise xml:id="SO2-extension-4">
+            <title>Extension: Mixed Computational Practice</title>
+            <introduction>
+                <p>For each equation, find the associated homogeneous solution, construct a suitable particular-solution candidate, determine its coefficients, and write the general solution.</p>
+                <p>For the final problem, also apply the initial conditions.</p>
+            </introduction>
+            <task workspace="1.6in">
+                <title>Nonmonic equation</title>
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>2y''+y'-y=6x-1.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="1.8in">
+                <title>Product forcing with overlap</title>
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>y''-y=(4x+2)e^x.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="1.8in">
+                <title>Higher-order initial value problem</title>
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>y'''-y'=2,</mrow>
+                            <mrow>y(0)=0,\qquad y'(0)=0,\qquad y''(0)=0.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
+
+    <!--EXTENSION 5-->
+    <page>
+        <exercise xml:id="SO2-extension-5">
+            <title>Extension: Reverse Engineering and Limitations</title>
+            <task workspace="0.9in">
+                <title>Recover a forcing term</title>
+                <statement>
+                    <p>Find <m>g(x)</m> such that the following family is the general solution to <m>y''-y=g(x)</m>.</p>
+                    <p>
+                        <md>
+                            <mrow>y=c_1e^x+c_2e^{-x}+xe^x.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="0.9in">
+                <title>Construct an equation</title>
+                <statement>
+                    <p>Construct a second-order constant-coefficient nonhomogeneous differential equation with general solution</p>
+                    <p>
+                        <md>
+                            <mrow>y=c_1\cos(2x)+c_2\sin(2x)+3x.</mrow>
+                        </md>
+                    </p>
+                </statement>
+            </task>
+            <task workspace="1.2in">
+                <title>Create an overlap problem</title>
+                <statement>
+                    <p>Construct a nonhomogeneous equation in which the ordinary candidate must be multiplied by <m>x^2</m>. Exchange your equation with another group and find its general solution.</p>
+                </statement>
+            </task>
+            <task workspace="0.9in">
+                <title>Recognize a limitation</title>
+                <statement>
+                    <p>Differentiate each of <m>e^{2x}</m>, <m>\ln x</m>, and <m>1/x</m> several times (take <m>x&gt;0</m>). Which admits the familiar finite family of candidate functions closed under differentiation?</p>
+                    <p>Does the failure of undetermined coefficients imply that no solution exists? Explain.</p>
+                </statement>
+            </task>
+        </exercise>
+    </page>
 </worksheet>

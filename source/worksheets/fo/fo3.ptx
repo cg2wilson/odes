@@ -1,62 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<worksheet xml:id="worksheet-FO3"
-           xmlns:xi="http://www.w3.org/2001/XInclude">
-
+<worksheet xml:id="worksheet-FO3" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>FO3: The Laplace Transform (First-Order Equations)</title>
 
     <introduction>
-
         <objectives>
             <ul>
                 <li>
                     <p>
-                        I can use the Laplace transform to solve
-                        first-order, linear differential equations
-                        with or without forcing terms.
+                        I can use the Laplace transform to solve first-order,
+                        linear differential equations with or without forcing
+                        terms.
                     </p>
                 </li>
             </ul>
         </objectives>
 
         <p>
-            In FO2, we developed a technique for determining
-            solutions to differential equations by exploiting
-            relationships between the independent and dependent
-            variables.
+            In FO2, we developed a technique for determining solutions to
+            differential equations by exploiting relationships between the
+            independent and dependent variables.
         </p>
 
         <p>
-            We now investigate a technique that changes the
-            mathematical representation of the problem itself.
-            Rather than working directly with a differential
-            equation, we will transform the equation into an
-            algebraic equation, solve that equation, and recover
-            a solution to the original problem.
+            We now investigate a technique that changes the mathematical
+            representation of the problem itself.
+            Rather than working directly with a differential equation, we will
+            transform the equation into an algebraic equation, solve that
+            equation, and recover a solution to the original problem.
         </p>
 
         <p>
-            Throughout these investigations, attend to the
-            relationships between the different representations
-            and the mathematical properties that allow us to
-            move between them.
+            Throughout these investigations, attend to the relationships between
+            the different representations and the mathematical properties that
+            allow us to move between them.
         </p>
-
     </introduction>
-
-
     <!-- CORE INVESTIGATION 1 -->
-
     <page>
         <exercise xml:id="FO3-investigation-1">
-
             <title>Changing Mathematical Representations</title>
 
             <introduction>
-
                 <p>
-                    Recall that the Laplace transform of a
-                    function <m>f</m> is defined by
+                    Recall that the Laplace transform of a function <m>f</m> is
+                    defined by
                     <md>
                         <mrow>
                             \mathcal{L}\{f(t)\}
@@ -77,18 +65,21 @@
                         <cell>Function</cell>
                         <cell>Formula</cell>
                     </row>
+
                     <row>
                         <cell>A</cell>
                         <cell><m>f(t)=1</m></cell>
                         <cell>D</cell>
                         <cell><m>f(t)=\cos(2t)</m></cell>
                     </row>
+
                     <row>
                         <cell>B</cell>
                         <cell><m>f(t)=t</m></cell>
                         <cell>E</cell>
                         <cell><m>f(t)=\sin(2t)</m></cell>
                     </row>
+
                     <row>
                         <cell>C</cell>
                         <cell><m>f(t)=e^{-2t}</m></cell>
@@ -96,9 +87,8 @@
                         <cell><m>f(t)=3+2e^{-2t}</m></cell>
                     </row>
                 </tabular>
-
             </introduction>
-
+            <!-- 
             <task workspace="0.5in">
                 <title>Interpret the Definition</title>
 
@@ -117,94 +107,109 @@
                     </p>
                 </statement>
             </task>
-
-            <task workspace="0.75in">
+-->
+            <task workspace="1.5in">
                 <title>Investigate Convergence</title>
 
                 <statement>
                     <p>
-                        Consider the Laplace transform of
-                        <m>f(t)=e^{2t}</m>.
+                        Consider the Laplace transform of <m>f(t)=e^{2t}</m>.
                     </p>
 
                     <p>
-                        The following graphs represent the
-                        integrand <m>e^{-st}e^{2t}</m> for
-                        three different values of <m>s</m>.
+                        The following graphs represent the integrand
+                        <m>e^{-st}e^{2t}</m> for three different values of
+                        <m>s</m>.
                     </p>
 
                     <figure>
-                        <image width="100%">
-                            <xi:include href="img/fo3-convergence.xml"/>
-                        </image>
+                        <image width="100%"><xi:include href="img/fo3-convergence.xml"/></image>
                     </figure>
 
                     <p>
-                        Determine which of the three corresponding
-                        improper integrals converge.
+                        Determine which of the three corresponding improper
+                        integrals converge.
                     </p>
 
                     <p>
-                        More generally, for which real values
-                        of <m>s</m> does the Laplace transform
-                        of <m>e^{2t}</m> exist?
+                        More generally, for which real values of <m>s</m> does
+                        the Laplace transform of <m>e^{2t}</m> exist?
                     </p>
                 </statement>
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="3in">
                 <title>Compute and Compare</title>
 
                 <statement>
                     <p>
-                        Distribute Functions A through F among
-                        your group members. Use the definition,
-                        known transform pairs, or properties of
-                        the Laplace transform to determine
-                        their transforms.
+                        Distribute Functions A through F among your group
+                        members.
+                        Use the definition, known transform pairs, or properties
+                        of the Laplace transform to determine their transforms.
                     </p>
 
-                    <tabular>
+                    <tabular halign="center" width="100%">
+                        <col width="10%"/>
+                        <col width="45%"/>
+                        <col width="45%"/>
                         <row header="yes" bottom="minor">
-                            <cell>Function</cell>
-                            <cell>Laplace Transform</cell>
-                            <cell>Method Used</cell>
+                            <cell>
+                                <p>
+                                    Function
+                                </p>
+                            </cell>
+                            <cell>
+                                <p>
+                                    Laplace Transform
+                                </p>
+                            </cell>
+                            <cell>
+                                <p>
+                                    Method Used
+                                </p>
+                            </cell>
                         </row>
+
                         <row>
                             <cell>A</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>B</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>C</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>D</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>E</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>F</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
                     </tabular>
                 </statement>
             </task>
-
-            <task workspace="0.5in">
+            <!--<task workspace="0.5in">
                 <title>Connect</title>
 
                 <statement>
@@ -216,34 +221,27 @@
                         and C.
                     </p>
                 </statement>
-            </task>
-
+            </task>-->
             <task workspace="0.5in">
                 <title>Generalize</title>
 
                 <statement>
                     <p>
-                        Several of the original functions
-                        involve exponential or trigonometric
-                        expressions, whereas their transforms
-                        are rational functions.
+                        Several of the original functions involve exponential or
+                        trigonometric expressions, whereas their transforms are
+                        rational functions.
                     </p>
 
                     <p>
-                        Why might changing the representation
-                        of a function in this way be useful
-                        when solving differential equations?
+                        Why might changing the representation of a function in
+                        this way be useful when solving differential equations?
                     </p>
                 </statement>
             </task>
-
         </exercise>
     </page>
-
-
     <!-- CORE INVESTIGATION 2 -->
-
-    <page>
+    <!--<page>
         <exercise xml:id="FO3-investigation-2">
 
             <title>Where Does the Initial Condition Go?</title>
@@ -433,18 +431,13 @@
             </task>
 
         </exercise>
-    </page>
-
-
+    </page>-->
     <!-- CORE INVESTIGATION 3 -->
-
     <page>
         <exercise xml:id="FO3-investigation-3">
-
             <title>Two Approaches, One Solution</title>
 
             <introduction>
-
                 <p>
                     Consider the initial value problem
                     <md>
@@ -452,153 +445,153 @@
                             y'+3y=0,\qquad y(0)=4.
                         </mrow>
                     </md>
-                    Your group will investigate two approaches
-                    to determining its solution.
+                    Your group will investigate two approaches to determining
+                    its solution.
                 </p>
-
             </introduction>
 
-            <task workspace="0.25in">
+            <task workspace="1.25in">
                 <title>Recognize</title>
 
                 <statement>
                     <p>
-                        Classify the differential equation
-                        according to its order, linearity,
-                        and separability.
+                        Classify the differential equation according to its
+                        order, linearity, and separability.
                     </p>
 
                     <p>
-                        Why are both separation of variables
-                        and the Laplace transform applicable
-                        to this problem?
+                        Why are both separation of variables and the Laplace
+                        transform applicable to this problem?
                     </p>
-                </statement>
-            </task>
-
-            <task workspace="0.25in">
-                <title>Investigate</title>
-
-                <statement>
-
-                    <p>
-                        Divide your group into two smaller
-                        groups. Each smaller group should
-                        investigate one of the following
-                        solution processes.
-                    </p>
-
-                    <sidebyside widths="48% 48%"
-                                margins="0%"
-                                valign="top">
-
-                        <stack>
-                            <p>
-                                <em>Approach A:</em>
-                                Separation of variables
-                            </p>
-
-                            <p>
-                                Determine a family of solutions
-                                and apply the initial condition.
-                            </p>
-                        </stack>
-
-                        <stack>
-                            <p>
-                                <em>Approach B:</em>
-                                The Laplace transform
-                            </p>
-
-                            <p>
-                                Transform the equation, solve
-                                for <m>Y(s)</m>, and recover
-                                <m>y(t)</m>.
-                            </p>
-                        </stack>
-
-                    </sidebyside>
-
-                    <figure>
-                        <image width="100%">
-                            <xi:include href="img/fo3-method-comparison.xml"/>
-                        </image>
-                    </figure>
-
                 </statement>
             </task>
 
             <task workspace="0.5in">
+                <title>Investigate</title>
+
+                <statement>
+                    <p>
+                        Divide your group into two smaller groups.
+                        Each smaller group should investigate one of the
+                        following solution processes.
+                    </p>
+
+                    <sidebyside widths="48% 48%" margins="0%" valign="top">
+                        <stack>
+                            <p>
+                                <em>Approach A:</em> Separation of variables
+                            </p>
+
+                            <p>
+                                Determine a family of solutions and apply the
+                                initial condition.
+                            </p>
+                        </stack>
+
+                        <stack>
+                            <p>
+                                <em>Approach B:</em> The Laplace transform
+                            </p>
+
+                            <p>
+                                Transform the equation, solve for <m>Y(s)</m>,
+                                and recover <m>y(t)</m>.
+                            </p>
+                        </stack>
+                    </sidebyside>
+
+                    <figure>
+                        <image width="100%"><xi:include href="img/fo3-method-comparison.xml"/></image>
+                    </figure>
+                </statement>
+            </task>
+
+            <task workspace="0.25in">
                 <title>Compare</title>
 
                 <statement>
                     <p>
-                        Explain your solution processes to
-                        one another and compare the mathematical
-                        operations involved.
+                        Explain your solution processes to one another and
+                        compare the mathematical operations involved.
                     </p>
 
-                    <tabular>
+                    <tabular width="100%" halign="center">
+                        <col width="10%"/>
+                        <col width="45%"/>
+                        <col width="45%"/>
                         <row header="yes" bottom="minor">
-                            <cell>Consideration</cell>
-                            <cell>Approach A</cell>
-                            <cell>Approach B</cell>
+                            <cell>
+                                <p>
+                                    Consideration
+                                </p>
+                            </cell>
+                            <cell>
+                                <p>
+                                    Approach A
+                                </p>
+                            </cell>
+                            <cell>
+                                <p>
+                                    Approach B
+                                </p>
+                            </cell>
                         </row>
+
                         <row>
                             <cell>Initial operation</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>Intermediate equation</cell>
                             <cell/>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>Use of initial condition</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>Role of integration</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>Resulting solution</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
                     </tabular>
                 </statement>
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="2in">
                 <title>Generalize</title>
 
                 <statement>
                     <p>
-                        Consider the more general initial
-                        value problem
+                        Consider the more general initial value problem
                         <md>
                             <mrow>
                                 y'+ay=0,\qquad y(0)=b,
                             </mrow>
                         </md>
-                        where <m>a</m> and <m>b</m> are
-                        real constants.
+                        where <m>a</m> and <m>b</m> are real constants.
                     </p>
 
                     <p>
-                        Use the Laplace transform to determine
-                        its solution. Explain the roles of
-                        <m>a</m> and <m>b</m> in both
+                        Use the Laplace transform to determine its solution.
+                        Explain the roles of <m>a</m> and <m>b</m> in both
                         <m>Y(s)</m> and <m>y(t)</m>.
                     </p>
                 </statement>
             </task>
-
-            <task workspace="0.5in">
+            <!--<task workspace="0.5in">
                 <title>Evaluate</title>
 
                 <statement>
@@ -615,144 +608,141 @@
                         valuable? Explain.
                     </p>
                 </statement>
-            </task>
-
+            </task>-->
         </exercise>
     </page>
-
-
     <!-- CORE INVESTIGATION 4 -->
-
     <page>
-        <exercise xml:id="FO3-investigation-5">
-
+        <exercise xml:id="FO3-investigation-4">
             <title>From Algebra Back to Functions</title>
 
             <introduction>
-
                 <p>
-                    After applying the Laplace transform
-                    to a differential equation and solving
-                    for <m>Y(s)</m>, we must recover the
+                    After applying the Laplace transform to a differential
+                    equation and solving for <m>Y(s)</m>, we must recover the
                     original function <m>y(t)</m>.
                 </p>
 
                 <p>
-                    Consider the following four expressions
-                    that might arise during this process.
+                    Consider the following four expressions that might arise
+                    during this process.
                 </p>
 
                 <tabular>
                     <row header="yes" bottom="minor">
                         <cell>Expression</cell>
                         <cell><m>Y(s)</m></cell>
+                        <cell>Expression</cell>
+                        <cell><m>Y(s)</m></cell>
                     </row>
+
                     <row>
                         <cell>A</cell>
-                        <cell>
-                            <m>\dfrac{4s+10}{s(s+2)}</m>
-                        </cell>
+                        <cell><m>\dfrac{4s+10}{s(s+2)}</m></cell>
+                        <cell>C</cell>
+                        <cell><m>\dfrac{2s^2+5s+2}{(s+2)(s^2+1)}</m></cell>
                     </row>
+
                     <row>
                         <cell>B</cell>
-                        <cell>
-                            <m>\dfrac{4s+11}{(s+2)^2}</m>
-                        </cell>
-                    </row>
-                    <row>
-                        <cell>C</cell>
-                        <cell>
-                            <m>\dfrac{2s^2+5s+2}{(s+2)(s^2+1)}</m>
-                        </cell>
-                    </row>
-                    <row>
+                        <cell><m>\dfrac{4s+11}{(s+2)^2}</m></cell>
                         <cell>D</cell>
-                        <cell>
-                            <m>\dfrac{3s^2+2}{s^2(s+2)}</m>
-                        </cell>
+                        <cell><m>\dfrac{3s^2+2}{s^2(s+2)}</m></cell>
                     </row>
                 </tabular>
-
             </introduction>
 
-            <task workspace="0.75in">
+            <task workspace="1.5in">
                 <title>Recognize Structure</title>
 
                 <statement>
                     <p>
-                        Before determining any coefficients,
-                        identify an appropriate form for
-                        the partial fraction decomposition
+                        Before determining any coefficients, identify an
+                        appropriate form for the partial fraction decomposition
                         of each expression.
                     </p>
 
                     <p>
-                        Explain how the structure of each
-                        denominator determines the form
-                        of its decomposition.
+                        Explain how the structure of each denominator determines
+                        the form of its decomposition.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="1.25in">
+            <task workspace="1.75in">
                 <title>Investigate</title>
 
                 <statement>
                     <p>
-                        Distribute the four expressions
-                        among your group members.
+                        Distribute the four expressions among your group
+                        members.
                     </p>
 
                     <p>
-                        Determine the coefficients in the
-                        partial fraction decomposition of
-                        your assigned expression and use
-                        known transform pairs to recover
-                        <m>y(t)</m>.
+                        Determine the coefficients in the partial fraction
+                        decomposition of your assigned expression and use known
+                        transform pairs to recover <m>y(t)</m>.
                     </p>
 
                     <p>
-                        Share your results and explain
-                        your solution processes.
+                        Share your results and explain your solution processes.
                     </p>
 
-                    <tabular>
+                    <tabular width="100%" halign="center">
+                        <col width="10%"/>
+                        <col width="45%"/>
+                        <col width="45%"/>
                         <row header="yes" bottom="minor">
-                            <cell>Expression</cell>
-                            <cell>Decomposition</cell>
-                            <cell><m>y(t)</m></cell>
+                            <cell>
+                                <p>
+                                    Expression
+                                </p>
+                            </cell>
+                            <cell>
+                                <p>
+                                    Decomposition
+                                </p>
+                            </cell>
+                            <cell>
+                                <p>
+                                    <m>y(t)</m>
+                                </p>
+                            </cell>
                         </row>
+
                         <row>
                             <cell>A</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>B</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>C</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>D</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
                     </tabular>
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="2.5in">
                 <title>Evaluate a Proposed Decomposition</title>
 
                 <statement>
                     <p>
-                        A student proposes decomposing
-                        Expression B as
+                        A student proposes decomposing Expression B as
                         <md>
                             <mrow>
                                 \frac{4s+11}{(s+2)^2}
@@ -760,14 +750,14 @@
                                 +\frac{B}{s+2}.
                             </mrow>
                         </md>
-                        Can values of <m>A</m> and <m>B</m>
-                        be found that make this an identity?
+                        Can values of <m>A</m> and <m>B</m> be found that make
+                        this an identity?
                         Justify your conclusion.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="2.5in">
                 <title>Evaluate a Proposed Property</title>
 
                 <statement>
@@ -783,48 +773,38 @@
                                 \right)^2.
                             </mrow>
                         </md>
-                        Use known transform pairs to
-                        investigate this claim.
+                        Use known transform pairs to investigate this claim.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="1in">
                 <title>Generalize</title>
 
                 <statement>
                     <p>
-                        Why is partial fraction decomposition
-                        useful when recovering functions
-                        from their Laplace transforms?
+                        Why is partial fraction decomposition useful when
+                        recovering functions from their Laplace transforms?
                     </p>
 
                     <p>
-                        Distinguish between an algebraically
-                        correct representation of <m>Y(s)</m>
-                        and a representation that makes its
-                        inverse transform readily recognizable.
+                        Distinguish between an algebraically correct
+                        representation of <m>Y(s)</m> and a representation that
+                        makes its inverse transform readily recognizable.
                     </p>
                 </statement>
             </task>
-
         </exercise>
     </page>
-
-
     <!-- CORE INVESTIGATION 5 -->
-
     <page>
-        <exercise xml:id="FO3-investigation-4">
-
+        <exercise xml:id="FO3-investigation-5">
             <title>What Does the Forcing Term Change?</title>
 
             <introduction>
-
                 <p>
-                    Consider the following initial value
-                    problems. Each has the initial condition
-                    <m>y(0)=4</m>.
+                    Consider the following initial value problems.
+                    Each has the initial condition <m>y(0)=4</m>.
                 </p>
 
                 <tabular>
@@ -832,82 +812,86 @@
                         <cell>Investigation</cell>
                         <cell>Differential Equation</cell>
                     </row>
+
                     <row>
                         <cell>A</cell>
                         <cell><m>y'+2y=6</m></cell>
                     </row>
+
                     <row>
                         <cell>B</cell>
                         <cell><m>y'+2y=6e^t</m></cell>
                     </row>
+
                     <row>
                         <cell>C</cell>
                         <cell><m>y'+2y=5\cos(t)</m></cell>
                     </row>
+
                     <row>
                         <cell>D</cell>
                         <cell><m>y'+2y=4t</m></cell>
                     </row>
                 </tabular>
-
             </introduction>
 
-            <task workspace="0.4in">
+            <task workspace="1.5in">
                 <title>Predict</title>
 
                 <statement>
                     <p>
-                        What similarities do you expect
-                        to observe among the transformed
-                        equations?
+                        What similarities do you expect to observe among the
+                        transformed equations?
                     </p>
 
                     <p>
-                        Which aspects of the transformed
-                        equations should depend on the
-                        forcing terms?
+                        Which aspects of the transformed equations should depend
+                        on the forcing terms?
                     </p>
                 </statement>
             </task>
 
-            <task workspace="1.5in">
+            <task workspace="3.75in">
                 <title>Solve</title>
 
                 <statement>
                     <p>
-                        Distribute the initial value problems
-                        among your group members.
+                        Distribute the initial value problems among your group
+                        members.
                     </p>
 
                     <p>
-                        For your assigned problem, carry out
-                        the following mathematical work.
+                        For your assigned problem, carry out the following
+                        mathematical work.
                     </p>
 
                     <p>
                         <ul>
                             <li>
                                 <p>
-                                    Apply the Laplace transform
-                                    to the differential equation.
+                                    Apply the Laplace transform to the
+                                    differential equation.
                                 </p>
                             </li>
+
                             <li>
                                 <p>
-                                    Solve the resulting
-                                    equation for <m>Y(s)</m>.
+                                    Solve the resulting equation for
+                                    <m>Y(s)</m>.
                                 </p>
                             </li>
+
                             <li>
                                 <p>
-                                    Rewrite <m>Y(s)</m> using
-                                    recognizable transform pairs.
+                                    Rewrite <m>Y(s)</m> using recognizable
+                                    transform pairs.
                                 </p>
                             </li>
+
                             <li>
                                 <p>
-                                    Recover <m>y(t)</m> and
-                                    verify the initial condition.
+                                    Recover <m>y(t)</m> and verify the initial
+                                    condition.
                                 </p>
                             </li>
                         </ul>
@@ -915,57 +899,65 @@
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="1in">
                 <title>Compare</title>
 
                 <statement>
                     <p>
-                        Share your results and organize
-                        them in the following table.
+                        Share your results and organize them in the following
+                        table.
                     </p>
 
-                    <tabular>
+                    <tabular width = "100%" halign="center">
+                        <col width = "10%"/>
+                        <col width = "30%"/>
+                        <col width = "30%"/>
+                        <col width = "30%"/>
+
                         <row header="yes" bottom="minor">
-                            <cell>Investigation</cell>
-                            <cell><m>F(s)</m></cell>
-                            <cell><m>Y(s)</m></cell>
-                            <cell><m>y(t)</m></cell>
+                            <cell><p>Investigation</p></cell>
+                            <cell><p><m>F(s)</m></p></cell>
+                            <cell><p><m>Y(s)</m></p></cell>
+                            <cell><p><m>y(t)</m></p></cell>
                         </row>
+
                         <row>
                             <cell>A</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>B</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>C</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>D</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                             <cell/>
                         </row>
                     </tabular>
 
                     <p>
-                        Identify the mathematical features
-                        common to all four expressions
-                        for <m>Y(s)</m>.
+                        Identify the mathematical features common to all four
+                        expressions for <m>Y(s)</m>.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="3.5in">
                 <title>Change the Leading Coefficient</title>
 
                 <statement>
@@ -976,16 +968,14 @@
                                 2y'+4y=6,\qquad y(0)=4.
                             </mrow>
                         </md>
-                        One student claims that this problem
-                        has the same solution as Investigation A
-                        because both equations have the same
-                        forcing term.
+                        One student claims that this problem has the same
+                        solution as Investigation A because both equations have
+                        the same forcing term.
                     </p>
 
                     <p>
-                        Use the Laplace transform to solve
-                        the new initial value problem and
-                        evaluate the student's claim.
+                        Use the Laplace transform to solve the new initial value
+                        problem and evaluate the student's claim.
                     </p>
                 </statement>
             </task>
@@ -995,8 +985,7 @@
 
                 <statement>
                     <p>
-                        Consider the general initial value
-                        problem
+                        Consider the general initial value problem
                         <md>
                             <mrow>
                                 ay'+by=f(t),\qquad y(0)=c,
@@ -1006,36 +995,28 @@
                     </p>
 
                     <p>
-                        Determine an expression for
-                        <m>Y(s)</m> in terms of <m>a</m>,
-                        <m>b</m>, <m>c</m>, and
+                        Determine an expression for <m>Y(s)</m> in terms of
+                        <m>a</m>, <m>b</m>, <m>c</m>, and
                         <m>F(s)=\mathcal{L}\{f(t)\}</m>.
                     </p>
 
                     <p>
-                        Explain how your expression accounts
-                        for the similarities and differences
-                        observed in the preceding investigations.
+                        Explain how your expression accounts for the
+                        similarities and differences observed in the preceding
+                        investigations.
                     </p>
                 </statement>
             </task>
-
         </exercise>
     </page>
-
-
     <!-- CORE INVESTIGATION 6 -->
-
     <page>
-        <exercise xml:id="FO3-investigation-contributions">
-
+        <exercise xml:id="FO3-investigation-6">
             <title>Where Does the Solution Come From?</title>
 
             <introduction>
-
                 <p>
-                    Consider the following three initial
-                    value problems.
+                    Consider the following three initial value problems.
                 </p>
 
                 <tabular>
@@ -1044,16 +1025,19 @@
                         <cell>Differential Equation</cell>
                         <cell>Initial Condition</cell>
                     </row>
+
                     <row>
                         <cell>A</cell>
                         <cell><m>y'+2y=0</m></cell>
                         <cell><m>y(0)=4</m></cell>
                     </row>
+
                     <row>
                         <cell>B</cell>
                         <cell><m>y'+2y=6</m></cell>
                         <cell><m>y(0)=0</m></cell>
                     </row>
+
                     <row>
                         <cell>C</cell>
                         <cell><m>y'+2y=6</m></cell>
@@ -1062,110 +1046,96 @@
                 </tabular>
 
                 <p>
-                    Let <m>y_A</m>, <m>y_B</m>, and
-                    <m>y_C</m> denote the corresponding
-                    solutions.
+                    Let <m>y_A</m>, <m>y_B</m>, and <m>y_C</m> denote the
+                    corresponding solutions.
                 </p>
-
             </introduction>
 
-            <task workspace="0.5in">
+            <!--<task workspace="0.5in">
                 <title>Predict</title>
 
                 <statement>
                     <p>
-                        Compare the three initial value
-                        problems.
+                        Compare the three initial value problems.
                     </p>
 
                     <p>
-                        What aspects of Problem C are
-                        represented separately by Problems
-                        A and B?
+                        What aspects of Problem C are represented separately by
+                        Problems A and B?
                     </p>
 
                     <p>
-                        Conjecture a mathematical relationship
-                        among their solutions.
+                        Conjecture a mathematical relationship among their
+                        solutions.
                     </p>
                 </statement>
-            </task>
+            </task>-->
 
-            <task workspace="0.75in">
+            <task workspace="7.5in">
                 <title>Investigate</title>
 
                 <statement>
                     <p>
-                        Use the Laplace transform to determine
-                        <m>Y_A(s)</m>, <m>Y_B(s)</m>, and
-                        <m>Y_C(s)</m>.
+                        Use the Laplace transform to determine <m>Y_A(s)</m>,
+                        <m>Y_B(s)</m>, and <m>Y_C(s)</m>.
                     </p>
 
                     <p>
-                        Recover the three corresponding
-                        solutions and investigate your
-                        conjecture.
+                        Recover the three corresponding solutions and
+                        investigate your conjecture.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="1in">
                 <title>Represent and Interpret</title>
 
                 <statement>
                     <p>
-                        The following graph represents the
-                        three solutions.
+                        The following graph represents the three solutions.
                     </p>
 
                     <figure>
-                        <image width="80%">
-                            <xi:include href="img/fo3-wksht-solution-contributions.xml"/>
-                        </image>
+                        <image width="80%"><xi:include href="img/fo3-wksht-solution-contributions.xml"/></image>
                     </figure>
 
                     <p>
-                        Identify the curve corresponding
-                        to each initial value problem.
-                        Explain how the graph illustrates
-                        the relationship among the solutions.
+                        Identify the curve corresponding to each initial value
+                        problem.
+                        Explain how the graph illustrates the relationship among
+                        the solutions.
                     </p>
 
                     <p>
-                        What happens to the contribution
-                        of the initial condition as
-                        <m>t\to\infty</m>?
+                        What happens to the contribution of the initial
+                        condition as <m>t\to\infty</m>?
                     </p>
                 </statement>
             </task>
 
-            <task workspace="0.75in">
+            <!--<task workspace="0.75in">
                 <title>Justify</title>
 
                 <statement>
                     <p>
-                        Use the differential equations
-                        satisfied by <m>y_A</m> and
-                        <m>y_B</m> to establish that
-                        <m>y_A+y_B</m> satisfies the
-                        differential equation in Problem C.
+                        Use the differential equations satisfied by <m>y_A</m>
+                        and <m>y_B</m> to establish that <m>y_A+y_B</m>
+                        satisfies the differential equation in Problem C.
                     </p>
 
                     <p>
-                        Verify that <m>y_A+y_B</m> also
-                        satisfies the appropriate initial
-                        condition.
+                        Verify that <m>y_A+y_B</m> also satisfies the
+                        appropriate initial condition.
                     </p>
                 </statement>
-            </task>
+            </task>-->
 
             <task workspace="0.5in">
                 <title>Generalize</title>
 
                 <statement>
                     <p>
-                        Recall that the transformed solution
-                        to
+                        Recall that the transformed solution to
                         <md>
                             <mrow>
                                 y'+ay=f(t),\qquad y(0)=b
@@ -1178,39 +1148,29 @@
                                 +\frac{F(s)}{s+a}.
                             </mrow>
                         </md>
-                        Explain how the two terms account
-                        for the separate contributions
-                        of the initial condition and the
-                        forcing term.
+                        Explain how the two terms account for the separate
+                        contributions of the initial condition and the forcing
+                        term.
                     </p>
                 </statement>
             </task>
-
         </exercise>
     </page>
-
-
     <!-- CORE SYNTHESIS -->
-
     <page>
         <exercise xml:id="FO3-synthesis">
-
             <title>Developing a Collective Understanding</title>
 
             <introduction>
-
                 <p>
-                    Throughout these investigations, your
-                    group has examined the mathematical
-                    properties that allow us to transform
-                    a differential equation into an
-                    algebraic equation and recover a
-                    solution to the original problem.
+                    Throughout these investigations, your group has examined the
+                    mathematical properties that allow us to transform a
+                    differential equation into an algebraic equation and recover
+                    a solution to the original problem.
                 </p>
-
             </introduction>
 
-            <task workspace="0.75in">
+            <task workspace="4.5in">
                 <title>Connect the Representations</title>
 
                 <statement>
@@ -1219,25 +1179,22 @@
                     </p>
 
                     <figure>
-                        <image width="90%">
-                            <xi:include href="img/fo3-representation-synthesis.xml"/>
-                        </image>
+                        <image width="90%"><xi:include href="img/fo3-representation-synthesis.xml"/></image>
                     </figure>
 
                     <p>
-                        Identify the mathematical operation
-                        represented by each arrow.
+                        Identify the mathematical operation represented by each
+                        arrow.
                     </p>
 
                     <p>
-                        Explain how the properties of the
-                        Laplace transform justify these
-                        operations.
+                        Explain how the properties of the Laplace transform
+                        justify these operations.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="4in">
                 <title>Evaluate a Solution Process</title>
 
                 <statement>
@@ -1260,40 +1217,34 @@
                     </p>
 
                     <p>
-                        Identify the mathematical error
-                        and explain its effect on the
-                        resulting solution.
+                        Identify the mathematical error and explain its effect
+                        on the resulting solution.
                     </p>
 
                     <p>
-                        What initial value problem does
-                        the student's expression actually
-                        represent?
+                        What initial value problem does the student's expression
+                        actually represent?
                     </p>
                 </statement>
             </task>
 
-            <task workspace="0.75in">
+            <!--<task workspace="0.75in">
                 <title>Develop a Strategy</title>
 
                 <statement>
                     <p>
-                        Develop a concise mathematical
-                        strategy for solving an unfamiliar
-                        first-order linear differential
-                        equation with constant coefficients
-                        using the Laplace transform.
+                        Develop a concise mathematical strategy for solving an
+                        unfamiliar first-order linear differential equation with
+                        constant coefficients using the Laplace transform.
                     </p>
 
                     <p>
-                        Your strategy should account for
-                        the initial condition, the forcing
-                        term, algebraic manipulation, and
-                        verification of the resulting
-                        solution.
+                        Your strategy should account for the initial condition,
+                        the forcing term, algebraic manipulation, and
+                        verification of the resulting solution.
                     </p>
                 </statement>
-            </task>
+            </task>-->
 
             <task workspace="0.5in">
                 <title>Looking Forward</title>
@@ -1304,46 +1255,36 @@
                         <md>
                             <mrow>y'=t-y^2.</mrow>
                         </md>
-                        Explain why neither separation of
-                        variables nor the Laplace transform
-                        techniques developed thus far
-                        immediately produce an explicit
-                        solution.
+                        Explain why neither separation of variables nor the
+                        Laplace transform techniques developed thus far
+                        immediately produce an explicit solution.
                     </p>
 
                     <p>
-                        What mathematical information might
-                        we nevertheless be able to determine
-                        about its solutions?
+                        What mathematical information might we nevertheless be
+                        able to determine about its solutions?
                     </p>
                 </statement>
             </task>
-
         </exercise>
     </page>
-
-
     <!-- EXTENSION INVESTIGATION 1 -->
-
-    <page>
-        <exercise xml:id="FO3-investigation-6">
-
+    <!--<page>
+        <exercise xml:id="FO3-investigation-reverse">
             <title>
                 Extension: Reverse-Engineering an Initial Value Problem
             </title>
 
             <introduction>
-
                 <p>
-                    In the preceding investigations, you
-                    were given initial value problems and
-                    asked to determine their solutions.
+                    In the preceding investigations, you were given initial
+                    value problems and asked to determine their solutions.
                     We now reverse this process.
                 </p>
 
                 <p>
-                    Your instructor will assign your group
-                    one of the following functions.
+                    Your instructor will assign your group one of the following
+                    functions.
                 </p>
 
                 <tabular>
@@ -1351,38 +1292,37 @@
                         <cell>Function</cell>
                         <cell>Formula</cell>
                     </row>
+
                     <row>
                         <cell>A</cell>
                         <cell><m>y(t)=3e^{-2t}</m></cell>
                     </row>
+
                     <row>
                         <cell>B</cell>
                         <cell><m>y(t)=2+3e^{-2t}</m></cell>
                     </row>
+
                     <row>
                         <cell>C</cell>
                         <cell><m>y(t)=2e^t+3e^{-2t}</m></cell>
                     </row>
+
                     <row>
                         <cell>D</cell>
-                        <cell>
-                            <m>y(t)=3e^{-2t}+2te^{-2t}</m>
-                        </cell>
+                        <cell><m>y(t)=3e^{-2t}+2te^{-2t}</m></cell>
                     </row>
+
                     <row>
                         <cell>E</cell>
-                        <cell>
-                            <m>y(t)=2\cos(t)+\sin(t)+e^{-2t}</m>
-                        </cell>
+                        <cell><m>y(t)=2\cos(t)+\sin(t)+e^{-2t}</m></cell>
                     </row>
+
                     <row>
                         <cell>F</cell>
-                        <cell>
-                            <m>y(t)=2t-1+4e^{-2t}</m>
-                        </cell>
+                        <cell><m>y(t)=2t-1+4e^{-2t}</m></cell>
                     </row>
                 </tabular>
-
             </introduction>
 
             <task workspace="0.75in">
@@ -1390,13 +1330,13 @@
 
                 <statement>
                     <p>
-                        Determine the initial condition
-                        satisfied by your assigned function.
+                        Determine the initial condition satisfied by your
+                        assigned function.
                     </p>
 
                     <p>
-                        Construct a forcing term <m>f(t)</m>
-                        so that your function satisfies
+                        Construct a forcing term <m>f(t)</m> so that your
+                        function satisfies
                         <md>
                             <mrow>y'+2y=f(t).</mrow>
                         </md>
@@ -1409,8 +1349,8 @@
 
                 <statement>
                     <p>
-                        Determine the Laplace transform
-                        <m>Y(s)</m> of your assigned function.
+                        Determine the Laplace transform <m>Y(s)</m> of your
+                        assigned function.
                     </p>
 
                     <p>
@@ -1420,14 +1360,12 @@
                                 (s+2)Y(s)-y(0)=F(s)
                             </mrow>
                         </md>
-                        to determine the transform of
-                        the forcing term.
+                        to determine the transform of the forcing term.
                     </p>
 
                     <p>
-                        Recover <m>f(t)</m> and compare
-                        your result with your earlier
-                        construction.
+                        Recover <m>f(t)</m> and compare your result with your
+                        earlier construction.
                     </p>
                 </statement>
             </task>
@@ -1437,20 +1375,18 @@
 
                 <statement>
                     <p>
-                        Exchange your constructed initial
-                        value problem with another group
-                        without providing its solution.
+                        Exchange your constructed initial value problem with
+                        another group without providing its solution.
                     </p>
 
                     <p>
-                        Solve the initial value problem
-                        you receive using the Laplace
-                        transform.
+                        Solve the initial value problem you receive using the
+                        Laplace transform.
                     </p>
 
                     <p>
-                        Return your solution to the
-                        constructing group for verification.
+                        Return your solution to the constructing group for
+                        verification.
                     </p>
                 </statement>
             </task>
@@ -1460,18 +1396,16 @@
 
                 <statement>
                     <p>
-                        Construct a different forcing term
-                        so that your originally assigned
-                        function satisfies
+                        Construct a different forcing term so that your
+                        originally assigned function satisfies
                         <md>
                             <mrow>y'+3y=g(t).</mrow>
                         </md>
                     </p>
 
                     <p>
-                        Does a particular function uniquely
-                        determine a first-order linear
-                        differential equation that it
+                        Does a particular function uniquely determine a
+                        first-order linear differential equation that it
                         satisfies?
                     </p>
                 </statement>
@@ -1482,32 +1416,23 @@
 
                 <statement>
                     <p>
-                        What relationships between the
-                        structure of a solution and the
-                        structure of its differential
-                        equation became apparent during
-                        this investigation?
+                        What relationships between the structure of a solution
+                        and the structure of its differential equation became
+                        apparent during this investigation?
                     </p>
                 </statement>
             </task>
-
         </exercise>
-    </page>
-
-
+    </page>-->
     <!-- EXTENSION INVESTIGATION 2 -->
-
     <page>
         <exercise xml:id="FO3-investigation-resonance">
-
             <title>Extension: Investigating Resonant Forcing</title>
 
             <introduction>
-
                 <p>
-                    Consider the following initial value
-                    problems, each having the initial
-                    condition <m>y(0)=0</m>.
+                    Consider the following initial value problems, each having
+                    the initial condition <m>y(0)=0</m>.
                 </p>
 
                 <tabular>
@@ -1515,109 +1440,111 @@
                         <cell>Problem</cell>
                         <cell>Differential Equation</cell>
                     </row>
+
                     <row>
                         <cell>A</cell>
                         <cell><m>y'+2y=e^{-t}</m></cell>
                     </row>
+
                     <row>
                         <cell>B</cell>
                         <cell><m>y'+2y=e^{-2t}</m></cell>
                     </row>
+
                     <row>
                         <cell>C</cell>
                         <cell><m>y'+2y=e^{-3t}</m></cell>
                     </row>
                 </tabular>
-
             </introduction>
 
-            <task workspace="0.5in">
+            <task workspace="1.25in">
                 <title>Predict</title>
 
                 <statement>
                     <p>
-                        All three problems involve exponential
-                        forcing terms.
+                        All three problems involve exponential forcing terms.
                     </p>
 
                     <p>
-                        Do you expect the transformed
-                        solutions to have the same algebraic
-                        structure? Explain your prediction.
+                        Do you expect the transformed solutions to have the same
+                        algebraic structure?
+                        Explain your prediction.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="1.25in">
+            <task workspace="3.5in">
                 <title>Investigate</title>
 
                 <statement>
                     <p>
-                        Distribute the three problems among
-                        your group members.
+                        Distribute the three problems among your group members.
                     </p>
 
                     <p>
-                        Solve each problem using the Laplace
-                        transform and compare the resulting
-                        expressions for <m>Y(s)</m> and
+                        Solve each problem using the Laplace transform and
+                        compare the resulting expressions for <m>Y(s)</m> and
                         <m>y(t)</m>.
                     </p>
 
-                    <tabular>
+                    <tabular width="100%" halign="center">
+                        <col width = "10%"/>
+                        <col width = "45%"/>
+                        <col width = "45%"/>
+                        
                         <row header="yes" bottom="minor">
-                            <cell>Problem</cell>
-                            <cell><m>Y(s)</m></cell>
-                            <cell><m>y(t)</m></cell>
+                            <cell><p>Problem</p></cell>
+                            <cell><p><m>Y(s)</m></p></cell>
+                            <cell><p><m>y(t)</m></p></cell>
                         </row>
+
                         <row>
                             <cell>A</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>B</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
                             <cell>C</cell>
-                            <cell/>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
                     </tabular>
                 </statement>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="1.5in">
                 <title>Compare Graphically</title>
 
                 <statement>
                     <p>
-                        The following graph represents
-                        the three solutions.
+                        The following graph represents the three solutions.
                     </p>
 
                     <figure>
-                        <image width="80%">
-                            <xi:include href="img/fo3-resonant-forcing.xml"/>
-                        </image>
+                        <image width="80%"><xi:include href="img/fo3-resonant-forcing.xml"/></image>
                     </figure>
 
                     <p>
-                        Identify the curve corresponding
-                        to each initial value problem.
+                        Identify the curve corresponding to each initial value
+                        problem.
                     </p>
 
                     <p>
-                        Compare the initial slopes and
-                        long-term behaviors of the
-                        three solutions.
+                        Compare the initial slopes and long-term behaviors of
+                        the three solutions.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="1.75in">
                 <title>Generalize</title>
 
                 <statement>
@@ -1628,25 +1555,23 @@
                                 y'+ay=e^{kt},\qquad y(0)=0.
                             </mrow>
                         </md>
-                        Determine <m>Y(s)</m> in terms
-                        of <m>a</m> and <m>k</m>.
+                        Determine <m>Y(s)</m> in terms of <m>a</m> and <m>k</m>.
                     </p>
 
                     <p>
-                        Investigate separately the cases
-                        <m>k\neq -a</m> and <m>k=-a</m>.
+                        Investigate separately the cases <m>k\neq -a</m> and
+                        <m>k=-a</m>.
                         Determine the solution in each case.
                     </p>
                 </statement>
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="3.5in">
                 <title>Connect the Two Cases</title>
 
                 <statement>
                     <p>
-                        For <m>k\neq -a</m>, your solution
-                        should have the form
+                        For <m>k\neq -a</m>, your solution should have the form
                         <md>
                             <mrow>
                                 y(t)=\frac{e^{kt}-e^{-at}}{k+a}.
@@ -1655,16 +1580,15 @@
                     </p>
 
                     <p>
-                        For a fixed value of <m>t</m>,
-                        evaluate
+                        For a fixed value of <m>t</m>, evaluate
                         <md>
                             <mrow>
                                 \lim_{k\to -a}
                                 \frac{e^{kt}-e^{-at}}{k+a}.
                             </mrow>
                         </md>
-                        Compare your result with the solution
-                        obtained directly when <m>k=-a</m>.
+                        Compare your result with the solution obtained directly
+                        when <m>k=-a</m>.
                     </p>
                 </statement>
             </task>
@@ -1674,23 +1598,18 @@
 
                 <statement>
                     <p>
-                        Explain how a relationship between
-                        the forcing term and the homogeneous
-                        solution produces a repeated factor
-                        in the transform domain.
+                        Explain how a relationship between the forcing term and
+                        the homogeneous solution produces a repeated factor in
+                        the transform domain.
                     </p>
 
                     <p>
-                        Does the appearance of a repeated
-                        factor necessarily imply that the
-                        solution grows without bound?
-                        Use your investigations to justify
-                        your response.
+                        Does the appearance of a repeated factor necessarily
+                        imply that the solution grows without bound?
+                        Use your investigations to justify your response.
                     </p>
                 </statement>
             </task>
-
         </exercise>
     </page>
-
 </worksheet>

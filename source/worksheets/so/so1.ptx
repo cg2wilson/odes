@@ -63,7 +63,7 @@
                 <p>
                     Consider the differential equation
                     <md>
-                        y''-5y'+6y=0.
+                        <mrow>y''-5y'+6y=0.</mrow>
                     </md>
                 </p>
 
@@ -76,7 +76,7 @@
 
             </introduction>
 
-            <task workspace="0.75in">
+            <task workspace="2in">
 
                 <title>Predict</title>
 
@@ -91,7 +91,7 @@
 
             </task>
 
-            <task workspace="1.25in">
+            <task workspace="2in">
 
                 <title>Investigate</title>
 
@@ -118,7 +118,7 @@
 
             </task>
 
-            <task workspace="1.25in">
+            <task workspace="3in">
 
                 <title>Generalize</title>
 
@@ -144,14 +144,11 @@
                 <statement>
                     <p>
                         Explain why determining an exponential
-                        solution to this differential equation
-                        reduces to solving an algebraic equation.
-                    </p>
-
-                    <p>
-                        What information about the differential
-                        equation is retained in that algebraic
-                        equation?
+                        solution reduces to solving an algebraic
+                        equation. Why does the same reasoning
+                        work for other linear homogeneous
+                        differential equations with constant
+                        coefficients?
                     </p>
                 </statement>
 
@@ -163,7 +160,7 @@
 
 
     <!-- ============================================== -->
-    <!-- INVESTIGATION 2: SOLUTION FAMILIES             -->
+    <!-- INVESTIGATION 2: SUPERPOSITION                -->
     <!-- ============================================== -->
 
     <page>
@@ -179,33 +176,27 @@
                     that <m>e^{2x}</m> and <m>e^{3x}</m>
                     satisfy
                     <md>
-                        y''-5y'+6y=0.
+                        <mrow>y''-5y'+6y=0.</mrow>
                     </md>
                 </p>
 
             </introduction>
 
-            <task workspace="1in">
+            <task workspace="2in">
 
                 <title>Investigate</title>
 
                 <statement>
                     <p>
-                        Determine whether each of the following
-                        functions satisfies the differential
-                        equation.
+                        Distribute the following functions among
+                        your group members. Determine which
+                        satisfy the differential equation.
                         <md>
                             <mrow>
-                                y_1\amp=4e^{2x},
+                                y_1\amp=4e^{2x}\amp y_2\amp=e^{2x}-e^{3x}
                             </mrow>
                             <mrow>
-                                y_2\amp=e^{2x}-e^{3x},
-                            </mrow>
-                            <mrow>
-                                y_3\amp=3e^{2x}+5e^{3x},
-                            </mrow>
-                            <mrow>
-                                y_4\amp=e^{2x}e^{3x}.
+                                y_3\amp=e^{2x}e^{3x} \amp y_4\amp=3e^{2x}+5e^{3x}
                             </mrow>
                         </md>
                     </p>
@@ -213,7 +204,7 @@
 
             </task>
 
-            <task workspace="1in">
+            <task workspace="1.5in">
 
                 <title>Justify</title>
 
@@ -221,7 +212,9 @@
                     <p>
                         Show that
                         <md>
-                            y=c_1e^{2x}+c_2e^{3x}
+                            <mrow>
+                                y=c_1e^{2x}+c_2e^{3x}
+                            </mrow>
                         </md>
                         satisfies the differential equation for
                         every choice of the constants
@@ -231,7 +224,7 @@
 
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="1in">
 
                 <title>Generalize</title>
 
@@ -244,26 +237,8 @@
 
                     <p>
                         Explain why <m>c_1u+c_2v</m> must also
-                        satisfy that equation.
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="0.75in">
-
-                <title>Discuss</title>
-
-                <statement>
-                    <p>
-                        A student claims that any operation
-                        combining two solutions must produce
-                        another solution.
-                    </p>
-
-                    <p>
-                        Evaluate this claim using evidence from
-                        your investigation.
+                        satisfy that equation, but <m>uv</m>
+                        need not.
                     </p>
                 </statement>
 
@@ -308,23 +283,22 @@
 
             </introduction>
 
-            <task workspace="0.75in">
+            <task workspace="1.5in">
 
                 <title>Predict</title>
 
                 <statement>
                     <p>
-                        Do these expressions describe the same
-                        solution family? Does the presence of
-                        two arbitrary constants guarantee that
-                        a family describes all solutions to a
-                        second-order differential equation?
+                        Does the presence of two arbitrary
+                        constants guarantee that a family
+                        describes all solutions to a second-order
+                        differential equation?
                     </p>
                 </statement>
 
             </task>
 
-            <task workspace="1.25in">
+            <task workspace="3.25in">
 
                 <title>Investigate Initial Conditions</title>
 
@@ -332,48 +306,61 @@
                     <p>
                         Determine whether each family contains
                         a function satisfying each set of
-                        initial conditions.
+                        initial conditions. Find such a function
+                        whenever possible.
                     </p>
 
-                    <tabular>
+                    <tabular width="100%" halign="center">
+
+                        <col width="30%"/>
+                        <col width="35%"/>
+                        <col width="35%"/>
+
                         <row header="yes" bottom="minor">
                             <cell>Initial conditions</cell>
-                            <cell>Family A</cell>
-                            <cell>Family B</cell>
+                            <cell><p>Family A</p></cell>
+                            <cell><p>Family B</p></cell>
                         </row>
+
                         <row>
-                            <cell><m>y(0)=1,\ y'(0)=2</m></cell>
-                            <cell/>
+                            <cell>
+                                <m>y(0)=1,\ y'(0)=2</m>
+                            </cell>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
-                            <cell><m>y(0)=1,\ y'(0)=3</m></cell>
-                            <cell/>
+                            <cell>
+                                <m>y(0)=1,\ y'(0)=3</m>
+                            </cell>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                         <row>
-                            <cell><m>y(0)=0,\ y'(0)=1</m></cell>
-                            <cell/>
+                            <cell>
+                                <m>y(0)=0,\ y'(0)=1</m>
+                            </cell>
+                            <cell><m>\cs</m></cell>
                             <cell/>
                         </row>
+
                     </tabular>
+
                 </statement>
 
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="3in">
 
                 <title>Compare</title>
 
                 <statement>
                     <p>
                         Rewrite Family B using only one
-                        arbitrary constant.
-                    </p>
-
-                    <p>
-                        Why is the same simplification not
-                        possible for Family A?
+                        arbitrary constant. Why is the same
+                        simplification not possible for Family A?
                     </p>
                 </statement>
 
@@ -385,10 +372,92 @@
 
                 <statement>
                     <p>
-                        Explain the importance of linear
-                        independence when constructing the
-                        general solution to a linear
-                        homogeneous differential equation.
+                        Explain the relationship between linear
+                        independence and the ability to satisfy
+                        arbitrary initial conditions.
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- PRACTICE: DISTINCT REAL ROOTS                 -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO1-practice-distinct-real">
+
+            <title>Developing Fluency: Distinct Real Roots</title>
+
+            <introduction>
+
+                <p>
+                    For each differential equation, determine
+                    its characteristic polynomial, find its
+                    characteristic roots, and construct its
+                    general solution.
+                </p>
+
+            </introduction>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        <m>
+                            y''+5y'+6y=0
+                        </m>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        <m>
+                            2y''+3y'-2y=0
+                        </m>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        <m>
+                            y''-4y'=0
+                        </m>. Interpret the solution corresponding
+                        to the characteristic root <m>r=0</m>.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.75in">
+
+                <title>Initial-Value Problem</title>
+
+                <statement>
+                    <p>
+                        Solve
+                        <md>
+                            <mrow>
+                                y''-y'-6y=0,
+                            </mrow>
+                            <mrow>
+                                y(0)=2,\qquad y'(0)=1.
+                            </mrow>
+                        </md>
                     </p>
                 </statement>
 
@@ -414,102 +483,173 @@
                 <p>
                     Consider the differential equation
                     <md>
-                        y''-4y'+4y=0.
+                        <mrow>y''-4y'+4y=0.</mrow>
                     </md>
                 </p>
 
             </introduction>
 
-            <task workspace="0.75in">
+            <task workspace="2in">
 
-                <title>Identify the Difficulty</title>
+                <title>Encountering a Difficulty</title>
 
                 <statement>
                     <p>
-                        Determine the characteristic equation
-                        and its roots.
+                        Determine the characteristic roots.
+                        Explain why
+                        <md>
+                            <mrow>
+                                y=c_1e^{2x}+c_2e^{2x}
+                            </mrow>
+                        </md>
+                        does not describe the entire solution
+                        family.
                     </p>
 
                     <p>
-                        Explain why writing
-                        <md>
-                            y=c_1e^{2x}+c_2e^{2x}
-                        </md>
-                        does not produce two linearly
-                        independent solutions.
+                        In particular, can this expression
+                        satisfy <m>y(0)=0</m> and
+                        <m>y'(0)=1</m> simultaneously?
                     </p>
                 </statement>
 
             </task>
 
-            <task workspace="1.25in">
+            <task workspace="3.75in">
 
-                <title>Investigate</title>
+                <title>Constructing Another Solution</title>
 
                 <statement>
                     <p>
-                        Distribute the following candidates
-                        among your group members:
+                        We know that <m>e^{2x}</m> is a solution.
+                        Multiplying it by a constant produces
+                        another solution, but does not produce
+                        a linearly independent one.
+                    </p>
+
+                    <p>
+                        Instead, suppose we multiply it by an
+                        unknown function:
                         <md>
-                            <mrow>
-                                y_1\amp=xe^{2x},
-                            </mrow>
-                            <mrow>
-                                y_2\amp=x^2e^{2x},
-                            </mrow>
-                            <mrow>
-                                y_3\amp=e^{2x}+x.
-                            </mrow>
+                            <mrow>y=e^{2x}v(x).</mrow>
                         </md>
                     </p>
 
                     <p>
-                        Determine which candidates satisfy
-                        the differential equation and which
-                        provide a new linearly independent
-                        solution.
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="1.25in">
-
-                <title>Explain</title>
-
-                <statement>
-                    <p>
-                        Suppose <m>y=e^{2x}v(x)</m>.
                         Determine expressions for <m>y'</m>
-                        and <m>y''</m>.
-                    </p>
-
-                    <p>
-                        Substitute these expressions into the
-                        differential equation and simplify
-                        to obtain a differential equation
-                        involving only <m>v</m>.
+                        and <m>y''</m>. Substitute these
+                        expressions into the original
+                        differential equation and simplify.
                     </p>
                 </statement>
 
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="1in">
 
-                <title>Generalize</title>
+                <title>Recovering the Solution Family</title>
 
                 <statement>
                     <p>
                         Solve the resulting differential
-                        equation for <m>v</m> and use it
+                        equation for <m>v</m>. Use your result
                         to construct the general solution
                         for <m>y</m>.
                     </p>
 
                     <p>
-                        Explain why multiplication by
-                        <m>x</m> provides the additional
-                        solution we need.
+                        Explain why multiplication by <m>x</m>
+                        arises naturally from this process.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="3.5in">
+
+                <title>Resolving the Difficulty</title>
+
+                <statement>
+                    <p>
+                        Find the member of your new solution
+                        family satisfying
+                        <m>y(0)=0</m> and <m>y'(0)=1</m>.
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- PRACTICE: REPEATED REAL ROOTS                 -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO1-practice-repeated-real">
+
+            <title>Developing Fluency: Repeated Real Roots</title>
+
+            <introduction>
+
+                <p>
+                    For each differential equation, determine
+                    the characteristic roots and construct
+                    the general solution.
+                </p>
+
+            </introduction>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        <m>y'' + 6y' + 9y = 0</m>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        <m>4y''-12y'+9y=0.</m>                
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        <m>y'' = 0</m>. 
+                        Compare the solution obtained using
+                        characteristic roots with the solution
+                        obtained by integrating twice.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.75in">
+
+                <title>Initial-Value Problem</title>
+
+                <statement>
+                    <p>
+                        Solve
+                        <md>
+                            <mrow>
+                                y''-2y'+y=0, \amp \amp 
+                                y(0)=2,\qquad y'(0)=5.
+                            </mrow>
+                        </md>
                     </p>
                 </statement>
 
@@ -535,73 +675,100 @@
                 <p>
                     Consider the differential equation
                     <md>
-                        y''+2y'+5y=0.
+                        <mrow>y''+2y'+5y=0.</mrow>
                     </md>
                 </p>
 
             </introduction>
 
-            <task workspace="0.75in">
+            <task workspace="1.5in">
 
-                <title>Investigate the Characteristic Roots</title>
+                <title>Encountering a Difficulty</title>
 
                 <statement>
                     <p>
                         Determine the characteristic roots.
-                    </p>
-
-                    <p>
-                        Explain why no real exponential
-                        function of the form <m>e^{rx}</m>,
-                        with <m>r\in\mathbb{R}</m>,
-                        satisfies the differential equation.
+                        Explain why no exponential function
+                        of the form <m>e^{rx}</m>, with
+                        <m>r\in\R</m>, satisfies the
+                        differential equation.
                     </p>
                 </statement>
 
             </task>
 
-            <task workspace="1in">
+            <task workspace="2in">
 
-                <title>Change Representations</title>
+                <title>Changing Representations</title>
 
                 <statement>
                     <p>
-                        Recall Euler's formula:
+                        Euler's formula states that:
                         <md>
-                            e^{i\theta}=\cos\theta+i\sin\theta.
+                            <mrow>
+                                e^{i\theta}
+                                =\cos\theta+i\sin\theta.
+                            </mrow>
                         </md>
                     </p>
 
                     <p>
-                        Use Euler's formula to express
-                        <m>e^{(-1+2i)x}</m> in terms of
-                        real-valued functions.
-                    </p>
-
-                    <p>
-                        Identify two real-valued functions
-                        suggested by this expression.
+                        Use Euler's formula and rules of exponents to rewrite the
+                        two complex-valued solutions
+                        <md>
+                            <mrow>
+                                z_1\amp=e^{(-1+2i)x},
+                            </mrow>
+                            <mrow>
+                                z_2\amp=e^{(-1-2i)x}.
+                            </mrow>
+                        </md>
                     </p>
                 </statement>
 
             </task>
 
-            <task workspace="1.25in">
+            <task workspace="2in">
 
-                <title>Verify</title>
+                <title>Constructing Real-Valued Solutions</title>
 
                 <statement>
                     <p>
-                        Divide your group into two teams.
-                        Each team should verify that one of
-                        the real-valued functions identified
-                        above satisfies the original
-                        differential equation.
+                        Construct a linear combination of
+                        <m>z_1</m> and <m>z_2</m> that isolates
+                        the cosine term.
                     </p>
 
                     <p>
-                        Combine these functions to construct
-                        the general solution.
+                        Construct another linear combination
+                        that isolates the sine term.
+                    </p>
+
+                    <p>
+                        Use the principle of superposition
+                        to explain why both resulting functions
+                        must satisfy the differential equation.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="3in">
+
+                <title>Generalize</title>
+
+                <statement>
+                    <p>
+                        Suppose a second-order linear homogeneous
+                        differential equation with real
+                        coefficients has characteristic roots
+                        <m>\alpha\pm\beta i</m>, where
+                        <m>\beta\neq 0</m>.
+                    </p>
+
+                    <p>
+                        Construct its general real-valued
+                        solution.
                     </p>
                 </statement>
 
@@ -613,13 +780,9 @@
 
                 <statement>
                     <p>
-                        What role does the real part of the
-                        characteristic roots play in the
-                        behavior of the solution?
-                    </p>
-
-                    <p>
-                        What role does the imaginary part play?
+                        What role does <m>\alpha</m> play in
+                        the behavior of the solutions?
+                        What role does <m>\beta</m> play?
                     </p>
                 </statement>
 
@@ -631,14 +794,647 @@
 
 
     <!-- ============================================== -->
-    <!-- INVESTIGATION 6: QUALITATIVE BEHAVIOR          -->
+    <!-- PRACTICE: COMPLEX ROOTS                       -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO1-practice-complex">
+
+            <title>Developing Fluency: Complex Roots</title>
+
+            <introduction>
+
+                <p>
+                    For each differential equation, determine
+                    the characteristic roots and construct
+                    the general real-valued solution.
+                </p>
+
+            </introduction>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        <m>
+                            y''+9y=0
+                        </m>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        <m>
+                            y''+6y'+13y=0
+                        </m>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        <m>
+                            4y''-4y'+5y=0
+                        </m>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="2in">
+
+                <title>Initial-Value Problem</title>
+
+                <statement>
+                    <p>
+                        Solve
+                        <md>
+                            <mrow>
+                                y''+4y'+13y=0,
+                            </mrow>
+                            <mrow>
+                                y(0)=1,\qquad y'(0)=2.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- PRACTICE: MIXED ROOT STRUCTURES               -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO1-practice-mixed">
+
+            <title>Selecting an Appropriate Technique</title>
+
+            <introduction>
+
+                <p>
+                    The preceding exercises were organized
+                    according to the structure of their
+                    characteristic roots.
+                </p>
+
+                <p>
+                    For the following equations, you must
+                    determine the root structure for yourself
+                    and select an appropriate solution technique.
+                </p>
+
+            </introduction>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        <m>
+                            y''+4y'+4y=0
+                        </m>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        <m>
+                           3y''-5y'-2y=0 
+                        </m>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        <m>
+                            y''-6y'+10y=0
+                        </m>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.75in">
+
+                <title>Initial-Value Problem</title>
+
+                <statement>
+                    <p>
+                        Solve
+                        <md>
+                            <mrow>
+                                2y''+4y'+2y=0,
+                            </mrow>
+                            <mrow>
+                                y(0)=3,\qquad y'(0)=-1.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- CORE: HIGHER-ORDER EQUATIONS                  -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO1-practice-higher-order">
+
+            <title>Extending Our Techniques to Higher Orders</title>
+
+            <introduction>
+
+                <p>
+                    Our solution techniques are not restricted
+                    to second-order differential equations.
+                    The structure and multiplicities of the
+                    characteristic roots determine the
+                    structure of the general solution.
+                </p>
+
+            </introduction>
+
+            <task workspace="3in">
+
+                <title>Distinct Real Roots</title>
+
+                <statement>
+                    <p>
+                        Determine the general solution to
+                        <md>
+                            <mrow>y'''+y''-6y'=0.</mrow>
+                        </md>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="3.5in">
+
+                <title>Repeated Real Roots</title>
+
+                <statement>
+                    <p>
+                        Determine the general solution to
+                        <md>
+                            <mrow>
+                                y'''-3y'+2y=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        The characteristic polynomial has
+                        a factorization
+                        <m>(r-1)^2(r+2)</m>.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="3in">
+
+                <title>Repeated Complex Roots</title>
+
+                <statement>
+                    <p>
+                        Determine the general solution to
+                        <md>
+                            <mrow>
+                                y^{(4)}+8y''+16y=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        How many linearly independent
+                        real-valued solutions are required?
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Synthesize</title>
+
+                <statement>
+                    <p>
+                        Explain how the order of a differential
+                        equation, the multiplicities of its
+                        characteristic roots, and the number
+                        of arbitrary constants in its general
+                        solution are related.
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- ADDITIONAL PRACTICE                           -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO1-additional-practice-1">
+
+            <title>Additional Practice: General Solutions</title>
+
+            <introduction>
+
+                <p>
+                    Determine the general real-valued solution
+                    to each differential equation.
+                </p>
+
+            </introduction>
+
+            <task workspace="1in">
+
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>y''-7y'+12y=0.</mrow>
+                        </md>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>9y''+12y'+4y=0.</mrow>
+                        </md>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>y''-2y'+10y=0.</mrow>
+                        </md>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>6y''+y'-2y=0.</mrow>
+                        </md>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <statement>
+                    <p>
+                        <md>
+                            <mrow>4y''+4y'+5y=0.</mrow>
+                        </md>
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+    <page>
+
+        <exercise xml:id="SO1-additional-practice-2">
+
+            <title>Additional Practice: Initial-Value Problems</title>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        Solve
+                        <md>
+                            <mrow>y''+3y'+2y=0,</mrow>
+                            <mrow>
+                                y(0)=4,\qquad y'(0)=-5.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        Solve
+                        <md>
+                            <mrow>y''+4y'+4y=0,</mrow>
+                            <mrow>
+                                y(0)=1,\qquad y'(0)=3.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.5in">
+
+                <statement>
+                    <p>
+                        Solve
+                        <md>
+                            <mrow>y''-2y'+5y=0,</mrow>
+                            <mrow>
+                                y(0)=2,\qquad y'(0)=0.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- EXTENSION: GENERALIZING THE REPEATED-ROOT     -->
+    <!-- TECHNIQUE                                     -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO1-extension-repeated-roots">
+
+            <title>Extension: Why the Repeated-Root Technique Works</title>
+
+            <introduction>
+
+                <p>
+                    In our earlier investigation, we constructed
+                    the general solution associated with the
+                    repeated characteristic root <m>r=2</m>.
+                    We now investigate whether the same reasoning
+                    applies to an arbitrary repeated root.
+                </p>
+
+            </introduction>
+
+            <task workspace="3.25in">
+
+                <title>Construct the Differential Equation</title>
+
+                <statement>
+                    <p>
+                        Suppose a second-order differential
+                        equation has characteristic polynomial
+                        <md>
+                            <mrow>p(s)=(s-r)^2.</mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Expand the polynomial and construct
+                        the corresponding differential equation.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="3.5in">
+
+                <title>Transform the Equation</title>
+
+                <statement>
+                    <p>
+                        Suppose <m>y=e^{rx}v(x)</m>.
+                        Determine expressions for <m>y'</m>
+                        and <m>y''</m>.
+                    </p>
+
+                    <p>
+                        Substitute these expressions into
+                        your differential equation and simplify.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="3.5in">
+
+                <title>Construct the General Solution</title>
+
+                <statement>
+                    <p>
+                        Solve the resulting differential
+                        equation for <m>v</m> and construct
+                        the general solution for <m>y</m>.
+                    </p>
+
+                    <p>
+                        Explain why your argument works
+                        for every real value of <m>r</m>.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1.25in">
+
+                <title>Extend the Reasoning</title>
+
+                <statement>
+                    <p>
+                        Consider the third-order equation
+                        <md>
+                            <mrow>
+                                y'''-3y''+3y'-y=0.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Substitute <m>y=e^xv(x)</m> and
+                        simplify. Solve the resulting
+                        differential equation for <m>v</m>
+                        and construct the general solution.
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- EXTENSION: GENERALIZING THE COMPLEX-ROOT      -->
+    <!-- TECHNIQUE                                     -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO1-extension-complex-roots">
+
+            <title>Extension: Real and Imaginary Components</title>
+
+            <introduction>
+
+                <p>
+                    Suppose <m>z=u+iv</m> is a complex-valued
+                    solution to
+                    <md>
+                        <mrow>az''+bz'+cz=0,</mrow>
+                    </md>
+                    where <m>a</m>, <m>b</m>, and <m>c</m>
+                    are real constants, <m>a\neq 0</m>,
+                    and <m>u</m> and <m>v</m> are
+                    real-valued functions.
+                </p>
+
+            </introduction>
+
+            <task workspace="3.25in">
+
+                <title>Separate the Components</title>
+
+                <statement>
+                    <p>
+                        Substitute <m>z=u+iv</m> into the
+                        differential equation. Organize
+                        the resulting expression into its
+                        real and imaginary components.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="3.75in">
+
+                <title>Interpret</title>
+
+                <statement>
+                    <p>
+                        What must be true of the real and
+                        imaginary components if their sum,
+                        expressed as a complex number,
+                        is equal to zero?
+                    </p>
+
+                    <p>
+                        Explain why both <m>u</m> and
+                        <m>v</m> must satisfy the original
+                        differential equation.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="3.5in">
+
+                <title>Apply</title>
+
+                <statement>
+                    <p>
+                        Suppose
+                        <md>
+                            <mrow>
+                                z=e^{(\alpha+\beta i)x}
+                            </mrow>
+                        </md>
+                        is a solution to a linear homogeneous
+                        differential equation with real
+                        constant coefficients.
+                    </p>
+
+                    <p>
+                        Use Euler's formula and your preceding
+                        argument to construct two real-valued
+                        solutions.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Discuss</title>
+
+                <statement>
+                    <p>
+                        Why is the assumption that the
+                        coefficients of the differential
+                        equation are real important to
+                        this argument?
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- EXTENSION: QUALITATIVE BEHAVIOR               -->
     <!-- ============================================== -->
 
     <page>
 
         <exercise xml:id="SO1-investigation-6">
 
-            <title>Predicting Behavior from Characteristic Roots</title>
+            <title>Extension: Predicting Behavior from Characteristic Roots</title>
 
             <introduction>
 
@@ -651,7 +1447,7 @@
 
             </introduction>
 
-            <task workspace="1.5in">
+            <task workspace="3in">
 
                 <title>Investigate and Compare</title>
 
@@ -662,34 +1458,42 @@
                     </p>
 
                     <tabular>
+
                         <row header="yes" bottom="minor">
                             <cell>Case</cell>
                             <cell>Characteristic roots</cell>
                         </row>
+
                         <row>
                             <cell>A</cell>
                             <cell><m>-1,-3</m></cell>
                         </row>
+
                         <row>
                             <cell>B</cell>
                             <cell><m>-1,2</m></cell>
                         </row>
+
                         <row>
                             <cell>C</cell>
                             <cell><m>-2,-2</m></cell>
                         </row>
+
                         <row>
                             <cell>D</cell>
                             <cell><m>\pm 3i</m></cell>
                         </row>
+
                         <row>
                             <cell>E</cell>
                             <cell><m>-1\pm 3i</m></cell>
                         </row>
+
                         <row>
                             <cell>F</cell>
                             <cell><m>1\pm 3i</m></cell>
                         </row>
+
                     </tabular>
 
                     <p>
@@ -701,7 +1505,7 @@
 
             </task>
 
-            <task workspace="1in">
+            <task workspace=".75in">
 
                 <title>Organize</title>
 
@@ -740,7 +1544,7 @@
 
             </task>
 
-            <task workspace="0.75in">
+            <task workspace=".25in">
 
                 <title>Generalize</title>
 
@@ -760,94 +1564,7 @@
 
 
     <!-- ============================================== -->
-    <!-- INVESTIGATION 7: SYNTHESIS                     -->
-    <!-- ============================================== -->
-
-    <page>
-
-        <exercise xml:id="SO1-synthesis">
-
-            <title>Collective Synthesis</title>
-
-            <task workspace="1in">
-
-                <title>Connect the Ideas</title>
-
-                <statement>
-                    <p>
-                        Construct a diagram connecting the
-                        following concepts.
-                        <ul>
-                            <li><p>Differential equation</p></li>
-                            <li><p>Characteristic polynomial</p></li>
-                            <li><p>Characteristic roots</p></li>
-                            <li><p>Root multiplicity</p></li>
-                            <li><p>Linear independence</p></li>
-                            <li><p>General solution</p></li>
-                            <li><p>Initial conditions</p></li>
-                            <li><p>Long-term behavior</p></li>
-                        </ul>
-                    </p>
-
-                    <p>
-                        Label the connections to explain
-                        how one concept provides information
-                        about another.
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="0.75in">
-
-                <title>Evaluate a Claim</title>
-
-                <statement>
-                    <p>
-                        A student claims that solving the
-                        characteristic equation is equivalent
-                        to solving the differential equation.
-                    </p>
-
-                    <p>
-                        In what sense is this claim reasonable?
-                        What additional mathematical work is
-                        required?
-                    </p>
-                </statement>
-
-            </task>
-
-            <task workspace="0.75in">
-
-                <title>Look Ahead</title>
-
-                <statement>
-                    <p>
-                        Consider the equations
-                        <md>
-                            <mrow>y''+3y'+2y\amp=0,</mrow>
-                            <mrow>y''+3y'+2y\amp=6.</mrow>
-                        </md>
-                    </p>
-
-                    <p>
-                        Which aspects of our current solution
-                        method might remain useful for the
-                        second equation? What new difficulty
-                        must be addressed?
-                    </p>
-                </statement>
-
-            </task>
-
-        </exercise>
-
-    </page>
-
-
-    <!-- ============================================== -->
-    <!-- EXTENSION 1: INITIAL VALUE PROBLEMS            -->
+    <!-- EXTENSION: INITIAL CONDITIONS AND BEHAVIOR   -->
     <!-- ============================================== -->
 
     <page>
@@ -861,7 +1578,7 @@
                 <p>
                     Consider the differential equation
                     <md>
-                        y''+y'-2y=0.
+                        <mrow>y''+y'-2y=0.</mrow>
                     </md>
                 </p>
 
@@ -886,7 +1603,7 @@
 
                 <statement>
                     <p>
-                        Solve the initial value problem
+                        Solve the initial-value problem
                         corresponding to each set of
                         initial conditions.
                         <md>
@@ -931,7 +1648,9 @@
                     <p>
                         Suppose the initial conditions are
                         <md>
-                            y(0)=a,\qquad y'(0)=b.
+                            <mrow>
+                                y(0)=a,\qquad y'(0)=b.
+                            </mrow>
                         </md>
                     </p>
 
@@ -951,7 +1670,7 @@
 
 
     <!-- ============================================== -->
-    <!-- EXTENSION 2: HIGHER-ORDER EQUATIONS            -->
+    <!-- EXTENSION: HIGHER-ORDER EQUATIONS             -->
     <!-- ============================================== -->
 
     <page>
@@ -962,20 +1681,16 @@
 
             <task workspace="1.25in">
 
-                <title>Distinct and Repeated Real Roots</title>
+                <title>Repeated Real Roots</title>
 
                 <statement>
                     <p>
                         Determine the general solution to
                         <md>
-                            y'''-3y'+2y=0.
+                            <mrow>
+                                y'''-6y''+12y'-8y=0.
+                            </mrow>
                         </md>
-                    </p>
-
-                    <p>
-                        Explain how the multiplicities of
-                        the characteristic roots determine
-                        the form of your solution.
                     </p>
                 </statement>
 
@@ -983,19 +1698,16 @@
 
             <task workspace="1.25in">
 
-                <title>Repeated Complex Roots</title>
+                <title>Real and Complex Roots</title>
 
                 <statement>
                     <p>
                         Determine the general solution to
                         <md>
-                            y^{(4)}+8y''+16y=0.
+                            <mrow>
+                                y'''+y''+4y'+4y=0.
+                            </mrow>
                         </md>
-                    </p>
-
-                    <p>
-                        How many linearly independent
-                        real-valued solutions are required?
                     </p>
                 </statement>
 
@@ -1027,17 +1739,91 @@
 
             </task>
 
-            <task workspace="0.75in">
+            <task workspace="1in">
 
-                <title>Generalize</title>
+                <title>Repeated Complex Roots</title>
 
                 <statement>
                     <p>
-                        Explain how the order of a linear
-                        homogeneous differential equation
-                        is related to the number of
-                        linearly independent functions
-                        required in its general solution.
+                        Suppose a sixth-order linear homogeneous
+                        differential equation has characteristic
+                        polynomial
+                        <md>
+                            <mrow>
+                                p(r)=(r+1)^2(r^2+4)^2.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Construct its general real-valued
+                        solution.
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <page>
+
+        <exercise xml:id="SO1-extension-higher-order-ivp">
+
+            <title>Extension: Higher-Order Initial-Value Problems</title>
+
+            <task workspace="2in">
+
+                <statement>
+                    <p>
+                        Solve the initial-value problem
+                        <md>
+                            <mrow>
+                                y'''-y'=0,
+                            </mrow>
+                            <mrow>
+                                y(0)=1,\quad
+                                y'(0)=2,\quad
+                                y''(0)=0.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="2in">
+
+                <statement>
+                    <p>
+                        Solve the initial-value problem
+                        <md>
+                            <mrow>
+                                y'''-3y''+3y'-y=0,
+                            </mrow>
+                            <mrow>
+                                y(0)=1,\quad
+                                y'(0)=2,\quad
+                                y''(0)=5.
+                            </mrow>
+                        </md>
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="0.75in">
+
+                <title>Discuss</title>
+
+                <statement>
+                    <p>
+                        Why do we need three initial
+                        conditions rather than two to
+                        uniquely determine a solution
+                        in these problems?
                     </p>
                 </statement>
 
@@ -1049,7 +1835,7 @@
 
 
     <!-- ============================================== -->
-    <!-- EXTENSION 3: REVERSE ENGINEERING               -->
+    <!-- EXTENSION: REVERSE ENGINEERING                -->
     <!-- ============================================== -->
 
     <page>
@@ -1080,7 +1866,9 @@
                         differential equation whose
                         general solution is
                         <md>
-                            y=c_1e^{-2x}+c_2e^{5x}.
+                            <mrow>
+                                y=c_1e^{-2x}+c_2e^{5x}.
+                            </mrow>
                         </md>
                     </p>
                 </statement>
@@ -1098,7 +1886,9 @@
                         differential equation whose
                         general solution is
                         <md>
-                            y=(c_1+c_2x+c_3x^2)e^{-x}.
+                            <mrow>
+                                y=(c_1+c_2x+c_3x^2)e^{-x}.
+                            </mrow>
                         </md>
                     </p>
                 </statement>
@@ -1116,8 +1906,10 @@
                         differential equation whose
                         general solution is
                         <md>
-                            y=e^{-2x}
-                            (c_1\cos(3x)+c_2\sin(3x)).
+                            <mrow>
+                                y=e^{-2x}
+                                (c_1\cos(3x)+c_2\sin(3x)).
+                            </mrow>
                         </md>
                     </p>
                 </statement>
@@ -1153,7 +1945,104 @@
                     <p>
                         Is the differential equation
                         determined uniquely by its general
-                        solution family? Explain.
+                        solution family? What if its leading
+                        coefficient is required to be one?
+                    </p>
+                </statement>
+
+            </task>
+
+        </exercise>
+
+    </page>
+
+
+    <!-- ============================================== -->
+    <!-- SYNTHESIS                                     -->
+    <!-- ============================================== -->
+
+    <page>
+
+        <exercise xml:id="SO1-synthesis">
+
+            <title>Collective Synthesis</title>
+
+            <task workspace="1.5in">
+
+                <title>Diagnose an Error</title>
+
+                <statement>
+                    <p>
+                        A student determines that the
+                        characteristic roots of a
+                        fourth-order differential equation
+                        are
+                        <md>
+                            <mrow>
+                                r_1=r_2=2,\qquad
+                                r_3=i,\qquad r_4=-i.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        The student proposes the general
+                        solution
+                        <md>
+                            <mrow>
+                                y=c_1e^{2x}+c_2e^{2x}
+                                +c_3\cos x+c_4\sin x.
+                            </mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Identify the error, correct the
+                        proposed solution, and explain
+                        why your correction is necessary.
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Evaluate a Claim</title>
+
+                <statement>
+                    <p>
+                        A student claims that solving the
+                        characteristic equation is equivalent
+                        to solving the differential equation.
+                    </p>
+
+                    <p>
+                        In what sense is this claim reasonable?
+                        What additional mathematical work is
+                        required?
+                    </p>
+                </statement>
+
+            </task>
+
+            <task workspace="1in">
+
+                <title>Look Ahead</title>
+
+                <statement>
+                    <p>
+                        Consider the equations
+                        <md>
+                            <mrow>y''+3y'+2y\amp=0,</mrow>
+                            <mrow>y''+3y'+2y\amp=6.</mrow>
+                        </md>
+                    </p>
+
+                    <p>
+                        Which aspects of our current solution
+                        method might remain useful for the
+                        second equation? What new difficulty
+                        must be addressed?
                     </p>
                 </statement>
 
