@@ -54,10 +54,10 @@ eBookConfig.email = '';
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
 eBookConfig.enableScratchAC = false;
-eBookConfig.runestone_version = '8.4.5';
+eBookConfig.runestone_version = '8.4.8';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
 <script src="_static/pretext/js/dist/diagcess/diagcess.js"></script><script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/coordinator.js" data-iframe-selector="iframe[data-doenet-coordinate]" data-max-live-viewers="3" data-max-concurrent-boots="2" data-shared-core-workers="true"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
@@ -121,6 +121,9 @@ eBookConfig.runestone_version = '8.4.5';
 \newcommand{\inv}[1]{#1^{-1}}
 \newcommand{\ds}{\displaystyle}
 \renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
+\newcommand{\cs}{\rule{0pt}{0.5in}}
+\newcommand{\css}{\rule{0pt}{0.3in}}
+\newcommand{\csl}{\rule{0pt}{0.7in}}
 \newcommand{\lt}{&lt;}
 \newcommand{\gt}{&gt;}
 \newcommand{\amp}{&amp;}
@@ -753,856 +756,784 @@ eBookConfig.runestone_version = '8.4.5';
 </ul>
 <div class="autopermalink" aria-hidden="true" data-description="Objectives"><a tabindex="-1" href="#worksheet-SO2-2-1" title="Copy heading and permalink for Objectives" aria-label="Copy heading and permalink for Objectives">🔗</a></div>
 </article>
-<div class="para" id="worksheet-SO2-2-2">In SO1, we investigated how the characteristic roots of a linear homogeneous differential equation determine the structure and behavior of its solution family.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-SO2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="worksheet-SO2-2-2">In SO1, the characteristic roots of a constant-coefficient linear differential equation determined its homogeneous solution family. We now investigate how to construct the general solution when a nonzero forcing term is present.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-SO2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="worksheet-SO2-2-3">We now investigate how the introduction of a nonzero forcing term changes that solution family.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-SO2-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="worksheet-SO2-2-4">Throughout these investigations, we restrict our attention to linear differential equations with constant coefficients.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-SO2-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="worksheet-SO2-2-5">Our guiding question is: <em class="emphasis">How does the presence of a forcing term change the structure and behavior of the solution family of a linear differential equation?</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-SO2-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="worksheet-SO2-2-3">We focus on the method of undetermined coefficients for constant-coefficient equations with polynomial, exponential, and sinusoidal forcing functions and their sums and products.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-SO2-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></section><section class="onepage" id="worksheet-SO2-3">
 <article class="exercise exercise-like" id="SO2-investigation-1"><h2 class="heading">
-<span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">What Changes When Forcing Is Introduced?</span>
+<span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigation: What Changes When Forcing Is Introduced?</span>
 </h2>
 <div class="introduction" id="SO2-investigation-1-2">
-<div class="para logical" id="SO2-investigation-1-2-1">
-<div class="para">Consider the differential equations</div>
-<div class="displaymath process-math" id="SO2-investigation-1-2-1-1">
+<div class="para" id="SO2-investigation-1-2-1">Consider the equations<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="SO2-investigation-1-2-2">
+<div class="displaymath process-math" id="SO2-investigation-1-2-2-1">
 \begin{align*}
 \text{A:}\quad y''+3y'+2y\amp=0,\\
 \text{B:}\quad y''+3y'+2y\amp=8.
 \end{align*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div>
 <article class="task exercise-like" id="SO2-investigation-1-3"><h3 class="heading">
 <span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Recall.</span>
 </h3>
-<div class="para" id="SO2-investigation-1-3-2-1">Determine the general solution to Equation A.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-1-3-2-2">Does any member of this solution family satisfy Equation B?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-investigation-1-3-2-1">Determine the general solution of Equation A. Find a constant function satisfying Equation B.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="1.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 4.2.1.a: Recall"><a tabindex="-1" href="#SO2-investigation-1-3" title="Copy heading and permalink for Task 4.2.1.a: Recall" aria-label="Copy heading and permalink for Task 4.2.1.a: Recall">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SO2-investigation-1-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct.</span>
 </h3>
-<div class="para" id="SO2-investigation-1-4-2-1">Determine a constant function satisfying Equation B.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-investigation-1-4-2-1">Which of the following are solutions of Equation B? Justify your answers using linearity, rather than differentiating each function from scratch.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="SO2-investigation-1-4-2-2">What happens when you add this function to a solution of Equation A?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.1.b: Investigate"><a tabindex="-1" href="#SO2-investigation-1-4" title="Copy heading and permalink for Task 4.2.1.b: Investigate" aria-label="Copy heading and permalink for Task 4.2.1.b: Investigate">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SO2-investigation-1-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare.</span>
-</h3>
-<div class="para logical" id="SO2-investigation-1-5-2-1">
-<div class="para">Determine which of the following functions satisfy Equation B.</div>
-<div class="displaymath process-math" id="SO2-investigation-1-5-2-1-1">
+<div class="para logical" id="SO2-investigation-1-4-2-2">
+<div class="displaymath process-math" id="SO2-investigation-1-4-2-2-1">
 \begin{align*}
-y_1\amp=4,\\
-y_2\amp=4+e^{-x},\\
-y_3\amp=4-3e^{-2x},\\
-y_4\amp=8+e^{-x}.
+y_1\amp=4\amp y_2\amp =4+e^{-x},\\
+y_3\amp=4-3e^{-2x}\amp y_4\amp =8+e^{-x}.
 \end{align*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="SO2-investigation-1-5-2-2">What do the solutions have in common?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-investigation-1-4-2-3">Use your observations to write the general solution of Equation B.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.25in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.1.c: Compare"><a tabindex="-1" href="#SO2-investigation-1-5" title="Copy heading and permalink for Task 4.2.1.c: Compare" aria-label="Copy heading and permalink for Task 4.2.1.c: Compare">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SO2-investigation-1-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
-</h3>
-<div class="para" id="SO2-investigation-1-6-2-1">Suppose <span class="process-math">\(L[y]=g(x)\)</span> is a linear nonhomogeneous differential equation and <span class="process-math">\(y_p\)</span> is one particular solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-1-6-2-2">Explain why the difference between any solution <span class="process-math">\(y\)</span> and <span class="process-math">\(y_p\)</span> must satisfy the associated homogeneous equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-1-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.1.d: Generalize"><a tabindex="-1" href="#SO2-investigation-1-6" title="Copy heading and permalink for Task 4.2.1.d: Generalize" aria-label="Copy heading and permalink for Task 4.2.1.d: Generalize">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.1: What Changes When Forcing Is Introduced?"><a tabindex="-1" href="#SO2-investigation-1" title="Copy heading and permalink for Worksheet Exercise 4.2.1: What Changes When Forcing Is Introduced?" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.1: What Changes When Forcing Is Introduced?">🔗</a></div>
+<div class="workspace" data-space="3in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.1.b: Construct"><a tabindex="-1" href="#SO2-investigation-1-4" title="Copy heading and permalink for Task 4.2.1.b: Construct" aria-label="Copy heading and permalink for Task 4.2.1.b: Construct">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.1: Investigation: What Changes When Forcing Is Introduced?"><a tabindex="-1" href="#SO2-investigation-1" title="Copy heading and permalink for Worksheet Exercise 4.2.1: Investigation: What Changes When Forcing Is Introduced?" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.1: Investigation: What Changes When Forcing Is Introduced?">🔗</a></div>
 </article></section><section class="onepage" id="worksheet-SO2-4">
 <article class="exercise exercise-like" id="SO2-investigation-2"><h2 class="heading">
-<span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Why Undetermined Coefficients Works.</span>
+<span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigation: Why Undetermined Coefficients Works.</span>
 </h2>
 <div class="introduction" id="SO2-investigation-2-2">
-<div class="para logical" id="SO2-investigation-2-2-1">
-<div class="para">Consider the differential equation</div>
-<div class="displaymath process-math" id="SO2-investigation-2-2-1-1">
-\begin{equation*}
+<div class="para" id="SO2-investigation-2-2-1">Consider the equation<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="SO2-investigation-2-2-2">
+<div class="displaymath process-math" id="SO2-investigation-2-2-2-1">
+\begin{gather*}
 y''+2y'+3y=6x+1.
-\end{equation*}
+\end{gather*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="SO2-investigation-2-2-2">Our immediate goal is not to determine the general solution, but to find one particular solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div>
 <article class="task exercise-like" id="SO2-investigation-2-3"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predict.</span>
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Choose a candidate.</span>
 </h3>
-<div class="para logical" id="SO2-investigation-2-3-2-1">
-<div class="para">Which of the following families appears most promising for finding a particular solution?</div>
-<div class="displaymath process-math" id="SO2-investigation-2-3-2-1-1">
-\begin{align*}
-\text{A:}\quad y_p\amp=Ax,\\
-\text{B:}\quad y_p\amp=Ax+B,\\
-\text{C:}\quad y_p\amp=Ae^x.
-\end{align*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-investigation-2-3-2-1">Which of the following candidates has the most promising form? Explain your prediction.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="SO2-investigation-2-3-2-2">Justify your prediction using the behavior of these functions under differentiation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para logical" id="SO2-investigation-2-3-2-2">
+<div class="displaymath process-math" id="SO2-investigation-2-3-2-2-1">
+\begin{gather*}
+\text{A:}\quad y_p=Ax,\qquad \text{B:}\quad y_p=Ax+B,\qquad \text{C:}\quad y_p = Ae^x
+\end{gather*}
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.2.a: Predict"><a tabindex="-1" href="#SO2-investigation-2-3" title="Copy heading and permalink for Task 4.2.2.a: Predict" aria-label="Copy heading and permalink for Task 4.2.2.a: Predict">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SO2-investigation-2-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
-</h3>
-<div class="para" id="SO2-investigation-2-4-2-1">Distribute the three candidates among your group members.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-2-4-2-2">Substitute each candidate into the differential equation and determine whether values of its coefficients can be found that make the equation true for every <span class="process-math">\(x\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="1.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.2.b: Investigate"><a tabindex="-1" href="#SO2-investigation-2-4" title="Copy heading and permalink for Task 4.2.2.b: Investigate" aria-label="Copy heading and permalink for Task 4.2.2.b: Investigate">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SO2-investigation-2-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Explain.</span>
-</h3>
-<div class="para" id="SO2-investigation-2-5-2-1">Why is it not sufficient to find coefficients that make the equation true at only one value of <span class="process-math">\(x\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-2-5-2-2">Why does comparing coefficients allow us to determine a particular solution?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.2.c: Explain"><a tabindex="-1" href="#SO2-investigation-2-5" title="Copy heading and permalink for Task 4.2.2.c: Explain" aria-label="Copy heading and permalink for Task 4.2.2.c: Explain">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SO2-investigation-2-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
-</h3>
-<div class="para" id="SO2-investigation-2-6-2-1">Explain how selecting an appropriate family of candidate functions transforms a differential equation into an algebraic problem.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.2.d: Generalize"><a tabindex="-1" href="#SO2-investigation-2-6" title="Copy heading and permalink for Task 4.2.2.d: Generalize" aria-label="Copy heading and permalink for Task 4.2.2.d: Generalize">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.2: Why Undetermined Coefficients Works"><a tabindex="-1" href="#SO2-investigation-2" title="Copy heading and permalink for Worksheet Exercise 4.2.2: Why Undetermined Coefficients Works" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.2: Why Undetermined Coefficients Works">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-SO2-5">
-<article class="exercise exercise-like" id="SO2-investigation-3"><h2 class="heading">
-<span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">How Does the Forcing Term Suggest a Candidate?</span>
-</h2>
-<article class="task exercise-like" id="SO2-investigation-3-2"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate Differentiation.</span>
-</h3>
-<div class="para logical" id="SO2-investigation-3-2-2-1">
-<div class="para">Distribute the following functions among your group members.</div>
-<div class="displaymath process-math" id="SO2-investigation-3-2-2-1-1">
-\begin{align*}
-f_1(x)\amp=x^2,\\
-f_2(x)\amp=e^{3x},\\
-f_3(x)\amp=\cos(2x),\\
-f_4(x)\amp=xe^{3x}.
-\end{align*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-3-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-3-2-2-2">Differentiate your assigned function three times. Identify the types of functions appearing in the original function and its derivatives.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-3-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.3.a: Investigate Differentiation"><a tabindex="-1" href="#SO2-investigation-3-2" title="Copy heading and permalink for Task 4.2.3.a: Investigate Differentiation" aria-label="Copy heading and permalink for Task 4.2.3.a: Investigate Differentiation">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.2.a: Choose a candidate"><a tabindex="-1" href="#SO2-investigation-2-3" title="Copy heading and permalink for Task 4.2.2.a: Choose a candidate" aria-label="Copy heading and permalink for Task 4.2.2.a: Choose a candidate">🔗</a></div>
 </article>
-<article class="task exercise-like" id="SO2-investigation-3-3"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct Candidates.</span>
+<article class="task exercise-like" id="SO2-investigation-2-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Test the candidates.</span>
 </h3>
-<div class="para" id="SO2-investigation-3-3-2-1">Based on your observations, propose an initial particular-solution candidate for each forcing term.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-3-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-3-3-2-2">Do not yet account for overlap with homogeneous solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-3-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> <div class="tabular-box natural-width"><table class="tabular">
-<tr class="header-horizontal">
-<th scope="col" class="l m b1 r0 l0 t0 lines">Forcing term</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Initial candidate</th>
-</tr>
-<tr>
-<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(5\)</span></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-</tr>
-<tr>
-<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(x^2+1\)</span></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-</tr>
-<tr>
-<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(4e^{3x}\)</span></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-</tr>
-<tr>
-<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(\sin(2x)\)</span></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-</tr>
-<tr>
-<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(xe^{3x}\)</span></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-</tr>
-<tr>
-<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(e^{-x}\cos(2x)\)</span></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-</tr>
-</table></div>
-<div class="workspace" data-space="1.25in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.3.b: Construct Candidates"><a tabindex="-1" href="#SO2-investigation-3-3" title="Copy heading and permalink for Task 4.2.3.b: Construct Candidates" aria-label="Copy heading and permalink for Task 4.2.3.b: Construct Candidates">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SO2-investigation-3-4"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Discuss.</span>
-</h3>
-<div class="para" id="SO2-investigation-3-4-2-1">Why should a candidate for a sinusoidal forcing term generally contain both a sine function and a cosine function?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-3-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-3-4-2-2">Why should a polynomial candidate generally contain all lower-degree terms?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-3-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-investigation-2-4-2-1">Assign the candidates among your group members. Substitute each into the original equation. Is it possible to choose coefficients so that the two sides agree for every <span class="process-math">\(x\text{?}\)</span> Show the resulting algebraic equations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.3.c: Discuss"><a tabindex="-1" href="#SO2-investigation-3-4" title="Copy heading and permalink for Task 4.2.3.c: Discuss" aria-label="Copy heading and permalink for Task 4.2.3.c: Discuss">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.2.b: Test the candidates"><a tabindex="-1" href="#SO2-investigation-2-4" title="Copy heading and permalink for Task 4.2.2.b: Test the candidates" aria-label="Copy heading and permalink for Task 4.2.2.b: Test the candidates">🔗</a></div>
 </article>
-<article class="task exercise-like" id="SO2-investigation-3-5"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
+<article class="task exercise-like" id="SO2-investigation-2-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finish solving the equation.</span>
 </h3>
-<div class="para" id="SO2-investigation-3-5-2-1">Identify the common property of these candidate families that makes them useful for the method of undetermined coefficients.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-3-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-investigation-2-5-2-1">Use the successful candidate to find a particular solution. Then find the homogeneous solution and write the general solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.2.c: Finish solving the equation"><a tabindex="-1" href="#SO2-investigation-2-5" title="Copy heading and permalink for Task 4.2.2.c: Finish solving the equation" aria-label="Copy heading and permalink for Task 4.2.2.c: Finish solving the equation">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-investigation-2-6"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Explain.</span>
+</h3>
+<div class="para" id="SO2-investigation-2-6-2-1">Why did matching coefficients convert this differential equation into an algebra problem? Why would matching at just one value of <span class="process-math">\(x\)</span> be insufficient?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-2-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.3.d: Generalize"><a tabindex="-1" href="#SO2-investigation-3-5" title="Copy heading and permalink for Task 4.2.3.d: Generalize" aria-label="Copy heading and permalink for Task 4.2.3.d: Generalize">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.3: How Does the Forcing Term Suggest a Candidate?"><a tabindex="-1" href="#SO2-investigation-3" title="Copy heading and permalink for Worksheet Exercise 4.2.3: How Does the Forcing Term Suggest a Candidate?" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.3: How Does the Forcing Term Suggest a Candidate?">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.2.d: Explain"><a tabindex="-1" href="#SO2-investigation-2-6" title="Copy heading and permalink for Task 4.2.2.d: Explain" aria-label="Copy heading and permalink for Task 4.2.2.d: Explain">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.2: Investigation: Why Undetermined Coefficients Works"><a tabindex="-1" href="#SO2-investigation-2" title="Copy heading and permalink for Worksheet Exercise 4.2.2: Investigation: Why Undetermined Coefficients Works" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.2: Investigation: Why Undetermined Coefficients Works">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO2-5">
+<article class="exercise exercise-like" id="SO2-investigation-3"><h2 class="heading">
+<span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigation: How Does the Forcing Term Suggest a Candidate?</span>
+</h2>
+<article class="task exercise-like" id="SO2-investigation-3-2"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate differentiation.</span>
+</h3>
+<div class="para" id="SO2-investigation-3-2-2-1">Distribute the four functions below among your group. Differentiate your assigned function three times and then share the types of functions that appear.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-3-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="SO2-investigation-3-2-2-2">
+<div class="displaymath process-math" id="SO2-investigation-3-2-2-2-1">
+\begin{gather*}
+x^2,\qquad e^{3x},\qquad \cos(2x),\qquad xe^{3x}.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-3-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.3.a: Investigate differentiation"><a tabindex="-1" href="#SO2-investigation-3-2" title="Copy heading and permalink for Task 4.2.3.a: Investigate differentiation" aria-label="Copy heading and permalink for Task 4.2.3.a: Investigate differentiation">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-investigation-3-3"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct candidates.</span>
+</h3>
+<div class="para" id="SO2-investigation-3-3-2-1">Propose an ordinary particular-solution candidate for each forcing term. Do not check for overlap with homogeneous solutions yet.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-3-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="tabular-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><table class="tabular">
+<tr class="header-horizontal">
+<th scope="col" class="c m b1 r0 l0 t0 lines">Forcing term</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:540px;">
+<div class="para" id="SO2-investigation-3-3-2-2-3-2-1">Candidate<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-3-3-2-2-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(5\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(x^2+1\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(4e^{3x}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\sin(2x)\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(xe^{3x}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(e^{-x}\cos(2x)\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+</tr>
+</table></div>
+<div class="workspace" data-space=".25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.3.b: Construct candidates"><a tabindex="-1" href="#SO2-investigation-3-3" title="Copy heading and permalink for Task 4.2.3.b: Construct candidates" aria-label="Copy heading and permalink for Task 4.2.3.b: Construct candidates">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-investigation-3-4"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Explain the pattern.</span>
+</h3>
+<div class="para" id="SO2-investigation-3-4-2-1">Why should a sinusoidal candidate usually contain both sine and cosine? Why should a polynomial candidate contain all lower-degree terms, even if the forcing term does not?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-3-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO2-investigation-3-4-2-2">What property under differentiation do all of these candidate families share?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-3-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.3.c: Explain the pattern"><a tabindex="-1" href="#SO2-investigation-3-4" title="Copy heading and permalink for Task 4.2.3.c: Explain the pattern" aria-label="Copy heading and permalink for Task 4.2.3.c: Explain the pattern">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.3: Investigation: How Does the Forcing Term Suggest a Candidate?"><a tabindex="-1" href="#SO2-investigation-3" title="Copy heading and permalink for Worksheet Exercise 4.2.3: Investigation: How Does the Forcing Term Suggest a Candidate?" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.3: Investigation: How Does the Forcing Term Suggest a Candidate?">🔗</a></div>
 </article></section><section class="onepage" id="worksheet-SO2-6">
+<article class="exercise exercise-like" id="SO2-practice-1"><h2 class="heading">
+<span class="codenumber">4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Practice: Polynomial and Exponential Forcing.</span>
+</h2>
+<div class="introduction" id="SO2-practice-1-2">
+<div class="para" id="SO2-practice-1-2-1">For each equation, find the associated homogeneous solution, construct a suitable particular-solution candidate, determine its coefficients, and write the general solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like" id="SO2-practice-1-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Polynomial forcing.</span>
+</h3>
+<div class="para logical" id="SO2-practice-1-3-2-1">
+<div class="displaymath process-math" id="SO2-practice-1-3-2-1-1">
+\begin{gather*}
+y''+2y'+y=x^2.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="2.4in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.4.a: Polynomial forcing"><a tabindex="-1" href="#SO2-practice-1-3" title="Copy heading and permalink for Task 4.2.4.a: Polynomial forcing" aria-label="Copy heading and permalink for Task 4.2.4.a: Polynomial forcing">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-practice-1-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Exponential forcing.</span>
+</h3>
+<div class="para logical" id="SO2-practice-1-4-2-1">
+<div class="displaymath process-math" id="SO2-practice-1-4-2-1-1">
+\begin{gather*}
+y''-y=6e^{2x}.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="2.4in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.4.b: Exponential forcing"><a tabindex="-1" href="#SO2-practice-1-4" title="Copy heading and permalink for Task 4.2.4.b: Exponential forcing" aria-label="Copy heading and permalink for Task 4.2.4.b: Exponential forcing">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-practice-1-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Check your reasoning.</span>
+</h3>
+<div class="para" id="SO2-practice-1-5-2-1">Why does the repeated characteristic root in the first equation NOT require a modification of the ordinary polynomial candidate?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-1-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.4.c: Check your reasoning"><a tabindex="-1" href="#SO2-practice-1-5" title="Copy heading and permalink for Task 4.2.4.c: Check your reasoning" aria-label="Copy heading and permalink for Task 4.2.4.c: Check your reasoning">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.4: Practice: Polynomial and Exponential Forcing"><a tabindex="-1" href="#SO2-practice-1" title="Copy heading and permalink for Worksheet Exercise 4.2.4: Practice: Polynomial and Exponential Forcing" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.4: Practice: Polynomial and Exponential Forcing">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO2-7">
+<article class="exercise exercise-like" id="SO2-practice-2"><h2 class="heading">
+<span class="codenumber">5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Practice: Sinusoidal and Product Forcing.</span>
+</h2>
+<div class="introduction" id="SO2-practice-2-2">
+<div class="para" id="SO2-practice-2-2-1">For each equation, find the associated homogeneous solution, construct a suitable particular-solution candidate, determine its coefficients, and write the general solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="SO2-practice-2-2-2">Before solving, compare the forms of your candidates with a partner.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like" id="SO2-practice-2-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Sinusoidal forcing.</span>
+</h3>
+<div class="para logical" id="SO2-practice-2-3-2-1">
+<div class="displaymath process-math" id="SO2-practice-2-3-2-1-1">
+\begin{gather*}
+y''+2y'+2y=5\sin x.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-2-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="2.4in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.5.a: Sinusoidal forcing"><a tabindex="-1" href="#SO2-practice-2-3" title="Copy heading and permalink for Task 4.2.5.a: Sinusoidal forcing" aria-label="Copy heading and permalink for Task 4.2.5.a: Sinusoidal forcing">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-practice-2-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Product forcing.</span>
+</h3>
+<div class="para logical" id="SO2-practice-2-4-2-1">
+<div class="displaymath process-math" id="SO2-practice-2-4-2-1-1">
+\begin{gather*}
+y''+y=(2x+4)e^x.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="2.4in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.5.b: Product forcing"><a tabindex="-1" href="#SO2-practice-2-4" title="Copy heading and permalink for Task 4.2.5.b: Product forcing" aria-label="Copy heading and permalink for Task 4.2.5.b: Product forcing">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-practice-2-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Check.</span>
+</h3>
+<div class="para" id="SO2-practice-2-5-2-1">In each problem, substitute your particular solution back into the equation to verify it.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-2-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.5.c: Check"><a tabindex="-1" href="#SO2-practice-2-5" title="Copy heading and permalink for Task 4.2.5.c: Check" aria-label="Copy heading and permalink for Task 4.2.5.c: Check">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.5: Practice: Sinusoidal and Product Forcing"><a tabindex="-1" href="#SO2-practice-2" title="Copy heading and permalink for Worksheet Exercise 4.2.5: Practice: Sinusoidal and Product Forcing" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.5: Practice: Sinusoidal and Product Forcing">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO2-8">
 <article class="exercise exercise-like" id="SO2-investigation-4"><h2 class="heading">
-<span class="codenumber">4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">When an Ordinary Candidate Fails.</span>
+<span class="codenumber">6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigation: Why Does Overlap Require Multiplication by x?</span>
 </h2>
 <div class="introduction" id="SO2-investigation-4-2">
-<div class="para logical" id="SO2-investigation-4-2-1">
-<div class="para">Consider the family of differential equations</div>
-<div class="displaymath process-math" id="SO2-investigation-4-2-1-1">
-\begin{equation*}
-y''-y=e^{kx},
-\end{equation*}
+<div class="para" id="SO2-investigation-4-2-1">Compare these equations. Their forcing functions are identical, but their characteristic polynomials differ.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para">where <span class="process-math">\(k\)</span> is a constant.</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para logical" id="SO2-investigation-4-2-2">
+<div class="displaymath process-math" id="SO2-investigation-4-2-2-1">
+\begin{align*}
+\text{A:}\amp \amp y''-y\amp=4e^{2x},\\
+\text{B:}\amp \amp y''-4y\amp=4e^{2x},\\
+\text{C:}\amp \amp y''-4y'+4y\amp=4e^{2x}.
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div>
 <article class="task exercise-like" id="SO2-investigation-4-3"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predict.</span>
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Diagnose the overlap.</span>
 </h3>
-<div class="para" id="SO2-investigation-4-3-2-1">Determine the associated homogeneous solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-investigation-4-3-2-1">Find the characteristic polynomials of all three equations. Determine the multiplicity of the root <span class="process-math">\(r=2\)</span> in each (use zero if it is not a root).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="SO2-investigation-4-3-2-2">For which values of <span class="process-math">\(k\)</span> might the candidate <span class="process-math">\(y_p=Ae^{kx}\)</span> fail?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-investigation-4-3-2-2">Try <span class="process-math">\(y_p=Ae^{2x}\)</span> in each equation. Why does it fail in two of the equations?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.4.a: Predict"><a tabindex="-1" href="#SO2-investigation-4-3" title="Copy heading and permalink for Task 4.2.4.a: Predict" aria-label="Copy heading and permalink for Task 4.2.4.a: Predict">🔗</a></div>
+<div class="workspace" data-space="2.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.6.a: Diagnose the overlap"><a tabindex="-1" href="#SO2-investigation-4-3" title="Copy heading and permalink for Task 4.2.6.a: Diagnose the overlap" aria-label="Copy heading and permalink for Task 4.2.6.a: Diagnose the overlap">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SO2-investigation-4-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Use the SO1 substitution.</span>
 </h3>
-<div class="para logical" id="SO2-investigation-4-4-2-1">
-<div class="para">Distribute the values</div>
-<div class="displaymath process-math" id="SO2-investigation-4-4-2-1-1">
-\begin{equation*}
-k=-1,\quad k=0,\quad k=1,
-\quad k=2
-\end{equation*}
-</div>
-<div class="para">among your group members.</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-investigation-4-4-2-1">Recall from SO1 the substitution <span class="process-math">\(y=e^{2x}v(x)\text{.}\)</span> Compute <span class="process-math">\(y'\)</span> and <span class="process-math">\(y''\text{.}\)</span> Assign the three equations among your group members; substitute and cancel the common exponential factor.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="SO2-investigation-4-4-2-2">For your assigned value, substitute <span class="process-math">\(y_p=Ae^{kx}\)</span> into the differential equation and attempt to determine <span class="process-math">\(A\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-investigation-4-4-2-2">Write the resulting differential equation for <span class="process-math">\(v\)</span> in each case.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.4.b: Investigate"><a tabindex="-1" href="#SO2-investigation-4-4" title="Copy heading and permalink for Task 4.2.4.b: Investigate" aria-label="Copy heading and permalink for Task 4.2.4.b: Investigate">🔗</a></div>
+<div class="workspace" data-space="3.75in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.6.b: Use the SO1 substitution"><a tabindex="-1" href="#SO2-investigation-4-4" title="Copy heading and permalink for Task 4.2.6.b: Use the SO1 substitution" aria-label="Copy heading and permalink for Task 4.2.6.b: Use the SO1 substitution">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SO2-investigation-4-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Explain the Failure.</span>
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Find a particular solution.</span>
 </h3>
-<div class="para" id="SO2-investigation-4-5-2-1">Substitute the general candidate <span class="process-math">\(y_p=Ae^{kx}\)</span> into the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-4-5-2-2">Explain the relationship between the resulting expression and the characteristic polynomial.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-investigation-4-5-2-1">For each equation for <span class="process-math">\(v\text{,}\)</span> find the simplest polynomial solution: try a constant, then a linear term, then a quadratic term if necessary. Use it to recover <span class="process-math">\(y_p\)</span> and write the general solution of each original equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.4.c: Explain the Failure"><a tabindex="-1" href="#SO2-investigation-4-5" title="Copy heading and permalink for Task 4.2.4.c: Explain the Failure" aria-label="Copy heading and permalink for Task 4.2.4.c: Explain the Failure">🔗</a></div>
+<div class="workspace" data-space="3in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.6.c: Find a particular solution"><a tabindex="-1" href="#SO2-investigation-4-5" title="Copy heading and permalink for Task 4.2.6.c: Find a particular solution" aria-label="Copy heading and permalink for Task 4.2.6.c: Find a particular solution">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SO2-investigation-4-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Modify the Candidate.</span>
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
 </h3>
-<div class="para logical" id="SO2-investigation-4-6-2-1">
-<div class="para">For each value of <span class="process-math">\(k\)</span> for which the original candidate fails, investigate the modified candidate</div>
-<div class="displaymath process-math" id="SO2-investigation-4-6-2-1-2">
-\begin{equation*}
-y_p=Axe^{kx}.
-\end{equation*}
+<div class="para" id="SO2-investigation-4-6-2-1">Complete the following statement: if the forcing exponent is a characteristic root of multiplicity <span class="process-math">\(s\text{,}\)</span> the ordinary exponential candidate must be multiplied by ______. Why does multiplying by <span class="process-math">\(x\)</span> just once fail in Equation C?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-4-6-2-2">Determine the corresponding particular solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="workspace" data-space="0.55in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.6.d: Generalize"><a tabindex="-1" href="#SO2-investigation-4-6" title="Copy heading and permalink for Task 4.2.6.d: Generalize" aria-label="Copy heading and permalink for Task 4.2.6.d: Generalize">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.6: Investigation: Why Does Overlap Require Multiplication by x?"><a tabindex="-1" href="#SO2-investigation-4" title="Copy heading and permalink for Worksheet Exercise 4.2.6: Investigation: Why Does Overlap Require Multiplication by x?" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.6: Investigation: Why Does Overlap Require Multiplication by x?">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO2-9">
+<article class="exercise exercise-like" id="SO2-practice-3"><h2 class="heading">
+<span class="codenumber">7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Practice: Single and Repeated Overlap.</span>
+</h2>
+<div class="introduction" id="SO2-practice-3-2">
+<div class="para" id="SO2-practice-3-2-1">For each equation, determine the general solution. Explicitly identify how the characteristic roots determine the adjustment to your particular-solution candidate.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.25in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.4.d: Modify the Candidate"><a tabindex="-1" href="#SO2-investigation-4-6" title="Copy heading and permalink for Task 4.2.4.d: Modify the Candidate" aria-label="Copy heading and permalink for Task 4.2.4.d: Modify the Candidate">🔗</a></div>
+</div>
+<article class="task exercise-like" id="SO2-practice-3-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Repeated exponential overlap.</span>
+</h3>
+<div class="para logical" id="SO2-practice-3-3-2-1">
+<div class="displaymath process-math" id="SO2-practice-3-3-2-1-1">
+\begin{gather*}
+y''-6y'+9y=4e^{3x}.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-3-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.55in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.7.a: Repeated exponential overlap"><a tabindex="-1" href="#SO2-practice-3-3" title="Copy heading and permalink for Task 4.2.7.a: Repeated exponential overlap" aria-label="Copy heading and permalink for Task 4.2.7.a: Repeated exponential overlap">🔗</a></div>
 </article>
-<article class="task exercise-like" id="SO2-investigation-4-7"><h3 class="heading">
-<span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
+<article class="task exercise-like" id="SO2-practice-3-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Polynomial overlap.</span>
 </h3>
-<div class="para" id="SO2-investigation-4-7-2-1">Explain why the difficulty arises from the relationship between the forcing term and the homogeneous solution family, rather than from the forcing term alone.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-4-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para logical" id="SO2-practice-3-4-2-1">
+<div class="displaymath process-math" id="SO2-practice-3-4-2-1-1">
+\begin{gather*}
+y''-2y'=4x.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-3-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO2-practice-3-4-2-2">Hint: A polynomial forcing term can be viewed as a polynomial multiplied by <span class="process-math">\(e^{0x}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-3-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.55in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.7.b: Polynomial overlap"><a tabindex="-1" href="#SO2-practice-3-4" title="Copy heading and permalink for Task 4.2.7.b: Polynomial overlap" aria-label="Copy heading and permalink for Task 4.2.7.b: Polynomial overlap">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-practice-3-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Sinusoidal overlap.</span>
+</h3>
+<div class="para logical" id="SO2-practice-3-5-2-1">
+<div class="displaymath process-math" id="SO2-practice-3-5-2-1-1">
+\begin{gather*}
+y''+9y=6\sin(3x).
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-3-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.7in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.7.c: Sinusoidal overlap"><a tabindex="-1" href="#SO2-practice-3-5" title="Copy heading and permalink for Task 4.2.7.c: Sinusoidal overlap" aria-label="Copy heading and permalink for Task 4.2.7.c: Sinusoidal overlap">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-practice-3-6"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare.</span>
+</h3>
+<div class="para" id="SO2-practice-3-6-2-1">Which characteristic root is relevant to each forcing term? Why is the entire ordinary candidate multiplied by the same power of <span class="process-math">\(x\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-3-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.4.e: Generalize"><a tabindex="-1" href="#SO2-investigation-4-7" title="Copy heading and permalink for Task 4.2.4.e: Generalize" aria-label="Copy heading and permalink for Task 4.2.4.e: Generalize">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.4: When an Ordinary Candidate Fails"><a tabindex="-1" href="#SO2-investigation-4" title="Copy heading and permalink for Worksheet Exercise 4.2.4: When an Ordinary Candidate Fails" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.4: When an Ordinary Candidate Fails">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-SO2-7">
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.7.d: Compare"><a tabindex="-1" href="#SO2-practice-3-6" title="Copy heading and permalink for Task 4.2.7.d: Compare" aria-label="Copy heading and permalink for Task 4.2.7.d: Compare">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.7: Practice: Single and Repeated Overlap"><a tabindex="-1" href="#SO2-practice-3" title="Copy heading and permalink for Worksheet Exercise 4.2.7: Practice: Single and Repeated Overlap" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.7: Practice: Single and Repeated Overlap">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO2-10">
 <article class="exercise exercise-like" id="SO2-investigation-5"><h2 class="heading">
-<span class="codenumber">5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Decomposing Complicated Forcing Terms.</span>
+<span class="codenumber">8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigation: Decomposing Complicated Forcing Terms.</span>
 </h2>
 <div class="introduction" id="SO2-investigation-5-2">
-<div class="para logical" id="SO2-investigation-5-2-1">
-<div class="para">Consider the differential equation</div>
-<div class="displaymath process-math" id="SO2-investigation-5-2-1-1">
-\begin{equation*}
-y''-4y=8x+4e^{2x}+5\cos x.
-\end{equation*}
+<div class="para" id="SO2-investigation-5-2-1">Consider the differential equation<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para logical" id="SO2-investigation-5-2-2">
+<div class="displaymath process-math" id="SO2-investigation-5-2-2-1">
+\begin{gather*}
+y''-4y=8x+4e^{2x}+5\cos x.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div>
 <article class="task exercise-like" id="SO2-investigation-5-3"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Plan.</span>
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Plan together.</span>
 </h3>
-<div class="para" id="SO2-investigation-5-3-2-1">Determine the associated homogeneous solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-5-3-2-2">Identify the different types of forcing terms and propose an appropriate particular-solution candidate for each.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-investigation-5-3-2-1">Find the associated homogeneous solution. Propose an appropriate particular-solution candidate for each of the three forcing terms, including any modification for overlap.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.5.a: Plan"><a tabindex="-1" href="#SO2-investigation-5-3" title="Copy heading and permalink for Task 4.2.5.a: Plan" aria-label="Copy heading and permalink for Task 4.2.5.a: Plan">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.8.a: Plan together"><a tabindex="-1" href="#SO2-investigation-5-3" title="Copy heading and permalink for Task 4.2.8.a: Plan together" aria-label="Copy heading and permalink for Task 4.2.8.a: Plan together">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SO2-investigation-5-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate Collaboratively.</span>
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Solve collaboratively.</span>
 </h3>
-<div class="para logical" id="SO2-investigation-5-4-2-1">
-<div class="para">Divide your group into three teams. Each team should determine a particular solution to one of the following equations.</div>
-<div class="displaymath process-math" id="SO2-investigation-5-4-2-1-1">
+<div class="para" id="SO2-investigation-5-4-2-1">Assign one of the following equations to each group member or team. Find its particular solution, then explain your calculation to the group.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="SO2-investigation-5-4-2-2">
+<div class="displaymath process-math" id="SO2-investigation-5-4-2-2-1">
 \begin{align*}
 \text{A:}\quad y''-4y\amp=8x,\\
 \text{B:}\quad y''-4y\amp=4e^{2x},\\
 \text{C:}\quad y''-4y\amp=5\cos x.
 \end{align*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-5-4-2-2">Explain any modifications required by overlap with the homogeneous solution family.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.5.b: Investigate Collaboratively"><a tabindex="-1" href="#SO2-investigation-5-4" title="Copy heading and permalink for Task 4.2.5.b: Investigate Collaboratively" aria-label="Copy heading and permalink for Task 4.2.5.b: Investigate Collaboratively">🔗</a></div>
+<div class="workspace" data-space="3in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.8.b: Solve collaboratively"><a tabindex="-1" href="#SO2-investigation-5-4" title="Copy heading and permalink for Task 4.2.8.b: Solve collaboratively" aria-label="Copy heading and permalink for Task 4.2.8.b: Solve collaboratively">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SO2-investigation-5-5"><h3 class="heading">
 <span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Combine.</span>
 </h3>
-<div class="para" id="SO2-investigation-5-5-2-1">Combine your results to construct a particular solution to the original differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-5-5-2-2">Determine its general solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-investigation-5-5-2-1">Construct the general solution to the original equation. Which parts of your solution can be combined by superposition, and why?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.5.c: Combine"><a tabindex="-1" href="#SO2-investigation-5-5" title="Copy heading and permalink for Task 4.2.5.c: Combine" aria-label="Copy heading and permalink for Task 4.2.5.c: Combine">🔗</a></div>
+<div class="workspace" data-space=".25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.8.c: Combine"><a tabindex="-1" href="#SO2-investigation-5-5" title="Copy heading and permalink for Task 4.2.8.c: Combine" aria-label="Copy heading and permalink for Task 4.2.8.c: Combine">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SO2-investigation-5-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Justify.</span>
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Transfer.</span>
 </h3>
-<div class="para" id="SO2-investigation-5-6-2-1">Explain why adding the three particular solutions produces a particular solution to the original equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-5-6-2-2">Why is it unnecessary to multiply every candidate by <span class="process-math">\(x\)</span> when only one forcing term overlaps with the homogeneous solution?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-investigation-5-6-2-1">If two terms in a forcing function require the same type of candidate, why might combining them before choosing the candidate simplify your work? Give an example.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-5-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.5.d: Justify"><a tabindex="-1" href="#SO2-investigation-5-6" title="Copy heading and permalink for Task 4.2.5.d: Justify" aria-label="Copy heading and permalink for Task 4.2.5.d: Justify">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.5: Decomposing Complicated Forcing Terms"><a tabindex="-1" href="#SO2-investigation-5" title="Copy heading and permalink for Worksheet Exercise 4.2.5: Decomposing Complicated Forcing Terms" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.5: Decomposing Complicated Forcing Terms">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-SO2-8">
-<article class="exercise exercise-like" id="SO2-investigation-6"><h2 class="heading">
-<span class="codenumber">6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Separating Initial Conditions from Forcing.</span>
+<div class="workspace" data-space="0.6in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.8.d: Transfer"><a tabindex="-1" href="#SO2-investigation-5-6" title="Copy heading and permalink for Task 4.2.8.d: Transfer" aria-label="Copy heading and permalink for Task 4.2.8.d: Transfer">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.8: Investigation: Decomposing Complicated Forcing Terms"><a tabindex="-1" href="#SO2-investigation-5" title="Copy heading and permalink for Worksheet Exercise 4.2.8: Investigation: Decomposing Complicated Forcing Terms" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.8: Investigation: Decomposing Complicated Forcing Terms">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO2-11">
+<article class="exercise exercise-like" id="SO2-practice-ivp"><h2 class="heading">
+<span class="codenumber">9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Practice: Initial Value Problems.</span>
 </h2>
-<div class="introduction" id="SO2-investigation-6-2">
-<div class="para logical" id="SO2-investigation-6-2-1">
-<div class="para">Consider the initial value problem</div>
-<div class="displaymath process-math" id="SO2-investigation-6-2-1-1">
-\begin{equation*}
-y''+3y'+2y=4,
-\qquad y(0)=1,\qquad y'(0)=0.
-\end{equation*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-</div>
-<article class="task exercise-like" id="SO2-investigation-6-3"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Solve the Complete Problem.</span>
+<article class="task exercise-like" id="SO2-practice-ivp-2"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Solve an initial value problem.</span>
 </h3>
-<div class="para" id="SO2-investigation-6-3-2-1">Determine the homogeneous and particular solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-6-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-6-3-2-2">Apply the initial conditions to the complete solution to determine the arbitrary constants.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-6-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para logical" id="SO2-practice-ivp-2-2-1">
+<div class="displaymath process-math" id="SO2-practice-ivp-2-2-1-1">
+\begin{gather*}
+y''-y=2e^x,\qquad y(0)=2,\qquad y'(0)=1.
+\end{gather*}
 </div>
-<div class="workspace" data-space="1.25in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.6.a: Solve the Complete Problem"><a tabindex="-1" href="#SO2-investigation-6-3" title="Copy heading and permalink for Task 4.2.6.a: Solve the Complete Problem" aria-label="Copy heading and permalink for Task 4.2.6.a: Solve the Complete Problem">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-ivp-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO2-practice-ivp-2-2-2">Find the general solution first. Then impose both initial conditions to determine the solution of the IVP.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-ivp-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="2.7in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.9.a: Solve an initial value problem"><a tabindex="-1" href="#SO2-practice-ivp-2" title="Copy heading and permalink for Task 4.2.9.a: Solve an initial value problem" aria-label="Copy heading and permalink for Task 4.2.9.a: Solve an initial value problem">🔗</a></div>
 </article>
-<article class="task exercise-like" id="SO2-investigation-6-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate an Alternative Decomposition.</span>
+<article class="task exercise-like" id="SO2-practice-ivp-3"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Apply the method again.</span>
 </h3>
-<div class="para" id="SO2-investigation-6-4-2-1">Divide your group into two teams.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-6-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para logical" id="SO2-investigation-6-4-2-2">
-<div class="para">Team A should solve</div>
-<div class="displaymath process-math" id="SO2-investigation-6-4-2-2-1">
-\begin{equation*}
-u''+3u'+2u=0,
-\qquad u(0)=1,\qquad u'(0)=0.
-\end{equation*}
+<div class="para logical" id="SO2-practice-ivp-3-2-1">
+<div class="displaymath process-math" id="SO2-practice-ivp-3-2-1-1">
+\begin{gather*}
+y''+3y'+2y=e^x,\qquad y(0)=2,\qquad y'(0)=1.
+\end{gather*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-6-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para logical" id="SO2-investigation-6-4-2-3">
-<div class="para">Team B should solve</div>
-<div class="displaymath process-math" id="SO2-investigation-6-4-2-3-1">
-\begin{equation*}
-v''+3v'+2v=4,
-\qquad v(0)=0,\qquad v'(0)=0.
-\end{equation*}
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-ivp-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-6-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="1.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.6.b: Investigate an Alternative Decomposition"><a tabindex="-1" href="#SO2-investigation-6-4" title="Copy heading and permalink for Task 4.2.6.b: Investigate an Alternative Decomposition" aria-label="Copy heading and permalink for Task 4.2.6.b: Investigate an Alternative Decomposition">🔗</a></div>
+<div class="workspace" data-space="2.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.9.b: Apply the method again"><a tabindex="-1" href="#SO2-practice-ivp-3" title="Copy heading and permalink for Task 4.2.9.b: Apply the method again" aria-label="Copy heading and permalink for Task 4.2.9.b: Apply the method again">🔗</a></div>
 </article>
-<article class="task exercise-like" id="SO2-investigation-6-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare.</span>
+<article class="task exercise-like" id="SO2-practice-ivp-4"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Reflect.</span>
 </h3>
-<div class="para" id="SO2-investigation-6-5-2-1">Add the solutions obtained by Teams A and B. Compare the result with the solution obtained in the first task.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-6-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-practice-ivp-4-2-1">At what stage should initial conditions enter a solution by undetermined coefficients? Why must they be imposed on the full solution rather than only on <span class="process-math">\(y_h\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-ivp-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.6.c: Compare"><a tabindex="-1" href="#SO2-investigation-6-5" title="Copy heading and permalink for Task 4.2.6.c: Compare" aria-label="Copy heading and permalink for Task 4.2.6.c: Compare">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SO2-investigation-6-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Interpret.</span>
-</h3>
-<div class="para" id="SO2-investigation-6-6-2-1">Which component describes the influence of the initial conditions? Which describes the influence of the forcing term?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-6-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-6-6-2-2">Describe the long-term behavior of each component.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-6-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.6.d: Interpret"><a tabindex="-1" href="#SO2-investigation-6-6" title="Copy heading and permalink for Task 4.2.6.d: Interpret" aria-label="Copy heading and permalink for Task 4.2.6.d: Interpret">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.6: Separating Initial Conditions from Forcing"><a tabindex="-1" href="#SO2-investigation-6" title="Copy heading and permalink for Worksheet Exercise 4.2.6: Separating Initial Conditions from Forcing" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.6: Separating Initial Conditions from Forcing">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-SO2-9">
-<article class="exercise exercise-like" id="SO2-investigation-7"><h2 class="heading">
-<span class="codenumber">7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">When Forcing Changes the Nature of a Solution.</span>
+<div class="workspace" data-space="0.55in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.9.c: Reflect"><a tabindex="-1" href="#SO2-practice-ivp-4" title="Copy heading and permalink for Task 4.2.9.c: Reflect" aria-label="Copy heading and permalink for Task 4.2.9.c: Reflect">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.9: Practice: Initial Value Problems"><a tabindex="-1" href="#SO2-practice-ivp" title="Copy heading and permalink for Worksheet Exercise 4.2.9: Practice: Initial Value Problems" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.9: Practice: Initial Value Problems">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO2-12">
+<article class="exercise exercise-like" id="SO2-practice-5"><h2 class="heading">
+<span class="codenumber">10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Practice: Higher-Order Nonhomogeneous Equations.</span>
 </h2>
-<div class="introduction" id="SO2-investigation-7-2">
-<div class="para logical" id="SO2-investigation-7-2-1">
-<div class="para">Consider the initial value problems</div>
-<div class="displaymath process-math" id="SO2-investigation-7-2-1-1">
-\begin{align*}
-\text{A:}\quad
-y''+4y\amp=6\cos x,\\
-\text{B:}\quad
-y''+4y\amp=8\cos(2x),
-\end{align*}
+<div class="introduction" id="SO2-practice-5-2">
+<div class="para" id="SO2-practice-5-2-1">The same ideas apply to differential equations of higher order. Consider<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para">both with zero initial conditions.</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para logical" id="SO2-practice-5-2-2">
+<div class="displaymath process-math" id="SO2-practice-5-2-2-1">
+\begin{gather*}
+y'''-4y'=8e^{2x}+4.
+\end{gather*}
 </div>
-<div class="para logical" id="SO2-investigation-7-2-2">
-<div class="para">Their respective solutions are</div>
-<div class="displaymath process-math" id="SO2-investigation-7-2-2-1">
-\begin{align*}
-y_A\amp=2\cos x-2\cos(2x),\\
-y_B\amp=2x\sin(2x).
-\end{align*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-7-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div>
-<article class="task exercise-like" id="SO2-investigation-7-3"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare the Forcing Terms.</span>
+<article class="task exercise-like" id="SO2-practice-5-3"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Determine the homogeneous solution.</span>
 </h3>
-<div class="para" id="SO2-investigation-7-3-2-1">Determine the characteristic roots shared by both equations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-7-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-7-3-2-2">Explain why the second equation requires a modification to its ordinary particular-solution candidate while the first does not.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-7-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-practice-5-3-2-1">Factor the characteristic polynomial. Find the roots and the associated homogeneous solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-5-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.7.a: Compare the Forcing Terms"><a tabindex="-1" href="#SO2-investigation-7-3" title="Copy heading and permalink for Task 4.2.7.a: Compare the Forcing Terms" aria-label="Copy heading and permalink for Task 4.2.7.a: Compare the Forcing Terms">🔗</a></div>
+<div class="workspace" data-space="0.9in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.10.a: Determine the homogeneous solution"><a tabindex="-1" href="#SO2-practice-5-3" title="Copy heading and permalink for Task 4.2.10.a: Determine the homogeneous solution" aria-label="Copy heading and permalink for Task 4.2.10.a: Determine the homogeneous solution">🔗</a></div>
 </article>
-<article class="task exercise-like" id="SO2-investigation-7-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare Solution Behavior.</span>
+<article class="task exercise-like" id="SO2-practice-5-4"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct the particular solution.</span>
 </h3>
-<div class="para" id="SO2-investigation-7-4-2-1">Determine whether each solution remains bounded as <span class="process-math">\(x\to\infty\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-7-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-7-4-2-2">Identify functions that bound the oscillations of each solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-7-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-practice-5-4-2-1">Identify the characteristic root associated with each forcing term and select the two modified candidates. Find the coefficients in your candidates.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-5-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.7.b: Compare Solution Behavior"><a tabindex="-1" href="#SO2-investigation-7-4" title="Copy heading and permalink for Task 4.2.7.b: Compare Solution Behavior" aria-label="Copy heading and permalink for Task 4.2.7.b: Compare Solution Behavior">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.10.b: Construct the particular solution"><a tabindex="-1" href="#SO2-practice-5-4" title="Copy heading and permalink for Task 4.2.10.b: Construct the particular solution" aria-label="Copy heading and permalink for Task 4.2.10.b: Construct the particular solution">🔗</a></div>
 </article>
-<article class="task exercise-like" id="SO2-investigation-7-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Interpret.</span>
+<article class="task exercise-like" id="SO2-practice-5-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finish.</span>
 </h3>
-<div class="para" id="SO2-investigation-7-5-2-1">Both forcing functions are bounded. Why does this not guarantee that both solutions are bounded?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-7-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-investigation-7-5-2-2">Explain the relationship between the characteristic roots, overlap, and resonance.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-investigation-7-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-practice-5-5-2-1">Write the general solution. How many arbitrary constants should it contain, and why?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-5-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.7.c: Interpret"><a tabindex="-1" href="#SO2-investigation-7-5" title="Copy heading and permalink for Task 4.2.7.c: Interpret" aria-label="Copy heading and permalink for Task 4.2.7.c: Interpret">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.7: When Forcing Changes the Nature of a Solution"><a tabindex="-1" href="#SO2-investigation-7" title="Copy heading and permalink for Worksheet Exercise 4.2.7: When Forcing Changes the Nature of a Solution" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.7: When Forcing Changes the Nature of a Solution">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-SO2-10">
+<div class="workspace" data-space="0.7in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.10.c: Finish"><a tabindex="-1" href="#SO2-practice-5-5" title="Copy heading and permalink for Task 4.2.10.c: Finish" aria-label="Copy heading and permalink for Task 4.2.10.c: Finish">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-practice-5-6"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Transfer.</span>
+</h3>
+<div class="para" id="SO2-practice-5-6-2-1">If time permits, solve the following third-order equation independently.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-5-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="SO2-practice-5-6-2-2">
+<div class="displaymath process-math" id="SO2-practice-5-6-2-2-1">
+\begin{gather*}
+y'''-2y''+y'=3e^x.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-practice-5-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.4in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.10.d: Transfer"><a tabindex="-1" href="#SO2-practice-5-6" title="Copy heading and permalink for Task 4.2.10.d: Transfer" aria-label="Copy heading and permalink for Task 4.2.10.d: Transfer">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.10: Practice: Higher-Order Nonhomogeneous Equations"><a tabindex="-1" href="#SO2-practice-5" title="Copy heading and permalink for Worksheet Exercise 4.2.10: Practice: Higher-Order Nonhomogeneous Equations" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.10: Practice: Higher-Order Nonhomogeneous Equations">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO2-13">
 <article class="exercise exercise-like" id="SO2-synthesis"><h2 class="heading">
-<span class="codenumber">8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Collective Synthesis.</span>
+<span class="codenumber">11<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Synthesis: Diagnose and Correct Errors.</span>
 </h2>
-<article class="task exercise-like" id="SO2-synthesis-2"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Connect the Ideas.</span>
-</h3>
-<div class="para logical" id="SO2-synthesis-2-2-1">
-<div class="para">Construct a diagram connecting the following concepts.</div>
-<ul class="disc" id="SO2-synthesis-2-2-1-1">
-<li id="SO2-synthesis-2-2-1-1-1">
-<div class="para" id="SO2-synthesis-2-2-1-1-1-1">Associated homogeneous equation<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="introduction" id="SO2-synthesis-2">
+<div class="para" id="SO2-synthesis-2-1">Each student below has made a mistake in choosing or using a particular-solution candidate. Identify the error and correct the candidate or argument.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-<li id="SO2-synthesis-2-2-1-1-2">
-<div class="para" id="SO2-synthesis-2-2-1-1-2-1">Characteristic roots<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-<li id="SO2-synthesis-2-2-1-1-3">
-<div class="para" id="SO2-synthesis-2-2-1-1-3-1">Forcing term<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-<li id="SO2-synthesis-2-2-1-1-4">
-<div class="para" id="SO2-synthesis-2-2-1-1-4-1">Particular-solution candidate<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-<li id="SO2-synthesis-2-2-1-1-5">
-<div class="para" id="SO2-synthesis-2-2-1-1-5-1">Overlap and root multiplicity<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-5" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-<li id="SO2-synthesis-2-2-1-1-6">
-<div class="para" id="SO2-synthesis-2-2-1-1-6-1">Undetermined coefficients<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-6-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-6" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-<li id="SO2-synthesis-2-2-1-1-7">
-<div class="para" id="SO2-synthesis-2-2-1-1-7-1">Superposition<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-7-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-7" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-<li id="SO2-synthesis-2-2-1-1-8">
-<div class="para" id="SO2-synthesis-2-2-1-1-8-1">General solution<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-8-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#SO2-synthesis-2-2-1-1-8" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-</ul>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-synthesis-2-2-2">Explain the mathematical relationships represented by the connections in your diagram.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.8.a: Connect the Ideas"><a tabindex="-1" href="#SO2-synthesis-2" title="Copy heading and permalink for Task 4.2.8.a: Connect the Ideas" aria-label="Copy heading and permalink for Task 4.2.8.a: Connect the Ideas">🔗</a></div>
-</article>
 <article class="task exercise-like" id="SO2-synthesis-3"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Evaluate a Claim.</span>
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Student A.</span>
 </h3>
-<div class="para" id="SO2-synthesis-3-2-1">A student claims that the forcing term completely determines the form of the particular-solution candidate.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-synthesis-3-2-2">Evaluate this claim using examples from today’s investigations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-synthesis-3-2-1">For <span class="process-math">\(y''+2y'+y=x^2\text{,}\)</span> Student A chooses <span class="process-math">\(y_p=Ax^2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.8.b: Evaluate a Claim"><a tabindex="-1" href="#SO2-synthesis-3" title="Copy heading and permalink for Task 4.2.8.b: Evaluate a Claim" aria-label="Copy heading and permalink for Task 4.2.8.b: Evaluate a Claim">🔗</a></div>
+<div class="workspace" data-space="1.2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.11.a: Student A"><a tabindex="-1" href="#SO2-synthesis-3" title="Copy heading and permalink for Task 4.2.11.a: Student A" aria-label="Copy heading and permalink for Task 4.2.11.a: Student A">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SO2-synthesis-4"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Look Ahead.</span>
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Student B.</span>
 </h3>
-<div class="para logical" id="SO2-synthesis-4-2-1">
-<div class="para">Consider the initial value problem</div>
-<div class="displaymath process-math" id="SO2-synthesis-4-2-1-1">
-\begin{equation*}
-y''+3y'+2y=e^x,
-\qquad y(0)=2,\qquad y'(0)=1.
-\end{equation*}
+<div class="para" id="SO2-synthesis-4-2-1">For <span class="process-math">\(y''-6y'+9y=e^{3x}\text{,}\)</span> Student B chooses <span class="process-math">\(y_p=Axe^{3x}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-synthesis-4-2-2">Without solving the problem, describe how you would approach it using undetermined coefficients.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-synthesis-4-2-3">Recall our work with Laplace transforms in FO3. What might be advantageous about transforming this entire initial value problem into an algebraic equation?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="workspace" data-space="1.2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.11.b: Student B"><a tabindex="-1" href="#SO2-synthesis-4" title="Copy heading and permalink for Task 4.2.11.b: Student B" aria-label="Copy heading and permalink for Task 4.2.11.b: Student B">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-synthesis-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Student C.</span>
+</h3>
+<div class="para" id="SO2-synthesis-5-2-1">For <span class="process-math">\(y''+4y=\cos(2x)\text{,}\)</span> Student C says that no particular solution exists because both <span class="process-math">\(\cos(2x)\)</span> and <span class="process-math">\(\sin(2x)\)</span> are homogeneous solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.8.c: Look Ahead"><a tabindex="-1" href="#SO2-synthesis-4" title="Copy heading and permalink for Task 4.2.8.c: Look Ahead" aria-label="Copy heading and permalink for Task 4.2.8.c: Look Ahead">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.8: Collective Synthesis"><a tabindex="-1" href="#SO2-synthesis" title="Copy heading and permalink for Worksheet Exercise 4.2.8: Collective Synthesis" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.8: Collective Synthesis">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-SO2-11">
+<div class="workspace" data-space="1.2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.11.c: Student C"><a tabindex="-1" href="#SO2-synthesis-5" title="Copy heading and permalink for Task 4.2.11.c: Student C" aria-label="Copy heading and permalink for Task 4.2.11.c: Student C">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-synthesis-6"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Student D.</span>
+</h3>
+<div class="para" id="SO2-synthesis-6-2-1">For <span class="process-math">\(y''-4y=3x+e^{2x}\text{,}\)</span> Student D finds two particular solutions for the individual forcing terms and multiplies them together to form a particular solution for the entire equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.11.d: Student D"><a tabindex="-1" href="#SO2-synthesis-6" title="Copy heading and permalink for Task 4.2.11.d: Student D" aria-label="Copy heading and permalink for Task 4.2.11.d: Student D">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-synthesis-7"><h3 class="heading">
+<span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Make a decision.</span>
+</h3>
+<div class="para" id="SO2-synthesis-7-2-1">Describe a procedure that would allow you to solve an unfamiliar equation by undetermined coefficients. Explain which steps depend on the forcing term and which depend on the characteristic polynomial.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-synthesis-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space=".5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.11.e: Make a decision"><a tabindex="-1" href="#SO2-synthesis-7" title="Copy heading and permalink for Task 4.2.11.e: Make a decision" aria-label="Copy heading and permalink for Task 4.2.11.e: Make a decision">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.11: Synthesis: Diagnose and Correct Errors"><a tabindex="-1" href="#SO2-synthesis" title="Copy heading and permalink for Worksheet Exercise 4.2.11: Synthesis: Diagnose and Correct Errors" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.11: Synthesis: Diagnose and Correct Errors">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO2-14">
 <article class="exercise exercise-like" id="SO2-extension-1"><h2 class="heading">
-<span class="codenumber">9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Higher-Order Nonhomogeneous Equations.</span>
+<span class="codenumber">12<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Separating Initial Conditions and Forcing.</span>
 </h2>
 <div class="introduction" id="SO2-extension-1-2">
-<div class="para logical" id="SO2-extension-1-2-1">
-<div class="para">Consider the differential equation</div>
-<div class="displaymath process-math" id="SO2-extension-1-2-1-1">
-\begin{equation*}
-y'''-4y'=8e^{2x}+4.
-\end{equation*}
+<div class="para" id="SO2-extension-1-2-1">Consider the initial value problem<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para logical" id="SO2-extension-1-2-2">
+<div class="displaymath process-math" id="SO2-extension-1-2-2-1">
+\begin{gather*}
+y''+3y'+2y=4,\qquad y(0)=1,\qquad y'(0)=0.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-1-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div>
 <article class="task exercise-like" id="SO2-extension-1-3"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Determine the Homogeneous Solution.</span>
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Solve directly.</span>
 </h3>
-<div class="para" id="SO2-extension-1-3-2-1">Determine the characteristic polynomial, its roots, and the associated homogeneous solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-extension-1-3-2-1">Use undetermined coefficients to solve the given IVP.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.9.a: Determine the Homogeneous Solution"><a tabindex="-1" href="#SO2-extension-1-3" title="Copy heading and permalink for Task 4.2.9.a: Determine the Homogeneous Solution" aria-label="Copy heading and permalink for Task 4.2.9.a: Determine the Homogeneous Solution">🔗</a></div>
+<div class="workspace" data-space="1.6in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.12.a: Solve directly"><a tabindex="-1" href="#SO2-extension-1-3" title="Copy heading and permalink for Task 4.2.12.a: Solve directly" aria-label="Copy heading and permalink for Task 4.2.12.a: Solve directly">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SO2-extension-1-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Plan the Particular Solution.</span>
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Decompose the problem.</span>
 </h3>
-<div class="para" id="SO2-extension-1-4-2-1">Identify the characteristic root corresponding to each forcing term.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-extension-1-4-2-1">Divide into two teams. Team A solves the equation with the original initial conditions but no forcing. Team B solves the equation with the original forcing but zero initial conditions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="SO2-extension-1-4-2-2">Construct an appropriate candidate for each component of the particular solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-1-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para logical" id="SO2-extension-1-4-2-2">
+<div class="displaymath process-math" id="SO2-extension-1-4-2-2-1">
+\begin{gather*}
+\text{A:}\quad u''+3u'+2u=0,\quad u(0)=1,\quad u'(0)=0,\\
+\text{B:}\quad v''+3v'+2v=4,\quad v(0)=0,\quad v'(0)=0.
+\end{gather*}
 </div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.9.b: Plan the Particular Solution"><a tabindex="-1" href="#SO2-extension-1-4" title="Copy heading and permalink for Task 4.2.9.b: Plan the Particular Solution" aria-label="Copy heading and permalink for Task 4.2.9.b: Plan the Particular Solution">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-1-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.8in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.12.b: Decompose the problem"><a tabindex="-1" href="#SO2-extension-1-4" title="Copy heading and permalink for Task 4.2.12.b: Decompose the problem" aria-label="Copy heading and permalink for Task 4.2.12.b: Decompose the problem">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SO2-extension-1-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Determine the Coefficients.</span>
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Interpret.</span>
 </h3>
-<div class="para" id="SO2-extension-1-5-2-1">Substitute your candidates into the appropriate differential equations and determine their coefficients.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-1-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-extension-1-5-2-1">Show that <span class="process-math">\(u+v\)</span> gives the original solution. Which component describes the effect of initial conditions and which describes the effect of forcing? What is the long-term behavior of each?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-1-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="2in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.9.c: Determine the Coefficients"><a tabindex="-1" href="#SO2-extension-1-5" title="Copy heading and permalink for Task 4.2.9.c: Determine the Coefficients" aria-label="Copy heading and permalink for Task 4.2.9.c: Determine the Coefficients">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SO2-extension-1-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Combine and Generalize.</span>
-</h3>
-<div class="para" id="SO2-extension-1-6-2-1">Construct the general solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-1-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-extension-1-6-2-2">Which aspects of the solution method depend on the order of the differential equation? Which aspects do not?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-1-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.9.d: Combine and Generalize"><a tabindex="-1" href="#SO2-extension-1-6" title="Copy heading and permalink for Task 4.2.9.d: Combine and Generalize" aria-label="Copy heading and permalink for Task 4.2.9.d: Combine and Generalize">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.9: Extension: Higher-Order Nonhomogeneous Equations"><a tabindex="-1" href="#SO2-extension-1" title="Copy heading and permalink for Worksheet Exercise 4.2.9: Extension: Higher-Order Nonhomogeneous Equations" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.9: Extension: Higher-Order Nonhomogeneous Equations">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-SO2-12">
+<div class="workspace" data-space="1in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.12.c: Interpret"><a tabindex="-1" href="#SO2-extension-1-5" title="Copy heading and permalink for Task 4.2.12.c: Interpret" aria-label="Copy heading and permalink for Task 4.2.12.c: Interpret">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.12: Extension: Separating Initial Conditions and Forcing"><a tabindex="-1" href="#SO2-extension-1" title="Copy heading and permalink for Worksheet Exercise 4.2.12: Extension: Separating Initial Conditions and Forcing" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.12: Extension: Separating Initial Conditions and Forcing">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO2-15">
 <article class="exercise exercise-like" id="SO2-extension-2"><h2 class="heading">
-<span class="codenumber">10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: When Multiplication by x Is Not Enough.</span>
+<span class="codenumber">13<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Resonance.</span>
 </h2>
 <div class="introduction" id="SO2-extension-2-2">
-<div class="para logical" id="SO2-extension-2-2-1">
-<div class="para">Consider the differential equation</div>
-<div class="displaymath process-math" id="SO2-extension-2-2-1-1">
-\begin{equation*}
-y''-6y'+9y=4e^{3x}.
-\end{equation*}
+<div class="para" id="SO2-extension-2-2-1">Compare the following equations, both with initial conditions <span class="process-math">\(y(0)=y'(0)=0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para logical" id="SO2-extension-2-2-2">
+<div class="displaymath process-math" id="SO2-extension-2-2-2-1">
+\begin{align*}
+\text{A:}\quad y''+4y\amp=6\cos x,\\
+\text{B:}\quad y''+4y\amp=8\cos(2x).
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div>
 <article class="task exercise-like" id="SO2-extension-2-3"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Identify the Overlap.</span>
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predict.</span>
 </h3>
-<div class="para" id="SO2-extension-2-3-2-1">Determine the associated homogeneous solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-extension-2-3-2-2">Explain why neither <span class="process-math">\(Ae^{3x}\)</span> nor <span class="process-math">\(Axe^{3x}\)</span> can produce a particular solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-extension-2-3-2-1">Find the characteristic roots. Which equation requires an adjustment to the ordinary candidate? Explain.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.10.a: Identify the Overlap"><a tabindex="-1" href="#SO2-extension-2-3" title="Copy heading and permalink for Task 4.2.10.a: Identify the Overlap" aria-label="Copy heading and permalink for Task 4.2.10.a: Identify the Overlap">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.13.a: Predict"><a tabindex="-1" href="#SO2-extension-2-3" title="Copy heading and permalink for Task 4.2.13.a: Predict" aria-label="Copy heading and permalink for Task 4.2.13.a: Predict">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SO2-extension-2-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Modify the Candidate.</span>
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Solve.</span>
 </h3>
-<div class="para" id="SO2-extension-2-4-2-1">Propose an appropriate modified candidate and determine the coefficient required to obtain a particular solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-extension-2-4-2-2">Construct the general solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-extension-2-4-2-1">Solve both initial value problems. Compare how the particular-solution candidates differ.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.25in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.10.b: Modify the Candidate"><a tabindex="-1" href="#SO2-extension-2-4" title="Copy heading and permalink for Task 4.2.10.b: Modify the Candidate" aria-label="Copy heading and permalink for Task 4.2.10.b: Modify the Candidate">🔗</a></div>
+<div class="workspace" data-space="3.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.13.b: Solve"><a tabindex="-1" href="#SO2-extension-2-4" title="Copy heading and permalink for Task 4.2.13.b: Solve" aria-label="Copy heading and permalink for Task 4.2.13.b: Solve">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SO2-extension-2-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Explain the Modification.</span>
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Interpret.</span>
 </h3>
-<div class="para logical" id="SO2-extension-2-5-2-1">
-<div class="para">Let <span class="process-math">\(D\)</span> denote differentiation. Show that</div>
-<div class="displaymath process-math" id="SO2-extension-2-5-2-1-2">
-\begin{equation*}
-(D-3)[e^{3x}v(x)]=e^{3x}v'(x).
-\end{equation*}
+<div class="para" id="SO2-extension-2-5-2-1">Which solution remains bounded as <span class="process-math">\(x\to\infty\text{?}\)</span> Find bounds for the oscillations of each solution on <span class="process-math">\(x\geq 0\text{.}\)</span> Explain why bounded forcing does not necessarily give bounded solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para logical" id="SO2-extension-2-5-2-2">
-<div class="para">Use this relationship to explain why</div>
-<div class="displaymath process-math" id="SO2-extension-2-5-2-2-1">
-\begin{equation*}
-(D-3)^2[e^{3x}v(x)]
-=e^{3x}v''(x).
-\end{equation*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-extension-2-5-2-3">What does this tell you about the required form of <span class="process-math">\(v\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="1.25in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.10.c: Explain the Modification"><a tabindex="-1" href="#SO2-extension-2-5" title="Copy heading and permalink for Task 4.2.10.c: Explain the Modification" aria-label="Copy heading and permalink for Task 4.2.10.c: Explain the Modification">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SO2-extension-2-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
-</h3>
-<div class="para logical" id="SO2-extension-2-6-2-1">
-<div class="para">Suppose a constant-coefficient differential equation has characteristic polynomial</div>
-<div class="displaymath process-math" id="SO2-extension-2-6-2-1-1">
-\begin{equation*}
-P(r)=(r-3)^4(r+1).
-\end{equation*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para logical" id="SO2-extension-2-6-2-2">
-<div class="para">Propose appropriate candidates for particular solutions when the forcing term is each of the following.</div>
-<div class="displaymath process-math" id="SO2-extension-2-6-2-2-1">
-\begin{align*}
-g_1(x)\amp=e^{3x},\\
-g_2(x)\amp=xe^{3x},\\
-g_3(x)\amp=e^{-x},\\
-g_4(x)\amp=e^{2x}.
-\end{align*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-2-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.10.d: Generalize"><a tabindex="-1" href="#SO2-extension-2-6" title="Copy heading and permalink for Task 4.2.10.d: Generalize" aria-label="Copy heading and permalink for Task 4.2.10.d: Generalize">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.10: Extension: When Multiplication by x Is Not Enough"><a tabindex="-1" href="#SO2-extension-2" title="Copy heading and permalink for Worksheet Exercise 4.2.10: Extension: When Multiplication by x Is Not Enough" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.10: Extension: When Multiplication by x Is Not Enough">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-SO2-13">
-<article class="exercise exercise-like" id="SO2-extension-3"><h2 class="heading">
-<span class="codenumber">11<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Computational Practice.</span>
-</h2>
-<div class="introduction" id="SO2-extension-3-2">
-<div class="para" id="SO2-extension-3-2-1">For each differential equation, determine the general solution. Identify any required modification to the ordinary particular-solution candidate before computing its coefficients.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-</div>
-<article class="task exercise-like" id="SO2-extension-3-3"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Polynomial Forcing.</span>
-</h3>
-<div class="para logical" id="SO2-extension-3-3-2-1">
-<div class="displaymath process-math" id="SO2-extension-3-3-2-1-1">
-\begin{equation*}
-y''+2y'+y=x^2.
-\end{equation*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-3-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="1.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.11.a: Polynomial Forcing"><a tabindex="-1" href="#SO2-extension-3-3" title="Copy heading and permalink for Task 4.2.11.a: Polynomial Forcing" aria-label="Copy heading and permalink for Task 4.2.11.a: Polynomial Forcing">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SO2-extension-3-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Exponential Forcing.</span>
-</h3>
-<div class="para logical" id="SO2-extension-3-4-2-1">
-<div class="displaymath process-math" id="SO2-extension-3-4-2-1-1">
-\begin{equation*}
-y''-y=6e^{2x}.
-\end{equation*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-3-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="1.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.11.b: Exponential Forcing"><a tabindex="-1" href="#SO2-extension-3-4" title="Copy heading and permalink for Task 4.2.11.b: Exponential Forcing" aria-label="Copy heading and permalink for Task 4.2.11.b: Exponential Forcing">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SO2-extension-3-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Sinusoidal Forcing.</span>
-</h3>
-<div class="para logical" id="SO2-extension-3-5-2-1">
-<div class="displaymath process-math" id="SO2-extension-3-5-2-1-1">
-\begin{equation*}
-y''+2y'+2y=5\sin x.
-\end{equation*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-3-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="1.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.11.c: Sinusoidal Forcing"><a tabindex="-1" href="#SO2-extension-3-5" title="Copy heading and permalink for Task 4.2.11.c: Sinusoidal Forcing" aria-label="Copy heading and permalink for Task 4.2.11.c: Sinusoidal Forcing">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.11: Extension: Computational Practice"><a tabindex="-1" href="#SO2-extension-3" title="Copy heading and permalink for Worksheet Exercise 4.2.11: Extension: Computational Practice" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.11: Extension: Computational Practice">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-SO2-14">
+<div class="workspace" data-space=".25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.13.c: Interpret"><a tabindex="-1" href="#SO2-extension-2-5" title="Copy heading and permalink for Task 4.2.13.c: Interpret" aria-label="Copy heading and permalink for Task 4.2.13.c: Interpret">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.13: Extension: Resonance"><a tabindex="-1" href="#SO2-extension-2" title="Copy heading and permalink for Worksheet Exercise 4.2.13: Extension: Resonance" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.13: Extension: Resonance">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO2-16">
 <article class="exercise exercise-like" id="SO2-extension-4"><h2 class="heading">
-<span class="codenumber">12<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Reverse Engineering and Limitations.</span>
+<span class="codenumber">14<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Mixed Computational Practice.</span>
 </h2>
-<article class="task exercise-like" id="SO2-extension-4-2"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct a Forcing Term.</span>
-</h3>
-<div class="para logical" id="SO2-extension-4-2-2-1">
-<div class="para">Determine the forcing function <span class="process-math">\(g(x)\)</span> for which</div>
-<div class="displaymath process-math" id="SO2-extension-4-2-2-1-2">
-\begin{equation*}
-y=c_1e^x+c_2e^{-x}+xe^x
-\end{equation*}
+<div class="introduction" id="SO2-extension-4-2">
+<div class="para" id="SO2-extension-4-2-1">For each equation, find the associated homogeneous solution, construct a suitable particular-solution candidate, determine its coefficients, and write the general solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para">is the general solution to</div>
-<div class="displaymath process-math" id="SO2-extension-4-2-2-1-3">
-\begin{equation*}
-y''-y=g(x).
-\end{equation*}
+<div class="para" id="SO2-extension-4-2-2">For the final problem, also apply the initial conditions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-4-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.12.a: Construct a Forcing Term"><a tabindex="-1" href="#SO2-extension-4-2" title="Copy heading and permalink for Task 4.2.12.a: Construct a Forcing Term" aria-label="Copy heading and permalink for Task 4.2.12.a: Construct a Forcing Term">🔗</a></div>
-</article>
 <article class="task exercise-like" id="SO2-extension-4-3"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct a Differential Equation.</span>
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Nonmonic equation.</span>
 </h3>
 <div class="para logical" id="SO2-extension-4-3-2-1">
-<div class="para">Construct a second-order linear nonhomogeneous constant-coefficient differential equation whose general solution is</div>
 <div class="displaymath process-math" id="SO2-extension-4-3-2-1-1">
-\begin{equation*}
-y=c_1\cos(2x)+c_2\sin(2x)+3x.
-\end{equation*}
+\begin{gather*}
+2y''+y'-y=6x-1.
+\end{gather*}
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-4-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.12.b: Construct a Differential Equation"><a tabindex="-1" href="#SO2-extension-4-3" title="Copy heading and permalink for Task 4.2.12.b: Construct a Differential Equation" aria-label="Copy heading and permalink for Task 4.2.12.b: Construct a Differential Equation">🔗</a></div>
+<div class="workspace" data-space="1.6in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.14.a: Nonmonic equation"><a tabindex="-1" href="#SO2-extension-4-3" title="Copy heading and permalink for Task 4.2.14.a: Nonmonic equation" aria-label="Copy heading and permalink for Task 4.2.14.a: Nonmonic equation">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SO2-extension-4-4"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct an Example of Overlap.</span>
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Product forcing with overlap.</span>
 </h3>
-<div class="para" id="SO2-extension-4-4-2-1">Construct a linear nonhomogeneous differential equation for which the ordinary particular-solution candidate must be multiplied by <span class="process-math">\(x^2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-4-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-extension-4-4-2-2">Exchange your equation with another group and determine its general solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-4-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para logical" id="SO2-extension-4-4-2-1">
+<div class="displaymath process-math" id="SO2-extension-4-4-2-1-1">
+\begin{gather*}
+y''-y=(4x+2)e^x.
+\end{gather*}
 </div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.12.c: Construct an Example of Overlap"><a tabindex="-1" href="#SO2-extension-4-4" title="Copy heading and permalink for Task 4.2.12.c: Construct an Example of Overlap" aria-label="Copy heading and permalink for Task 4.2.12.c: Construct an Example of Overlap">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-4-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.8in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.14.b: Product forcing with overlap"><a tabindex="-1" href="#SO2-extension-4-4" title="Copy heading and permalink for Task 4.2.14.b: Product forcing with overlap" aria-label="Copy heading and permalink for Task 4.2.14.b: Product forcing with overlap">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SO2-extension-4-5"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate the Limitations.</span>
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Higher-order initial value problem.</span>
 </h3>
 <div class="para logical" id="SO2-extension-4-5-2-1">
-<div class="para">Consider the forcing functions</div>
 <div class="displaymath process-math" id="SO2-extension-4-5-2-1-1">
-\begin{align*}
-g_1(x)\amp=e^{2x},\\
-g_2(x)\amp=\ln x,\\
-g_3(x)\amp=\frac1x.
-\end{align*}
+\begin{gather*}
+y'''-y'=2,\\
+y(0)=0,\qquad y'(0)=0,\qquad y''(0)=0.
+\end{gather*}
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-4-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-extension-4-5-2-2">Differentiate each function several times.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-4-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="SO2-extension-4-5-2-3">Explain why the method of undetermined coefficients is naturally suited to the first forcing function but not to the other two.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-4-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.12.d: Investigate the Limitations"><a tabindex="-1" href="#SO2-extension-4-5" title="Copy heading and permalink for Task 4.2.12.d: Investigate the Limitations" aria-label="Copy heading and permalink for Task 4.2.12.d: Investigate the Limitations">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SO2-extension-4-6"><h3 class="heading">
-<span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Reflect.</span>
+<div class="workspace" data-space="1.8in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.14.c: Higher-order initial value problem"><a tabindex="-1" href="#SO2-extension-4-5" title="Copy heading and permalink for Task 4.2.14.c: Higher-order initial value problem" aria-label="Copy heading and permalink for Task 4.2.14.c: Higher-order initial value problem">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.14: Extension: Mixed Computational Practice"><a tabindex="-1" href="#SO2-extension-4" title="Copy heading and permalink for Worksheet Exercise 4.2.14: Extension: Mixed Computational Practice" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.14: Extension: Mixed Computational Practice">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-SO2-17">
+<article class="exercise exercise-like" id="SO2-extension-5"><h2 class="heading">
+<span class="codenumber">15<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Reverse Engineering and Limitations.</span>
+</h2>
+<article class="task exercise-like" id="SO2-extension-5-2"><h3 class="heading">
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Recover a forcing term.</span>
 </h3>
-<div class="para" id="SO2-extension-4-6-2-1">Does the failure of a particular solution method imply that a differential equation has no solution? Explain.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-4-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="SO2-extension-5-2-2-1">Find <span class="process-math">\(g(x)\)</span> such that the following family is the general solution to <span class="process-math">\(y''-y=g(x)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-5-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="SO2-extension-5-2-2-2">
+<div class="displaymath process-math" id="SO2-extension-5-2-2-2-1">
+\begin{gather*}
+y=c_1e^x+c_2e^{-x}+xe^x.
+\end{gather*}
 </div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.12.e: Reflect"><a tabindex="-1" href="#SO2-extension-4-6" title="Copy heading and permalink for Task 4.2.12.e: Reflect" aria-label="Copy heading and permalink for Task 4.2.12.e: Reflect">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.12: Extension: Reverse Engineering and Limitations"><a tabindex="-1" href="#SO2-extension-4" title="Copy heading and permalink for Worksheet Exercise 4.2.12: Extension: Reverse Engineering and Limitations" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.12: Extension: Reverse Engineering and Limitations">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-5-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.9in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.15.a: Recover a forcing term"><a tabindex="-1" href="#SO2-extension-5-2" title="Copy heading and permalink for Task 4.2.15.a: Recover a forcing term" aria-label="Copy heading and permalink for Task 4.2.15.a: Recover a forcing term">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-extension-5-3"><h3 class="heading">
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct an equation.</span>
+</h3>
+<div class="para" id="SO2-extension-5-3-2-1">Construct a second-order constant-coefficient nonhomogeneous differential equation with general solution<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-5-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical" id="SO2-extension-5-3-2-2">
+<div class="displaymath process-math" id="SO2-extension-5-3-2-2-1">
+\begin{gather*}
+y=c_1\cos(2x)+c_2\sin(2x)+3x.
+\end{gather*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-5-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.9in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.15.b: Construct an equation"><a tabindex="-1" href="#SO2-extension-5-3" title="Copy heading and permalink for Task 4.2.15.b: Construct an equation" aria-label="Copy heading and permalink for Task 4.2.15.b: Construct an equation">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-extension-5-4"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Create an overlap problem.</span>
+</h3>
+<div class="para" id="SO2-extension-5-4-2-1">Construct a nonhomogeneous equation in which the ordinary candidate must be multiplied by <span class="process-math">\(x^2\text{.}\)</span> Exchange your equation with another group and find its general solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-5-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="1.2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.15.c: Create an overlap problem"><a tabindex="-1" href="#SO2-extension-5-4" title="Copy heading and permalink for Task 4.2.15.c: Create an overlap problem" aria-label="Copy heading and permalink for Task 4.2.15.c: Create an overlap problem">🔗</a></div>
+</article>
+<article class="task exercise-like" id="SO2-extension-5-5"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Recognize a limitation.</span>
+</h3>
+<div class="para" id="SO2-extension-5-5-2-1">Differentiate each of <span class="process-math">\(e^{2x}\text{,}\)</span> <span class="process-math">\(\ln x\text{,}\)</span> and <span class="process-math">\(1/x\)</span> several times (take <span class="process-math">\(x&gt;0\)</span>). Which admits the familiar finite family of candidate functions closed under differentiation?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-5-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="SO2-extension-5-5-2-2">Does the failure of undetermined coefficients imply that no solution exists? Explain.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SO2-extension-5-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="workspace" data-space="0.9in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 4.2.15.d: Recognize a limitation"><a tabindex="-1" href="#SO2-extension-5-5" title="Copy heading and permalink for Task 4.2.15.d: Recognize a limitation" aria-label="Copy heading and permalink for Task 4.2.15.d: Recognize a limitation">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 4.2.15: Extension: Reverse Engineering and Limitations"><a tabindex="-1" href="#SO2-extension-5" title="Copy heading and permalink for Worksheet Exercise 4.2.15: Extension: Reverse Engineering and Limitations" aria-label="Copy heading and permalink for Worksheet Exercise 4.2.15: Extension: Reverse Engineering and Limitations">🔗</a></div>
 </article></section><div class="autopermalink" aria-hidden="true" data-description="Worksheet 4.2: SO2: Linear Nonhomogeneous Differential Equations"><a tabindex="-1" href="#worksheet-SO2" title="Copy heading and permalink for Worksheet 4.2: SO2: Linear Nonhomogeneous Differential Equations" aria-label="Copy heading and permalink for Worksheet 4.2: SO2: Linear Nonhomogeneous Differential Equations">🔗</a></div>
 </section>
 </div>

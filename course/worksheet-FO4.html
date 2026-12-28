@@ -54,10 +54,10 @@ eBookConfig.email = '';
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
 eBookConfig.enableScratchAC = false;
-eBookConfig.runestone_version = '8.4.5';
+eBookConfig.runestone_version = '8.4.8';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
 <script src="_static/pretext/js/dist/diagcess/diagcess.js"></script><script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/coordinator.js" data-iframe-selector="iframe[data-doenet-coordinate]" data-max-live-viewers="3" data-max-concurrent-boots="2" data-shared-core-workers="true"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
@@ -121,6 +121,9 @@ eBookConfig.runestone_version = '8.4.5';
 \newcommand{\inv}[1]{#1^{-1}}
 \newcommand{\ds}{\displaystyle}
 \renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
+\newcommand{\cs}{\rule{0pt}{0.5in}}
+\newcommand{\css}{\rule{0pt}{0.3in}}
+\newcommand{\csl}{\rule{0pt}{0.7in}}
 \newcommand{\lt}{&lt;}
 \newcommand{\gt}{&gt;}
 \newcommand{\amp}{&amp;}
@@ -781,7 +784,7 @@ y'=x-y.
 </div> 
 <div class="para" id="FO4-investigation-1-3-2-2">Determine <span class="process-math">\(f'(1)\text{.}\)</span> What does this tell you about the graph of <span class="process-math">\(f\)</span> near <span class="process-math">\((1,2)\text{?}\)</span> What information remains unknown?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-1-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="2.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.4.1.a: Interpret"><a tabindex="-1" href="#FO4-investigation-1-3" title="Copy heading and permalink for Task 2.4.1.a: Interpret" aria-label="Copy heading and permalink for Task 2.4.1.a: Interpret">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO4-investigation-1-4"><h3 class="heading">
@@ -791,7 +794,7 @@ y'=x-y.
 </div> 
 <div class="para" id="FO4-investigation-1-4-2-2">Justify your predictions using the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-1-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="2in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.4.1.b: Predict"><a tabindex="-1" href="#FO4-investigation-1-4" title="Copy heading and permalink for Task 2.4.1.b: Predict" aria-label="Copy heading and permalink for Task 2.4.1.b: Predict">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO4-investigation-1-5"><h3 class="heading">
@@ -900,29 +903,20 @@ y'=x-y.
 </figure> 
 <div class="para" id="FO4-investigation-1-5-2-4">Combine your results to produce a shared graphical representation of the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-1-5-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
+<div class="workspace" data-space="1in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.4.1.c: Construct"><a tabindex="-1" href="#FO4-investigation-1-5" title="Copy heading and permalink for Task 2.4.1.c: Construct" aria-label="Copy heading and permalink for Task 2.4.1.c: Construct">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO4-investigation-1-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Recognize Structure.</span>
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
 </h3>
-<div class="para" id="FO4-investigation-1-6-2-1">Identify collections of points at which your line segments have identical slopes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-1-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-1-6-2-1">A graphical representation of a first-order differential equation consisting of short line segments indicating the slopes of possible solutions is called a <dfn class="terminology">slope field</dfn>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-1-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-1-6-2-2">Use the differential equation to explain why these patterns occur.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-1-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-1-6-2-2">Explain what an individual segment represents and what the collection of segments represents.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-1-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="FO4-investigation-1-6-2-3">Does the slope field itself represent a solution to the differential equation? Explain.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-1-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.1.d: Recognize Structure"><a tabindex="-1" href="#FO4-investigation-1-6" title="Copy heading and permalink for Task 2.4.1.d: Recognize Structure" aria-label="Copy heading and permalink for Task 2.4.1.d: Recognize Structure">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO4-investigation-1-7"><h3 class="heading">
-<span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
-</h3>
-<div class="para" id="FO4-investigation-1-7-2-1">A graphical representation of a first-order differential equation consisting of short line segments indicating the slopes of possible solutions is called a <dfn class="terminology">slope field</dfn>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-1-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-1-7-2-2">Explain what an individual segment represents and what the collection of segments represents.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-1-7-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-1-7-2-3">Does the slope field itself represent a solution to the differential equation? Explain.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-1-7-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.1.e: Generalize"><a tabindex="-1" href="#FO4-investigation-1-7" title="Copy heading and permalink for Task 2.4.1.e: Generalize" aria-label="Copy heading and permalink for Task 2.4.1.e: Generalize">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.1.d: Generalize"><a tabindex="-1" href="#FO4-investigation-1-6" title="Copy heading and permalink for Task 2.4.1.d: Generalize" aria-label="Copy heading and permalink for Task 2.4.1.d: Generalize">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.4.1: From Local Rates to a Slope Field"><a tabindex="-1" href="#FO4-investigation-1" title="Copy heading and permalink for Worksheet Exercise 2.4.1: From Local Rates to a Slope Field" aria-label="Copy heading and permalink for Worksheet Exercise 2.4.1: From Local Rates to a Slope Field">🔗</a></div>
 </article></section><section class="onepage" id="worksheet-FO4-4">
 <article class="exercise exercise-like" id="FO4-investigation-2"><h2 class="heading">
@@ -931,7 +925,7 @@ y'=x-y.
 <div class="introduction" id="FO4-investigation-2-2">
 <div class="para" id="FO4-investigation-2-2-1">The following slope field represents a first-order differential equation. Initially, investigate the slope field without using an algebraic representation of the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<figure class="figure figure-like" id="FO4-investigation-2-2-2"><div class="image-box" style="width: 65%; margin-left: 17.5%; margin-right: 17.5%;">
+<figure class="figure figure-like" id="FO4-investigation-2-2-2"><div class="image-box" style="width: 25%; margin-left: 37.5%; margin-right: 37.5%;">
 <div class="ChemAccess-element" data-src="generated/prefigure/fo4-wksht-slope-field-1-diagcess.svg" data-cml="generated/prefigure/fo4-wksht-slope-field-1-annotations.xml"></div>
 <details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
 <thead><tr>
@@ -1036,25 +1030,22 @@ y'=x-y.
 </div> 
 <div class="para" id="FO4-investigation-2-3-2-2">Identify points at which solutions must have horizontal tangents.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-2-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="1.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.4.2.a: Observe"><a tabindex="-1" href="#FO4-investigation-2-3" title="Copy heading and permalink for Task 2.4.2.a: Observe" aria-label="Copy heading and permalink for Task 2.4.2.a: Observe">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO4-investigation-2-4"><h3 class="heading">
 <span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct.</span>
 </h3>
-<div class="para" id="FO4-investigation-2-4-2-1">Sketch possible solution curves satisfying each of the following initial conditions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para logical" id="FO4-investigation-2-4-2-2">
-<div class="displaymath process-math" id="FO4-investigation-2-4-2-2-1">
-\begin{gather*}
-y(0)=2\\
-y(0)=0\\
-y(0)=-2
-\end{gather*}
+<div class="para logical" id="FO4-investigation-2-4-2-1">
+<div class="para">Sketch possible solution curves satisfying each of the following initial conditions.</div>
+<div class="displaymath process-math" id="FO4-investigation-2-4-2-1-1">
+\begin{align*}
+y(0)=2 \amp \amp y(0) = 0 \amp \amp y(0) = -2
+\end{align*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-2-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-2-4-2-3">Your curves should be consistent with the local slope information provided by the field.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-2-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-2-4-2-2">Your curves should be consistent with the local slope information provided by the field.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-2-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="workspace" data-space="0.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.4.2.b: Construct"><a tabindex="-1" href="#FO4-investigation-2-4" title="Copy heading and permalink for Task 2.4.2.b: Construct" aria-label="Copy heading and permalink for Task 2.4.2.b: Construct">🔗</a></div>
@@ -1066,7 +1057,7 @@ y(0)=-2
 </div> 
 <div class="para" id="FO4-investigation-2-5-2-2">Does each curve initially increase, decrease, or have a horizontal tangent? Does this behavior appear to change as <span class="process-math">\(x\)</span> increases?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-2-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="2.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.4.2.c: Compare"><a tabindex="-1" href="#FO4-investigation-2-5" title="Copy heading and permalink for Task 2.4.2.c: Compare" aria-label="Copy heading and permalink for Task 2.4.2.c: Compare">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO4-investigation-2-6"><h3 class="heading">
@@ -1084,7 +1075,7 @@ y'=x-y.
 </div> 
 <div class="para" id="FO4-investigation-2-6-2-2">Determine the equation of the curve consisting of points at which the slope is zero.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-2-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="4in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.4.2.d: Connect"><a tabindex="-1" href="#FO4-investigation-2-6" title="Copy heading and permalink for Task 2.4.2.d: Connect" aria-label="Copy heading and permalink for Task 2.4.2.d: Connect">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO4-investigation-2-7"><h3 class="heading">
@@ -1107,32 +1098,32 @@ y'=x-y.
 <figure class="figure figure-like" id="FO4-investigation-3-2-2">
 <div class="sbsgroup">
 <div class="sidebyside">
-<div class="sbsrow" style="margin-left:0%;margin-right:0%;grid-template-columns:46% 46%;column-gap:8%;">
+<div class="sbsrow" style="margin-left:0%;margin-right:0%;grid-template-columns:25% 25%;column-gap:50%;">
 <div class="sbspanel sbspanel--top top" style="">
-<div class="para" id="FO4-investigation-3-2-2-1-1-1-1">
-<em class="emphasis">Slope Field A</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-3-2-2-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-3-2-2-2-1-1-1">
+<em class="emphasis">Slope Field A</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-3-2-2-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="image-box"><div class="ChemAccess-element" data-src="generated/prefigure/fo4-compare-a-1-diagcess.svg" data-cml="generated/prefigure/fo4-compare-a-1-annotations.xml"></div></div>
 </div>
 <div class="sbspanel sbspanel--top top" style="">
-<div class="para" id="FO4-investigation-3-2-2-1-1-2-1">
-<em class="emphasis">Slope Field B</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-3-2-2-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-3-2-2-2-1-2-1">
+<em class="emphasis">Slope Field B</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-3-2-2-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="image-box"><div class="ChemAccess-element" data-src="generated/prefigure/fo4-wksht-compare-b-diagcess.svg" data-cml="generated/prefigure/fo4-wksht-compare-b-annotations.xml"></div></div>
 </div>
 </div>
 </div>
 <div class="sidebyside">
-<div class="sbsrow" style="margin-left:0%;margin-right:0%;grid-template-columns:46% 46%;column-gap:8%;">
+<div class="sbsrow" style="margin-left:0%;margin-right:0%;grid-template-columns:25% 25%;column-gap:50%;">
 <div class="sbspanel sbspanel--top top" style="">
-<div class="para" id="FO4-investigation-3-2-2-1-2-1-1">
-<em class="emphasis">Slope Field C</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-3-2-2-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-3-2-2-2-2-1-1">
+<em class="emphasis">Slope Field C</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-3-2-2-2-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="image-box"><div class="ChemAccess-element" data-src="generated/prefigure/fo4-wksht-compare-c-diagcess.svg" data-cml="generated/prefigure/fo4-wksht-compare-c-annotations.xml"></div></div>
 </div>
 <div class="sbspanel sbspanel--top top" style="">
-<div class="para" id="FO4-investigation-3-2-2-1-2-2-1">
-<em class="emphasis">Slope Field D</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-3-2-2-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-3-2-2-2-2-2-1">
+<em class="emphasis">Slope Field D</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-3-2-2-2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="image-box"><div class="ChemAccess-element" data-src="generated/prefigure/fo4-wksht-compare-d-diagcess.svg" data-cml="generated/prefigure/fo4-wksht-compare-d-annotations.xml"></div></div>
 </div>
@@ -1241,7 +1232,7 @@ y'=x-y.
 </div> 
 <div class="para" id="FO4-investigation-3-3-2-2">Identify where slopes are positive, negative, and zero.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-3-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="2in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.4.3.a: Investigate"><a tabindex="-1" href="#FO4-investigation-3-3" title="Copy heading and permalink for Task 2.4.3.a: Investigate" aria-label="Copy heading and permalink for Task 2.4.3.a: Investigate">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO4-investigation-3-4"><h3 class="heading">
@@ -1251,14 +1242,20 @@ y'=x-y.
 </div> <div class="tabular-box natural-width"><table class="tabular">
 <tr>
 <td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(y'=xy\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
 <td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(y'=x+y\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
 <td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(y'=y\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
 <td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(y'=x\)</span></td>
 </tr>
 </table></div> 
 <div class="para" id="FO4-investigation-3-4-2-3">Justify each match using a mathematical feature of the corresponding slope field.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-3-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="1.25in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.4.3.b: Match and Justify"><a tabindex="-1" href="#FO4-investigation-3-4" title="Copy heading and permalink for Task 2.4.3.b: Match and Justify" aria-label="Copy heading and permalink for Task 2.4.3.b: Match and Justify">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO4-investigation-3-5"><h3 class="heading">
@@ -1296,24 +1293,23 @@ y(0)=1.
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="FO4-investigation-4-2-2">
-<div class="sbsgroup">
 <div class="sidebyside">
 <div class="sbsrow" style="margin-left:0%;margin-right:0%;grid-template-columns:31% 31% 31%;column-gap:3.5%;">
 <div class="sbspanel sbspanel--top top" style="">
-<div class="para" id="FO4-investigation-4-2-2-1-1-1-1">
-<em class="emphasis">Field A</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-2-2-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-4-2-2-2-1-1">
+<em class="emphasis">Field A</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-2-2-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="image-box"><div class="ChemAccess-element" data-src="generated/prefigure/fo4-wksht-initial-a-diagcess.svg" data-cml="generated/prefigure/fo4-wksht-initial-a-annotations.xml"></div></div>
 </div>
 <div class="sbspanel sbspanel--top top" style="">
-<div class="para" id="FO4-investigation-4-2-2-1-1-2-1">
-<em class="emphasis">Field B</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-2-2-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-4-2-2-2-2-1">
+<em class="emphasis">Field B</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-2-2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="image-box"><div class="ChemAccess-element" data-src="generated/prefigure/fo4-wksht-initial-b-diagcess.svg" data-cml="generated/prefigure/fo4-wksht-initial-b-annotations.xml"></div></div>
 </div>
 <div class="sbspanel sbspanel--top top" style="">
-<div class="para" id="FO4-investigation-4-2-2-1-1-3-1">
-<em class="emphasis">Field C</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-2-2-1-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-4-2-2-2-3-1">
+<em class="emphasis">Field C</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-2-2-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="image-box"><div class="ChemAccess-element" data-src="generated/prefigure/fo4-wksht-initial-c-diagcess.svg" data-cml="generated/prefigure/fo4-wksht-initial-c-annotations.xml"></div></div>
 </div>
@@ -1410,81 +1406,78 @@ y(0)=1.
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details>
-</div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.4.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.4.4"><a tabindex="-1" href="#FO4-investigation-4-2-2" title="Copy heading and permalink for Figure 2.4.4" aria-label="Copy heading and permalink for Figure 2.4.4">🔗</a></div></figcaption>
+</table></div></details><figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.4.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.4.4"><a tabindex="-1" href="#FO4-investigation-4-2-2" title="Copy heading and permalink for Figure 2.4.4" aria-label="Copy heading and permalink for Figure 2.4.4">🔗</a></div></figcaption>
 </figure>
 </div>
 <article class="task exercise-like" id="FO4-investigation-4-3"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predict.</span>
+<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct.</span>
 </h3>
-<div class="para" id="FO4-investigation-4-3-2-1">Estimate the slope of each solution at the initial point.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-4-3-2-1">Sketch the solution satisfying the initial condition on each of the three slope fields.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-4-3-2-2">Do you expect the three solutions to behave similarly as <span class="process-math">\(x\)</span> increases? Explain.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-4-3-2-2">Attend to how the slope changes as you move along each solution curve.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.4in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.4.a: Predict"><a tabindex="-1" href="#FO4-investigation-4-3" title="Copy heading and permalink for Task 2.4.4.a: Predict" aria-label="Copy heading and permalink for Task 2.4.4.a: Predict">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.4.a: Construct"><a tabindex="-1" href="#FO4-investigation-4-3" title="Copy heading and permalink for Task 2.4.4.a: Construct" aria-label="Copy heading and permalink for Task 2.4.4.a: Construct">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO4-investigation-4-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct.</span>
+<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare.</span>
 </h3>
-<div class="para" id="FO4-investigation-4-4-2-1">Sketch the solution satisfying the initial condition on each of the three slope fields.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-4-4-2-2">Attend to how the slope changes as you move along each solution curve.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.4.b: Construct"><a tabindex="-1" href="#FO4-investigation-4-4" title="Copy heading and permalink for Task 2.4.4.b: Construct" aria-label="Copy heading and permalink for Task 2.4.4.b: Construct">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO4-investigation-4-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare.</span>
-</h3>
-<div class="para" id="FO4-investigation-4-5-2-1">Complete the following table using your graphical constructions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> <div class="tabular-box natural-width"><table class="tabular">
+<div class="para" id="FO4-investigation-4-4-2-1">Complete the following table using your graphical constructions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="tabular-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><table class="tabular">
 <tr class="header-horizontal">
-<th scope="col" class="l m b1 r0 l0 t0 lines">Property</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Field A</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Field B</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Field C</th>
+<th scope="col" class="c m b1 r0 l0 t0 lines">Property</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:180px;">
+<div class="para" id="FO4-investigation-4-4-2-2-5-2-1">Field A<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-4-2-2-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:180px;">
+<div class="para" id="FO4-investigation-4-4-2-2-5-3-1">Field B<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-4-2-2-5-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:180px;">
+<div class="para" id="FO4-investigation-4-4-2-2-5-4-1">Field C<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-4-2-2-5-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">Initial value</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">Initial value</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">Initial slope</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">Initial slope</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">Increasing or decreasing</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">Increasing or decreasing</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">Concavity</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">Concavity</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">Possible long-term behavior</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">Possible long-term behavior</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 </table></div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.4.c: Compare"><a tabindex="-1" href="#FO4-investigation-4-5" title="Copy heading and permalink for Task 2.4.4.c: Compare" aria-label="Copy heading and permalink for Task 2.4.4.c: Compare">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.4.b: Compare"><a tabindex="-1" href="#FO4-investigation-4-4" title="Copy heading and permalink for Task 2.4.4.b: Compare" aria-label="Copy heading and permalink for Task 2.4.4.b: Compare">🔗</a></div>
 </article>
-<article class="task exercise-like" id="FO4-investigation-4-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Connect.</span>
+<article class="task exercise-like" id="FO4-investigation-4-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Connect.</span>
 </h3>
-<div class="para logical" id="FO4-investigation-4-6-2-1">
+<div class="para logical" id="FO4-investigation-4-5-2-1">
 <div class="para">The three slope fields correspond to the differential equations</div>
-<div class="displaymath process-math" id="FO4-investigation-4-6-2-1-1">
+<div class="displaymath process-math" id="FO4-investigation-4-5-2-1-1">
 \begin{gather*}
 y'=2-y\\
 y'=y\\
@@ -1492,61 +1485,58 @@ y'=1.
 \end{gather*}
 </div>
 <div class="para">Match each equation with its corresponding slope field.</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-4-6-2-2">Explain how each equation accounts for the behavior of its solution as <span class="process-math">\(x\)</span> increases.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-4-5-2-2">Explain how each equation accounts for the behavior of its solution as <span class="process-math">\(x\)</span> increases.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.4.d: Connect"><a tabindex="-1" href="#FO4-investigation-4-6" title="Copy heading and permalink for Task 2.4.4.d: Connect" aria-label="Copy heading and permalink for Task 2.4.4.d: Connect">🔗</a></div>
+<div class="workspace" data-space="3in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.4.c: Connect"><a tabindex="-1" href="#FO4-investigation-4-5" title="Copy heading and permalink for Task 2.4.4.c: Connect" aria-label="Copy heading and permalink for Task 2.4.4.c: Connect">🔗</a></div>
 </article>
-<article class="task exercise-like" id="FO4-investigation-4-7"><h3 class="heading">
-<span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
+<article class="task exercise-like" id="FO4-investigation-4-6"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
 </h3>
-<div class="para" id="FO4-investigation-4-7-2-1">All three solutions have the same initial value and initial slope.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-4-6-2-1">All three solutions have the same initial value and initial slope.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-4-7-2-2">Explain why this information alone is insufficient to determine the subsequent behavior of a solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-7-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-4-6-2-2">Explain why this information alone is insufficient to determine the subsequent behavior of a solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-4-7-2-3">What additional information is provided by the differential equation?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-7-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-4-6-2-3">What additional information is provided by the differential equation?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-4-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.4.e: Generalize"><a tabindex="-1" href="#FO4-investigation-4-7" title="Copy heading and permalink for Task 2.4.4.e: Generalize" aria-label="Copy heading and permalink for Task 2.4.4.e: Generalize">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.4.d: Generalize"><a tabindex="-1" href="#FO4-investigation-4-6" title="Copy heading and permalink for Task 2.4.4.d: Generalize" aria-label="Copy heading and permalink for Task 2.4.4.d: Generalize">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.4.4: From a Slope Field to a Solution Curve"><a tabindex="-1" href="#FO4-investigation-4" title="Copy heading and permalink for Worksheet Exercise 2.4.4: From a Slope Field to a Solution Curve" aria-label="Copy heading and permalink for Worksheet Exercise 2.4.4: From a Slope Field to a Solution Curve">🔗</a></div>
 </article></section><section class="onepage" id="worksheet-FO4-7">
-<article class="exercise exercise-like" id="FO4-investigation-horizontal"><h2 class="heading">
+<article class="exercise exercise-like" id="FO4-investigation-5"><h2 class="heading">
 <span class="codenumber">5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Horizontal Tangents and Constant Solutions.</span>
 </h2>
-<div class="introduction" id="FO4-investigation-horizontal-2">
-<div class="para logical" id="FO4-investigation-horizontal-2-1">
+<div class="introduction" id="FO4-investigation-5-2">
+<div class="para logical" id="FO4-investigation-5-2-1">
 <div class="para">Consider the slope fields corresponding to the differential equations</div>
-<div class="displaymath process-math" id="FO4-investigation-horizontal-2-1-1">
-\begin{gather*}
-y'=x\\
-y'=x^2\\
-y'=2-y.
-\end{gather*}
+<div class="displaymath process-math" id="FO4-investigation-5-2-1-1">
+\begin{align*}
+y'=x \amp \amp y' = x^2 \amp \amp y' = 2-y
+\end{align*}
 </div>
 <div class="para">Each slope field contains a collection of points at which the slope is zero.</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<figure class="figure figure-like" id="FO4-investigation-horizontal-2-2">
-<div class="sbsgroup">
+<figure class="figure figure-like" id="FO4-investigation-5-2-2">
 <div class="sidebyside">
 <div class="sbsrow" style="margin-left:0%;margin-right:0%;grid-template-columns:31% 31% 31%;column-gap:3.5%;">
 <div class="sbspanel sbspanel--top top" style="">
-<div class="para" id="FO4-investigation-horizontal-2-2-1-1-1-1">
-<span class="process-math">\(y'=x\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-2-2-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-5-2-2-2-1-1">
+<span class="process-math">\(y'=x\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-2-2-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="image-box"><div class="ChemAccess-element" data-src="generated/prefigure/fo4-compare-a-2-diagcess.svg" data-cml="generated/prefigure/fo4-compare-a-2-annotations.xml"></div></div>
 </div>
 <div class="sbspanel sbspanel--top top" style="">
-<div class="para" id="FO4-investigation-horizontal-2-2-1-1-2-1">
-<span class="process-math">\(y'=x^2\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-2-2-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-5-2-2-2-2-1">
+<span class="process-math">\(y'=x^2\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-2-2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="image-box"><div class="ChemAccess-element" data-src="generated/prefigure/fo4-wksht-horizontal-x-squared-diagcess.svg" data-cml="generated/prefigure/fo4-wksht-horizontal-x-squared-annotations.xml"></div></div>
 </div>
 <div class="sbspanel sbspanel--top top" style="">
-<div class="para" id="FO4-investigation-horizontal-2-2-1-1-3-1">
-<span class="process-math">\(y'=2-y\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-2-2-1-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-5-2-2-2-3-1">
+<span class="process-math">\(y'=2-y\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-2-2-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="image-box"><div class="ChemAccess-element" data-src="generated/prefigure/fo4-wksht-horizontal-autonomous-diagcess.svg" data-cml="generated/prefigure/fo4-wksht-horizontal-autonomous-annotations.xml"></div></div>
 </div>
@@ -1643,304 +1633,75 @@ y'=2-y.
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details>
-</div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.4.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.4.5"><a tabindex="-1" href="#FO4-investigation-horizontal-2-2" title="Copy heading and permalink for Figure 2.4.5" aria-label="Copy heading and permalink for Figure 2.4.5">🔗</a></div></figcaption>
+</table></div></details><figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.4.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.4.5"><a tabindex="-1" href="#FO4-investigation-5-2-2" title="Copy heading and permalink for Figure 2.4.5" aria-label="Copy heading and permalink for Figure 2.4.5">🔗</a></div></figcaption>
 </figure>
 </div>
-<article class="task exercise-like" id="FO4-investigation-horizontal-3"><h3 class="heading">
+<article class="task exercise-like" id="FO4-investigation-5-3"><h3 class="heading">
 <span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Identify.</span>
 </h3>
-<div class="para" id="FO4-investigation-horizontal-3-2-1">For each differential equation, determine the collection of points at which a solution must have a horizontal tangent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-5-3-2-1">For each differential equation, determine the collection of points at which a solution must have a horizontal tangent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-horizontal-3-2-2">Compare these collections of points graphically.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-5-3-2-2">Compare these collections of points graphically.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.5.a: Identify"><a tabindex="-1" href="#FO4-investigation-horizontal-3" title="Copy heading and permalink for Task 2.4.5.a: Identify" aria-label="Copy heading and permalink for Task 2.4.5.a: Identify">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.5.a: Identify"><a tabindex="-1" href="#FO4-investigation-5-3" title="Copy heading and permalink for Task 2.4.5.a: Identify" aria-label="Copy heading and permalink for Task 2.4.5.a: Identify">🔗</a></div>
 </article>
-<article class="task exercise-like" id="FO4-investigation-horizontal-4"><h3 class="heading">
+<article class="task exercise-like" id="FO4-investigation-5-4"><h3 class="heading">
 <span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct.</span>
 </h3>
-<div class="para" id="FO4-investigation-horizontal-4-2-1">For each of the first two slope fields, sketch a solution satisfying <span class="process-math">\(y(0)=0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-5-4-2-1">For each of the first two slope fields, sketch a solution satisfying <span class="process-math">\(y(0)=0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-horizontal-4-2-2">For the third slope field, sketch a solution satisfying <span class="process-math">\(y(0)=2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-5-4-2-2">For the third slope field, sketch a solution satisfying <span class="process-math">\(y(0)=2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-horizontal-4-2-3">Compare the behaviors of these solutions near their initial points.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-5-4-2-3">Compare the behaviors of these solutions near their initial points.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.5.b: Construct"><a tabindex="-1" href="#FO4-investigation-horizontal-4" title="Copy heading and permalink for Task 2.4.5.b: Construct" aria-label="Copy heading and permalink for Task 2.4.5.b: Construct">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.5.b: Construct"><a tabindex="-1" href="#FO4-investigation-5-4" title="Copy heading and permalink for Task 2.4.5.b: Construct" aria-label="Copy heading and permalink for Task 2.4.5.b: Construct">🔗</a></div>
 </article>
-<article class="task exercise-like" id="FO4-investigation-horizontal-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Evaluate.</span>
+<article class="task exercise-like" id="FO4-investigation-5-5"><h3 class="heading">
+<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Distinguish.</span>
 </h3>
-<div class="para" id="FO4-investigation-horizontal-5-2-1">A student makes the following claim:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-5-5-2-1">Which of the three differential equations admits a constant solution?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<blockquote class="blockquote" id="FO4-investigation-horizontal-5-2-2">
-<div class="para" id="FO4-investigation-horizontal-5-2-2-1">If a solution has a horizontal tangent at a point, then the solution has a local extremum at that point.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-5-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-5-5-2-2">Verify your conclusion by substituting an appropriate constant function into the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Quotation"><a tabindex="-1" href="#FO4-investigation-horizontal-5-2-2" title="Copy heading and permalink for Quotation" aria-label="Copy heading and permalink for Quotation">🔗</a></div>
-</blockquote> 
-<div class="para" id="FO4-investigation-horizontal-5-2-3">Use your graphical constructions to evaluate the student’s claim. Explain the role played by the sign of the derivative on either side of the point.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.5.c: Evaluate"><a tabindex="-1" href="#FO4-investigation-horizontal-5" title="Copy heading and permalink for Task 2.4.5.c: Evaluate" aria-label="Copy heading and permalink for Task 2.4.5.c: Evaluate">🔗</a></div>
+<div class="workspace" data-space="4in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.5.c: Distinguish"><a tabindex="-1" href="#FO4-investigation-5-5" title="Copy heading and permalink for Task 2.4.5.c: Distinguish" aria-label="Copy heading and permalink for Task 2.4.5.c: Distinguish">🔗</a></div>
 </article>
-<article class="task exercise-like" id="FO4-investigation-horizontal-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Distinguish.</span>
+<article class="task exercise-like" id="FO4-investigation-5-6"><h3 class="heading">
+<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
 </h3>
-<div class="para" id="FO4-investigation-horizontal-6-2-1">Which of the three differential equations admits a constant solution?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-horizontal-6-2-2">Verify your conclusion by substituting an appropriate constant function into the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.5.d: Distinguish"><a tabindex="-1" href="#FO4-investigation-horizontal-6" title="Copy heading and permalink for Task 2.4.5.d: Distinguish" aria-label="Copy heading and permalink for Task 2.4.5.d: Distinguish">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO4-investigation-horizontal-7"><h3 class="heading">
-<span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
-</h3>
-<div class="para logical" id="FO4-investigation-horizontal-7-2-1">
+<div class="para logical" id="FO4-investigation-5-6-2-1">
 <div class="para">Consider a differential equation of the form</div>
-<div class="displaymath process-math" id="FO4-investigation-horizontal-7-2-1-1">
+<div class="displaymath process-math" id="FO4-investigation-5-6-2-1-1">
 \begin{gather*}
 y'=f(x,y).
 \end{gather*}
 </div>
 <div class="para">What must be true about <span class="process-math">\(f(x,c)\)</span> throughout an interval for <span class="process-math">\(y(x)=c\)</span> to be a solution on that interval?</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-horizontal-7-2-2">Explain why knowing that <span class="process-math">\(f(x_0,c)=0\)</span> at a single point is insufficient.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-horizontal-7-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-investigation-5-6-2-2">Explain why knowing that <span class="process-math">\(f(x_0,c)=0\)</span> at a single point is insufficient.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.5.e: Generalize"><a tabindex="-1" href="#FO4-investigation-horizontal-7" title="Copy heading and permalink for Task 2.4.5.e: Generalize" aria-label="Copy heading and permalink for Task 2.4.5.e: Generalize">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.4.5: Horizontal Tangents and Constant Solutions"><a tabindex="-1" href="#FO4-investigation-horizontal" title="Copy heading and permalink for Worksheet Exercise 2.4.5: Horizontal Tangents and Constant Solutions" aria-label="Copy heading and permalink for Worksheet Exercise 2.4.5: Horizontal Tangents and Constant Solutions">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.5.d: Generalize"><a tabindex="-1" href="#FO4-investigation-5-6" title="Copy heading and permalink for Task 2.4.5.d: Generalize" aria-label="Copy heading and permalink for Task 2.4.5.d: Generalize">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.4.5: Horizontal Tangents and Constant Solutions"><a tabindex="-1" href="#FO4-investigation-5" title="Copy heading and permalink for Worksheet Exercise 2.4.5: Horizontal Tangents and Constant Solutions" aria-label="Copy heading and permalink for Worksheet Exercise 2.4.5: Horizontal Tangents and Constant Solutions">🔗</a></div>
 </article></section><section class="onepage" id="worksheet-FO4-8">
-<article class="exercise exercise-like" id="FO4-investigation-concavity"><h2 class="heading">
-<span class="codenumber">6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigating Concavity.</span>
-</h2>
-<div class="introduction" id="FO4-investigation-concavity-2">
-<div class="para" id="FO4-investigation-concavity-2-1">The sign of <span class="process-math">\(y'\)</span> provides information about whether a solution is increasing or decreasing.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="FO4-investigation-concavity-2-2">We now investigate how changes in the derivative provide information about the concavity of a solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="FO4-investigation-concavity-2-3">
-<div class="para">Consider the differential equation</div>
-<div class="displaymath process-math" id="FO4-investigation-concavity-2-3-1">
-\begin{gather*}
-y'=x-y.
-\end{gather*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-</div>
-<article class="task exercise-like" id="FO4-investigation-concavity-3"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predict.</span>
-</h3>
-<div class="para" id="FO4-investigation-concavity-3-2-1">Consider solutions passing through the points <span class="process-math">\((0,2)\text{,}\)</span> <span class="process-math">\((0,0)\text{,}\)</span> and <span class="process-math">\((0,-2)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-concavity-3-2-2">Use the slope field from Investigation 2 to conjecture the concavity of each solution near its specified point.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.6.a: Predict"><a tabindex="-1" href="#FO4-investigation-concavity-3" title="Copy heading and permalink for Task 2.4.6.a: Predict" aria-label="Copy heading and permalink for Task 2.4.6.a: Predict">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO4-investigation-concavity-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Develop.</span>
-</h3>
-<div class="para" id="FO4-investigation-concavity-4-2-1">Differentiate both sides of <span class="process-math">\(y'=x-y\)</span> with respect to <span class="process-math">\(x\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-concavity-4-2-2">Use the original differential equation to eliminate <span class="process-math">\(y'\)</span> from the resulting expression.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-concavity-4-2-3">Express <span class="process-math">\(y''\)</span> entirely in terms of <span class="process-math">\(x\)</span> and <span class="process-math">\(y\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.6.b: Develop"><a tabindex="-1" href="#FO4-investigation-concavity-4" title="Copy heading and permalink for Task 2.4.6.b: Develop" aria-label="Copy heading and permalink for Task 2.4.6.b: Develop">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO4-investigation-concavity-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Analyze.</span>
-</h3>
-<div class="para" id="FO4-investigation-concavity-5-2-1">Complete the following table.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> <div class="tabular-box natural-width"><table class="tabular">
-<tr class="header-horizontal">
-<th scope="col" class="l m b1 r0 l0 t0 lines">Point</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines"><span class="process-math">\(y'\)</span></th>
-<th scope="col" class="l m b1 r0 l0 t0 lines"><span class="process-math">\(y''\)</span></th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Local Behavior</th>
-</tr>
-<tr>
-<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\((0,2)\)</span></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-</tr>
-<tr>
-<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\((0,0)\)</span></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-</tr>
-<tr>
-<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\((0,-2)\)</span></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-</tr>
-</table></div> 
-<div class="para" id="FO4-investigation-concavity-5-2-3">Compare your conclusions with your graphical predictions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.6.c: Analyze"><a tabindex="-1" href="#FO4-investigation-concavity-5" title="Copy heading and permalink for Task 2.4.6.c: Analyze" aria-label="Copy heading and permalink for Task 2.4.6.c: Analyze">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO4-investigation-concavity-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Represent.</span>
-</h3>
-<div class="para" id="FO4-investigation-concavity-6-2-1">The following slope field contains two dashed lines.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<figure class="figure figure-like" id="FO4-investigation-concavity-6-2-2"><div class="image-box" style="width: 55%; margin-left: 22.5%; margin-right: 22.5%;">
-<div class="ChemAccess-element" data-src="generated/prefigure/fo4-wksht-concavity-regions-diagcess.svg" data-cml="generated/prefigure/fo4-wksht-concavity-regions-annotations.xml"></div>
-<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
-<thead><tr>
-<th>Key</th>
-<th>Action</th>
-</tr></thead>
-<tbody>
-<tr>
-<td>Enter, A</td>
-<td>Activate keyboard driven exploration</td>
-</tr>
-<tr>
-<td>B</td>
-<td>Activate menu driven exploration</td>
-</tr>
-<tr>
-<td>Escape</td>
-<td>Leave exploration mode</td>
-</tr>
-<tr>
-<td>Cursor down</td>
-<td>Explore next lower level</td>
-</tr>
-<tr>
-<td>Cursor up</td>
-<td>Explore next upper level</td>
-</tr>
-<tr>
-<td>Cursor right</td>
-<td>Explore next element on level</td>
-</tr>
-<tr>
-<td>Cursor left</td>
-<td>Explore previous element on level</td>
-</tr>
-<tr>
-<td>X</td>
-<td>Toggle expert mode</td>
-</tr>
-<tr>
-<td>W</td>
-<td>Extra details if available</td>
-</tr>
-<tr>
-<td>Space</td>
-<td>Repeat speech</td>
-</tr>
-<tr>
-<td>M</td>
-<td>Activate step magnification</td>
-</tr>
-<tr>
-<td>Comma</td>
-<td>Activate direct magnification</td>
-</tr>
-<tr>
-<td>N</td>
-<td>Deactivate magnification</td>
-</tr>
-<tr>
-<td>Z</td>
-<td>Toggle subtitles</td>
-</tr>
-<tr>
-<td>C</td>
-<td>Cycle contrast settings</td>
-</tr>
-<tr>
-<td>T</td>
-<td>Monochrome colours</td>
-</tr>
-<tr>
-<td>L</td>
-<td>Toggle language (if available)</td>
-</tr>
-<tr>
-<td>K</td>
-<td>Kill current sound</td>
-</tr>
-<tr>
-<td>Y</td>
-<td>Stop sound output</td>
-</tr>
-<tr>
-<td>O</td>
-<td>Start and stop sonification</td>
-</tr>
-<tr>
-<td>P</td>
-<td>Repeat sonification output</td>
-</tr>
-</tbody>
-</table></div></details>
-</div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.4.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.4.6"><a tabindex="-1" href="#FO4-investigation-concavity-6-2-2" title="Copy heading and permalink for Figure 2.4.6" aria-label="Copy heading and permalink for Figure 2.4.6">🔗</a></div></figcaption>
-</figure> 
-<div class="para" id="FO4-investigation-concavity-6-2-3">Identify which line consists of points where <span class="process-math">\(y'=0\)</span> and which consists of points where <span class="process-math">\(y''=0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-concavity-6-2-4">Label the resulting regions according to whether solutions increase or decrease and are concave up or concave down.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-6-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.6.d: Represent"><a tabindex="-1" href="#FO4-investigation-concavity-6" title="Copy heading and permalink for Task 2.4.6.d: Represent" aria-label="Copy heading and permalink for Task 2.4.6.d: Represent">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO4-investigation-concavity-7"><h3 class="heading">
-<span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
-</h3>
-<div class="para logical" id="FO4-investigation-concavity-7-2-1">
-<div class="para">Suppose that a differential equation has the form</div>
-<div class="displaymath process-math" id="FO4-investigation-concavity-7-2-1-1">
-\begin{gather*}
-y'=f(x,y),
-\end{gather*}
-</div>
-<div class="para">where <span class="process-math">\(f\)</span> is continuously differentiable.</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para logical" id="FO4-investigation-concavity-7-2-2">
-<div class="para">Use the chain rule to establish that</div>
-<div class="displaymath process-math" id="FO4-investigation-concavity-7-2-2-1">
-\begin{gather*}
-y''=f_x(x,y)+f_y(x,y)f(x,y).
-\end{gather*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-7-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-concavity-7-2-3">Explain how this relationship allows us to investigate concavity without explicitly determining a solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-concavity-7-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.6.e: Generalize"><a tabindex="-1" href="#FO4-investigation-concavity-7" title="Copy heading and permalink for Task 2.4.6.e: Generalize" aria-label="Copy heading and permalink for Task 2.4.6.e: Generalize">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.4.6: Investigating Concavity"><a tabindex="-1" href="#FO4-investigation-concavity" title="Copy heading and permalink for Worksheet Exercise 2.4.6: Investigating Concavity" aria-label="Copy heading and permalink for Worksheet Exercise 2.4.6: Investigating Concavity">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-FO4-9">
 <article class="exercise exercise-like" id="FO4-synthesis"><h2 class="heading">
-<span class="codenumber">7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Developing a Collective Understanding.</span>
+<span class="codenumber">6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Developing a Collective Understanding.</span>
 </h2>
 <div class="introduction" id="FO4-synthesis-2">
 <div class="para logical" id="FO4-synthesis-2-1">
 <div class="para">Consider the nonlinear differential equation</div>
 <div class="displaymath process-math" id="FO4-synthesis-2-1-1">
 \begin{gather*}
-y'=x-y^2.
+y'=x-y^2
 \end{gather*}
 </div>
 <div class="para">Although the solution techniques developed in FO2 and FO3 do not immediately produce an explicit formula, we can investigate the behaviors of its solutions.</div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-synthesis-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<figure class="figure figure-like" id="FO4-synthesis-2-2"><div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<figure class="figure figure-like" id="FO4-synthesis-2-2"><div class="image-box" style="width: 30%; margin-left: 35%; margin-right: 35%;">
 <div class="ChemAccess-element" data-src="generated/prefigure/fo4-wksht-nonlinear-synthesis-diagcess.svg" data-cml="generated/prefigure/fo4-wksht-nonlinear-synthesis-annotations.xml"></div>
 <details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
 <thead><tr>
@@ -2035,7 +1796,7 @@ y'=x-y^2.
 </tbody>
 </table></div></details>
 </div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.4.7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.4.7"><a tabindex="-1" href="#FO4-synthesis-2-2" title="Copy heading and permalink for Figure 2.4.7" aria-label="Copy heading and permalink for Figure 2.4.7">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.4.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.4.6"><a tabindex="-1" href="#FO4-synthesis-2-2" title="Copy heading and permalink for Figure 2.4.6" aria-label="Copy heading and permalink for Figure 2.4.6">🔗</a></div></figcaption>
 </figure>
 </div>
 <article class="task exercise-like" id="FO4-synthesis-3"><h3 class="heading">
@@ -2045,8 +1806,8 @@ y'=x-y^2.
 </div> 
 <div class="para" id="FO4-synthesis-3-2-2">Why does this prevent us from directly applying the solution techniques developed in FO2 and FO3?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-synthesis-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.7.a: Classify"><a tabindex="-1" href="#FO4-synthesis-3" title="Copy heading and permalink for Task 2.4.7.a: Classify" aria-label="Copy heading and permalink for Task 2.4.7.a: Classify">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.6.a: Classify"><a tabindex="-1" href="#FO4-synthesis-3" title="Copy heading and permalink for Task 2.4.6.a: Classify" aria-label="Copy heading and permalink for Task 2.4.6.a: Classify">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO4-synthesis-4"><h3 class="heading">
 <span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Analyze.</span>
@@ -2057,8 +1818,8 @@ y'=x-y^2.
 </div> 
 <div class="para" id="FO4-synthesis-4-2-3">Relate your conclusions to features of the slope field.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-synthesis-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.7.b: Analyze"><a tabindex="-1" href="#FO4-synthesis-4" title="Copy heading and permalink for Task 2.4.7.b: Analyze" aria-label="Copy heading and permalink for Task 2.4.7.b: Analyze">🔗</a></div>
+<div class="workspace" data-space="2.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.6.b: Analyze"><a tabindex="-1" href="#FO4-synthesis-4" title="Copy heading and permalink for Task 2.4.6.b: Analyze" aria-label="Copy heading and permalink for Task 2.4.6.b: Analyze">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO4-synthesis-5"><h3 class="heading">
 <span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
@@ -2066,10 +1827,9 @@ y'=x-y^2.
 <div class="para logical" id="FO4-synthesis-5-2-1">
 <div class="para">Sketch possible solutions satisfying the initial conditions</div>
 <div class="displaymath process-math" id="FO4-synthesis-5-2-1-1">
-\begin{gather*}
-y(0)=0\\
-y(0)=1.
-\end{gather*}
+\begin{align*}
+y(0)=0\amp\amp y(0) = 1
+\end{align*}
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-synthesis-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
@@ -2077,8 +1837,8 @@ y(0)=1.
 </div> 
 <div class="para" id="FO4-synthesis-5-2-3">Compare these results with your graphical constructions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-synthesis-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.7.c: Investigate"><a tabindex="-1" href="#FO4-synthesis-5" title="Copy heading and permalink for Task 2.4.7.c: Investigate" aria-label="Copy heading and permalink for Task 2.4.7.c: Investigate">🔗</a></div>
+<div class="workspace" data-space="1.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.6.c: Investigate"><a tabindex="-1" href="#FO4-synthesis-5" title="Copy heading and permalink for Task 2.4.6.c: Investigate" aria-label="Copy heading and permalink for Task 2.4.6.c: Investigate">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO4-synthesis-6"><h3 class="heading">
 <span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Evaluate.</span>
@@ -2087,8 +1847,8 @@ y(0)=1.
 </div> 
 <div class="para" id="FO4-synthesis-6-2-2">Evaluate the student’s claim using the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-synthesis-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.7.d: Evaluate"><a tabindex="-1" href="#FO4-synthesis-6" title="Copy heading and permalink for Task 2.4.7.d: Evaluate" aria-label="Copy heading and permalink for Task 2.4.7.d: Evaluate">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.6.d: Evaluate"><a tabindex="-1" href="#FO4-synthesis-6" title="Copy heading and permalink for Task 2.4.6.d: Evaluate" aria-label="Copy heading and permalink for Task 2.4.6.d: Evaluate">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO4-synthesis-7"><h3 class="heading">
 <span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Synthesize.</span>
@@ -2097,34 +1857,17 @@ y(0)=1.
 </div> 
 <div class="para" id="FO4-synthesis-7-2-2">Distinguish between information that can be determined algebraically and information that can only be conjectured from the displayed portion of a slope field.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-synthesis-7-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.7.e: Synthesize"><a tabindex="-1" href="#FO4-synthesis-7" title="Copy heading and permalink for Task 2.4.7.e: Synthesize" aria-label="Copy heading and permalink for Task 2.4.7.e: Synthesize">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO4-synthesis-8"><h3 class="heading">
-<span class="codenumber">(f)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Looking Forward.</span>
-</h3>
-<div class="para logical" id="FO4-synthesis-8-2-1">
-<div class="para">Suppose that the derivative of a solution depends only on the value of the solution itself, so that</div>
-<div class="displaymath process-math" id="FO4-synthesis-8-2-1-1">
-\begin{gather*}
-y'=g(y).
-\end{gather*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-synthesis-8-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-synthesis-8-2-2">What features of the corresponding slope field might allow us to describe solution behaviors without constructing the entire field?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-synthesis-8-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.7.f: Looking Forward"><a tabindex="-1" href="#FO4-synthesis-8" title="Copy heading and permalink for Task 2.4.7.f: Looking Forward" aria-label="Copy heading and permalink for Task 2.4.7.f: Looking Forward">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.4.7: Developing a Collective Understanding"><a tabindex="-1" href="#FO4-synthesis" title="Copy heading and permalink for Worksheet Exercise 2.4.7: Developing a Collective Understanding" aria-label="Copy heading and permalink for Worksheet Exercise 2.4.7: Developing a Collective Understanding">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-FO4-10">
-<article class="exercise exercise-like" id="FO4-investigation-5"><h2 class="heading">
-<span class="codenumber">8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Evaluating Candidate Solutions.</span>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.6.e: Synthesize"><a tabindex="-1" href="#FO4-synthesis-7" title="Copy heading and permalink for Task 2.4.6.e: Synthesize" aria-label="Copy heading and permalink for Task 2.4.6.e: Synthesize">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.4.6: Developing a Collective Understanding"><a tabindex="-1" href="#FO4-synthesis" title="Copy heading and permalink for Worksheet Exercise 2.4.6: Developing a Collective Understanding" aria-label="Copy heading and permalink for Worksheet Exercise 2.4.6: Developing a Collective Understanding">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO4-9">
+<article class="exercise exercise-like" id="FO4-extension-1"><h2 class="heading">
+<span class="codenumber">7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Evaluating Candidate Solutions.</span>
 </h2>
-<div class="introduction" id="FO4-investigation-5-2">
-<div class="para" id="FO4-investigation-5-2-1">The following graphic contains a slope field and four proposed solution curves.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="introduction" id="FO4-extension-1-2">
+<div class="para" id="FO4-extension-1-2-1">The following graphic contains a slope field and four proposed solution curves.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<figure class="figure figure-like" id="FO4-investigation-5-2-2"><div class="image-box" style="width: 65%; margin-left: 17.5%; margin-right: 17.5%;">
+<figure class="figure figure-like" id="FO4-extension-1-2-2"><div class="image-box" style="width: 35%; margin-left: 32.5%; margin-right: 32.5%;">
 <div class="ChemAccess-element" data-src="generated/prefigure/fo4-wksht-candidates-diagcess.svg" data-cml="generated/prefigure/fo4-wksht-candidates-annotations.xml"></div>
 <details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
 <thead><tr>
@@ -2219,23 +1962,23 @@ y'=g(y).
 </tbody>
 </table></div></details>
 </div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.4.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.4.8"><a tabindex="-1" href="#FO4-investigation-5-2-2" title="Copy heading and permalink for Figure 2.4.8" aria-label="Copy heading and permalink for Figure 2.4.8">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.4.7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.4.7"><a tabindex="-1" href="#FO4-extension-1-2-2" title="Copy heading and permalink for Figure 2.4.7" aria-label="Copy heading and permalink for Figure 2.4.7">🔗</a></div></figcaption>
 </figure>
 </div>
-<article class="task exercise-like" id="FO4-investigation-5-3"><h3 class="heading">
+<article class="task exercise-like" id="FO4-extension-1-3"><h3 class="heading">
 <span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Evaluate.</span>
 </h3>
-<div class="para" id="FO4-investigation-5-3-2-1">Determine which curves appear consistent with the slope field and which do not.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-1-3-2-1">Determine which curves appear consistent with the slope field and which do not.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-5-3-2-2">For each inconsistent curve, identify a point or region illustrating the inconsistency.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-1-3-2-2">For each inconsistent curve, identify a point or region illustrating the inconsistency.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-1-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.8.a: Evaluate"><a tabindex="-1" href="#FO4-investigation-5-3" title="Copy heading and permalink for Task 2.4.8.a: Evaluate" aria-label="Copy heading and permalink for Task 2.4.8.a: Evaluate">🔗</a></div>
+<div class="workspace" data-space="1.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.7.a: Evaluate"><a tabindex="-1" href="#FO4-extension-1-3" title="Copy heading and permalink for Task 2.4.7.a: Evaluate" aria-label="Copy heading and permalink for Task 2.4.7.a: Evaluate">🔗</a></div>
 </article>
-<article class="task exercise-like" id="FO4-investigation-5-4"><h3 class="heading">
+<article class="task exercise-like" id="FO4-extension-1-4"><h3 class="heading">
 <span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Justify.</span>
 </h3>
-<div class="para" id="FO4-investigation-5-4-2-1">The slope field corresponds to <span class="process-math">\(y'=x\text{,}\)</span> and the proposed solution curves are given by the following functions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-1-4-2-1">The slope field corresponds to <span class="process-math">\(y'=x\text{,}\)</span> and the proposed solution curves are given by the following functions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> <div class="tabular-box natural-width"><table class="tabular">
 <tr class="header-horizontal">
 <th scope="col" class="l m b1 r0 l0 t0 lines">Curve</th>
@@ -2258,292 +2001,89 @@ y'=g(y).
 <td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(y=\frac{x}{2}+1\)</span></td>
 </tr>
 </table></div> 
-<div class="para" id="FO4-investigation-5-4-2-3">Determine algebraically which functions satisfy the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-1-4-2-3">Determine algebraically which functions satisfy the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-1-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.8.b: Justify"><a tabindex="-1" href="#FO4-investigation-5-4" title="Copy heading and permalink for Task 2.4.8.b: Justify" aria-label="Copy heading and permalink for Task 2.4.8.b: Justify">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.7.b: Justify"><a tabindex="-1" href="#FO4-extension-1-4" title="Copy heading and permalink for Task 2.4.7.b: Justify" aria-label="Copy heading and permalink for Task 2.4.7.b: Justify">🔗</a></div>
 </article>
-<article class="task exercise-like" id="FO4-investigation-5-5"><h3 class="heading">
+<article class="task exercise-like" id="FO4-extension-1-5"><h3 class="heading">
 <span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
 </h3>
-<div class="para logical" id="FO4-investigation-5-5-2-1">
+<div class="para logical" id="FO4-extension-1-5-2-1">
 <div class="para">Consider the differential equations</div>
-<div class="displaymath process-math" id="FO4-investigation-5-5-2-1-1">
-\begin{gather*}
-y'=x\\
-y'=x+\sin(\pi x).
-\end{gather*}
+<div class="displaymath process-math" id="FO4-extension-1-5-2-1-1">
+\begin{align*}
+y'=x\amp \amp y'=x+\sin(\pi x)
+\end{align*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-1-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-5-5-2-2">Suppose that a slope field is constructed using only points with integer coordinates.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-1-5-2-2">Suppose that a slope field is constructed using only points with integer coordinates.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-1-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-5-5-2-3">Explain why these two differential equations produce identical slope segments at all sampled points.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-1-5-2-3">Explain why these two differential equations produce identical slope segments at all sampled points.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-1-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-5-5-2-4">Do the equations have the same family of solutions? Justify your conclusion.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-5-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-1-5-2-4">Do the equations have the same family of solutions? Justify your conclusion.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-1-5-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.8.c: Investigate"><a tabindex="-1" href="#FO4-investigation-5-5" title="Copy heading and permalink for Task 2.4.8.c: Investigate" aria-label="Copy heading and permalink for Task 2.4.8.c: Investigate">🔗</a></div>
+<div class="workspace" data-space="4.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.7.c: Investigate"><a tabindex="-1" href="#FO4-extension-1-5" title="Copy heading and permalink for Task 2.4.7.c: Investigate" aria-label="Copy heading and permalink for Task 2.4.7.c: Investigate">🔗</a></div>
 </article>
-<article class="task exercise-like" id="FO4-investigation-5-6"><h3 class="heading">
+<article class="task exercise-like" id="FO4-extension-1-6"><h3 class="heading">
 <span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
 </h3>
-<div class="para" id="FO4-investigation-5-6-2-1">Explain why a graphical representation may provide compelling evidence that a function is a solution without establishing that it satisfies the differential equation throughout an interval.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-5-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-1-6-2-1">Explain why a graphical representation may provide compelling evidence that a function is a solution without establishing that it satisfies the differential equation throughout an interval.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-1-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.8.d: Generalize"><a tabindex="-1" href="#FO4-investigation-5-6" title="Copy heading and permalink for Task 2.4.8.d: Generalize" aria-label="Copy heading and permalink for Task 2.4.8.d: Generalize">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.4.8: Extension: Evaluating Candidate Solutions"><a tabindex="-1" href="#FO4-investigation-5" title="Copy heading and permalink for Worksheet Exercise 2.4.8: Extension: Evaluating Candidate Solutions" aria-label="Copy heading and permalink for Worksheet Exercise 2.4.8: Extension: Evaluating Candidate Solutions">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-FO4-11">
-<article class="exercise exercise-like" id="FO4-investigation-uniqueness"><h2 class="heading">
-<span class="codenumber">9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Existence and Uniqueness.</span>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.7.d: Generalize"><a tabindex="-1" href="#FO4-extension-1-6" title="Copy heading and permalink for Task 2.4.7.d: Generalize" aria-label="Copy heading and permalink for Task 2.4.7.d: Generalize">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.4.7: Extension: Evaluating Candidate Solutions"><a tabindex="-1" href="#FO4-extension-1" title="Copy heading and permalink for Worksheet Exercise 2.4.7: Extension: Evaluating Candidate Solutions" aria-label="Copy heading and permalink for Worksheet Exercise 2.4.7: Extension: Evaluating Candidate Solutions">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO4-10">
+<article class="exercise exercise-like" id="FO4-extension-6"><h2 class="heading">
+<span class="codenumber">8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Reverse-Engineering Slope Fields.</span>
 </h2>
-<div class="introduction" id="FO4-investigation-uniqueness-2">
-<div class="para" id="FO4-investigation-uniqueness-2-1">Consider the following two initial value problems.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="introduction" id="FO4-extension-6-2">
+<div class="para" id="FO4-extension-6-2-1">In the preceding investigations, we constructed or analyzed slope fields corresponding to given differential equations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="FO4-investigation-uniqueness-2-2">
-<div class="displaymath process-math" id="FO4-investigation-uniqueness-2-2-1">
-\begin{gather*}
-\text{A:}\quad
-y'=y,\qquad y(0)=0\\
-\text{B:}\quad
-y'=3y^{2/3},\qquad y(0)=0.
-\end{gather*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<figure class="figure figure-like" id="FO4-investigation-uniqueness-2-3">
-<div class="sbsgroup">
-<div class="sidebyside">
-<div class="sbsrow" style="margin-left:0%;margin-right:0%;grid-template-columns:48% 48%;column-gap:4%;">
-<div class="sbspanel sbspanel--top top" style="">
-<div class="para" id="FO4-investigation-uniqueness-2-3-1-1-1-1">
-<em class="emphasis">Problem A</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-2-3-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="image-box"><div class="ChemAccess-element" data-src="generated/prefigure/fo4-wksht-uniqueness-a-diagcess.svg" data-cml="generated/prefigure/fo4-wksht-uniqueness-a-annotations.xml"></div></div>
-</div>
-<div class="sbspanel sbspanel--top top" style="">
-<div class="para" id="FO4-investigation-uniqueness-2-3-1-1-2-1">
-<em class="emphasis">Problem B</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-2-3-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="image-box"><div class="ChemAccess-element" data-src="generated/prefigure/fo4-wksht-uniqueness-b-diagcess.svg" data-cml="generated/prefigure/fo4-wksht-uniqueness-b-annotations.xml"></div></div>
+<div class="para" id="FO4-extension-6-2-2">We now reverse this process by constructing differential equations whose slope fields exhibit specified mathematical characteristics.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div>
-</div>
-<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
-<thead><tr>
-<th>Key</th>
-<th>Action</th>
-</tr></thead>
-<tbody>
-<tr>
-<td>Enter, A</td>
-<td>Activate keyboard driven exploration</td>
-</tr>
-<tr>
-<td>B</td>
-<td>Activate menu driven exploration</td>
-</tr>
-<tr>
-<td>Escape</td>
-<td>Leave exploration mode</td>
-</tr>
-<tr>
-<td>Cursor down</td>
-<td>Explore next lower level</td>
-</tr>
-<tr>
-<td>Cursor up</td>
-<td>Explore next upper level</td>
-</tr>
-<tr>
-<td>Cursor right</td>
-<td>Explore next element on level</td>
-</tr>
-<tr>
-<td>Cursor left</td>
-<td>Explore previous element on level</td>
-</tr>
-<tr>
-<td>X</td>
-<td>Toggle expert mode</td>
-</tr>
-<tr>
-<td>W</td>
-<td>Extra details if available</td>
-</tr>
-<tr>
-<td>Space</td>
-<td>Repeat speech</td>
-</tr>
-<tr>
-<td>M</td>
-<td>Activate step magnification</td>
-</tr>
-<tr>
-<td>Comma</td>
-<td>Activate direct magnification</td>
-</tr>
-<tr>
-<td>N</td>
-<td>Deactivate magnification</td>
-</tr>
-<tr>
-<td>Z</td>
-<td>Toggle subtitles</td>
-</tr>
-<tr>
-<td>C</td>
-<td>Cycle contrast settings</td>
-</tr>
-<tr>
-<td>T</td>
-<td>Monochrome colours</td>
-</tr>
-<tr>
-<td>L</td>
-<td>Toggle language (if available)</td>
-</tr>
-<tr>
-<td>K</td>
-<td>Kill current sound</td>
-</tr>
-<tr>
-<td>Y</td>
-<td>Stop sound output</td>
-</tr>
-<tr>
-<td>O</td>
-<td>Start and stop sonification</td>
-</tr>
-<tr>
-<td>P</td>
-<td>Repeat sonification output</td>
-</tr>
-</tbody>
-</table></div></details>
-</div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.4.9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.4.9"><a tabindex="-1" href="#FO4-investigation-uniqueness-2-3" title="Copy heading and permalink for Figure 2.4.9" aria-label="Copy heading and permalink for Figure 2.4.9">🔗</a></div></figcaption>
-</figure>
-</div>
-<article class="task exercise-like" id="FO4-investigation-uniqueness-3"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predict.</span>
-</h3>
-<div class="para" id="FO4-investigation-uniqueness-3-2-1">Sketch possible solution curves satisfying the initial condition in each slope field.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-uniqueness-3-2-2">Does each slope field appear to determine exactly one solution through the initial point?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.9.a: Predict"><a tabindex="-1" href="#FO4-investigation-uniqueness-3" title="Copy heading and permalink for Task 2.4.9.a: Predict" aria-label="Copy heading and permalink for Task 2.4.9.a: Predict">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO4-investigation-uniqueness-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate Problem A.</span>
-</h3>
-<div class="para" id="FO4-investigation-uniqueness-4-2-1">Use a solution technique from FO2 or FO3 to determine the solution to Problem A.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-uniqueness-4-2-2">Explain why no other member of the corresponding solution family satisfies the initial condition.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.9.b: Investigate Problem A"><a tabindex="-1" href="#FO4-investigation-uniqueness-4" title="Copy heading and permalink for Task 2.4.9.b: Investigate Problem A" aria-label="Copy heading and permalink for Task 2.4.9.b: Investigate Problem A">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO4-investigation-uniqueness-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate Problem B.</span>
-</h3>
-<div class="para logical" id="FO4-investigation-uniqueness-5-2-1">
-<div class="para">Verify that both</div>
-<div class="displaymath process-math" id="FO4-investigation-uniqueness-5-2-1-1">
-\begin{gather*}
-y(x)=0\\
-y(x)=x^3
-\end{gather*}
-</div>
-<div class="para">satisfy Problem B.</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-uniqueness-5-2-2">Sketch both solutions on the corresponding slope field.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-uniqueness-5-2-3">Explain why their intersection does not contradict the local slope information.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.9.c: Investigate Problem B"><a tabindex="-1" href="#FO4-investigation-uniqueness-5" title="Copy heading and permalink for Task 2.4.9.c: Investigate Problem B" aria-label="Copy heading and permalink for Task 2.4.9.c: Investigate Problem B">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO4-investigation-uniqueness-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Connect.</span>
-</h3>
-<div class="para" id="FO4-investigation-uniqueness-6-2-1">Let <span class="process-math">\(f(x,y)\)</span> denote the right-hand side of each differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-uniqueness-6-2-2">Determine <span class="process-math">\(f_y(x,y)\)</span> for each equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-uniqueness-6-2-3">Investigate the continuity of <span class="process-math">\(f\)</span> and <span class="process-math">\(f_y\)</span> near the initial point.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO4-investigation-uniqueness-6-2-4">Relate your conclusions to the existence and uniqueness theorem discussed in the notes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-6-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.9.d: Connect"><a tabindex="-1" href="#FO4-investigation-uniqueness-6" title="Copy heading and permalink for Task 2.4.9.d: Connect" aria-label="Copy heading and permalink for Task 2.4.9.d: Connect">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO4-investigation-uniqueness-7"><h3 class="heading">
-<span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
-</h3>
-<div class="para" id="FO4-investigation-uniqueness-7-2-1">Evaluate the following claim:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<blockquote class="blockquote" id="FO4-investigation-uniqueness-7-2-2">
-<div class="para" id="FO4-investigation-uniqueness-7-2-2-1">Because a slope field assigns exactly one slope to each point, exactly one solution must pass through each point.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-7-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Quotation"><a tabindex="-1" href="#FO4-investigation-uniqueness-7-2-2" title="Copy heading and permalink for Quotation" aria-label="Copy heading and permalink for Quotation">🔗</a></div>
-</blockquote> 
-<div class="para" id="FO4-investigation-uniqueness-7-2-3">Distinguish between uniqueness of a slope and uniqueness of a solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-uniqueness-7-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.9.e: Generalize"><a tabindex="-1" href="#FO4-investigation-uniqueness-7" title="Copy heading and permalink for Task 2.4.9.e: Generalize" aria-label="Copy heading and permalink for Task 2.4.9.e: Generalize">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.4.9: Extension: Existence and Uniqueness"><a tabindex="-1" href="#FO4-investigation-uniqueness" title="Copy heading and permalink for Worksheet Exercise 2.4.9: Extension: Existence and Uniqueness" aria-label="Copy heading and permalink for Worksheet Exercise 2.4.9: Extension: Existence and Uniqueness">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-FO4-12">
-<article class="exercise exercise-like" id="FO4-investigation-6"><h2 class="heading">
-<span class="codenumber">10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Reverse-Engineering Slope Fields.</span>
-</h2>
-<div class="introduction" id="FO4-investigation-6-2">
-<div class="para" id="FO4-investigation-6-2-1">In the preceding investigations, we constructed or analyzed slope fields corresponding to given differential equations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="FO4-investigation-6-2-2">We now reverse this process by constructing differential equations whose slope fields exhibit specified mathematical characteristics.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-</div>
-<article class="task exercise-like" id="FO4-investigation-6-3"><h3 class="heading">
+<article class="task exercise-like" id="FO4-extension-6-3"><h3 class="heading">
 <span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct.</span>
 </h3>
-<div class="para" id="FO4-investigation-6-3-2-1">Construct a first-order differential equation satisfying each of the following descriptions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-6-3-2-1">Construct a first-order differential equation satisfying each of the following descriptions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para logical" id="FO4-investigation-6-3-2-2">
-<ul class="disc" id="FO4-investigation-6-3-2-2-1">
-<li id="FO4-investigation-6-3-2-2-1-1">
-<div class="para" id="FO4-investigation-6-3-2-2-1-1-1">Slopes are identical along vertical lines, and slopes are zero when <span class="process-math">\(x=2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-3-2-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para logical" id="FO4-extension-6-3-2-2">
+<ul class="disc" id="FO4-extension-6-3-2-2-1">
+<li id="FO4-extension-6-3-2-2-1-1">
+<div class="para" id="FO4-extension-6-3-2-2-1-1-1">Slopes are identical along vertical lines, and slopes are zero when <span class="process-math">\(x=2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-3-2-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO4-investigation-6-3-2-2-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO4-extension-6-3-2-2-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
-<li id="FO4-investigation-6-3-2-2-1-2">
-<div class="para" id="FO4-investigation-6-3-2-2-1-2-1">Slopes are identical along horizontal lines, and slopes are positive below <span class="process-math">\(y=1\)</span> and negative above it.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-3-2-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="FO4-extension-6-3-2-2-1-2">
+<div class="para" id="FO4-extension-6-3-2-2-1-2-1">Slopes are identical along horizontal lines, and slopes are positive below <span class="process-math">\(y=1\)</span> and negative above it.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-3-2-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO4-investigation-6-3-2-2-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO4-extension-6-3-2-2-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
-<li id="FO4-investigation-6-3-2-2-1-3">
-<div class="para" id="FO4-investigation-6-3-2-2-1-3-1">Slopes are zero along both coordinate axes, positive in Quadrants I and III, and negative in Quadrants II and IV.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-3-2-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="FO4-extension-6-3-2-2-1-3">
+<div class="para" id="FO4-extension-6-3-2-2-1-3-1">Slopes are zero along both coordinate axes, positive in Quadrants I and III, and negative in Quadrants II and IV.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-3-2-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO4-investigation-6-3-2-2-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO4-extension-6-3-2-2-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
-<li id="FO4-investigation-6-3-2-2-1-4">
-<div class="para" id="FO4-investigation-6-3-2-2-1-4-1">Slopes are zero along <span class="process-math">\(y=x^2\text{,}\)</span> positive above this curve, and negative below it.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-3-2-2-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="FO4-extension-6-3-2-2-1-4">
+<div class="para" id="FO4-extension-6-3-2-2-1-4-1">Slopes are zero along <span class="process-math">\(y=x^2\text{,}\)</span> positive above this curve, and negative below it.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-3-2-2-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO4-investigation-6-3-2-2-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO4-extension-6-3-2-2-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
 </ul>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.25in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.10.a: Construct"><a tabindex="-1" href="#FO4-investigation-6-3" title="Copy heading and permalink for Task 2.4.10.a: Construct" aria-label="Copy heading and permalink for Task 2.4.10.a: Construct">🔗</a></div>
+<div class="workspace" data-space="2.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.8.a: Construct"><a tabindex="-1" href="#FO4-extension-6-3" title="Copy heading and permalink for Task 2.4.8.a: Construct" aria-label="Copy heading and permalink for Task 2.4.8.a: Construct">🔗</a></div>
 </article>
-<article class="task exercise-like" id="FO4-investigation-6-4"><h3 class="heading">
+<article class="task exercise-like" id="FO4-extension-6-4"><h3 class="heading">
 <span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Represent.</span>
 </h3>
-<div class="para" id="FO4-investigation-6-4-2-1">Select one of your constructed differential equations and sketch a corresponding slope field on the following grid.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-6-4-2-1">Select one of your constructed differential equations and sketch a corresponding slope field on the following grid.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<figure class="figure figure-like" id="FO4-investigation-6-4-2-2"><div class="image-box" style="width: 55%; margin-left: 22.5%; margin-right: 22.5%;">
+<figure class="figure figure-like" id="FO4-extension-6-4-2-2"><div class="image-box" style="width: 45%; margin-left: 27.5%; margin-right: 27.5%;">
 <div class="ChemAccess-element" data-src="generated/prefigure/fo4-blank-grid-2-diagcess.svg" data-cml="generated/prefigure/fo4-blank-grid-2-annotations.xml"></div>
 <details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
 <thead><tr>
@@ -2638,50 +2178,50 @@ y(x)=x^3
 </tbody>
 </table></div></details>
 </div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.4.10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.4.10"><a tabindex="-1" href="#FO4-investigation-6-4-2-2" title="Copy heading and permalink for Figure 2.4.10" aria-label="Copy heading and permalink for Figure 2.4.10">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.4.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.4.8"><a tabindex="-1" href="#FO4-extension-6-4-2-2" title="Copy heading and permalink for Figure 2.4.8" aria-label="Copy heading and permalink for Figure 2.4.8">🔗</a></div></figcaption>
 </figure><div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.10.b: Represent"><a tabindex="-1" href="#FO4-investigation-6-4" title="Copy heading and permalink for Task 2.4.10.b: Represent" aria-label="Copy heading and permalink for Task 2.4.10.b: Represent">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.8.b: Represent"><a tabindex="-1" href="#FO4-extension-6-4" title="Copy heading and permalink for Task 2.4.8.b: Represent" aria-label="Copy heading and permalink for Task 2.4.8.b: Represent">🔗</a></div>
 </article>
-<article class="task exercise-like" id="FO4-investigation-6-5"><h3 class="heading">
+<article class="task exercise-like" id="FO4-extension-6-5"><h3 class="heading">
 <span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Exchange and Review.</span>
 </h3>
-<div class="para" id="FO4-investigation-6-5-2-1">Exchange your slope field with another group without providing the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-6-5-2-1">Exchange your slope field with another group without providing the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-6-5-2-2">Construct a differential equation that is consistent with the slope field you receive.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-6-5-2-2">Construct a differential equation that is consistent with the slope field you receive.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-6-5-2-3">Compare your construction with the original equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-6-5-2-3">Compare your construction with the original equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.10.c: Exchange and Review"><a tabindex="-1" href="#FO4-investigation-6-5" title="Copy heading and permalink for Task 2.4.10.c: Exchange and Review" aria-label="Copy heading and permalink for Task 2.4.10.c: Exchange and Review">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.8.c: Exchange and Review"><a tabindex="-1" href="#FO4-extension-6-5" title="Copy heading and permalink for Task 2.4.8.c: Exchange and Review" aria-label="Copy heading and permalink for Task 2.4.8.c: Exchange and Review">🔗</a></div>
 </article>
-<article class="task exercise-like" id="FO4-investigation-6-6"><h3 class="heading">
+<article class="task exercise-like" id="FO4-extension-6-6"><h3 class="heading">
 <span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extend.</span>
 </h3>
-<div class="para" id="FO4-investigation-6-6-2-1">Suppose that a differential equation <span class="process-math">\(y'=f(x,y)\)</span> satisfies one of the original descriptions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-6-6-2-1">Suppose that a differential equation <span class="process-math">\(y'=f(x,y)\)</span> satisfies one of the original descriptions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para logical" id="FO4-investigation-6-6-2-2">
+<div class="para logical" id="FO4-extension-6-6-2-2">
 <div class="para">Investigate whether the equation</div>
-<div class="displaymath process-math" id="FO4-investigation-6-6-2-2-1">
+<div class="displaymath process-math" id="FO4-extension-6-6-2-2-1">
 \begin{gather*}
 y'=2f(x,y)
 \end{gather*}
 </div>
 <div class="para">satisfies the same description.</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="FO4-investigation-6-6-2-3">Which graphical characteristics are preserved? Which are changed?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-6-6-2-3">Which graphical characteristics are preserved? Which are changed?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.10.d: Extend"><a tabindex="-1" href="#FO4-investigation-6-6" title="Copy heading and permalink for Task 2.4.10.d: Extend" aria-label="Copy heading and permalink for Task 2.4.10.d: Extend">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.8.d: Extend"><a tabindex="-1" href="#FO4-extension-6-6" title="Copy heading and permalink for Task 2.4.8.d: Extend" aria-label="Copy heading and permalink for Task 2.4.8.d: Extend">🔗</a></div>
 </article>
-<article class="task exercise-like" id="FO4-investigation-6-7"><h3 class="heading">
+<article class="task exercise-like" id="FO4-extension-6-7"><h3 class="heading">
 <span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Reflect.</span>
 </h3>
-<div class="para" id="FO4-investigation-6-7-2-1">Distinguish between determining a differential equation from complete information about its slopes and constructing one from qualitative information about its slope field.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-investigation-6-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO4-extension-6-7-2-1">Distinguish between determining a differential equation from complete information about its slopes and constructing one from qualitative information about its slope field.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO4-extension-6-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.10.e: Reflect"><a tabindex="-1" href="#FO4-investigation-6-7" title="Copy heading and permalink for Task 2.4.10.e: Reflect" aria-label="Copy heading and permalink for Task 2.4.10.e: Reflect">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.4.10: Extension: Reverse-Engineering Slope Fields"><a tabindex="-1" href="#FO4-investigation-6" title="Copy heading and permalink for Worksheet Exercise 2.4.10: Extension: Reverse-Engineering Slope Fields" aria-label="Copy heading and permalink for Worksheet Exercise 2.4.10: Extension: Reverse-Engineering Slope Fields">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.4.8.e: Reflect"><a tabindex="-1" href="#FO4-extension-6-7" title="Copy heading and permalink for Task 2.4.8.e: Reflect" aria-label="Copy heading and permalink for Task 2.4.8.e: Reflect">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.4.8: Extension: Reverse-Engineering Slope Fields"><a tabindex="-1" href="#FO4-extension-6" title="Copy heading and permalink for Worksheet Exercise 2.4.8: Extension: Reverse-Engineering Slope Fields" aria-label="Copy heading and permalink for Worksheet Exercise 2.4.8: Extension: Reverse-Engineering Slope Fields">🔗</a></div>
 </article></section><div class="autopermalink" aria-hidden="true" data-description="Worksheet 2.4: FO4: Slope Fields"><a tabindex="-1" href="#worksheet-FO4" title="Copy heading and permalink for Worksheet 2.4: FO4: Slope Fields" aria-label="Copy heading and permalink for Worksheet 2.4: FO4: Slope Fields">🔗</a></div>
 </section>
 </div>

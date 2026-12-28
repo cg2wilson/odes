@@ -54,10 +54,10 @@ eBookConfig.email = '';
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
 eBookConfig.enableScratchAC = false;
-eBookConfig.runestone_version = '8.4.5';
+eBookConfig.runestone_version = '8.4.8';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
 <script src="_static/pretext/js/dist/diagcess/diagcess.js"></script><script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/coordinator.js" data-iframe-selector="iframe[data-doenet-coordinate]" data-max-live-viewers="3" data-max-concurrent-boots="2" data-shared-core-workers="true"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
@@ -121,6 +121,9 @@ eBookConfig.runestone_version = '8.4.5';
 \newcommand{\inv}[1]{#1^{-1}}
 \newcommand{\ds}{\displaystyle}
 \renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
+\newcommand{\cs}{\rule{0pt}{0.5in}}
+\newcommand{\css}{\rule{0pt}{0.3in}}
+\newcommand{\csl}{\rule{0pt}{0.7in}}
 \newcommand{\lt}{&lt;}
 \newcommand{\gt}{&gt;}
 \newcommand{\amp}{&amp;}
@@ -835,26 +838,37 @@ y'=f(x)g(y).
 <span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare.</span>
 </h3>
 <div class="para" id="FO2-investigation-1-5-2-1">Organize the equations into the following four collections.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-1-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> <div class="tabular-box natural-width"><table class="tabular">
+</div> <div class="tabular-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><table class="tabular">
 <tr class="header-horizontal">
-<td class="l m b1 r0 l0 t0 lines"></td>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Linear</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Nonlinear</th>
+<td class="c m b1 r0 l0 t0 lines"></td>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:270px;">
+<div class="para" id="FO2-investigation-1-5-2-2-4-2-1">Linear<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-1-5-2-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:270px;">
+<div class="para" id="FO2-investigation-1-5-2-2-4-3-1">Nonlinear<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-1-5-2-2-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">Separable</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">Separable</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">Not separable</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">Not separable</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\css\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 </table></div> 
 <div class="para" id="FO2-investigation-1-5-2-3">What does your classification suggest about the relationship between linearity and separability?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-1-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="0.1in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.1.c: Compare"><a tabindex="-1" href="#FO2-investigation-1-5" title="Copy heading and permalink for Task 2.2.1.c: Compare" aria-label="Copy heading and permalink for Task 2.2.1.c: Compare">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-1-6"><h3 class="heading">
@@ -884,7 +898,7 @@ y'=f(x)g(y).
 </div> 
 <div class="para" id="FO2-investigation-1-6-2-3">Use examples from your investigation to evaluate each claim.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-1-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="2.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.1.d: Evaluate"><a tabindex="-1" href="#FO2-investigation-1-6" title="Copy heading and permalink for Task 2.2.1.d: Evaluate" aria-label="Copy heading and permalink for Task 2.2.1.d: Evaluate">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-1-7"><h3 class="heading">
@@ -892,7 +906,7 @@ y'=f(x)g(y).
 </h3>
 <div class="para" id="FO2-investigation-1-7-2-1">Develop a strategy for recognizing separable differential equations. What mathematical features should you examine before attempting to solve an equation?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-1-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="2.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.1.e: Generalize"><a tabindex="-1" href="#FO2-investigation-1-7" title="Copy heading and permalink for Task 2.2.1.e: Generalize" aria-label="Copy heading and permalink for Task 2.2.1.e: Generalize">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.2.1: Recognizing Mathematical Structure"><a tabindex="-1" href="#FO2-investigation-1" title="Copy heading and permalink for Worksheet Exercise 2.2.1: Recognizing Mathematical Structure" aria-label="Copy heading and permalink for Worksheet Exercise 2.2.1: Recognizing Mathematical Structure">🔗</a></div>
 </article></section><section class="onepage" id="worksheet-FO2-4">
@@ -960,7 +974,7 @@ y'=xy.
 <div class="para">Explain how your result relates to Student B’s approach.</div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-2-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="1in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.2.a: Connect"><a tabindex="-1" href="#FO2-investigation-2-3" title="Copy heading and permalink for Task 2.2.2.a: Connect" aria-label="Copy heading and permalink for Task 2.2.2.a: Connect">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-2-4"><h3 class="heading">
@@ -970,7 +984,7 @@ y'=xy.
 </div> 
 <div class="para" id="FO2-investigation-2-4-2-2">In what sense are the two approaches performing the same mathematical work?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-2-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="2in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.2.b: Investigate"><a tabindex="-1" href="#FO2-investigation-2-4" title="Copy heading and permalink for Task 2.2.2.b: Investigate" aria-label="Copy heading and permalink for Task 2.2.2.b: Investigate">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-2-5"><h3 class="heading">
@@ -989,7 +1003,7 @@ y'=xy.
 </div> 
 <div class="para" id="FO2-investigation-2-5-2-2">Which values are permissible for the new arbitrary constant? Explain how both positive and negative solutions arise.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-2-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="1in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.2.c: Interpret the Constant"><a tabindex="-1" href="#FO2-investigation-2-5" title="Copy heading and permalink for Task 2.2.2.c: Interpret the Constant" aria-label="Copy heading and permalink for Task 2.2.2.c: Interpret the Constant">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-2-6"><h3 class="heading">
@@ -1016,7 +1030,7 @@ G(y(x))=F(x)+C.
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-2-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1in"></div>
+<div class="workspace" data-space="2.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.2.d: Generalize"><a tabindex="-1" href="#FO2-investigation-2-6" title="Copy heading and permalink for Task 2.2.2.d: Generalize" aria-label="Copy heading and permalink for Task 2.2.2.d: Generalize">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-2-7"><h3 class="heading">
@@ -1026,7 +1040,7 @@ G(y(x))=F(x)+C.
 </div> 
 <div class="para" id="FO2-investigation-2-7-2-2">Develop a more complete mathematical explanation that accounts for the chain rule, integration, and the restrictions on <span class="process-math">\(g(y)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-2-7-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="2.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.2.e: Evaluate"><a tabindex="-1" href="#FO2-investigation-2-7" title="Copy heading and permalink for Task 2.2.2.e: Evaluate" aria-label="Copy heading and permalink for Task 2.2.2.e: Evaluate">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.2.2: Why Does Separation Work?"><a tabindex="-1" href="#FO2-investigation-2" title="Copy heading and permalink for Worksheet Exercise 2.2.2: Why Does Separation Work?" aria-label="Copy heading and permalink for Worksheet Exercise 2.2.2: Why Does Separation Work?">🔗</a></div>
 </article></section><section class="onepage" id="worksheet-FO2-5">
@@ -1068,46 +1082,58 @@ G(y(x))=F(x)+C.
 </div> 
 <div class="para" id="FO2-investigation-3-3-2-3">Record restrictions introduced during the solution process, investigate any excluded constant solutions, and verify the resulting relationship through differentiation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-3-3-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.5in"></div>
+<div class="workspace" data-space="4in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.3.a: Investigate"><a tabindex="-1" href="#FO2-investigation-3-3" title="Copy heading and permalink for Task 2.2.3.a: Investigate" aria-label="Copy heading and permalink for Task 2.2.3.a: Investigate">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-3-4"><h3 class="heading">
 <span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare.</span>
 </h3>
 <div class="para" id="FO2-investigation-3-4-2-1">Share your solution processes and organize your collective results.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-3-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> <div class="tabular-box natural-width"><table class="tabular">
+</div> <div class="tabular-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><table class="tabular">
 <tr class="header-horizontal">
-<th scope="col" class="l m b1 r0 l0 t0 lines">Equation</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Integrated Relationship</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Restrictions</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Constant Solutions</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:60px;">
+<div class="para" id="FO2-investigation-3-4-2-2-5-1-1">Equation<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-3-4-2-2-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:180px;">
+<div class="para" id="FO2-investigation-3-4-2-2-5-2-1">Integrated Relationship<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-3-4-2-2-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:180px;">
+<div class="para" id="FO2-investigation-3-4-2-2-5-3-1">Restrictions<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-3-4-2-2-5-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:180px;">
+<div class="para" id="FO2-investigation-3-4-2-2-5-4-1">Constant Solutions<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-3-4-2-2-5-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">A</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">A</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">B</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">B</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">C</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">C</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">D</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">D</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 </table></div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="0.1in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.3.b: Compare"><a tabindex="-1" href="#FO2-investigation-3-4" title="Copy heading and permalink for Task 2.2.3.b: Compare" aria-label="Copy heading and permalink for Task 2.2.3.b: Compare">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-3-5"><h3 class="heading">
@@ -1221,7 +1247,7 @@ y^2=x^2+1.
 </figure> 
 <div class="para" id="FO2-investigation-3-5-2-3">Identify the explicit functions represented by the two branches. Determine whether each satisfies the original differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-3-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="5.25in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.3.c: Investigate Multiple Branches"><a tabindex="-1" href="#FO2-investigation-3-5" title="Copy heading and permalink for Task 2.2.3.c: Investigate Multiple Branches" aria-label="Copy heading and permalink for Task 2.2.3.c: Investigate Multiple Branches">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-3-6"><h3 class="heading">
@@ -1233,7 +1259,7 @@ y^2=x^2+1.
 </div> 
 <div class="para" id="FO2-investigation-3-6-2-3">Must a solution always be expressed explicitly as <span class="process-math">\(y=h(x)\text{?}\)</span> Justify your conclusion.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-3-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="3in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.3.d: Evaluate Implicit Solutions"><a tabindex="-1" href="#FO2-investigation-3-6" title="Copy heading and permalink for Task 2.2.3.d: Evaluate Implicit Solutions" aria-label="Copy heading and permalink for Task 2.2.3.d: Evaluate Implicit Solutions">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.2.3: Comparing Solution Processes"><a tabindex="-1" href="#FO2-investigation-3" title="Copy heading and permalink for Worksheet Exercise 2.2.3: Comparing Solution Processes" aria-label="Copy heading and permalink for Worksheet Exercise 2.2.3: Comparing Solution Processes">🔗</a></div>
 </article></section><section class="onepage" id="worksheet-FO2-6">
@@ -1298,7 +1324,7 @@ y(y-2)=0.
 </h3>
 <div class="para" id="FO2-investigation-4-3-2-1">What assumptions are implicit in Student A’s approach? What mathematical purpose might Student B’s approach serve?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-4-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space=".75in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.4.a: Predict"><a tabindex="-1" href="#FO2-investigation-4-3" title="Copy heading and permalink for Task 2.2.4.a: Predict" aria-label="Copy heading and permalink for Task 2.2.4.a: Predict">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-4-4"><h3 class="heading">
@@ -1308,7 +1334,7 @@ y(y-2)=0.
 </div> 
 <div class="para" id="FO2-investigation-4-4-2-2">Are these functions permitted in the separated equation?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-4-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="1.25in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.4.b: Investigate Constant Solutions"><a tabindex="-1" href="#FO2-investigation-4-4" title="Copy heading and permalink for Task 2.2.4.b: Investigate Constant Solutions" aria-label="Copy heading and permalink for Task 2.2.4.b: Investigate Constant Solutions">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-4-5"><h3 class="heading">
@@ -1327,7 +1353,7 @@ y(y-2)=0.
 </div> 
 <div class="para" id="FO2-investigation-4-5-2-2">Determine a family of nonconstant solutions. Track the restrictions on the arbitrary constants introduced during your solution process.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-4-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.5in"></div>
+<div class="workspace" data-space="2.25in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.4.c: Solve"><a tabindex="-1" href="#FO2-investigation-4-5" title="Copy heading and permalink for Task 2.2.4.c: Solve" aria-label="Copy heading and permalink for Task 2.2.4.c: Solve">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-4-6"><h3 class="heading">
@@ -1364,7 +1390,7 @@ y=\frac{2}{1-Ce^{2x}}.
 </ul>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-4-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="2.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.4.d: Recover Excluded Solutions"><a tabindex="-1" href="#FO2-investigation-4-6" title="Copy heading and permalink for Task 2.2.4.d: Recover Excluded Solutions" aria-label="Copy heading and permalink for Task 2.2.4.d: Recover Excluded Solutions">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-4-7"><h3 class="heading">
@@ -1374,7 +1400,7 @@ y=\frac{2}{1-Ce^{2x}}.
 </div> 
 <div class="para" id="FO2-investigation-4-7-2-2">Develop a recommendation for investigating solutions to <span class="process-math">\(y'=f(x)g(y)\)</span> before dividing by <span class="process-math">\(g(y)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-4-7-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="2in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.4.e: Generalize"><a tabindex="-1" href="#FO2-investigation-4-7" title="Copy heading and permalink for Task 2.2.4.e: Generalize" aria-label="Copy heading and permalink for Task 2.2.4.e: Generalize">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.2.4: Have We Lost Any Solutions?"><a tabindex="-1" href="#FO2-investigation-4" title="Copy heading and permalink for Worksheet Exercise 2.2.4: Have We Lost Any Solutions?" aria-label="Copy heading and permalink for Worksheet Exercise 2.2.4: Have We Lost Any Solutions?">🔗</a></div>
 </article></section><section class="onepage" id="worksheet-FO2-7">
@@ -1421,41 +1447,50 @@ y(x)=\frac{1}{C-x}.
 </h3>
 <div class="para" id="FO2-investigation-5-3-2-1">Before determining explicit solutions, use the differential equation to predict the initial slope and possible monotonic behavior of each solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-5-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.4in"></div>
+<div class="workspace" data-space="1in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.5.a: Predict"><a tabindex="-1" href="#FO2-investigation-5-3" title="Copy heading and permalink for Task 2.2.5.a: Predict" aria-label="Copy heading and permalink for Task 2.2.5.a: Predict">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-5-4"><h3 class="heading">
 <span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
 </h3>
 <div class="para" id="FO2-investigation-5-4-2-1">Distribute the initial conditions among your group members. Determine a solution satisfying each condition and identify its maximal interval containing <span class="process-math">\(x=0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-5-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> <div class="tabular-box natural-width"><table class="tabular">
+</div> <div class="tabular-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><table class="tabular">
 <tr class="header-horizontal">
-<th scope="col" class="l m b1 r0 l0 t0 lines">Condition</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Solution</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Maximal Interval</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:60px;">
+<div class="para" id="FO2-investigation-5-4-2-2-4-1-1">Condition<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-5-4-2-2-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:270px;">
+<div class="para" id="FO2-investigation-5-4-2-2-4-2-1">Solution<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-5-4-2-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:270px;">
+<div class="para" id="FO2-investigation-5-4-2-2-4-3-1">Maximal Interval<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-5-4-2-2-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">A</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">A</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">B</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">B</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">C</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">C</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">D</td>
-<td class="l m b0 r0 l0 t0 lines"></td>
-<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="c m b0 r0 l0 t0 lines">D</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"></td>
 </tr>
 </table></div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="2.25in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.5.b: Investigate"><a tabindex="-1" href="#FO2-investigation-5-4" title="Copy heading and permalink for Task 2.2.5.b: Investigate" aria-label="Copy heading and permalink for Task 2.2.5.b: Investigate">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-5-5"><h3 class="heading">
@@ -1577,16 +1612,6 @@ y(x)=\frac{1}{C-x}.
 </div>
 <div class="workspace" data-space="0.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.5.d: Evaluate"><a tabindex="-1" href="#FO2-investigation-5-6" title="Copy heading and permalink for Task 2.2.5.d: Evaluate" aria-label="Copy heading and permalink for Task 2.2.5.d: Evaluate">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO2-investigation-5-7"><h3 class="heading">
-<span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
-</h3>
-<div class="para" id="FO2-investigation-5-7-2-1">Replace the four initial conditions with the general condition <span class="process-math">\(y(0)=y_0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-5-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO2-investigation-5-7-2-2">Express the solution in terms of <span class="process-math">\(y_0\)</span> and determine how its maximal interval depends on whether <span class="process-math">\(y_0\)</span> is positive, negative, or zero.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-5-7-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.2.5.e: Generalize"><a tabindex="-1" href="#FO2-investigation-5-7" title="Copy heading and permalink for Task 2.2.5.e: Generalize" aria-label="Copy heading and permalink for Task 2.2.5.e: Generalize">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.2.5: What Does an Initial Condition Determine?"><a tabindex="-1" href="#FO2-investigation-5" title="Copy heading and permalink for Worksheet Exercise 2.2.5: What Does an Initial Condition Determine?" aria-label="Copy heading and permalink for Worksheet Exercise 2.2.5: What Does an Initial Condition Determine?">🔗</a></div>
 </article></section><section class="onepage" id="worksheet-FO2-8">
 <article class="exercise exercise-like" id="FO2-synthesis"><h2 class="heading">
@@ -1725,7 +1750,7 @@ y(x)=\frac{1}{C-x}.
 </div> 
 <div class="para" id="FO2-synthesis-5-2-4">Explain why each consideration is mathematically important.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-synthesis-5-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="3in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.6.c: Develop a Strategy"><a tabindex="-1" href="#FO2-synthesis-5" title="Copy heading and permalink for Task 2.2.6.c: Develop a Strategy" aria-label="Copy heading and permalink for Task 2.2.6.c: Develop a Strategy">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-synthesis-6"><h3 class="heading">
@@ -1781,7 +1806,7 @@ y'+2y=x.
 </div> 
 <div class="para" id="FO2-investigation-models-3-2-2">What mathematical role does the value <span class="process-math">\(50\)</span> play in Models B and C?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-models-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="3in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.7.a: Interpret"><a tabindex="-1" href="#FO2-investigation-models-3" title="Copy heading and permalink for Task 2.2.7.a: Interpret" aria-label="Copy heading and permalink for Task 2.2.7.a: Interpret">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-models-4"><h3 class="heading">
@@ -1791,7 +1816,7 @@ y'+2y=x.
 </div> 
 <div class="para" id="FO2-investigation-models-4-2-2">Predict how the quantities will behave over time. Which quantities might approach a limiting value?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-models-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="3in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.7.b: Predict"><a tabindex="-1" href="#FO2-investigation-models-4" title="Copy heading and permalink for Task 2.2.7.b: Predict" aria-label="Copy heading and permalink for Task 2.2.7.b: Predict">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-models-5"><h3 class="heading">
@@ -1811,7 +1836,7 @@ y'+2y=x.
 </div> 
 <div class="para" id="FO2-investigation-models-5-2-3">Identify any constant solutions excluded during the solution process.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-models-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.5in"></div>
+<div class="workspace" data-space="3in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.7.c: Solve"><a tabindex="-1" href="#FO2-investigation-models-5" title="Copy heading and permalink for Task 2.2.7.c: Solve" aria-label="Copy heading and permalink for Task 2.2.7.c: Solve">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-models-6"><h3 class="heading">
@@ -1989,7 +2014,7 @@ y'+2y=x.
 </div> 
 <div class="para" id="FO2-investigation-6-3-2-2">Explain how the functions <span class="process-math">\(f(x)\)</span> and <span class="process-math">\(g(y)\)</span> in your construction produce the desired mathematical properties.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-6-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="2.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.8.a: Construct"><a tabindex="-1" href="#FO2-investigation-6-3" title="Copy heading and permalink for Task 2.2.8.a: Construct" aria-label="Copy heading and permalink for Task 2.2.8.a: Construct">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-6-4"><h3 class="heading">
@@ -1999,7 +2024,7 @@ y'+2y=x.
 </div> 
 <div class="para" id="FO2-investigation-6-4-2-2">Investigate constant solutions, identify restrictions introduced during the solution process, and verify your results.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-6-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.25in"></div>
+<div class="workspace" data-space="2.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.8.b: Solve and Verify"><a tabindex="-1" href="#FO2-investigation-6-4" title="Copy heading and permalink for Task 2.2.8.b: Solve and Verify" aria-label="Copy heading and permalink for Task 2.2.8.b: Solve and Verify">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-6-5"><h3 class="heading">
@@ -2009,7 +2034,7 @@ y'+2y=x.
 </div> 
 <div class="para" id="FO2-investigation-6-5-2-2">Investigate whether the other group’s equation satisfies its assigned challenge. Solve the equation and compare your results with those obtained by the constructing group.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO2-investigation-6-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1in"></div>
+<div class="workspace" data-space="5.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.2.8.c: Exchange and Review"><a tabindex="-1" href="#FO2-investigation-6-5" title="Copy heading and permalink for Task 2.2.8.c: Exchange and Review" aria-label="Copy heading and permalink for Task 2.2.8.c: Exchange and Review">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO2-investigation-6-6"><h3 class="heading">

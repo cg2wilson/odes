@@ -54,10 +54,10 @@ eBookConfig.email = '';
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
 eBookConfig.enableScratchAC = false;
-eBookConfig.runestone_version = '8.4.5';
+eBookConfig.runestone_version = '8.4.8';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
 <script src="_static/pretext/js/dist/diagcess/diagcess.js"></script><script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/coordinator.js" data-iframe-selector="iframe[data-doenet-coordinate]" data-max-live-viewers="3" data-max-concurrent-boots="2" data-shared-core-workers="true"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
@@ -121,6 +121,9 @@ eBookConfig.runestone_version = '8.4.5';
 \newcommand{\inv}[1]{#1^{-1}}
 \newcommand{\ds}{\displaystyle}
 \renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
+\newcommand{\cs}{\rule{0pt}{0.5in}}
+\newcommand{\css}{\rule{0pt}{0.3in}}
+\newcommand{\csl}{\rule{0pt}{0.7in}}
 \newcommand{\lt}{&lt;}
 \newcommand{\gt}{&gt;}
 \newcommand{\amp}{&amp;}
@@ -783,7 +786,7 @@ eBookConfig.runestone_version = '8.4.5';
 </h3>
 <div class="para" id="SD3-investigation-1-3-2-1">Compute <span class="process-math">\(\vec{x}'(t)\)</span> and <span class="process-math">\(A\vec{x}(t)\text{.}\)</span> Use the relationship <span class="process-math">\(A\vec{v}=\lambda\vec{v}\)</span> to simplify your expressions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.65in"></div>
+<div class="workspace" data-space="3.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.1.a: Investigate"><a tabindex="-1" href="#SD3-investigation-1-3" title="Copy heading and permalink for Task 6.3.1.a: Investigate" aria-label="Copy heading and permalink for Task 6.3.1.a: Investigate">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-1-4"><h3 class="heading">
@@ -791,7 +794,7 @@ eBookConfig.runestone_version = '8.4.5';
 </h3>
 <div class="para" id="SD3-investigation-1-4-2-1">What scalar differential equation must <span class="process-math">\(f\)</span> satisfy? Solve that differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.65in"></div>
+<div class="workspace" data-space="2.25in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.1.b: Connect"><a tabindex="-1" href="#SD3-investigation-1-4" title="Copy heading and permalink for Task 6.3.1.b: Connect" aria-label="Copy heading and permalink for Task 6.3.1.b: Connect">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-1-5"><h3 class="heading">
@@ -799,26 +802,34 @@ eBookConfig.runestone_version = '8.4.5';
 </h3>
 <div class="para" id="SD3-investigation-1-5-2-1">Suppose <span class="process-math">\(\vec{v}=(1,1)\)</span> and <span class="process-math">\(\vec{x}(0)=\vec{v}\text{.}\)</span> Complete the table.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-1-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<figure class="table table-like" id="SD3-investigation-1-5-2-2"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.3.1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Table 6.3.1"><a tabindex="-1" href="#SD3-investigation-1-5-2-2" title="Copy heading and permalink for Table 6.3.1" aria-label="Copy heading and permalink for Table 6.3.1">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
+<figure class="table table-like" id="SD3-investigation-1-5-2-2"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.3.1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Table 6.3.1"><a tabindex="-1" href="#SD3-investigation-1-5-2-2" title="Copy heading and permalink for Table 6.3.1" aria-label="Copy heading and permalink for Table 6.3.1">🔗</a></div></figcaption><div class="tabular-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><table class="tabular">
 <tr class="header-horizontal">
-<th scope="col" class="l m b1 r0 l0 t0 lines">Time</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines"><span class="process-math">\(\lambda=1\)</span></th>
-<th scope="col" class="l m b1 r0 l0 t0 lines"><span class="process-math">\(\lambda=-1\)</span></th>
+<th scope="col" class="c m b1 r0 l0 t0 lines">Time</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:270px;">
+<div class="para" id="SD3-investigation-1-5-2-2-1-4-2-1">
+<span class="process-math">\(\lambda=1\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-1-5-2-2-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:270px;">
+<div class="para" id="SD3-investigation-1-5-2-2-1-4-3-1">
+<span class="process-math">\(\lambda=-1\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-1-5-2-2-1-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines"><span class="process-math">\(0\)</span></td>
-<td class="l m b1 r0 l0 t0 lines"><span class="process-math">\((1,1)\)</span></td>
-<td class="l m b1 r0 l0 t0 lines"><span class="process-math">\((1,1)\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(0\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\((1,1)\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\((1,1)\)</span></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines"><span class="process-math">\(\ln 2\)</span></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\ln 2\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines"><span class="process-math">\(\ln 4\)</span></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\ln 4\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 </table></div>
 </figure> 
@@ -880,7 +891,7 @@ eBookConfig.runestone_version = '8.4.5';
 </h3>
 <div class="para" id="SD3-investigation-2-3-2-1">Use the results of the previous investigation to construct two solutions, <span class="process-math">\(\vec{u}(t)\)</span> and <span class="process-math">\(\vec{w}(t)\text{,}\)</span> to this system.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-2-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.6in"></div>
+<div class="workspace" data-space="3.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.2.a: Construct"><a tabindex="-1" href="#SD3-investigation-2-3" title="Copy heading and permalink for Task 6.3.2.a: Construct" aria-label="Copy heading and permalink for Task 6.3.2.a: Construct">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-2-4"><h3 class="heading">
@@ -898,7 +909,7 @@ c_1\vec{u}(t)+c_2\vec{w}(t).
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.9in"></div>
+<div class="workspace" data-space="2.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.2.b: Justify"><a tabindex="-1" href="#SD3-investigation-2-4" title="Copy heading and permalink for Task 6.3.2.b: Justify" aria-label="Copy heading and permalink for Task 6.3.2.b: Justify">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-2-5"><h3 class="heading">
@@ -917,7 +928,7 @@ c_1\vec{u}(t)+c_2\vec{w}(t).
 </h3>
 <div class="para" id="SD3-investigation-2-6-2-1">As time increases, which component grows and which component decays? Does the complete solution remain along either eigenvector direction? Explain.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-2-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="2in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.2.d: Discuss"><a tabindex="-1" href="#SD3-investigation-2-6" title="Copy heading and permalink for Task 6.3.2.d: Discuss" aria-label="Copy heading and permalink for Task 6.3.2.d: Discuss">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-2-7"><h3 class="heading">
@@ -953,7 +964,7 @@ c_1\vec{u}(t)+c_2\vec{w}(t).
 </h3>
 <div class="para" id="SD3-investigation-3-3-2-1">Determine the characteristic polynomial and eigenvalues of the coefficient matrix.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-3-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1in"></div>
+<div class="workspace" data-space="3.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.3.a: Determine the Eigenvalues"><a tabindex="-1" href="#SD3-investigation-3-3" title="Copy heading and permalink for Task 6.3.3.a: Determine the Eigenvalues" aria-label="Copy heading and permalink for Task 6.3.3.a: Determine the Eigenvalues">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-3-4"><h3 class="heading">
@@ -961,7 +972,7 @@ c_1\vec{u}(t)+c_2\vec{w}(t).
 </h3>
 <div class="para" id="SD3-investigation-3-4-2-1">Determine an eigenvector corresponding to each eigenvalue.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-3-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.4in"></div>
+<div class="workspace" data-space="4.25in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.3.b: Determine the Eigenvectors"><a tabindex="-1" href="#SD3-investigation-3-4" title="Copy heading and permalink for Task 6.3.3.b: Determine the Eigenvectors" aria-label="Copy heading and permalink for Task 6.3.3.b: Determine the Eigenvectors">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-3-5"><h3 class="heading">
@@ -969,7 +980,7 @@ c_1\vec{u}(t)+c_2\vec{w}(t).
 </h3>
 <div class="para" id="SD3-investigation-3-5-2-1">Use the determinant of the matrix whose columns are your eigenvectors to verify that the eigenvectors are linearly independent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-3-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.7in"></div>
+<div class="workspace" data-space="1.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.3.c: Establish Independence"><a tabindex="-1" href="#SD3-investigation-3-5" title="Copy heading and permalink for Task 6.3.3.c: Establish Independence" aria-label="Copy heading and permalink for Task 6.3.3.c: Establish Independence">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-3-6"><h3 class="heading">
@@ -977,7 +988,7 @@ c_1\vec{u}(t)+c_2\vec{w}(t).
 </h3>
 <div class="para" id="SD3-investigation-3-6-2-1">Construct the general solution to the system.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-3-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.8in"></div>
+<div class="workspace" data-space="1.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.3.d: Construct"><a tabindex="-1" href="#SD3-investigation-3-6" title="Copy heading and permalink for Task 6.3.3.d: Construct" aria-label="Copy heading and permalink for Task 6.3.3.d: Construct">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-3-7"><h3 class="heading">
@@ -985,7 +996,7 @@ c_1\vec{u}(t)+c_2\vec{w}(t).
 </h3>
 <div class="para" id="SD3-investigation-3-7-2-1">Describe the behavior of each individual solution component as <span class="process-math">\(t\to\infty\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-3-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.65in"></div>
+<div class="workspace" data-space="2in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.3.e: Interpret"><a tabindex="-1" href="#SD3-investigation-3-7" title="Copy heading and permalink for Task 6.3.3.e: Interpret" aria-label="Copy heading and permalink for Task 6.3.3.e: Interpret">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-3-8"><h3 class="heading">
@@ -1039,14 +1050,15 @@ c_2e^{-t}
 </div> 
 <figure class="figure figure-like" id="SD3-investigation-4-3-2-2"><div class="image-box" style="width: 45%; margin-left: 27.5%; margin-right: 27.5%;"><img src="generated/prefigure/sd3-wksht-initial-state.svg" role="img" class="contained"></div>
 <figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.3.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 6.3.4"><a tabindex="-1" href="#SD3-investigation-4-3-2-2" title="Copy heading and permalink for Figure 6.3.4" aria-label="Copy heading and permalink for Figure 6.3.4">🔗</a></div></figcaption>
-</figure><div class="autopermalink" aria-hidden="true" data-description="Task 6.3.4.a: Predict Geometrically"><a tabindex="-1" href="#SD3-investigation-4-3" title="Copy heading and permalink for Task 6.3.4.a: Predict Geometrically" aria-label="Copy heading and permalink for Task 6.3.4.a: Predict Geometrically">🔗</a></div>
+</figure><div class="workspace" data-space=".5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.4.a: Predict Geometrically"><a tabindex="-1" href="#SD3-investigation-4-3" title="Copy heading and permalink for Task 6.3.4.a: Predict Geometrically" aria-label="Copy heading and permalink for Task 6.3.4.a: Predict Geometrically">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-4-4"><h3 class="heading">
 <span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate Algebraically.</span>
 </h3>
 <div class="para" id="SD3-investigation-4-4-2-1">Substitute <span class="process-math">\(t=0\)</span> into the general solution and construct an algebraic system for <span class="process-math">\(c_1\)</span> and <span class="process-math">\(c_2\text{.}\)</span> Solve the system.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-4-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="1.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.4.b: Investigate Algebraically"><a tabindex="-1" href="#SD3-investigation-4-4" title="Copy heading and permalink for Task 6.3.4.b: Investigate Algebraically" aria-label="Copy heading and permalink for Task 6.3.4.b: Investigate Algebraically">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-4-5"><h3 class="heading">
@@ -1062,39 +1074,51 @@ c_2e^{-t}
 </h3>
 <div class="para" id="SD3-investigation-4-6-2-1">Complete the following table for other initial states.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-4-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<figure class="table table-like" id="SD3-investigation-4-6-2-2"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.3.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Table 6.3.5"><a tabindex="-1" href="#SD3-investigation-4-6-2-2" title="Copy heading and permalink for Table 6.3.5" aria-label="Copy heading and permalink for Table 6.3.5">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
+<figure class="table table-like" id="SD3-investigation-4-6-2-2"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.3.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Table 6.3.5"><a tabindex="-1" href="#SD3-investigation-4-6-2-2" title="Copy heading and permalink for Table 6.3.5" aria-label="Copy heading and permalink for Table 6.3.5">🔗</a></div></figcaption><div class="tabular-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><table class="tabular">
 <tr class="header-horizontal">
-<th scope="col" class="l m b1 r0 l0 t0 lines">Initial state</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines"><span class="process-math">\(c_1\)</span></th>
-<th scope="col" class="l m b1 r0 l0 t0 lines"><span class="process-math">\(c_2\)</span></th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Long-term behavior</th>
+<th scope="col" class="c m b1 r0 l0 t0 lines">Initial state</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:180px;">
+<div class="para" id="SD3-investigation-4-6-2-2-1-5-2-1">
+<span class="process-math">\(c_1\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-4-6-2-2-1-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:180px;">
+<div class="para" id="SD3-investigation-4-6-2-2-1-5-3-1">
+<span class="process-math">\(c_2\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-4-6-2-2-1-5-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:180px;">
+<div class="para" id="SD3-investigation-4-6-2-2-1-5-4-1">Long-term behavior<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-4-6-2-2-1-5-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines"><span class="process-math">\((2,2)\)</span></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\((2,2)\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines"><span class="process-math">\((2,-2)\)</span></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\((2,-2)\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines"><span class="process-math">\((0,2)\)</span></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\((0,2)\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines"><span class="process-math">\((0,0)\)</span></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\((0,0)\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 </table></div>
-</figure><div class="autopermalink" aria-hidden="true" data-description="Task 6.3.4.d: Compare"><a tabindex="-1" href="#SD3-investigation-4-6" title="Copy heading and permalink for Task 6.3.4.d: Compare" aria-label="Copy heading and permalink for Task 6.3.4.d: Compare">🔗</a></div>
+</figure><div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.4.d: Compare"><a tabindex="-1" href="#SD3-investigation-4-6" title="Copy heading and permalink for Task 6.3.4.d: Compare" aria-label="Copy heading and permalink for Task 6.3.4.d: Compare">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-4-7"><h3 class="heading">
 <span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
@@ -1135,7 +1159,7 @@ c_2e^{-t}
 </h3>
 <div class="para" id="SD3-investigation-5-3-2-1">Use Euler’s formula to express <span class="process-math">\(e^{(\alpha+\beta i)t}\)</span> in terms of real exponential and trigonometric functions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-5-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.8in"></div>
+<div class="workspace" data-space="1in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.5.a: Recall"><a tabindex="-1" href="#SD3-investigation-5-3" title="Copy heading and permalink for Task 6.3.5.a: Recall" aria-label="Copy heading and permalink for Task 6.3.5.a: Recall">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-5-4"><h3 class="heading">
@@ -1152,7 +1176,7 @@ e^{(\alpha+\beta i)t}
 <div class="para">Collect its real and imaginary parts.</div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-5-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.2in"></div>
+<div class="workspace" data-space="3in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.5.b: Investigate"><a tabindex="-1" href="#SD3-investigation-5-4" title="Copy heading and permalink for Task 6.3.5.b: Investigate" aria-label="Copy heading and permalink for Task 6.3.5.b: Investigate">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-5-5"><h3 class="heading">
@@ -1174,7 +1198,7 @@ e^{(\alpha+\beta i)t}
 </div> 
 <div class="para" id="SD3-investigation-5-6-2-2">Explain why the independence of <span class="process-math">\(\vec{p}\)</span> and <span class="process-math">\(\vec{q}\)</span> guarantees that the two solutions are linearly independent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-5-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.7in"></div>
+<div class="workspace" data-space="1.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.5.d: Establish Independence"><a tabindex="-1" href="#SD3-investigation-5-6" title="Copy heading and permalink for Task 6.3.5.d: Establish Independence" aria-label="Copy heading and permalink for Task 6.3.5.d: Establish Independence">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-5-7"><h3 class="heading">
@@ -1213,7 +1237,7 @@ e^{(\alpha+\beta i)t}
 </h3>
 <div class="para" id="SD3-investigation-6-3-2-1">Determine the characteristic polynomial and eigenvalues of the coefficient matrix.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-6-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.9in"></div>
+<div class="workspace" data-space="2in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.6.a: Determine the Eigenvalues"><a tabindex="-1" href="#SD3-investigation-6-3" title="Copy heading and permalink for Task 6.3.6.a: Determine the Eigenvalues" aria-label="Copy heading and permalink for Task 6.3.6.a: Determine the Eigenvalues">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-6-4"><h3 class="heading">
@@ -1221,7 +1245,7 @@ e^{(\alpha+\beta i)t}
 </h3>
 <div class="para" id="SD3-investigation-6-4-2-1">Select the eigenvalue with positive imaginary part and determine a corresponding complex eigenvector.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-6-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1in"></div>
+<div class="workspace" data-space="2in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.6.b: Determine an Eigenvector"><a tabindex="-1" href="#SD3-investigation-6-4" title="Copy heading and permalink for Task 6.3.6.b: Determine an Eigenvector" aria-label="Copy heading and permalink for Task 6.3.6.b: Determine an Eigenvector">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-6-5"><h3 class="heading">
@@ -1229,7 +1253,7 @@ e^{(\alpha+\beta i)t}
 </h3>
 <div class="para" id="SD3-investigation-6-5-2-1">Construct the corresponding complex-valued solution. Use Euler’s formula to separate its real and imaginary parts.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-6-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.1in"></div>
+<div class="workspace" data-space="2in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.6.c: Construct Real Solutions"><a tabindex="-1" href="#SD3-investigation-6-5" title="Copy heading and permalink for Task 6.3.6.c: Construct Real Solutions" aria-label="Copy heading and permalink for Task 6.3.6.c: Construct Real Solutions">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-6-6"><h3 class="heading">
@@ -1245,7 +1269,7 @@ e^{(\alpha+\beta i)t}
 </h3>
 <div class="para" id="SD3-investigation-6-7-2-1">Determine the constants and write the solution satisfying the given initial condition.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-6-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.9in"></div>
+<div class="workspace" data-space="3in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.6.e: Apply the Initial Condition"><a tabindex="-1" href="#SD3-investigation-6-7" title="Copy heading and permalink for Task 6.3.6.e: Apply the Initial Condition" aria-label="Copy heading and permalink for Task 6.3.6.e: Apply the Initial Condition">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-6-8"><h3 class="heading">
@@ -1294,7 +1318,7 @@ e^{\alpha t}
 </h3>
 <div class="para" id="SD3-investigation-7-3-2-1">What effect do you expect changing <span class="process-math">\(\alpha\)</span> to have on the solution? What effect do you expect changing <span class="process-math">\(\beta\)</span> to have?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-7-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="1in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.7.a: Predict"><a tabindex="-1" href="#SD3-investigation-7-3" title="Copy heading and permalink for Task 6.3.7.a: Predict" aria-label="Copy heading and permalink for Task 6.3.7.a: Predict">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-7-4"><h3 class="heading">
@@ -1316,26 +1340,32 @@ e^{\alpha t}
 </figure> 
 <div class="para" id="SD3-investigation-7-4-2-3">Match each graph with its corresponding eigenvalue pair.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-7-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<figure class="table table-like" id="SD3-investigation-7-4-2-4"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.3.7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Table 6.3.7"><a tabindex="-1" href="#SD3-investigation-7-4-2-4" title="Copy heading and permalink for Table 6.3.7" aria-label="Copy heading and permalink for Table 6.3.7">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
+<figure class="table table-like" id="SD3-investigation-7-4-2-4"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.3.7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Table 6.3.7"><a tabindex="-1" href="#SD3-investigation-7-4-2-4" title="Copy heading and permalink for Table 6.3.7" aria-label="Copy heading and permalink for Table 6.3.7">🔗</a></div></figcaption><div class="tabular-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><table class="tabular">
 <tr class="header-horizontal">
-<th scope="col" class="l m b1 r0 l0 t0 lines">Graph</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Eigenvalues</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Justification</th>
+<th scope="col" class="c m b1 r0 l0 t0 lines">Graph</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:270px;">
+<div class="para" id="SD3-investigation-7-4-2-4-1-4-2-1">Eigenvalues<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-7-4-2-4-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:270px;">
+<div class="para" id="SD3-investigation-7-4-2-4-1-4-3-1">Justification<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-7-4-2-4-1-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">A</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">A</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">B</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">B</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">C</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">C</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 </table></div>
 </figure><div class="autopermalink" aria-hidden="true" data-description="Task 6.3.7.b: Compare"><a tabindex="-1" href="#SD3-investigation-7-4" title="Copy heading and permalink for Task 6.3.7.b: Compare" aria-label="Copy heading and permalink for Task 6.3.7.b: Compare">🔗</a></div>
@@ -1345,7 +1375,7 @@ e^{\alpha t}
 </h3>
 <div class="para" id="SD3-investigation-7-5-2-1">Compute <span class="process-math">\(\|\vec{x}(t)\|\)</span> and use your result to explain the role of <span class="process-math">\(\alpha\)</span> for this matrix family.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-7-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.6in"></div>
+<div class="workspace" data-space="2in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.7.c: Justify"><a tabindex="-1" href="#SD3-investigation-7-5" title="Copy heading and permalink for Task 6.3.7.c: Justify" aria-label="Copy heading and permalink for Task 6.3.7.c: Justify">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-7-6"><h3 class="heading">
@@ -1369,41 +1399,47 @@ e^{\alpha t}
 </h3>
 <div class="para" id="SD3-investigation-8-3-2-1">Complete the following table to summarize the similarities and differences between the two cases.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-8-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<figure class="table table-like" id="SD3-investigation-8-3-2-2"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.3.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Table 6.3.8"><a tabindex="-1" href="#SD3-investigation-8-3-2-2" title="Copy heading and permalink for Table 6.3.8" aria-label="Copy heading and permalink for Table 6.3.8">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
+<figure class="table table-like" id="SD3-investigation-8-3-2-2"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.3.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Table 6.3.8"><a tabindex="-1" href="#SD3-investigation-8-3-2-2" title="Copy heading and permalink for Table 6.3.8" aria-label="Copy heading and permalink for Table 6.3.8">🔗</a></div></figcaption><div class="tabular-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><table class="tabular">
 <tr class="header-horizontal">
-<th scope="col" class="l m b1 r0 l0 t0 lines">Property</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Distinct real</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Complex</th>
+<th scope="col" class="c m b1 r0 l0 t0 lines">Property</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:270px;">
+<div class="para" id="SD3-investigation-8-3-2-2-1-4-2-1">Distinct real<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-8-3-2-2-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:270px;">
+<div class="para" id="SD3-investigation-8-3-2-2-1-4-3-1">Complex<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-8-3-2-2-1-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Form of eigenvalues</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Form of eigenvalues</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Eigenvectors needed</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Eigenvectors needed</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Construction of individual solutions</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Construction of individual solutions</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Number of independent real solutions</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Number of independent real solutions</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Form of the general solution</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Form of the general solution</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Role of the initial condition</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Role of the initial condition</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 </table></div>
 </figure><div class="autopermalink" aria-hidden="true" data-description="Task 6.3.8.a: Compare"><a tabindex="-1" href="#SD3-investigation-8-3" title="Copy heading and permalink for Task 6.3.8.a: Compare" aria-label="Copy heading and permalink for Task 6.3.8.a: Compare">🔗</a></div>
@@ -1415,7 +1451,7 @@ e^{\alpha t}
 </div> 
 <div class="para" id="SD3-investigation-8-4-2-2">Explain why this claim is misleading.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-8-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.8in"></div>
+<div class="workspace" data-space="4.75in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.8.b: Explain"><a tabindex="-1" href="#SD3-investigation-8-4" title="Copy heading and permalink for Task 6.3.8.b: Explain" aria-label="Copy heading and permalink for Task 6.3.8.b: Explain">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-8-5"><h3 class="heading">
@@ -1447,7 +1483,7 @@ e^{\alpha t}
 </ul>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-investigation-8-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.8in"></div>
+<div class="workspace" data-space="4.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.8.c: Distinguish"><a tabindex="-1" href="#SD3-investigation-8-5" title="Copy heading and permalink for Task 6.3.8.c: Distinguish" aria-label="Copy heading and permalink for Task 6.3.8.c: Distinguish">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-investigation-8-6"><h3 class="heading">
@@ -1669,108 +1705,8 @@ e^{\alpha t}
 <div class="autopermalink" aria-hidden="true" data-description="Task 6.3.11.d: Interpret"><a tabindex="-1" href="#SD3-extension-3-6" title="Copy heading and permalink for Task 6.3.11.d: Interpret" aria-label="Copy heading and permalink for Task 6.3.11.d: Interpret">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 6.3.11: Additional Practice: Initial-Value Problems"><a tabindex="-1" href="#SD3-extension-3" title="Copy heading and permalink for Worksheet Exercise 6.3.11: Additional Practice: Initial-Value Problems" aria-label="Copy heading and permalink for Worksheet Exercise 6.3.11: Additional Practice: Initial-Value Problems">🔗</a></div>
 </article></section><section class="onepage" id="worksheet-SD3-15">
-<article class="exercise exercise-like" id="SD3-extension-4"><h2 class="heading">
-<span class="codenumber">12<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Connecting Component Functions and Trajectories.</span>
-</h2>
-<div class="introduction" id="SD3-extension-4-2">
-<div class="para logical" id="SD3-extension-4-2-1">
-<div class="para">Consider the solution</div>
-<div class="displaymath process-math" id="SD3-extension-4-2-1-1">
-\begin{equation*}
-\vec{x}(t)=
-\begin{pmatrix}
-\cos t\\
-\sin t
-\end{pmatrix}
-\end{equation*}
-</div>
-<div class="para">to the system</div>
-<div class="displaymath process-math" id="SD3-extension-4-2-1-2">
-\begin{equation*}
-\vec{x}'=
-\begin{pmatrix}
-0 \amp -1\\
-1 \amp 0
-\end{pmatrix}
-\vec{x}.
-\end{equation*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-extension-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-</div>
-<article class="task exercise-like" id="SD3-extension-4-3"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Investigate.</span>
-</h3>
-<div class="para" id="SD3-extension-4-3-2-1">Complete the following table.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-extension-4-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<figure class="table table-like" id="SD3-extension-4-3-2-2"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.3.9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Table 6.3.9"><a tabindex="-1" href="#SD3-extension-4-3-2-2" title="Copy heading and permalink for Table 6.3.9" aria-label="Copy heading and permalink for Table 6.3.9">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
-<tr class="header-horizontal">
-<th scope="col" class="l m b1 r0 l0 t0 lines"><span class="process-math">\(t\)</span></th>
-<th scope="col" class="l m b1 r0 l0 t0 lines"><span class="process-math">\(x_1(t)\)</span></th>
-<th scope="col" class="l m b1 r0 l0 t0 lines"><span class="process-math">\(x_2(t)\)</span></th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">State</th>
-</tr>
-<tr>
-<td class="l m b1 r0 l0 t0 lines"><span class="process-math">\(0\)</span></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-</tr>
-<tr>
-<td class="l m b1 r0 l0 t0 lines"><span class="process-math">\(\pi/2\)</span></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-</tr>
-<tr>
-<td class="l m b1 r0 l0 t0 lines"><span class="process-math">\(\pi\)</span></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-</tr>
-<tr>
-<td class="l m b1 r0 l0 t0 lines"><span class="process-math">\(3\pi/2\)</span></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-</tr>
-<tr>
-<td class="l m b1 r0 l0 t0 lines"><span class="process-math">\(2\pi\)</span></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-</tr>
-</table></div>
-</figure><div class="autopermalink" aria-hidden="true" data-description="Task 6.3.12.a: Investigate"><a tabindex="-1" href="#SD3-extension-4-3" title="Copy heading and permalink for Task 6.3.12.a: Investigate" aria-label="Copy heading and permalink for Task 6.3.12.a: Investigate">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SD3-extension-4-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Represent.</span>
-</h3>
-<div class="para" id="SD3-extension-4-4-2-1">The upper graph displays the component functions. Plot the states from your table on the lower graph. Connect the points and indicate the direction of motion.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-extension-4-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<figure class="figure figure-like" id="SD3-extension-4-4-2-2"><div class="image-box" style="width: 65%; margin-left: 17.5%; margin-right: 17.5%;"><img src="generated/prefigure/sd3-wksht-component-trajectory.svg" role="img" class="contained"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.3.10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 6.3.10"><a tabindex="-1" href="#SD3-extension-4-4-2-2" title="Copy heading and permalink for Figure 6.3.10" aria-label="Copy heading and permalink for Figure 6.3.10">🔗</a></div></figcaption>
-</figure><div class="autopermalink" aria-hidden="true" data-description="Task 6.3.12.b: Represent"><a tabindex="-1" href="#SD3-extension-4-4" title="Copy heading and permalink for Task 6.3.12.b: Represent" aria-label="Copy heading and permalink for Task 6.3.12.b: Represent">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SD3-extension-4-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Justify.</span>
-</h3>
-<div class="para" id="SD3-extension-4-5-2-1">Use a trigonometric identity to determine an equation relating <span class="process-math">\(x_1\)</span> and <span class="process-math">\(x_2\)</span> along the trajectory.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-extension-4-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.12.c: Justify"><a tabindex="-1" href="#SD3-extension-4-5" title="Copy heading and permalink for Task 6.3.12.c: Justify" aria-label="Copy heading and permalink for Task 6.3.12.c: Justify">🔗</a></div>
-</article>
-<article class="task exercise-like" id="SD3-extension-4-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predict.</span>
-</h3>
-<div class="para" id="SD3-extension-4-6-2-1">How would the trajectory change if both component functions were multiplied by <span class="process-math">\(e^{-t}\text{?}\)</span> Explain without explicitly constructing the new trajectory.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-extension-4-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.6in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.12.d: Predict"><a tabindex="-1" href="#SD3-extension-4-6" title="Copy heading and permalink for Task 6.3.12.d: Predict" aria-label="Copy heading and permalink for Task 6.3.12.d: Predict">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 6.3.12: Connecting Component Functions and Trajectories"><a tabindex="-1" href="#SD3-extension-4" title="Copy heading and permalink for Worksheet Exercise 6.3.12: Connecting Component Functions and Trajectories" aria-label="Copy heading and permalink for Worksheet Exercise 6.3.12: Connecting Component Functions and Trajectories">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-SD3-16">
 <article class="exercise exercise-like" id="SD3-extension-5"><h2 class="heading">
-<span class="codenumber">13<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Connecting Systems and Second-Order Equations.</span>
+<span class="codenumber">12<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Connecting Systems and Second-Order Equations.</span>
 </h2>
 <div class="introduction" id="SD3-extension-5-2">
 <div class="para logical" id="SD3-extension-5-2-1">
@@ -1792,40 +1728,40 @@ y'(0)=-1.
 </h3>
 <div class="para" id="SD3-extension-5-3-2-1">Let <span class="process-math">\(x_1=y\)</span> and <span class="process-math">\(x_2=y'\text{.}\)</span> Express the initial-value problem as a system of first-order differential equations in matrix form.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-extension-5-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.8in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.13.a: Represent"><a tabindex="-1" href="#SD3-extension-5-3" title="Copy heading and permalink for Task 6.3.13.a: Represent" aria-label="Copy heading and permalink for Task 6.3.13.a: Represent">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.12.a: Represent"><a tabindex="-1" href="#SD3-extension-5-3" title="Copy heading and permalink for Task 6.3.12.a: Represent" aria-label="Copy heading and permalink for Task 6.3.12.a: Represent">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-extension-5-4"><h3 class="heading">
 <span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Determine the Eigenvalues.</span>
 </h3>
 <div class="para" id="SD3-extension-5-4-2-1">Determine the eigenvalues of the coefficient matrix. Compare them with the characteristic roots of the original differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-extension-5-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.9in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.13.b: Determine the Eigenvalues"><a tabindex="-1" href="#SD3-extension-5-4" title="Copy heading and permalink for Task 6.3.13.b: Determine the Eigenvalues" aria-label="Copy heading and permalink for Task 6.3.13.b: Determine the Eigenvalues">🔗</a></div>
+<div class="workspace" data-space="2.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.12.b: Determine the Eigenvalues"><a tabindex="-1" href="#SD3-extension-5-4" title="Copy heading and permalink for Task 6.3.12.b: Determine the Eigenvalues" aria-label="Copy heading and permalink for Task 6.3.12.b: Determine the Eigenvalues">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-extension-5-5"><h3 class="heading">
 <span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Solve the System.</span>
 </h3>
 <div class="para" id="SD3-extension-5-5-2-1">Determine an appropriate complex eigenvector and construct the general real-valued solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-extension-5-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.13.c: Solve the System"><a tabindex="-1" href="#SD3-extension-5-5" title="Copy heading and permalink for Task 6.3.13.c: Solve the System" aria-label="Copy heading and permalink for Task 6.3.13.c: Solve the System">🔗</a></div>
+<div class="workspace" data-space="2.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.12.c: Solve the System"><a tabindex="-1" href="#SD3-extension-5-5" title="Copy heading and permalink for Task 6.3.12.c: Solve the System" aria-label="Copy heading and permalink for Task 6.3.12.c: Solve the System">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-extension-5-6"><h3 class="heading">
 <span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Apply the Initial Condition.</span>
 </h3>
 <div class="para" id="SD3-extension-5-6-2-1">Solve the initial-value problem for the system. Identify the solution to the original second-order differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-extension-5-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.13.d: Apply the Initial Condition"><a tabindex="-1" href="#SD3-extension-5-6" title="Copy heading and permalink for Task 6.3.13.d: Apply the Initial Condition" aria-label="Copy heading and permalink for Task 6.3.13.d: Apply the Initial Condition">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.12.d: Apply the Initial Condition"><a tabindex="-1" href="#SD3-extension-5-6" title="Copy heading and permalink for Task 6.3.12.d: Apply the Initial Condition" aria-label="Copy heading and permalink for Task 6.3.12.d: Apply the Initial Condition">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-extension-5-7"><h3 class="heading">
 <span class="codenumber">(e)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Connect.</span>
 </h3>
 <div class="para" id="SD3-extension-5-7-2-1">Explain how the method developed in SD3 relates to the characteristic equation method developed in SO1.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-extension-5-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.7in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.13.e: Connect"><a tabindex="-1" href="#SD3-extension-5-7" title="Copy heading and permalink for Task 6.3.13.e: Connect" aria-label="Copy heading and permalink for Task 6.3.13.e: Connect">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.12.e: Connect"><a tabindex="-1" href="#SD3-extension-5-7" title="Copy heading and permalink for Task 6.3.12.e: Connect" aria-label="Copy heading and permalink for Task 6.3.12.e: Connect">🔗</a></div>
 </article>
 <article class="task exercise-like" id="SD3-extension-5-8"><h3 class="heading">
 <span class="codenumber">(f)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Look Ahead.</span>
@@ -1835,8 +1771,8 @@ y'(0)=-1.
 <div class="para" id="SD3-extension-5-8-2-2">Determine the eigenvalues of its corresponding coefficient matrix. What new difficulty might arise?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#SD3-extension-5-8-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="workspace" data-space="0.6in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.13.f: Look Ahead"><a tabindex="-1" href="#SD3-extension-5-8" title="Copy heading and permalink for Task 6.3.13.f: Look Ahead" aria-label="Copy heading and permalink for Task 6.3.13.f: Look Ahead">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 6.3.13: Connecting Systems and Second-Order Equations"><a tabindex="-1" href="#SD3-extension-5" title="Copy heading and permalink for Worksheet Exercise 6.3.13: Connecting Systems and Second-Order Equations" aria-label="Copy heading and permalink for Worksheet Exercise 6.3.13: Connecting Systems and Second-Order Equations">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 6.3.12.f: Look Ahead"><a tabindex="-1" href="#SD3-extension-5-8" title="Copy heading and permalink for Task 6.3.12.f: Look Ahead" aria-label="Copy heading and permalink for Task 6.3.12.f: Look Ahead">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 6.3.12: Connecting Systems and Second-Order Equations"><a tabindex="-1" href="#SD3-extension-5" title="Copy heading and permalink for Worksheet Exercise 6.3.12: Connecting Systems and Second-Order Equations" aria-label="Copy heading and permalink for Worksheet Exercise 6.3.12: Connecting Systems and Second-Order Equations">🔗</a></div>
 </article></section><div class="autopermalink" aria-hidden="true" data-description="Worksheet 6.3: SD3: Complex &amp; Real Eigenvalues"><a tabindex="-1" href="#worksheet-SD3" title="Copy heading and permalink for Worksheet 6.3: SD3: Complex &amp; Real Eigenvalues" aria-label="Copy heading and permalink for Worksheet 6.3: SD3: Complex &amp; Real Eigenvalues">🔗</a></div>
 </section>
 </div>

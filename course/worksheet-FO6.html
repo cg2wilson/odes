@@ -54,10 +54,10 @@ eBookConfig.email = '';
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
 eBookConfig.enableScratchAC = false;
-eBookConfig.runestone_version = '8.4.5';
+eBookConfig.runestone_version = '8.4.8';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
 <script src="_static/pretext/js/dist/diagcess/diagcess.js"></script><script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/coordinator.js" data-iframe-selector="iframe[data-doenet-coordinate]" data-max-live-viewers="3" data-max-concurrent-boots="2" data-shared-core-workers="true"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
@@ -121,6 +121,9 @@ eBookConfig.runestone_version = '8.4.5';
 \newcommand{\inv}[1]{#1^{-1}}
 \newcommand{\ds}{\displaystyle}
 \renewcommand{\vec}[1]{\overrightarrow{\mathbf{#1}}}
+\newcommand{\cs}{\rule{0pt}{0.5in}}
+\newcommand{\css}{\rule{0pt}{0.3in}}
+\newcommand{\csl}{\rule{0pt}{0.7in}}
 \newcommand{\lt}{&lt;}
 \newcommand{\gt}{&gt;}
 \newcommand{\amp}{&amp;}
@@ -759,9 +762,7 @@ eBookConfig.runestone_version = '8.4.5';
 </div>
 <div class="para" id="worksheet-FO6-2-4">Our central question is the following: <em class="emphasis">How can we use differential equations to model and understand phenomena?</em><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-FO6-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="worksheet-FO6-2-5">Throughout these investigations, distinguish between the assumptions used to construct a mathematical model and the mathematical conclusions that follow from those assumptions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-FO6-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="worksheet-FO6-2-6">Your group should develop shared mathematical representations, compare solution techniques, and interpret mathematical results within the situations being modeled.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-FO6-2-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="worksheet-FO6-2-5">Throughout these investigations, distinguish between the assumptions used to construct a mathematical model and the mathematical conclusions that follow from those assumptions. Your group should develop shared mathematical representations, compare solution techniques, and interpret mathematical results within the situations being modeled.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#worksheet-FO6-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></section><section class="onepage" id="worksheet-FO6-3">
 <article class="exercise exercise-like" id="FO6-investigation-1"><h2 class="heading">
 <span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Modeling Changes in Temperature.</span>
@@ -781,7 +782,7 @@ eBookConfig.runestone_version = '8.4.5';
 </div> 
 <div class="para" id="FO6-investigation-1-3-2-2">When do you expect the temperature to change most rapidly? When do you expect it to change most slowly? Explain your reasoning.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-1-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space="2in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.1.a: Predict"><a tabindex="-1" href="#FO6-investigation-1-3" title="Copy heading and permalink for Task 2.6.1.a: Predict" aria-label="Copy heading and permalink for Task 2.6.1.a: Predict">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-1-4"><h3 class="heading">
@@ -793,7 +794,7 @@ eBookConfig.runestone_version = '8.4.5';
 </div> 
 <div class="para" id="FO6-investigation-1-4-2-3">Determine the units of <span class="process-math">\(k\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-1-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="2in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.1.b: Construct"><a tabindex="-1" href="#FO6-investigation-1-4" title="Copy heading and permalink for Task 2.6.1.b: Construct" aria-label="Copy heading and permalink for Task 2.6.1.b: Construct">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-1-5"><h3 class="heading">
@@ -805,7 +806,7 @@ eBookConfig.runestone_version = '8.4.5';
 </div> 
 <div class="para" id="FO6-investigation-1-5-2-3">Explain how your mathematical analysis supports or contradicts your group’s initial predictions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-1-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="3in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.1.c: Analyze"><a tabindex="-1" href="#FO6-investigation-1-5" title="Copy heading and permalink for Task 2.6.1.c: Analyze" aria-label="Copy heading and permalink for Task 2.6.1.c: Analyze">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-1-6"><h3 class="heading">
@@ -833,7 +834,7 @@ eBookConfig.runestone_version = '8.4.5';
 </div> 
 <div class="para" id="FO6-investigation-1-continued-3-2-2">Explain the different roles played by the initial temperature and the additional temperature measurement.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-1-continued-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="3in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.2.a: Determine"><a tabindex="-1" href="#FO6-investigation-1-continued-3" title="Copy heading and permalink for Task 2.6.2.a: Determine" aria-label="Copy heading and permalink for Task 2.6.2.a: Determine">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-1-continued-4"><h3 class="heading">
@@ -843,7 +844,7 @@ eBookConfig.runestone_version = '8.4.5';
 </div> 
 <div class="para" id="FO6-investigation-1-continued-4-2-2">Explain why determining this time requires more information than identifying the equilibrium solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-1-continued-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="4.5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.2.b: Apply"><a tabindex="-1" href="#FO6-investigation-1-continued-4" title="Copy heading and permalink for Task 2.6.2.b: Apply" aria-label="Copy heading and permalink for Task 2.6.2.b: Apply">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-1-continued-5"><h3 class="heading">
@@ -853,7 +854,7 @@ eBookConfig.runestone_version = '8.4.5';
 </div> 
 <div class="para" id="FO6-investigation-1-continued-5-2-2">Include the equilibrium temperature, the measured temperatures, and the point corresponding to your prediction.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-1-continued-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<figure class="figure figure-like" id="FO6-investigation-1-continued-5-2-3"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;">
+<figure class="figure figure-like" id="FO6-investigation-1-continued-5-2-3"><div class="image-box" style="width: 50%; margin-left: 25%; margin-right: 25%;">
 <div class="ChemAccess-element" data-src="generated/prefigure/FO6-cooling-grid-diagcess.svg" data-cml="generated/prefigure/FO6-cooling-grid-annotations.xml"></div>
 <details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
 <thead><tr>
@@ -966,13 +967,9 @@ eBookConfig.runestone_version = '8.4.5';
 <span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Modeling Accumulation in a Mixing Tank.</span>
 </h2>
 <div class="introduction" id="FO6-investigation-2-2">
-<div class="para" id="FO6-investigation-2-2-1">A tank initially contains <span class="process-math">\(100\)</span> liters of solution in which <span class="process-math">\(5\)</span> kilograms of salt are dissolved.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO6-investigation-2-2-1">A tank initially contains <span class="process-math">\(100\)</span> liters of solution in which <span class="process-math">\(5\)</span> kilograms of salt are dissolved. A saltwater solution containing <span class="process-math">\(0.2\)</span> kilograms of salt per liter enters the tank at a rate of <span class="process-math">\(4\)</span> liters per minute. The solution in the tank is continuously and uniformly mixed and leaves the tank at a rate of <span class="process-math">\(4\)</span> liters per minute.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="FO6-investigation-2-2-2">A saltwater solution containing <span class="process-math">\(0.2\)</span> kilograms of salt per liter enters the tank at a rate of <span class="process-math">\(4\)</span> liters per minute.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="FO6-investigation-2-2-3">The solution in the tank is continuously and uniformly mixed and leaves the tank at a rate of <span class="process-math">\(4\)</span> liters per minute.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-2-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<figure class="figure figure-like" id="FO6-investigation-2-2-4"><div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<figure class="figure figure-like" id="FO6-investigation-2-2-2"><div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
 <div class="ChemAccess-element" data-src="generated/prefigure/FO6-mixing-tank-diagcess.svg" data-cml="generated/prefigure/FO6-mixing-tank-annotations.xml"></div>
 <details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
 <thead><tr>
@@ -1067,9 +1064,9 @@ eBookConfig.runestone_version = '8.4.5';
 </tbody>
 </table></div></details>
 </div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.6.2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.6.2"><a tabindex="-1" href="#FO6-investigation-2-2-4" title="Copy heading and permalink for Figure 2.6.2" aria-label="Copy heading and permalink for Figure 2.6.2">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.6.2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.6.2"><a tabindex="-1" href="#FO6-investigation-2-2-2" title="Copy heading and permalink for Figure 2.6.2" aria-label="Copy heading and permalink for Figure 2.6.2">🔗</a></div></figcaption>
 </figure>
-<div class="para" id="FO6-investigation-2-2-5">Let <span class="process-math">\(S(t)\)</span> represent the amount of salt in the tank, measured in kilograms, after <span class="process-math">\(t\)</span> minutes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-2-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO6-investigation-2-2-3">Let <span class="process-math">\(S(t)\)</span> represent the amount of salt in the tank, measured in kilograms, after <span class="process-math">\(t\)</span> minutes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-2-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div>
 <article class="task exercise-like" id="FO6-investigation-2-3"><h3 class="heading">
@@ -1086,41 +1083,47 @@ eBookConfig.runestone_version = '8.4.5';
 <span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct.</span>
 </h3>
 <div class="para" id="FO6-investigation-2-4-2-1">Complete the following table.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> <div class="tabular-box natural-width"><table class="tabular">
+</div> <div class="tabular-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><table class="tabular">
 <tr class="header-horizontal">
-<th scope="col" class="l m b1 r0 l0 t0 lines">Quantity</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Expression</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Units</th>
+<th scope="col" class="c m b1 r0 l0 t0 lines">Quantity</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:270px;">
+<div class="para" id="FO6-investigation-2-4-2-2-4-2-1">Expression<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-2-4-2-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:270px;">
+<div class="para" id="FO6-investigation-2-4-2-2-4-3-1">Units<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-2-4-2-2-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Volume of solution</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Volume of solution</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Incoming concentration</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Incoming concentration</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Outgoing concentration</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Outgoing concentration</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Rate of salt entering</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Rate of salt entering</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Rate of salt leaving</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Rate of salt leaving</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 </table></div> 
 <div class="para" id="FO6-investigation-2-4-2-3">Use a balance of incoming and outgoing salt to construct an initial value problem for <span class="process-math">\(S(t)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-2-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.5in"></div>
+<div class="workspace" data-space=".75in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.3.b: Construct"><a tabindex="-1" href="#FO6-investigation-2-4" title="Copy heading and permalink for Task 2.6.3.b: Construct" aria-label="Copy heading and permalink for Task 2.6.3.b: Construct">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-2-5"><h3 class="heading">
@@ -1146,7 +1149,7 @@ eBookConfig.runestone_version = '8.4.5';
 </div> 
 <div class="para" id="FO6-investigation-2-continued-2-2-3">At equilibrium, does salt stop entering and leaving the tank? Explain.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-2-continued-2-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="3in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.4.a: Analyze"><a tabindex="-1" href="#FO6-investigation-2-continued-2" title="Copy heading and permalink for Task 2.6.4.a: Analyze" aria-label="Copy heading and permalink for Task 2.6.4.a: Analyze">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-2-continued-3"><h3 class="heading">
@@ -1160,7 +1163,7 @@ eBookConfig.runestone_version = '8.4.5';
 </div> 
 <div class="para" id="FO6-investigation-2-continued-3-2-4">Determine the amount of salt in the tank after twenty-five minutes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-2-continued-3-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.25in"></div>
+<div class="workspace" data-space="4in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.4.b: Solve"><a tabindex="-1" href="#FO6-investigation-2-continued-3" title="Copy heading and permalink for Task 2.6.4.b: Solve" aria-label="Copy heading and permalink for Task 2.6.4.b: Solve">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-2-continued-4"><h3 class="heading">
@@ -1281,13 +1284,11 @@ eBookConfig.runestone_version = '8.4.5';
 <span class="codenumber">5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Modeling Loan Repayment.</span>
 </h2>
 <div class="introduction" id="FO6-investigation-4-2">
-<div class="para" id="FO6-investigation-4-2-1">For this investigation and the next, divide your group into two subgroups. One subgroup should investigate the financial model, while the other investigates the mechanical model.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO6-investigation-4-2-1">A borrower takes out a loan of <span class="process-math">\(12000\)</span> dollars at an annual interest rate of <span class="process-math">\(5\%\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="FO6-investigation-4-2-2">A borrower takes out a loan of <span class="process-math">\(12000\)</span> dollars at an annual interest rate of <span class="process-math">\(5\%\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO6-investigation-4-2-2">Assume that interest accumulates continuously and that the borrower makes payments continuously at a rate of <span class="process-math">\(1800\)</span> dollars per year.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="FO6-investigation-4-2-3">Assume that interest accumulates continuously and that the borrower makes payments continuously at a rate of <span class="process-math">\(1800\)</span> dollars per year.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="FO6-investigation-4-2-4">Let <span class="process-math">\(A(t)\)</span> represent the outstanding loan balance, measured in dollars, after <span class="process-math">\(t\)</span> years.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-4-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO6-investigation-4-2-3">Let <span class="process-math">\(A(t)\)</span> represent the outstanding loan balance, measured in dollars, after <span class="process-math">\(t\)</span> years.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div>
 <article class="task exercise-like" id="FO6-investigation-4-3"><h3 class="heading">
@@ -1299,7 +1300,7 @@ eBookConfig.runestone_version = '8.4.5';
 </div> 
 <div class="para" id="FO6-investigation-4-3-2-3">Verify that both terms in your rate function have the same units.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-4-3-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="3.25in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.5.a: Construct"><a tabindex="-1" href="#FO6-investigation-4-3" title="Copy heading and permalink for Task 2.6.5.a: Construct" aria-label="Copy heading and permalink for Task 2.6.5.a: Construct">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-4-4"><h3 class="heading">
@@ -1311,7 +1312,7 @@ eBookConfig.runestone_version = '8.4.5';
 </div> 
 <div class="para" id="FO6-investigation-4-4-2-3">Predict whether the borrower will eventually repay the loan.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-4-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="3.25in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.5.b: Analyze"><a tabindex="-1" href="#FO6-investigation-4-4" title="Copy heading and permalink for Task 2.6.5.b: Analyze" aria-label="Copy heading and permalink for Task 2.6.5.b: Analyze">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-4-5"><h3 class="heading">
@@ -1323,13 +1324,13 @@ eBookConfig.runestone_version = '8.4.5';
 </div> 
 <div class="para" id="FO6-investigation-4-5-2-3">Explain why the mathematical solution should not be used to describe the loan balance after that time.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-4-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.25in"></div>
+<div class="workspace" data-space="5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.5.c: Solve"><a tabindex="-1" href="#FO6-investigation-4-5" title="Copy heading and permalink for Task 2.6.5.c: Solve" aria-label="Copy heading and permalink for Task 2.6.5.c: Solve">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-4-6"><h3 class="heading">
 <span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Generalize.</span>
 </h3>
-<div class="para" id="FO6-investigation-4-6-2-1">Suppose the initial loan balance is <span class="process-math">\(A_0\text{,}\)</span> the annual interest rate is <span class="process-math">\(r&gt;0\text{,}\)</span> and the continuous payment rate is <span class="process-math">\(p&gt;0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-4-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO6-investigation-4-6-2-1">Suppose the initial loan balance is <span class="process-math">\(A_0\text{,}\)</span> the annual interest rate is <span class="process-math">\(r\gt 0\text{,}\)</span> and the continuous payment rate is <span class="process-math">\(p\gt 0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-4-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
 <div class="para" id="FO6-investigation-4-6-2-2">Determine a condition relating <span class="process-math">\(A_0\text{,}\)</span> <span class="process-math">\(r\text{,}\)</span> and <span class="process-math">\(p\)</span> that guarantees the loan will eventually be repaid.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-4-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
@@ -1369,7 +1370,7 @@ F=ma,
 </div> 
 <div class="para" id="FO6-investigation-5-3-2-3">Explain how your choice of positive direction determines the signs appearing in your equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-5-3-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="3in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.6.a: Construct"><a tabindex="-1" href="#FO6-investigation-5-3" title="Copy heading and permalink for Task 2.6.6.a: Construct" aria-label="Copy heading and permalink for Task 2.6.6.a: Construct">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-5-4"><h3 class="heading">
@@ -1381,7 +1382,7 @@ F=ma,
 </div> 
 <div class="para" id="FO6-investigation-5-4-2-3">Does equilibrium velocity imply that the object is no longer moving? Explain.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-5-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="3in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.6.b: Analyze"><a tabindex="-1" href="#FO6-investigation-5-4" title="Copy heading and permalink for Task 2.6.6.b: Analyze" aria-label="Copy heading and permalink for Task 2.6.6.b: Analyze">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-5-5"><h3 class="heading">
@@ -1391,7 +1392,7 @@ F=ma,
 </div> 
 <div class="para" id="FO6-investigation-5-5-2-2">Determine the time required for the object to reach ninety percent of its terminal velocity, assuming it remains in free fall.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-5-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.25in"></div>
+<div class="workspace" data-space="5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.6.c: Solve"><a tabindex="-1" href="#FO6-investigation-5-5" title="Copy heading and permalink for Task 2.6.6.c: Solve" aria-label="Copy heading and permalink for Task 2.6.6.c: Solve">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-5-6"><h3 class="heading">
@@ -1411,45 +1412,52 @@ F=ma,
 <span class="codenumber">7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Comparing Mathematical Structures.</span>
 </h2>
 <div class="introduction" id="FO6-investigation-6-2">
-<div class="para" id="FO6-investigation-6-2-1">Reconvene with your entire group. Each subgroup should explain the construction, analysis, and interpretation of its mathematical model.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="FO6-investigation-6-2-2">Although the four situations we have investigated involve different quantities and different physical processes, their differential equations have closely related mathematical structures.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="FO6-investigation-6-2-1">Although the four situations we have investigated involve different quantities and different physical processes, their differential equations have closely related mathematical structures.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div>
 <article class="task exercise-like" id="FO6-investigation-6-3"><h3 class="heading">
 <span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare.</span>
 </h3>
 <div class="para" id="FO6-investigation-6-3-2-1">Complete the following table using the mathematical models developed by your group.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-6-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> <div class="tabular-box natural-width"><table class="tabular">
+</div> <div class="tabular-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><table class="tabular">
 <tr class="header-horizontal">
-<th scope="col" class="l m b1 r0 l0 t0 lines">Model</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Rate function</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Equilibrium</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Classification</th>
+<th scope="col" class="c m b1 r0 l0 t0 lines">Model</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:180px;">
+<div class="para" id="FO6-investigation-6-3-2-2-5-2-1">Rate function<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-6-3-2-2-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:180px;">
+<div class="para" id="FO6-investigation-6-3-2-2-5-3-1">Equilibrium<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-6-3-2-2-5-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:180px;">
+<div class="para" id="FO6-investigation-6-3-2-2-5-4-1">Classification<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-6-3-2-2-5-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Temperature</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Temperature</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Mixing</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Mixing</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Loan repayment</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Loan repayment</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">Falling object</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">Falling object</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 </table></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.7.a: Compare"><a tabindex="-1" href="#FO6-investigation-6-3" title="Copy heading and permalink for Task 2.6.7.a: Compare" aria-label="Copy heading and permalink for Task 2.6.7.a: Compare">🔗</a></div>
@@ -1470,7 +1478,7 @@ Q'=aQ+b.
 </div> 
 <div class="para" id="FO6-investigation-6-4-2-3">Explain how the sign of <span class="process-math">\(a\)</span> determines the classification of the equilibrium solution when <span class="process-math">\(a\neq 0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-6-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
+<div class="workspace" data-space="4.75in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.7.b: Recognize"><a tabindex="-1" href="#FO6-investigation-6-4" title="Copy heading and permalink for Task 2.6.7.b: Recognize" aria-label="Copy heading and permalink for Task 2.6.7.b: Recognize">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-6-5"><h3 class="heading">
@@ -1501,7 +1509,7 @@ Q'=a(Q-Q_*).
 </div> 
 <div class="para" id="FO6-investigation-6-5-2-4">Solve the resulting initial value problem in terms of <span class="process-math">\(a\text{,}\)</span> <span class="process-math">\(Q_0\text{,}\)</span> and <span class="process-math">\(Q_*\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-6-5-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1in"></div>
+<div class="workspace" data-space="5in"></div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.7.c: Generalize"><a tabindex="-1" href="#FO6-investigation-6-5" title="Copy heading and permalink for Task 2.6.7.c: Generalize" aria-label="Copy heading and permalink for Task 2.6.7.c: Generalize">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-6-6"><h3 class="heading">
@@ -1515,90 +1523,8 @@ Q'=a(Q-Q_*).
 <div class="autopermalink" aria-hidden="true" data-description="Task 2.6.7.d: Interpret"><a tabindex="-1" href="#FO6-investigation-6-6" title="Copy heading and permalink for Task 2.6.7.d: Interpret" aria-label="Copy heading and permalink for Task 2.6.7.d: Interpret">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.6.7: Comparing Mathematical Structures"><a tabindex="-1" href="#FO6-investigation-6" title="Copy heading and permalink for Worksheet Exercise 2.6.7: Comparing Mathematical Structures" aria-label="Copy heading and permalink for Worksheet Exercise 2.6.7: Comparing Mathematical Structures">🔗</a></div>
 </article></section><section class="onepage" id="worksheet-FO6-10">
-<article class="exercise exercise-like" id="FO6-synthesis"><h2 class="heading">
-<span class="codenumber">8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Developing a Collective Understanding.</span>
-</h2>
-<div class="introduction" id="FO6-synthesis-2">
-<div class="para" id="FO6-synthesis-2-1">Throughout the first-order module, we have developed several ways to reason about differential equations and their solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="FO6-synthesis-2-2">Your group should now synthesize these mathematical ideas into a coherent description of the mathematical modeling process.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-</div>
-<article class="task exercise-like" id="FO6-synthesis-3"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Connect Mathematical Ideas.</span>
-</h3>
-<div class="para" id="FO6-synthesis-3-2-1">Explain how each of the following mathematical activities contributed to today’s investigations:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para logical" id="FO6-synthesis-3-2-2">
-<ul class="disc" id="FO6-synthesis-3-2-2-1">
-<li id="FO6-synthesis-3-2-2-1-1">
-<div class="para" id="FO6-synthesis-3-2-2-1-1-1">Identifying and verifying solutions to differential equations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-3-2-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO6-synthesis-3-2-2-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-<li id="FO6-synthesis-3-2-2-1-2">
-<div class="para" id="FO6-synthesis-3-2-2-1-2-1">Solving differential equations using separation of variables.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-3-2-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO6-synthesis-3-2-2-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-<li id="FO6-synthesis-3-2-2-1-3">
-<div class="para" id="FO6-synthesis-3-2-2-1-3-1">Solving differential equations using the Laplace transform.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-3-2-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO6-synthesis-3-2-2-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-<li id="FO6-synthesis-3-2-2-1-4">
-<div class="para" id="FO6-synthesis-3-2-2-1-4-1">Analyzing solutions using graphical representations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-3-2-2-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO6-synthesis-3-2-2-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-<li id="FO6-synthesis-3-2-2-1-5">
-<div class="para" id="FO6-synthesis-3-2-2-1-5-1">Determining and classifying equilibrium solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-3-2-2-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#FO6-synthesis-3-2-2-1-5" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-</ul>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.8.a: Connect Mathematical Ideas"><a tabindex="-1" href="#FO6-synthesis-3" title="Copy heading and permalink for Task 2.6.8.a: Connect Mathematical Ideas" aria-label="Copy heading and permalink for Task 2.6.8.a: Connect Mathematical Ideas">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO6-synthesis-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare Forms of Analysis.</span>
-</h3>
-<div class="para" id="FO6-synthesis-4-2-1">Identify a question from today’s investigations that could be answered without determining an explicit solution.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO6-synthesis-4-2-2">Identify another question for which determining an explicit solution was useful.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO6-synthesis-4-2-3">Explain why both qualitative and quantitative analysis are valuable when investigating a mathematical model.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.8.b: Compare Forms of Analysis"><a tabindex="-1" href="#FO6-synthesis-4" title="Copy heading and permalink for Task 2.6.8.b: Compare Forms of Analysis" aria-label="Copy heading and permalink for Task 2.6.8.b: Compare Forms of Analysis">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO6-synthesis-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Distinguish Models from Reality.</span>
-</h3>
-<div class="para" id="FO6-synthesis-5-2-1">Identify one modeling assumption from each of the four applications.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO6-synthesis-5-2-2">Select one of these assumptions and explain how violating it might change the corresponding differential equation or the interpretation of its solutions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.8.c: Distinguish Models from Reality"><a tabindex="-1" href="#FO6-synthesis-5" title="Copy heading and permalink for Task 2.6.8.c: Distinguish Models from Reality" aria-label="Copy heading and permalink for Task 2.6.8.c: Distinguish Models from Reality">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO6-synthesis-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Represent the Modeling Process.</span>
-</h3>
-<div class="para" id="FO6-synthesis-6-2-1">Develop a graphical representation of the mathematical modeling process.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO6-synthesis-6-2-2">Your representation should communicate the relationships among phenomena, assumptions, quantities, differential equations, mathematical analysis, predictions, and observations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO6-synthesis-6-2-3">Explain where and why it might become necessary to revise a mathematical model.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-synthesis-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="1.25in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.8.d: Represent the Modeling Process"><a tabindex="-1" href="#FO6-synthesis-6" title="Copy heading and permalink for Task 2.6.8.d: Represent the Modeling Process" aria-label="Copy heading and permalink for Task 2.6.8.d: Represent the Modeling Process">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.6.8: Developing a Collective Understanding"><a tabindex="-1" href="#FO6-synthesis" title="Copy heading and permalink for Worksheet Exercise 2.6.8: Developing a Collective Understanding" aria-label="Copy heading and permalink for Worksheet Exercise 2.6.8: Developing a Collective Understanding">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-FO6-11">
 <article class="exercise exercise-like" id="FO6-extension-1"><h2 class="heading">
-<span class="codenumber">9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Mixing with a Changing Volume.</span>
+<span class="codenumber">8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Mixing with a Changing Volume.</span>
 </h2>
 <div class="introduction" id="FO6-extension-1-2">
 <div class="para" id="FO6-extension-1-2-1">A tank with a capacity of <span class="process-math">\(160\)</span> liters initially contains <span class="process-math">\(80\)</span> liters of solution in which <span class="process-math">\(4\)</span> kilograms of salt are dissolved.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1619,8 +1545,8 @@ Q'=a(Q-Q_*).
 </div> 
 <div class="para" id="FO6-extension-1-3-2-3">Explain why the original assumptions cannot describe the situation beyond that time.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-1-3-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.9.a: Construct"><a tabindex="-1" href="#FO6-extension-1-3" title="Copy heading and permalink for Task 2.6.9.a: Construct" aria-label="Copy heading and permalink for Task 2.6.9.a: Construct">🔗</a></div>
+<div class="workspace" data-space="3in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.8.a: Construct"><a tabindex="-1" href="#FO6-extension-1-3" title="Copy heading and permalink for Task 2.6.8.a: Construct" aria-label="Copy heading and permalink for Task 2.6.8.a: Construct">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-extension-1-4"><h3 class="heading">
 <span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Model the Amount of Salt.</span>
@@ -1631,8 +1557,8 @@ Q'=a(Q-Q_*).
 </div> 
 <div class="para" id="FO6-extension-1-4-2-3">Explain how the changing volume affects the mathematical structure of the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-1-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.9.b: Model the Amount of Salt"><a tabindex="-1" href="#FO6-extension-1-4" title="Copy heading and permalink for Task 2.6.9.b: Model the Amount of Salt" aria-label="Copy heading and permalink for Task 2.6.9.b: Model the Amount of Salt">🔗</a></div>
+<div class="workspace" data-space="3.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.8.b: Model the Amount of Salt"><a tabindex="-1" href="#FO6-extension-1-4" title="Copy heading and permalink for Task 2.6.8.b: Model the Amount of Salt" aria-label="Copy heading and permalink for Task 2.6.8.b: Model the Amount of Salt">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-extension-1-5"><h3 class="heading">
 <span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Change the Dependent Variable.</span>
@@ -1657,8 +1583,8 @@ C'=\frac{6}{80+4t}(0.15-C).
 </div> 
 <div class="para" id="FO6-extension-1-5-2-3">Explain why this differential equation is separable even though the differential equation for <span class="process-math">\(S(t)\)</span> is not.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-1-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1.25in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.9.c: Change the Dependent Variable"><a tabindex="-1" href="#FO6-extension-1-5" title="Copy heading and permalink for Task 2.6.9.c: Change the Dependent Variable" aria-label="Copy heading and permalink for Task 2.6.9.c: Change the Dependent Variable">🔗</a></div>
+<div class="workspace" data-space="3in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.8.c: Change the Dependent Variable"><a tabindex="-1" href="#FO6-extension-1-5" title="Copy heading and permalink for Task 2.6.8.c: Change the Dependent Variable" aria-label="Copy heading and permalink for Task 2.6.8.c: Change the Dependent Variable">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-extension-1-6"><h3 class="heading">
 <span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Solve and Interpret.</span>
@@ -1670,11 +1596,11 @@ C'=\frac{6}{80+4t}(0.15-C).
 <div class="para" id="FO6-extension-1-6-2-3">Explain how changing the dependent variable made the mathematical problem more accessible.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-1-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="workspace" data-space="1.25in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.9.d: Solve and Interpret"><a tabindex="-1" href="#FO6-extension-1-6" title="Copy heading and permalink for Task 2.6.9.d: Solve and Interpret" aria-label="Copy heading and permalink for Task 2.6.9.d: Solve and Interpret">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.6.9: Extension: Mixing with a Changing Volume"><a tabindex="-1" href="#FO6-extension-1" title="Copy heading and permalink for Worksheet Exercise 2.6.9: Extension: Mixing with a Changing Volume" aria-label="Copy heading and permalink for Worksheet Exercise 2.6.9: Extension: Mixing with a Changing Volume">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-FO6-12">
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.8.d: Solve and Interpret"><a tabindex="-1" href="#FO6-extension-1-6" title="Copy heading and permalink for Task 2.6.8.d: Solve and Interpret" aria-label="Copy heading and permalink for Task 2.6.8.d: Solve and Interpret">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.6.8: Extension: Mixing with a Changing Volume"><a tabindex="-1" href="#FO6-extension-1" title="Copy heading and permalink for Worksheet Exercise 2.6.8: Extension: Mixing with a Changing Volume" aria-label="Copy heading and permalink for Worksheet Exercise 2.6.8: Extension: Mixing with a Changing Volume">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO6-11">
 <article class="exercise exercise-like" id="FO6-investigation-3"><h2 class="heading">
-<span class="codenumber">10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Constructing Population Models.</span>
+<span class="codenumber">9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Constructing Population Models.</span>
 </h2>
 <div class="introduction" id="FO6-investigation-3-2">
 <div class="para" id="FO6-investigation-3-2-1">A population initially consists of <span class="process-math">\(100\)</span> individuals.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1697,8 +1623,8 @@ C'=\frac{6}{80+4t}(0.15-C).
 </div> 
 <div class="para" id="FO6-investigation-3-3-2-2">Determine the units of each quantity.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-3-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.10.a: Interpret"><a tabindex="-1" href="#FO6-investigation-3-3" title="Copy heading and permalink for Task 2.6.10.a: Interpret" aria-label="Copy heading and permalink for Task 2.6.10.a: Interpret">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.9.a: Interpret"><a tabindex="-1" href="#FO6-investigation-3-3" title="Copy heading and permalink for Task 2.6.9.a: Interpret" aria-label="Copy heading and permalink for Task 2.6.9.a: Interpret">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-3-4"><h3 class="heading">
 <span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct.</span>
@@ -1709,8 +1635,8 @@ C'=\frac{6}{80+4t}(0.15-C).
 </div> 
 <div class="para" id="FO6-investigation-3-4-2-3">Explain the meaning of each factor appearing in the differential equations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-3-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.10.b: Construct"><a tabindex="-1" href="#FO6-investigation-3-4" title="Copy heading and permalink for Task 2.6.10.b: Construct" aria-label="Copy heading and permalink for Task 2.6.10.b: Construct">🔗</a></div>
+<div class="workspace" data-space="2in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.9.b: Construct"><a tabindex="-1" href="#FO6-investigation-3-4" title="Copy heading and permalink for Task 2.6.9.b: Construct" aria-label="Copy heading and permalink for Task 2.6.9.b: Construct">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-3-5"><h3 class="heading">
 <span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Compare.</span>
@@ -1719,8 +1645,8 @@ C'=\frac{6}{80+4t}(0.15-C).
 </div> 
 <div class="para" id="FO6-investigation-3-5-2-2">Restrict your analysis to nonnegative population sizes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-3-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.10.c: Compare"><a tabindex="-1" href="#FO6-investigation-3-5" title="Copy heading and permalink for Task 2.6.10.c: Compare" aria-label="Copy heading and permalink for Task 2.6.10.c: Compare">🔗</a></div>
+<div class="workspace" data-space="1.5in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.9.c: Compare"><a tabindex="-1" href="#FO6-investigation-3-5" title="Copy heading and permalink for Task 2.6.9.c: Compare" aria-label="Copy heading and permalink for Task 2.6.9.c: Compare">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-3-6"><h3 class="heading">
 <span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Predict.</span>
@@ -1730,11 +1656,11 @@ C'=\frac{6}{80+4t}(0.15-C).
 <div class="para" id="FO6-investigation-3-6-2-2">Explain how the different modeling assumptions affect the predicted long-term behavior.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-3-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.10.d: Predict"><a tabindex="-1" href="#FO6-investigation-3-6" title="Copy heading and permalink for Task 2.6.10.d: Predict" aria-label="Copy heading and permalink for Task 2.6.10.d: Predict">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.6.10: Extension: Constructing Population Models"><a tabindex="-1" href="#FO6-investigation-3" title="Copy heading and permalink for Worksheet Exercise 2.6.10: Extension: Constructing Population Models" aria-label="Copy heading and permalink for Worksheet Exercise 2.6.10: Extension: Constructing Population Models">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-FO6-13">
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.9.d: Predict"><a tabindex="-1" href="#FO6-investigation-3-6" title="Copy heading and permalink for Task 2.6.9.d: Predict" aria-label="Copy heading and permalink for Task 2.6.9.d: Predict">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.6.9: Extension: Constructing Population Models"><a tabindex="-1" href="#FO6-investigation-3" title="Copy heading and permalink for Worksheet Exercise 2.6.9: Extension: Constructing Population Models" aria-label="Copy heading and permalink for Worksheet Exercise 2.6.9: Extension: Constructing Population Models">🔗</a></div>
+</article></section><section class="onepage" id="worksheet-FO6-12">
 <article class="exercise exercise-like" id="FO6-investigation-3-continued"><h2 class="heading">
-<span class="codenumber">11<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Evaluating Population Models.</span>
+<span class="codenumber">10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Evaluating Population Models.</span>
 </h2>
 <div class="introduction" id="FO6-investigation-3-continued-2">
 <div class="para logical" id="FO6-investigation-3-continued-2-1">
@@ -1757,45 +1683,54 @@ P_B(t)\amp=
 <div class="para" id="FO6-investigation-3-continued-3-2-1">Distribute the computations among your group members and complete the following table.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-3-continued-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
 <div class="para" id="FO6-investigation-3-continued-3-2-2">Round the predicted populations to the nearest whole number.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-3-continued-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> <div class="tabular-box natural-width"><table class="tabular">
+</div> <div class="tabular-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><table class="tabular">
 <tr class="header-horizontal">
-<th scope="col" class="l m b1 r0 l0 t0 lines">Time (days)</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Observed</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Model A</th>
-<th scope="col" class="l m b1 r0 l0 t0 lines">Model B</th>
+<th scope="col" class="c m b1 r0 l0 t0 lines">Time (days)</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:120">
+<div class="para" id="FO6-investigation-3-continued-3-2-3-1-2-1">Observed<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-3-continued-3-2-3-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:120">
+<div class="para" id="FO6-investigation-3-continued-3-2-3-1-3-1">Model A<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-3-continued-3-2-3-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="c m b1 r0 l0 t0" style="max-width:120">
+<div class="para" id="FO6-investigation-3-continued-3-2-3-1-4-1">Model B<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-3-continued-3-2-3-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">0</td>
-<td class="l m b1 r0 l0 t0 lines">100</td>
-<td class="l m b1 r0 l0 t0 lines">100</td>
-<td class="l m b1 r0 l0 t0 lines">100</td>
+<td class="c m b1 r0 l0 t0 lines">0</td>
+<td class="c m b1 r0 l0 t0 lines">100</td>
+<td class="c m b1 r0 l0 t0 lines">100</td>
+<td class="c m b1 r0 l0 t0 lines">100</td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">5</td>
-<td class="l m b1 r0 l0 t0 lines">225</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">5</td>
+<td class="c m b1 r0 l0 t0 lines">225</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">10</td>
-<td class="l m b1 r0 l0 t0 lines">460</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">10</td>
+<td class="c m b1 r0 l0 t0 lines">460</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">15</td>
-<td class="l m b1 r0 l0 t0 lines">680</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">15</td>
+<td class="c m b1 r0 l0 t0 lines">680</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 <tr>
-<td class="l m b1 r0 l0 t0 lines">20</td>
-<td class="l m b1 r0 l0 t0 lines">860</td>
-<td class="l m b1 r0 l0 t0 lines"></td>
-<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="c m b1 r0 l0 t0 lines">20</td>
+<td class="c m b1 r0 l0 t0 lines">860</td>
+<td class="c m b1 r0 l0 t0 lines"><span class="process-math">\(\cs\)</span></td>
+<td class="c m b1 r0 l0 t0 lines"></td>
 </tr>
 </table></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.11.a: Investigate"><a tabindex="-1" href="#FO6-investigation-3-continued-3" title="Copy heading and permalink for Task 2.6.11.a: Investigate" aria-label="Copy heading and permalink for Task 2.6.11.a: Investigate">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.10.a: Investigate"><a tabindex="-1" href="#FO6-investigation-3-continued-3" title="Copy heading and permalink for Task 2.6.10.a: Investigate" aria-label="Copy heading and permalink for Task 2.6.10.a: Investigate">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-3-continued-4"><h3 class="heading">
 <span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Represent.</span>
@@ -1900,7 +1835,8 @@ P_B(t)\amp=
 </table></div></details>
 </div>
 <figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.6.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 2.6.4"><a tabindex="-1" href="#FO6-investigation-3-continued-4-2-3" title="Copy heading and permalink for Figure 2.6.4" aria-label="Copy heading and permalink for Figure 2.6.4">🔗</a></div></figcaption>
-</figure><div class="autopermalink" aria-hidden="true" data-description="Task 2.6.11.b: Represent"><a tabindex="-1" href="#FO6-investigation-3-continued-4" title="Copy heading and permalink for Task 2.6.11.b: Represent" aria-label="Copy heading and permalink for Task 2.6.11.b: Represent">🔗</a></div>
+</figure><div class="workspace" data-space="0.25in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.10.b: Represent"><a tabindex="-1" href="#FO6-investigation-3-continued-4" title="Copy heading and permalink for Task 2.6.10.b: Represent" aria-label="Copy heading and permalink for Task 2.6.10.b: Represent">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-3-continued-5"><h3 class="heading">
 <span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Evaluate.</span>
@@ -1911,8 +1847,8 @@ P_B(t)\amp=
 </div> 
 <div class="para" id="FO6-investigation-3-continued-5-2-3">Does agreement between predictions and observations establish that the assumptions underlying the model are correct? Explain.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-3-continued-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.11.c: Evaluate"><a tabindex="-1" href="#FO6-investigation-3-continued-5" title="Copy heading and permalink for Task 2.6.11.c: Evaluate" aria-label="Copy heading and permalink for Task 2.6.11.c: Evaluate">🔗</a></div>
+<div class="workspace" data-space="4in"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.10.c: Evaluate"><a tabindex="-1" href="#FO6-investigation-3-continued-5" title="Copy heading and permalink for Task 2.6.10.c: Evaluate" aria-label="Copy heading and permalink for Task 2.6.10.c: Evaluate">🔗</a></div>
 </article>
 <article class="task exercise-like" id="FO6-investigation-3-continued-6"><h3 class="heading">
 <span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Revise.</span>
@@ -1922,84 +1858,8 @@ P_B(t)\amp=
 <div class="para" id="FO6-investigation-3-continued-6-2-2">Which assumption of Model B would you reconsider? How might you revise the model?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-investigation-3-continued-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="workspace" data-space="0.5in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.11.d: Revise"><a tabindex="-1" href="#FO6-investigation-3-continued-6" title="Copy heading and permalink for Task 2.6.11.d: Revise" aria-label="Copy heading and permalink for Task 2.6.11.d: Revise">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.6.11: Extension: Evaluating Population Models"><a tabindex="-1" href="#FO6-investigation-3-continued" title="Copy heading and permalink for Worksheet Exercise 2.6.11: Extension: Evaluating Population Models" aria-label="Copy heading and permalink for Worksheet Exercise 2.6.11: Extension: Evaluating Population Models">🔗</a></div>
-</article></section><section class="onepage" id="worksheet-FO6-14">
-<article class="exercise exercise-like" id="FO6-extension-4"><h2 class="heading">
-<span class="codenumber">12<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extension: Constructing a Mathematical Model.</span>
-</h2>
-<div class="introduction" id="FO6-extension-4-2">
-<div class="para" id="FO6-extension-4-2-1">Throughout these investigations, we began with descriptions of phenomena and constructed differential equations to represent them.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="FO6-extension-4-2-2">We will now reverse this process.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="FO6-extension-4-2-3">Consider the following initial value problems:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="FO6-extension-4-2-4">
-<div class="para"><em class="emphasis">Model A</em></div>
-<div class="displaymath process-math" id="FO6-extension-4-2-4-2">
-\begin{align*}
-Q'\amp=0.4(50-Q),\\
-Q(0)\amp=10.
-\end{align*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="FO6-extension-4-2-5">
-<div class="para"><em class="emphasis">Model B</em></div>
-<div class="displaymath process-math" id="FO6-extension-4-2-5-2">
-\begin{align*}
-Q'\amp=0.4(Q-50),\\
-Q(0)\amp=10.
-\end{align*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-</div>
-<article class="task exercise-like" id="FO6-extension-4-3"><h3 class="heading">
-<span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Analyze.</span>
-</h3>
-<div class="para" id="FO6-extension-4-3-2-1">Determine the equilibrium solution of each differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO6-extension-4-3-2-2">Construct the corresponding phase lines and describe the predicted behavior of the solutions satisfying the given initial conditions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.12.a: Analyze"><a tabindex="-1" href="#FO6-extension-4-3" title="Copy heading and permalink for Task 2.6.12.a: Analyze" aria-label="Copy heading and permalink for Task 2.6.12.a: Analyze">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO6-extension-4-4"><h3 class="heading">
-<span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Construct.</span>
-</h3>
-<div class="para" id="FO6-extension-4-4-2-1">Construct two substantially different real-world situations that could be represented by Model A.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO6-extension-4-4-2-2">For each situation, identify the dependent and independent variables, their units, and the assumptions that lead to the differential equation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.12.b: Construct"><a tabindex="-1" href="#FO6-extension-4-4" title="Copy heading and permalink for Task 2.6.12.b: Construct" aria-label="Copy heading and permalink for Task 2.6.12.b: Construct">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO6-extension-4-5"><h3 class="heading">
-<span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extend.</span>
-</h3>
-<div class="para" id="FO6-extension-4-5-2-1">Construct a real-world situation that could be represented by Model B.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO6-extension-4-5-2-2">Explain how the interpretation of the equilibrium differs from its interpretation in Model A.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO6-extension-4-5-2-3">Identify any restrictions on the time interval over which your model is meaningful.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="1in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.12.c: Extend"><a tabindex="-1" href="#FO6-extension-4-5" title="Copy heading and permalink for Task 2.6.12.c: Extend" aria-label="Copy heading and permalink for Task 2.6.12.c: Extend">🔗</a></div>
-</article>
-<article class="task exercise-like" id="FO6-extension-4-6"><h3 class="heading">
-<span class="codenumber">(d)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Exchange and Review.</span>
-</h3>
-<div class="para" id="FO6-extension-4-6-2-1">Exchange your proposed situations with another group.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO6-extension-4-6-2-2">Independently construct the differential equations suggested by their descriptions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para" id="FO6-extension-4-6-2-3">Determine whether the assumptions, units, initial conditions, and interpretations are consistent with the intended mathematical models.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#FO6-extension-4-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="workspace" data-space="0.75in"></div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.12.d: Exchange and Review"><a tabindex="-1" href="#FO6-extension-4-6" title="Copy heading and permalink for Task 2.6.12.d: Exchange and Review" aria-label="Copy heading and permalink for Task 2.6.12.d: Exchange and Review">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.6.12: Extension: Constructing a Mathematical Model"><a tabindex="-1" href="#FO6-extension-4" title="Copy heading and permalink for Worksheet Exercise 2.6.12: Extension: Constructing a Mathematical Model" aria-label="Copy heading and permalink for Worksheet Exercise 2.6.12: Extension: Constructing a Mathematical Model">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.6.10.d: Revise"><a tabindex="-1" href="#FO6-investigation-3-continued-6" title="Copy heading and permalink for Task 2.6.10.d: Revise" aria-label="Copy heading and permalink for Task 2.6.10.d: Revise">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Worksheet Exercise 2.6.10: Extension: Evaluating Population Models"><a tabindex="-1" href="#FO6-investigation-3-continued" title="Copy heading and permalink for Worksheet Exercise 2.6.10: Extension: Evaluating Population Models" aria-label="Copy heading and permalink for Worksheet Exercise 2.6.10: Extension: Evaluating Population Models">🔗</a></div>
 </article></section><div class="autopermalink" aria-hidden="true" data-description="Worksheet 2.6: FO6: Applications of First-Order Differential Equations"><a tabindex="-1" href="#worksheet-FO6" title="Copy heading and permalink for Worksheet 2.6: FO6: Applications of First-Order Differential Equations" aria-label="Copy heading and permalink for Worksheet 2.6: FO6: Applications of First-Order Differential Equations">🔗</a></div>
 </section>
 </div>
